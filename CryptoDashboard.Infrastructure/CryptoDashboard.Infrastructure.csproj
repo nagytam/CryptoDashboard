@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.JSInterop" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CryptoDashboard.Application\CryptoDashboard.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Price history files written by CryptoUpdater. Embedded under their file name, e.g. "BTCUSDT.txt". -->
+    <EmbeddedResource Include="Data\*.txt" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CryptoDashboard.Infrastructure.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,8 +1,12 @@
 @page "/simulator"
-@using CryptoDashboard.Models
+
 @using CryptoDashboard.Services
-@using CryptoDashboard.Services.Simulation
-@inject PriceHistoryService PriceHistory
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Domain.Simulation
+@inject IPriceHistory PriceHistory
 
 <PageTitle>Trade simulator · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -27,7 +31,7 @@ else
                     <select id="sim-coin" class="form-select" @bind="_symbol">
                         @foreach (var coin in _coins)
                         {
-                            <option value="@coin.Symbol">@coin.Name (@PriceFormatting.CoinSymbol(coin.Symbol))</option>
+                            <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
                         }
                     </select>
                 </div>
@@ -146,7 +150,7 @@ else
                                         <td>@(rank + 1)</td>
                                         <td>@row.Parameters</td>
                                         <td class="text-end">$@PriceFormatting.Price(row.FinalValue)</td>
-                                        <td class="text-end @PriceFormatting.ChangeClass(row.ReturnPercent)">@PriceFormatting.Percent(row.ReturnPercent)</td>
+                                        <td class="text-end @PriceStyle.ChangeClass(row.ReturnPercent)">@PriceFormatting.Percent(row.ReturnPercent)</td>
                                         <td class="text-end">@row.TradeCount</td>
                                     </tr>
                                 }
@@ -172,14 +176,14 @@ else
             <div class="col-6 col-lg-3">
                 <div class="card h-100"><div class="card-body">
                     <div class="text-muted small">Total return</div>
-                    <div class="fs-4 fw-semibold @PriceFormatting.ChangeClass(result.ReturnPercent)">@PriceFormatting.Percent(result.ReturnPercent)</div>
+                    <div class="fs-4 fw-semibold @PriceStyle.ChangeClass(result.ReturnPercent)">@PriceFormatting.Percent(result.ReturnPercent)</div>
                     <div class="small text-muted">Buy and hold: @PriceFormatting.Percent(benchmark.ReturnPercent)</div>
                 </div></div>
             </div>
             <div class="col-6 col-lg-3">
                 <div class="card h-100"><div class="card-body">
                     <div class="text-muted small">Versus buy and hold</div>
-                    <div class="fs-4 fw-semibold @PriceFormatting.ChangeClass(result.FinalValue - benchmark.FinalValue)">
+                    <div class="fs-4 fw-semibold @PriceStyle.ChangeClass(result.FinalValue - benchmark.FinalValue)">
                         @((result.FinalValue >= benchmark.FinalValue ? "+" : "-"))$@PriceFormatting.Price(Math.Abs(result.FinalValue - benchmark.FinalValue))
                     </div>
                     <div class="small text-muted">Buy and hold final value: $@PriceFormatting.Price(benchmark.FinalValue)</div>
@@ -207,12 +211,12 @@ else
                     <ChartTooltipSettings Enable="true" />
                     <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
                     <ChartSeriesCollection>
-                        <ChartSeries DataSource="@result.Equity"
+                        <ChartSeries DataSource="@_strategyChart"
                                      Type="ChartSeriesType.Line"
                                      Name="@_strategyName"
                                      XName="Date"
                                      YName="Value" />
-                        <ChartSeries DataSource="@benchmark.Equity"
+                        <ChartSeries DataSource="@_benchmarkChart"
                                      Type="ChartSeriesType.Line"
                                      Name="Buy and hold"
                                      XName="Date"
@@ -303,6 +307,8 @@ else
 
     private SimulationResult? _result;
     private SimulationResult? _benchmark;
+    private List<ChartPoint> _strategyChart = [];
+    private List<ChartPoint> _benchmarkChart = [];
     private string _strategyName = "";
     private string? _error;
     private int _runId;
@@ -340,6 +346,8 @@ else
         _runId++;
         _result = null;
         _benchmark = null;
+        _strategyChart = [];
+        _benchmarkChart = [];
         _error = null;
         _optimizationRows = null;
 
@@ -356,10 +364,12 @@ else
             var fee = _feePercent / 100m;
             var strategy = CreateStrategy();
 
-            _coinSymbol = PriceFormatting.CoinSymbol(coin.Symbol);
+            _coinSymbol = coin.CoinSymbol;
             _strategyName = strategy.Name;
             _result = TradeSimulator.Run(coin.Candles, from, _investment, fee, strategy);
             _benchmark = TradeSimulator.Run(coin.Candles, from, _investment, fee, new BuyAndHoldStrategy());
+            _strategyChart = _result.Equity.Select(ChartPoint.From).ToList();
+            _benchmarkChart = _benchmark.Equity.Select(ChartPoint.From).ToList();
         }
         catch (ArgumentException ex)
         {

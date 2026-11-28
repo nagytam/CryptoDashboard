@@ -1,7 +1,7 @@
 @page "/gemini-nano"
-@using CryptoDashboard.Assistant
-@inject BrowserGeminiNanoClient BrowserModel
-@inject GeminiNanoOptions Options
+@using CryptoDashboard.Application.Assistant
+@inject IGeminiNanoBrowser BrowserModel
+@inject IChatCompletionClient ChatModel
 
 <PageTitle>Gemini Nano status · CryptoDashboard</PageTitle>
 
@@ -13,10 +13,10 @@
     what the browser reports about the model and what to do when the assistant is hidden.
 </p>
 
-@if (Options.Transport != GeminiNanoTransport.Browser)
+@if (!ChatModel.RunsInBrowser)
 {
     <div class="alert alert-info">
-        The assistant is configured to use an HTTP endpoint (<code>@Options.Endpoint</code>, model <code>@Options.Model</code>),
+        The assistant is configured to use an HTTP endpoint (<code>@ChatModel.Description</code>),
         not the browser. The browser checks below are informational only.
     </div>
 }
@@ -215,7 +215,7 @@ else
     {
         var d = _diagnostics!;
 
-        if (Options.Transport != GeminiNanoTransport.Browser)
+        if (!ChatModel.RunsInBrowser)
         {
             return "The browser is not used for the assistant.";
         }

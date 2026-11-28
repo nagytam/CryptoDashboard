@@ -1,26 +1,36 @@
 using Microsoft.Playwright;
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace CryptoDashboard.Tests;
 
-public class HomePageTests : IClassFixture<ServerFixture>, IAsyncLifetime
+[TestClass]
+public class HomePageTests
 {
-    private readonly ServerFixture _server;
+    private static ServerFixture _server = null!;
     private IPlaywright? _playwright;
     private IBrowser? _browser;
 
-    public HomePageTests(ServerFixture server)
+    [ClassInitialize]
+    public static void StartServer(TestContext _)
     {
-        _server = server;
+        _server = new ServerFixture();
     }
 
-    public async Task InitializeAsync()
+    [ClassCleanup]
+    public static void StopServer()
+    {
+        _server.Dispose();
+    }
+
+    [TestInitialize]
+    public async Task StartBrowser()
     {
         _playwright = await Playwright.CreateAsync();
         _browser = await _playwright.Chromium.LaunchAsync();
     }
 
-    public async Task DisposeAsync()
+    [TestCleanup]
+    public async Task StopBrowser()
     {
         if (_browser is not null)
         {
@@ -30,7 +40,7 @@ public class HomePageTests : IClassFixture<ServerFixture>, IAsyncLifetime
         _playwright?.Dispose();
     }
 
-    [Fact]
+    [TestMethod]
     public async Task HomePage_ShowsPriceTable()
     {
         var page = await _browser!.NewPageAsync();
@@ -41,5 +51,19 @@ public class HomePageTests : IClassFixture<ServerFixture>, IAsyncLifetime
             .ToBeVisibleAsync(new() { Timeout = 60_000 });
         await Assertions.Expect(page.GetByRole(AriaRole.Link, new() { Name = "Chart" }).First)
             .ToBeVisibleAsync();
+    }
+
+    // Every page resolves its services when it renders, so this catches a broken dependency wiring on each route.
+    [TestMethod]
+    [DataRow("simulator", "Trade simulator")]
+    [DataRow("coin/BTCUSDT", "Bitcoin")]
+    [DataRow("gemini-nano", "Gemini Nano status")]
+    public async Task OtherPages_RenderTheirHeading(string route, string heading)
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync(new Uri(_server.ServerAddress, route).ToString());
+
+        await Assertions.Expect(page.GetByRole(AriaRole.Heading, new() { Name = heading }).First)
+            .ToBeVisibleAsync(new() { Timeout = 60_000 });
     }
 }

@@ -1,15 +1,14 @@
-@using ChatMessage = CryptoDashboard.Assistant.ChatMessage
+@using ChatMessage = CryptoDashboard.Application.Assistant.ChatMessage
 @using Syncfusion.Blazor.InteractiveChat
-@using CryptoDashboard.Assistant
+@using CryptoDashboard.Application.Assistant
 @inject AssistantService Assistant
-@inject BrowserGeminiNanoClient BrowserModel
-@inject GeminiNanoOptions Options
+@inject IChatCompletionClient ChatModel
 
-@if (Options.Transport == GeminiNanoTransport.Browser && _availability is null)
+@if (_availability is null)
 {
-    @* Still asking the browser: render nothing rather than flash the hint. *@
+    @* Still asking the model: render nothing rather than flash the hint. *@
 }
-else if (Options.Transport == GeminiNanoTransport.Browser && _availability != "available")
+else if (_availability != "available")
 {
     <section class="card mt-4" aria-labelledby="assistant-hint-heading">
         <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -29,7 +28,7 @@ else
     <section class="card mt-4" aria-labelledby="assistant-heading">
         <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
             <h2 id="assistant-heading" class="h5 mb-0">Ask about the prices</h2>
-            <span class="small text-muted">@_engine</span>
+            <span class="small text-muted">@ChatModel.Description</span>
         </div>
         <div class="card-body">
             <p class="text-muted small mb-3">
@@ -48,19 +47,12 @@ else
     /// <summary>The model's view of the conversation: user questions, replies, tool calls and results.</summary>
     private readonly List<ChatMessage> _history = [];
 
-    /// <summary>Null while the browser is being asked; then Chrome's availability word.</summary>
+    /// <summary>Null while the model is being asked; then its availability word, "available" when it can answer.</summary>
     private string? _availability;
-
-    private string _engine => Options.Transport == GeminiNanoTransport.Browser
-        ? "Gemini Nano, in this browser"
-        : $"{Options.Model} at {Options.Endpoint}";
 
     protected override async Task OnInitializedAsync()
     {
-        if (Options.Transport == GeminiNanoTransport.Browser)
-        {
-            _availability = await BrowserModel.GetAvailabilityAsync();
-        }
+        _availability = await ChatModel.GetAvailabilityAsync();
     }
 
     private async Task OnPromptRequested(AssistViewPromptRequestedEventArgs args)

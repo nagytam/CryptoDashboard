@@ -1,12 +1,16 @@
+using CryptoDashboard;
+using CryptoDashboard.Application;
+using CryptoDashboard.Application.Assistant;
+using CryptoDashboard.Configuration;
+using CryptoDashboard.Infrastructure;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Syncfusion.Blazor;
 using Syncfusion.Licensing;
-using CryptoDashboard;
-using CryptoDashboard.Assistant;
-using CryptoDashboard.Services;
 
+// Composition root: the only place that knows every layer. It wires the adapters of the infrastructure
+// layer to the ports of the application layer.
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
@@ -20,21 +24,12 @@ if (!string.IsNullOrWhiteSpace(syncfusionLicenseKey))
 }
 
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
-builder.Services.AddSingleton<PriceHistoryService>();
 
 // The assistant: Gemini Nano behind an OpenAI-compatible endpoint, with tools over the price history.
-var geminiNano = GeminiNanoOptions.From(builder.Configuration);
-builder.Services.AddSingleton(geminiNano);
-builder.Services.AddSingleton<BrowserGeminiNanoClient>();
-builder.Services.AddSingleton<OpenAiChatClient>(_ => new OpenAiChatClient(new HttpClient(), geminiNano));
-builder.Services.AddSingleton<IChatCompletionClient>(services => geminiNano.Transport == GeminiNanoTransport.Browser
-    ? services.GetRequiredService<BrowserGeminiNanoClient>()
-    : services.GetRequiredService<OpenAiChatClient>());
-builder.Services.AddSingleton<IAiTool, ListCoinsTool>();
-builder.Services.AddSingleton<IAiTool, GetLatestPriceTool>();
-builder.Services.AddSingleton<IAiTool, GetPriceChangeTool>();
-builder.Services.AddSingleton<IAiTool, GetPriceRangeTool>();
-builder.Services.AddSingleton<AssistantService>();
+var geminiNano = GeminiNanoConfiguration.Read(builder.Configuration);
+builder.Services
+    .AddApplication(new AssistantOptions { MaxToolRounds = geminiNano.MaxToolRounds })
+    .AddInfrastructure(geminiNano);
 
 builder.Services.AddSyncfusionBlazor();
 
