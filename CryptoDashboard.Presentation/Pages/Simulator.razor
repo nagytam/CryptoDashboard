@@ -444,7 +444,7 @@ else
 
     protected override void OnInitialized()
     {
-        _coins = PriceHistory.Coins.Where(c => c.Latest is not null).ToList();
+        _coins = DisplayedCoins.Default(PriceHistory.Coins);
         if (_coins.Count > 0 && !_coins.Any(c => c.Symbol == _symbol))
         {
             _symbol = _coins[0].Symbol;
