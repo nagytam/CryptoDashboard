@@ -18,7 +18,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -61,8 +61,29 @@ jobs:
           path: dist/wwwroot
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # deploy-pages looks the artifact up once and fails at once when it is not visible yet. The artifact
+      # was reported as uploaded moments before, so the lookup sometimes races its propagation. The first
+      # attempt fails before any deployment is created, so retrying once after a pause is safe.
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v5
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Wait before retrying the deployment
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - name: Retry deploying to GitHub Pages
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Check the deployment succeeded
+        if: steps.deployment.outcome == 'failure' && steps.retry.outcome != 'success'
+        run: |
+          echo "::error::Deploying to GitHub Pages failed on both attempts."
+          exit 1
