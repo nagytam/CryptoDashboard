@@ -74,7 +74,11 @@ else
         {
             // Drop the part of this exchange the model never finished, so the next question starts clean.
             _history.RemoveRange(historyLength, _history.Count - historyLength);
-            args.Response = $"The assistant could not answer: {exception.Message}";
+            // The HTTP transport is always reported as available, so a failure of the endpoint shows up here.
+            var hint = ChatModel.RunsInBrowser
+                ? ""
+                : " Check that the GeminiNano endpoint is running and its settings are correct; the Gemini Nano page explains the configuration.";
+            args.Response = $"The assistant could not answer: {exception.Message}{hint}";
         }
     }
 }

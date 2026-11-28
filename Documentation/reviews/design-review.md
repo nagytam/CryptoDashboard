@@ -9,7 +9,7 @@ dependencies, the ports live in the Application layer, and the composition root 
 risks are in the browser-only assistant and the fixed, hand-maintained data pipeline, not in the core
 layers.
 
-Findings by severity: **high 3, medium 22, low 20** (45 in total).
+Findings by severity: **high 3, medium 17, low 20** (40 in total). Findings that have been fixed are removed from this document.
 
 ## Method and scope
 
@@ -25,10 +25,6 @@ Findings by severity: **high 3, medium 22, low 20** (45 in total).
 
 ### Usability
 
-- **U-01 (medium)**: The home page shows "Next buy" and "Next sell" as prices with a percentage and a
-  strategy name, but the explanation is in a paragraph below the table and in a `title` tooltip.
-  Evidence: `CryptoDashboard.Presentation/Pages/Home.razor` (table cells, `chart-hint` paragraph).
-  Suggestion: add a short legend next to the table heading, and show the strategy name in the cell tooltip too.
 - **U-02 (medium)**: The simulator defaults to an initial buy of 1000 USD with no currency unit shown next to
   the coin, and the results do not state the time range that was simulated.
   Evidence: `Pages/Simulator.razor:385`. Suggestion: show the first and last simulated day in the result header.
@@ -39,10 +35,6 @@ Findings by severity: **high 3, medium 22, low 20** (45 in total).
   no unit and uses a compact format. Suggestion: add a column header unit or a tooltip for the abbreviations.
 - **U-05 (low)**: The "n/a" value for a missing trigger does not say why (no signal in the history, or no
   optimal parameters). Suggestion: a tooltip with the reason.
-- **U-06 (medium)**: The assistant panel is hidden with a hint when Gemini Nano is not available, and the hint
-  links to a separate page. Users with the HTTP transport get no hint at all about how to configure it.
-  Evidence: `Components/AssistantChat.razor` (availability branches). Suggestion: show the same hint with the
-  configuration steps when the HTTP transport is selected but unreachable.
 - **U-07 (low)**: The assistant prompt says "Ask about a coin or a period…" but gives no example questions.
   Suggestion: three clickable example prompts.
 - **U-08 (low)**: The trade simulator has no reset to defaults; changing the coin applies the optimal defaults
@@ -54,10 +46,6 @@ Findings by severity: **high 3, medium 22, low 20** (45 in total).
 - **A-01 (medium)**: The home table has a visually hidden caption and `scope` attributes, which is good, but the
   row action button is labelled "Chart" while the link on the coin name goes to the same page. Two links to one
   target add noise for screen-reader users. Suggestion: remove the duplicate or differentiate the labels.
-- **A-02 (medium)**: Colour is the only cue for a positive or negative change (`PriceStyle.ChangeClass`,
-  `text-success` and `text-danger`). Suggestion: add a sign character (`+`/`−`) that is already present in the
-  percentage text and state the direction in an accessible label for the buy and sell triggers.
-  Needs verification of the rendered text.
 - **A-03 (low)**: The `brand-mark` in the layout is hidden from assistive technology, which is correct, but the
   navigation has no current-page indicator (`aria-current`). Needs verification in `Layout/MainLayout.razor`.
 - **A-04 (medium)**: The price-change tables hide the 30-day, day high, day low and volume columns below the
@@ -77,8 +65,6 @@ Findings by severity: **high 3, medium 22, low 20** (45 in total).
   footer (the data exists in `LastUpdatedUtc`).
 - **F-03 (medium)**: No watchlist or favourites, although the table is the main view. Suggestion: local storage
   favourites that pin rows to the top.
-- **F-04 (medium)**: The simulator cannot be shared. Its parameters are not in the URL, so a result cannot be
-  bookmarked or linked. Suggestion: query-string state for the coin, strategy, fee and parameters.
 - **F-05 (low)**: No export. Suggestion: CSV download of the price history and of the simulated trades.
 - **F-06 (low)**: No comparison view: a coin against buy and hold, or two strategies side by side.
 - **F-07 (medium)**: The simulator reports a final value, but no drawdown, number of trades, or win rate.
@@ -113,9 +99,6 @@ Findings by severity: **high 3, medium 22, low 20** (45 in total).
 - **D-02 (medium)**: The updater downloads from Yahoo Finance, which has no stated licence for this use. The
   disclaimer and the third-party notices do not mention the data source's terms. Needs verification and a
   legal review before adding more data.
-- **D-03 (medium)**: The trigger levels assume a daily candle close and the next day's open. A user who checks
-  the page at another time of day may misread the trigger. The text explains this, but the table does not show
-  the timing. Suggestion: show "as of the close of <date>" next to the trigger.
 - **D-04 (low)**: There is no handling of missing days in the history (weekends are a problem for some
   markets, not for crypto). Needs verification that the updater keeps a continuous daily series.
 
@@ -174,8 +157,6 @@ Findings by severity: **high 3, medium 22, low 20** (45 in total).
 3. **F-01**: derive the coin list from one source (high).
 4. **T-02**: confirm the missing `styles.css` 404 and fix it if it is on `main` too.
 5. **P-03**: re-test runtime async on the client before enabling it there.
-6. **U-01** and **D-03**: explain triggers where the numbers are shown, with the as-of date.
-7. **A-02**: do not rely on colour alone for changes and triggers.
-8. **F-02**: show the last candle date per coin.
-9. **S-03**: decide on consent for the analytics tag.
-10. **A-04**: give small screens access to the hidden columns.
+6. **F-02**: show the last candle date per coin.
+7. **S-03**: decide on consent for the analytics tag.
+8. **A-04**: give small screens access to the hidden columns.

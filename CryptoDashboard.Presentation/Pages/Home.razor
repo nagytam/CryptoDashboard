@@ -58,6 +58,10 @@ else
         </div>
     </div>
 
+    <p class="small text-muted mb-2">
+        Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored optimal parameters.
+        Each shows its percentage from the latest close and the strategy name.
+    </p>
     <div class="table-card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -96,10 +100,11 @@ else
                             <td class="text-end">
                                 @if (_nextSignals[coin.Symbol].Buy is { } level)
                                 {
-                                    <div class="fw-semibold text-success">$@PriceFormatting.Price(level.TriggerClose)</div>
+                                    <div class="fw-semibold text-success"><span class="visually-hidden">Buy trigger: </span>$@PriceFormatting.Price(level.TriggerClose)</div>
                                     <div class="cell-note" title="Close of tomorrow's candle that would trigger the signal">
                                         @PriceFormatting.Percent(level.PercentFromCurrent) · @level.StrategyName
                                     </div>
+                                    <div class="cell-note">Based on the @PriceFormatting.Date(latest.Date) close</div>
                                 }
                                 else
                                 {
@@ -109,10 +114,11 @@ else
                             <td class="text-end">
                                 @if (_nextSignals[coin.Symbol].Sell is { } sellLevel)
                                 {
-                                    <div class="fw-semibold text-danger">$@PriceFormatting.Price(sellLevel.TriggerClose)</div>
+                                    <div class="fw-semibold text-danger"><span class="visually-hidden">Sell trigger: </span>$@PriceFormatting.Price(sellLevel.TriggerClose)</div>
                                     <div class="cell-note" title="Close of tomorrow's candle that would trigger the signal">
                                         @PriceFormatting.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
                                     </div>
+                                    <div class="cell-note">Based on the @PriceFormatting.Date(latest.Date) close</div>
                                 }
                                 else
                                 {

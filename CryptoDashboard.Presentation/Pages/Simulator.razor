@@ -1,5 +1,6 @@
 @page "/simulator"
 
+@using System.Globalization
 @using CryptoDashboard.Services
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
@@ -7,6 +8,7 @@
 @using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Domain.Simulation
 @inject IPriceHistory PriceHistory
+@inject NavigationManager Navigation
 
 <PageTitle>Trade simulator · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -436,6 +438,7 @@ else
     private string _strategyName = "";
     private string? _error;
     private int _runId;
+    private bool _linkReady;
 
     private bool _optimizing;
     private double _progress;
@@ -450,11 +453,106 @@ else
             _symbol = _coins[0].Symbol;
         }
 
-        ApplyOptimalDefaults();
+        ApplyLink();
 
         if (_coins.Count > 0)
         {
             Run();
+        }
+
+        _linkReady = true;
+    }
+
+    /// <summary>Starts from the optimal values of the coin, then applies any settings the address bar carries.</summary>
+    private void ApplyLink()
+    {
+        var query = SimulatorLink.ParseQuery(new Uri(Navigation.Uri).Query);
+
+        if (query.TryGetValue("coin", out var coin) && _coins.Any(c => c.Symbol == coin))
+        {
+            _symbol = coin;
+        }
+
+        ApplyOptimalDefaults();
+
+        if (query.TryGetValue("strategy", out var strategy))
+        {
+            _strategy = strategy switch
+            {
+                "sma" => StrategyKind.SmaCrossover,
+                "rsi" => StrategyKind.RsiMeanReversion,
+                "buyhold" => StrategyKind.BuyAndHold,
+                _ => _strategy,
+            };
+        }
+
+        if (query.TryGetValue("range", out var label) && Ranges.FirstOrDefault(r => r.Label == label) is { } range)
+        {
+            _range = range;
+        }
+
+        if (SimulatorLink.Decimal(query, "investment") is { } investment && investment > 0)
+        {
+            _investment = investment;
+        }
+
+        if (SimulatorLink.Decimal(query, "fee") is { } fee && fee >= 0 && fee < 100)
+        {
+            _feePercent = fee;
+        }
+
+        if (SimulatorLink.Int(query, "fast") is { } fast && fast >= 1)
+        {
+            _fastPeriod = fast;
+        }
+
+        if (SimulatorLink.Int(query, "slow") is { } slow && slow >= 2)
+        {
+            _slowPeriod = slow;
+        }
+
+        if (SimulatorLink.Int(query, "rsi") is { } rsi && rsi >= 2)
+        {
+            _rsiPeriod = rsi;
+        }
+
+        if (SimulatorLink.Decimal(query, "oversold") is { } oversold && oversold >= 1 && oversold <= 99)
+        {
+            _oversold = oversold;
+        }
+
+        if (SimulatorLink.Decimal(query, "overbought") is { } overbought && overbought >= 1 && overbought <= 99)
+        {
+            _overbought = overbought;
+        }
+    }
+
+    /// <summary>Writes the settings of the last run into the address bar, so the page can be bookmarked or shared.</summary>
+    private void SyncUrl()
+    {
+        var query = SimulatorLink.BuildQuery(
+        [
+            new("coin", _symbol),
+            new("strategy", _strategy switch
+            {
+                StrategyKind.SmaCrossover => "sma",
+                StrategyKind.RsiMeanReversion => "rsi",
+                _ => "buyhold",
+            }),
+            new("range", _range.Label),
+            new("investment", SimulatorLink.Format(_investment)),
+            new("fee", SimulatorLink.Format(_feePercent)),
+            new("fast", _fastPeriod.ToString(CultureInfo.InvariantCulture)),
+            new("slow", _slowPeriod.ToString(CultureInfo.InvariantCulture)),
+            new("rsi", _rsiPeriod.ToString(CultureInfo.InvariantCulture)),
+            new("oversold", SimulatorLink.Format(_oversold)),
+            new("overbought", SimulatorLink.Format(_overbought)),
+        ]);
+
+        var target = new Uri(Navigation.Uri).GetLeftPart(UriPartial.Path) + query;
+        if (target != Navigation.Uri)
+        {
+            Navigation.NavigateTo(target, replace: true);
         }
     }
 
@@ -529,6 +627,10 @@ else
             _benchmark = _runs[StrategyKind.BuyAndHold].Result;
             _result = _runs[_strategy].Result;
             _strategyName = _runs[_strategy].Name;
+            if (_linkReady)
+            {
+                SyncUrl();
+            }
         }
         catch (ArgumentException ex)
         {
