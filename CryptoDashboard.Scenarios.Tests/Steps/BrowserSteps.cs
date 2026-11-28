@@ -9,7 +9,6 @@ namespace CryptoDashboard.Scenarios.Tests.Steps;
 public sealed class BrowserSteps(ScenarioContext scenario)
 {
     // The client renders after WebAssembly starts, so assertions wait this long before failing.
-    private const float RenderTimeout = 60_000;
 
     private BrowserSession Browser => scenario.Get<BrowserSession>();
 
@@ -51,34 +50,34 @@ public sealed class BrowserSteps(ScenarioContext scenario)
     public async Task ThenISeeThePageHeading(string heading)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Heading, new() { Name = heading, Level = 1, Exact = true }))
-            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
     }
 
     [Then("I see the section {string}")]
     public async Task ThenISeeTheSection(string heading)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Heading, new() { Name = heading, Level = 2, Exact = true }))
-            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
     }
 
     [Then("I see the column header {string}")]
     public async Task ThenISeeTheColumnHeader(string header)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Columnheader, new() { Name = header, Exact = true }))
-            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
     }
 
     [Then("I see the link {string}")]
     public async Task ThenISeeTheLink(string name)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }).First)
-            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
     }
 
     [Then("I see the text {string}")]
     public async Task ThenISeeTheText(string text)
     {
         await Assertions.Expect(Page.GetByText(text).First)
-            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
     }
 }

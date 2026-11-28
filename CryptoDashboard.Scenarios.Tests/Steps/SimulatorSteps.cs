@@ -9,7 +9,6 @@ namespace CryptoDashboard.Scenarios.Tests.Steps;
 public sealed class SimulatorSteps(ScenarioContext scenario)
 {
     // The client renders after WebAssembly starts, so assertions wait this long before failing.
-    private const float RenderTimeout = 60_000;
 
     private IPage Page => scenario.Get<BrowserSession>().Page;
 
@@ -24,19 +23,19 @@ public sealed class SimulatorSteps(ScenarioContext scenario)
     [Then("the box {string} is checked")]
     public async Task ThenTheBoxIsChecked(string label)
     {
-        await Assertions.Expect(Box(label)).ToBeCheckedAsync(new() { Timeout = RenderTimeout });
+        await Assertions.Expect(Box(label)).ToBeCheckedAsync(new() { Timeout = Timeouts.Render });
     }
 
     [Then("the box {string} is not checked")]
     public async Task ThenTheBoxIsNotChecked(string label)
     {
-        await Assertions.Expect(Box(label)).Not.ToBeCheckedAsync(new() { Timeout = RenderTimeout });
+        await Assertions.Expect(Box(label)).Not.ToBeCheckedAsync(new() { Timeout = Timeouts.Render });
     }
 
     private async Task SetBoxAsync(string label, bool check)
     {
         var box = Box(label);
-        await Assertions.Expect(box).ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+        await Assertions.Expect(box).ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
 
         // Without a Syncfusion license key the trial dialog covers the page, so the box is clicked in the DOM.
         await box.EvaluateAsync("input => input.click()");
