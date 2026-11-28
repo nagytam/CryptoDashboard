@@ -1,0 +1,83 @@
+@page "/"
+@using System.Globalization
+@using CryptoDashboard.Models
+@using CryptoDashboard.Services
+@inject PriceHistoryService PriceHistory
+
+<PageTitle>CryptoDashboard</PageTitle>
+
+<h1 class="mb-1">Crypto prices</h1>
+<p class="text-muted">
+    Daily prices in USD (Binance). Data as of @_asOf.
+</p>
+
+@if (_coins.Count == 0)
+{
+    <div class="alert alert-warning">No price history has been embedded in this build.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Coin</th>
+                    <th class="text-end">Price</th>
+                    <th class="text-end">24h</th>
+                    <th class="text-end">7d</th>
+                    <th class="text-end">30d</th>
+                    <th class="text-end">Day high</th>
+                    <th class="text-end">Day low</th>
+                    <th class="text-end">Volume (USDT)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var coin in _coins)
+                {
+                    var latest = coin.Latest!;
+                    <tr>
+                        <td>
+                            <strong>@coin.Name</strong>
+                            <span class="text-muted ms-1">@CoinSymbol(coin.Symbol)</span>
+                        </td>
+                        <td class="text-end">$@FormatPrice(latest.Close)</td>
+                        <td class="text-end @ChangeClass(coin.ChangePercent(1))">@ChangeText(coin.ChangePercent(1))</td>
+                        <td class="text-end @ChangeClass(coin.ChangePercent(7))">@ChangeText(coin.ChangePercent(7))</td>
+                        <td class="text-end @ChangeClass(coin.ChangePercent(30))">@ChangeText(coin.ChangePercent(30))</td>
+                        <td class="text-end">$@FormatPrice(latest.High)</td>
+                        <td class="text-end">$@FormatPrice(latest.Low)</td>
+                        <td class="text-end">@latest.Volume.ToString("N0", CultureInfo.InvariantCulture)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<CoinHistory> _coins = [];
+    private string _asOf = "";
+
+    protected override void OnInitialized()
+    {
+        _coins = PriceHistory.Coins.Where(c => c.Latest is not null).ToList();
+
+        var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
+        _asOf = newest == default ? "n/a" : newest.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+    }
+
+    private static string CoinSymbol(string pair) => pair.Replace("USDT", "");
+
+    private static string FormatPrice(decimal value) =>
+        value >= 1
+            ? value.ToString("#,##0.00", CultureInfo.InvariantCulture)
+            : value.ToString("0.00000000", CultureInfo.InvariantCulture);
+
+    private static string ChangeClass(decimal? percent) =>
+        percent is null ? "text-muted" : percent >= 0 ? "text-success" : "text-danger";
+
+    private static string ChangeText(decimal? percent) =>
+        percent is null
+            ? "n/a"
+            : (percent >= 0 ? "+" : "") + percent.Value.ToString("0.00", CultureInfo.InvariantCulture) + "%";
+}

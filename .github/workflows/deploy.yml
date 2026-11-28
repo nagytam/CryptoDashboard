@@ -1,0 +1,53 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Publish CryptoDashboard
+        run: dotnet publish CryptoDashboard/CryptoDashboard.csproj -c Release -o dist --nologo
+
+      # Pages serves the site from /CryptoDashboard/, so the base href must match the repository name.
+      - name: Set base href to /CryptoDashboard/
+        run: sed -i 's|<base href="/" />|<base href="/CryptoDashboard/" />|g' dist/wwwroot/index.html
+
+      # Lets client-side routing survive a page refresh on GitHub Pages.
+      - name: Copy index.html to 404.html
+        run: cp dist/wwwroot/index.html dist/wwwroot/404.html
+
+      # Stops Jekyll from ignoring files that start with an underscore.
+      - name: Add .nojekyll file
+        run: touch dist/wwwroot/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/wwwroot
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
