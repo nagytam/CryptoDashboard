@@ -1,0 +1,112 @@
+THIRD-PARTY NOTICES
+===================
+
+CryptoDashboard (Copyright (c) 2026 Tamas Nagy) is released under the MIT License
+(see LICENSE). It is built from and distributed together with the third-party
+components listed below. Each component remains under its own license and
+copyright, as stated here. The published site contains these notices in
+legal/THIRD-PARTY-NOTICES.txt and the MIT license in legal/LICENSE.txt.
+
+
+1. ASP.NET Core / Blazor WebAssembly runtime
+--------------------------------------------
+Packages:  Microsoft.AspNetCore.Components.WebAssembly 11.0.0 and its
+           framework dependencies (Microsoft.AspNetCore.Components*,
+           Microsoft.AspNetCore.Authorization, Microsoft.AspNetCore.Metadata,
+           Microsoft.Extensions.* (client subset), Microsoft.JSInterop*)
+License:   MIT
+Copyright: (c) .NET Foundation and Contributors
+Source:    https://github.com/dotnet/aspnetcore
+Notice:    Blazor also ships the third-party notices of its own dependencies
+           (Mono, AngleSharp, SimpleJson, fast-text-encoding, Bootstrap Icons).
+           Those files are included in the NuGet packages as
+           THIRD-PARTY-NOTICES.txt.
+
+2. Bootstrap
+------------
+Version:   5.3.3 (dist/css/bootstrap.min.css)
+License:   MIT
+Copyright: (c) 2011-2024 Twitter, Inc.; (c) 2011-2024 The Bootstrap Authors
+Source:    https://github.com/twbs/bootstrap
+Location:  wwwroot/lib/bootstrap/
+
+3. Syncfusion Essential Studio for Blazor
+-----------------------------------------
+Packages:  Syncfusion.Blazor.Charts, Syncfusion.Blazor.Themes,
+           Syncfusion.Blazor.Core, Syncfusion.Blazor.DataVizCommon,
+           Syncfusion.Blazor.Data, Syncfusion.Licensing,
+           Syncfusion.Telemetry, Syncfusion.ExcelExport.Net.Core,
+           Syncfusion.PdfExport.Net.Core  (all 35.2.13)
+License:   Syncfusion Software License Agreement (Essential Studio)
+Copyright: (c) Syncfusion, Inc.
+Source:    https://www.syncfusion.com/blazor-components/
+Agreement: https://www.syncfusion.com/nuget/license
+
+   The Syncfusion packages are not covered by the MIT License of this
+   repository. They are subject to the Syncfusion Software License Agreement,
+   which governs any use, copying or distribution of them, including the
+   compiled JavaScript and CSS files in the published site. The license key is
+   supplied by the operator of the deployment and is not part of this
+   repository.
+
+   The license text distributed with the packages (LICENSE.txt) reads:
+
+   ----------------------------------------------------------------------
+   This software is covered by the Software License Agreement (the
+   "Agreement") (https://www.syncfusion.com/nuget/license). Any use in any
+   form, regardless of where it was obtained is governed by the Agreement.
+   The Agreement is a legal agreement between you ("You", "Your", or
+   "Customer") and Syncfusion, Inc., a Delaware corporation with its
+   principal place of business located at 2501 Aerial Center Parkway, Suite
+   200, Morrisville, NC 27560 ("Syncfusion"). By accessing, downloading,
+   viewing, possessing, or otherwise using any part of Syncfusion's Essential
+   Studio product, you are agreeing to be bound by the terms and conditions
+   and agree to register with Syncfusion. If you do not agree to be bound by
+   the terms and conditions of the Agreement, you cannot access, register,
+   use, or view any part of Syncfusion's Essential Studio product or lines of
+   code.
+
+   This license is for Essential Studio Enterprise Edition.
+
+   TO READ THE COMPLETE LICENSE AGREEMENT:
+   https://www.syncfusion.com/nuget/license
+
+   IF AFTER READING THIS AGREEMENT YOU HAVE ANY QUESTIONS ABOUT THIS
+   AGREEMENT, PLEASE CONTACT SYNCFUSION PRIOR TO USING THE SOFTWARE PRODUCT
+   VIA EMAIL AT LEGALQUESTIONS@SYNCFUSION.COM
+   ----------------------------------------------------------------------
+
+
+4. Price data (not software)
+----------------------------
+The price history files in CryptoDashboard/Data/ and on the published site are
+derived from daily candles provided by Yahoo Finance
+(https://finance.yahoo.com/). The data is not licensed under the MIT License.
+Yahoo Finance's terms of use apply to that data. See the disclaimer page of the
+site for details.
+
+
+================================================================================
+MIT LICENSE TEXT
+================================================================================
+
+The following MIT license text applies to the components in sections 1 and 2.
+Each copyright holder is named in the section for its component.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
