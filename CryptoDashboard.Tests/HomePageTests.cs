@@ -1,3 +1,4 @@
+using CryptoDashboard.Services;
 using Microsoft.Playwright;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -47,23 +48,23 @@ public class HomePageTests
         await page.GotoAsync(_server.ServerAddress.ToString());
 
         // The client renders after WebAssembly starts, so allow time for it.
-        await Assertions.Expect(page.GetByRole(AriaRole.Heading, new() { Name = "Crypto prices" }))
+        await Assertions.Expect(page.GetByTestId(TestIds.HomeHeading))
             .ToBeVisibleAsync(new() { Timeout = 60_000 });
-        await Assertions.Expect(page.GetByRole(AriaRole.Link, new() { Name = "Chart" }).First)
+        await Assertions.Expect(page.GetByTestId(TestIds.CoinChartLink).First)
             .ToBeVisibleAsync();
     }
 
     // Every page resolves its services when it renders, so this catches a broken dependency wiring on each route.
     [TestMethod]
-    [DataRow("simulator", "Trade simulator")]
-    [DataRow("coin/BTCUSDT", "Bitcoin")]
-    [DataRow("gemini-nano", "Gemini Nano status")]
-    public async Task OtherPages_RenderTheirHeading(string route, string heading)
+    [DataRow("simulator", TestIds.SimulatorHeading)]
+    [DataRow("coin/BTCUSDT", TestIds.CoinHeading)]
+    [DataRow("gemini-nano", TestIds.GeminiNanoHeading)]
+    public async Task OtherPages_RenderTheirHeading(string route, string headingTestId)
     {
         var page = await _browser!.NewPageAsync();
         await page.GotoAsync(new Uri(_server.ServerAddress, route).ToString());
 
-        await Assertions.Expect(page.GetByRole(AriaRole.Heading, new() { Name = heading }).First)
+        await Assertions.Expect(page.GetByTestId(headingTestId))
             .ToBeVisibleAsync(new() { Timeout = 60_000 });
     }
 }

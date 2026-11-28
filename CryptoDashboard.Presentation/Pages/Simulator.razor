@@ -10,12 +10,15 @@
 
 <PageTitle>Trade simulator · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
-<h1 class="mb-1">Trade simulator</h1>
-<p class="text-muted">
+<header class="page-header">
+    <span class="eyebrow">Backtesting</span>
+    <h1 data-testid="@TestIds.SimulatorHeading">Trade simulator</h1>
+    <p class="page-lead">
     Backtest a simple strategy on the daily prices. The portfolio starts with the initial buy, then the strategy
     sells all or buys all at the next day's opening price, and every trade pays the fee.
     This is a historical simulation only and not financial advice.
-</p>
+    </p>
+</header>
 
 @if (_coins.Count == 0)
 {
@@ -23,11 +26,11 @@
 }
 else
 {
-    <div class="card mb-3">
-        <div class="card-body">
+    <div class="card control-panel mb-4">
+        <div>
             <div class="row g-3">
                 <div class="col-md-6 col-lg-3">
-                    <label class="form-label small text-muted" for="sim-coin">Coin</label>
+                    <label class="form-label" for="sim-coin">Coin</label>
                     <select id="sim-coin" class="form-select" @bind="_symbol" @bind:after="ApplyOptimalDefaults">
                         @foreach (var coin in _coins)
                         {
@@ -36,7 +39,7 @@ else
                     </select>
                 </div>
                 <div class="col-md-6 col-lg-3">
-                    <label class="form-label small text-muted" for="sim-strategy">Strategy</label>
+                    <label class="form-label" for="sim-strategy">Strategy</label>
                     <select id="sim-strategy" class="form-select" @bind="_strategy">
                         <option value="@StrategyKind.BuyAndHold">Buy and hold</option>
                         <option value="@StrategyKind.SmaCrossover">SMA crossover (trend following)</option>
@@ -44,11 +47,11 @@ else
                     </select>
                 </div>
                 <div class="col-6 col-lg-3">
-                    <label class="form-label small text-muted" for="sim-investment">Initial buy (USD)</label>
+                    <label class="form-label" for="sim-investment">Initial buy (USD)</label>
                     <input id="sim-investment" type="number" min="1" step="any" class="form-control" @bind="_investment" />
                 </div>
                 <div class="col-6 col-lg-3">
-                    <label class="form-label small text-muted" for="sim-fee">Fee per trade (%)</label>
+                    <label class="form-label" for="sim-fee">Fee per trade (%)</label>
                     <input id="sim-fee" type="number" min="0" max="99" step="0.01" class="form-control" @bind="_feePercent" />
                 </div>
             </div>
@@ -57,11 +60,11 @@ else
             {
                 <div class="row g-3 mt-0">
                     <div class="col-6 col-lg-3">
-                        <label class="form-label small text-muted" for="sim-fast">Fast average (days)</label>
+                        <label class="form-label" for="sim-fast">Fast average (days)</label>
                         <input id="sim-fast" type="number" min="1" step="1" class="form-control" @bind="_fastPeriod" />
                     </div>
                     <div class="col-6 col-lg-3">
-                        <label class="form-label small text-muted" for="sim-slow">Slow average (days)</label>
+                        <label class="form-label" for="sim-slow">Slow average (days)</label>
                         <input id="sim-slow" type="number" min="2" step="1" class="form-control" @bind="_slowPeriod" />
                     </div>
                 </div>
@@ -70,15 +73,15 @@ else
             {
                 <div class="row g-3 mt-0">
                     <div class="col-6 col-lg-3">
-                        <label class="form-label small text-muted" for="sim-rsi-period">RSI period (days)</label>
+                        <label class="form-label" for="sim-rsi-period">RSI period (days)</label>
                         <input id="sim-rsi-period" type="number" min="2" step="1" class="form-control" @bind="_rsiPeriod" />
                     </div>
                     <div class="col-6 col-lg-3">
-                        <label class="form-label small text-muted" for="sim-oversold">Buy below RSI</label>
+                        <label class="form-label" for="sim-oversold">Buy below RSI</label>
                         <input id="sim-oversold" type="number" min="1" max="99" step="1" class="form-control" @bind="_oversold" />
                     </div>
                     <div class="col-6 col-lg-3">
-                        <label class="form-label small text-muted" for="sim-overbought">Sell above RSI</label>
+                        <label class="form-label" for="sim-overbought">Sell above RSI</label>
                         <input id="sim-overbought" type="number" min="1" max="99" step="1" class="form-control" @bind="_overbought" />
                     </div>
                 </div>
@@ -174,34 +177,34 @@ else
 
         <div class="row g-3 mb-3">
             <div class="col-6 col-lg-3">
-                <div class="card h-100"><div class="card-body">
-                    <div class="text-muted small">Final value</div>
-                    <div class="fs-4 fw-semibold">$@PriceFormatting.Price(result.FinalValue)</div>
+                <div class="card stat is-accent">
+                    <div class="stat-label">Final value</div>
+                    <div class="stat-value">$@PriceFormatting.Price(result.FinalValue)</div>
                     <div class="small text-muted">from $@PriceFormatting.Price(result.InitialInvestment)</div>
-                </div></div>
+                </div>
             </div>
             <div class="col-6 col-lg-3">
-                <div class="card h-100"><div class="card-body">
-                    <div class="text-muted small">Total return</div>
-                    <div class="fs-4 fw-semibold @PriceStyle.ChangeClass(result.ReturnPercent)">@PriceFormatting.Percent(result.ReturnPercent)</div>
+                <div class="card stat is-accent">
+                    <div class="stat-label">Total return</div>
+                    <div class="stat-value @PriceStyle.ChangeClass(result.ReturnPercent)">@PriceFormatting.Percent(result.ReturnPercent)</div>
                     <div class="small text-muted">Buy and hold: @PriceFormatting.Percent(benchmark.ReturnPercent)</div>
-                </div></div>
+                </div>
             </div>
             <div class="col-6 col-lg-3">
-                <div class="card h-100"><div class="card-body">
-                    <div class="text-muted small">Versus buy and hold</div>
-                    <div class="fs-4 fw-semibold @PriceStyle.ChangeClass(result.FinalValue - benchmark.FinalValue)">
+                <div class="card stat is-accent">
+                    <div class="stat-label">Versus buy and hold</div>
+                    <div class="stat-value @PriceStyle.ChangeClass(result.FinalValue - benchmark.FinalValue)">
                         @((result.FinalValue >= benchmark.FinalValue ? "+" : "-"))$@PriceFormatting.Price(Math.Abs(result.FinalValue - benchmark.FinalValue))
                     </div>
                     <div class="small text-muted">Buy and hold final value: $@PriceFormatting.Price(benchmark.FinalValue)</div>
-                </div></div>
+                </div>
             </div>
             <div class="col-6 col-lg-3">
-                <div class="card h-100"><div class="card-body">
-                    <div class="text-muted small">Max drawdown</div>
-                    <div class="fs-4 fw-semibold">@PriceFormatting.Percent(result.MaxDrawdownPercent)</div>
-                    <div class="small text-muted">@result.Trades.Count trades · @_strategyName</div>
-                </div></div>
+                <div class="card stat is-accent">
+                    <div class="stat-label">Max drawdown</div>
+                    <div class="stat-value">@PriceFormatting.Percent(result.MaxDrawdownPercent)</div>
+                    <div class="stat-sub">@result.Trades.Count trades · @_strategyName</div>
+                </div>
             </div>
         </div>
 
@@ -222,12 +225,14 @@ else
                                      Type="ChartSeriesType.Line"
                                      Name="@_strategyName"
                                      XName="Date"
-                                     YName="Value" />
+                                     YName="Value"
+                                     Fill="#1565d8" />
                         <ChartSeries DataSource="@_benchmarkChart"
                                      Type="ChartSeriesType.Line"
                                      Name="Buy and hold"
                                      XName="Date"
-                                     YName="Value" />
+                                     YName="Value"
+                                     Fill="#111111" />
                     </ChartSeriesCollection>
                 </SfChart>
             </div>
@@ -271,10 +276,6 @@ else
     }
 }
 
-<footer class="mt-4 small text-muted">
-    &copy; 2026 Tamas Nagy · MIT License ·
-    <a href="disclaimer">Disclaimer and third-party licenses</a>
-</footer>
 
 @code {
     private enum StrategyKind
