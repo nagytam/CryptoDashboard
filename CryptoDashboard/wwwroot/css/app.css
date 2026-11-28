@@ -57,10 +57,24 @@
 
 /* ---------- Base ---------- */
 
+:root {
+    color-scheme: light;
+}
+
 html, body {
     font-family: var(--bs-body-font-family);
     color: var(--cd-text);
     background: var(--cd-page);
+}
+
+::selection {
+    background: var(--cd-blue-tint);
+    color: var(--cd-ink);
+}
+
+/* Anchored headings and focused sections should not hide under the sticky header. */
+[id] {
+    scroll-margin-top: 5rem;
 }
 
 body {
@@ -156,6 +170,23 @@ code {
 
 .brand:focus-visible {
     outline-color: var(--cd-blue-on-dark);
+}
+
+.brand-name {
+    white-space: nowrap;
+}
+
+/* The build version, shown next to the name so every page identifies the release being used. */
+.brand-version {
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    padding: 0.2em 0.55em;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
 }
 
 .brand-mark {
@@ -348,6 +379,18 @@ code {
 
 .stat.is-accent {
     border-top-color: var(--cd-blue);
+}
+
+/* Tiles that a pointer can hover lift slightly, which signals they are part of an interactive dashboard. */
+@media (hover: hover) {
+    .stat {
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stat:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 14px rgba(17, 17, 17, 0.08);
+    }
 }
 
 .stat-label {
@@ -670,6 +713,15 @@ code {
     white-space: nowrap;
 }
 
+.strategy-swatch {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
 .tag-buy,
 .tag-sell {
     display: inline-block;
@@ -919,6 +971,10 @@ footer .small {
         overflow-x: auto;
         flex-wrap: nowrap;
         scrollbar-width: none;
+        /* Fade the right edge so it is clear that the menu scrolls sideways. */
+        padding-right: 1.5rem;
+        mask-image: linear-gradient(to right, #000 80%, transparent);
+        -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
     }
 
     .site-nav::-webkit-scrollbar {
@@ -928,6 +984,20 @@ footer .small {
     .site-nav-link {
         white-space: nowrap;
         padding: 0.45rem 0.7rem;
+        min-height: 2.75rem;
+    }
+
+    .btn {
+        min-height: 2.75rem;
+    }
+
+    .btn-sm {
+        min-height: 2.4rem;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 2.75rem;
     }
 
     .site-main {
@@ -959,6 +1029,11 @@ footer .small {
     *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .stat:hover {
+        transform: none;
     }
 }
 

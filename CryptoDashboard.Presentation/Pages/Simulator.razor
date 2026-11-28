@@ -209,6 +209,68 @@ else
         </div>
 
         <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                    <h2 class="h6 mb-0">Compare strategies</h2>
+                    <span class="small text-muted">Same coin, period, fee and initial buy. Plot each strategy and show its buy and sell signals independently.</span>
+                </div>
+                <div class="table-responsive mt-2">
+                    <table class="table table-sm align-middle mb-0" data-testid="@TestIds.CompareTable">
+                        <caption class="visually-hidden">Strategies compared over the selected period</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Strategy</th>
+                                <th scope="col" class="text-center">On chart</th>
+                                <th scope="col" class="text-center">Buy and sell signals</th>
+                                <th scope="col" class="text-end">Final value</th>
+                                <th scope="col" class="text-end">Return</th>
+                                <th scope="col" class="text-end">Trades</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var run in _runs.Values)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <span class="strategy-swatch" style="background: @run.Color" aria-hidden="true"></span>@run.Name
+                                    </td>
+                                    <td class="text-center">
+                                        @if (run.Kind == StrategyKind.BuyAndHold)
+                                        {
+                                            <span class="small text-muted">Benchmark</span>
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" checked="@IsPlotted(run.Kind)"
+                                                   aria-label="@($"Plot {ShortName(run.Kind)} on the chart")"
+                                                   @onchange="e => SetPlotted(run.Kind, e.Value is true)" />
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        @if (run.Kind == StrategyKind.BuyAndHold)
+                                        {
+                                            <span class="small text-muted">n/a</span>
+                                        }
+                                        else
+                                        {
+                                            <input class="form-check-input" type="checkbox" checked="@_showSignals.GetValueOrDefault(run.Kind)"
+                                                   aria-label="@($"Show {ShortName(run.Kind)} buy and sell signals")"
+                                                   @onchange="e => SetSignals(run.Kind, e.Value is true)" />
+                                        }
+                                    </td>
+                                    <td class="text-end">$@PriceFormatting.Price(run.Result.FinalValue)</td>
+                                    <td class="text-end fw-semibold @PriceStyle.ChangeClass(run.Result.ReturnPercent)">@PriceFormatting.Percent(run.Result.ReturnPercent)</td>
+                                    <td class="text-end">@run.Result.Trades.Count</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="small text-muted mt-2">Green triangles mark buys and red triangles mark sells. Each strategy's signals are shown or hidden separately.</div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
             <div class="card-body p-2">
                 <SfChart @key="_runId"
                          Height="420px"
@@ -221,18 +283,37 @@ else
                     <ChartTooltipSettings Enable="true" />
                     <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
                     <ChartSeriesCollection>
-                        <ChartSeries DataSource="@_strategyChart"
-                                     Type="ChartSeriesType.Line"
-                                     Name="@_strategyName"
-                                     XName="Date"
-                                     YName="Value"
-                                     Fill="#1565d8" />
-                        <ChartSeries DataSource="@_benchmarkChart"
-                                     Type="ChartSeriesType.Line"
-                                     Name="Buy and hold"
-                                     XName="Date"
-                                     YName="Value"
-                                     Fill="#111111" />
+                        @foreach (var run in _runs.Values)
+                        {
+                            <ChartSeries DataSource="@run.Equity"
+                                         Type="ChartSeriesType.Line"
+                                         Name="@run.Name"
+                                         XName="Date"
+                                         YName="Value"
+                                         Fill="@run.Color"
+                                         Visible="@IsPlotted(run.Kind)" />
+                            @if (run.Kind != StrategyKind.BuyAndHold)
+                            {
+                                <ChartSeries DataSource="@run.Buys"
+                                             Type="ChartSeriesType.Scatter"
+                                             Name="@($"{run.Name}: buys")"
+                                             XName="Date"
+                                             YName="Value"
+                                             Fill="#1d7a35"
+                                             Visible="@IsSignalShown(run.Kind)">
+                                    <ChartMarker Visible="true" Shape="ChartShape.Triangle" Width="10" Height="10" />
+                                </ChartSeries>
+                                <ChartSeries DataSource="@run.Sells"
+                                             Type="ChartSeriesType.Scatter"
+                                             Name="@($"{run.Name}: sells")"
+                                             XName="Date"
+                                             YName="Value"
+                                             Fill="#c62828"
+                                             Visible="@IsSignalShown(run.Kind)">
+                                    <ChartMarker Visible="true" Shape="ChartShape.InvertedTriangle" Width="10" Height="10" />
+                                </ChartSeries>
+                            }
+                        }
                     </ChartSeriesCollection>
                 </SfChart>
             </div>
@@ -313,10 +394,45 @@ else
 
     private sealed record OptimizationRow(string Parameters, decimal FinalValue, decimal ReturnPercent, int TradeCount);
 
+    /// <summary>One strategy run over the selected period, with the points the chart plots for it.</summary>
+    private sealed record StrategyRun(StrategyKind Kind, string Name, string Color, SimulationResult Result)
+    {
+        public IReadOnlyList<ChartPoint> Equity { get; } = Result.Equity.Select(ChartPoint.From).ToList();
+        public IReadOnlyList<ChartPoint> Buys { get; } = Signals(Result, TradeSide.Buy);
+        public IReadOnlyList<ChartPoint> Sells { get; } = Signals(Result, TradeSide.Sell);
+
+        // A signal is drawn on the portfolio line at the value the portfolio had right after the trade.
+        private static List<ChartPoint> Signals(SimulationResult result, TradeSide side) =>
+            result.Trades.Where(t => t.Side == side)
+                .Select(t => new ChartPoint(t.Date.ToDateTime(TimeOnly.MinValue), (double)t.PortfolioValue))
+                .ToList();
+    }
+
+    /// <summary>The strategies of the comparison, in table order. Buy and hold is always the benchmark line.</summary>
+    private static readonly StrategyKind[] CompareOrder =
+    [
+        StrategyKind.SmaCrossover,
+        StrategyKind.RsiMeanReversion,
+        StrategyKind.BuyAndHold,
+    ];
+
+    private static readonly Dictionary<StrategyKind, string> StrategyColors = new()
+    {
+        [StrategyKind.SmaCrossover] = "#1565d8",
+        [StrategyKind.RsiMeanReversion] = "#0e7c86",
+        [StrategyKind.BuyAndHold] = "#111111",
+    };
+
+    private readonly Dictionary<StrategyKind, StrategyRun> _runs = [];
+    private readonly Dictionary<StrategyKind, bool> _plotted = new()
+    {
+        [StrategyKind.SmaCrossover] = true,
+        [StrategyKind.RsiMeanReversion] = true,
+    };
+    private readonly Dictionary<StrategyKind, bool> _showSignals = [];
+
     private SimulationResult? _result;
     private SimulationResult? _benchmark;
-    private List<ChartPoint> _strategyChart = [];
-    private List<ChartPoint> _benchmarkChart = [];
     private string _strategyName = "";
     private string? _error;
     private int _runId;
@@ -365,14 +481,29 @@ else
 
     private string _strategyLabel => _strategy == StrategyKind.SmaCrossover ? "SMA crossover" : "RSI mean reversion";
 
-    /// <summary>Runs the selected strategy and buy-and-hold over the selected period.</summary>
+    /// <summary>The strategy's name without its parameters, for labels that must not change with the settings.</summary>
+    private static string ShortName(StrategyKind kind) => kind switch
+    {
+        StrategyKind.SmaCrossover => "SMA crossover",
+        StrategyKind.RsiMeanReversion => "RSI mean reversion",
+        _ => "Buy and hold",
+    };
+
+    private bool IsPlotted(StrategyKind kind) => kind == StrategyKind.BuyAndHold || _plotted.GetValueOrDefault(kind);
+
+    private bool IsSignalShown(StrategyKind kind) => IsPlotted(kind) && _showSignals.GetValueOrDefault(kind);
+
+    private void SetPlotted(StrategyKind kind, bool plotted) => _plotted[kind] = plotted;
+
+    private void SetSignals(StrategyKind kind, bool shown) => _showSignals[kind] = shown;
+
+    /// <summary>Runs every strategy of the comparison, and buy-and-hold, over the selected period.</summary>
     private void Run()
     {
         _runId++;
         _result = null;
         _benchmark = null;
-        _strategyChart = [];
-        _benchmarkChart = [];
+        _runs.Clear();
         _error = null;
         _optimizationRows = null;
 
@@ -387,14 +518,17 @@ else
         {
             var from = _range.Days is { } days ? latest.Date.AddDays(-days) : (DateOnly?)null;
             var fee = _feePercent / 100m;
-            var strategy = CreateStrategy();
-
             _coinSymbol = coin.CoinSymbol;
-            _strategyName = strategy.Name;
-            _result = TradeSimulator.Run(coin.Candles, from, _investment, fee, strategy);
-            _benchmark = TradeSimulator.Run(coin.Candles, from, _investment, fee, new BuyAndHoldStrategy());
-            _strategyChart = _result.Equity.Select(ChartPoint.From).ToList();
-            _benchmarkChart = _benchmark.Equity.Select(ChartPoint.From).ToList();
+            foreach (var kind in CompareOrder)
+            {
+                var strategy = CreateStrategy(kind);
+                var result = TradeSimulator.Run(coin.Candles, from, _investment, fee, strategy);
+                _runs[kind] = new StrategyRun(kind, strategy.Name, StrategyColors[kind], result);
+            }
+
+            _benchmark = _runs[StrategyKind.BuyAndHold].Result;
+            _result = _runs[_strategy].Result;
+            _strategyName = _runs[_strategy].Name;
         }
         catch (ArgumentException ex)
         {
@@ -476,7 +610,7 @@ else
         }
     }
 
-    private ITradingStrategy CreateStrategy() => _strategy switch
+    private ITradingStrategy CreateStrategy(StrategyKind kind) => kind switch
     {
         StrategyKind.SmaCrossover => new SmaCrossoverStrategy(_fastPeriod, _slowPeriod),
         StrategyKind.RsiMeanReversion => new RsiMeanReversionStrategy(_rsiPeriod, _oversold, _overbought),
