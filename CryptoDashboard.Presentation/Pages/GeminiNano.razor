@@ -1,11 +1,15 @@
 @page "/gemini-nano"
 @using CryptoDashboard.Application.Assistant
+@using CryptoDashboard.Services
 @inject IGeminiNanoBrowser BrowserModel
 @inject IChatCompletionClient ChatModel
 
 <PageTitle>Gemini Nano status · CryptoDashboard</PageTitle>
 
-<h1 class="mb-3">Gemini Nano status</h1>
+<header class="page-header">
+    <span class="eyebrow">Assistant</span>
+    <h1 data-testid="@TestIds.GeminiNanoHeading">Gemini Nano status</h1>
+</header>
 
 <p>
     The dashboard assistant answers with Gemini Nano, the small language model built into Chrome.
@@ -21,7 +25,7 @@
     </div>
 }
 
-<h2 class="h5 mt-4">Status</h2>
+<h2 class="section-title">Status</h2>
 
 @if (_diagnostics is null)
 {
@@ -106,8 +110,8 @@ else
     <button class="btn btn-sm btn-outline-secondary" @onclick="RefreshAsync">Check again</button>
 </div>
 
-<h2 class="h5 mt-4">How to get Gemini Nano running</h2>
-<ol class="small">
+<h2 class="section-title">How to get Gemini Nano running</h2>
+<ol class="step-list">
     <li>
         <strong>Use desktop Chrome.</strong> The built-in AI is not available in other browsers or on phones.
         Check the version under <code>chrome://version</code> and update it under the Chrome menu, <em>Help, About Google Chrome</em>.

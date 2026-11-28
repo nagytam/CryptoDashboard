@@ -8,71 +8,79 @@
 
 <PageTitle>@_pageTitle · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
-<a href="" class="small text-decoration-none">&larr; All coins</a>
-
 @if (_coin is null || _latest is null)
 {
-    <h1 class="mt-2">Coin not found</h1>
-    <div class="alert alert-warning">No price history is available for "@Symbol".</div>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="">Prices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Not found</span>
+    </nav>
+    <div class="empty-state">
+        <h1 data-testid="@TestIds.CoinHeading">Coin not found</h1>
+        <p>No price history is available for "@Symbol".</p>
+        <a class="btn btn-primary" href="">Back to all coins</a>
+    </div>
 }
 else
 {
-    <h1 class="mb-1 mt-2">
-        @_coin.Name
-        <span class="text-muted fs-4 ms-1">@_coin.CoinSymbol</span>
-    </h1>
-    <p class="text-muted">
-        Daily prices in USD from
-        <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a>.
-        Latest candle: <strong>@PriceFormatting.Date(_latest.Date)</strong>.
-    </p>
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="">Prices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">@_coin.Name</span>
+    </nav>
 
-    <div class="row g-3 mb-3">
+    <header class="page-header">
+        <span class="eyebrow">@_coin.CoinSymbol · Daily candles</span>
+        <h1 data-testid="@TestIds.CoinHeading">@_coin.Name</h1>
+        <p class="page-lead">
+            Daily prices in USD from
+            <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a>.
+            Latest candle: <strong>@PriceFormatting.Date(_latest.Date)</strong>.
+        </p>
+    </header>
+
+    <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
-            <div class="card h-100"><div class="card-body">
-                <div class="text-muted small">Latest close</div>
-                <div class="fs-4 fw-semibold">$@PriceFormatting.Price(_latest.Close)</div>
-                <div class="small @PriceStyle.ChangeClass(_latestChange)">@PriceFormatting.Percent(_latestChange) vs previous day</div>
-            </div></div>
+            <div class="card stat is-accent">
+                <div class="stat-label">Latest close</div>
+                <div class="stat-value">$@PriceFormatting.Price(_latest.Close)</div>
+                <div class="stat-sub @PriceStyle.ChangeClass(_latestChange)">@PriceFormatting.Percent(_latestChange) vs previous day</div>
+            </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="card h-100"><div class="card-body">
-                <div class="text-muted small">Change over @_selectedRange.Label</div>
-                <div class="fs-4 fw-semibold @PriceStyle.ChangeClass(_rangeChange)">@PriceFormatting.Percent(_rangeChange)</div>
-                <div class="small text-muted">@_windowRows.Count daily candles</div>
-            </div></div>
+            <div class="card stat @(_rangeChange is null ? "" : _rangeChange >= 0 ? "is-up" : "is-down")">
+                <div class="stat-label">Change over @_selectedRange.Label</div>
+                <div class="stat-value @PriceStyle.ChangeClass(_rangeChange)">@PriceFormatting.Percent(_rangeChange)</div>
+                <div class="stat-sub">@_windowRows.Count daily candles</div>
+            </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="card h-100"><div class="card-body">
-                <div class="text-muted small">High in @_selectedRange.Label</div>
-                <div class="fs-4 fw-semibold">$@PriceFormatting.Price(_rangeHigh?.High ?? 0)</div>
-                <div class="small text-muted">@(_rangeHigh is null ? "" : PriceFormatting.Date(_rangeHigh.Date))</div>
-            </div></div>
+            <div class="card stat">
+                <div class="stat-label">High in @_selectedRange.Label</div>
+                <div class="stat-value">$@PriceFormatting.Price(_rangeHigh?.High ?? 0)</div>
+                <div class="stat-sub">@(_rangeHigh is null ? "" : PriceFormatting.Date(_rangeHigh.Date))</div>
+            </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="card h-100"><div class="card-body">
-                <div class="text-muted small">Low in @_selectedRange.Label</div>
-                <div class="fs-4 fw-semibold">$@PriceFormatting.Price(_rangeLow?.Low ?? 0)</div>
-                <div class="small text-muted">@(_rangeLow is null ? "" : PriceFormatting.Date(_rangeLow.Date))</div>
-            </div></div>
+            <div class="card stat">
+                <div class="stat-label">Low in @_selectedRange.Label</div>
+                <div class="stat-value">$@PriceFormatting.Price(_rangeLow?.Low ?? 0)</div>
+                <div class="stat-sub">@(_rangeLow is null ? "" : PriceFormatting.Date(_rangeLow.Date))</div>
+            </div>
         </div>
     </div>
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-        <div class="btn-group" role="group" aria-label="Chart range">
-            @foreach (var range in Ranges)
-            {
-                <button type="button"
-                        class="btn btn-sm @(range == _selectedRange ? "btn-primary" : "btn-outline-primary")"
-                        aria-pressed="@(range == _selectedRange)"
-                        @onclick="() => SelectRange(range)">@range.Label</button>
-            }
-        </div>
-        <span class="text-muted small">Drag to zoom, scroll to zoom, use the toolbar to reset.</span>
-    </div>
+    <div class="card chart-card mb-4">
+        <div class="card-body">
+            <div class="chart-toolbar">
+                <div class="btn-group segmented" role="group" aria-label="Chart range">
+                    @foreach (var range in Ranges)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _selectedRange ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _selectedRange)"
+                                @onclick="() => SelectRange(range)">@range.Label</button>
+                    }
+                </div>
+                <span class="chart-hint">Drag or scroll to zoom and pan. Use the toolbar to reset.</span>
+            </div>
 
-    <div class="card mb-4">
-        <div class="card-body p-2">
             <SfChart @key="@($"{_coin.Symbol}-{_selectedRange.Label}")"
                      Height="480px"
                      Width="100%"
@@ -94,48 +102,53 @@ else
                                  Open="Open"
                                  High="High"
                                  Low="Low"
-                                 Close="Close" />
+                                 Close="Close"
+                                 BullFillColor="#1d7a35"
+                                 BearFillColor="#c62828" />
                 </ChartSeriesCollection>
             </SfChart>
         </div>
     </div>
 
-    <h2 class="h5">Daily history</h2>
-    <div class="table-responsive">
-        <table class="table table-sm table-hover align-middle">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th class="text-end">Open</th>
-                    <th class="text-end">High</th>
-                    <th class="text-end">Low</th>
-                    <th class="text-end">Close</th>
-                    <th class="text-end">Change</th>
-                    <th class="text-end">Volume (USDT)</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var row in _pageRows)
-                {
+    <h2 class="section-title">Daily history</h2>
+    <p class="section-lead">Newest first. Green changes rose against the previous day, red changes fell.</p>
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
                     <tr>
-                        <td>@PriceFormatting.Date(DateOnly.FromDateTime(row.Date))</td>
-                        <td class="text-end">$@PriceFormatting.Price(row.Open)</td>
-                        <td class="text-end">$@PriceFormatting.Price(row.High)</td>
-                        <td class="text-end">$@PriceFormatting.Price(row.Low)</td>
-                        <td class="text-end">$@PriceFormatting.Price(row.Close)</td>
-                        <td class="text-end @PriceStyle.ChangeClass(row.ChangePercent)">@PriceFormatting.Percent(row.ChangePercent)</td>
-                        <td class="text-end">@PriceFormatting.Volume(row.Volume)</td>
+                        <th scope="col">Date</th>
+                        <th scope="col" class="text-end">Open</th>
+                        <th scope="col" class="text-end">High</th>
+                        <th scope="col" class="text-end">Low</th>
+                        <th scope="col" class="text-end">Close</th>
+                        <th scope="col" class="text-end">Change</th>
+                        <th scope="col" class="text-end d-none d-md-table-cell">Volume (USDT)</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach (var row in _pageRows)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@PriceFormatting.Date(DateOnly.FromDateTime(row.Date))</td>
+                            <td class="text-end">$@PriceFormatting.Price(row.Open)</td>
+                            <td class="text-end">$@PriceFormatting.Price(row.High)</td>
+                            <td class="text-end">$@PriceFormatting.Price(row.Low)</td>
+                            <td class="text-end fw-semibold">$@PriceFormatting.Price(row.Close)</td>
+                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(row.ChangePercent)">@PriceFormatting.Percent(row.ChangePercent)</td>
+                            <td class="text-end d-none d-md-table-cell">@PriceFormatting.Volume(row.Volume)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <div class="d-flex justify-content-between align-items-center">
-        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page == 0)" @onclick="() => GoToPage(_page - 1)">Newer</button>
-        <span class="small text-muted">Page @(_page + 1) of @PageCount</span>
-        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page >= PageCount - 1)" @onclick="() => GoToPage(_page + 1)">Older</button>
-    </div>
+    <nav class="pager" aria-label="History pages">
+        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page == 0)" @onclick="() => GoToPage(_page - 1)">&larr; Newer</button>
+        <span class="small text-muted" aria-live="polite">Page @(_page + 1) of @PageCount</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page >= PageCount - 1)" @onclick="() => GoToPage(_page + 1)">Older &rarr;</button>
+    </nav>
 }
 
 @code {
