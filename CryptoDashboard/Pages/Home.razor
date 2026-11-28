@@ -1,9 +1,11 @@
 @page "/"
 @using System.Globalization
 @using CryptoDashboard.Components
-@using CryptoDashboard.Models
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Services
-@inject PriceHistoryService PriceHistory
+@inject IPriceHistory PriceHistory
 
 <PageTitle>CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -43,12 +45,12 @@ else
                     <tr>
                         <td>
                             <a href="@CoinPageUrl(coin.Symbol)" class="fw-bold text-decoration-none">@coin.Name</a>
-                            <span class="text-muted ms-1">@PriceFormatting.CoinSymbol(coin.Symbol)</span>
+                            <span class="text-muted ms-1">@coin.CoinSymbol</span>
                         </td>
                         <td class="text-end">$@PriceFormatting.Price(latest.Close)</td>
-                        <td class="text-end @PriceFormatting.ChangeClass(coin.ChangePercent(1))">@PriceFormatting.Percent(coin.ChangePercent(1))</td>
-                        <td class="text-end @PriceFormatting.ChangeClass(coin.ChangePercent(7))">@PriceFormatting.Percent(coin.ChangePercent(7))</td>
-                        <td class="text-end @PriceFormatting.ChangeClass(coin.ChangePercent(30))">@PriceFormatting.Percent(coin.ChangePercent(30))</td>
+                        <td class="text-end @PriceStyle.ChangeClass(coin.ChangePercent(1))">@PriceFormatting.Percent(coin.ChangePercent(1))</td>
+                        <td class="text-end @PriceStyle.ChangeClass(coin.ChangePercent(7))">@PriceFormatting.Percent(coin.ChangePercent(7))</td>
+                        <td class="text-end @PriceStyle.ChangeClass(coin.ChangePercent(30))">@PriceFormatting.Percent(coin.ChangePercent(30))</td>
                         <td class="text-end">$@PriceFormatting.Price(latest.High)</td>
                         <td class="text-end">$@PriceFormatting.Price(latest.Low)</td>
                         <td class="text-end">@PriceFormatting.Volume(latest.Volume)</td>

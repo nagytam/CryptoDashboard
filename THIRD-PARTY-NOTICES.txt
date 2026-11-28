@@ -79,7 +79,7 @@ Agreement: https://www.syncfusion.com/nuget/license
 
 4. Price data (not software)
 ----------------------------
-The price history files in CryptoDashboard/Data/ and on the published site are
+The price history files in CryptoDashboard.Infrastructure/Data/ and on the published site are
 derived from daily candles provided by Yahoo Finance
 (https://finance.yahoo.com/). The data is not licensed under the MIT License.
 Yahoo Finance's terms of use apply to that data. See the disclaimer page of the

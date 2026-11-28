@@ -1,7 +1,10 @@
 @page "/coin/{Symbol}"
-@using CryptoDashboard.Models
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Services
-@inject PriceHistoryService PriceHistory
+@inject IPriceHistory PriceHistory
 
 <PageTitle>@_pageTitle · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -16,7 +19,7 @@ else
 {
     <h1 class="mb-1 mt-2">
         @_coin.Name
-        <span class="text-muted fs-4 ms-1">@PriceFormatting.CoinSymbol(_coin.Symbol)</span>
+        <span class="text-muted fs-4 ms-1">@_coin.CoinSymbol</span>
     </h1>
     <p class="text-muted">
         Daily prices in USD from
@@ -29,13 +32,13 @@ else
             <div class="card h-100"><div class="card-body">
                 <div class="text-muted small">Latest close</div>
                 <div class="fs-4 fw-semibold">$@PriceFormatting.Price(_latest.Close)</div>
-                <div class="small @PriceFormatting.ChangeClass(_latestChange)">@PriceFormatting.Percent(_latestChange) vs previous day</div>
+                <div class="small @PriceStyle.ChangeClass(_latestChange)">@PriceFormatting.Percent(_latestChange) vs previous day</div>
             </div></div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card h-100"><div class="card-body">
                 <div class="text-muted small">Change over @_selectedRange.Label</div>
-                <div class="fs-4 fw-semibold @PriceFormatting.ChangeClass(_rangeChange)">@PriceFormatting.Percent(_rangeChange)</div>
+                <div class="fs-4 fw-semibold @PriceStyle.ChangeClass(_rangeChange)">@PriceFormatting.Percent(_rangeChange)</div>
                 <div class="small text-muted">@_windowRows.Count daily candles</div>
             </div></div>
         </div>
@@ -120,7 +123,7 @@ else
                         <td class="text-end">$@PriceFormatting.Price(row.High)</td>
                         <td class="text-end">$@PriceFormatting.Price(row.Low)</td>
                         <td class="text-end">$@PriceFormatting.Price(row.Close)</td>
-                        <td class="text-end @PriceFormatting.ChangeClass(row.ChangePercent)">@PriceFormatting.Percent(row.ChangePercent)</td>
+                        <td class="text-end @PriceStyle.ChangeClass(row.ChangePercent)">@PriceFormatting.Percent(row.ChangePercent)</td>
                         <td class="text-end">@PriceFormatting.Volume(row.Volume)</td>
                     </tr>
                 }

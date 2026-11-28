@@ -16,7 +16,7 @@ using System.Text.Json;
 // Usage:
 //   dotnet run --project CryptoUpdater -- [--output <dir>] [--start <yyyy-MM-dd>]
 //
-//   --output  Directory the history files are written to (default: CryptoDashboard/Data
+//   --output  Directory the history files are written to (default: CryptoDashboard.Infrastructure/Data
 //             relative to the current directory, which works when run from the repository root).
 //   --start   First day to download when a file does not exist yet (default: 2020-01-01).
 
@@ -25,7 +25,7 @@ const string YahooChartUrl = "https://query1.finance.yahoo.com/v8/finance/chart"
 // Local symbol (used for file names) -> Yahoo ticker.
 string[] symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT"];
 
-var outputDir = "CryptoDashboard/Data";
+var outputDir = "CryptoDashboard.Infrastructure/Data";
 var startDate = new DateOnly(2020, 1, 1);
 
 for (var i = 0; i < args.Length; i++)

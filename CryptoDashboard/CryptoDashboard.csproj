@@ -19,9 +19,12 @@
     <PackageReference Include="Syncfusion.Blazor.Themes" Version="35.2.13" />
   </ItemGroup>
 
+  <!-- The presentation layer (the UI). It depends on the application layer for its use cases, and on the
+       infrastructure layer only to wire the adapters up in Program.cs. -->
   <ItemGroup>
-    <!-- Price history files written by CryptoUpdater. Embedded under their file name, e.g. "BTCUSDT.txt". -->
-    <EmbeddedResource Include="Data\*.txt" LogicalName="%(Filename)%(Extension)" />
+    <ProjectReference Include="..\CryptoDashboard.Application\CryptoDashboard.Application.csproj" />
+    <ProjectReference Include="..\CryptoDashboard.Domain\CryptoDashboard.Domain.csproj" />
+    <ProjectReference Include="..\CryptoDashboard.Infrastructure\CryptoDashboard.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

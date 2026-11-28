@@ -3,13 +3,36 @@
 A Blazor WebAssembly dashboard that shows the latest daily prices of a few cryptocurrencies.
 The site is static and is deployed to GitHub Pages: **https://nagytam.github.io/CryptoDashboard/**
 
-## Projects
+## Architecture
 
-- `CryptoDashboard/` – the Blazor WebAssembly app. It embeds the price history files from
-  `CryptoDashboard/Data/` at build time and displays the latest prices.
-- `CryptoUpdater/` – a console app that downloads daily candles from the Binance public API
-  and writes one history file per coin (`Data/BTCUSDT.txt`, ...). Re-running it only fetches
-  new days.
+The app follows Clean Architecture. Dependencies point inwards only: each layer knows the layers
+inside it, never the ones outside it.
+
+- `CryptoDashboard.Domain/` – the rules: daily candles, coin history, trade simulation and the
+  trading strategies. No dependencies.
+- `CryptoDashboard.Application/` – the use cases and the ports they need. Ports are interfaces the
+  application defines and the outer layers implement: `IPriceHistory`, `IChatCompletionClient`,
+  `IGeminiNanoBrowser`. It also holds the assistant (`AssistantService`) and its price tools.
+  It depends only on the Domain.
+- `CryptoDashboard.Infrastructure/` – the adapters for the ports: the embedded price history
+  (`Data/*.txt`), the OpenAI-compatible HTTP client, and the browser bridge to Gemini Nano.
+  It depends on the Application.
+- `CryptoDashboard/` – the Blazor WebAssembly UI and the composition root (`Program.cs`), which
+  wires the adapters to the ports. It is the only project that knows every layer.
+- `CryptoUpdater/` – a console app that downloads daily candles from Yahoo Finance and writes
+  one history file per coin into `CryptoDashboard.Infrastructure/Data/` (`BTCUSDT.txt`, ...).
+  Re-running it only fetches new days.
+- `CryptoDashboard.Server/` – serves the published client, for local runs and the E2E test.
+
+Unit tests sit next to each layer (`CryptoDashboard.*.Tests/`), and `CryptoDashboard.Tests/` holds
+the browser end-to-end test:
+
+```bash
+dotnet test CryptoDashboard.slnx
+```
+
+Build serially (`-m:1`) when the E2E test is part of the run: its project also publishes the client,
+and that races with the parallel build of the same project.
 
 ## Updating the prices
 
@@ -17,10 +40,10 @@ The site is static and is deployed to GitHub Pages: **https://nagytam.github.io/
 dotnet run --project CryptoUpdater
 ```
 
-Run it from the repository root. Then commit the changed files in `CryptoDashboard/Data/`;
+Run it from the repository root. Then commit the changed files in `CryptoDashboard.Infrastructure/Data/`;
 pushing to `main` triggers the deployment.
 
-Options: `--output <dir>` (default `CryptoDashboard/Data`), `--start <yyyy-MM-dd>` (first day
+Options: `--output <dir>` (default `CryptoDashboard.Infrastructure/Data`), `--start <yyyy-MM-dd>` (first day
 for new files, default `2020-01-01`).
 
 ## Asking the assistant

@@ -1,6 +1,19 @@
 <Solution>
-  <Project Path="CryptoDashboard/CryptoDashboard.csproj" />
-  <Project Path="CryptoUpdater/CryptoUpdater.csproj" />
-  <Project Path="CryptoDashboard.Server/CryptoDashboard.Server.csproj" />
-  <Project Path="CryptoDashboard.Tests/CryptoDashboard.Tests.csproj" />
+  <Folder Name="/Layers/">
+    <Project Path="CryptoDashboard.Domain/CryptoDashboard.Domain.csproj" />
+    <Project Path="CryptoDashboard.Application/CryptoDashboard.Application.csproj" />
+    <Project Path="CryptoDashboard.Infrastructure/CryptoDashboard.Infrastructure.csproj" />
+    <Project Path="CryptoDashboard/CryptoDashboard.csproj" />
+  </Folder>
+  <Folder Name="/Apps/">
+    <Project Path="CryptoUpdater/CryptoUpdater.csproj" />
+    <Project Path="CryptoDashboard.Server/CryptoDashboard.Server.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="CryptoDashboard.Domain.Tests/CryptoDashboard.Domain.Tests.csproj" />
+    <Project Path="CryptoDashboard.Application.Tests/CryptoDashboard.Application.Tests.csproj" />
+    <Project Path="CryptoDashboard.Infrastructure.Tests/CryptoDashboard.Infrastructure.Tests.csproj" />
+    <Project Path="CryptoDashboard.Presentation.Tests/CryptoDashboard.Presentation.Tests.csproj" />
+    <Project Path="CryptoDashboard.Tests/CryptoDashboard.Tests.csproj" />
+  </Folder>
 </Solution>
