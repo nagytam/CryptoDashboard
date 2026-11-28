@@ -1,0 +1,39 @@
+using CryptoDashboard.Scenarios.Tests;
+using Reqnroll;
+
+namespace CryptoDashboard.Scenarios.Tests.Support;
+
+[Binding]
+public sealed class Hooks
+{
+    private static ServerFixture? _server;
+
+    // Starts the server once for the whole test run, as the scenarios only read the published client.
+    [BeforeTestRun]
+    public static void StartServer()
+    {
+        _server = new ServerFixture();
+    }
+
+    [AfterTestRun]
+    public static void StopServer()
+    {
+        _server?.Dispose();
+    }
+
+    [BeforeScenario]
+    public static async Task StartBrowser(ScenarioContext scenario)
+    {
+        var session = await BrowserSession.StartAsync(_server!.ServerAddress);
+        scenario.Set(session);
+    }
+
+    [AfterScenario]
+    public static async Task StopBrowser(ScenarioContext scenario)
+    {
+        if (scenario.TryGetValue(out BrowserSession? session) && session is not null)
+        {
+            await session.DisposeAsync();
+        }
+    }
+}
