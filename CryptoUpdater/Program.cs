@@ -1,8 +1,10 @@
 using System.Globalization;
+using System.IO.Compression;
 using System.Text.Json;
 
 // CryptoUpdater: downloads daily OHLCV candles from the Yahoo Finance chart API
-// and maintains one history file per coin, e.g. BTCUSDT.txt:
+// and maintains one history file per coin, e.g. BTCUSDT.txt.gz. The file is gzip-compressed at the
+// highest level (CompressionLevel.SmallestSize). Its content, once decompressed:
 //
 //   Date;Open;High;Low;Close;Volume
 //   2020-01-01;7200.17;7254.80;7174.00;7200.85;16792.97
@@ -85,13 +87,16 @@ return failures == 0 ? 0 : 1;
 // Returns true when the stored history changed.
 static async Task<bool> UpdateSymbolAsync(HttpClient http, string symbol, string outputDir, DateOnly startDate, DateOnly today)
 {
-    var path = Path.Combine(outputDir, $"{symbol}.txt");
+    var path = Path.Combine(outputDir, $"{symbol}.txt.gz");
 
     // Existing rows keyed by date, so re-fetched days replace older copies.
     var rows = new SortedDictionary<DateOnly, string>();
     if (File.Exists(path))
     {
-        foreach (var line in File.ReadLines(path))
+        using var stored = File.OpenRead(path);
+        using var gzip = new GZipStream(stored, CompressionMode.Decompress);
+        using var reader = new StreamReader(gzip);
+        while (reader.ReadLine() is { } line)
         {
             if (line.Length == 0 || line.StartsWith("Date;", StringComparison.Ordinal))
             {
@@ -116,7 +121,10 @@ static async Task<bool> UpdateSymbolAsync(HttpClient http, string symbol, string
     var changed = rows.Count != before.Count
         || rows.Any(kv => !before.TryGetValue(kv.Key, out var old) || old != kv.Value);
 
-    using (var writer = new StreamWriter(path, append: false))
+    // SmallestSize is the highest compression level: gzip level 9.
+    using (var file = File.Create(path))
+    using (var gzip = new GZipStream(file, CompressionLevel.SmallestSize))
+    using (var writer = new StreamWriter(gzip))
     {
         await writer.WriteLineAsync("Date;Open;High;Low;Close;Volume");
         foreach (var line in rows.Values)

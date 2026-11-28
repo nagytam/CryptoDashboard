@@ -15,14 +15,15 @@ inside it, never the ones outside it.
   `IGeminiNanoBrowser`. It also holds the assistant (`AssistantService`) and its price tools.
   It depends only on the Domain.
 - `CryptoDashboard.Infrastructure/` – the adapters for the ports: the embedded price history
-  (`Data/*.txt`), the OpenAI-compatible HTTP client, and the browser bridge to Gemini Nano.
+  (`Data/*.txt.gz`), the OpenAI-compatible HTTP client, and the browser bridge to Gemini Nano.
   It depends on the Application.
 - `CryptoDashboard.Presentation/` – the Blazor UI as a Razor Class Library: pages, layout,
   components, charts and the static assets they use. It depends only on the Application.
 - `CryptoDashboard/` – the Blazor WebAssembly host and the composition root (`Program.cs`), which
   wires the adapters to the ports and hosts the UI. It is the only project that knows every layer.
 - `CryptoUpdater/` – a console app that downloads daily candles from Yahoo Finance and writes
-  one history file per coin into `CryptoDashboard.Infrastructure/Data/` (`BTCUSDT.txt`, ...).
+  one gzip-compressed (highest level) history file per coin into `CryptoDashboard.Infrastructure/Data/`
+  (`BTCUSDT.txt.gz`, ...).
   Re-running it only fetches new days.
 - `CryptoDashboard.Server/` – serves the published client, for local runs and the E2E test.
 

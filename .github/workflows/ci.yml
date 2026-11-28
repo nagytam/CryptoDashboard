@@ -41,8 +41,8 @@ jobs:
       - name: Verify embedded price history
         run: |
           for symbol in BTCUSDT ETHUSDT SOLUSDT XRPUSDT ADAUSDT DOGEUSDT; do
-            if ! grep -aq "${symbol}.txt" dist/wwwroot/_framework/CryptoDashboard.*.wasm; then
-              echo "::error::${symbol}.txt is not embedded in the published app"
+            if ! grep -aq "${symbol}.txt.gz" dist/wwwroot/_framework/CryptoDashboard.*.wasm; then
+              echo "::error::${symbol}.txt.gz is not embedded in the published app"
               exit 1
             fi
           done

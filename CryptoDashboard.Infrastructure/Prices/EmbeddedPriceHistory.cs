@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Reflection;
 using CryptoDashboard.Application.Prices;
 using CryptoDashboard.Domain.Prices;
@@ -57,13 +58,14 @@ public sealed class EmbeddedPriceHistory : IPriceHistory
 
         foreach (var (symbol, name) in CoinDefinitions)
         {
-            using var stream = assembly.GetManifestResourceStream($"{symbol}.txt");
+            using var stream = assembly.GetManifestResourceStream($"{symbol}.txt.gz");
             if (stream is null)
             {
                 continue;
             }
 
-            using var reader = new StreamReader(stream);
+            using var gzip = new GZipStream(stream, CompressionMode.Decompress);
+            using var reader = new StreamReader(gzip);
             result.Add(new CoinHistory(symbol, name, PriceHistoryCsv.ReadCandles(reader)));
         }
 
