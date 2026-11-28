@@ -3,6 +3,7 @@
     <Project Path="CryptoDashboard.Domain/CryptoDashboard.Domain.csproj" />
     <Project Path="CryptoDashboard.Application/CryptoDashboard.Application.csproj" />
     <Project Path="CryptoDashboard.Infrastructure/CryptoDashboard.Infrastructure.csproj" />
+    <Project Path="CryptoDashboard.Presentation/CryptoDashboard.Presentation.csproj" />
     <Project Path="CryptoDashboard/CryptoDashboard.csproj" />
   </Folder>
   <Folder Name="/Apps/">

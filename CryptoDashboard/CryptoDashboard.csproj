@@ -14,14 +14,12 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="11.0.0" PrivateAssets="all" />
-    <PackageReference Include="Syncfusion.Blazor.Charts" Version="35.2.13" />
-    <PackageReference Include="Syncfusion.Blazor.InteractiveChat" Version="35.2.13" />
-    <PackageReference Include="Syncfusion.Blazor.Themes" Version="35.2.13" />
   </ItemGroup>
 
-  <!-- The presentation layer (the UI). It depends on the application layer for its use cases, and on the
-       infrastructure layer only to wire the adapters up in Program.cs. -->
+  <!-- The WebAssembly host and composition root. It wires the infrastructure adapters to the application ports,
+       and hosts the presentation layer's components. Only this project knows every layer. -->
   <ItemGroup>
+    <ProjectReference Include="..\CryptoDashboard.Presentation\CryptoDashboard.Presentation.csproj" />
     <ProjectReference Include="..\CryptoDashboard.Application\CryptoDashboard.Application.csproj" />
     <ProjectReference Include="..\CryptoDashboard.Domain\CryptoDashboard.Domain.csproj" />
     <ProjectReference Include="..\CryptoDashboard.Infrastructure\CryptoDashboard.Infrastructure.csproj" />

@@ -17,8 +17,10 @@ inside it, never the ones outside it.
 - `CryptoDashboard.Infrastructure/` – the adapters for the ports: the embedded price history
   (`Data/*.txt`), the OpenAI-compatible HTTP client, and the browser bridge to Gemini Nano.
   It depends on the Application.
-- `CryptoDashboard/` – the Blazor WebAssembly UI and the composition root (`Program.cs`), which
-  wires the adapters to the ports. It is the only project that knows every layer.
+- `CryptoDashboard.Presentation/` – the Blazor UI as a Razor Class Library: pages, layout,
+  components, charts and the static assets they use. It depends only on the Application.
+- `CryptoDashboard/` – the Blazor WebAssembly host and the composition root (`Program.cs`), which
+  wires the adapters to the ports and hosts the UI. It is the only project that knows every layer.
 - `CryptoUpdater/` – a console app that downloads daily candles from Yahoo Finance and writes
   one history file per coin into `CryptoDashboard.Infrastructure/Data/` (`BTCUSDT.txt`, ...).
   Re-running it only fetches new days.
