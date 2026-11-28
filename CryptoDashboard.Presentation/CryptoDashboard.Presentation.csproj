@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Keep the namespaces the UI was written in (CryptoDashboard.Pages, CryptoDashboard.Charts, ...). -->
+    <RootNamespace>CryptoDashboard</RootNamespace>
+    <!-- Same version scheme as the host, so AppInfo.Version keeps reporting the build number. -->
+    <BuildNr Condition="'$(BuildNr)' == '' And '$(GITHUB_RUN_NUMBER)' != ''">$(GITHUB_RUN_NUMBER)</BuildNr>
+    <BuildNr Condition="'$(BuildNr)' == ''">0</BuildNr>
+    <Version>0.0.0.$(BuildNr)</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
+    <PackageReference Include="Syncfusion.Blazor.Charts" Version="35.2.13" />
+    <PackageReference Include="Syncfusion.Blazor.InteractiveChat" Version="35.2.13" />
+    <PackageReference Include="Syncfusion.Blazor.Themes" Version="35.2.13" />
+  </ItemGroup>
+
+  <!-- The presentation layer. It depends only on the application layer: the components talk to the use cases
+       and ports defined there, never to the infrastructure adapters, which the host wires up. -->
+  <ItemGroup>
+    <ProjectReference Include="..\CryptoDashboard.Application\CryptoDashboard.Application.csproj" />
+  </ItemGroup>
+
+</Project>

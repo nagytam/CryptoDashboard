@@ -17,6 +17,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\CryptoDashboard.Presentation\CryptoDashboard.Presentation.csproj" />
+    <!-- GeminiNanoConfiguration lives in the composition root (the host), so its tests reference the host too. -->
     <ProjectReference Include="..\CryptoDashboard\CryptoDashboard.csproj" />
   </ItemGroup>
 

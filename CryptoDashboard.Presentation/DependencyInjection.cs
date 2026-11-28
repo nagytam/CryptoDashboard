@@ -1,0 +1,14 @@
+using Microsoft.Extensions.DependencyInjection;
+using Syncfusion.Blazor;
+
+namespace CryptoDashboard.Presentation;
+
+public static class DependencyInjection
+{
+    /// <summary>Registers what the UI needs from the component framework. The host calls this from its composition root.</summary>
+    public static IServiceCollection AddPresentation(this IServiceCollection services)
+    {
+        services.AddSyncfusionBlazor();
+        return services;
+    }
+}

@@ -3,14 +3,14 @@ using CryptoDashboard.Application;
 using CryptoDashboard.Application.Assistant;
 using CryptoDashboard.Configuration;
 using CryptoDashboard.Infrastructure;
+using CryptoDashboard.Presentation;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection;
-using Syncfusion.Blazor;
 using Syncfusion.Licensing;
 
 // Composition root: the only place that knows every layer. It wires the adapters of the infrastructure
-// layer to the ports of the application layer.
+// layer to the ports of the application layer, and hosts the presentation layer's components.
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
@@ -31,6 +31,6 @@ builder.Services
     .AddApplication(new AssistantOptions { MaxToolRounds = geminiNano.MaxToolRounds })
     .AddInfrastructure(geminiNano);
 
-builder.Services.AddSyncfusionBlazor();
+builder.Services.AddPresentation();
 
 await builder.Build().RunAsync();
