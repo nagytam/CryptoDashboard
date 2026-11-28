@@ -36,7 +36,7 @@ public static class TradeSimulator
         }
 
         var start = from is { } startDate ? FirstIndexOnOrAfter(candles, startDate) : 0;
-        if (start < 0)
+        if (candles.Count == 0 || start < 0)
         {
             return new SimulationResult(strategy.Name, initialInvestment, initialInvestment, 0m, 0m, [], []);
         }
