@@ -4,6 +4,7 @@
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Domain.Simulation
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
 
@@ -62,6 +63,35 @@ else
             </tbody>
         </table>
     </div>
+
+    <h2 class="h5 mt-4">Trading signals</h2>
+    <p class="small text-muted">
+        The latest buy or sell signal of each known strategy, using the optimal parameters stored for each coin.
+        A signal is set at a day's close and executed at the next day's opening price. It is based on past prices only, not financial advice.
+    </p>
+    @if (_signals.Count == 0)
+    {
+        <p class="text-muted">The known strategies have no buy or sell signals in the embedded history.</p>
+    }
+    else
+    {
+        <ul class="list-group mb-3">
+            @foreach (var signal in _signals)
+            {
+                <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <span class="badge @(signal.Side == TradeSide.Buy ? "bg-success" : "bg-danger") me-2">@(signal.Side == TradeSide.Buy ? "Buy" : "Sell")</span>
+                        <span class="fw-bold">@signal.CoinName</span>
+                        <span class="text-muted ms-1">@signal.CoinSymbol</span>
+                        <span class="small text-muted ms-2">@signal.StrategyName</span>
+                    </div>
+                    <div class="small text-muted">
+                        @PriceFormatting.Date(signal.Date) at close $@PriceFormatting.Price(signal.Close) · @DaysAgoText(signal.DaysAgo)
+                    </div>
+                </li>
+            }
+        </ul>
+    }
 }
 
 <AssistantChat />
@@ -73,7 +103,17 @@ else
 
 @code {
     private IReadOnlyList<CoinHistory> _coins = [];
+    private IReadOnlyList<SignalRow> _signals = [];
     private string _latestData = "n/a";
+
+    private sealed record SignalRow(
+        string CoinName,
+        string CoinSymbol,
+        string StrategyName,
+        TradeSide Side,
+        DateOnly Date,
+        decimal Close,
+        int DaysAgo);
 
     protected override void OnInitialized()
     {
@@ -85,7 +125,30 @@ else
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
             ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"
             : $"daily candle of {candleDate}";
+
+        var coinsBySymbol = _coins.ToDictionary(c => c.Symbol);
+        _signals = TradingSignals.LatestForOptimalDefaults(_coins)
+            .Select(s =>
+            {
+                var coin = coinsBySymbol[s.Symbol];
+                return new SignalRow(
+                    coin.Name,
+                    coin.CoinSymbol,
+                    s.StrategyName,
+                    s.Signal.Side,
+                    s.Signal.Date,
+                    s.Signal.Close,
+                    coin.Latest!.Date.DayNumber - s.Signal.Date.DayNumber);
+            })
+            .ToList();
     }
 
     private static string CoinPageUrl(string symbol) => $"coin/{symbol}";
+
+    private static string DaysAgoText(int days) => days switch
+    {
+        0 => "today",
+        1 => "1 day ago",
+        _ => $"{days} days ago",
+    };
 }
