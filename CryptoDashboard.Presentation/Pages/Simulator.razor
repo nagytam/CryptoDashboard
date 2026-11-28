@@ -28,7 +28,7 @@ else
             <div class="row g-3">
                 <div class="col-md-6 col-lg-3">
                     <label class="form-label small text-muted" for="sim-coin">Coin</label>
-                    <select id="sim-coin" class="form-select" @bind="_symbol">
+                    <select id="sim-coin" class="form-select" @bind="_symbol" @bind:after="ApplyOptimalDefaults">
                         @foreach (var coin in _coins)
                         {
                             <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
@@ -81,6 +81,13 @@ else
                         <label class="form-label small text-muted" for="sim-overbought">Sell above RSI</label>
                         <input id="sim-overbought" type="number" min="1" max="99" step="1" class="form-control" @bind="_overbought" />
                     </div>
+                </div>
+            }
+
+            @if (_strategy != StrategyKind.BuyAndHold && OptimalDefaults.For(_symbol) is not null)
+            {
+                <div class="small text-muted mt-2">
+                    Pre-filled with the optimal values for this coin, fitted to its full price history.
                 </div>
             }
 
@@ -326,10 +333,27 @@ else
             _symbol = _coins[0].Symbol;
         }
 
+        ApplyOptimalDefaults();
+
         if (_coins.Count > 0)
         {
             Run();
         }
+    }
+
+    /// <summary>Fills the parameter fields with the stored optimal values of the selected coin, when it has any.</summary>
+    private void ApplyOptimalDefaults()
+    {
+        if (OptimalDefaults.For(_symbol) is not { } defaults)
+        {
+            return;
+        }
+
+        _fastPeriod = defaults.SmaCrossover.FastPeriod;
+        _slowPeriod = defaults.SmaCrossover.SlowPeriod;
+        _rsiPeriod = defaults.RsiMeanReversion.Period;
+        _oversold = defaults.RsiMeanReversion.Oversold;
+        _overbought = defaults.RsiMeanReversion.Overbought;
     }
 
     private void SelectRange(RangeOption range)
