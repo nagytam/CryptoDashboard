@@ -31,8 +31,6 @@ the browser end-to-end test:
 dotnet test CryptoDashboard.slnx
 ```
 
-Build serially (`-m:1`) when the E2E test is part of the run: its project also publishes the client,
-and that races with the parallel build of the same project.
 
 ## Updating the prices
 
@@ -75,6 +73,11 @@ dotnet run --project CryptoDashboard
 
 `.github/workflows/deploy.yml` publishes the app and deploys it to GitHub Pages on every push
 to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions**.
+
+## Analytics
+
+Site traffic is measured in Google Analytics:
+[Intelligent Home report](https://analytics.google.com/analytics/web/#/a8537238p566144153/reports/intelligenthome)
 
 ## License
 
