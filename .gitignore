@@ -4,3 +4,6 @@ obj/
 .vs/
 .idea/
 *.user
+
+# Reqnroll generates these from the .feature files at build time
+*.feature.cs

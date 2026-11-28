@@ -25,10 +25,12 @@ inside it, never the ones outside it.
   one gzip-compressed (highest level) history file per coin into `CryptoDashboard.Infrastructure/Data/`
   (`BTCUSDT.txt.gz`, ...).
   Re-running it only fetches new days.
-- `CryptoDashboard.Server/` – serves the published client, for local runs and the E2E test.
+- `CryptoDashboard.Server/` – serves the published client, for local runs and the scenario tests.
 
-Unit tests sit next to each layer (`CryptoDashboard.*.Tests/`), and `CryptoDashboard.Tests/` holds
-the browser end-to-end test:
+Unit tests sit next to each layer (`CryptoDashboard.*.Tests/`), and `CryptoDashboard.Scenarios.Tests/` holds
+the browser scenario tests. They are written in Gherkin with [Reqnroll](https://reqnroll.net/): the
+`Features/*.feature` files describe what the site does, and the steps in `Steps/` drive Chromium through
+Playwright:
 
 ```bash
 dotnet test CryptoDashboard.slnx

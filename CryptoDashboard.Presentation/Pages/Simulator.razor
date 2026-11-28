@@ -242,7 +242,7 @@ else
                                         else
                                         {
                                             <input class="form-check-input" type="checkbox" checked="@IsPlotted(run.Kind)"
-                                                   aria-label="@($"Plot {run.Name} on the chart")"
+                                                   aria-label="@($"Plot {ShortName(run.Kind)} on the chart")"
                                                    @onchange="e => SetPlotted(run.Kind, e.Value is true)" />
                                         }
                                     </td>
@@ -254,7 +254,7 @@ else
                                         else
                                         {
                                             <input class="form-check-input" type="checkbox" checked="@_showSignals.GetValueOrDefault(run.Kind)"
-                                                   aria-label="@($"Show {run.Name} buy and sell signals on the chart")"
+                                                   aria-label="@($"Show {ShortName(run.Kind)} buy and sell signals")"
                                                    @onchange="e => SetSignals(run.Kind, e.Value is true)" />
                                         }
                                     </td>
@@ -480,6 +480,14 @@ else
     }
 
     private string _strategyLabel => _strategy == StrategyKind.SmaCrossover ? "SMA crossover" : "RSI mean reversion";
+
+    /// <summary>The strategy's name without its parameters, for labels that must not change with the settings.</summary>
+    private static string ShortName(StrategyKind kind) => kind switch
+    {
+        StrategyKind.SmaCrossover => "SMA crossover",
+        StrategyKind.RsiMeanReversion => "RSI mean reversion",
+        _ => "Buy and hold",
+    };
 
     private bool IsPlotted(StrategyKind kind) => kind == StrategyKind.BuyAndHold || _plotted.GetValueOrDefault(kind);
 
