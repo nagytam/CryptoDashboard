@@ -5,6 +5,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <!-- Version is 0.0.0.<build number>. CI passes the run number through GITHUB_RUN_NUMBER; local builds use 0. -->
+    <BuildNr Condition="'$(BuildNr)' == '' And '$(GITHUB_RUN_NUMBER)' != ''">$(GITHUB_RUN_NUMBER)</BuildNr>
+    <BuildNr Condition="'$(BuildNr)' == ''">0</BuildNr>
+    <Version>0.0.0.$(BuildNr)</Version>
   </PropertyGroup>
 
   <ItemGroup>
