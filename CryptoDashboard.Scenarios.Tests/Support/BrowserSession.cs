@@ -2,17 +2,16 @@ using Microsoft.Playwright;
 
 namespace CryptoDashboard.Scenarios.Tests.Support;
 
-// One Chromium browser and page per scenario, so each scenario starts from a clean state.
+// One page per scenario, in its own browser context, so each scenario starts from a clean state. The browser itself
+// is shared by the whole test run, see Hooks.
 public sealed class BrowserSession : IAsyncDisposable
 {
-    private readonly IPlaywright _playwright;
-    private readonly IBrowser _browser;
+    private readonly IBrowserContext _context;
     private readonly List<string> _browserErrors = [];
 
-    private BrowserSession(IPlaywright playwright, IBrowser browser, IPage page, Uri baseAddress)
+    private BrowserSession(IBrowserContext context, IPage page, Uri baseAddress)
     {
-        _playwright = playwright;
-        _browser = browser;
+        _context = context;
         Page = page;
         BaseAddress = baseAddress;
 
@@ -36,17 +35,15 @@ public sealed class BrowserSession : IAsyncDisposable
     // The console errors and uncaught exceptions logged so far, in the order they happened.
     public IReadOnlyList<string> BrowserErrors => _browserErrors;
 
-    public static async Task<BrowserSession> StartAsync(Uri baseAddress)
+    public static async Task<BrowserSession> StartAsync(IBrowser browser, Uri baseAddress)
     {
-        var playwright = await Playwright.CreateAsync();
-        var browser = await playwright.Chromium.LaunchAsync();
-        var page = await browser.NewPageAsync();
-        return new BrowserSession(playwright, browser, page, baseAddress);
+        var context = await browser.NewContextAsync();
+        var page = await context.NewPageAsync();
+        return new BrowserSession(context, page, baseAddress);
     }
 
     public async ValueTask DisposeAsync()
     {
-        await _browser.DisposeAsync();
-        _playwright.Dispose();
+        await _context.DisposeAsync();
     }
 }

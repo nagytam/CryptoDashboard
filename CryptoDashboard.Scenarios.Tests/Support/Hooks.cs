@@ -1,5 +1,10 @@
 using CryptoDashboard.Scenarios.Tests;
+using Microsoft.Playwright;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Reqnroll;
+
+// Scenarios run side by side. Each one has its own browser context (see BrowserSession), so they do not share state.
+[assembly: Parallelize(Workers = 4, Scope = ExecutionScope.MethodLevel)]
 
 namespace CryptoDashboard.Scenarios.Tests.Support;
 
@@ -7,24 +12,35 @@ namespace CryptoDashboard.Scenarios.Tests.Support;
 public sealed class Hooks
 {
     private static ServerFixture? _server;
+    private static IPlaywright? _playwright;
+    private static IBrowser? _browser;
 
-    // Starts the server once for the whole test run, as the scenarios only read the published client.
+    // Starts the server and one browser for the whole test run, as the scenarios only read the published client.
+    // Starting Chromium is the slow part, so it is not repeated for every scenario.
     [BeforeTestRun]
-    public static void StartServer()
+    public static async Task StartServerAndBrowser()
     {
         _server = new ServerFixture();
+        _playwright = await Playwright.CreateAsync();
+        _browser = await _playwright.Chromium.LaunchAsync();
     }
 
     [AfterTestRun]
-    public static void StopServer()
+    public static async Task StopServerAndBrowser()
     {
+        if (_browser is not null)
+        {
+            await _browser.DisposeAsync();
+        }
+
+        _playwright?.Dispose();
         _server?.Dispose();
     }
 
     [BeforeScenario]
     public static async Task StartBrowser(ScenarioContext scenario)
     {
-        var session = await BrowserSession.StartAsync(_server!.ServerAddress);
+        var session = await BrowserSession.StartAsync(_browser!, _server!.ServerAddress);
         scenario.Set(session);
     }
 
