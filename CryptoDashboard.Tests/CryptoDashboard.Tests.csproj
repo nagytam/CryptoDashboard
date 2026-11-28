@@ -28,7 +28,7 @@
   <Target Name="PublishClient" AfterTargets="Build">
     <MSBuild Projects="..\CryptoDashboard\CryptoDashboard.csproj"
              Targets="Publish"
-             Properties="Configuration=$(Configuration);PublishDir=$(TargetDir)client/;NoBuild=true" />
+             Properties="Configuration=$(Configuration);PublishDir=$(TargetDir)client/;NoBuild=false" />
   </Target>
 
 </Project>
