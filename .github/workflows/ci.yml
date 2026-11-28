@@ -20,6 +20,16 @@ jobs:
         with:
           global-json-file: global.json
 
+      # The browser tests run the published client, so they need the Syncfusion license key too. It comes from the
+      # same repository secret as the deploy workflow and is written into the build's appsettings.json only.
+      - name: Write Syncfusion license key
+        env:
+          SYNCFUSION_LICENSE_KEY: ${{ secrets.SYNCFUSION_LICENSE_KEY }}
+        run: |
+          jq --arg key "$SYNCFUSION_LICENSE_KEY" '.Syncfusion.LicenseKey = $key' \
+            CryptoDashboard/wwwroot/appsettings.json > appsettings.tmp
+          mv appsettings.tmp CryptoDashboard/wwwroot/appsettings.json
+
       - name: Restore
         run: dotnet restore CryptoDashboard.slnx
 

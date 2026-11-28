@@ -15,4 +15,7 @@ public static class TestIds
 
     // Home page
     public const string CoinChartLink = "coin-chart-link";
+
+    // Simulator
+    public const string CompareTable = "compare-table";
 }

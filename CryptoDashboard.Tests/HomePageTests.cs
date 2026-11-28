@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using CryptoDashboard.Services;
 using Microsoft.Playwright;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -52,6 +53,29 @@ public class HomePageTests
             .ToBeVisibleAsync(new() { Timeout = 60_000 });
         await Assertions.Expect(page.GetByTestId(TestIds.CoinChartLink).First)
             .ToBeVisibleAsync();
+    }
+
+    [TestMethod]
+    public async Task Simulator_ComparesStrategiesAndTogglesSignals()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync(new Uri(_server.ServerAddress, "simulator").ToString());
+
+        var table = page.GetByTestId(TestIds.CompareTable);
+        await Assertions.Expect(table).ToBeVisibleAsync(new() { Timeout = 60_000 });
+
+        // Both parameterised strategies are plotted by default and their signals start hidden.
+        var sma = page.GetByRole(AriaRole.Checkbox, new() { NameRegex = new Regex("^Plot SMA crossover") });
+        var signals = page.GetByRole(AriaRole.Checkbox, new() { NameRegex = new Regex("^Show SMA crossover .* buy and sell signals") });
+        await Assertions.Expect(sma).ToBeCheckedAsync();
+        await Assertions.Expect(signals).Not.ToBeCheckedAsync();
+
+        // Without a Syncfusion license key the trial dialog covers the page, so the inputs are clicked in the DOM.
+        await signals.EvaluateAsync("input => input.click()");
+        await Assertions.Expect(signals).ToBeCheckedAsync();
+
+        await sma.EvaluateAsync("input => input.click()");
+        await Assertions.Expect(sma).Not.ToBeCheckedAsync();
     }
 
     // Every page resolves its services when it renders, so this catches a broken dependency wiring on each route.
