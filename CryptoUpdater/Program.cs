@@ -10,6 +10,9 @@ using System.Text.Json;
 // Re-running the tool only fetches days that are missing (and refreshes the latest,
 // still-open day), so it is safe to run it as often as you like.
 //
+// Whenever a run changes any price, the UTC time of that run is written to updated.txt
+// in the output directory. The dashboard shows it as the time of the latest data.
+//
 // Usage:
 //   dotnet run --project CryptoUpdater -- [--output <dir>] [--start <yyyy-MM-dd>]
 //
@@ -50,14 +53,16 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 // Yahoo rejects requests without a browser-like user agent.
 http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; CryptoUpdater/1.0)");
 
-var today = DateOnly.FromDateTime(DateTime.UtcNow);
+var runStartedUtc = DateTime.UtcNow;
+var today = DateOnly.FromDateTime(runStartedUtc);
 var failures = 0;
+var anyChanged = false;
 
 foreach (var symbol in symbols)
 {
     try
     {
-        await UpdateSymbolAsync(http, symbol, outputDir, startDate, today);
+        anyChanged |= await UpdateSymbolAsync(http, symbol, outputDir, startDate, today);
     }
     catch (Exception ex)
     {
@@ -69,9 +74,16 @@ foreach (var symbol in symbols)
     await Task.Delay(500);
 }
 
+if (anyChanged)
+{
+    var stamp = runStartedUtc.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+    await File.WriteAllTextAsync(Path.Combine(outputDir, "updated.txt"), stamp + " UTC" + Environment.NewLine);
+}
+
 return failures == 0 ? 0 : 1;
 
-static async Task UpdateSymbolAsync(HttpClient http, string symbol, string outputDir, DateOnly startDate, DateOnly today)
+// Returns true when the stored history changed.
+static async Task<bool> UpdateSymbolAsync(HttpClient http, string symbol, string outputDir, DateOnly startDate, DateOnly today)
 {
     var path = Path.Combine(outputDir, $"{symbol}.txt");
 
@@ -93,11 +105,16 @@ static async Task UpdateSymbolAsync(HttpClient http, string symbol, string outpu
     // Fetch from the last stored day (it is refreshed too), or from the start date for a new file.
     var fetchFrom = rows.Count > 0 ? rows.Keys.Max() : startDate;
 
+    var before = new Dictionary<DateOnly, string>(rows);
+
     var fetched = await FetchDailyCandlesAsync(http, YahooTicker(symbol), fetchFrom, today);
     foreach (var (date, line) in fetched)
     {
         rows[date] = line;
     }
+
+    var changed = rows.Count != before.Count
+        || rows.Any(kv => !before.TryGetValue(kv.Key, out var old) || old != kv.Value);
 
     using (var writer = new StreamWriter(path, append: false))
     {
@@ -108,7 +125,8 @@ static async Task UpdateSymbolAsync(HttpClient http, string symbol, string outpu
         }
     }
 
-    Console.WriteLine($"[{symbol}] {fetched.Count} candle(s) fetched, {rows.Count} total -> {path}");
+    Console.WriteLine($"[{symbol}] {fetched.Count} candle(s) fetched, {rows.Count} total, changed: {changed} -> {path}");
+    return changed;
 }
 
 // "BTCUSDT" -> "BTC-USD". Yahoo quotes these pairs in USD.

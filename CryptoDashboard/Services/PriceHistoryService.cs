@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Reflection;
 using CryptoDashboard.Models;
 
@@ -22,6 +23,30 @@ public sealed class PriceHistoryService
     private readonly Lazy<IReadOnlyList<CoinHistory>> _histories = new(LoadAll);
 
     public IReadOnlyList<CoinHistory> Coins => _histories.Value;
+
+    private readonly Lazy<DateTime?> _lastUpdated = new(LoadLastUpdated);
+
+    /// <summary>
+    /// UTC time at which the price files last changed, read from updated.txt written by CryptoUpdater.
+    /// Null when the build does not contain that file.
+    /// </summary>
+    public DateTime? LastUpdatedUtc => _lastUpdated.Value;
+
+    private static DateTime? LoadLastUpdated()
+    {
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("updated.txt");
+        if (stream is null)
+        {
+            return null;
+        }
+
+        using var reader = new StreamReader(stream);
+        var text = (reader.ReadLine() ?? string.Empty).Trim();
+        return text.Length >= 19
+            && DateTime.TryParseExact(text[..19], "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var time)
+                ? DateTime.SpecifyKind(time, DateTimeKind.Utc)
+                : null;
+    }
 
     private static IReadOnlyList<CoinHistory> LoadAll()
     {
