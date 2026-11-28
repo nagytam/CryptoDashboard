@@ -28,6 +28,16 @@ jobs:
         with:
           global-json-file: global.json
 
+      # The Syncfusion license key is kept in a repository secret and written into the
+      # published appsettings.json only; the file in the repository keeps an empty key.
+      - name: Write Syncfusion license key
+        env:
+          SYNCFUSION_LICENSE_KEY: ${{ secrets.SYNCFUSION_LICENSE_KEY }}
+        run: |
+          jq --arg key "$SYNCFUSION_LICENSE_KEY" '.Syncfusion.LicenseKey = $key' \
+            CryptoDashboard/wwwroot/appsettings.json > appsettings.tmp
+          mv appsettings.tmp CryptoDashboard/wwwroot/appsettings.json
+
       - name: Publish CryptoDashboard
         run: dotnet publish CryptoDashboard/CryptoDashboard.csproj -c Release -o dist --nologo
 
