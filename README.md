@@ -1,7 +1,7 @@
 # CryptoDashboard
 
 A Blazor WebAssembly dashboard that shows the latest daily prices of a few cryptocurrencies.
-The site is static and is deployed to GitHub Pages.
+The site is static and is deployed to GitHub Pages: **https://nagytam.github.io/CryptoDashboard/**
 
 ## Projects
 
