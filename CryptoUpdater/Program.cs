@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 
-// CryptoUpdater: downloads daily OHLCV candles from the public Binance REST API
+// CryptoUpdater: downloads daily OHLCV candles from the Yahoo Finance chart API
 // and maintains one history file per coin, e.g. BTCUSDT.txt:
 //
 //   Date;Open;High;Low;Close;Volume
@@ -13,13 +13,13 @@ using System.Text.Json;
 // Usage:
 //   dotnet run --project CryptoUpdater -- [--output <dir>] [--start <yyyy-MM-dd>]
 //
-//   --output  Directory the history files are written to (default: ../CryptoDashboard/Data
+//   --output  Directory the history files are written to (default: CryptoDashboard/Data
 //             relative to the current directory, which works when run from the repository root).
 //   --start   First day to download when a file does not exist yet (default: 2020-01-01).
 
-const string BinanceKlinesUrl = "https://api.binance.com/api/v3/klines";
-const int MaxCandlesPerRequest = 1000;
+const string YahooChartUrl = "https://query1.finance.yahoo.com/v8/finance/chart";
 
+// Local symbol (used for file names) -> Yahoo ticker.
 string[] symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT"];
 
 var outputDir = "CryptoDashboard/Data";
@@ -47,7 +47,8 @@ if (!Directory.Exists(outputDir))
 }
 
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-http.DefaultRequestHeaders.UserAgent.ParseAdd("CryptoUpdater/1.0");
+// Yahoo rejects requests without a browser-like user agent.
+http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; CryptoUpdater/1.0)");
 
 var today = DateOnly.FromDateTime(DateTime.UtcNow);
 var failures = 0;
@@ -63,6 +64,9 @@ foreach (var symbol in symbols)
         failures++;
         Console.Error.WriteLine($"[{symbol}] failed: {ex.Message}");
     }
+
+    // Be polite to Yahoo between symbols.
+    await Task.Delay(500);
 }
 
 return failures == 0 ? 0 : 1;
@@ -86,10 +90,10 @@ static async Task UpdateSymbolAsync(HttpClient http, string symbol, string outpu
         }
     }
 
-    // Fetch from the day after the last stored one (the last stored day is refreshed too).
+    // Fetch from the last stored day (it is refreshed too), or from the start date for a new file.
     var fetchFrom = rows.Count > 0 ? rows.Keys.Max() : startDate;
 
-    var fetched = await FetchDailyCandlesAsync(http, symbol, fetchFrom, today);
+    var fetched = await FetchDailyCandlesAsync(http, YahooTicker(symbol), fetchFrom, today);
     foreach (var (date, line) in fetched)
     {
         rows[date] = line;
@@ -107,53 +111,83 @@ static async Task UpdateSymbolAsync(HttpClient http, string symbol, string outpu
     Console.WriteLine($"[{symbol}] {fetched.Count} candle(s) fetched, {rows.Count} total -> {path}");
 }
 
+// "BTCUSDT" -> "BTC-USD". Yahoo quotes these pairs in USD.
+static string YahooTicker(string symbol) =>
+    symbol.EndsWith("USDT", StringComparison.Ordinal)
+        ? $"{symbol[..^4]}-USD"
+        : throw new ArgumentException($"Unsupported symbol: {symbol}");
+
 static async Task<List<(DateOnly Date, string Line)>> FetchDailyCandlesAsync(
-    HttpClient http, string symbol, DateOnly from, DateOnly to)
+    HttpClient http, string ticker, DateOnly from, DateOnly to)
 {
-    var result = new List<(DateOnly, string)>();
-    var cursor = new DateTimeOffset(from.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero).ToUnixTimeMilliseconds();
-    var end = new DateTimeOffset(to.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero).ToUnixTimeMilliseconds();
+    // Yahoo's period2 is exclusive, so ask up to and including "to".
+    var period1 = new DateTimeOffset(from.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero).ToUnixTimeSeconds();
+    var period2 = new DateTimeOffset(to.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero).ToUnixTimeSeconds();
 
-    while (cursor < end)
+    var url = $"{YahooChartUrl}/{Uri.EscapeDataString(ticker)}?period1={period1}&period2={period2}&interval=1d&events=history";
+    using var response = await http.GetAsync(url);
+    response.EnsureSuccessStatusCode();
+
+    using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+    var root = doc.RootElement.GetProperty("chart");
+
+    if (root.TryGetProperty("error", out var error) && error.ValueKind == JsonValueKind.Object)
     {
-        var url = $"{BinanceKlinesUrl}?symbol={symbol}&interval=1d&startTime={cursor}&endTime={end}&limit={MaxCandlesPerRequest}";
-        using var response = await http.GetAsync(url);
-        response.EnsureSuccessStatusCode();
+        throw new InvalidOperationException($"Yahoo error: {error.GetRawText()}");
+    }
 
-        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
-        var candles = doc.RootElement.EnumerateArray().ToList();
-        if (candles.Count == 0)
+    var chartResult = root.GetProperty("result")[0];
+    if (!chartResult.TryGetProperty("timestamp", out var timestamps) || timestamps.ValueKind != JsonValueKind.Array)
+    {
+        return [];
+    }
+
+    var quote = chartResult.GetProperty("indicators").GetProperty("quote")[0];
+    var opens = quote.GetProperty("open");
+    var highs = quote.GetProperty("high");
+    var lows = quote.GetProperty("low");
+    var closes = quote.GetProperty("close");
+    var volumes = quote.GetProperty("volume");
+
+    var result = new List<(DateOnly, string)>();
+    var index = 0;
+    foreach (var timestamp in timestamps.EnumerateArray())
+    {
+        var position = index++;
+
+        // Yahoo returns null for periods without data; skip those rows.
+        if (opens[position].ValueKind != JsonValueKind.Number ||
+            highs[position].ValueKind != JsonValueKind.Number ||
+            lows[position].ValueKind != JsonValueKind.Number ||
+            closes[position].ValueKind != JsonValueKind.Number)
         {
-            break;
+            continue;
         }
 
-        foreach (var candle in candles)
-        {
-            // Kline layout: [openTime, open, high, low, close, volume, closeTime, ...]
-            var openTime = candle[0].GetInt64();
-            var date = DateOnly.FromDateTime(DateTimeOffset.FromUnixTimeMilliseconds(openTime).UtcDateTime);
+        var date = DateOnly.FromDateTime(DateTimeOffset.FromUnixTimeSeconds(timestamp.GetInt64()).UtcDateTime);
 
-            var line = string.Join(';',
-                date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                candle[1].GetString(),
-                candle[2].GetString(),
-                candle[3].GetString(),
-                candle[4].GetString(),
-                candle[5].GetString());
+        var line = string.Join(';',
+            date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            FormatPrice(opens[position].GetDouble()),
+            FormatPrice(highs[position].GetDouble()),
+            FormatPrice(lows[position].GetDouble()),
+            FormatPrice(closes[position].GetDouble()),
+            volumes[position].ValueKind == JsonValueKind.Number
+                ? FormatPrice(volumes[position].GetDouble())
+                : "0");
 
-            result.Add((date, line));
-        }
-
-        var lastOpenTime = candles[^1][0].GetInt64();
-        cursor = lastOpenTime + 1;
-
-        if (candles.Count < MaxCandlesPerRequest)
-        {
-            break;
-        }
-
-        await Task.Delay(250); // stay well inside Binance's rate limits
+        result.Add((date, line));
     }
 
     return result;
+}
+
+// Yahoo sends 32-bit floats (e.g. 7200.17431640625, which is 7200.174 at float precision).
+// Formatting the float's shortest round-trip string recovers the intended decimal value.
+// The result is written as plain decimal text (no exponent), which decimal.Parse in the app expects.
+static string FormatPrice(double value)
+{
+    var shortest = ((float)value).ToString("R", CultureInfo.InvariantCulture);
+    var number = decimal.Parse(shortest, NumberStyles.Float, CultureInfo.InvariantCulture);
+    return number.ToString(CultureInfo.InvariantCulture);
 }
