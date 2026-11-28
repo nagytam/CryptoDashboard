@@ -79,7 +79,8 @@ export async function prompt(systemPrompt, conversation) {
     });
 
     try {
-        return await session.prompt(conversation);
+        const fitted = await fitConversation(session, conversation);
+        return await session.prompt(fitted);
     } finally {
         session.destroy();
     }
@@ -141,4 +142,28 @@ export async function testPrompt() {
     } catch (error) {
         return { ok: false, reply: null, milliseconds: Math.round(performance.now() - started), error: String(error?.message || error) };
     }
+}
+
+/** Tokens kept free for the answer itself. */
+const REPLY_RESERVE = 64;
+
+/**
+ * Drops the oldest lines of the transcript until it fits the session's context window, as Chrome
+ * measures it. The window differs by device and build, so the C# side cannot know the right size.
+ * The last line (the open "Assistant:" turn) is always kept.
+ */
+async function fitConversation(session, conversation) {
+    const lines = conversation.split("\n");
+    const room = session.contextWindow - session.contextUsage - REPLY_RESERVE;
+
+    while (lines.length > 1) {
+        const text = lines.join("\n");
+        if (await session.measureContextUsage(text) <= room) {
+            return text;
+        }
+
+        lines.shift();
+    }
+
+    return lines.join("\n");
 }
