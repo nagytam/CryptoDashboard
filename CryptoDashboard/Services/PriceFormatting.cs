@@ -20,6 +20,8 @@ public static class PriceFormatting
 
     public static string Volume(decimal value) => value.ToString("N0", CultureInfo.InvariantCulture);
 
+    public static string Quantity(decimal value) => value.ToString("#,##0.########", CultureInfo.InvariantCulture);
+
     /// <summary>Turns a trading pair such as "BTCUSDT" into the coin symbol "BTC".</summary>
     public static string CoinSymbol(string pair) => pair.Replace("USDT", "");
 
