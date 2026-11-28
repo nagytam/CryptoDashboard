@@ -12,8 +12,8 @@ public sealed record TradingSignal(DateOnly Date, TradeSide Side, decimal Close)
 public sealed record StrategySignal(string Symbol, string StrategyName, TradingSignal Signal);
 
 /// <summary>
-/// The next signal of one strategy on one coin: the close at which tomorrow's candle would change its decision.
-/// The simulator executes it at the following day's opening price.
+/// A next buy or sell level of one coin: the price at which tomorrow's close would bring the strategy's signal
+/// threshold into reach. The simulator executes the signal at the following day's opening price.
 /// </summary>
 public sealed record NextSignal(string Symbol, string StrategyName, TradeSide Side, decimal TriggerClose, decimal CurrentClose)
 {
@@ -75,54 +75,35 @@ public static class TradingSignals
     }
 
     /// <summary>
-    /// The next signal of the strategy: the close at which tomorrow's candle would change the decision it has today.
-    /// The price is found to within a tiny relative tolerance. Null when no close within a tenfold move, in either
-    /// direction, would change the decision.
+    /// The next buy level (at or below the latest close) and sell level (at or above it) of the coin's RSI mean
+    /// reversion strategy, using its stored optimal parameters. A buy is the close at which RSI would fall to the
+    /// oversold level, a sell the close at which it would rise to the overbought level. A level already passed
+    /// (RSI already beyond it) gives null on that side. Crossover strategies have no such level: their crossing price
+    /// always lies on the side that contradicts one of the two.
     /// </summary>
-    public static NextSignal? Next(string symbol, IReadOnlyList<CoinPrice> candles, ITradingStrategy strategy)
-    {
-        ArgumentNullException.ThrowIfNull(candles);
-        ArgumentNullException.ThrowIfNull(strategy);
-
-        if (candles.Count == 0 || candles[^1].Close <= 0m)
-        {
-            return null;
-        }
-
-        var current = candles[^1].Close;
-        var holding = strategy.DesiredPositions(candles)[^1];
-
-        // Tomorrow's decision when tomorrow closes at the given price. Every strategy here is monotone in that price,
-        // so the decision changes at a single price on each side of the latest close.
-        bool Flips(decimal close) => DecisionAfter(candles, strategy, close) != holding;
-
-        var triggers = new[]
-        {
-            Boundary(Flips, current, current * SearchLimitFactor),
-            Boundary(Flips, current, 0m),
-        }.OfType<decimal>().ToList();
-
-        if (triggers.Count == 0)
-        {
-            return null;
-        }
-
-        var trigger = triggers.MinBy(price => Math.Abs(price - current));
-        return new NextSignal(symbol, strategy.Name, holding ? TradeSide.Sell : TradeSide.Buy, trigger, current);
-    }
-
-    /// <summary>
-    /// The coin's nearest next signal among its strategies with stored optimal parameters, or null when the coin has
-    /// none or no strategy changes its decision within the search range.
-    /// </summary>
-    public static NextSignal? NearestNextForOptimalDefaults(CoinHistory coin)
+    public static (NextSignal? Buy, NextSignal? Sell) NextBuyAndSellForOptimalDefaults(CoinHistory coin)
     {
         ArgumentNullException.ThrowIfNull(coin);
 
-        return StrategiesWithOptimalDefaults(coin.Symbol)
-            .Select(strategy => Next(coin.Symbol, coin.Candles, strategy))
-            .OfType<NextSignal>()
-            .MinBy(signal => Math.Abs(signal.PercentFromCurrent));
+        if (OptimalDefaults.For(coin.Symbol) is not { } defaults || coin.Latest is not { } latest || latest.Close <= 0m)
+        {
+            return (null, null);
+        }
+
+        var rsi = defaults.RsiMeanReversion;
+        var strategy = new RsiMeanReversionStrategy(rsi.Period, rsi.Oversold, rsi.Overbought);
+        var closes = coin.Candles.Select(c => (double)c.Close).ToArray();
+        var current = latest.Close;
+
+        bool BelowOversold(decimal close) => RsiAfter(closes, rsi.Period, close) < (double)rsi.Oversold;
+        bool AboveOverbought(decimal close) => RsiAfter(closes, rsi.Period, close) > (double)rsi.Overbought;
+
+        var buy = Level(BelowOversold, current, 0m);
+        var sell = Level(AboveOverbought, current, current * SearchLimitFactor);
+
+        return (
+            buy is { } buyPrice ? new NextSignal(coin.Symbol, strategy.Name, TradeSide.Buy, buyPrice, current) : null,
+            sell is { } sellPrice ? new NextSignal(coin.Symbol, strategy.Name, TradeSide.Sell, sellPrice, current) : null);
     }
 
     private static IEnumerable<ITradingStrategy> StrategiesWithOptimalDefaults(string symbol)
@@ -136,44 +117,42 @@ public static class TradingSignals
         yield return new RsiMeanReversionStrategy(defaults.RsiMeanReversion.Period, defaults.RsiMeanReversion.Oversold, defaults.RsiMeanReversion.Overbought);
     }
 
-    private static bool DecisionAfter(IReadOnlyList<CoinPrice> candles, ITradingStrategy strategy, decimal close)
+    /// <summary>The RSI after a candle that closes at the given price, following the stored closes.</summary>
+    private static double RsiAfter(double[] closes, int period, decimal close)
     {
-        var last = candles[^1];
-        var extended = candles.Append(new CoinPrice(last.Date.AddDays(1), close, close, close, close, 0m)).ToList();
-        return strategy.DesiredPositions(extended)[^1];
+        var extended = new double[closes.Length + 1];
+        closes.CopyTo(extended, 0);
+        extended[^1] = (double)close;
+        return Indicators.Rsi(extended, period)[^1];
     }
 
     /// <summary>
-    /// The price closest to <paramref name="current"/> on the way to <paramref name="limit"/> where
-    /// <paramref name="flips"/> first becomes true, found by bisection. Null when it does not become true before the limit.
+    /// The price, from <paramref name="current"/> toward <paramref name="limit"/>, at which <paramref name="reached"/>
+    /// first becomes true, found by bisection. Null when it is already true at the current price or never becomes true
+    /// before the limit. The reported price is one where it is true, so it lies on the far side of the current price.
     /// </summary>
-    private static decimal? Boundary(Func<decimal, bool> flips, decimal current, decimal limit)
+    private static decimal? Level(Func<decimal, bool> reached, decimal current, decimal limit)
     {
-        if (flips(current))
-        {
-            return current;
-        }
-
-        if (!flips(limit))
+        if (reached(current) || !reached(limit))
         {
             return null;
         }
 
-        var unflipped = current;
-        var flipped = limit;
+        var unreached = current;
+        var reachedPrice = limit;
         var tolerance = Math.Max(current * RelativeTolerance, 0.00000001m);
-        while (Math.Abs(flipped - unflipped) > tolerance)
+        while (Math.Abs(reachedPrice - unreached) > tolerance)
         {
-            var middle = (unflipped + flipped) / 2m;
-            if (flips(middle))
+            var middle = (unreached + reachedPrice) / 2m;
+            if (reached(middle))
             {
-                flipped = middle;
+                reachedPrice = middle;
             }
             else
             {
-                unflipped = middle;
+                unreached = middle;
             }
         }
-        return flipped;
+        return reachedPrice;
     }
 }
