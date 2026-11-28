@@ -13,14 +13,15 @@
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="4.5.3" />
+    <!-- Reqnroll turns the .feature files into MSTest test methods at build time. -->
+    <PackageReference Include="Reqnroll.MSTest" Version="3.3.4" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
     <PackageReference Include="Microsoft.Playwright" Version="1.65.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CryptoDashboard.Server\CryptoDashboard.Server.csproj" />
-    <!-- The test ids that the pages render, so the tests select elements by the same constants. -->
     <ProjectReference Include="..\CryptoDashboard.Presentation\CryptoDashboard.Presentation.csproj" />
+    <ProjectReference Include="..\CryptoDashboard.Server\CryptoDashboard.Server.csproj" />
     <!-- Not a code dependency, but it makes MSBuild build the WebAssembly client before this project, so the
          publish below reuses that build instead of building the same project concurrently in a parallel build. -->
     <ProjectReference Include="..\CryptoDashboard\CryptoDashboard.csproj" ReferenceOutputAssembly="false" />

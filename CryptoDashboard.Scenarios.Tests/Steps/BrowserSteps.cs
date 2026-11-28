@@ -1,0 +1,84 @@
+using CryptoDashboard.Scenarios.Tests.Support;
+using Microsoft.Playwright;
+using Reqnroll;
+
+namespace CryptoDashboard.Scenarios.Tests.Steps;
+
+// Steps that drive the browser and check what is on the page. They are shared by all feature files.
+[Binding]
+public sealed class BrowserSteps(ScenarioContext scenario)
+{
+    // The client renders after WebAssembly starts, so assertions wait this long before failing.
+    private const float RenderTimeout = 60_000;
+
+    private BrowserSession Browser => scenario.Get<BrowserSession>();
+
+    private IPage Page => Browser.Page;
+
+    [Given("I open the dashboard")]
+    public async Task GivenIOpenTheDashboard()
+    {
+        await Page.GotoAsync(Browser.BaseAddress.ToString());
+    }
+
+    [Given("I open the page {string}")]
+    public async Task GivenIOpenThePage(string route)
+    {
+        await Page.GotoAsync(new Uri(Browser.BaseAddress, route).ToString());
+    }
+
+    [When("I click {string} in the main menu")]
+    public async Task WhenIClickInTheMainMenu(string menuItem)
+    {
+        await Page.Locator("nav[aria-label='Main']")
+            .GetByRole(AriaRole.Link, new() { Name = menuItem, Exact = true })
+            .ClickAsync();
+    }
+
+    [When("I click the link {string}")]
+    public async Task WhenIClickTheLink(string name)
+    {
+        await Page.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }).First.ClickAsync();
+    }
+
+    [When("I open the chart of {string}")]
+    public async Task WhenIOpenTheChartOf(string coinName)
+    {
+        await Page.GetByRole(AriaRole.Link, new() { Name = $"Chart of {coinName}", Exact = true }).ClickAsync();
+    }
+
+    [Then("I see the page heading {string}")]
+    public async Task ThenISeeThePageHeading(string heading)
+    {
+        await Assertions.Expect(Page.GetByRole(AriaRole.Heading, new() { Name = heading, Level = 1, Exact = true }))
+            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+    }
+
+    [Then("I see the section {string}")]
+    public async Task ThenISeeTheSection(string heading)
+    {
+        await Assertions.Expect(Page.GetByRole(AriaRole.Heading, new() { Name = heading, Level = 2, Exact = true }))
+            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+    }
+
+    [Then("I see the column header {string}")]
+    public async Task ThenISeeTheColumnHeader(string header)
+    {
+        await Assertions.Expect(Page.GetByRole(AriaRole.Columnheader, new() { Name = header, Exact = true }))
+            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+    }
+
+    [Then("I see the link {string}")]
+    public async Task ThenISeeTheLink(string name)
+    {
+        await Assertions.Expect(Page.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }).First)
+            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+    }
+
+    [Then("I see the text {string}")]
+    public async Task ThenISeeTheText(string text)
+    {
+        await Assertions.Expect(Page.GetByText(text).First)
+            .ToBeVisibleAsync(new() { Timeout = RenderTimeout });
+    }
+}
