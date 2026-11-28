@@ -36,7 +36,8 @@ else
                     <th class="text-end">Day high</th>
                     <th class="text-end">Day low</th>
                     <th class="text-end">Volume (USDT)</th>
-                    <th class="text-end">Next signal</th>
+                    <th class="text-end">Next buy</th>
+                    <th class="text-end">Next sell</th>
                     <th></th>
                 </tr>
             </thead>
@@ -57,12 +58,24 @@ else
                         <td class="text-end">$@PriceFormatting.Price(latest.Low)</td>
                         <td class="text-end">@PriceFormatting.Volume(latest.Volume)</td>
                         <td class="text-end">
-                            @if (_nextSignals[coin.Symbol] is { } next)
+                            @if (_nextSignals[coin.Symbol].Buy is { } level)
                             {
-                                <span class="badge @(next.Side == TradeSide.Buy ? "bg-success" : "bg-danger") me-1">@(next.Side == TradeSide.Buy ? "Buy" : "Sell")</span>
-                                <span>$@PriceFormatting.Price(next.TriggerClose)</span>
+                                <span>$@PriceFormatting.Price(level.TriggerClose)</span>
                                 <div class="small text-muted" title="Close of tomorrow's candle that would trigger the signal">
-                                    @PriceFormatting.Percent(next.PercentFromCurrent) · @next.StrategyName
+                                    @PriceFormatting.Percent(level.PercentFromCurrent) · @level.StrategyName
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-muted">n/a</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (_nextSignals[coin.Symbol].Sell is { } sellLevel)
+                            {
+                                <span>$@PriceFormatting.Price(sellLevel.TriggerClose)</span>
+                                <div class="small text-muted" title="Close of tomorrow's candle that would trigger the signal">
+                                    @PriceFormatting.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
                                 </div>
                             }
                             else
@@ -80,7 +93,7 @@ else
     </div>
 
     <p class="small text-muted mt-2 mb-0">
-        Next signal: the nearest buy or sell that a strategy with the stored optimal parameters would give, with the close of tomorrow's candle it would take.
+        Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow's candle that would trigger it.
     </p>
 
     <h2 class="h5 mt-4">Trading signals</h2>
@@ -123,7 +136,7 @@ else
 @code {
     private IReadOnlyList<CoinHistory> _coins = [];
     private IReadOnlyList<SignalRow> _signals = [];
-    private Dictionary<string, NextSignal?> _nextSignals = [];
+    private Dictionary<string, (NextSignal? Buy, NextSignal? Sell)> _nextSignals = [];
     private string _latestData = "n/a";
 
     private sealed record SignalRow(
@@ -146,7 +159,7 @@ else
             ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"
             : $"daily candle of {candleDate}";
 
-        _nextSignals = _coins.ToDictionary(c => c.Symbol, c => TradingSignals.NearestNextForOptimalDefaults(c));
+        _nextSignals = _coins.ToDictionary(c => c.Symbol, TradingSignals.NextBuyAndSellForOptimalDefaults);
 
         var coinsBySymbol = _coins.ToDictionary(c => c.Symbol);
         _signals = TradingSignals.LatestForOptimalDefaults(_coins)
