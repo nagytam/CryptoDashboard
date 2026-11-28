@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="CryptoDashboard/CryptoDashboard.csproj" />
   <Project Path="CryptoUpdater/CryptoUpdater.csproj" />
+  <Project Path="CryptoDashboard.Server/CryptoDashboard.Server.csproj" />
+  <Project Path="CryptoDashboard.Tests/CryptoDashboard.Tests.csproj" />
 </Solution>
