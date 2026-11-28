@@ -8,7 +8,9 @@
 
 <h1 class="mb-1">Crypto prices</h1>
 <p class="text-muted">
-    Daily prices in USD (Binance). Data as of @_asOf.
+    Daily prices in USD from
+    <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a>.
+    Latest data: <strong>@_latestData</strong>.
 </p>
 
 @if (_coins.Count == 0)
@@ -56,14 +58,18 @@ else
 
 @code {
     private IReadOnlyList<CoinHistory> _coins = [];
-    private string _asOf = "";
+    private string _latestData = "n/a";
 
     protected override void OnInitialized()
     {
         _coins = PriceHistory.Coins.Where(c => c.Latest is not null).ToList();
 
         var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
-        _asOf = newest == default ? "n/a" : newest.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var candleDate = newest == default ? "n/a" : newest.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+        _latestData = PriceHistory.LastUpdatedUtc is { } updated
+            ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"
+            : $"daily candle of {candleDate}";
     }
 
     private static string CoinSymbol(string pair) => pair.Replace("USDT", "");
