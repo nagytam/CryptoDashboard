@@ -31,6 +31,7 @@ else
                     <th class="text-end">Day high</th>
                     <th class="text-end">Day low</th>
                     <th class="text-end">Volume (USDT)</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -39,16 +40,19 @@ else
                     var latest = coin.Latest!;
                     <tr>
                         <td>
-                            <strong>@coin.Name</strong>
-                            <span class="text-muted ms-1">@CoinSymbol(coin.Symbol)</span>
+                            <a href="@CoinPageUrl(coin.Symbol)" class="fw-bold text-decoration-none">@coin.Name</a>
+                            <span class="text-muted ms-1">@PriceFormatting.CoinSymbol(coin.Symbol)</span>
                         </td>
-                        <td class="text-end">$@FormatPrice(latest.Close)</td>
-                        <td class="text-end @ChangeClass(coin.ChangePercent(1))">@ChangeText(coin.ChangePercent(1))</td>
-                        <td class="text-end @ChangeClass(coin.ChangePercent(7))">@ChangeText(coin.ChangePercent(7))</td>
-                        <td class="text-end @ChangeClass(coin.ChangePercent(30))">@ChangeText(coin.ChangePercent(30))</td>
-                        <td class="text-end">$@FormatPrice(latest.High)</td>
-                        <td class="text-end">$@FormatPrice(latest.Low)</td>
-                        <td class="text-end">@latest.Volume.ToString("N0", CultureInfo.InvariantCulture)</td>
+                        <td class="text-end">$@PriceFormatting.Price(latest.Close)</td>
+                        <td class="text-end @PriceFormatting.ChangeClass(coin.ChangePercent(1))">@PriceFormatting.Percent(coin.ChangePercent(1))</td>
+                        <td class="text-end @PriceFormatting.ChangeClass(coin.ChangePercent(7))">@PriceFormatting.Percent(coin.ChangePercent(7))</td>
+                        <td class="text-end @PriceFormatting.ChangeClass(coin.ChangePercent(30))">@PriceFormatting.Percent(coin.ChangePercent(30))</td>
+                        <td class="text-end">$@PriceFormatting.Price(latest.High)</td>
+                        <td class="text-end">$@PriceFormatting.Price(latest.Low)</td>
+                        <td class="text-end">@PriceFormatting.Volume(latest.Volume)</td>
+                        <td class="text-end">
+                            <a href="@CoinPageUrl(coin.Symbol)" class="btn btn-sm btn-outline-primary">Chart</a>
+                        </td>
                     </tr>
                 }
             </tbody>
@@ -65,25 +69,12 @@ else
         _coins = PriceHistory.Coins.Where(c => c.Latest is not null).ToList();
 
         var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
-        var candleDate = newest == default ? "n/a" : newest.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var candleDate = newest == default ? "n/a" : PriceFormatting.Date(newest);
 
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
             ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"
             : $"daily candle of {candleDate}";
     }
 
-    private static string CoinSymbol(string pair) => pair.Replace("USDT", "");
-
-    private static string FormatPrice(decimal value) =>
-        value >= 1
-            ? value.ToString("#,##0.00", CultureInfo.InvariantCulture)
-            : value.ToString("0.0000##", CultureInfo.InvariantCulture);
-
-    private static string ChangeClass(decimal? percent) =>
-        percent is null ? "text-muted" : percent >= 0 ? "text-success" : "text-danger";
-
-    private static string ChangeText(decimal? percent) =>
-        percent is null
-            ? "n/a"
-            : (percent >= 0 ? "+" : "") + percent.Value.ToString("0.00", CultureInfo.InvariantCulture) + "%";
+    private static string CoinPageUrl(string symbol) => $"coin/{symbol}";
 }
