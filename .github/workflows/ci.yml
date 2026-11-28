@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore CryptoDashboard.slnx
+
+      - name: Build (warnings are errors)
+        run: dotnet build CryptoDashboard.slnx -c Release --no-restore -warnaserror
+
+      - name: Publish web app
+        run: dotnet publish CryptoDashboard/CryptoDashboard.csproj -c Release -o dist --no-build --nologo
+
+      # Fail the build if the embedded price history files are missing from the published app.
+      - name: Verify embedded price history
+        run: |
+          for symbol in BTCUSDT ETHUSDT SOLUSDT XRPUSDT ADAUSDT DOGEUSDT; do
+            if ! grep -aq "${symbol}.txt" dist/wwwroot/_framework/CryptoDashboard.*.wasm; then
+              echo "::error::${symbol}.txt is not embedded in the published app"
+              exit 1
+            fi
+          done
+
+      - name: Upload published site
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/wwwroot
+          retention-days: 7
