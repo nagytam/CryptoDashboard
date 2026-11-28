@@ -94,8 +94,26 @@ else
                                 @onclick="() => SelectRange(range)">@range.Label</button>
                     }
                 </div>
-                <button type="button" class="btn btn-primary" @onclick="Run">Run simulation</button>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-primary" disabled="@_optimizing"
+                            title="Search the parameter grid of the selected strategy and apply the best parameters"
+                            @onclick="AutoOptimizeAsync">Auto</button>
+                    <button type="button" class="btn btn-primary" disabled="@_optimizing" @onclick="Run">Run simulation</button>
+                </div>
             </div>
+
+            @if (_optimizing)
+            {
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between small text-muted">
+                        <span>Optimizing @_strategyLabel parameters…</span>
+                        <span>@((int)(_progress * 100))%</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-label="Optimizer progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@((int)(_progress * 100))">
+                        <div class="progress-bar" style="width: @((int)(_progress * 100))%"></div>
+                    </div>
+                </div>
+            }
         </div>
     </div>
 
@@ -105,6 +123,48 @@ else
     }
     else if (_result is { } result && _benchmark is { } benchmark)
     {
+        @if (_optimizationRows is { Count: > 0 } optimizationRows)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+                        <h2 class="h6 mb-0">Auto optimizer</h2>
+                        <span class="small text-muted">Searched @_optimizedCount parameter sets over the selected period. Best first.</span>
+                    </div>
+                    <div class="table-responsive mt-2">
+                        <table class="table table-sm mb-2">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Parameters</th>
+                                    <th class="text-end">Final value</th>
+                                    <th class="text-end">Return</th>
+                                    <th class="text-end">Trades</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (var rank = 0; rank < optimizationRows.Count; rank++)
+                                {
+                                    var row = optimizationRows[rank];
+                                    <tr class="@(rank == 0 ? "table-success" : "")">
+                                        <td>@(rank + 1)</td>
+                                        <td>@row.Parameters</td>
+                                        <td class="text-end">$@PriceFormatting.Price(row.FinalValue)</td>
+                                        <td class="text-end @PriceStyle.ChangeClass(row.ReturnPercent)">@PriceFormatting.Percent(row.ReturnPercent)</td>
+                                        <td class="text-end">@row.TradeCount</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="small text-muted">
+                        The best row is applied and simulated above. It was fitted to this same history, so it shows what would have worked
+                        in the past, not what will work next.
+                    </div>
+                </div>
+            </div>
+        }
+
         <div class="row g-3 mb-3">
             <div class="col-6 col-lg-3">
                 <div class="card h-100"><div class="card-body">
@@ -243,6 +303,8 @@ else
     private decimal _oversold = 30m;
     private decimal _overbought = 70m;
 
+    private sealed record OptimizationRow(string Parameters, decimal FinalValue, decimal ReturnPercent, int TradeCount);
+
     private SimulationResult? _result;
     private SimulationResult? _benchmark;
     private List<ChartPoint> _strategyChart = [];
@@ -250,6 +312,11 @@ else
     private string _strategyName = "";
     private string? _error;
     private int _runId;
+
+    private bool _optimizing;
+    private double _progress;
+    private List<OptimizationRow>? _optimizationRows;
+    private int _optimizedCount;
 
     protected override void OnInitialized()
     {
@@ -271,6 +338,8 @@ else
         Run();
     }
 
+    private string _strategyLabel => _strategy == StrategyKind.SmaCrossover ? "SMA crossover" : "RSI mean reversion";
+
     /// <summary>Runs the selected strategy and buy-and-hold over the selected period.</summary>
     private void Run()
     {
@@ -280,6 +349,7 @@ else
         _strategyChart = [];
         _benchmarkChart = [];
         _error = null;
+        _optimizationRows = null;
 
         var coin = _coins.FirstOrDefault(c => c.Symbol == _symbol);
         if (coin?.Latest is not { } latest)
@@ -304,6 +374,80 @@ else
         catch (ArgumentException ex)
         {
             _error = ex.Message;
+        }
+    }
+
+    /// <summary>
+    /// Searches the selected strategy's parameter grid over the selected coin and period, applies the best
+    /// parameters to the form and runs the simulation with them.
+    /// </summary>
+    private async Task AutoOptimizeAsync()
+    {
+        _runId++;
+        _result = null;
+        _benchmark = null;
+        _error = null;
+        _optimizationRows = null;
+
+        if (_strategy == StrategyKind.BuyAndHold)
+        {
+            _error = "Buy and hold has no parameters to optimize. Choose a strategy with parameters.";
+            return;
+        }
+
+        var coin = _coins.FirstOrDefault(c => c.Symbol == _symbol);
+        if (coin?.Latest is not { } latest)
+        {
+            _error = "No price history is available for this coin.";
+            return;
+        }
+
+        _optimizing = true;
+        _progress = 0;
+
+        try
+        {
+            var from = _range.Days is { } days ? latest.Date.AddDays(-days) : (DateOnly?)null;
+            var fee = _feePercent / 100m;
+            void OnProgress(double p)
+            {
+                _progress = p;
+                StateHasChanged();
+            }
+
+            if (_strategy == StrategyKind.SmaCrossover)
+            {
+                var report = await StrategyOptimizer.OptimizeSmaAsync(coin.Candles, from, _investment, fee, OnProgress);
+                _fastPeriod = report.Top[0].Parameters.FastPeriod;
+                _slowPeriod = report.Top[0].Parameters.SlowPeriod;
+                _optimizedCount = report.Evaluated;
+                _optimizationRows = report.Top.Select(e => new OptimizationRow(
+                    $"Fast {e.Parameters.FastPeriod} / slow {e.Parameters.SlowPeriod} days",
+                    e.FinalValue, e.ReturnPercent, e.TradeCount)).ToList();
+            }
+            else
+            {
+                var report = await StrategyOptimizer.OptimizeRsiAsync(coin.Candles, from, _investment, fee, OnProgress);
+                _rsiPeriod = report.Top[0].Parameters.Period;
+                _oversold = report.Top[0].Parameters.Oversold;
+                _overbought = report.Top[0].Parameters.Overbought;
+                _optimizedCount = report.Evaluated;
+                _optimizationRows = report.Top.Select(e => new OptimizationRow(
+                    $"RSI {e.Parameters.Period} days, buy below {e.Parameters.Oversold:0}, sell above {e.Parameters.Overbought:0}",
+                    e.FinalValue, e.ReturnPercent, e.TradeCount)).ToList();
+            }
+
+            var rows = _optimizationRows;
+            Run();
+            _optimizationRows = _error is null ? rows : null;
+        }
+        catch (ArgumentException ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _optimizing = false;
         }
     }
 

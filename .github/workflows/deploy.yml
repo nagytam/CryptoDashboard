@@ -53,11 +53,16 @@ jobs:
       - name: Add .nojekyll file
         run: touch dist/wwwroot/.nojekyll
 
+      # Each run attempt gets its own artifact name. A re-run otherwise uploads a second artifact
+      # called "github-pages" to the same run, and deploy-pages refuses to choose between them.
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist/wwwroot
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
