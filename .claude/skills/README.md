@@ -1,0 +1,1 @@
+The skills in this folder are copied from https://github.com/dotnet/skills (plugins: dotnet, dotnet-blazor, dotnet-msbuild, dotnet-nuget, dotnet11) at commit a273ceb. They are licensed under the MIT License; see LICENSE-dotnet-skills.txt.
