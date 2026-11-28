@@ -84,3 +84,61 @@ export async function prompt(systemPrompt, conversation) {
         session.destroy();
     }
 }
+
+/**
+ * What this page needs to know to explain why Gemini Nano is or is not here. Every probe is guarded,
+ * so the diagnostics themselves never throw.
+ */
+export async function diagnostics() {
+    const nav = navigator;
+    const ua = nav.userAgent || "";
+    const chrome = /Chrome\/([\d.]+)/.exec(ua);
+    const info = {
+        secureContext: window.isSecureContext === true,
+        origin: location.origin,
+        userAgent: ua,
+        chromeVersion: chrome ? chrome[1] : null,
+        platform: nav.userAgentData?.platform || nav.platform || "unknown",
+        mobile: nav.userAgentData?.mobile ?? /Android|iPhone|iPad/.test(ua),
+        promptApi: isSupported(),
+        webGpu: "gpu" in nav,
+        cpuThreads: nav.hardwareConcurrency ?? null,
+        deviceMemoryGb: nav.deviceMemory ?? null,
+        availability: null,
+        availabilityError: null,
+        params: null,
+        paramsError: null,
+    };
+
+    if (!info.promptApi) {
+        return info;
+    }
+
+    try {
+        info.availability = await LanguageModel.availability(OPTIONS);
+    } catch (error) {
+        info.availabilityError = String(error?.message || error);
+    }
+
+    try {
+        const params = await LanguageModel.params();
+        info.params = params
+            ? { defaultTopK: params.defaultTopK, maxTopK: params.maxTopK, defaultTemperature: params.defaultTemperature, maxTemperature: params.maxTemperature }
+            : null;
+    } catch (error) {
+        info.paramsError = String(error?.message || error);
+    }
+
+    return info;
+}
+
+/** Runs a one-word prompt and reports the reply and how long it took. Used to prove the model loads and answers. */
+export async function testPrompt() {
+    const started = performance.now();
+    try {
+        const reply = await prompt("You are a connectivity check.", "Reply with the single word OK.");
+        return { ok: true, reply: String(reply).trim(), milliseconds: Math.round(performance.now() - started), error: null };
+    } catch (error) {
+        return { ok: false, reply: null, milliseconds: Math.round(performance.now() - started), error: String(error?.message || error) };
+    }
+}

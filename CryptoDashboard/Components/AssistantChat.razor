@@ -5,71 +5,51 @@
 @inject BrowserGeminiNanoClient BrowserModel
 @inject GeminiNanoOptions Options
 
-<section class="card mt-4" aria-labelledby="assistant-heading">
-    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <h2 id="assistant-heading" class="h5 mb-0">Ask about the prices</h2>
-        <span class="small text-muted">@_engine</span>
-    </div>
-    <div class="card-body">
-        <p class="text-muted small mb-3">
-            Answers come from the daily price history on this page. The model looks up figures with tools,
-            so it quotes the data rather than recalling prices.
-        </p>
+@if (Options.Transport == GeminiNanoTransport.Browser && _availability is null)
+{
+    @* Still asking the browser: render nothing rather than flash the hint. *@
+}
+else if (Options.Transport == GeminiNanoTransport.Browser && _availability != "available")
+{
+    <section class="card mt-4" aria-labelledby="assistant-hint-heading">
+        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h2 id="assistant-hint-heading" class="h5 mb-1">Price assistant unavailable</h2>
+                <p class="small text-muted mb-0">
+                    The assistant answers with Gemini Nano, which this browser does not provide right now
+                    (status: <code>@_availability</code>).
+                </p>
+            </div>
+            <a class="btn btn-sm btn-outline-primary" href="gemini-nano">Why, and how to enable it</a>
+        </div>
+    </section>
+}
+else
+{
+    <section class="card mt-4" aria-labelledby="assistant-heading">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h2 id="assistant-heading" class="h5 mb-0">Ask about the prices</h2>
+            <span class="small text-muted">@_engine</span>
+        </div>
+        <div class="card-body">
+            <p class="text-muted small mb-3">
+                Answers come from the daily price history on this page. The model looks up figures with tools,
+                so it quotes the data rather than recalling prices.
+            </p>
 
-        @if (Options.Transport == GeminiNanoTransport.Browser)
-        {
-            @switch (_availability)
-            {
-                case "available":
-                    <div class="alert alert-success py-2 small">Gemini Nano is on this device and ready.</div>
-                    break;
-
-                case "downloadable":
-                    <div class="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2 small">
-                        <span>Gemini Nano is not on this device yet. Chrome downloads it once, which can be several gigabytes.</span>
-                        <button class="btn btn-sm btn-primary" @onclick="DownloadAsync" disabled="@_downloading">Download Gemini Nano</button>
-                    </div>
-                    break;
-
-                case "downloading":
-                    <div class="alert alert-info py-2 small">Chrome is downloading Gemini Nano…</div>
-                    break;
-
-                case "unavailable":
-                    <div class="alert alert-warning py-2 small">
-                        Chrome cannot provide Gemini Nano here. It needs desktop Chrome with the built-in AI enabled and
-                        enough free disk space and GPU memory. <code>chrome://on-device-internals</code> shows the reason.
-                    </div>
-                    break;
-            }
-
-            @if (_downloading)
-            {
-                <div class="progress mb-3" role="progressbar" aria-valuenow="@((int)(_progress * 100))" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar" style="width: @(_progress * 100)%"></div>
-                </div>
-            }
-
-            @if (_downloadError is not null)
-            {
-                <div class="alert alert-danger py-2 small">@_downloadError</div>
-            }
-        }
-
-        <SfAIAssistView Height="420px"
-                        PromptPlaceholder="Ask about a coin or a period…"
-                        PromptRequested="OnPromptRequested" />
-    </div>
-</section>
+            <SfAIAssistView Height="420px"
+                            PromptPlaceholder="Ask about a coin or a period…"
+                            PromptRequested="OnPromptRequested" />
+        </div>
+    </section>
+}
 
 @code {
     /// <summary>The model's view of the conversation: user questions, replies, tool calls and results.</summary>
     private readonly List<ChatMessage> _history = [];
 
-    private string _availability = "unavailable";
-    private bool _downloading;
-    private double _progress;
-    private string? _downloadError;
+    /// <summary>Null while the browser is being asked; then Chrome's availability word.</summary>
+    private string? _availability;
 
     private string _engine => Options.Transport == GeminiNanoTransport.Browser
         ? "Gemini Nano, in this browser"
@@ -80,32 +60,6 @@
         if (Options.Transport == GeminiNanoTransport.Browser)
         {
             _availability = await BrowserModel.GetAvailabilityAsync();
-        }
-    }
-
-    private async Task DownloadAsync()
-    {
-        _downloading = true;
-        _downloadError = null;
-        _progress = 0;
-
-        try
-        {
-            await BrowserModel.DownloadAsync(async fraction =>
-            {
-                _progress = fraction;
-                await InvokeAsync(StateHasChanged);
-            });
-
-            _availability = await BrowserModel.GetAvailabilityAsync();
-        }
-        catch (Exception exception)
-        {
-            _downloadError = $"The download did not complete: {exception.Message}";
-        }
-        finally
-        {
-            _downloading = false;
         }
     }
 
