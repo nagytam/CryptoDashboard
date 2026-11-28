@@ -71,7 +71,7 @@ else
     private static string FormatPrice(decimal value) =>
         value >= 1
             ? value.ToString("#,##0.00", CultureInfo.InvariantCulture)
-            : value.ToString("0.00000000", CultureInfo.InvariantCulture);
+            : value.ToString("0.0000##", CultureInfo.InvariantCulture);
 
     private static string ChangeClass(decimal? percent) =>
         percent is null ? "text-muted" : percent >= 0 ? "text-success" : "text-danger";
