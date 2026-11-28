@@ -63,8 +63,10 @@ jobs:
             --title "Update price history ($(date -u +'%Y-%m-%d %H:%M') UTC)" \
             --body "Automated hourly update of the price history files."
 
-          # Enable auto-merge: GitHub merges once required checks pass (merges immediately if there are none).
-          gh pr merge "$BRANCH" --auto --squash --delete-branch
+          # Enable auto-merge: GitHub merges once required checks pass. It refuses when the PR is already
+          # mergeable with nothing to wait for ("clean status"), so merge directly in that case.
+          gh pr merge "$BRANCH" --auto --squash --delete-branch \
+            || gh pr merge "$BRANCH" --squash --delete-branch
 
           # Pushes and merges made with GITHUB_TOKEN do not trigger other workflows,
           # so start the deploy explicitly. The price files are embedded into the app at build time.
