@@ -19,13 +19,16 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CryptoDashboard.Server\CryptoDashboard.Server.csproj" />
+    <!-- Not a code dependency, but it makes MSBuild build the WebAssembly client before this project, so the
+         publish below reuses that build instead of building the same project concurrently in a parallel build. -->
+    <ProjectReference Include="..\CryptoDashboard\CryptoDashboard.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <!-- Publish the WebAssembly client into <output>/client, the same output GitHub Pages receives. -->
   <Target Name="PublishClient" AfterTargets="Build">
     <MSBuild Projects="..\CryptoDashboard\CryptoDashboard.csproj"
              Targets="Publish"
-             Properties="Configuration=$(Configuration);PublishDir=$(TargetDir)client/;NoBuild=false" />
+             Properties="Configuration=$(Configuration);PublishDir=$(TargetDir)client/;NoBuild=true" />
   </Target>
 
 </Project>
