@@ -36,8 +36,8 @@ else
                     <th class="text-end">Day high</th>
                     <th class="text-end">Day low</th>
                     <th class="text-end">Volume (USDT)</th>
-                    <th class="text-end">Next buy</th>
-                    <th class="text-end">Next sell</th>
+                    <th class="text-end" title="The price at which the strategy would change its decision to buy. It is a trigger, not a suggested buy price.">Next buy</th>
+                    <th class="text-end" title="The price at which the strategy would change its decision to sell. It is a trigger, not a suggested sell price.">Next sell</th>
                     <th></th>
                 </tr>
             </thead>
@@ -94,6 +94,7 @@ else
 
     <p class="small text-muted mt-2 mb-0">
         Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow's candle that would trigger it.
+        These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.
     </p>
 
     <h2 class="h5 mt-4">Trading signals</h2>
