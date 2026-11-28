@@ -15,8 +15,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Price history files written by CryptoUpdater. Embedded under their file name, e.g. "BTCUSDT.txt". -->
-    <EmbeddedResource Include="Data\*.txt" LogicalName="%(Filename)%(Extension)" />
+    <!-- Price history files written by CryptoUpdater, gzip-compressed at the highest level.
+         Embedded under their file name, e.g. "BTCUSDT.txt.gz". -->
+    <EmbeddedResource Include="Data\*.txt.gz" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Data\updated.txt" LogicalName="updated.txt" />
   </ItemGroup>
 
   <ItemGroup>

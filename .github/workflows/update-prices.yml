@@ -33,7 +33,7 @@ jobs:
         with:
           global-json-file: global.json
 
-      # Writes CryptoDashboard.Infrastructure/Data/*.txt. Runs from the repository root, which matches the default --output.
+      # Writes CryptoDashboard.Infrastructure/Data/*.txt.gz. Runs from the repository root, which matches the default --output.
       - name: Download price history
         run: dotnet run --project CryptoUpdater/CryptoUpdater.csproj -c Release
 
