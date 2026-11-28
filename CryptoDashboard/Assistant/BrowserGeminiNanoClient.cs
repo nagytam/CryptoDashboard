@@ -56,6 +56,34 @@ public sealed class BrowserGeminiNanoClient(IJSRuntime js) : IChatCompletionClie
         }
     }
 
+    /// <summary>Probes the browser and the Prompt API for the diagnostics page. Never throws.</summary>
+    public async Task<BrowserModelDiagnostics> GetDiagnosticsAsync()
+    {
+        try
+        {
+            var module = await ModuleAsync();
+            return await module.InvokeAsync<BrowserModelDiagnostics>("diagnostics");
+        }
+        catch (Exception exception)
+        {
+            return new BrowserModelDiagnostics { BridgeError = exception.Message };
+        }
+    }
+
+    /// <summary>Sends a one-word prompt to the model to prove that it loads and answers.</summary>
+    public async Task<BrowserModelTest> TestPromptAsync()
+    {
+        try
+        {
+            var module = await ModuleAsync();
+            return await module.InvokeAsync<BrowserModelTest>("testPrompt");
+        }
+        catch (Exception exception)
+        {
+            return new BrowserModelTest { Ok = false, Error = exception.Message };
+        }
+    }
+
     /// <summary>Downloads Gemini Nano if needed. Must be called from a click handler.</summary>
     public async Task DownloadAsync(Func<double, Task> onProgress)
     {
