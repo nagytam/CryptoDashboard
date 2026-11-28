@@ -1,5 +1,6 @@
 @page "/"
 @using System.Globalization
+@using CryptoDashboard.Components
 @using CryptoDashboard.Models
 @using CryptoDashboard.Services
 @inject PriceHistoryService PriceHistory
@@ -59,6 +60,8 @@ else
         </table>
     </div>
 }
+
+<AssistantChat />
 
 <footer class="mt-4 small text-muted">
     &copy; 2026 Tamas Nagy · MIT License ·
