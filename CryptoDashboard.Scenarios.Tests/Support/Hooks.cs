@@ -33,7 +33,15 @@ public sealed class Hooks
     {
         if (scenario.TryGetValue(out BrowserSession? session) && session is not null)
         {
+            var errors = session.BrowserErrors.ToList();
             await session.DisposeAsync();
+
+            // A scenario that passes while the page logs an error is still a broken page.
+            if (errors.Count > 0)
+            {
+                throw new InvalidOperationException(
+                    "The page logged browser errors:" + Environment.NewLine + string.Join(Environment.NewLine, errors));
+            }
         }
     }
 }
