@@ -1,0 +1,73 @@
+name: Update price history
+
+on:
+  schedule:
+    # Hourly, at 7 minutes past the hour (UTC). Scheduled runs only start from the default branch.
+    - cron: '7 * * * *'
+  workflow_dispatch:
+    inputs:
+      base_branch:
+        description: 'Branch the price PR targets. Use a non-main branch for test runs.'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: write       # push the update branch
+  pull-requests: write  # open and merge the PR
+  actions: write        # trigger the deploy workflow after a merge to main
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.base_branch || 'main' }}
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      # Writes CryptoDashboard/Data/*.txt. Runs from the repository root, which matches the default --output.
+      - name: Download price history
+        run: dotnet run --project CryptoUpdater/CryptoUpdater.csproj -c Release
+
+      - name: Open PR, merge it, and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ inputs.base_branch || 'main' }}
+        run: |
+          set -euo pipefail
+
+          git add CryptoDashboard/Data
+          if git diff --cached --quiet; then
+            echo "No price changes."
+            exit 0
+          fi
+
+          BRANCH="price-update-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit -m "Update price history ($(date -u +'%Y-%m-%d %H:%M') UTC)"
+          git push origin "$BRANCH"
+
+          gh pr create \
+            --base "$BASE_BRANCH" \
+            --head "$BRANCH" \
+            --title "Update price history ($(date -u +'%Y-%m-%d %H:%M') UTC)" \
+            --body "Automated hourly update of the price history files."
+
+          # Merge right away. Auto-merge is not enabled on this repository.
+          gh pr merge "$BRANCH" --squash --delete-branch
+
+          # Pushes and merges made with GITHUB_TOKEN do not trigger other workflows,
+          # so start the deploy explicitly. The price files are embedded into the app at build time.
+          if [ "$BASE_BRANCH" = "main" ]; then
+            gh workflow run deploy.yml --ref main
+          fi
