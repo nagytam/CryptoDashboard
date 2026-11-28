@@ -36,6 +36,7 @@ else
                     <th class="text-end">Day high</th>
                     <th class="text-end">Day low</th>
                     <th class="text-end">Volume (USDT)</th>
+                    <th class="text-end">Next signal</th>
                     <th></th>
                 </tr>
             </thead>
@@ -56,6 +57,20 @@ else
                         <td class="text-end">$@PriceFormatting.Price(latest.Low)</td>
                         <td class="text-end">@PriceFormatting.Volume(latest.Volume)</td>
                         <td class="text-end">
+                            @if (_nextSignals[coin.Symbol] is { } next)
+                            {
+                                <span class="badge @(next.Side == TradeSide.Buy ? "bg-success" : "bg-danger") me-1">@(next.Side == TradeSide.Buy ? "Buy" : "Sell")</span>
+                                <span>$@PriceFormatting.Price(next.TriggerClose)</span>
+                                <div class="small text-muted" title="Close of tomorrow's candle that would trigger the signal">
+                                    @PriceFormatting.Percent(next.PercentFromCurrent) · @next.StrategyName
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-muted">n/a</span>
+                            }
+                        </td>
+                        <td class="text-end">
                             <a href="@CoinPageUrl(coin.Symbol)" class="btn btn-sm btn-outline-primary">Chart</a>
                         </td>
                     </tr>
@@ -63,6 +78,10 @@ else
             </tbody>
         </table>
     </div>
+
+    <p class="small text-muted mt-2 mb-0">
+        Next signal: the nearest buy or sell that a strategy with the stored optimal parameters would give, with the close of tomorrow's candle it would take.
+    </p>
 
     <h2 class="h5 mt-4">Trading signals</h2>
     <p class="small text-muted">
@@ -104,6 +123,7 @@ else
 @code {
     private IReadOnlyList<CoinHistory> _coins = [];
     private IReadOnlyList<SignalRow> _signals = [];
+    private Dictionary<string, NextSignal?> _nextSignals = [];
     private string _latestData = "n/a";
 
     private sealed record SignalRow(
@@ -125,6 +145,8 @@ else
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
             ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"
             : $"daily candle of {candleDate}";
+
+        _nextSignals = _coins.ToDictionary(c => c.Symbol, c => TradingSignals.NearestNextForOptimalDefaults(c));
 
         var coinsBySymbol = _coins.ToDictionary(c => c.Symbol);
         _signals = TradingSignals.LatestForOptimalDefaults(_coins)
