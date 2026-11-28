@@ -53,6 +53,26 @@ public class HomePageTests
             .ToBeVisibleAsync();
     }
 
+    [TestMethod]
+    public async Task HomePage_StartsWithThreeCoins_AndCanRemoveAndAddThem()
+    {
+        var page = await _browser!.NewPageAsync();
+        await page.GotoAsync(_server.ServerAddress.ToString());
+        await Assertions.Expect(page.GetByRole(AriaRole.Heading, new() { Name = "Crypto prices" }))
+            .ToBeVisibleAsync(new() { Timeout = 60_000 });
+
+        var rows = page.Locator("tbody tr");
+        await Assertions.Expect(rows).ToHaveCountAsync(3);
+
+        await page.Locator("tr", new() { HasText = "Ethereum" })
+            .GetByRole(AriaRole.Button, new() { Name = "Remove" })
+            .ClickAsync();
+        await Assertions.Expect(rows).ToHaveCountAsync(2);
+
+        await page.GetByRole(AriaRole.Button, new() { Name = "Add ETH" }).ClickAsync();
+        await Assertions.Expect(rows).ToHaveCountAsync(3);
+    }
+
     // Every page resolves its services when it renders, so this catches a broken dependency wiring on each route.
     [TestMethod]
     [DataRow("simulator", "Trade simulator")]

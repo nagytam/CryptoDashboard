@@ -1,5 +1,6 @@
 @page "/"
 @using System.Globalization
+@using CryptoDashboard.Commands
 @using CryptoDashboard.Components
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
@@ -7,6 +8,7 @@
 @using CryptoDashboard.Domain.Simulation
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
+@inject DashboardCoins Dashboard
 
 <PageTitle>CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -18,83 +20,114 @@
     Want to test a strategy? Try the <a href="simulator">trade simulator</a>.
 </p>
 
-@if (_coins.Count == 0)
+@if (_allCoins.Count == 0)
 {
     <div class="alert alert-warning">No price history has been embedded in this build.</div>
 }
 else
 {
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead>
-                <tr>
-                    <th>Coin</th>
-                    <th class="text-end">Price</th>
-                    <th class="text-end">24h</th>
-                    <th class="text-end">7d</th>
-                    <th class="text-end">30d</th>
-                    <th class="text-end">Day high</th>
-                    <th class="text-end">Day low</th>
-                    <th class="text-end">Volume (USDT)</th>
-                    <th class="text-end">Next buy</th>
-                    <th class="text-end">Next sell</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var coin in _coins)
-                {
-                    var latest = coin.Latest!;
+    @if (_coins.Count == 0)
+    {
+        <div class="alert alert-info">The dashboard has no coins. Add some below.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
                     <tr>
-                        <td>
-                            <a href="@CoinPageUrl(coin.Symbol)" class="fw-bold text-decoration-none">@coin.Name</a>
-                            <span class="text-muted ms-1">@coin.CoinSymbol</span>
-                        </td>
-                        <td class="text-end">$@PriceFormatting.Price(latest.Close)</td>
-                        <td class="text-end @PriceStyle.ChangeClass(coin.ChangePercent(1))">@PriceFormatting.Percent(coin.ChangePercent(1))</td>
-                        <td class="text-end @PriceStyle.ChangeClass(coin.ChangePercent(7))">@PriceFormatting.Percent(coin.ChangePercent(7))</td>
-                        <td class="text-end @PriceStyle.ChangeClass(coin.ChangePercent(30))">@PriceFormatting.Percent(coin.ChangePercent(30))</td>
-                        <td class="text-end">$@PriceFormatting.Price(latest.High)</td>
-                        <td class="text-end">$@PriceFormatting.Price(latest.Low)</td>
-                        <td class="text-end">@PriceFormatting.Volume(latest.Volume)</td>
-                        <td class="text-end">
-                            @if (_nextSignals[coin.Symbol].Buy is { } level)
-                            {
-                                <span>$@PriceFormatting.Price(level.TriggerClose)</span>
-                                <div class="small text-muted" title="Close of tomorrow's candle that would trigger the signal">
-                                    @PriceFormatting.Percent(level.PercentFromCurrent) · @level.StrategyName
-                                </div>
-                            }
-                            else
-                            {
-                                <span class="text-muted">n/a</span>
-                            }
-                        </td>
-                        <td class="text-end">
-                            @if (_nextSignals[coin.Symbol].Sell is { } sellLevel)
-                            {
-                                <span>$@PriceFormatting.Price(sellLevel.TriggerClose)</span>
-                                <div class="small text-muted" title="Close of tomorrow's candle that would trigger the signal">
-                                    @PriceFormatting.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
-                                </div>
-                            }
-                            else
-                            {
-                                <span class="text-muted">n/a</span>
-                            }
-                        </td>
-                        <td class="text-end">
-                            <a href="@CoinPageUrl(coin.Symbol)" class="btn btn-sm btn-outline-primary">Chart</a>
-                        </td>
+                        <th>Coin</th>
+                        <th class="text-end">Price</th>
+                        <th class="text-end">24h</th>
+                        <th class="text-end">7d</th>
+                        <th class="text-end">30d</th>
+                        <th class="text-end">Day high</th>
+                        <th class="text-end">Day low</th>
+                        <th class="text-end">Volume (USDT)</th>
+                        <th class="text-end">Next buy</th>
+                        <th class="text-end">Next sell</th>
+                        <th></th>
                     </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                </thead>
+                <tbody>
+                    @foreach (var coin in _coins)
+                    {
+                        var latest = coin.Latest!;
+                        ICommand remove = new RemoveCoinCommand(Dashboard, coin);
+                        <tr>
+                            <td>
+                                <a href="@CoinPageUrl(coin.Symbol)" class="fw-bold text-decoration-none">@coin.Name</a>
+                                <span class="text-muted ms-1">@coin.CoinSymbol</span>
+                            </td>
+                            <td class="text-end">$@PriceFormatting.Price(latest.Close)</td>
+                            <td class="text-end @PriceStyle.ChangeClass(coin.ChangePercent(1))">@PriceFormatting.Percent(coin.ChangePercent(1))</td>
+                            <td class="text-end @PriceStyle.ChangeClass(coin.ChangePercent(7))">@PriceFormatting.Percent(coin.ChangePercent(7))</td>
+                            <td class="text-end @PriceStyle.ChangeClass(coin.ChangePercent(30))">@PriceFormatting.Percent(coin.ChangePercent(30))</td>
+                            <td class="text-end">$@PriceFormatting.Price(latest.High)</td>
+                            <td class="text-end">$@PriceFormatting.Price(latest.Low)</td>
+                            <td class="text-end">@PriceFormatting.Volume(latest.Volume)</td>
+                            <td class="text-end">
+                                @if (_nextSignals[coin.Symbol].Buy is { } level)
+                                {
+                                    <span>$@PriceFormatting.Price(level.TriggerClose)</span>
+                                    <div class="small text-muted" title="Close of tomorrow's candle that would trigger the signal">
+                                        @PriceFormatting.Percent(level.PercentFromCurrent) · @level.StrategyName
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">n/a</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @if (_nextSignals[coin.Symbol].Sell is { } sellLevel)
+                                {
+                                    <span>$@PriceFormatting.Price(sellLevel.TriggerClose)</span>
+                                    <div class="small text-muted" title="Close of tomorrow's candle that would trigger the signal">
+                                        @PriceFormatting.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">n/a</span>
+                                }
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a href="@CoinPageUrl(coin.Symbol)" class="btn btn-sm btn-outline-primary">Chart</a>
+                                <SfButton CssClass="e-small e-outline ms-1"
+                                          Content="@remove.Label"
+                                          IconCss="@remove.Icon"
+                                          Disabled="@remove.IsDisabled"
+                                          HtmlAttributes="@HintAttributes(remove)"
+                                          OnClick="@(() => Execute(remove))" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
 
-    <p class="small text-muted mt-2 mb-0">
-        Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow's candle that would trigger it.
-    </p>
+        <p class="small text-muted mt-2 mb-0">
+            Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow's candle that would trigger it.
+        </p>
+    }
+
+    @if (_available.Count > 0)
+    {
+        <h2 class="h5 mt-4">Add coins</h2>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+            @foreach (var coin in _available)
+            {
+                ICommand add = new AddCoinCommand(Dashboard, coin);
+                <SfButton CssClass="e-small e-outline"
+                          Content="@add.Label"
+                          IconCss="@add.Icon"
+                          Disabled="@add.IsDisabled"
+                          HtmlAttributes="@HintAttributes(add)"
+                          OnClick="@(() => Execute(add))" />
+            }
+        </div>
+    }
 
     <h2 class="h5 mt-4">Trading signals</h2>
     <p class="small text-muted">
@@ -134,7 +167,9 @@ else
 </footer>
 
 @code {
+    private IReadOnlyList<CoinHistory> _allCoins = [];
     private IReadOnlyList<CoinHistory> _coins = [];
+    private IReadOnlyList<CoinHistory> _available = [];
     private IReadOnlyList<SignalRow> _signals = [];
     private Dictionary<string, (NextSignal? Buy, NextSignal? Sell)> _nextSignals = [];
     private string _latestData = "n/a";
@@ -150,14 +185,23 @@ else
 
     protected override void OnInitialized()
     {
-        _coins = PriceHistory.Coins.Where(c => c.Latest is not null).ToList();
+        _allCoins = PriceHistory.Coins.Where(c => c.Latest is not null).ToList();
 
-        var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
+        var newest = _allCoins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
         var candleDate = newest == default ? "n/a" : PriceFormatting.Date(newest);
 
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
             ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"
             : $"daily candle of {candleDate}";
+
+        Refresh();
+    }
+
+    /// <summary>Recomputes what the dashboard shows from the selected coins. Runs after every command.</summary>
+    private void Refresh()
+    {
+        _coins = _allCoins.Where(c => Dashboard.Contains(c.Symbol)).ToList();
+        _available = _allCoins.Where(c => !Dashboard.Contains(c.Symbol)).ToList();
 
         _nextSignals = _coins.ToDictionary(c => c.Symbol, TradingSignals.NextBuyAndSellForOptimalDefaults);
 
@@ -177,6 +221,15 @@ else
             })
             .ToList();
     }
+
+    private async Task Execute(ICommand command)
+    {
+        await command.OnExecuteAsync();
+        Refresh();
+    }
+
+    private static Dictionary<string, object> HintAttributes(ICommand command) =>
+        new() { ["title"] = command.Hint };
 
     private static string CoinPageUrl(string symbol) => $"coin/{symbol}";
 
