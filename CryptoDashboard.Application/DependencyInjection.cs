@@ -13,11 +13,20 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton(assistantOptions);
 
-        services.AddSingleton<IAiTool, ListCoinsTool>();
-        services.AddSingleton<IAiTool, GetLatestPriceTool>();
-        services.AddSingleton<IAiTool, GetPriceChangeTool>();
-        services.AddSingleton<IAiTool, GetPriceRangeTool>();
-        services.AddSingleton<AssistantService>();
+        // The assistant and its tools read the daily source chosen in Settings, through the selected view of the history.
+        services.AddSingleton<ActiveDailySource>();
+        services.AddSingleton<SelectedDailyPriceHistory>();
+
+        services.AddSingleton<IAiTool>(sp => new ListCoinsTool(sp.GetRequiredService<SelectedDailyPriceHistory>()));
+        services.AddSingleton<IAiTool>(sp => new GetLatestPriceTool(sp.GetRequiredService<SelectedDailyPriceHistory>()));
+        services.AddSingleton<IAiTool>(sp => new GetPriceChangeTool(sp.GetRequiredService<SelectedDailyPriceHistory>()));
+        services.AddSingleton<IAiTool>(sp => new GetPriceRangeTool(sp.GetRequiredService<SelectedDailyPriceHistory>()));
+        services.AddSingleton<AssistantService>(sp => new AssistantService(
+            sp.GetRequiredService<IChatCompletionClient>(),
+            sp.GetRequiredService<IEnumerable<IAiTool>>(),
+            sp.GetRequiredService<AssistantOptions>(),
+            sp.GetRequiredService<SelectedDailyPriceHistory>(),
+            sp.GetRequiredService<TimeProvider>()));
         services.AddSingleton<LivePriceService>();
 
         return services;

@@ -40,12 +40,30 @@ dotnet test CryptoDashboard.slnx
 
 ## Updating the prices
 
+The **Update price history** workflow (`.github/workflows/update-prices.yml`) does this automatically. It runs
+every hour, at 7 minutes past the hour (UTC), and:
+
+1. runs `CryptoUpdater`, which writes the price and economic files into `CryptoDashboard.Infrastructure/Data/`;
+2. if any file changed, commits them to a new branch `price-update-<run id>` and opens a pull request into `main`;
+3. enables auto-merge (squash). GitHub merges the pull request once its required checks pass; if it is already
+   mergeable with nothing to wait for, the workflow merges it directly;
+4. starts the **Deploy to GitHub Pages** workflow, so the site is rebuilt with the new data. Pushes made with the workflow's own
+   token do not start other workflows, which is why the deploy is started explicitly.
+
+If nothing changed, the run stops after step 1. If the updater fails for any symbol, the run exits with an error
+before the commit step, so none of its files are published. The workflow can also be started by hand from the
+Actions tab (**Run workflow**). Its `base_branch` input names the branch the pull request targets; use a branch
+other than `main` for test runs, which then do not deploy.
+
+Only days that have ended (UTC) are stored, so a price is never published as a close while its day is still open.
+
+To update the files by hand, run this from the repository root:
+
 ```bash
 dotnet run --project CryptoUpdater
 ```
 
-Run it from the repository root. Then commit the changed files in `CryptoDashboard.Infrastructure/Data/`;
-pushing to `main` triggers the deployment.
+Then commit the changed files in `CryptoDashboard.Infrastructure/Data/`; pushing to `main` triggers the deployment.
 
 The run also downloads the US M2 money stock (FRED series `M2SL`, monthly, billions of USD) into
 `USDM2.txt.gz`. The file is embedded like the price files and is read through `IMoneySupplyHistory`.

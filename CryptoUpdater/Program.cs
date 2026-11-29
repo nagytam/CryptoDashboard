@@ -11,8 +11,8 @@ using System.Text.Json;
 //   Date;Open;High;Low;Close;Volume
 //   2020-01-01;7200.17;7254.80;7174.00;7200.85;16792.97
 //
-// Re-running the tool only fetches days that are missing (and refreshes the latest,
-// still-open day), so it is safe to run it as often as you like.
+// Only days that have ended (UTC) are stored. Re-running the tool fetches the days that are missing and the
+// last stored day again, so it is safe to run it as often as you like.
 //
 // The US M2 money stock (FRED series M2SL, monthly, seasonally adjusted, billions of USD) is fetched
 // in full on every run and written to USDM2.txt.gz, once decompressed:
@@ -210,6 +210,14 @@ static async Task<bool> UpdateSymbolAsync(
     foreach (var (date, line) in fetched)
     {
         rows[date] = line;
+    }
+
+    // A candle is final only once its UTC day has ended. The day still open is never stored, not even as a
+    // row left over from an earlier run, so no provisional price is published as a close. It is fetched again
+    // on a later run, once it has closed.
+    foreach (var date in rows.Keys.Where(date => date >= today).ToList())
+    {
+        rows.Remove(date);
     }
 
     var changed = rows.Count != before.Count

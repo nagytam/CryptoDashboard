@@ -1,8 +1,12 @@
 @using ChatMessage = CryptoDashboard.Application.Assistant.ChatMessage
 @using Syncfusion.Blazor.InteractiveChat
 @using CryptoDashboard.Application.Assistant
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Services
 @inject AssistantService Assistant
 @inject IChatCompletionClient ChatModel
+@inject ActiveDailySource ActiveSource
+@inject SettingsStore UserSettings
 
 @if (_availability is null)
 {
@@ -67,6 +71,8 @@ else
 
         try
         {
+            // The assistant answers from the daily source the user chose in Settings.
+            ActiveSource.Name = (await UserSettings.LoadAsync()).DailySource;
             args.Response = await Assistant.AskAsync(_history);
         }
         catch (Exception exception)
