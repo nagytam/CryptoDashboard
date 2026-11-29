@@ -1,0 +1,158 @@
+@page "/money-supply"
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Services
+@using Syncfusion.Blazor.Charts
+@inject IMoneySupplyHistory MoneySupplyData
+
+<PageTitle>Money supply · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">Money supply</span>
+    <h1 data-testid="@TestIds.MoneySupplyHeading">Money supply</h1>
+    <p class="page-lead">
+        The US M2 money stock: cash, checking and savings deposits, small time deposits and retail money market funds.
+        Monthly, seasonally adjusted, from the St. Louis Fed (FRED, series M2SL).
+    </p>
+</header>
+
+@if (_series is null || _series.Points.Count == 0)
+{
+    <div class="alert alert-warning">No money supply history is embedded in this build.</div>
+}
+else
+{
+    var latest = _series.Latest!;
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-4">
+            <div class="card stat is-accent">
+                <div class="stat-label">Latest M2 money stock</div>
+                <div class="stat-value" data-testid="@TestIds.MoneySupplyLatest">$@PriceFormatting.Compact(ToUsd(latest.Value))</div>
+                <div class="stat-sub">As of @PriceFormatting.Date(latest.Date) · @_series.Unit</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-4">
+            <div class="card stat">
+                <div class="stat-label">Change over the last year</div>
+                <div class="stat-value @PriceStyle.ChangeClass(_yearOverYear)" data-testid="@TestIds.MoneySupplyChange">@(_yearOverYear is { } change ? PriceFormatting.Percent(change) : "n/a")</div>
+                <div class="stat-sub">Latest month against the same month one year earlier</div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card stat">
+                <div class="stat-label">History</div>
+                <div class="stat-value">@_series.Points.Count months</div>
+                <div class="stat-sub">From @PriceFormatting.Date(_series.Points[0].Date) to @PriceFormatting.Date(latest.Date)</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card chart-card mb-4">
+        <div class="card-body">
+            <div class="stat-label">M2 money stock over time</div>
+            <div class="chart-toolbar">
+                <div class="btn-group segmented" role="group" aria-label="Chart range">
+                    @foreach (var range in Ranges)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _selectedRange ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _selectedRange)"
+                                @onclick="() => SelectRange(range)">@range.Label</button>
+                    }
+                </div>
+                <span class="chart-hint">Drag or scroll to zoom and pan. Use the range buttons to reset.</span>
+            </div>
+            <div data-testid="@TestIds.MoneySupplyHistoryChart">
+            <SfChart @key="_selectedRange.Label"
+                     Height="420px"
+                     Width="100%"
+                     Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                   LabelFormat="MMM yyyy"
+                                   EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                <ChartPrimaryYAxis LabelFormat="$#,##0.0" Title="M2 (USD trillions)" />
+                <ChartTooltipSettings Enable="true" />
+                <ChartZoomSettings EnableSelectionZooming="true"
+                                   EnablePan="true"
+                                   EnableMouseWheelZooming="true" />
+                <ChartLegendSettings Visible="false" />
+                <ChartSeriesCollection>
+                    <ChartSeries DataSource="_history"
+                                 Type="ChartSeriesType.Line"
+                                 Name="M2 money stock"
+                                 XName="Date"
+                                 YName="Value"
+                                 Fill="#1565d8"
+                                 Width="2" />
+                </ChartSeriesCollection>
+            </SfChart>
+            </div>
+        </div>
+    </div>
+
+    <p class="chart-hint mt-2 mb-0">
+        Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data.
+        A rising money stock does not by itself predict crypto prices, and this page is not a recommendation.
+    </p>
+}
+
+@code {
+    private MoneySupplyHistory? _series;
+    private List<ChartPoint> _allHistory = [];
+    private List<ChartPoint> _history = [];
+    private decimal? _yearOverYear;
+
+    private sealed record RangeOption(string Label, int? Years);
+
+    private static readonly RangeOption[] Ranges =
+    [
+        new("1Y", 1),
+        new("5Y", 5),
+        new("10Y", 10),
+        new("20Y", 20),
+        new("All", null),
+    ];
+
+    private RangeOption _selectedRange = Ranges[^1];
+
+    protected override void OnInitialized()
+    {
+        _series = MoneySupplyData.UsdM2;
+        if (_series is null)
+        {
+            return;
+        }
+
+        _yearOverYear = MoneySupplyStatistics.YearOverYearPercent(_series);
+        // The chart shows trillions; the series is in billions.
+        _allHistory = _series.Points
+            .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Value / 1000))
+            .ToList();
+        ApplyRange(_selectedRange);
+    }
+
+    private void SelectRange(RangeOption range) => ApplyRange(range);
+
+    /// <summary>Limits the chart to the years inside the range, counted back from the latest month.</summary>
+    private void ApplyRange(RangeOption range)
+    {
+        _selectedRange = range;
+        if (_series?.Latest is not { } latest)
+        {
+            _history = [];
+            return;
+        }
+
+        var start = range.Years is { } years
+            ? latest.Date.AddYears(-years)
+            : _series.Points[0].Date;
+        _history = _allHistory
+            .Where(point => DateOnly.FromDateTime(point.Date) >= start)
+            .ToList();
+    }
+
+    /// <summary>The series is in billions of USD; the formatter expects whole dollars.</summary>
+    private static decimal ToUsd(decimal billions) => billions * 1_000_000_000m;
+}
