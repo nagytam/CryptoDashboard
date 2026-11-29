@@ -26,7 +26,10 @@ public sealed record GeminiNanoSettings
     /// <summary>Base address of the OpenAI-compatible API when <see cref="Transport"/> is Http, e.g. http://localhost:8080/v1.</summary>
     public string Endpoint { get; init; } = "http://localhost:8080/v1";
 
-    /// <summary>Sent as a bearer token when not empty.</summary>
+    /// <summary>
+    /// Sent as a bearer token when not empty. The client runs in the browser, so this value is public: never set it in
+    /// wwwroot/appsettings.json, which is published with the site.
+    /// </summary>
     public string ApiKey { get; init; } = "";
 
     /// <summary>Model name the endpoint expects.</summary>
