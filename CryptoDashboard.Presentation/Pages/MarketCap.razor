@@ -3,6 +3,7 @@
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
+@inject SettingsStore UserSettings
 
 <PageTitle>Market capitalization · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -11,7 +12,7 @@
     <h1 data-testid="@TestIds.MarketCapHeading">Market capitalization</h1>
     <p class="page-lead">
         Market capitalization is the latest daily close multiplied by the circulating supply.
-        The total covers the coins tracked in this dashboard, not the whole crypto market.
+        The total covers the coins selected in Settings, not the whole crypto market.
     </p>
 </header>
 
@@ -117,7 +118,7 @@ else
 
     <p class="chart-hint mt-2 mb-0">
         Circulating supply figures are approximate values kept in the application and are not live data.
-        A coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation.
+        Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation.
     </p>
 }
 
@@ -134,12 +135,15 @@ else
         "#6a1b9a", "#00838f", "#ad1457", "#4e5d6c",
     ];
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        _rows = MarketCapitalization.Compute(PriceHistory.Coins, CirculatingSupply.Default);
+        var settings = await UserSettings.LoadAsync();
+        var coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
+
+        _rows = MarketCapitalization.Compute(coins, CirculatingSupply.Default);
         _total = MarketCapitalization.Total(_rows);
 
-        var newest = PriceHistory.Coins
+        var newest = coins
             .Where(c => c.Latest is not null)
             .Select(c => c.Latest!.Date)
             .DefaultIfEmpty()
