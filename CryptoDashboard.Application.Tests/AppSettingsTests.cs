@@ -49,8 +49,8 @@ public class AppSettingsTests
     [TestMethod]
     public void Normalize_FallsBackToBinanceWhenNoKnownDataSourceIsSelected()
     {
-        Assert.AreEqual(AppSettings.Defaults.DataSources, AppSettings.Normalize(null, []).DataSources);
-        Assert.AreEqual(AppSettings.Defaults.DataSources, AppSettings.Normalize(null, ["Nope"]).DataSources);
+        CollectionAssert.AreEqual(AppSettings.Defaults.DataSources.ToArray(), AppSettings.Normalize(null, []).DataSources.ToArray());
+        CollectionAssert.AreEqual(AppSettings.Defaults.DataSources.ToArray(), AppSettings.Normalize(null, ["Nope"]).DataSources.ToArray());
     }
 
     [TestMethod]
