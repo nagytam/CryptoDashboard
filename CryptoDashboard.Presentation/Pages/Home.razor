@@ -7,6 +7,7 @@
 @using CryptoDashboard.Domain.Simulation
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
+@inject SettingsStore UserSettings
 
 <PageTitle>CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -188,9 +189,10 @@ else
         decimal Close,
         int DaysAgo);
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        _coins = DisplayedCoins.Default(PriceHistory.Coins);
+        var settings = await UserSettings.LoadAsync();
+        _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
 
         var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
         var candleDate = newest == default ? "n/a" : PriceFormatting.Date(newest);
