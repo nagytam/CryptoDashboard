@@ -1093,4 +1093,43 @@
   <data name="Price (USDT)" xml:space="preserve">
     <value>Precio (USDT)</value>
   </data>
+  <data name="National debt" xml:space="preserve">
+    <value>Deuda pública</value>
+  </data>
+  <data name="Public finance" xml:space="preserve">
+    <value>Finanzas públicas</value>
+  </data>
+  <data name="The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds." xml:space="preserve">
+    <value>La deuda pública total del gobierno federal de Estados Unidos: la deuda en manos del público y los importes que el gobierno debe a sus propios fondos fiduciarios.</value>
+  </data>
+  <data name="No national debt figures are available in the application." xml:space="preserve">
+    <value>No hay datos de la deuda pública disponibles en la aplicación.</value>
+  </data>
+  <data name="Total public debt" xml:space="preserve">
+    <value>Deuda pública total</value>
+  </data>
+  <data name="Quarter starting {0}" xml:space="preserve">
+    <value>Trimestre que empieza el {0}</value>
+  </data>
+  <data name="Change over the last year" xml:space="preserve">
+    <value>Variación en el último año</value>
+  </data>
+  <data name="Compared with {0}" xml:space="preserve">
+    <value>Frente a {0}</value>
+  </data>
+  <data name="Latest data" xml:space="preserve">
+    <value>Últimos datos</value>
+  </data>
+  <data name="Figures are quarterly and published with a delay" xml:space="preserve">
+    <value>Las cifras son trimestrales y se publican con retraso</value>
+  </data>
+  <data name="Total public debt over time" xml:space="preserve">
+    <value>Deuda pública total a lo largo del tiempo</value>
+  </data>
+  <data name="Total public debt (USD trillions)" xml:space="preserve">
+    <value>Deuda pública total (billones de USD)</value>
+  </data>
+  <data name="Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation." xml:space="preserve">
+    <value>La deuda pública total es la deuda en manos del público más las tenencias intragubernamentales. Las cifras son la serie trimestral GFDEBTN de la Reserva Federal de San Luis (FRED), que las toma del Tesoro de Estados Unidos. Solo es una medida de tamaño, no una previsión ni una recomendación.</value>
+  </data>
 </root>

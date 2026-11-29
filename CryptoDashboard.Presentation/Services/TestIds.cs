@@ -55,6 +55,12 @@ public static class TestIds
     public const string MoneySupplyLatest = "money-supply-latest";
     public const string MoneySupplyChange = "money-supply-change";
     public const string MoneySupplyHistoryChart = "money-supply-history-chart";
+    // National debt page
+    public const string NationalDebtHeading = "national-debt-heading";
+    public const string NationalDebtTotal = "national-debt-total";
+    public const string NationalDebtYearChange = "national-debt-year-change";
+    public const string NationalDebtChart = "national-debt-chart";
+    public const string NationalDebtRangeButtons = "national-debt-range-buttons";
 
     // Price forecast page
     public const string ForecastHeading = "forecast-heading";

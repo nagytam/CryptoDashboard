@@ -1093,4 +1093,43 @@
   <data name="Price (USDT)" xml:space="preserve">
     <value>Prix (USDT)</value>
   </data>
+  <data name="National debt" xml:space="preserve">
+    <value>Dette publique</value>
+  </data>
+  <data name="Public finance" xml:space="preserve">
+    <value>Finances publiques</value>
+  </data>
+  <data name="The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds." xml:space="preserve">
+    <value>La dette publique totale du gouvernement fédéral américain : la dette détenue par le public et les montants que le gouvernement doit à ses propres fonds fiduciaires.</value>
+  </data>
+  <data name="No national debt figures are available in the application." xml:space="preserve">
+    <value>Aucune donnée sur la dette publique n'est disponible dans l'application.</value>
+  </data>
+  <data name="Total public debt" xml:space="preserve">
+    <value>Dette publique totale</value>
+  </data>
+  <data name="Quarter starting {0}" xml:space="preserve">
+    <value>Trimestre commençant le {0}</value>
+  </data>
+  <data name="Change over the last year" xml:space="preserve">
+    <value>Variation sur la dernière année</value>
+  </data>
+  <data name="Compared with {0}" xml:space="preserve">
+    <value>Par rapport au {0}</value>
+  </data>
+  <data name="Latest data" xml:space="preserve">
+    <value>Dernières données</value>
+  </data>
+  <data name="Figures are quarterly and published with a delay" xml:space="preserve">
+    <value>Les chiffres sont trimestriels et publiés avec un décalage</value>
+  </data>
+  <data name="Total public debt over time" xml:space="preserve">
+    <value>Dette publique totale dans le temps</value>
+  </data>
+  <data name="Total public debt (USD trillions)" xml:space="preserve">
+    <value>Dette publique totale (milliers de milliards de USD)</value>
+  </data>
+  <data name="Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation." xml:space="preserve">
+    <value>La dette publique totale est la dette détenue par le public, plus les avoirs internes du gouvernement. Les chiffres proviennent de la série trimestrielle GFDEBTN de la Federal Reserve Bank de Saint-Louis (FRED), qui les tire du Trésor américain. Il s'agit d'une mesure de taille uniquement, ni d'une prévision ni d'une recommandation.</value>
+  </data>
 </root>

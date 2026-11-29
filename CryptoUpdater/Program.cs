@@ -20,8 +20,14 @@ using System.Text.Json;
 //   Date;Value
 //   2020-01-01;15454.7
 //
-// Whenever a run changes any price or the money supply, the UTC time of that run is written to updated.txt
-// in the output directory. The dashboard shows it as the time of the latest data.
+// The total public debt of the US federal government (FRED series GFDEBTN, quarterly, millions of USD) is
+// written the same way to USDDebt.txt.gz:
+//
+//   Date;Value
+//   2026-07-01;39000000
+//
+// Whenever a run changes any price, the money supply or the national debt, the UTC time of that run is written to
+// updated.txt in the output directory. The dashboard shows it as the time of the latest data.
 //
 // Usage:
 //   dotnet run --project CryptoUpdater -- [--output <dir>] [--start <yyyy-MM-dd>]
@@ -48,9 +54,11 @@ const string FredCsvUrl = "https://fred.stlouisfed.org/graph/fredgraph.csv";
 // Local symbol (used for file names). Yahoo maps it to a ticker, Binance uses it as is, Coinbase maps it to a product.
 string[] symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT"];
 
-// FRED series id "M2SL" (M2 money stock, billions of USD) -> file name.
+// FRED series ids and the file names they are written to.
 const string MoneySupplySeriesId = "M2SL";
 const string MoneySupplyFileName = "USDM2.txt.gz";
+const string NationalDebtSeriesId = "GFDEBTN";
+const string NationalDebtFileName = "USDDebt.txt.gz";
 
 var outputDir = "CryptoDashboard.Infrastructure/Data";
 var startDate = new DateOnly(2020, 1, 1);
@@ -143,14 +151,17 @@ foreach (var symbol in symbols)
 using var fred = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 fred.DefaultRequestHeaders.UserAgent.ParseAdd("CryptoUpdater/1.0 (+https://github.com)");
 
-try
+foreach (var (seriesId, fileName) in new[] { (MoneySupplySeriesId, MoneySupplyFileName), (NationalDebtSeriesId, NationalDebtFileName) })
 {
-    anyChanged |= await UpdateMoneySupplyAsync(fred, outputDir);
-}
-catch (Exception ex)
-{
-    failures++;
-    Console.Error.WriteLine($"[{MoneySupplySeriesId}] failed: {ex.Message}");
+    try
+    {
+        anyChanged |= await UpdateFredSeriesAsync(fred, outputDir, seriesId, fileName);
+    }
+    catch (Exception ex)
+    {
+        failures++;
+        Console.Error.WriteLine($"[{seriesId}] failed: {ex.Message}");
+    }
 }
 
 if (anyChanged)
@@ -220,13 +231,13 @@ static async Task<bool> UpdateSymbolAsync(
     return changed;
 }
 
-// Returns true when the stored money supply series changed.
-static async Task<bool> UpdateMoneySupplyAsync(HttpClient http, string outputDir)
+// Returns true when the stored FRED series changed.
+static async Task<bool> UpdateFredSeriesAsync(HttpClient http, string outputDir, string seriesId, string fileName)
 {
-    var path = Path.Combine(outputDir, MoneySupplyFileName);
+    var path = Path.Combine(outputDir, fileName);
 
     // The series is short and FRED returns all of it, so the file is rebuilt from each download.
-    var url = $"{FredCsvUrl}?id={Uri.EscapeDataString(MoneySupplySeriesId)}";
+    var url = $"{FredCsvUrl}?id={Uri.EscapeDataString(seriesId)}";
     using var response = await http.GetAsync(url);
     response.EnsureSuccessStatusCode();
 
@@ -249,7 +260,7 @@ static async Task<bool> UpdateMoneySupplyAsync(HttpClient http, string outputDir
     // An empty download would wipe the stored series, so treat it as a failure.
     if (rows.Count == 1)
     {
-        throw new InvalidOperationException($"FRED returned no observations for {MoneySupplySeriesId}.");
+        throw new InvalidOperationException($"FRED returned no observations for {seriesId}.");
     }
 
     var changed = true;
@@ -277,7 +288,7 @@ static async Task<bool> UpdateMoneySupplyAsync(HttpClient http, string outputDir
         }
     }
 
-    Console.WriteLine($"[{MoneySupplySeriesId}] {rows.Count - 1} observation(s), changed: {changed} -> {path}");
+    Console.WriteLine($"[{seriesId}] {rows.Count - 1} observation(s), changed: {changed} -> {path}");
     return changed;
 }
 

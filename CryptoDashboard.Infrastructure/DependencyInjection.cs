@@ -29,6 +29,7 @@ public static class DependencyInjection
         services.AddSingleton<IRealtimePriceFeed, CoinbaseRealtimeFeed>();
         services.AddSingleton<IRealtimePriceFeed, KrakenRealtimeFeed>();
         services.AddSingleton<IMoneySupplyHistory, EmbeddedMoneySupply>();
+        services.AddSingleton<INationalDebtHistory, EmbeddedNationalDebt>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
         services.AddSingleton<IPriceForecaster, MlNetPriceForecaster>();
 
