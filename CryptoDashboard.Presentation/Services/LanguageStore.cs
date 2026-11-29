@@ -10,17 +10,17 @@ public sealed class LanguageStore(IJSRuntime js)
 {
     private const string StorageKey = "cryptodashboard.language";
 
-    /// <summary>The stored language code, or the default when none is stored or storage is unavailable.</summary>
-    public async Task<string> LoadAsync()
+    /// <summary>The stored language code as written, or null when none is stored or storage is unavailable.</summary>
+    public async Task<string?> LoadStoredAsync()
     {
         try
         {
-            return Languages.Normalize(await js.InvokeAsync<string?>("localStorage.getItem", StorageKey));
+            return await js.InvokeAsync<string?>("localStorage.getItem", StorageKey);
         }
         catch (JSException)
         {
-            // Browser storage is blocked (for example in private modes): the app still works in the default language.
-            return Languages.Default;
+            // Browser storage is blocked (for example in private modes): the caller falls back to the browser language.
+            return null;
         }
     }
 

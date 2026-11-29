@@ -43,6 +43,8 @@ public static class TestIds
     public const string LivePriceChart = "live-price-chart";
     public const string LivePriceChartReset = "live-price-chart-reset";
     public const string LivePriceTicks = "live-price-ticks";
+    public const string LivePriceNoTick = "live-price-no-tick";
+    public const string LivePriceReconnect = "live-price-reconnect";
 
     // Market capitalization page
     public const string MarketCapTotal = "market-cap-total";
@@ -50,6 +52,7 @@ public static class TestIds
     public const string MarketCapShareBar = "market-cap-share-bar";
     public const string MarketCapShareLegend = "market-cap-share-legend";
     public const string MarketCapHistoryChart = "market-cap-history-chart";
+    public const string MarketCapHistoryEmpty = "market-cap-history-empty";
     public const string MarketCapRangeButtons = "market-cap-range-buttons";
 
     // Money supply page
@@ -80,6 +83,7 @@ public static class TestIds
 
     // Simulator
     public const string CompareTable = "compare-table";
+    public const string SimulatorStale = "simulator-stale";
 
     // Price history
     public const string PriceHistoryUpdated = "price-history-updated";

@@ -34,6 +34,8 @@ jobs:
           global-json-file: global.json
 
       # Writes CryptoDashboard.Infrastructure/Data/*.txt.gz. Runs from the repository root, which matches the default --output.
+      # The updater checks each candle before it writes (CandleRules). A failed check exits with 1, so the steps below
+      # do not run and no pull request is opened.
       - name: Download price history
         run: dotnet run --project CryptoUpdater/CryptoUpdater.csproj -c Release
 

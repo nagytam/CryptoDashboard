@@ -8,4 +8,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- The candle rules (CandleRules) are shared with the tests. -->
+    <ProjectReference Include="../CryptoDashboard.Domain/CryptoDashboard.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

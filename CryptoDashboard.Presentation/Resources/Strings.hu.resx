@@ -145,9 +145,6 @@
   <data name="Latest sell signals, all strategies" xml:space="preserve">
     <value>Legutóbbi eladási jelzések, minden stratégia</value>
   </data>
-  <data name="Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored optimal parameters. Each shows its percentage from the latest close and the strategy name." xml:space="preserve">
-    <value>A következő vétel (zöld) és eladás (piros) a mentett optimális paraméterekkel működő RSI-stratégia kiváltási árai. Mindegyik mutatja a legutóbbi záróárhoz képesti százalékos eltérést és a stratégia nevét.</value>
-  </data>
   <data name="Latest daily prices, price changes and next buy and sell triggers for each coin" xml:space="preserve">
     <value>Az egyes kriptovalutákhoz tartozó legutóbbi napi árak, árváltozások, valamint a következő vétel- és eladási kiváltási árak</value>
   </data>
@@ -211,14 +208,8 @@
   <data name="Chart" xml:space="preserve">
     <value>Diagram</value>
   </data>
-  <data name="Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow&#x27;s candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time." xml:space="preserve">
-    <value>A következő vétel az utolsó záróár alatti vagy azzal egyező ár, a következő eladás a felette vagy azzal egyező ár, amelynél a mentett optimális paraméterekkel működő RSI-stratégia jelzést adna. Mindkettő a holnapi gyertya záróára, amely kiváltaná. Ezek kiváltási árak, nem javasolt megbízások: a stratégia a záróárig marad jelenlegi pozíciójában, és bármikor kereskedhet.</value>
-  </data>
   <data name="Trading signals" xml:space="preserve">
     <value>Kereskedési jelzések</value>
-  </data>
-  <data name="The latest buy or sell signal of each known strategy, using the optimal parameters stored for each coin. A signal is set at a day&#x27;s close and executed at the next day&#x27;s opening price. It is based on past prices only, not financial advice." xml:space="preserve">
-    <value>A minden ismert stratégia legutóbbi vételi vagy eladási jelzése, a kriptovalutánként mentett optimális paraméterekkel. A jelzés a napi záráskor keletkezik, és a következő nap nyitóárán hajtódik végre. Csak a múltbeli árakon alapul, nem pénzügyi tanácsadás.</value>
   </data>
   <data name="The known strategies have no buy or sell signals in the embedded history." xml:space="preserve">
     <value>Az ismert stratégiáknak nincs vételi vagy eladási jelzése a beágyazott előzményekben.</value>
@@ -279,9 +270,6 @@
   </data>
   <data name="Drag or scroll to zoom and pan. Use the range buttons to reset." xml:space="preserve">
     <value>Húzással vagy görgetéssel nagyíthat és mozgathat. Az időtartam-gombokkal állíthatja vissza.</value>
-  </data>
-  <data name="Daily close × circulating supply, summed over the coins selected in Settings. Days where a selected coin has no candle are left out." xml:space="preserve">
-    <value>Napi záróár × forgalomban lévő mennyiség, a beállításokban kiválasztott kriptovalutákra összegezve. Azok a napok kimaradnak, amelyeken egy kiválasztott kriptovalutának nincs gyertyája.</value>
   </data>
   <data name="Market cap (USD billions)" xml:space="preserve">
     <value>Kapitalizáció (milliárd USD)</value>
@@ -1167,5 +1155,65 @@
   </data>
   <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
     <value>Az M2 pénzmennyiség a bal oldali tengelyen, billió USD-ben, a kriptovaluta árfolyama a jobb oldali tengelyen, USD-ben látszik. Az időszak-gombok mindkét vonalra vonatkoznak.</value>
+  </data>
+  <data name="Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored fitted parameters. The parameters were fitted to the full price history, so the levels describe past prices and are not a forecast. Each shows its percentage from the latest close and the strategy name." xml:space="preserve">
+    <value>A következő vétel (zöld) és eladás (piros) az RSI-stratégia kiváltó árai a mentett, illesztett paraméterekkel. A paramétereket a teljes árfolyamtörténethez illesztették, ezért a szintek múltbeli árakat írnak le, és nem előrejelzések. Mindegyik megmutatja a legutóbbi záróártól mért százalékát és a stratégia nevét.</value>
+  </data>
+  <data name="The latest buy or sell signal of each known strategy, using the fitted parameters stored for each coin. The parameters were fitted to the full price history, so they describe past prices and do not predict the future. A signal is set at a day's close and executed at the next day's opening price. It is based on past prices only, not financial advice." xml:space="preserve">
+    <value>Minden ismert stratégia legutóbbi vételi vagy eladási jelzése, a mentett, minden kriptovalutához tartozó illesztett paraméterekkel. A paramétereket a teljes árfolyamtörténethez illesztették, ezért múltbeli árakat írnak le, és nem jósolják meg a jövőt. A jelzés a napi záráskor keletkezik, és a következő nap nyitóárán hajtódik végre. Csak a múltbeli árakon alapul, és nem pénzügyi tanács.</value>
+  </data>
+  <data name="Daily close × dated circulating supply, summed over the selected coins that have a supply history. Days where a counted coin has no candle or no supply figure are left out." xml:space="preserve">
+    <value>Napi záróár × dátumozott keringő mennyiség, összegezve a kiválasztott, készletelőzménnyel rendelkező kriptovalutákra. Azok a napok kimaradnak, amelyeken egy számított kriptovalutának nincs gyertyája vagy készletértéke.</value>
+  </data>
+  <data name="No selected coin has a dated supply history yet, so there is no history to show. The table above still shows the current market capitalization." xml:space="preserve">
+    <value>A kiválasztott kriptovalutáknak még nincs dátumozott készletelőzményük, ezért nincs megjeleníthető előzmény. A fenti táblázat továbbra is az aktuális piaci kapitalizációt mutatja.</value>
+  </data>
+  <data name="The settings changed since this result was calculated. The results below are for the previous settings." xml:space="preserve">
+    <value>A beállítások megváltoztak az eredmény kiszámítása óta. Az alábbi eredmények a korábbi beállításokkal készültek.</value>
+  </data>
+  <data name="Enter an amount above zero." xml:space="preserve">
+    <value>Adjon meg nullánál nagyobb összeget.</value>
+  </data>
+  <data name="Enter a fee from 0 to 99." xml:space="preserve">
+    <value>Adjon meg 0 és 99 közötti díjat.</value>
+  </data>
+  <data name="Enter at least 1 day." xml:space="preserve">
+    <value>Legalább 1 napot adjon meg.</value>
+  </data>
+  <data name="Enter at least 2 days." xml:space="preserve">
+    <value>Legalább 2 napot adjon meg.</value>
+  </data>
+  <data name="The slow average must be longer than the fast average." xml:space="preserve">
+    <value>A lassú átlagnak hosszabbnak kell lennie a gyorsnál.</value>
+  </data>
+  <data name="Enter a value from 1 to 99." xml:space="preserve">
+    <value>Adjon meg 1 és 99 közötti értéket.</value>
+  </data>
+  <data name="Sell above RSI must be higher than buy below RSI." xml:space="preserve">
+    <value>Az „RSI felett eladás” értékének nagyobbnak kell lennie a „RSI alatt vétel” értékénél.</value>
+  </data>
+  <data name="Enter a complete date." xml:space="preserve">
+    <value>Adjon meg teljes dátumot.</value>
+  </data>
+  <data name="Choose a date from {0} to {1}." xml:space="preserve">
+    <value>Válasszon dátumot {0} és {1} között.</value>
+  </data>
+  <data name="The To date is before the From date." xml:space="preserve">
+    <value>A záró dátum a kezdő dátum előtt van.</value>
+  </data>
+  <data name="reconnecting" xml:space="preserve">
+    <value>újracsatlakozás</value>
+  </data>
+  <data name="Reconnect" xml:space="preserve">
+    <value>Újracsatlakozás</value>
+  </data>
+  <data name="No tick for {0} from the selected sources after {1} seconds. An exchange that does not list this coin sends no price for it. Choose another coin, or select other sources in Settings." xml:space="preserve">
+    <value>A kiválasztott forrásokból {1} másodperc után sincs ár a(z) {0} kriptovalutához. Az a tőzsde, amely nem listázza ezt a kriptovalutát, nem küld hozzá árat. Válasszon másik kriptovalutát, vagy más forrásokat a beállításokban.</value>
+  </data>
+  <data name="Open Settings" xml:space="preserve">
+    <value>Beállítások megnyitása</value>
+  </data>
+  <data name="Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored fitted parameters would signal. The parameters were fitted to the full price history, so these levels describe past prices and are not a forecast. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time." xml:space="preserve">
+    <value>A következő vétel az utolsó záróárral azonos vagy annál alacsonyabb ár, a következő eladás az azzal azonos vagy annál magasabb ár, amelynél az RSI-stratégia a mentett, illesztett paraméterekkel jelzést adna. A paramétereket a teljes árfolyamtörténethez illesztették, ezért ezek a szintek múltbeli árakat írnak le, és nem előrejelzések. Mindegyik a holnapi gyertya záróára, amely kiváltaná. Ezek kiváltó szintek, nem javasolt megbízások: a stratégia a záróárig megtartja jelenlegi pozícióját, és bármikor kereskedhet.</value>
   </data>
 </root>

@@ -87,7 +87,11 @@ else
                 </div>
                 <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
             </div>
-            <p class="chart-hint mb-2">@T("Daily close × circulating supply, summed over the coins selected in Settings. Days where a selected coin has no candle are left out.")</p>
+            <p class="chart-hint mb-2">@T("Daily close × dated circulating supply, summed over the selected coins that have a supply history. Days where a counted coin has no candle or no supply figure are left out.")</p>
+            @if (_allHistory.Count == 0)
+            {
+                <p class="section-lead" data-testid="@TestIds.MarketCapHistoryEmpty">@T("No selected coin has a dated supply history yet, so there is no history to show. The table above still shows the current market capitalization.")</p>
+            }
             <div data-testid="@TestIds.MarketCapHistoryChart">
             <SfChart @key="_selectedRange.Label"
                      Height="420px"
@@ -202,7 +206,7 @@ else
 
         _rows = MarketCapitalization.Compute(coins, CirculatingSupply.Default);
         _total = MarketCapitalization.Total(_rows);
-        _allHistory = MarketCapitalization.History(coins, CirculatingSupply.Default)
+        _allHistory = MarketCapitalization.History(coins, CirculatingSupply.History)
             .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Total))
             .ToList();
         ApplyRange(_selectedRange);

@@ -10,6 +10,8 @@ internal sealed class FakeRealtimeFeed(string sourceName, params LiveTick[] tick
 {
     public List<IReadOnlyList<string>> Requests { get; } = [];
 
+    public event Action? Reconnecting { add { } remove { } }
+
     public string SourceName { get; } = sourceName;
 
     public async IAsyncEnumerable<LiveTick> StreamAsync(
@@ -32,6 +34,8 @@ internal sealed class FailingRealtimeFeed(string sourceName) : IRealtimePriceFee
 {
     public string SourceName { get; } = sourceName;
 
+    public event Action? Reconnecting { add { } remove { } }
+
     public async IAsyncEnumerable<LiveTick> StreamAsync(
         IReadOnlyList<string> symbols,
         [EnumeratorCancellation] CancellationToken cancellationToken)
@@ -41,6 +45,24 @@ internal sealed class FailingRealtimeFeed(string sourceName) : IRealtimePriceFee
 #pragma warning disable CS0162
         yield break;
 #pragma warning restore CS0162
+    }
+}
+
+/// <summary>A feed whose connection drops when the test says so. It stays open until it is cancelled.</summary>
+internal sealed class DroppingRealtimeFeed(string sourceName) : IRealtimePriceFeed
+{
+    public string SourceName { get; } = sourceName;
+
+    public event Action? Reconnecting;
+
+    public void DropConnection() => Reconnecting?.Invoke();
+
+    public async IAsyncEnumerable<LiveTick> StreamAsync(
+        IReadOnlyList<string> symbols,
+        [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        await Task.Delay(Timeout.Infinite, cancellationToken);
+        yield break;
     }
 }
 
@@ -236,6 +258,51 @@ public class LivePriceServiceTests
 
         Assert.AreEqual(1, service.History("BTCUSDT").Count);
         service.Stop();
+    }
+
+    [TestMethod]
+    public void DroppedConnection_ShowsTheSourceAsReconnecting()
+    {
+        var feed = new DroppingRealtimeFeed(Binance);
+        var service = new LivePriceService([feed]);
+
+        service.Subscribe(["BTCUSDT"], [Binance]);
+        feed.DropConnection();
+
+        Assert.AreEqual(LiveFeedState.Reconnecting, service.SourceStates[Binance]);
+        Assert.AreEqual(LiveFeedState.Reconnecting, service.State);
+
+        service.Stop();
+    }
+
+    [TestMethod]
+    public async Task Restart_OpensTheStreamsAgainWithTheSameSymbols()
+    {
+        var feed = new FakeRealtimeFeed(Binance);
+        var service = new LivePriceService([feed]);
+
+        service.Subscribe(["BTCUSDT"], [Binance]);
+        await WaitUntilAsync(() => feed.Requests.Count == 1);
+
+        service.Restart();
+        await WaitUntilAsync(() => feed.Requests.Count == 2);
+
+        Assert.AreEqual(LiveFeedState.Connecting, service.SourceStates[Binance]);
+        CollectionAssert.AreEqual(new[] { "BTCUSDT" }, feed.Requests[1].ToArray());
+
+        service.Stop();
+    }
+
+    [TestMethod]
+    public void Restart_WithoutASubscription_DoesNothing()
+    {
+        var feed = new FakeRealtimeFeed(Binance);
+        var service = new LivePriceService([feed]);
+
+        service.Restart();
+
+        Assert.AreEqual(LiveFeedState.Stopped, service.State);
+        Assert.AreEqual(0, feed.Requests.Count);
     }
 
     private static async Task WaitUntilAsync(Func<bool> condition)

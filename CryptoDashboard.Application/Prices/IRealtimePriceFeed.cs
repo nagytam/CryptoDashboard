@@ -13,4 +13,7 @@ public interface IRealtimePriceFeed
     string SourceName { get; }
 
     IAsyncEnumerable<LiveTick> StreamAsync(IReadOnlyList<string> symbols, CancellationToken cancellationToken);
+
+    /// <summary>Raised when the connection drops or cannot be made and the adapter starts reconnecting.</summary>
+    event Action? Reconnecting;
 }

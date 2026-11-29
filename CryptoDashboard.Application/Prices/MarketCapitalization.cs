@@ -52,30 +52,50 @@ public static class MarketCapitalization
             .ToList();
     }
 
+    /// <summary>The supply in effect on the given day: the last entry dated on or before it. Null before the first entry.</summary>
+    /// <remarks>The history must be ordered oldest first.</remarks>
+    public static decimal? SupplyOn(IReadOnlyList<DatedSupply> history, DateOnly day)
+    {
+        decimal? supply = null;
+        foreach (var entry in history)
+        {
+            if (entry.From > day)
+            {
+                break;
+            }
+
+            supply = entry.Supply;
+        }
+
+        return supply;
+    }
+
     /// <summary>The sum of the market capitalizations of the given rows.</summary>
     public static decimal Total(IEnumerable<CoinMarketCap> rows) => rows.Sum(row => row.MarketCap);
 
     /// <summary>
-    /// The total market capitalization for each day, oldest first. Only the coins with a known supply are counted,
-    /// and only the days on which every one of them has a candle, so a coin missing a day does not drop the total.
+    /// The total market capitalization for each day, oldest first. Only the coins with a supply history are counted,
+    /// each with the supply in effect on that day, and only the days on which every one of them has a candle, so a
+    /// coin missing a day does not drop the total. A day before a coin's first supply entry does not count for it.
     /// </summary>
     public static IReadOnlyList<MarketCapPoint> History(
         IEnumerable<CoinHistory> coins,
-        IReadOnlyDictionary<string, decimal> circulatingSupply)
+        IReadOnlyDictionary<string, IReadOnlyList<DatedSupply>> supplyHistory)
     {
         var tracked = coins
-            .Where(coin => circulatingSupply.ContainsKey(coin.Symbol))
+            .Where(coin => supplyHistory.ContainsKey(coin.Symbol))
             .ToList();
         if (tracked.Count == 0)
         {
             return [];
         }
 
-        // Each coin's market cap per day, keyed by date.
+        // Each coin's market cap per day, keyed by date, for the days on which its supply is known.
         var capByDay = tracked
-            .Select(coin => coin.Candles.ToDictionary(
-                candle => candle.Date,
-                candle => candle.Close * circulatingSupply[coin.Symbol]))
+            .Select(coin => coin.Candles
+                .Select(candle => (candle.Date, Cap: candle.Close * SupplyOn(supplyHistory[coin.Symbol], candle.Date)))
+                .Where(x => x.Cap is not null)
+                .ToDictionary(x => x.Date, x => x.Cap!.Value))
             .ToList();
 
         var commonDays = capByDay

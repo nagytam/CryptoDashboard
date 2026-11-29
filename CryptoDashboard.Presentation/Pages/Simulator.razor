@@ -50,11 +50,13 @@ else
                 </div>
                 <div class="col-6 col-lg-3">
                     <label class="form-label" for="sim-investment">@T("Initial buy (USD)")</label>
-                    <input id="sim-investment" type="number" min="1" step="any" class="form-control" @bind="_investment" />
+                    <input id="sim-investment" type="number" min="1" step="any" class="@InputClass("sim-investment", "form-control")" @bind="_investment" />
+                    @FieldError("sim-investment")
                 </div>
                 <div class="col-6 col-lg-3">
                     <label class="form-label" for="sim-fee">@T("Fee per trade (%)")</label>
-                    <input id="sim-fee" type="number" min="0" max="99" step="0.01" class="form-control" @bind="_feePercent" />
+                    <input id="sim-fee" type="number" min="0" max="99" step="0.01" class="@InputClass("sim-fee", "form-control")" @bind="_feePercent" />
+                    @FieldError("sim-fee")
                 </div>
             </div>
 
@@ -63,11 +65,13 @@ else
                 <div class="row g-3 mt-0">
                     <div class="col-6 col-lg-3">
                         <label class="form-label" for="sim-fast">@T("Fast average (days)")</label>
-                        <input id="sim-fast" type="number" min="1" step="1" class="form-control" @bind="_fastPeriod" />
+                        <input id="sim-fast" type="number" min="1" step="1" class="@InputClass("sim-fast", "form-control")" @bind="_fastPeriod" />
+                        @FieldError("sim-fast")
                     </div>
                     <div class="col-6 col-lg-3">
                         <label class="form-label" for="sim-slow">@T("Slow average (days)")</label>
-                        <input id="sim-slow" type="number" min="2" step="1" class="form-control" @bind="_slowPeriod" />
+                        <input id="sim-slow" type="number" min="2" step="1" class="@InputClass("sim-slow", "form-control")" @bind="_slowPeriod" />
+                        @FieldError("sim-slow")
                     </div>
                 </div>
             }
@@ -76,15 +80,18 @@ else
                 <div class="row g-3 mt-0">
                     <div class="col-6 col-lg-3">
                         <label class="form-label" for="sim-rsi-period">@T("RSI period (days)")</label>
-                        <input id="sim-rsi-period" type="number" min="2" step="1" class="form-control" @bind="_rsiPeriod" />
+                        <input id="sim-rsi-period" type="number" min="2" step="1" class="@InputClass("sim-rsi-period", "form-control")" @bind="_rsiPeriod" />
+                        @FieldError("sim-rsi-period")
                     </div>
                     <div class="col-6 col-lg-3">
                         <label class="form-label" for="sim-oversold">@T("Buy below RSI")</label>
-                        <input id="sim-oversold" type="number" min="1" max="99" step="1" class="form-control" @bind="_oversold" />
+                        <input id="sim-oversold" type="number" min="1" max="99" step="1" class="@InputClass("sim-oversold", "form-control")" @bind="_oversold" />
+                        @FieldError("sim-oversold")
                     </div>
                     <div class="col-6 col-lg-3">
                         <label class="form-label" for="sim-overbought">@T("Sell above RSI")</label>
-                        <input id="sim-overbought" type="number" min="1" max="99" step="1" class="form-control" @bind="_overbought" />
+                        <input id="sim-overbought" type="number" min="1" max="99" step="1" class="@InputClass("sim-overbought", "form-control")" @bind="_overbought" />
+                        @FieldError("sim-overbought")
                     </div>
                 </div>
             }
@@ -107,10 +114,10 @@ else
                     }
                 </div>
                 <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-outline-primary" disabled="@_optimizing"
+                    <button type="button" class="btn btn-outline-primary" disabled="@(_optimizing || FieldErrors.Count > 0)"
                             title="@(T("Search the parameter grid of the selected strategy and apply the best parameters"))"
                             @onclick="AutoOptimizeAsync">@T("Auto")</button>
-                    <button type="button" class="btn btn-primary" disabled="@_optimizing" @onclick="Run">@T("Run simulation")</button>
+                    <button type="button" class="btn btn-primary" disabled="@(_optimizing || FieldErrors.Count > 0)" @onclick="Run">@T("Run simulation")</button>
                 </div>
             </div>
 
@@ -128,6 +135,14 @@ else
             }
         </div>
     </div>
+
+    @if (IsResultStale)
+    {
+        <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2" data-testid="@TestIds.SimulatorStale">
+            <span>@T("The settings changed since this result was calculated. The results below are for the previous settings.")</span>
+            <button type="button" class="btn btn-sm btn-warning" disabled="@(_optimizing || FieldErrors.Count > 0)" @onclick="Run">@T("Run simulation")</button>
+        </div>
+    }
 
     @if (_error is not null)
     {
@@ -276,15 +291,17 @@ else
                 <div class="d-flex flex-wrap align-items-end gap-2 px-2 pt-2">
                     <div>
                         <label class="form-label small mb-0" for="sim-from">@T("From")</label>
-                        <input id="sim-from" type="date" class="form-control form-control-sm"
+                        <input id="sim-from" type="date" class="@InputClass("sim-from", "form-control form-control-sm")"
                                value="@_fromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
                                @onchange="OnFromChanged" />
+                        @FieldError("sim-from")
                     </div>
                     <div>
                         <label class="form-label small mb-0" for="sim-to">@T("To")</label>
-                        <input id="sim-to" type="date" class="form-control form-control-sm"
+                        <input id="sim-to" type="date" class="@InputClass("sim-to", "form-control form-control-sm")"
                                value="@_toDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
                                @onchange="OnToChanged" />
+                        @FieldError("sim-to")
                     </div>
                     <button type="button" class="btn btn-sm btn-outline-secondary"
                             disabled="@(_fromDate is null && _toDate is null)"
@@ -479,6 +496,143 @@ else
     private List<OptimizationRow>? _optimizationRows;
     private int _optimizedCount;
 
+    /// <summary>The form values a result was calculated with. The result is stale when the form no longer matches.</summary>
+    private sealed record RunInputs(
+        string Symbol,
+        StrategyKind Strategy,
+        decimal Investment,
+        decimal FeePercent,
+        int FastPeriod,
+        int SlowPeriod,
+        int RsiPeriod,
+        decimal Oversold,
+        decimal Overbought,
+        RangeOption Range,
+        DateOnly? From,
+        DateOnly? To);
+
+    private RunInputs? _runInputs;
+
+    /// <summary>The date fields whose text is not a date. Their last valid date is kept until a valid one is typed.</summary>
+    private readonly HashSet<string> _unreadableDates = [];
+
+    private CoinHistory? SelectedCoin => _coins.FirstOrDefault(c => c.Symbol == _symbol);
+
+    private RunInputs CurrentInputs() => new(
+        _symbol, _strategy, _investment, _feePercent, _fastPeriod, _slowPeriod, _rsiPeriod, _oversold, _overbought,
+        _range, _fromDate, _toDate);
+
+    /// <summary>True when a result is shown but the form has changed since it was calculated.</summary>
+    private bool IsResultStale => _result is not null && _runInputs != CurrentInputs();
+
+    /// <summary>The problem with each input, keyed by the input's id. Empty when the simulation can run.</summary>
+    private Dictionary<string, string> FieldErrors
+    {
+        get
+        {
+            var errors = new Dictionary<string, string>();
+
+            if (_investment <= 0)
+            {
+                errors["sim-investment"] = T("Enter an amount above zero.");
+            }
+
+            if (_feePercent < 0 || _feePercent > 99)
+            {
+                errors["sim-fee"] = T("Enter a fee from 0 to 99.");
+            }
+
+            if (_strategy == StrategyKind.SmaCrossover)
+            {
+                if (_fastPeriod < 1)
+                {
+                    errors["sim-fast"] = T("Enter at least 1 day.");
+                }
+
+                if (_slowPeriod < 2)
+                {
+                    errors["sim-slow"] = T("Enter at least 2 days.");
+                }
+                else if (_fastPeriod >= 1 && _fastPeriod >= _slowPeriod)
+                {
+                    errors["sim-slow"] = T("The slow average must be longer than the fast average.");
+                }
+            }
+            else if (_strategy == StrategyKind.RsiMeanReversion)
+            {
+                if (_rsiPeriod < 2)
+                {
+                    errors["sim-rsi-period"] = T("Enter at least 2 days.");
+                }
+
+                if (_oversold < 1 || _oversold > 99)
+                {
+                    errors["sim-oversold"] = T("Enter a value from 1 to 99.");
+                }
+
+                if (_overbought < 1 || _overbought > 99)
+                {
+                    errors["sim-overbought"] = T("Enter a value from 1 to 99.");
+                }
+                else if (!errors.ContainsKey("sim-oversold") && _oversold >= _overbought)
+                {
+                    errors["sim-overbought"] = T("Sell above RSI must be higher than buy below RSI.");
+                }
+            }
+
+            if (_unreadableDates.Contains("sim-from"))
+            {
+                errors["sim-from"] = T("Enter a complete date.");
+            }
+
+            if (_unreadableDates.Contains("sim-to"))
+            {
+                errors["sim-to"] = T("Enter a complete date.");
+            }
+
+            if (SelectedCoin?.Latest is { } latest && SelectedCoin.Candles.Count > 0)
+            {
+                var first = SelectedCoin.Candles[0].Date;
+                var rangeText = F("Choose a date from {0} to {1}.", PriceFormatting.Date(first), PriceFormatting.Date(latest.Date));
+
+                if (_fromDate is { } from)
+                {
+                    if (from < first || from > latest.Date)
+                    {
+                        errors.TryAdd("sim-from", rangeText);
+                    }
+                }
+
+                if (_toDate is { } to)
+                {
+                    if (to < first || to > latest.Date)
+                    {
+                        errors.TryAdd("sim-to", rangeText);
+                    }
+                    else if (_fromDate is { } start && start > to)
+                    {
+                        errors.TryAdd("sim-to", T("The To date is before the From date."));
+                    }
+                }
+            }
+
+            return errors;
+        }
+    }
+
+    private string InputClass(string id, string baseClass) => FieldErrors.ContainsKey(id) ? $"{baseClass} is-invalid" : baseClass;
+
+    private RenderFragment FieldError(string id) => builder =>
+    {
+        if (FieldErrors.TryGetValue(id, out var message))
+        {
+            builder.OpenElement(0, "div");
+            builder.AddAttribute(1, "class", "invalid-feedback d-block");
+            builder.AddContent(2, message);
+            builder.CloseElement();
+        }
+    };
+
     protected override async Task OnInitializedAsync()
     {
         var settings = await UserSettings.LoadAsync();
@@ -614,15 +768,32 @@ else
         Run();
     }
 
-    private void OnFromChanged(ChangeEventArgs e)
-    {
-        _fromDate = ParseDate(e.Value);
-        Run();
-    }
+    private void OnFromChanged(ChangeEventArgs e) => SetDate(e, "sim-from", date => _fromDate = date);
 
-    private void OnToChanged(ChangeEventArgs e)
+    private void OnToChanged(ChangeEventArgs e) => SetDate(e, "sim-to", date => _toDate = date);
+
+    /// <summary>
+    /// An empty field clears the bound. Text that is not a date keeps the last valid date and shows a message under
+    /// the field, instead of silently clearing the bound.
+    /// </summary>
+    private void SetDate(ChangeEventArgs e, string id, Action<DateOnly?> assign)
     {
-        _toDate = ParseDate(e.Value);
+        var text = e.Value?.ToString() ?? "";
+        if (text.Length == 0)
+        {
+            _unreadableDates.Remove(id);
+            assign(null);
+        }
+        else if (ParseDate(text) is { } date)
+        {
+            _unreadableDates.Remove(id);
+            assign(date);
+        }
+        else
+        {
+            _unreadableDates.Add(id);
+        }
+
         Run();
     }
 
@@ -630,6 +801,7 @@ else
     {
         _fromDate = null;
         _toDate = null;
+        _unreadableDates.Clear();
         Run();
     }
 
@@ -698,6 +870,12 @@ else
     /// <summary>Runs every strategy of the comparison, and buy-and-hold, over the selected period.</summary>
     private void Run()
     {
+        // Invalid input keeps the last result on screen, marked stale; the messages under the fields say what to fix.
+        if (FieldErrors.Count > 0)
+        {
+            return;
+        }
+
         _runId++;
         _result = null;
         _benchmark = null;
@@ -733,6 +911,7 @@ else
             _benchmark = _runs[StrategyKind.BuyAndHold].Result;
             _result = _runs[_strategy].Result;
             _strategyName = _runs[_strategy].Name;
+            _runInputs = CurrentInputs();
             if (_linkReady)
             {
                 SyncUrl();
@@ -750,6 +929,11 @@ else
     /// </summary>
     private async Task AutoOptimizeAsync()
     {
+        if (FieldErrors.Count > 0)
+        {
+            return;
+        }
+
         _runId++;
         _result = null;
         _benchmark = null;

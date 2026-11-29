@@ -256,9 +256,20 @@ else
                             }
                         </ul>
                     }
+                    @if (CanReconnect)
+                    {
+                        <button type="button" class="btn btn-sm btn-outline-primary mt-3" data-testid="@TestIds.LivePriceReconnect" @onclick="Reconnect">@T("Reconnect")</button>
+                    }
                     @if (_tick is not null)
                     {
                         <p class="small text-muted mt-3 mb-0">@F("The latest tick came from {0}.", _tick.Source)</p>
+                    }
+                    else if (NoTickYet)
+                    {
+                        <div class="alert alert-warning small mt-3 mb-0" data-testid="@TestIds.LivePriceNoTick">
+                            @F("No tick for {0} from the selected sources after {1} seconds. An exchange that does not list this coin sends no price for it. Choose another coin, or select other sources in Settings.", _coinSymbol, NoTickTimeoutSeconds)
+                            <a href="/settings" class="d-block mt-1">@T("Open Settings")</a>
+                        </div>
                     }
                     else if (_sources.Count > 0 && _symbol.Length > 0)
                     {
@@ -273,6 +284,7 @@ else
 @code {
     private const int TableRows = 50;
     private const int StaleAfterSeconds = 30;
+    private const int NoTickTimeoutSeconds = 15;
     // Trend colours, the same green and red as the candle charts.
     private const string UpColor = "#1d7a35";
     private const string DownColor = "#c62828";
@@ -285,6 +297,7 @@ else
     private string _coinSymbol = "";
     private bool _loaded;
     private PeriodicTimer? _clock;
+    private DateTime _subscribedAtUtc;
 
     // Derived from the feed each time a tick or a state change arrives.
     private IReadOnlyList<LiveTick> _history = [];
@@ -326,6 +339,7 @@ else
     /// <summary>Streams the selected coin from the active realtime source, and shows what has arrived so far.</summary>
     private void Subscribe()
     {
+        _subscribedAtUtc = DateTime.UtcNow;
         if (_symbol.Length == 0 || _sources.Count == 0)
         {
             PriceFeed.Stop();
@@ -475,6 +489,11 @@ else
             return ("failed", T("connection failed"));
         }
 
+        if (PriceFeed.State == LiveFeedState.Reconnecting)
+        {
+            return ("connecting", T("reconnecting"));
+        }
+
         if (PriceFeed.State == LiveFeedState.Connecting)
         {
             return ("connecting", T("connecting"));
@@ -499,10 +518,25 @@ else
             {
                 LiveFeedState.Live => ("live", T("live")),
                 LiveFeedState.Connecting => ("connecting", T("connecting")),
+                LiveFeedState.Reconnecting => ("connecting", T("reconnecting")),
                 LiveFeedState.Failed => ("failed", T("connection failed")),
                 _ => ("idle", T("stopped")),
             }
             : ("idle", T("stopped"));
+
+    /// <summary>True when the subscription has run for the timeout without a tick of the selected coin.</summary>
+    private bool NoTickYet =>
+        _tick is null
+        && _symbol.Length > 0
+        && _sources.Count > 0
+        && DateTime.UtcNow - _subscribedAtUtc > TimeSpan.FromSeconds(NoTickTimeoutSeconds);
+
+    /// <summary>Offered when the connection failed or is being retried, or when the last tick is old.</summary>
+    private bool CanReconnect =>
+        _sources.Count > 0
+        && (PriceFeed.State is LiveFeedState.Failed or LiveFeedState.Reconnecting || Status().Kind == "stale");
+
+    private void Reconnect() => PriceFeed.Restart();
 
     private long AgeSeconds() =>
         _tick is null ? 0 : Math.Max(0, (long)(DateTime.UtcNow - _tick.EventTimeUtc).TotalSeconds);
