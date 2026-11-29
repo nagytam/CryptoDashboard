@@ -15,8 +15,8 @@ inside it, never the ones outside it.
   `IGeminiNanoBrowser`. It also holds the assistant (`AssistantService`) and its price tools.
   It depends only on the Domain.
 - `CryptoDashboard.Infrastructure/` – the adapters for the ports: the embedded price history
-  (`Data/*.txt.gz`), the OpenAI-compatible HTTP client, and the browser bridge to Gemini Nano.
-  It depends on the Application.
+  (`Data/*.txt.gz`), the ML.NET price forecaster, the OpenAI-compatible HTTP client, and the browser bridge
+  to Gemini Nano. It depends on the Application.
 - `CryptoDashboard.Presentation/` – the Blazor UI as a Razor Class Library: pages, layout,
   components, charts and the static assets they use. It depends only on the Application.
 - `CryptoDashboard/` – the Blazor WebAssembly host and the composition root (`Program.cs`), which
@@ -70,6 +70,22 @@ Settings are in the `GeminiNano` section of `CryptoDashboard/wwwroot/appsettings
   (`POST {Endpoint}/chat/completions`). It must allow cross-origin requests and support function calling.
   The file is public, so keep real keys out of it.
 - `Temperature`, `MaxToolRounds` – passed to the HTTP endpoint and used by both transports.
+
+## Price forecast
+
+The **Forecast** page predicts the daily close of a coin for the next 7, 30 or 90 days, using
+[ML.NET](https://dotnet.microsoft.com/apps/machinelearning-ai/ml-dotnet).
+
+- The model is a linear regression trained with ML.NET's SDCA trainer. It learns the next day's log return
+  (in percent) from the previous 10 log returns of that coin, and the forecast feeds each prediction back in,
+  one day at a time. Training uses one thread so that the result is reproducible.
+- The 95% band is the recent realized volatility (the last 30 days) scaled by the square root of the horizon.
+- It runs in the browser, so only managed ML.NET code is used. The time-series trainers (SSA) need native MKL,
+  and FastTree reads process statistics. Neither runs in WebAssembly.
+- A coin needs at least 60 daily candles. The adapter is `CryptoDashboard.Infrastructure/Forecasting/MlNetPriceForecaster.cs`
+  and is registered through `IPriceForecaster`.
+
+A forecast from past closes is an estimate, not a prediction, and not financial advice.
 
 ## Local development
 

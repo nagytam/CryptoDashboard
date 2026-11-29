@@ -10,6 +10,7 @@ Feature: Navigation
       | menu item   | heading            |
       | Market cap  | Market capitalization |
       | Simulator   | Trade simulator    |
+      | Forecast    | Price forecast     |
       | History     | Price history      |
       | AI model    | AI model           |
       | Settings    | Settings           |
@@ -24,6 +25,7 @@ Feature: Navigation
       | route          | heading            |
       | market-cap     | Market capitalization |
       | simulator      | Trade simulator    |
+      | forecast       | Price forecast     |
       | history        | Price history      |
       | coin/BTCUSDT   | Bitcoin            |
       | ai-model       | AI model           |

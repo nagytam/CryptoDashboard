@@ -77,7 +77,17 @@ Agreement: https://www.syncfusion.com/nuget/license
    ----------------------------------------------------------------------
 
 
-4. Price data (not software)
+4. ML.NET
+---------
+Packages:  Microsoft.ML 6.0.0 and its dependencies (Microsoft.ML.Data,
+           Microsoft.ML.Core, Microsoft.ML.DataView, Microsoft.ML.CpuMath, and the
+           trainers used by the price forecast)
+License:   MIT
+Copyright: (c) .NET Foundation and Contributors
+Source:    https://github.com/dotnet/machinelearning
+Use:       the price forecast page (CryptoDashboard.Infrastructure/Forecasting/).
+
+5. Price data (not software)
 ----------------------------
 The price history files in CryptoDashboard.Infrastructure/Data/ and on the published site are
 derived from daily candles provided by Yahoo Finance
@@ -90,7 +100,7 @@ site for details.
 MIT LICENSE TEXT
 ================================================================================
 
-The following MIT license text applies to the components in sections 1 and 2.
+The following MIT license text applies to the components in sections 1, 2 and 4.
 Each copyright holder is named in the section for its component.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
