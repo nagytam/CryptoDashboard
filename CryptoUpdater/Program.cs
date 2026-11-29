@@ -12,7 +12,13 @@ using System.Text.Json;
 // Re-running the tool only fetches days that are missing (and refreshes the latest,
 // still-open day), so it is safe to run it as often as you like.
 //
-// Whenever a run changes any price, the UTC time of that run is written to updated.txt
+// The US M2 money stock (FRED series M2SL, monthly, seasonally adjusted, billions of USD) is fetched
+// in full on every run and written to USDM2.txt.gz, once decompressed:
+//
+//   Date;Value
+//   2020-01-01;15454.7
+//
+// Whenever a run changes any price or the money supply, the UTC time of that run is written to updated.txt
 // in the output directory. The dashboard shows it as the time of the latest data.
 //
 // Usage:
@@ -23,9 +29,14 @@ using System.Text.Json;
 //   --start   First day to download when a file does not exist yet (default: 2020-01-01).
 
 const string YahooChartUrl = "https://query1.finance.yahoo.com/v8/finance/chart";
+const string FredCsvUrl = "https://fred.stlouisfed.org/graph/fredgraph.csv";
 
 // Local symbol (used for file names) -> Yahoo ticker.
 string[] symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT"];
+
+// FRED series id "M2SL" (M2 money stock, billions of USD) -> file name.
+const string MoneySupplySeriesId = "M2SL";
+const string MoneySupplyFileName = "USDM2.txt.gz";
 
 var outputDir = "CryptoDashboard.Infrastructure/Data";
 var startDate = new DateOnly(2020, 1, 1);
@@ -74,6 +85,20 @@ foreach (var symbol in symbols)
 
     // Be polite to Yahoo between symbols.
     await Task.Delay(500);
+}
+
+// FRED resets connections whose user agent has no URL in it, so this client sends a generic one with a URL.
+using var fred = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+fred.DefaultRequestHeaders.UserAgent.ParseAdd("CryptoUpdater/1.0 (+https://github.com)");
+
+try
+{
+    anyChanged |= await UpdateMoneySupplyAsync(fred, outputDir);
+}
+catch (Exception ex)
+{
+    failures++;
+    Console.Error.WriteLine($"[{MoneySupplySeriesId}] failed: {ex.Message}");
 }
 
 if (anyChanged)
@@ -134,6 +159,67 @@ static async Task<bool> UpdateSymbolAsync(HttpClient http, string symbol, string
     }
 
     Console.WriteLine($"[{symbol}] {fetched.Count} candle(s) fetched, {rows.Count} total, changed: {changed} -> {path}");
+    return changed;
+}
+
+// Returns true when the stored money supply series changed.
+static async Task<bool> UpdateMoneySupplyAsync(HttpClient http, string outputDir)
+{
+    var path = Path.Combine(outputDir, MoneySupplyFileName);
+
+    // The series is short and FRED returns all of it, so the file is rebuilt from each download.
+    var url = $"{FredCsvUrl}?id={Uri.EscapeDataString(MoneySupplySeriesId)}";
+    using var response = await http.GetAsync(url);
+    response.EnsureSuccessStatusCode();
+
+    // Rows look like "2026-10-01,23532.8". The header and rows without a value (FRED writes "." for those) are skipped.
+    var rows = new List<string> { "Date;Value" };
+    using var reader = new StringReader(await response.Content.ReadAsStringAsync());
+    while (reader.ReadLine() is { } line)
+    {
+        var parts = line.Split(',');
+        if (parts.Length != 2
+            || !DateOnly.TryParseExact(parts[0], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
+            || !decimal.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var value))
+        {
+            continue;
+        }
+
+        rows.Add($"{date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)};{value.ToString(CultureInfo.InvariantCulture)}");
+    }
+
+    // An empty download would wipe the stored series, so treat it as a failure.
+    if (rows.Count == 1)
+    {
+        throw new InvalidOperationException($"FRED returned no observations for {MoneySupplySeriesId}.");
+    }
+
+    var changed = true;
+    if (File.Exists(path))
+    {
+        using var stored = File.OpenRead(path);
+        using var gzip = new GZipStream(stored, CompressionMode.Decompress);
+        using var storedReader = new StreamReader(gzip);
+        var storedLines = new List<string>();
+        while (storedReader.ReadLine() is { } line)
+        {
+            storedLines.Add(line);
+        }
+        changed = !storedLines.SequenceEqual(rows);
+    }
+
+    if (changed)
+    {
+        using var file = File.Create(path);
+        using var gzip = new GZipStream(file, CompressionLevel.SmallestSize);
+        using var writer = new StreamWriter(gzip);
+        foreach (var row in rows)
+        {
+            await writer.WriteLineAsync(row);
+        }
+    }
+
+    Console.WriteLine($"[{MoneySupplySeriesId}] {rows.Count - 1} observation(s), changed: {changed} -> {path}");
     return changed;
 }
 
