@@ -295,6 +295,9 @@
   <data name="Market cap" xml:space="preserve">
     <value>Marktkapitalisierung</value>
   </data>
+  <data name="Money supply" xml:space="preserve">
+    <value>Geldmenge</value>
+  </data>
   <data name="Share of total" xml:space="preserve">
     <value>Anteil am Gesamtwert</value>
   </data>

@@ -9,6 +9,7 @@ Feature: Navigation
     Examples:
       | menu item   | heading            |
       | Market cap  | Market capitalization |
+      | Money supply | Money supply |
       | Simulator   | Trade simulator    |
       | Forecast    | Price forecast     |
       | History     | Price history      |
@@ -24,6 +25,7 @@ Feature: Navigation
     Examples:
       | route          | heading            |
       | market-cap     | Market capitalization |
+      | money-supply   | Money supply |
       | simulator      | Trade simulator    |
       | forecast       | Price forecast     |
       | history        | Price history      |

@@ -50,6 +50,12 @@ public static class TestIds
     public const string MarketCapHistoryChart = "market-cap-history-chart";
     public const string MarketCapRangeButtons = "market-cap-range-buttons";
 
+    // Money supply page
+    public const string MoneySupplyHeading = "money-supply-heading";
+    public const string MoneySupplyLatest = "money-supply-latest";
+    public const string MoneySupplyChange = "money-supply-change";
+    public const string MoneySupplyHistoryChart = "money-supply-history-chart";
+
     // Price forecast page
     public const string ForecastHeading = "forecast-heading";
     public const string ForecastCoin = "forecast-coin";

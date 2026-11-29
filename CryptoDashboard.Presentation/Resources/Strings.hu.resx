@@ -295,6 +295,9 @@
   <data name="Market cap" xml:space="preserve">
     <value>Kapitalizáció</value>
   </data>
+  <data name="Money supply" xml:space="preserve">
+    <value>Pénzmennyiség</value>
+  </data>
   <data name="Share of total" xml:space="preserve">
     <value>Részesedés az összesből</value>
   </data>
