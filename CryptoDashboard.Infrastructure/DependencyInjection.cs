@@ -10,6 +10,7 @@ using CryptoDashboard.Infrastructure.Assistant.OpenAi;
 using CryptoDashboard.Infrastructure.Economy;
 using CryptoDashboard.Infrastructure.Export;
 using CryptoDashboard.Infrastructure.Prices;
+using CryptoDashboard.Infrastructure.Prices.Binance;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CryptoDashboard.Infrastructure;
@@ -20,6 +21,7 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, GeminiNanoSettings settings)
     {
         services.AddSingleton<IPriceHistory, EmbeddedPriceHistory>();
+        services.AddSingleton<IRealtimePriceFeed, BinanceRealtimeFeed>();
         services.AddSingleton<IMoneySupplyHistory, EmbeddedMoneySupply>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
 
