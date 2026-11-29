@@ -1144,4 +1144,16 @@
   <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
     <value>Il prezzo della moneta usa l’asse destro in USD. I pulsanti dell’intervallo valgono per tutte le linee mostrate.</value>
   </data>
+  <data name="Money supply and coin price over time" xml:space="preserve">
+    <value>Offerta di moneta e prezzo della moneta nel tempo</value>
+  </data>
+  <data name="M2 money stock" xml:space="preserve">
+    <value>Offerta di moneta M2</value>
+  </data>
+  <data name="M2 money stock (USD trillions)" xml:space="preserve">
+    <value>Offerta di moneta M2 (migliaia di miliardi di USD)</value>
+  </data>
+  <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
+    <value>L'offerta di moneta M2 usa l'asse sinistro in migliaia di miliardi di USD, il prezzo della moneta l'asse destro in USD. I pulsanti di intervallo valgono per entrambe le linee.</value>
+  </data>
 </root>

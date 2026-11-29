@@ -1144,4 +1144,16 @@
   <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
     <value>Der Coin-Kurs verwendet die rechte Achse in USD. Die Zeitraum-Schaltflächen gelten für alle angezeigten Linien.</value>
   </data>
+  <data name="Money supply and coin price over time" xml:space="preserve">
+    <value>Geldmenge und Coin-Kurs im Zeitverlauf</value>
+  </data>
+  <data name="M2 money stock" xml:space="preserve">
+    <value>M2-Geldmenge</value>
+  </data>
+  <data name="M2 money stock (USD trillions)" xml:space="preserve">
+    <value>M2-Geldmenge (Billionen USD)</value>
+  </data>
+  <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
+    <value>Die M2-Geldmenge nutzt die linke Achse in Billionen USD, der Coin-Kurs die rechte Achse in USD. Die Bereichsschaltflächen gelten für beide Linien.</value>
+  </data>
 </root>
