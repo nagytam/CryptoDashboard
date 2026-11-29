@@ -27,6 +27,7 @@ public sealed class EmbeddedPriceHistory : IPriceHistory
     {
         [PriceSources.YahooFinance.Name] = string.Empty,
         [PriceSources.BinanceDaily.Name] = "binance/",
+        [PriceSources.CoinbaseDaily.Name] = "coinbase/",
     };
 
     private readonly IReadOnlyDictionary<string, Lazy<IReadOnlyList<CoinHistory>>> _coinsBySource;

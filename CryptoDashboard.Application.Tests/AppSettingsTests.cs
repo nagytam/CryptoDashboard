@@ -72,7 +72,7 @@ public class AppSettingsTests
     [TestMethod]
     public void DataSources_AreListedByKind()
     {
-        CollectionAssert.AreEqual(new[] { "Yahoo Finance", "Binance Daily" }, DataSources.Of(DataSourceKind.Daily).Select(s => s.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "Yahoo Finance", "Binance Daily", "Coinbase Daily" }, DataSources.Of(DataSourceKind.Daily).Select(s => s.Name).ToArray());
         CollectionAssert.AreEqual(new[] { "Binance", "Coinbase", "Kraken" }, DataSources.Of(DataSourceKind.Realtime).Select(s => s.Name).ToArray());
     }
 
