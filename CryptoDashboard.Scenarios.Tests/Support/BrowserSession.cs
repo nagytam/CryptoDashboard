@@ -38,6 +38,21 @@ public sealed class BrowserSession : IAsyncDisposable
     public static async Task<BrowserSession> StartAsync(IBrowser browser, Uri baseAddress)
     {
         var context = await browser.NewContextAsync();
+
+        // The page loads third-party scripts (analytics) and the scenarios must not depend on the internet. Requests to
+        // other hosts get an empty success response, so a slow or refused third-party request cannot fail a scenario.
+        await context.RouteAsync("**/*", async route =>
+        {
+            if (new Uri(route.Request.Url).Host == baseAddress.Host)
+            {
+                await route.ContinueAsync();
+            }
+            else
+            {
+                await route.FulfillAsync(new RouteFulfillOptions { Status = 200, Body = string.Empty });
+            }
+        });
+
         var page = await context.NewPageAsync();
         return new BrowserSession(context, page, baseAddress);
     }
