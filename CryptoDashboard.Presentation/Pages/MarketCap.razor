@@ -45,6 +45,31 @@ else
         </div>
     </div>
 
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="stat-label">Share of total market cap</div>
+            <div class="share-bar" data-testid="@TestIds.MarketCapShareBar" aria-hidden="true">
+                @for (var i = 0; i < _rows.Count; i++)
+                {
+                    var row = _rows[i];
+                    <div class="share-bar-segment" title="@row.Name: @PriceFormatting.Percent(row.SharePercent).Replace("+", "")"
+                         style="width: @(row.SharePercent.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))%; background-color: @SharePalette[i % SharePalette.Length]"></div>
+                }
+            </div>
+            <ul class="share-legend" data-testid="@TestIds.MarketCapShareLegend">
+                @for (var i = 0; i < _rows.Count; i++)
+                {
+                    var row = _rows[i];
+                    <li class="share-legend-item">
+                        <span class="share-swatch" style="background-color: @SharePalette[i % SharePalette.Length]"></span>
+                        <span>@row.CoinSymbol</span>
+                        <span class="text-muted">@PriceFormatting.Percent(row.SharePercent).Replace("+", "")</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
     <div class="table-card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0" data-testid="@TestIds.MarketCapTable">
@@ -101,6 +126,13 @@ else
     private decimal _total;
     private string _latestCandle = "n/a";
     private string _latestData = "";
+
+    // Colors for the market share bar and its legend, assigned in table order and repeated if there are more coins.
+    private static readonly string[] SharePalette =
+    [
+        "#1565d8", "#c62828", "#1d7a35", "#b26a00",
+        "#6a1b9a", "#00838f", "#ad1457", "#4e5d6c",
+    ];
 
     protected override void OnInitialized()
     {

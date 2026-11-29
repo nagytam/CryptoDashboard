@@ -1,10 +1,12 @@
 using CryptoDashboard.Application.Assistant;
 using CryptoDashboard.Application.Economy;
+using CryptoDashboard.Application.History;
 using CryptoDashboard.Application.Prices;
 using CryptoDashboard.Infrastructure.Assistant;
 using CryptoDashboard.Infrastructure.Assistant.BrowserGeminiNano;
 using CryptoDashboard.Infrastructure.Assistant.OpenAi;
 using CryptoDashboard.Infrastructure.Economy;
+using CryptoDashboard.Infrastructure.Export;
 using CryptoDashboard.Infrastructure.Prices;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,6 +19,7 @@ public static class DependencyInjection
     {
         services.AddSingleton<IPriceHistory, EmbeddedPriceHistory>();
         services.AddSingleton<IMoneySupplyHistory, EmbeddedMoneySupply>();
+        services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
 
         services.AddSingleton(settings);
         services.AddSingleton<BrowserGeminiNanoClient>();
