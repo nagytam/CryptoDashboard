@@ -10,27 +10,26 @@
 @inject IPriceForecaster Forecaster
 @inject SettingsStore UserSettings
 
-<PageTitle>Price forecast · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@T("Price forecast") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
-    <span class="eyebrow">Machine learning</span>
-    <h1 data-testid="@TestIds.ForecastHeading">Price forecast</h1>
+    <span class="eyebrow">@T("Machine learning")</span>
+    <h1 data-testid="@TestIds.ForecastHeading">@T("Price forecast")</h1>
     <p class="page-lead">
-        Forecast the daily close of a coin with ML.NET singular spectrum analysis (SSA). The model learns only from
-        the daily closes of the coin you pick. The shaded band is the 95% confidence range.
+        @T("Forecast the daily close of a coin with ML.NET singular spectrum analysis (SSA). The model learns only from the daily closes of the coin you pick. The shaded band is the 95% confidence range.")
     </p>
 </header>
 
 @if (_coins.Count == 0)
 {
-    <div class="alert alert-warning">No price history has been embedded in this build, so there is nothing to forecast.</div>
+    <div class="alert alert-warning">@T("No price history has been embedded in this build, so there is nothing to forecast.")</div>
 }
 else
 {
     <div class="card control-panel mb-4">
         <div class="row g-3">
             <div class="col-md-6 col-lg-4">
-                <label class="form-label" for="forecast-coin">Coin</label>
+                <label class="form-label" for="forecast-coin">@T("Coin")</label>
                 <select id="forecast-coin" class="form-select" data-testid="@TestIds.ForecastCoin"
                         @bind="_symbol" @bind:after="Recalculate">
                     @foreach (var coin in _coins)
@@ -40,12 +39,12 @@ else
                 </select>
             </div>
             <div class="col-md-6 col-lg-4">
-                <label class="form-label" for="forecast-horizon">Forecast horizon</label>
+                <label class="form-label" for="forecast-horizon">@T("Forecast horizon")</label>
                 <select id="forecast-horizon" class="form-select" data-testid="@TestIds.ForecastHorizon"
                         @bind="_horizon" @bind:after="Recalculate">
                     @foreach (var days in ForecastRules.HorizonChoices)
                     {
-                        <option value="@days">@days days</option>
+                        <option value="@days">@F("{0} days", days)</option>
                     }
                 </select>
             </div>
@@ -54,13 +53,12 @@ else
 
     @if (_training)
     {
-        <div class="alert alert-info" role="status" data-testid="@TestIds.ForecastTraining">Training the forecast model…</div>
+        <div class="alert alert-info" role="status" data-testid="@TestIds.ForecastTraining">@T("Training the forecast model…")</div>
     }
     else if (_forecast is null || _coin is null)
     {
         <div class="alert alert-warning" data-testid="@TestIds.ForecastUnavailable">
-            There is not enough history to forecast @(_coin?.Name ?? "this coin"). A forecast needs at least
-            @ForecastRules.MinHistoryDays daily candles.
+            @F("There is not enough history to forecast {0}. A forecast needs at least {1} daily candles.", _coin?.Name ?? T("this coin"), ForecastRules.MinHistoryDays)
         </div>
     }
     else
@@ -73,26 +71,26 @@ else
         <div class="row g-3 mb-4">
             <div class="col-6 col-lg-4">
                 <div class="card stat">
-                    <div class="stat-label">Latest close</div>
+                    <div class="stat-label">@T("Latest close")</div>
                     <div class="stat-value">$@PriceFormatting.Price(_forecast.LastClose)</div>
-                    <div class="stat-sub">@_coin.CoinSymbol on @PriceFormatting.Date(_forecast.LastObservedDate)</div>
+                    <div class="stat-sub">@F("{0} on {1}", _coin.CoinSymbol, PriceFormatting.Date(_forecast.LastObservedDate))</div>
                 </div>
             </div>
             <div class="col-6 col-lg-4">
                 <div class="card stat is-accent">
-                    <div class="stat-label">Expected close in @_horizon days</div>
+                    <div class="stat-label">@F("Expected close in {0} days", _horizon)</div>
                     <div class="stat-value" data-testid="@TestIds.ForecastExpected">$@PriceFormatting.Price(last.Expected)</div>
-                    <div class="stat-sub @PriceStyle.ChangeClass(changeFromLast)">@PriceFormatting.Percent(changeFromLast) versus the latest close</div>
+                    <div class="stat-sub @PriceStyle.ChangeClass(changeFromLast)">@PriceFormatting.Percent(changeFromLast) @(T("versus the latest close")).</div>
                 </div>
             </div>
             <div class="col-12 col-lg-4">
                 <div class="card stat">
-                    <div class="stat-label">95% range on @PriceFormatting.Date(last.Date)</div>
-                    <div class="stat-value">$@PriceFormatting.Price(last.LowerBound) to $@PriceFormatting.Price(last.UpperBound)</div>
+                    <div class="stat-label">@F("95% range on {0}", PriceFormatting.Date(last.Date))</div>
+                    <div class="stat-value">@F("{0} to {1}", "$" + PriceFormatting.Price(last.LowerBound), "$" + PriceFormatting.Price(last.UpperBound))</div>
                     <div class="stat-sub">
-                        <span class="@PriceStyle.ChangeClass(lowerChange)">@PriceFormatting.Percent(lowerChange)</span> to
+                        <span class="@PriceStyle.ChangeClass(lowerChange)">@PriceFormatting.Percent(lowerChange)</span> –
                         <span class="@PriceStyle.ChangeClass(upperChange)">@PriceFormatting.Percent(upperChange)</span>
-                        versus the latest close. The model's band of likely closes, not a guarantee
+                        @(T("versus the latest close")). @T("The model's band of likely closes, not a guarantee")
                     </div>
                 </div>
             </div>
@@ -107,20 +105,20 @@ else
                     <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
                                        LabelFormat="dd MMM yyyy"
                                        EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
-                    <ChartPrimaryYAxis LabelFormat="$#,##0.00##" Title="Close (USD)" />
+                    <ChartPrimaryYAxis LabelFormat="$#,##0.00##" Title="@(T("Close (USD)"))" />
                     <ChartTooltipSettings Enable="true" />
                     <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
                     <ChartSeriesCollection>
                         <ChartSeries DataSource="_history"
                                      Type="ChartSeriesType.Line"
-                                     Name="Close"
+                                     Name="@(T("Close"))"
                                      XName="Date"
                                      YName="Value"
                                      Fill="#4e5d6c"
                                      Width="2" />
                         <ChartSeries DataSource="_chartForecast"
                                      Type="ChartSeriesType.RangeArea"
-                                     Name="95% range"
+                                     Name="@(T("95% range"))"
                                      XName="Date"
                                      High="High"
                                      Low="Low"
@@ -128,7 +126,7 @@ else
                                      Opacity="0.2" />
                         <ChartSeries DataSource="_chartForecast"
                                      Type="ChartSeriesType.Line"
-                                     Name="Forecast"
+                                     Name="@(T("Forecast"))"
                                      XName="Date"
                                      YName="Expected"
                                      Fill="#1565d8"
@@ -139,18 +137,18 @@ else
             </div>
         </div>
 
-        <h2 class="section-title">Forecast by day</h2>
-        <p class="section-lead">Each row is one day after the latest close, with the expected close and its 95% range.</p>
+        <h2 class="section-title">@T("Forecast by day")</h2>
+        <p class="section-lead">@T("Each row is one day after the latest close, with the expected close and its 95% range.")</p>
         <div class="table-card">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0" data-testid="@TestIds.ForecastTable">
                     <thead>
                         <tr>
-                            <th scope="col">Date</th>
-                            <th scope="col" class="text-end">Expected close</th>
-                            <th scope="col" class="text-end d-none d-md-table-cell">Low (95%)</th>
-                            <th scope="col" class="text-end d-none d-md-table-cell">High (95%)</th>
-                            <th scope="col" class="text-end">Versus latest close</th>
+                            <th scope="col">@T("Date")</th>
+                            <th scope="col" class="text-end">@T("Expected close")</th>
+                            <th scope="col" class="text-end d-none d-md-table-cell">@T("Low (95%)")</th>
+                            <th scope="col" class="text-end d-none d-md-table-cell">@T("High (95%)")</th>
+                            <th scope="col" class="text-end">@T("Versus latest close")</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -172,9 +170,8 @@ else
     }
 
     <div class="alert alert-secondary mt-4 mb-0" role="note">
-        <strong>Read this as a statistical estimate, not a prediction.</strong>
-        The model extrapolates past daily closes of one coin. It cannot see news, regulation, or market events,
-        and crypto prices often move far outside the band. The forecast is not financial advice.
+        <strong>@T("Read this as a statistical estimate, not a prediction.")</strong>
+        @T("The model extrapolates past daily closes of one coin. It cannot see news, regulation, or market events, and crypto prices often move far outside the band. The forecast is not financial advice.")
     </div>
 }
 

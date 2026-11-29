@@ -1,0 +1,1015 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="no daily price source selected in Settings" xml:space="preserve">
+    <value>aucune source de cours quotidiens sélectionnée dans les paramètres</value>
+  </data>
+  <data name="Price assistant unavailable" xml:space="preserve">
+    <value>Assistant des cours indisponible</value>
+  </data>
+  <data name="The assistant answers with the AI model, which is not ready right now" xml:space="preserve">
+    <value>L'assistant répond avec le modèle d'IA, qui n'est pas prêt pour le moment</value>
+  </data>
+  <data name="status:" xml:space="preserve">
+    <value>état :</value>
+  </data>
+  <data name="Why, and how to enable it" xml:space="preserve">
+    <value>Pourquoi et comment l'activer</value>
+  </data>
+  <data name="Ask about the prices" xml:space="preserve">
+    <value>Posez une question sur les cours</value>
+  </data>
+  <data name="Answers come from the daily price history on this page. The model looks up figures with tools, so it quotes the data rather than recalling prices." xml:space="preserve">
+    <value>Les réponses proviennent de l'historique des cours quotidiens de cette page. Le modèle consulte les chiffres à l'aide d'outils et cite donc les données au lieu de se fier à sa mémoire.</value>
+  </data>
+  <data name="Ask about a coin or a period…" xml:space="preserve">
+    <value>Posez une question sur une crypto ou une période…</value>
+  </data>
+  <data name=" Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration." xml:space="preserve">
+    <value> Vérifiez que le point de terminaison GeminiNano est actif et que ses paramètres sont corrects ; la page Modèle d'IA explique la configuration.</value>
+  </data>
+  <data name="The assistant could not answer: {0}" xml:space="preserve">
+    <value>L'assistant n'a pas pu répondre : {0}</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="The browser would not store the language, so it was not saved." xml:space="preserve">
+    <value>Le navigateur n'a pas pu enregistrer la langue, elle n'a donc pas été sauvegardée.</value>
+  </data>
+  <data name="Page not found" xml:space="preserve">
+    <value>Page introuvable</value>
+  </data>
+  <data name="Error 404" xml:space="preserve">
+    <value>Erreur 404</value>
+  </data>
+  <data name="Sorry, the content you are looking for does not exist." xml:space="preserve">
+    <value>Désolé, le contenu que vous recherchez n'existe pas.</value>
+  </data>
+  <data name="Back to the prices" xml:space="preserve">
+    <value>Retour aux cours</value>
+  </data>
+  <data name="Daily market data" xml:space="preserve">
+    <value>Données de marché quotidiennes</value>
+  </data>
+  <data name="Crypto prices" xml:space="preserve">
+    <value>Cours des cryptomonnaies</value>
+  </data>
+  <data name="Daily prices in USD from" xml:space="preserve">
+    <value>Cours quotidiens en USD fournis par</value>
+  </data>
+  <data name="Latest data:" xml:space="preserve">
+    <value>Dernières données :</value>
+  </data>
+  <data name="No price history has been embedded in this build." xml:space="preserve">
+    <value>Aucun historique de cours n'est intégré à cette version.</value>
+  </data>
+  <data name="Coins tracked" xml:space="preserve">
+    <value>Cryptos suivies</value>
+  </data>
+  <data name="Daily candles per coin" xml:space="preserve">
+    <value>Bougies quotidiennes par crypto</value>
+  </data>
+  <data name="Latest candle" xml:space="preserve">
+    <value>Dernière bougie</value>
+  </data>
+  <data name="Most recent trading day" xml:space="preserve">
+    <value>Dernière journée de cotation</value>
+  </data>
+  <data name="Buy signals" xml:space="preserve">
+    <value>Signaux d'achat</value>
+  </data>
+  <data name="Latest buy signals, all strategies" xml:space="preserve">
+    <value>Derniers signaux d'achat, toutes stratégies</value>
+  </data>
+  <data name="Sell signals" xml:space="preserve">
+    <value>Signaux de vente</value>
+  </data>
+  <data name="Latest sell signals, all strategies" xml:space="preserve">
+    <value>Derniers signaux de vente, toutes stratégies</value>
+  </data>
+  <data name="Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored optimal parameters. Each shows its percentage from the latest close and the strategy name." xml:space="preserve">
+    <value>L'achat suivant (vert) et la vente suivante (rouge) sont les cours déclencheurs de la stratégie RSI avec les paramètres optimaux enregistrés. Chacun affiche son pourcentage par rapport à la dernière clôture et le nom de la stratégie.</value>
+  </data>
+  <data name="Latest daily prices, price changes and next buy and sell triggers for each coin" xml:space="preserve">
+    <value>Derniers cours quotidiens, variations et déclencheurs d'achat et de vente suivants pour chaque crypto</value>
+  </data>
+  <data name="Coin" xml:space="preserve">
+    <value>Crypto</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Prix</value>
+  </data>
+  <data name="24h" xml:space="preserve">
+    <value>24 h</value>
+  </data>
+  <data name="7d" xml:space="preserve">
+    <value>7 j</value>
+  </data>
+  <data name="30d" xml:space="preserve">
+    <value>30 j</value>
+  </data>
+  <data name="Day high" xml:space="preserve">
+    <value>Plus haut du jour</value>
+  </data>
+  <data name="Day low" xml:space="preserve">
+    <value>Plus bas du jour</value>
+  </data>
+  <data name="Volume (USDT)" xml:space="preserve">
+    <value>Volume (USDT)</value>
+  </data>
+  <data name="The price at which the strategy would change its decision to buy. It is a trigger, not a suggested buy price." xml:space="preserve">
+    <value>Le cours auquel la stratégie changerait sa décision d'achat. C'est un déclencheur, pas un prix d'achat conseillé.</value>
+  </data>
+  <data name="Next buy" xml:space="preserve">
+    <value>Achat suivant</value>
+  </data>
+  <data name="The price at which the strategy would change its decision to sell. It is a trigger, not a suggested sell price." xml:space="preserve">
+    <value>Le cours auquel la stratégie changerait sa décision de vente. C'est un déclencheur, pas un prix de vente conseillé.</value>
+  </data>
+  <data name="Next sell" xml:space="preserve">
+    <value>Vente suivante</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Buy trigger:" xml:space="preserve">
+    <value>Déclencheur d'achat :</value>
+  </data>
+  <data name="Close of tomorrow&#x27;s candle that would trigger the signal" xml:space="preserve">
+    <value>Clôture de la bougie de demain qui déclencherait le signal</value>
+  </data>
+  <data name="Based on the {0} close" xml:space="preserve">
+    <value>Basé sur la clôture du {0}</value>
+  </data>
+  <data name="n/a" xml:space="preserve">
+    <value>s/o</value>
+  </data>
+  <data name="Sell trigger:" xml:space="preserve">
+    <value>Déclencheur de vente :</value>
+  </data>
+  <data name="Chart of {0}" xml:space="preserve">
+    <value>Graphique de {0}</value>
+  </data>
+  <data name="Chart" xml:space="preserve">
+    <value>Graphique</value>
+  </data>
+  <data name="Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow&#x27;s candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time." xml:space="preserve">
+    <value>L'achat suivant est le cours égal ou inférieur à la dernière clôture, la vente suivante le cours égal ou supérieur, auquel la stratégie RSI avec les paramètres optimaux enregistrés émettrait un signal. Chacun est la clôture de la bougie de demain qui le déclencherait. Ce sont des déclencheurs, non des ordres suggérés : la stratégie reste dans sa position actuelle jusqu'à cette clôture, et vous pouvez trader à tout moment.</value>
+  </data>
+  <data name="Trading signals" xml:space="preserve">
+    <value>Signaux de trading</value>
+  </data>
+  <data name="The latest buy or sell signal of each known strategy, using the optimal parameters stored for each coin. A signal is set at a day&#x27;s close and executed at the next day&#x27;s opening price. It is based on past prices only, not financial advice." xml:space="preserve">
+    <value>Le dernier signal d'achat ou de vente de chaque stratégie connue, avec les paramètres optimaux enregistrés pour chaque crypto. Un signal est émis à la clôture d'une journée et exécuté au cours d'ouverture du lendemain. Il se fonde uniquement sur les cours passés et ne constitue pas un conseil financier.</value>
+  </data>
+  <data name="The known strategies have no buy or sell signals in the embedded history." xml:space="preserve">
+    <value>Les stratégies connues n'ont aucun signal d'achat ou de vente dans l'historique intégré.</value>
+  </data>
+  <data name="Buy" xml:space="preserve">
+    <value>Achat</value>
+  </data>
+  <data name="Sell" xml:space="preserve">
+    <value>Vente</value>
+  </data>
+  <data name="{0} at close" xml:space="preserve">
+    <value>{0}, à la clôture</value>
+  </data>
+  <data name="daily candle of {0}" xml:space="preserve">
+    <value>bougie quotidienne du {0}</value>
+  </data>
+  <data name="today" xml:space="preserve">
+    <value>aujourd'hui</value>
+  </data>
+  <data name="1 day ago" xml:space="preserve">
+    <value>il y a 1 jour</value>
+  </data>
+  <data name="{0} days ago" xml:space="preserve">
+    <value>il y a {0} jours</value>
+  </data>
+  <data name="Market capitalization" xml:space="preserve">
+    <value>Capitalisation boursière</value>
+  </data>
+  <data name="Market size" xml:space="preserve">
+    <value>Taille du marché</value>
+  </data>
+  <data name="Market capitalization is the latest daily close multiplied by the circulating supply. The total covers the coins selected in Settings, not the whole crypto market." xml:space="preserve">
+    <value>La capitalisation boursière est la dernière clôture quotidienne multipliée par l'offre en circulation. Le total couvre les cryptos sélectionnées dans les paramètres, pas tout le marché des cryptomonnaies.</value>
+  </data>
+  <data name="No market capitalization can be computed from the embedded price history." xml:space="preserve">
+    <value>Aucune capitalisation boursière ne peut être calculée à partir de l'historique de cours intégré.</value>
+  </data>
+  <data name="Total market cap" xml:space="preserve">
+    <value>Capitalisation totale</value>
+  </data>
+  <data name="{0} tracked coins, latest daily close" xml:space="preserve">
+    <value>{0} cryptos suivies, dernière clôture quotidienne</value>
+  </data>
+  <data name="Largest coin" xml:space="preserve">
+    <value>Plus grande crypto</value>
+  </data>
+  <data name="of total" xml:space="preserve">
+    <value>du total</value>
+  </data>
+  <data name="Share of total market cap" xml:space="preserve">
+    <value>Part de la capitalisation totale</value>
+  </data>
+  <data name="Total market capitalization over time" xml:space="preserve">
+    <value>Capitalisation totale dans le temps</value>
+  </data>
+  <data name="Chart range" xml:space="preserve">
+    <value>Période du graphique</value>
+  </data>
+  <data name="Drag or scroll to zoom and pan. Use the range buttons to reset." xml:space="preserve">
+    <value>Faites glisser ou faites défiler pour zoomer et déplacer. Utilisez les boutons de période pour réinitialiser.</value>
+  </data>
+  <data name="Daily close × circulating supply, summed over the coins selected in Settings. Days where a selected coin has no candle are left out." xml:space="preserve">
+    <value>Clôture quotidienne × offre en circulation, additionnée pour les cryptos sélectionnées dans les paramètres. Les jours où une crypto sélectionnée n'a pas de bougie sont exclus.</value>
+  </data>
+  <data name="Market cap (USD billions)" xml:space="preserve">
+    <value>Capitalisation (milliards USD)</value>
+  </data>
+  <data name="Market capitalization of each tracked coin, largest first" xml:space="preserve">
+    <value>Capitalisation de chaque crypto suivie, la plus grande en premier</value>
+  </data>
+  <data name="Circulating supply" xml:space="preserve">
+    <value>Offre en circulation</value>
+  </data>
+  <data name="Market cap" xml:space="preserve">
+    <value>Capitalisation</value>
+  </data>
+  <data name="Share of total" xml:space="preserve">
+    <value>Part du total</value>
+  </data>
+  <data name="Share of total market cap for {0}" xml:space="preserve">
+    <value>Part de la capitalisation totale pour {0}</value>
+  </data>
+  <data name="Circulating supply figures are approximate values kept in the application and are not live data. Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation." xml:space="preserve">
+    <value>Les chiffres d'offre en circulation sont des valeurs approximatives conservées dans l'application et ne sont pas des données en direct. Seules les cryptos sélectionnées dans les paramètres sont listées, et une crypto sélectionnée sans chiffre d'offre n'est pas listée. La capitalisation boursière n'est qu'une mesure de taille, pas une évaluation ni une recommandation.</value>
+  </data>
+  <data name="Data updated {0}" xml:space="preserve">
+    <value>Données mises à jour {0}</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>Préférences</value>
+  </data>
+  <data name="Settings are saved in this browser only. Each category has its own tab." xml:space="preserve">
+    <value>Les paramètres sont enregistrés uniquement dans ce navigateur. Chaque catégorie a son propre onglet.</value>
+  </data>
+  <data name="Setting categories" xml:space="preserve">
+    <value>Catégories de paramètres</value>
+  </data>
+  <data name="Coins" xml:space="preserve">
+    <value>Cryptos</value>
+  </data>
+  <data name="Data sources" xml:space="preserve">
+    <value>Sources de données</value>
+  </data>
+  <data name="Loading settings…" xml:space="preserve">
+    <value>Chargement des paramètres…</value>
+  </data>
+  <data name="Coins shown" xml:space="preserve">
+    <value>Cryptos affichées</value>
+  </data>
+  <data name="The prices, market cap, price history, forecast and trade simulator pages list only the coins you select here. At least one coin stays selected. The default selection is BTC, ETH and SOL." xml:space="preserve">
+    <value>Les pages Cours, Capitalisation boursière, Historique des cours, Prévision et Simulateur de trading n'affichent que les cryptos sélectionnées ici. Au moins une crypto reste sélectionnée. La sélection par défaut est BTC, ETH et SOL.</value>
+  </data>
+  <data name="No price history has been embedded in this build, so there are no coins to choose from." xml:space="preserve">
+    <value>Aucun historique de cours n'est intégré à cette version : il n'y a aucune crypto à choisir.</value>
+  </data>
+  <data name="Reset to defaults" xml:space="preserve">
+    <value>Rétablir les valeurs par défaut</value>
+  </data>
+  <data name="Daily data source" xml:space="preserve">
+    <value>Source de données quotidiennes</value>
+  </data>
+  <data name="The daily prices on the home, coin, market cap, simulator and forecast pages, and on the price history page, come from the one daily source selected here. Its daily candles are retrieved ahead of time and embedded in the app. The default is Yahoo Finance." xml:space="preserve">
+    <value>Les cours quotidiens des pages d'accueil, de chaque crypto, de capitalisation boursière, de simulateur et de prévision, ainsi que de la page Historique des cours, proviennent de l'unique source quotidienne sélectionnée ici. Ses bougies quotidiennes sont récupérées à l'avance et intégrées à l'application. La valeur par défaut est Yahoo Finance.</value>
+  </data>
+  <data name="Realtime data source" xml:space="preserve">
+    <value>Source de données en temps réel</value>
+  </data>
+  <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
+    <value>Les cours en direct proviennent du flux de l'unique source en temps réel sélectionnée ici. Une crypto que la source ne référence pas n'est pas envoyée. La valeur par défaut est Binance.</value>
+  </data>
+  <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
+    <value>Le navigateur n'a pas pu enregistrer le paramètre, il n'a donc pas été sauvegardé.</value>
+  </data>
+  <data name="Saved in this browser." xml:space="preserve">
+    <value>Enregistré dans ce navigateur.</value>
+  </data>
+  <data name="Trade simulator" xml:space="preserve">
+    <value>Simulateur de trading</value>
+  </data>
+  <data name="Backtesting" xml:space="preserve">
+    <value>Backtesting</value>
+  </data>
+  <data name="Backtest a simple strategy on the daily prices. The portfolio starts with the initial buy, then the strategy sells all or buys all at the next day&#x27;s opening price, and every trade pays the fee. This is a historical simulation only and not financial advice." xml:space="preserve">
+    <value>Testez une stratégie simple sur les cours quotidiens. Le portefeuille commence par l'achat initial, puis la stratégie vend ou achète la totalité au cours d'ouverture du lendemain, et chaque transaction paie les frais. Il s'agit uniquement d'une simulation historique, pas d'un conseil financier.</value>
+  </data>
+  <data name="Strategy" xml:space="preserve">
+    <value>Stratégie</value>
+  </data>
+  <data name="Buy and hold" xml:space="preserve">
+    <value>Acheter et conserver</value>
+  </data>
+  <data name="SMA crossover (trend following)" xml:space="preserve">
+    <value>Croisement de SMA (suivi de tendance)</value>
+  </data>
+  <data name="RSI mean reversion" xml:space="preserve">
+    <value>Retour à la moyenne RSI</value>
+  </data>
+  <data name="Initial buy (USD)" xml:space="preserve">
+    <value>Achat initial (USD)</value>
+  </data>
+  <data name="Fee per trade (%)" xml:space="preserve">
+    <value>Frais par transaction (%)</value>
+  </data>
+  <data name="Fast average (days)" xml:space="preserve">
+    <value>Moyenne rapide (jours)</value>
+  </data>
+  <data name="Slow average (days)" xml:space="preserve">
+    <value>Moyenne lente (jours)</value>
+  </data>
+  <data name="RSI period (days)" xml:space="preserve">
+    <value>Période RSI (jours)</value>
+  </data>
+  <data name="Buy below RSI" xml:space="preserve">
+    <value>Achat sous le RSI</value>
+  </data>
+  <data name="Sell above RSI" xml:space="preserve">
+    <value>Vente au-dessus du RSI</value>
+  </data>
+  <data name="Pre-filled with the optimal values for this coin, fitted to its full price history." xml:space="preserve">
+    <value>Pré-rempli avec les valeurs optimales de cette crypto, ajustées sur tout son historique de cours.</value>
+  </data>
+  <data name="Simulation period" xml:space="preserve">
+    <value>Période de simulation</value>
+  </data>
+  <data name="Search the parameter grid of the selected strategy and apply the best parameters" xml:space="preserve">
+    <value>Parcourir la grille de paramètres de la stratégie choisie et appliquer les meilleurs paramètres</value>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Run simulation" xml:space="preserve">
+    <value>Lancer la simulation</value>
+  </data>
+  <data name="Optimizing {0} parameters…" xml:space="preserve">
+    <value>Optimisation des paramètres de {0}…</value>
+  </data>
+  <data name="Optimizer progress" xml:space="preserve">
+    <value>Progression de l'optimisation</value>
+  </data>
+  <data name="Auto optimizer" xml:space="preserve">
+    <value>Optimisation automatique</value>
+  </data>
+  <data name="Searched {0} parameter sets over the selected period. Best first." xml:space="preserve">
+    <value>{0} jeux de paramètres testés sur la période choisie. Meilleurs en premier.</value>
+  </data>
+  <data name="Parameters" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Final value" xml:space="preserve">
+    <value>Valeur finale</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Rendement</value>
+  </data>
+  <data name="Trades" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="The best row is applied and simulated above. It was fitted to this same history, so it shows what would have worked in the past, not what will work next." xml:space="preserve">
+    <value>La meilleure ligne est appliquée et simulée ci-dessus. Elle a été ajustée sur ce même historique : elle montre ce qui aurait fonctionné par le passé, pas ce qui fonctionnera ensuite.</value>
+  </data>
+  <data name="Total return" xml:space="preserve">
+    <value>Rendement total</value>
+  </data>
+  <data name="Buy and hold:" xml:space="preserve">
+    <value>Acheter et conserver :</value>
+  </data>
+  <data name="Versus buy and hold" xml:space="preserve">
+    <value>Par rapport à acheter et conserver</value>
+  </data>
+  <data name="Buy and hold final value:" xml:space="preserve">
+    <value>Valeur finale d'acheter et conserver :</value>
+  </data>
+  <data name="Max drawdown" xml:space="preserve">
+    <value>Perte maximale (drawdown)</value>
+  </data>
+  <data name="{0} trades" xml:space="preserve">
+    <value>{0} transactions</value>
+  </data>
+  <data name="Compare strategies" xml:space="preserve">
+    <value>Comparer les stratégies</value>
+  </data>
+  <data name="Same coin, period, fee and initial buy. Plot each strategy and show its buy and sell signals independently." xml:space="preserve">
+    <value>Même crypto, même période, mêmes frais et même achat initial. Affichez chaque stratégie et ses signaux d'achat et de vente séparément.</value>
+  </data>
+  <data name="Strategies compared over the selected period" xml:space="preserve">
+    <value>Stratégies comparées sur la période choisie</value>
+  </data>
+  <data name="On chart" xml:space="preserve">
+    <value>Sur le graphique</value>
+  </data>
+  <data name="Buy and sell signals" xml:space="preserve">
+    <value>Signaux d'achat et de vente</value>
+  </data>
+  <data name="Benchmark" xml:space="preserve">
+    <value>Référence</value>
+  </data>
+  <data name="Plot {0} on the chart" xml:space="preserve">
+    <value>Afficher {0} sur le graphique</value>
+  </data>
+  <data name="Show {0} buy and sell signals" xml:space="preserve">
+    <value>Afficher les signaux d'achat et de vente de {0}</value>
+  </data>
+  <data name="The coin&#x27;s closing price is drawn on the right-hand axis. Green triangles mark buys and red triangles mark sells. Each strategy&#x27;s signals are shown or hidden separately." xml:space="preserve">
+    <value>Le cours de clôture de la crypto est tracé sur l'axe de droite. Les triangles verts marquent les achats et les rouges les ventes. Les signaux de chaque stratégie s'affichent ou se masquent séparément.</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>Du</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>Au</value>
+  </data>
+  <data name="Clear dates" xml:space="preserve">
+    <value>Effacer les dates</value>
+  </data>
+  <data name="Portfolio value (USD)" xml:space="preserve">
+    <value>Valeur du portefeuille (USD)</value>
+  </data>
+  <data name="{0} price (USD)" xml:space="preserve">
+    <value>Cours de {0} (USD)</value>
+  </data>
+  <data name="{0} price" xml:space="preserve">
+    <value>Cours de {0}</value>
+  </data>
+  <data name="{0}: buys" xml:space="preserve">
+    <value>{0} : achats</value>
+  </data>
+  <data name="{0}: sells" xml:space="preserve">
+    <value>{0} : ventes</value>
+  </data>
+  <data name="Simulated trades" xml:space="preserve">
+    <value>Transactions simulées</value>
+  </data>
+  <data name="The strategy did not trade in this period." xml:space="preserve">
+    <value>La stratégie n'a pas réalisé de transaction sur cette période.</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantité</value>
+  </data>
+  <data name="Amount (USD)" xml:space="preserve">
+    <value>Montant (USD)</value>
+  </data>
+  <data name="Portfolio after (USD)" xml:space="preserve">
+    <value>Portefeuille après (USD)</value>
+  </data>
+  <data name="Buy all" xml:space="preserve">
+    <value>Tout acheter</value>
+  </data>
+  <data name="Sell all" xml:space="preserve">
+    <value>Tout vendre</value>
+  </data>
+  <data name="SMA crossover" xml:space="preserve">
+    <value>Croisement de SMA</value>
+  </data>
+  <data name="SMA crossover ({0}/{1})" xml:space="preserve">
+    <value>Croisement de SMA ({0}/{1})</value>
+  </data>
+  <data name="RSI mean reversion ({0}, {1}/{2})" xml:space="preserve">
+    <value>Retour à la moyenne RSI ({0}, {1}/{2})</value>
+  </data>
+  <data name="No price history is available for this coin." xml:space="preserve">
+    <value>Aucun historique de cours n'est disponible pour cette crypto.</value>
+  </data>
+  <data name="Buy and hold has no parameters to optimize. Choose a strategy with parameters." xml:space="preserve">
+    <value>Acheter et conserver n'a pas de paramètres à optimiser. Choisissez une stratégie avec paramètres.</value>
+  </data>
+  <data name="Fast {0} / slow {1} days" xml:space="preserve">
+    <value>Rapide {0} / lente {1} jours</value>
+  </data>
+  <data name="RSI {0} days, buy below {1}, sell above {2}" xml:space="preserve">
+    <value>RSI {0} jours, achat sous {1}, vente au-dessus de {2}</value>
+  </data>
+  <data name="AI model" xml:space="preserve">
+    <value>Modèle d'IA</value>
+  </data>
+  <data name="Assistant" xml:space="preserve">
+    <value>Assistant</value>
+  </data>
+  <data name="The assistant answers with" xml:space="preserve">
+    <value>L'assistant répond avec</value>
+  </data>
+  <data name="The model runs in your browser, so your questions and the prices never leave this device." xml:space="preserve">
+    <value>Le modèle s'exécute dans votre navigateur : vos questions et les cours ne quittent jamais cet appareil.</value>
+  </data>
+  <data name="The model runs on a server you configured, so questions are sent to that server." xml:space="preserve">
+    <value>Le modèle s'exécute sur un serveur que vous avez configuré : les questions sont envoyées à ce serveur.</value>
+  </data>
+  <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
+    <value>L'assistant est configuré pour utiliser un point de terminaison HTTP</value>
+  </data>
+  <data name=", not this browser. The checks below describe the browser model and are informational only." xml:space="preserve">
+    <value>, et non ce navigateur. Les contrôles ci-dessous décrivent le modèle du navigateur et sont donnés à titre indicatif.</value>
+  </data>
+  <data name="Checking the model…" xml:space="preserve">
+    <value>Vérification du modèle…</value>
+  </data>
+  <data name="Download {0}" xml:space="preserve">
+    <value>Télécharger {0}</value>
+  </data>
+  <data name="Run a test prompt" xml:space="preserve">
+    <value>Lancer une requête de test</value>
+  </data>
+  <data name="Check again" xml:space="preserve">
+    <value>Vérifier à nouveau</value>
+  </data>
+  <data name="Downloading {0}…" xml:space="preserve">
+    <value>Téléchargement de {0}…</value>
+  </data>
+  <data name="Download progress" xml:space="preserve">
+    <value>Progression du téléchargement</value>
+  </data>
+  <data name="Keep this page open until the download finishes." xml:space="preserve">
+    <value>Gardez cette page ouverte jusqu'à la fin du téléchargement.</value>
+  </data>
+  <data name="Asking the model…" xml:space="preserve">
+    <value>Interrogation du modèle…</value>
+  </data>
+  <data name="The model answered" xml:space="preserve">
+    <value>Le modèle a répondu</value>
+  </data>
+  <data name="in {0} ms." xml:space="preserve">
+    <value>en {0} ms.</value>
+  </data>
+  <data name="The first answer is the slowest, because the model is loaded into memory." xml:space="preserve">
+    <value>La première réponse est la plus lente, car le modèle est chargé en mémoire.</value>
+  </data>
+  <data name="The test prompt failed after {0} ms: {1}" xml:space="preserve">
+    <value>La requête de test a échoué après {0} ms : {1}</value>
+  </data>
+  <data name="Activation checklist" xml:space="preserve">
+    <value>Liste de contrôle d'activation</value>
+  </data>
+  <data name="{0} of {1} complete" xml:space="preserve">
+    <value>{0} sur {1} terminées</value>
+  </data>
+  <data name="The model is available, so every step is complete." xml:space="preserve">
+    <value>Le modèle est disponible, donc toutes les étapes sont terminées.</value>
+  </data>
+  <data name="Activation steps" xml:space="preserve">
+    <value>Étapes d'activation</value>
+  </data>
+  <data name="{0}, {1}" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="complete" xml:space="preserve">
+    <value>terminée</value>
+  </data>
+  <data name="not complete" xml:space="preserve">
+    <value>non terminée</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
+  <data name="Model and browser details" xml:space="preserve">
+    <value>Détails du modèle et du navigateur</value>
+  </data>
+  <data name="The assistant appears on the dashboard once the model is available. Reload the dashboard after it is ready. Hardware and version requirements come from the browser&#x27;s documentation and may change; the browser&#x27;s own pages are the authority." xml:space="preserve">
+    <value>L'assistant apparaît sur le tableau de bord dès que le modèle est disponible. Rechargez le tableau de bord ensuite. Les exigences matérielles et de version proviennent de la documentation du navigateur et peuvent changer ; les pages du navigateur font foi.</value>
+  </data>
+  <data name="Back to the dashboard" xml:space="preserve">
+    <value>Retour au tableau de bord</value>
+  </data>
+  <data name="The download did not complete: {0}" xml:space="preserve">
+    <value>Le téléchargement n'a pas abouti : {0}</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+  <data name="Download needed" xml:space="preserve">
+    <value>Téléchargement nécessaire</value>
+  </data>
+  <data name="Downloading" xml:space="preserve">
+    <value>Téléchargement en cours</value>
+  </data>
+  <data name="Not available" xml:space="preserve">
+    <value>Indisponible</value>
+  </data>
+  <data name="Price history" xml:space="preserve">
+    <value>Historique des cours</value>
+  </data>
+  <data name="Every daily candle of one coin, newest or oldest first. The export downloads the full history of the selected coin, as CSV or as an Excel workbook, newest candle first." xml:space="preserve">
+    <value>Chaque bougie quotidienne d'une crypto, la plus récente ou la plus ancienne en premier. L'export télécharge l'historique complet de la crypto sélectionnée, au format CSV ou classeur Excel, bougie la plus récente en premier.</value>
+  </data>
+  <data name="Last updated" xml:space="preserve">
+    <value>Dernière mise à jour</value>
+  </data>
+  <data name="When the prices were last downloaded" xml:space="preserve">
+    <value>Date du dernier téléchargement des cours</value>
+  </data>
+  <data name="Most recent trading day of {0}" xml:space="preserve">
+    <value>Dernière journée de cotation de {0}</value>
+  </data>
+  <data name="Daily candles" xml:space="preserve">
+    <value>Bougies quotidiennes</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Daily prices in USD" xml:space="preserve">
+    <value>Cours quotidiens en USD</value>
+  </data>
+  <data name="Order" xml:space="preserve">
+    <value>Ordre</value>
+  </data>
+  <data name="Newest first" xml:space="preserve">
+    <value>Plus récent en premier</value>
+  </data>
+  <data name="Oldest first" xml:space="preserve">
+    <value>Plus ancien en premier</value>
+  </data>
+  <data name="Export CSV" xml:space="preserve">
+    <value>Exporter en CSV</value>
+  </data>
+  <data name="Export Excel" xml:space="preserve">
+    <value>Exporter en Excel</value>
+  </data>
+  <data name="No daily price source is selected in Settings, so there are no daily candles to show." xml:space="preserve">
+    <value>Aucune source de cours quotidiens n'est sélectionnée dans les paramètres : il n'y a donc aucune bougie quotidienne à afficher.</value>
+  </data>
+  <data name="{0} daily prices" xml:space="preserve">
+    <value>Cours quotidiens de {0}</value>
+  </data>
+  <data name="Green changes rose against the previous day, red changes fell." xml:space="preserve">
+    <value>Les variations en vert sont en hausse par rapport à la veille, celles en rouge en baisse.</value>
+  </data>
+  <data name="Showing {0} candles, {1} first." xml:space="preserve">
+    <value>{0} bougies affichées, {1} en premier.</value>
+  </data>
+  <data name="oldest" xml:space="preserve">
+    <value>la plus ancienne</value>
+  </data>
+  <data name="newest" xml:space="preserve">
+    <value>la plus récente</value>
+  </data>
+  <data name="The grid loads rows as you scroll." xml:space="preserve">
+    <value>La grille charge les lignes au fil du défilement.</value>
+  </data>
+  <data name="Daily prices of {0} in USD" xml:space="preserve">
+    <value>Cours quotidiens de {0} en USD</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Ouverture</value>
+  </data>
+  <data name="High" xml:space="preserve">
+    <value>Haut</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Bas</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Clôture</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Variation</value>
+  </data>
+  <data name="unknown" xml:space="preserve">
+    <value>inconnu</value>
+  </data>
+  <data name="The file could not be downloaded: {0}" xml:space="preserve">
+    <value>Le fichier n'a pas pu être téléchargé : {0}</value>
+  </data>
+  <data name="Price forecast" xml:space="preserve">
+    <value>Prévision des cours</value>
+  </data>
+  <data name="Machine learning" xml:space="preserve">
+    <value>Apprentissage automatique</value>
+  </data>
+  <data name="Forecast the daily close of a coin with ML.NET singular spectrum analysis (SSA). The model learns only from the daily closes of the coin you pick. The shaded band is the 95% confidence range." xml:space="preserve">
+    <value>Prévoyez la clôture quotidienne d'une crypto avec l'analyse spectrale singulière (SSA) de ML.NET. Le modèle n'apprend que des clôtures quotidiennes de la crypto choisie. La bande ombrée est l'intervalle de confiance à 95 %.</value>
+  </data>
+  <data name="No price history has been embedded in this build, so there is nothing to forecast." xml:space="preserve">
+    <value>Aucun historique de cours n'est intégré à cette version : il n'y a rien à prévoir.</value>
+  </data>
+  <data name="Forecast horizon" xml:space="preserve">
+    <value>Horizon de prévision</value>
+  </data>
+  <data name="{0} days" xml:space="preserve">
+    <value>{0} jours</value>
+  </data>
+  <data name="Training the forecast model…" xml:space="preserve">
+    <value>Entraînement du modèle de prévision…</value>
+  </data>
+  <data name="There is not enough history to forecast {0}. A forecast needs at least {1} daily candles." xml:space="preserve">
+    <value>Historique insuffisant pour prévoir {0}. Une prévision nécessite au moins {1} bougies quotidiennes.</value>
+  </data>
+  <data name="this coin" xml:space="preserve">
+    <value>cette crypto</value>
+  </data>
+  <data name="Latest close" xml:space="preserve">
+    <value>Dernière clôture</value>
+  </data>
+  <data name="{0} on {1}" xml:space="preserve">
+    <value>{0} le {1}</value>
+  </data>
+  <data name="Expected close in {0} days" xml:space="preserve">
+    <value>Clôture attendue dans {0} jours</value>
+  </data>
+  <data name="versus the latest close" xml:space="preserve">
+    <value>par rapport à la dernière clôture</value>
+  </data>
+  <data name="95% range on {0}" xml:space="preserve">
+    <value>Fourchette à 95 % le {0}</value>
+  </data>
+  <data name="The model&#x27;s band of likely closes, not a guarantee" xml:space="preserve">
+    <value>La bande de clôtures probables du modèle, pas une garantie</value>
+  </data>
+  <data name="Close (USD)" xml:space="preserve">
+    <value>Clôture (USD)</value>
+  </data>
+  <data name="95% range" xml:space="preserve">
+    <value>Fourchette à 95 %</value>
+  </data>
+  <data name="Forecast" xml:space="preserve">
+    <value>Prévision</value>
+  </data>
+  <data name="Forecast by day" xml:space="preserve">
+    <value>Prévision par jour</value>
+  </data>
+  <data name="Each row is one day after the latest close, with the expected close and its 95% range." xml:space="preserve">
+    <value>Chaque ligne correspond à un jour après la dernière clôture, avec la clôture attendue et sa fourchette à 95 %.</value>
+  </data>
+  <data name="Expected close" xml:space="preserve">
+    <value>Clôture attendue</value>
+  </data>
+  <data name="Low (95%)" xml:space="preserve">
+    <value>Bas (95 %)</value>
+  </data>
+  <data name="High (95%)" xml:space="preserve">
+    <value>Haut (95 %)</value>
+  </data>
+  <data name="Versus latest close" xml:space="preserve">
+    <value>Par rapport à la dernière clôture</value>
+  </data>
+  <data name="Read this as a statistical estimate, not a prediction." xml:space="preserve">
+    <value>À lire comme une estimation statistique, non comme une prédiction.</value>
+  </data>
+  <data name="The model extrapolates past daily closes of one coin. It cannot see news, regulation, or market events, and crypto prices often move far outside the band. The forecast is not financial advice." xml:space="preserve">
+    <value>Le modèle extrapole les clôtures quotidiennes passées d'une crypto. Il ne voit ni l'actualité, ni la réglementation, ni les événements de marché, et les cours des cryptomonnaies sortent souvent largement de la bande. La prévision n'est pas un conseil financier.</value>
+  </data>
+  <data name="Live prices" xml:space="preserve">
+    <value>Cours en direct</value>
+  </data>
+  <data name="Realtime market data" xml:space="preserve">
+    <value>Données de marché en temps réel</value>
+  </data>
+  <data name="The latest price of one coin, streamed from the realtime data source selected in Settings." xml:space="preserve">
+    <value>Le dernier cours d'une crypto, diffusé depuis la source en temps réel choisie dans les paramètres.</value>
+  </data>
+  <data name="Loading live prices…" xml:space="preserve">
+    <value>Chargement des cours en direct…</value>
+  </data>
+  <data name="Latest price" xml:space="preserve">
+    <value>Dernier cours</value>
+  </data>
+  <data name="Waiting for the first tick" xml:space="preserve">
+    <value>En attente du premier cours</value>
+  </data>
+  <data name="{0}, streamed live" xml:space="preserve">
+    <value>{0}, en direct</value>
+  </data>
+  <data name="Change, 24 h" xml:space="preserve">
+    <value>Variation, 24 h</value>
+  </data>
+  <data name="Rolling, as reported by the exchange" xml:space="preserve">
+    <value>Glissant, selon la plateforme</value>
+  </data>
+  <data name="Last tick" xml:space="preserve">
+    <value>Dernière mise à jour</value>
+  </data>
+  <data name="Time of the latest update, UTC" xml:space="preserve">
+    <value>Heure de la dernière mise à jour, UTC</value>
+  </data>
+  <data name="No realtime data source is selected in Settings." xml:space="preserve">
+    <value>Aucune source en temps réel n'est sélectionnée dans les paramètres.</value>
+  </data>
+  <data name="The latest tick came from {0}." xml:space="preserve">
+    <value>Le dernier cours provient de {0}.</value>
+  </data>
+  <data name="An exchange that does not list this coin sends no price for it." xml:space="preserve">
+    <value>Une plateforme qui ne référence pas cette crypto n'envoie pas de cours pour elle.</value>
+  </data>
+  <data name="live" xml:space="preserve">
+    <value>en direct</value>
+  </data>
+  <data name="connecting" xml:space="preserve">
+    <value>connexion en cours</value>
+  </data>
+  <data name="connection failed" xml:space="preserve">
+    <value>connexion échouée</value>
+  </data>
+  <data name="stopped" xml:space="preserve">
+    <value>arrêté</value>
+  </data>
+  <data name="Disclaimer" xml:space="preserve">
+    <value>Avertissement</value>
+  </data>
+  <data name="Legal" xml:space="preserve">
+    <value>Mentions légales</value>
+  </data>
+  <data name="Not financial advice" xml:space="preserve">
+    <value>Pas un conseil financier</value>
+  </data>
+  <data name="CryptoDashboard is a personal, informational project. The prices and figures shown here are for information only. Nothing on this site is investment, financial, tax or legal advice, and it is not an offer or recommendation to buy, sell or hold any asset. Decide for yourself, and consult a qualified professional where appropriate. Cryptocurrencies are volatile and you can lose some or all of the money you invest in them." xml:space="preserve">
+    <value>CryptoDashboard est un projet personnel et informatif. Les cours et chiffres présentés ici sont uniquement informatifs. Rien sur ce site ne constitue un conseil en investissement, financier, fiscal ou juridique, ni une offre ou une recommandation d'acheter, vendre ou conserver un actif. Décidez par vous-même et consultez un professionnel qualifié si nécessaire. Les cryptomonnaies sont volatiles et vous pouvez perdre une partie ou la totalité de l'argent investi.</value>
+  </data>
+  <data name="Data" xml:space="preserve">
+    <value>Données</value>
+  </data>
+  <data name="Daily prices come from" xml:space="preserve">
+    <value>Les cours quotidiens proviennent de</value>
+  </data>
+  <data name=", the daily price source selected in Settings, and are stored in the application as price history files. The data is provided without any guarantee of accuracy, completeness or timeliness. It can be delayed, incomplete or wrong. Use of the data is subject to the terms of use of the selected source. This site is not affiliated with or endorsed by that source." xml:space="preserve">
+    <value>, la source de cours quotidiens sélectionnée dans les paramètres, et sont stockés dans l'application sous forme de fichiers d'historique des cours. Les données sont fournies sans aucune garantie d'exactitude, d'exhaustivité ou d'actualité. Elles peuvent être retardées, incomplètes ou fausses. L'utilisation des données est soumise aux conditions d'utilisation de la source choisie. Ce site n'est ni affilié à cette source ni approuvé par elle.</value>
+  </data>
+  <data name="No warranty and limitation of liability" xml:space="preserve">
+    <value>Absence de garantie et limitation de responsabilité</value>
+  </data>
+  <data name="The software and the site are provided &quot;as is&quot;, without warranty of any kind, express or implied. The authors and copyright holders are not liable for any claim, loss or damage arising from the use of, or reliance on, the information provided here. This is consistent with the MIT License under which the source code is released." xml:space="preserve">
+    <value>Le logiciel et le site sont fournis « en l'état », sans garantie d'aucune sorte, expresse ou implicite. Les auteurs et titulaires des droits ne sont pas responsables de toute réclamation, perte ou dommage résultant de l'utilisation des informations fournies ici ou du fait de s'y fier. Cela est conforme à la licence MIT sous laquelle le code source est publié.</value>
+  </data>
+  <data name="License and third-party components" xml:space="preserve">
+    <value>Licence et composants tiers</value>
+  </data>
+  <data name="The source code of CryptoDashboard is released under the MIT License, Copyright (c) 2026 Tamas Nagy. The site also includes third-party components, including Syncfusion Essential Studio for Blazor (which is subject to its own license agreement), Bootstrap and the ASP.NET Core / Blazor runtime. The full license texts and notices are available here:" xml:space="preserve">
+    <value>Le code source de CryptoDashboard est publié sous licence MIT, Copyright (c) 2026 Tamas Nagy. Le site inclut aussi des composants tiers, notamment Syncfusion Essential Studio for Blazor (soumis à son propre contrat de licence), Bootstrap et l'environnement d'exécution ASP.NET Core / Blazor. Les textes complets des licences et les mentions sont disponibles ici :</value>
+  </data>
+  <data name="MIT License (CryptoDashboard)" xml:space="preserve">
+    <value>Licence MIT (CryptoDashboard)</value>
+  </data>
+  <data name="Third-party notices and licenses" xml:space="preserve">
+    <value>Mentions et licences tierces</value>
+  </data>
+  <data name="Breadcrumb" xml:space="preserve">
+    <value>Fil d'Ariane</value>
+  </data>
+  <data name="Prices" xml:space="preserve">
+    <value>Cours</value>
+  </data>
+  <data name="Not found" xml:space="preserve">
+    <value>Introuvable</value>
+  </data>
+  <data name="Coin not found" xml:space="preserve">
+    <value>Crypto introuvable</value>
+  </data>
+  <data name="No price history is available for &quot;{0}&quot;." xml:space="preserve">
+    <value>Aucun historique de cours n'est disponible pour « {0} ».</value>
+  </data>
+  <data name="Back to prices" xml:space="preserve">
+    <value>Retour aux cours</value>
+  </data>
+  <data name="Latest candle:" xml:space="preserve">
+    <value>Dernière bougie :</value>
+  </data>
+  <data name="vs previous day" xml:space="preserve">
+    <value>vs veille</value>
+  </data>
+  <data name="Change over {0}" xml:space="preserve">
+    <value>Variation sur {0}</value>
+  </data>
+  <data name="{0} daily candles" xml:space="preserve">
+    <value>{0} bougies quotidiennes</value>
+  </data>
+  <data name="High in {0}" xml:space="preserve">
+    <value>Haut sur {0}</value>
+  </data>
+  <data name="Low in {0}" xml:space="preserve">
+    <value>Bas sur {0}</value>
+  </data>
+  <data name="Drag or scroll to zoom and pan. Use the toolbar to reset." xml:space="preserve">
+    <value>Faites glisser ou faites défiler pour zoomer et déplacer. Utilisez la barre d'outils pour réinitialiser.</value>
+  </data>
+  <data name="Price (USD)" xml:space="preserve">
+    <value>Prix (USD)</value>
+  </data>
+  <data name="Daily history" xml:space="preserve">
+    <value>Historique quotidien</value>
+  </data>
+  <data name="Newest first. Green changes rose against the previous day, red changes fell." xml:space="preserve">
+    <value>Plus récent en premier. Les variations en vert sont en hausse par rapport à la veille, celles en rouge en baisse.</value>
+  </data>
+  <data name="History pages" xml:space="preserve">
+    <value>Pages de l'historique</value>
+  </data>
+  <data name="Newer" xml:space="preserve">
+    <value>Plus récent</value>
+  </data>
+  <data name="Page {0} of {1}" xml:space="preserve">
+    <value>Page {0} sur {1}</value>
+  </data>
+  <data name="Older" xml:space="preserve">
+    <value>Plus ancien</value>
+  </data>
+  <data name="{0} price history" xml:space="preserve">
+    <value>Historique des cours de {0}</value>
+  </data>
+  <data name="Skip to content" xml:space="preserve">
+    <value>Aller au contenu</value>
+  </data>
+  <data name="Application version" xml:space="preserve">
+    <value>Version de l'application</value>
+  </data>
+  <data name="Main" xml:space="preserve">
+    <value>Principal</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="Simulator" xml:space="preserve">
+    <value>Simulateur</value>
+  </data>
+  <data name="Disclaimer and third-party licenses" xml:space="preserve">
+    <value>Avertissement et licences tierces</value>
+  </data>
+  <data name="from {0}" xml:space="preserve">
+    <value>à partir de {0}</value>
+  </data>
+  <data name="{0} to {1}" xml:space="preserve">
+    <value>{0} à {1}</value>
+  </data>
+  <data name="Want to test a strategy? Try the &lt;a href=&quot;simulator&quot;&gt;trade simulator&lt;/a&gt;." xml:space="preserve">
+    <value>Vous voulez tester une stratégie ? Essayez le &lt;a href="simulator"&gt;simulateur de trading&lt;/a&gt;.</value>
+  </data>
+</root>

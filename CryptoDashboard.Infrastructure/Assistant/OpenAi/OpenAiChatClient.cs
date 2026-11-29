@@ -42,13 +42,15 @@ public sealed class OpenAiChatClient(HttpClient http, GeminiNanoSettings setting
         if (!response.IsSuccessStatusCode)
         {
             var excerpt = body.Length > 300 ? body[..300] + "…" : body;
-            throw new InvalidOperationException($"The model endpoint answered {(int)response.StatusCode}: {excerpt}");
+            throw new InvalidOperationException(CryptoDashboard.Application.Localization.Messages.F(
+                "The model endpoint answered {0}: {1}", (int)response.StatusCode, excerpt));
         }
 
         var parsed = JsonSerializer.Deserialize<OpenAiResponse>(body, OpenAiJson.Options);
         if (parsed is not { Choices.Count: > 0 })
         {
-            throw new InvalidOperationException("The model endpoint returned no choices.");
+            throw new InvalidOperationException(CryptoDashboard.Application.Localization.Messages.T(
+                "The model endpoint returned no choices."));
         }
 
         return OpenAiMapping.FromWire(parsed.Choices[0].Message);

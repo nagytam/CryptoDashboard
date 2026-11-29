@@ -6,41 +6,40 @@
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
 
-<PageTitle>Market capitalization · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@T("Market capitalization") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
-    <span class="eyebrow">Market size</span>
-    <h1 data-testid="@TestIds.MarketCapHeading">Market capitalization</h1>
+    <span class="eyebrow">@T("Market size")</span>
+    <h1 data-testid="@TestIds.MarketCapHeading">@T("Market capitalization")</h1>
     <p class="page-lead">
-        Market capitalization is the latest daily close multiplied by the circulating supply.
-        The total covers the coins selected in Settings, not the whole crypto market.
+        @T("Market capitalization is the latest daily close multiplied by the circulating supply. The total covers the coins selected in Settings, not the whole crypto market.")
     </p>
 </header>
 
 @if (_rows.Count == 0)
 {
-    <div class="alert alert-warning">No market capitalization can be computed from the embedded price history.</div>
+    <div class="alert alert-warning">@T("No market capitalization can be computed from the embedded price history.")</div>
 }
 else
 {
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-4">
             <div class="card stat is-accent">
-                <div class="stat-label">Total market cap</div>
+                <div class="stat-label">@T("Total market cap")</div>
                 <div class="stat-value" data-testid="@TestIds.MarketCapTotal">$@PriceFormatting.Compact(_total)</div>
-                <div class="stat-sub">@_rows.Count tracked coins, latest daily close</div>
+                <div class="stat-sub">@F("{0} tracked coins, latest daily close", _rows.Count)</div>
             </div>
         </div>
         <div class="col-6 col-lg-4">
             <div class="card stat">
-                <div class="stat-label">Largest coin</div>
+                <div class="stat-label">@T("Largest coin")</div>
                 <div class="stat-value">@_rows[0].CoinSymbol</div>
-                <div class="stat-sub">$@PriceFormatting.Compact(_rows[0].MarketCap) · @PriceFormatting.Percent(_rows[0].SharePercent) of total</div>
+                <div class="stat-sub">$@PriceFormatting.Compact(_rows[0].MarketCap) · @PriceFormatting.Percent(_rows[0].SharePercent) @T("of total")</div>
             </div>
         </div>
         <div class="col-12 col-lg-4">
             <div class="card stat">
-                <div class="stat-label">Latest candle</div>
+                <div class="stat-label">@T("Latest candle")</div>
                 <div class="stat-value">@_latestCandle</div>
                 <div class="stat-sub">@_latestData</div>
             </div>
@@ -49,7 +48,7 @@ else
 
     <div class="card mb-4">
         <div class="card-body">
-            <div class="stat-label">Share of total market cap</div>
+            <div class="stat-label">@T("Share of total market cap")</div>
             <div class="share-bar" data-testid="@TestIds.MarketCapShareBar" aria-hidden="true">
                 @for (var i = 0; i < _rows.Count; i++)
                 {
@@ -74,9 +73,9 @@ else
 
     <div class="card chart-card mb-4">
         <div class="card-body">
-            <div class="stat-label">Total market capitalization over time</div>
+            <div class="stat-label">@T("Total market capitalization over time")</div>
             <div class="chart-toolbar">
-                <div class="btn-group segmented" role="group" aria-label="Chart range" data-testid="@TestIds.MarketCapRangeButtons">
+                <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))" data-testid="@TestIds.MarketCapRangeButtons">
                     @foreach (var range in Ranges)
                     {
                         <button type="button"
@@ -85,9 +84,9 @@ else
                                 @onclick="() => SelectRange(range)">@range.Label</button>
                     }
                 </div>
-                <span class="chart-hint">Drag or scroll to zoom and pan. Use the range buttons to reset.</span>
+                <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
             </div>
-            <p class="chart-hint mb-2">Daily close × circulating supply, summed over the coins selected in Settings. Days where a selected coin has no candle are left out.</p>
+            <p class="chart-hint mb-2">@T("Daily close × circulating supply, summed over the coins selected in Settings. Days where a selected coin has no candle are left out.")</p>
             <div data-testid="@TestIds.MarketCapHistoryChart">
             <SfChart @key="_selectedRange.Label"
                      Height="420px"
@@ -96,7 +95,7 @@ else
                 <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
                                    LabelFormat="MMM yyyy"
                                    EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
-                <ChartPrimaryYAxis LabelFormat="$#,##0,,," Title="Market cap (USD billions)" />
+                <ChartPrimaryYAxis LabelFormat="$#,##0,,," Title="@(T("Market cap (USD billions)"))" />
                 <ChartTooltipSettings Enable="true" />
                 <ChartZoomSettings EnableSelectionZooming="true"
                                    EnablePan="true"
@@ -105,7 +104,7 @@ else
                 <ChartSeriesCollection>
                     <ChartSeries DataSource="_history"
                                  Type="ChartSeriesType.Line"
-                                 Name="Total market cap"
+                                 Name="@(T("Total market cap"))"
                                  XName="Date"
                                  YName="Value"
                                  Fill="#1565d8"
@@ -119,16 +118,16 @@ else
     <div class="table-card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0" data-testid="@TestIds.MarketCapTable">
-                <caption class="visually-hidden">Market capitalization of each tracked coin, largest first</caption>
+                <caption class="visually-hidden">@T("Market capitalization of each tracked coin, largest first")</caption>
                 <thead>
                     <tr>
                         <th scope="col">#</th>
-                        <th scope="col">Coin</th>
-                        <th scope="col" class="text-end">Price</th>
-                        <th scope="col" class="text-end d-none d-md-table-cell">Circulating supply</th>
-                        <th scope="col" class="text-end">Market cap</th>
-                        <th scope="col" class="text-end">Share of total</th>
-                        <th scope="col" class="text-end">24h</th>
+                        <th scope="col">@T("Coin")</th>
+                        <th scope="col" class="text-end">@T("Price")</th>
+                        <th scope="col" class="text-end d-none d-md-table-cell">@T("Circulating supply")</th>
+                        <th scope="col" class="text-end">@T("Market cap")</th>
+                        <th scope="col" class="text-end">@T("Share of total")</th>
+                        <th scope="col" class="text-end">@T("24h")</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -147,7 +146,7 @@ else
                             <td class="text-end">
                                 <div>@PriceFormatting.Percent(row.SharePercent).Replace("+", "")</div>
                                 <div class="progress mt-1 ms-auto market-cap-share" role="progressbar"
-                                     aria-label="Share of total market cap for @row.Name"
+                                     aria-label="@(F("Share of total market cap for {0}", row.Name))"
                                      aria-valuemin="0" aria-valuemax="100"
                                      aria-valuenow="@((int)Math.Round(row.SharePercent))">
                                     <div class="progress-bar" style="width: @(row.SharePercent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"></div>
@@ -162,8 +161,7 @@ else
     </div>
 
     <p class="chart-hint mt-2 mb-0">
-        Circulating supply figures are approximate values kept in the application and are not live data.
-        Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation.
+        @T("Circulating supply figures are approximate values kept in the application and are not live data. Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation.")
     </p>
 }
 
@@ -172,7 +170,7 @@ else
     private List<ChartPoint> _allHistory = [];
     private List<ChartPoint> _history = [];
     private decimal _total;
-    private string _latestCandle = "n/a";
+    private string _latestCandle = T("n/a");
     private string _latestData = "";
 
     private sealed record RangeOption(string Label, int? Days);
@@ -213,9 +211,9 @@ else
             .Select(c => c.Latest!.Date)
             .DefaultIfEmpty()
             .Max();
-        _latestCandle = newest == default ? "n/a" : PriceFormatting.Date(newest);
+        _latestCandle = newest == default ? T("n/a") : PriceFormatting.Date(newest);
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
-            ? "Data updated " + updated.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " UTC"
+            ? F("Data updated {0}", updated.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " UTC")
             : "";
     }
 

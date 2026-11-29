@@ -11,21 +11,19 @@
 @inject SettingsStore UserSettings
 @inject NavigationManager Navigation
 
-<PageTitle>Trade simulator · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@T("Trade simulator") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
-    <span class="eyebrow">Backtesting</span>
-    <h1 data-testid="@TestIds.SimulatorHeading">Trade simulator</h1>
+    <span class="eyebrow">@T("Backtesting")</span>
+    <h1 data-testid="@TestIds.SimulatorHeading">@T("Trade simulator")</h1>
     <p class="page-lead">
-    Backtest a simple strategy on the daily prices. The portfolio starts with the initial buy, then the strategy
-    sells all or buys all at the next day's opening price, and every trade pays the fee.
-    This is a historical simulation only and not financial advice.
+    @T("Backtest a simple strategy on the daily prices. The portfolio starts with the initial buy, then the strategy sells all or buys all at the next day's opening price, and every trade pays the fee. This is a historical simulation only and not financial advice.")
     </p>
 </header>
 
 @if (_coins.Count == 0)
 {
-    <div class="alert alert-warning">No price history has been embedded in this build.</div>
+    <div class="alert alert-warning">@T("No price history has been embedded in this build.")</div>
 }
 else
 {
@@ -33,7 +31,7 @@ else
         <div>
             <div class="row g-3">
                 <div class="col-md-6 col-lg-3">
-                    <label class="form-label" for="sim-coin">Coin</label>
+                    <label class="form-label" for="sim-coin">@T("Coin")</label>
                     <select id="sim-coin" class="form-select" @bind="_symbol" @bind:after="ApplyOptimalDefaults">
                         @foreach (var coin in _coins)
                         {
@@ -42,19 +40,19 @@ else
                     </select>
                 </div>
                 <div class="col-md-6 col-lg-3">
-                    <label class="form-label" for="sim-strategy">Strategy</label>
+                    <label class="form-label" for="sim-strategy">@T("Strategy")</label>
                     <select id="sim-strategy" class="form-select" @bind="_strategy">
-                        <option value="@StrategyKind.BuyAndHold">Buy and hold</option>
-                        <option value="@StrategyKind.SmaCrossover">SMA crossover (trend following)</option>
-                        <option value="@StrategyKind.RsiMeanReversion">RSI mean reversion</option>
+                        <option value="@StrategyKind.BuyAndHold">@T("Buy and hold")</option>
+                        <option value="@StrategyKind.SmaCrossover">@T("SMA crossover (trend following)")</option>
+                        <option value="@StrategyKind.RsiMeanReversion">@T("RSI mean reversion")</option>
                     </select>
                 </div>
                 <div class="col-6 col-lg-3">
-                    <label class="form-label" for="sim-investment">Initial buy (USD)</label>
+                    <label class="form-label" for="sim-investment">@T("Initial buy (USD)")</label>
                     <input id="sim-investment" type="number" min="1" step="any" class="form-control" @bind="_investment" />
                 </div>
                 <div class="col-6 col-lg-3">
-                    <label class="form-label" for="sim-fee">Fee per trade (%)</label>
+                    <label class="form-label" for="sim-fee">@T("Fee per trade (%)")</label>
                     <input id="sim-fee" type="number" min="0" max="99" step="0.01" class="form-control" @bind="_feePercent" />
                 </div>
             </div>
@@ -63,11 +61,11 @@ else
             {
                 <div class="row g-3 mt-0">
                     <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-fast">Fast average (days)</label>
+                        <label class="form-label" for="sim-fast">@T("Fast average (days)")</label>
                         <input id="sim-fast" type="number" min="1" step="1" class="form-control" @bind="_fastPeriod" />
                     </div>
                     <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-slow">Slow average (days)</label>
+                        <label class="form-label" for="sim-slow">@T("Slow average (days)")</label>
                         <input id="sim-slow" type="number" min="2" step="1" class="form-control" @bind="_slowPeriod" />
                     </div>
                 </div>
@@ -76,15 +74,15 @@ else
             {
                 <div class="row g-3 mt-0">
                     <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-rsi-period">RSI period (days)</label>
+                        <label class="form-label" for="sim-rsi-period">@T("RSI period (days)")</label>
                         <input id="sim-rsi-period" type="number" min="2" step="1" class="form-control" @bind="_rsiPeriod" />
                     </div>
                     <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-oversold">Buy below RSI</label>
+                        <label class="form-label" for="sim-oversold">@T("Buy below RSI")</label>
                         <input id="sim-oversold" type="number" min="1" max="99" step="1" class="form-control" @bind="_oversold" />
                     </div>
                     <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-overbought">Sell above RSI</label>
+                        <label class="form-label" for="sim-overbought">@T("Sell above RSI")</label>
                         <input id="sim-overbought" type="number" min="1" max="99" step="1" class="form-control" @bind="_overbought" />
                     </div>
                 </div>
@@ -93,12 +91,12 @@ else
             @if (_strategy != StrategyKind.BuyAndHold && OptimalDefaults.For(_symbol) is not null)
             {
                 <div class="small text-muted mt-2">
-                    Pre-filled with the optimal values for this coin, fitted to its full price history.
+                    @T("Pre-filled with the optimal values for this coin, fitted to its full price history.")
                 </div>
             }
 
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-                <div class="btn-group" role="group" aria-label="Simulation period">
+                <div class="btn-group" role="group" aria-label="@(T("Simulation period"))">
                     @foreach (var range in Ranges)
                     {
                         <button type="button"
@@ -109,9 +107,9 @@ else
                 </div>
                 <div class="d-flex gap-2">
                     <button type="button" class="btn btn-outline-primary" disabled="@_optimizing"
-                            title="Search the parameter grid of the selected strategy and apply the best parameters"
-                            @onclick="AutoOptimizeAsync">Auto</button>
-                    <button type="button" class="btn btn-primary" disabled="@_optimizing" @onclick="Run">Run simulation</button>
+                            title="@(T("Search the parameter grid of the selected strategy and apply the best parameters"))"
+                            @onclick="AutoOptimizeAsync">@T("Auto")</button>
+                    <button type="button" class="btn btn-primary" disabled="@_optimizing" @onclick="Run">@T("Run simulation")</button>
                 </div>
             </div>
 
@@ -119,10 +117,10 @@ else
             {
                 <div class="mt-3">
                     <div class="d-flex justify-content-between small text-muted">
-                        <span>Optimizing @_strategyLabel parameters…</span>
+                        <span>@F("Optimizing {0} parameters…", _strategyLabel)</span>
                         <span>@((int)(_progress * 100))%</span>
                     </div>
-                    <div class="progress" role="progressbar" aria-label="Optimizer progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@((int)(_progress * 100))">
+                    <div class="progress" role="progressbar" aria-label="@(T("Optimizer progress"))" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@((int)(_progress * 100))">
                         <div class="progress-bar" style="width: @((int)(_progress * 100))%"></div>
                     </div>
                 </div>
@@ -141,18 +139,18 @@ else
             <div class="card mb-3">
                 <div class="card-body">
                     <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
-                        <h2 class="h6 mb-0">Auto optimizer</h2>
-                        <span class="small text-muted">Searched @_optimizedCount parameter sets over the selected period. Best first.</span>
+                        <h2 class="h6 mb-0">@T("Auto optimizer")</h2>
+                        <span class="small text-muted">@F("Searched {0} parameter sets over the selected period. Best first.", _optimizedCount)</span>
                     </div>
                     <div class="table-responsive mt-2">
                         <table class="table table-sm mb-2">
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Parameters</th>
-                                    <th class="text-end">Final value</th>
-                                    <th class="text-end">Return</th>
-                                    <th class="text-end">Trades</th>
+                                    <th>@T("Parameters")</th>
+                                    <th class="text-end">@T("Final value")</th>
+                                    <th class="text-end">@T("Return")</th>
+                                    <th class="text-end">@T("Trades")</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -171,8 +169,7 @@ else
                         </table>
                     </div>
                     <div class="small text-muted">
-                        The best row is applied and simulated above. It was fitted to this same history, so it shows what would have worked
-                        in the past, not what will work next.
+                        @T("The best row is applied and simulated above. It was fitted to this same history, so it shows what would have worked in the past, not what will work next.")
                     </div>
                 </div>
             </div>
@@ -181,32 +178,32 @@ else
         <div class="row g-3 mb-3">
             <div class="col-6 col-lg-3">
                 <div class="card stat is-accent">
-                    <div class="stat-label">Final value</div>
+                    <div class="stat-label">@T("Final value")</div>
                     <div class="stat-value">$@PriceFormatting.Price(result.FinalValue)</div>
-                    <div class="small text-muted">from $@PriceFormatting.Price(result.InitialInvestment)</div>
+                    <div class="small text-muted">@F("from {0}", "$" + PriceFormatting.Price(result.InitialInvestment))</div>
                 </div>
             </div>
             <div class="col-6 col-lg-3">
                 <div class="card stat is-accent">
-                    <div class="stat-label">Total return</div>
+                    <div class="stat-label">@T("Total return")</div>
                     <div class="stat-value @PriceStyle.ChangeClass(result.ReturnPercent)">@PriceFormatting.Percent(result.ReturnPercent)</div>
-                    <div class="small text-muted">Buy and hold: @PriceFormatting.Percent(benchmark.ReturnPercent)</div>
+                    <div class="small text-muted">@T("Buy and hold:") @PriceFormatting.Percent(benchmark.ReturnPercent)</div>
                 </div>
             </div>
             <div class="col-6 col-lg-3">
                 <div class="card stat is-accent">
-                    <div class="stat-label">Versus buy and hold</div>
+                    <div class="stat-label">@T("Versus buy and hold")</div>
                     <div class="stat-value @PriceStyle.ChangeClass(result.FinalValue - benchmark.FinalValue)">
                         @((result.FinalValue >= benchmark.FinalValue ? "+" : "-"))$@PriceFormatting.Price(Math.Abs(result.FinalValue - benchmark.FinalValue))
                     </div>
-                    <div class="small text-muted">Buy and hold final value: $@PriceFormatting.Price(benchmark.FinalValue)</div>
+                    <div class="small text-muted">@T("Buy and hold final value:") $@PriceFormatting.Price(benchmark.FinalValue)</div>
                 </div>
             </div>
             <div class="col-6 col-lg-3">
                 <div class="card stat is-accent">
-                    <div class="stat-label">Max drawdown</div>
+                    <div class="stat-label">@T("Max drawdown")</div>
                     <div class="stat-value">@PriceFormatting.Percent(result.MaxDrawdownPercent)</div>
-                    <div class="stat-sub">@result.Trades.Count trades · @_strategyName</div>
+                    <div class="stat-sub">@F("{0} trades", result.Trades.Count) · @_strategyName</div>
                 </div>
             </div>
         </div>
@@ -214,20 +211,20 @@ else
         <div class="card mb-4">
             <div class="card-body">
                 <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
-                    <h2 class="h6 mb-0">Compare strategies</h2>
-                    <span class="small text-muted">Same coin, period, fee and initial buy. Plot each strategy and show its buy and sell signals independently.</span>
+                    <h2 class="h6 mb-0">@T("Compare strategies")</h2>
+                    <span class="small text-muted">@T("Same coin, period, fee and initial buy. Plot each strategy and show its buy and sell signals independently.")</span>
                 </div>
                 <div class="table-responsive mt-2">
                     <table class="table table-sm align-middle mb-0" data-testid="@TestIds.CompareTable">
-                        <caption class="visually-hidden">Strategies compared over the selected period</caption>
+                        <caption class="visually-hidden">@T("Strategies compared over the selected period")</caption>
                         <thead>
                             <tr>
-                                <th scope="col">Strategy</th>
-                                <th scope="col" class="text-center">On chart</th>
-                                <th scope="col" class="text-center">Buy and sell signals</th>
-                                <th scope="col" class="text-end">Final value</th>
-                                <th scope="col" class="text-end">Return</th>
-                                <th scope="col" class="text-end">Trades</th>
+                                <th scope="col">@T("Strategy")</th>
+                                <th scope="col" class="text-center">@T("On chart")</th>
+                                <th scope="col" class="text-center">@T("Buy and sell signals")</th>
+                                <th scope="col" class="text-end">@T("Final value")</th>
+                                <th scope="col" class="text-end">@T("Return")</th>
+                                <th scope="col" class="text-end">@T("Trades")</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -240,24 +237,24 @@ else
                                     <td class="text-center">
                                         @if (run.Kind == StrategyKind.BuyAndHold)
                                         {
-                                            <span class="small text-muted">Benchmark</span>
+                                            <span class="small text-muted">@T("Benchmark")</span>
                                         }
                                         else
                                         {
                                             <input class="form-check-input" type="checkbox" checked="@IsPlotted(run.Kind)"
-                                                   aria-label="@($"Plot {ShortName(run.Kind)} on the chart")"
+                                                   aria-label="@(F("Plot {0} on the chart", ShortName(run.Kind)))"
                                                    @onchange="e => SetPlotted(run.Kind, e.Value is true)" />
                                         }
                                     </td>
                                     <td class="text-center">
                                         @if (run.Kind == StrategyKind.BuyAndHold)
                                         {
-                                            <span class="small text-muted">n/a</span>
+                                            <span class="small text-muted">@T("n/a")</span>
                                         }
                                         else
                                         {
                                             <input class="form-check-input" type="checkbox" checked="@_showSignals.GetValueOrDefault(run.Kind)"
-                                                   aria-label="@($"Show {ShortName(run.Kind)} buy and sell signals")"
+                                                   aria-label="@(F("Show {0} buy and sell signals", ShortName(run.Kind)))"
                                                    @onchange="e => SetSignals(run.Kind, e.Value is true)" />
                                         }
                                     </td>
@@ -269,7 +266,7 @@ else
                         </tbody>
                     </table>
                 </div>
-                <div class="small text-muted mt-2">The coin's closing price is drawn on the right-hand axis. Green triangles mark buys and red triangles mark sells. Each strategy's signals are shown or hidden separately.</div>
+                <div class="small text-muted mt-2">@T("The coin's closing price is drawn on the right-hand axis. Green triangles mark buys and red triangles mark sells. Each strategy's signals are shown or hidden separately.")</div>
             </div>
         </div>
 
@@ -277,20 +274,20 @@ else
             <div class="card-body p-2">
                 <div class="d-flex flex-wrap align-items-end gap-2 px-2 pt-2">
                     <div>
-                        <label class="form-label small mb-0" for="sim-from">From</label>
+                        <label class="form-label small mb-0" for="sim-from">@T("From")</label>
                         <input id="sim-from" type="date" class="form-control form-control-sm"
                                value="@_fromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
                                @onchange="OnFromChanged" />
                     </div>
                     <div>
-                        <label class="form-label small mb-0" for="sim-to">To</label>
+                        <label class="form-label small mb-0" for="sim-to">@T("To")</label>
                         <input id="sim-to" type="date" class="form-control form-control-sm"
                                value="@_toDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
                                @onchange="OnToChanged" />
                     </div>
                     <button type="button" class="btn btn-sm btn-outline-secondary"
                             disabled="@(_fromDate is null && _toDate is null)"
-                            @onclick="ClearCustomDates">Clear dates</button>
+                            @onclick="ClearCustomDates">@T("Clear dates")</button>
                 </div>
                 <SfChart @key="_runId"
                          Height="420px"
@@ -300,19 +297,19 @@ else
                     <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
                                        LabelFormat="MMM yyyy"
                                        EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
-                    <ChartPrimaryYAxis LabelFormat="$#,##0" Title="Portfolio value (USD)" />
+                    <ChartPrimaryYAxis LabelFormat="$#,##0" Title="@(T("Portfolio value (USD)"))" />
                     <ChartAxes>
                         <ChartAxis Name="priceAxis"
                                    OpposedPosition="true"
                                    LabelFormat="$#,##0.##"
-                                   Title="@($"{_coinSymbol} price (USD)")" />
+                                   Title="@(F("{0} price (USD)", _coinSymbol))" />
                     </ChartAxes>
                     <ChartTooltipSettings Enable="true" />
                     <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
                     <ChartSeriesCollection>
                         <ChartSeries DataSource="@_priceSeries"
                                      Type="ChartSeriesType.Line"
-                                     Name="@($"{_coinSymbol} price")"
+                                     Name="@(F("{0} price", _coinSymbol))"
                                      XName="Date"
                                      YName="Value"
                                      YAxisName="priceAxis"
@@ -331,7 +328,7 @@ else
                             {
                                 <ChartSeries DataSource="@run.Buys"
                                              Type="ChartSeriesType.Scatter"
-                                             Name="@($"{run.Name}: buys")"
+                                             Name="@(F("{0}: buys", run.Name))"
                                              XName="Date"
                                              YName="Value"
                                              Fill="#1d7a35"
@@ -340,7 +337,7 @@ else
                                 </ChartSeries>
                                 <ChartSeries DataSource="@run.Sells"
                                              Type="ChartSeriesType.Scatter"
-                                             Name="@($"{run.Name}: sells")"
+                                             Name="@(F("{0}: sells", run.Name))"
                                              XName="Date"
                                              YName="Value"
                                              Fill="#c62828"
@@ -354,10 +351,10 @@ else
             </div>
         </div>
 
-        <h2 class="h5">Simulated trades</h2>
+        <h2 class="h5">@T("Simulated trades")</h2>
         @if (result.Trades.Count == 0)
         {
-            <p class="text-muted">The strategy did not trade in this period.</p>
+            <p class="text-muted">@T("The strategy did not trade in this period.")</p>
         }
         else
         {
@@ -365,12 +362,12 @@ else
                 <table class="table table-sm table-hover align-middle">
                     <thead>
                         <tr>
-                            <th>Date</th>
-                            <th>Action</th>
-                            <th class="text-end">Price</th>
-                            <th class="text-end">Quantity</th>
-                            <th class="text-end">Amount (USD)</th>
-                            <th class="text-end">Portfolio after (USD)</th>
+                            <th>@T("Date")</th>
+                            <th>@T("Action")</th>
+                            <th class="text-end">@T("Price")</th>
+                            <th class="text-end">@T("Quantity")</th>
+                            <th class="text-end">@T("Amount (USD)")</th>
+                            <th class="text-end">@T("Portfolio after (USD)")</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -378,7 +375,7 @@ else
                         {
                             <tr>
                                 <td>@PriceFormatting.Date(trade.Date)</td>
-                                <td><span class="badge @(trade.Side == TradeSide.Buy ? "bg-success" : "bg-danger")">@(trade.Side == TradeSide.Buy ? "Buy all" : "Sell all")</span></td>
+                                <td><span class="badge @(trade.Side == TradeSide.Buy ? "bg-success" : "bg-danger")">@(trade.Side == TradeSide.Buy ? T("Buy all") : T("Sell all"))</span></td>
                                 <td class="text-end">$@PriceFormatting.Price(trade.Price)</td>
                                 <td class="text-end">@PriceFormatting.Quantity(trade.Quantity) @_coinSymbol</td>
                                 <td class="text-end">$@PriceFormatting.Price(trade.Amount)</td>
@@ -657,14 +654,27 @@ else
             .Where(c => _toDate is not { } end || c.Date <= end)
             .ToList();
 
-    private string _strategyLabel => _strategy == StrategyKind.SmaCrossover ? "SMA crossover" : "RSI mean reversion";
+    private string _strategyLabel => _strategy == StrategyKind.SmaCrossover ? T("SMA crossover") : T("RSI mean reversion");
 
     /// <summary>The strategy's name without its parameters, for labels that must not change with the settings.</summary>
     private static string ShortName(StrategyKind kind) => kind switch
     {
-        StrategyKind.SmaCrossover => "SMA crossover",
-        StrategyKind.RsiMeanReversion => "RSI mean reversion",
-        _ => "Buy and hold",
+        StrategyKind.SmaCrossover => T("SMA crossover"),
+        StrategyKind.RsiMeanReversion => T("RSI mean reversion"),
+        _ => T("Buy and hold"),
+    };
+
+    /// <summary>The strategy's name with its parameters, in the current language.</summary>
+    private static string DisplayName(ITradingStrategy strategy) => strategy switch
+    {
+        BuyAndHoldStrategy => T("Buy and hold"),
+        SmaCrossoverStrategy sma => F("SMA crossover ({0}/{1})", sma.FastPeriod, sma.SlowPeriod),
+        RsiMeanReversionStrategy rsi => F(
+            "RSI mean reversion ({0}, {1}/{2})",
+            rsi.Period,
+            rsi.Oversold.ToString("0", CultureInfo.InvariantCulture),
+            rsi.Overbought.ToString("0", CultureInfo.InvariantCulture)),
+        _ => strategy.Name,
     };
 
     private bool IsPlotted(StrategyKind kind) => kind == StrategyKind.BuyAndHold || _plotted.GetValueOrDefault(kind);
@@ -688,7 +698,7 @@ else
         var coin = _coins.FirstOrDefault(c => c.Symbol == _symbol);
         if (coin?.Latest is not { } latest)
         {
-            _error = "No price history is available for this coin.";
+            _error = T("No price history is available for this coin.");
             return;
         }
 
@@ -702,7 +712,7 @@ else
             {
                 var strategy = CreateStrategy(kind);
                 var result = TradeSimulator.Run(candles, from, _investment, fee, strategy);
-                _runs[kind] = new StrategyRun(kind, strategy.Name, StrategyColors[kind], result);
+                _runs[kind] = new StrategyRun(kind, DisplayName(strategy), StrategyColors[kind], result);
             }
 
             // The coin's closing price over the same period as the portfolio lines, drawn on the right-hand axis.
@@ -738,14 +748,14 @@ else
 
         if (_strategy == StrategyKind.BuyAndHold)
         {
-            _error = "Buy and hold has no parameters to optimize. Choose a strategy with parameters.";
+            _error = T("Buy and hold has no parameters to optimize. Choose a strategy with parameters.");
             return;
         }
 
         var coin = _coins.FirstOrDefault(c => c.Symbol == _symbol);
         if (coin?.Latest is not { } latest)
         {
-            _error = "No price history is available for this coin.";
+            _error = T("No price history is available for this coin.");
             return;
         }
 
@@ -770,7 +780,7 @@ else
                 _slowPeriod = report.Top[0].Parameters.SlowPeriod;
                 _optimizedCount = report.Evaluated;
                 _optimizationRows = report.Top.Select(e => new OptimizationRow(
-                    $"Fast {e.Parameters.FastPeriod} / slow {e.Parameters.SlowPeriod} days",
+                    F("Fast {0} / slow {1} days", e.Parameters.FastPeriod, e.Parameters.SlowPeriod),
                     e.FinalValue, e.ReturnPercent, e.TradeCount)).ToList();
             }
             else
@@ -781,7 +791,11 @@ else
                 _overbought = report.Top[0].Parameters.Overbought;
                 _optimizedCount = report.Evaluated;
                 _optimizationRows = report.Top.Select(e => new OptimizationRow(
-                    $"RSI {e.Parameters.Period} days, buy below {e.Parameters.Oversold:0}, sell above {e.Parameters.Overbought:0}",
+                    F(
+                        "RSI {0} days, buy below {1}, sell above {2}",
+                        e.Parameters.Period,
+                        e.Parameters.Oversold.ToString("0", CultureInfo.InvariantCulture),
+                        e.Parameters.Overbought.ToString("0", CultureInfo.InvariantCulture)),
                     e.FinalValue, e.ReturnPercent, e.TradeCount)).ToList();
             }
 
