@@ -1,4 +1,5 @@
 using CryptoDashboard.Application.Prices;
+using CryptoDashboard.Domain.Prices;
 
 namespace CryptoDashboard.Application.Settings;
 
@@ -6,23 +7,32 @@ namespace CryptoDashboard.Application.Settings;
 /// The user's settings. The presentation layer stores them in the browser; this type only defines their shape,
 /// their defaults and how a stored or edited value is cleaned up.
 /// </summary>
-public sealed record AppSettings(IReadOnlyList<string> Coins)
+public sealed record AppSettings(IReadOnlyList<string> Coins, IReadOnlyList<string> DataSources)
 {
-    /// <summary>The settings a browser starts with: BTC, ETH and SOL.</summary>
-    public static AppSettings Defaults { get; } = new(DisplayedCoins.DefaultSymbols);
+    /// <summary>The settings a browser starts with: BTC, ETH and SOL, from Binance.</summary>
+    public static AppSettings Defaults { get; } = new(DisplayedCoins.DefaultSymbols, RealtimeSources.DefaultNames);
 
     /// <summary>
-    /// Returns a valid copy of the given coin symbols: trimmed, upper-cased, without duplicates or blanks.
-    /// An empty selection is not allowed, because a page without coins has nothing to show, so it falls back to the defaults.
+    /// Returns a valid copy of the given settings. Coin symbols are trimmed, upper-cased, without duplicates or blanks.
+    /// Data sources must be known ones, without duplicates. An empty selection is not allowed, because a page without
+    /// coins has nothing to show and a price feed without a source has nothing to stream, so each falls back to its default.
     /// </summary>
-    public static AppSettings Normalize(IEnumerable<string>? coins)
+    public static AppSettings Normalize(IEnumerable<string>? coins, IEnumerable<string>? dataSources = null)
     {
-        var cleaned = (coins ?? [])
+        var cleanCoins = (coins ?? [])
             .Where(symbol => !string.IsNullOrWhiteSpace(symbol))
             .Select(symbol => symbol.Trim().ToUpperInvariant())
             .Distinct(StringComparer.Ordinal)
             .ToList();
 
-        return cleaned.Count == 0 ? Defaults : new AppSettings(cleaned);
+        var knownSources = RealtimeSources.All.Select(source => source.Name).ToHashSet(StringComparer.Ordinal);
+        var cleanSources = (dataSources ?? [])
+            .Where(name => knownSources.Contains(name))
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        return new AppSettings(
+            cleanCoins.Count == 0 ? Defaults.Coins : cleanCoins,
+            cleanSources.Count == 0 ? Defaults.DataSources : cleanSources);
     }
 }

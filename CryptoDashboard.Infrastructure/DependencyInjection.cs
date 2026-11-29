@@ -13,6 +13,8 @@ using CryptoDashboard.Infrastructure.Export;
 using CryptoDashboard.Infrastructure.Forecasting;
 using CryptoDashboard.Infrastructure.Prices;
 using CryptoDashboard.Infrastructure.Prices.Binance;
+using CryptoDashboard.Infrastructure.Prices.Coinbase;
+using CryptoDashboard.Infrastructure.Prices.Kraken;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CryptoDashboard.Infrastructure;
@@ -24,6 +26,8 @@ public static class DependencyInjection
     {
         services.AddSingleton<IPriceHistory, EmbeddedPriceHistory>();
         services.AddSingleton<IRealtimePriceFeed, BinanceRealtimeFeed>();
+        services.AddSingleton<IRealtimePriceFeed, CoinbaseRealtimeFeed>();
+        services.AddSingleton<IRealtimePriceFeed, KrakenRealtimeFeed>();
         services.AddSingleton<IMoneySupplyHistory, EmbeddedMoneySupply>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
         services.AddSingleton<IPriceForecaster, MlNetPriceForecaster>();

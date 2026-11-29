@@ -24,6 +24,7 @@ public class BinanceTickerParserTests
         Assert.AreEqual(9442.74561m, tick.Volume24h);
         Assert.AreEqual(560105834.88204560m, tick.QuoteVolume24h);
         Assert.AreEqual(DateTimeOffset.FromUnixTimeMilliseconds(1795940785015).UtcDateTime, tick.EventTimeUtc);
+        Assert.AreEqual("Binance", tick.Source);
     }
 
     [TestMethod]
