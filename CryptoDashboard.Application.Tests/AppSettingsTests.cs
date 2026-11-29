@@ -33,9 +33,17 @@ public class AppSettingsTests
     }
 
     [TestMethod]
-    public void Defaults_UseBinanceAsTheOnlyDataSource()
+    public void Defaults_UseYahooFinanceAndBinance()
     {
-        CollectionAssert.AreEqual(new[] { "Binance" }, AppSettings.Defaults.DataSources.ToArray());
+        CollectionAssert.AreEqual(new[] { "Yahoo Finance", "Binance" }, AppSettings.Defaults.DataSources.ToArray());
+    }
+
+    [TestMethod]
+    public void Normalize_KeepsYahooFinanceAsASelectableSource()
+    {
+        var settings = AppSettings.Normalize(null, ["Yahoo Finance"]);
+
+        CollectionAssert.AreEqual(new[] { "Yahoo Finance" }, settings.DataSources.ToArray());
     }
 
     [TestMethod]
@@ -47,7 +55,7 @@ public class AppSettingsTests
     }
 
     [TestMethod]
-    public void Normalize_FallsBackToBinanceWhenNoKnownDataSourceIsSelected()
+    public void Normalize_FallsBackToTheDefaultsWhenNoKnownDataSourceIsSelected()
     {
         CollectionAssert.AreEqual(AppSettings.Defaults.DataSources.ToArray(), AppSettings.Normalize(null, []).DataSources.ToArray());
         CollectionAssert.AreEqual(AppSettings.Defaults.DataSources.ToArray(), AppSettings.Normalize(null, ["Nope"]).DataSources.ToArray());

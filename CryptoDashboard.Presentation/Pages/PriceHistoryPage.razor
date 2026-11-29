@@ -6,6 +6,7 @@
 @using CryptoDashboard.Application.History
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Components
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
 @inject IPriceHistoryWorkbookWriter WorkbookWriter
@@ -54,7 +55,7 @@ else
         <div class="col-6 col-lg-3">
             <div class="card stat">
                 <div class="stat-label">Source</div>
-                <div class="stat-value fs-5"><a href="@_source.Url" target="_blank" rel="noopener noreferrer">@_source.Name</a></div>
+                <div class="stat-value fs-5"><DataSourceCredit Source="_source" /></div>
                 <div class="stat-sub">Daily prices in USD</div>
             </div>
         </div>
@@ -74,7 +75,7 @@ else
             <div class="col-md-6 col-lg-3">
                 <label class="form-label" for="history-source">Source</label>
                 <select id="history-source" class="form-select" @bind="_sourceName" @bind:after="Refresh">
-                    @foreach (var source in PriceSources.All)
+                    @foreach (var source in _historySources)
                     {
                         <option value="@source.Name">@source.Name</option>
                     }
@@ -154,9 +155,10 @@ else
 
     private IReadOnlyList<CoinHistory> _coins = [];
     private string _symbol = "";
-    private string _sourceName = PriceSources.YahooFinance.Name;
+    private IReadOnlyList<PriceSource> _historySources = [];
+    private string _sourceName = "";
     private string _order = NewestFirst;
-    private PriceSource _source = PriceSources.YahooFinance;
+    private PriceSource? _source;
 
     private CoinHistory _coin = null!;
     private IReadOnlyList<PriceHistoryRow> _rows = [];
@@ -177,6 +179,8 @@ else
         // Only the coins selected in Settings, as on the prices page, the market cap page and the simulator.
         var settings = await UserSettings.LoadAsync();
         _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
+        _historySources = DataSourceSelection.HistorySources(settings);
+        _sourceName = _historySources.FirstOrDefault()?.Name ?? "";
         _symbol = _coins.FirstOrDefault()?.Symbol ?? "";
         _lastUpdated = PriceHistory.LastUpdatedUtc is { } updated
             ? updated.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + " UTC"
@@ -185,12 +189,15 @@ else
         Refresh();
     }
 
-    /// <summary>Rebuilds the rows of the selected coin and source, in the selected order, and shows the first page.</summary>
+    /// <summary>
+    /// Rebuilds the rows of the selected coin and source, in the selected order, and shows the first page. With no
+    /// daily source selected in Settings there are no rows, because nothing can be attributed.
+    /// </summary>
     private void Refresh()
     {
-        _source = PriceSources.All.FirstOrDefault(s => s.Name == _sourceName) ?? PriceSources.YahooFinance;
+        _source = _historySources.FirstOrDefault(s => s.Name == _sourceName);
         var coin = _coins.FirstOrDefault(c => c.Symbol == _symbol);
-        if (coin is null)
+        if (coin is null || _source is null)
         {
             _rows = [];
             _gridRows = [];

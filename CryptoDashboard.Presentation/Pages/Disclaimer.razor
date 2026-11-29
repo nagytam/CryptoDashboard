@@ -1,5 +1,9 @@
 @page "/disclaimer"
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Components
 @using CryptoDashboard.Services
+@inject SettingsStore UserSettings
 
 <PageTitle>Disclaimer · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -21,11 +25,10 @@
 
 <h2 class="section-title">Data</h2>
 <p>
-    Daily prices are retrieved from <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a>
-    and stored in the application as price history files. The data is provided without any guarantee
-    of accuracy, completeness or timeliness. It can be delayed, incomplete or wrong. The use of Yahoo
-    Finance data is subject to Yahoo's own terms of use. This site is not affiliated with or endorsed
-    by Yahoo.
+    Daily prices come from <DataSourceCredit Source="_historySource" />, the daily price source selected in Settings,
+    and are stored in the application as price history files. The data is provided without any guarantee
+    of accuracy, completeness or timeliness. It can be delayed, incomplete or wrong. Use of the data is subject to
+    the terms of use of the selected source. This site is not affiliated with or endorsed by that source.
 </p>
 
 <h2 class="section-title">No warranty and limitation of liability</h2>
@@ -52,4 +55,11 @@
 </div>
 
 @code {
+    private PriceSource? _historySource;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        _historySource = DataSourceSelection.HistorySources(settings).FirstOrDefault();
+    }
 }

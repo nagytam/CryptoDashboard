@@ -90,6 +90,56 @@ else if (_tab == SettingsTab.DataSources)
 {
     <section id="panel-data-sources" role="tabpanel" aria-labelledby="tab-data-sources" class="card">
         <div class="card-body">
+            <h2 class="h5">Data sources</h2>
+            <p class="text-muted">
+                Choose where the prices come from. Yahoo Finance supplies the daily candles shown on the price,
+                market cap, simulator and forecast pages, and the price history page names it as the source. The
+                exchanges stream live prices from every one you select, at the same time. A coin that an exchange
+                does not list is simply not sent by that exchange. At least one source stays selected.
+                The default selection is Yahoo Finance and Binance.
+            </p>
+
+            <fieldset>
+                <legend class="visually-hidden">Data sources</legend>
+                <div class="row" data-testid="@TestIds.SettingsDataSourceList">
+                    @foreach (var source in DataSourceOptions)
+                    {
+                        var isSelected = _selectedSources.Contains(source.Name);
+                        var isLastSelected = isSelected && _selectedSources.Count == 1;
+                        var inputId = "source-" + source.Name.Replace(' ', '-');
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="@inputId"
+                                       checked="@isSelected" disabled="@isLastSelected"
+                                       @onchange="e => ToggleSourceAsync(source.Name, (bool)(e.Value ?? false))" />
+                                <label class="form-check-label" for="@inputId">
+                                    @source.Name <span class="small text-muted">(@source.Role)</span>
+                                    <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+                    <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetCoins"
+                            disabled="@_isDefault" @onclick="ResetCoinsAsync">Reset to defaults</button>
+                    <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
+                </div>
+            }
+
+            @if (_error is not null)
+            {
+                <div class="alert alert-danger mt-3" role="alert">@_error</div>
+            }
+        </div>
+    </section>
+}
+else if (_tab == SettingsTab.DataSources)
+{
+    <section id="panel-data-sources" role="tabpanel" aria-labelledby="tab-data-sources" class="card">
+        <div class="card-body">
             <h2 class="h5">Realtime data sources</h2>
             <p class="text-muted">
                 The live prices are streamed from every source you select here, at the same time. A coin that a
@@ -136,6 +186,13 @@ else if (_tab == SettingsTab.DataSources)
         Coins,
         DataSources,
     }
+
+    private sealed record SourceOption(string Name, string Url, string Role);
+
+    private static readonly IReadOnlyList<SourceOption> DataSourceOptions =
+        PriceSources.All.Select(source => new SourceOption(source.Name, source.Url, "daily history"))
+            .Concat(RealtimeSources.All.Select(source => new SourceOption(source.Name, source.Url, "live prices")))
+            .ToList();
 
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;
