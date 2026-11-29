@@ -24,10 +24,19 @@ public static class TestIds
     // Settings page
     public const string SettingsCoinsTab = "settings-coins-tab";
     public const string SettingsDataSourcesTab = "settings-data-sources-tab";
-    public const string SettingsDataSourceList = "settings-data-source-list";
+    public const string SettingsDailySourceList = "settings-daily-source-list";
+    public const string SettingsRealtimeSourceList = "settings-realtime-source-list";
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
+    public const string SettingsResetSources = "settings-reset-sources";
     public const string SettingsStatus = "settings-status";
+
+    // Live prices page
+    public const string LivePricesHeading = "live-prices-heading";
+    public const string LivePriceCoin = "live-price-coin";
+    public const string LivePriceValue = "live-price-value";
+    public const string LivePriceTime = "live-price-time";
+    public const string LivePriceSource = "live-price-source";
 
     // Market capitalization page
     public const string MarketCapTotal = "market-cap-total";

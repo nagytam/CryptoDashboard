@@ -7,20 +7,23 @@ namespace CryptoDashboard.Application.Settings;
 /// The user's settings. The presentation layer stores them in the browser; this type only defines their shape,
 /// their defaults and how a stored or edited value is cleaned up.
 /// </summary>
-public sealed record AppSettings(IReadOnlyList<string> Coins, IReadOnlyList<string> DataSources)
+/// <param name="Coins">The coin symbols shown on the pages.</param>
+/// <param name="DailySource">The active daily data source, by name: where the daily candles come from.</param>
+/// <param name="RealtimeSource">The active realtime data source, by name: the exchange that streams live prices.</param>
+public sealed record AppSettings(IReadOnlyList<string> Coins, string DailySource, string RealtimeSource)
 {
-    /// <summary>The settings a browser starts with: BTC, ETH and SOL, from Yahoo Finance (history) and Binance (live).</summary>
+    /// <summary>The settings a browser starts with: BTC, ETH and SOL, from Yahoo Finance (daily) and Binance (realtime).</summary>
     public static AppSettings Defaults { get; } = new(
         DisplayedCoins.DefaultSymbols,
-        [PriceSources.YahooFinance.Name, .. RealtimeSources.DefaultNames]);
+        PriceSources.YahooFinance.Name,
+        RealtimeSources.Binance.Name);
 
     /// <summary>
     /// Returns a valid copy of the given settings. Coin symbols are trimmed, upper-cased, without duplicates or blanks.
-    /// Data sources must be known ones, without duplicates. The daily history sources and the live sources are both
-    /// known here. An empty selection is not allowed, because a page without coins has nothing to show and a price feed
-    /// without a source has nothing to stream, so each falls back to its default.
+    /// Each data source must be a known source of its own kind, otherwise that kind falls back to its default.
+    /// An empty coin selection falls back to the default coins, because a page without coins has nothing to show.
     /// </summary>
-    public static AppSettings Normalize(IEnumerable<string>? coins, IEnumerable<string>? dataSources = null)
+    public static AppSettings Normalize(IEnumerable<string>? coins, string? dailySource, string? realtimeSource)
     {
         var cleanCoins = (coins ?? [])
             .Where(symbol => !string.IsNullOrWhiteSpace(symbol))
@@ -28,16 +31,12 @@ public sealed record AppSettings(IReadOnlyList<string> Coins, IReadOnlyList<stri
             .Distinct(StringComparer.Ordinal)
             .ToList();
 
-        var knownSources = PriceSources.All.Select(source => source.Name)
-            .Concat(RealtimeSources.All.Select(source => source.Name))
-            .ToHashSet(StringComparer.Ordinal);
-        var cleanSources = (dataSources ?? [])
-            .Where(name => knownSources.Contains(name))
-            .Distinct(StringComparer.Ordinal)
-            .ToList();
-
         return new AppSettings(
             cleanCoins.Count == 0 ? Defaults.Coins : cleanCoins,
-            cleanSources.Count == 0 ? Defaults.DataSources : cleanSources);
+            IsKnown(dailySource, DataSourceKind.Daily) ? dailySource! : Defaults.DailySource,
+            IsKnown(realtimeSource, DataSourceKind.Realtime) ? realtimeSource! : Defaults.RealtimeSource);
     }
+
+    private static bool IsKnown(string? name, DataSourceKind kind) =>
+        name is not null && DataSources.Of(kind).Any(source => string.Equals(source.Name, name, StringComparison.Ordinal));
 }

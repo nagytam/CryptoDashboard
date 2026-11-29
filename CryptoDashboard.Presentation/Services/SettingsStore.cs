@@ -1,5 +1,7 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using CryptoDashboard.Application.Settings;
+using CryptoDashboard.Domain.Prices;
 using Microsoft.JSInterop;
 
 namespace CryptoDashboard.Services;
@@ -23,7 +25,11 @@ public sealed class SettingsStore(IJSRuntime js)
             }
 
             var stored = JsonSerializer.Deserialize<StoredSettings>(json);
-            return AppSettings.Normalize(stored?.Coins, stored?.DataSources);
+            var legacy = stored?.DataSources ?? [];
+            return AppSettings.Normalize(
+                stored?.Coins,
+                stored?.DailySource ?? FirstOfKind(legacy, DataSourceKind.Daily),
+                stored?.RealtimeSource ?? FirstOfKind(legacy, DataSourceKind.Realtime));
         }
         catch (JsonException)
         {
@@ -39,7 +45,7 @@ public sealed class SettingsStore(IJSRuntime js)
     /// <summary>Stores the settings in this browser. Returns false when the browser refuses to store them.</summary>
     public async Task<bool> SaveAsync(AppSettings settings)
     {
-        var json = JsonSerializer.Serialize(new StoredSettings(settings.Coins, settings.DataSources));
+        var json = JsonSerializer.Serialize(new StoredSettings(settings.Coins, settings.DailySource, settings.RealtimeSource, null));
         try
         {
             await js.InvokeVoidAsync("localStorage.setItem", StorageKey, json);
@@ -51,9 +57,18 @@ public sealed class SettingsStore(IJSRuntime js)
         }
     }
 
+    /// <summary>The first name of the given kind in a legacy list, or null when there is none.</summary>
+    private static string? FirstOfKind(IReadOnlyList<string> names, DataSourceKind kind) =>
+        names.FirstOrDefault(name => DataSources.Of(kind).Any(source => string.Equals(source.Name, name, StringComparison.Ordinal)));
+
     /// <summary>
     /// The shape of the stored JSON. Its own type, so the stored format can be read even if the record changes.
-    /// Settings saved before data sources existed have no <c>DataSources</c> and load with the default source.
+    /// <c>DataSources</c> is the list used before there were separate daily and realtime sources. It is read
+    /// for migration only and never written.
     /// </summary>
-    private sealed record StoredSettings(IReadOnlyList<string>? Coins, IReadOnlyList<string>? DataSources);
+    private sealed record StoredSettings(
+        IReadOnlyList<string>? Coins,
+        string? DailySource,
+        string? RealtimeSource,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? DataSources);
 }
