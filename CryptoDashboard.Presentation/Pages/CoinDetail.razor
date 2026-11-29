@@ -12,55 +12,55 @@
 
 @if (_coin is null || _latest is null)
 {
-    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-        <a href="">Prices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Not found</span>
+    <nav class="breadcrumb-nav" aria-label="@(T("Breadcrumb"))">
+        <a href="">@T("Prices")</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">@T("Not found")</span>
     </nav>
     <div class="empty-state">
-        <h1 data-testid="@TestIds.CoinHeading">Coin not found</h1>
-        <p>No price history is available for "@Symbol".</p>
-        <a class="btn btn-primary" href="">Back to prices</a>
+        <h1 data-testid="@TestIds.CoinHeading"><Icon Name="prices" Class="page-icon" Size="28" />@T("Coin not found")</h1>
+        <p>@F("No price history is available for \"{0}\".", Symbol)</p>
+        <a class="btn btn-primary" href="">@T("Back to prices")</a>
     </div>
 }
 else
 {
-    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
-        <a href="">Prices</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">@_coin.Name</span>
+    <nav class="breadcrumb-nav" aria-label="@(T("Breadcrumb"))">
+        <a href="">@T("Prices")</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">@_coin.Name</span>
     </nav>
 
     <header class="page-header">
-        <span class="eyebrow">@_coin.CoinSymbol · Daily candles</span>
-        <h1 data-testid="@TestIds.CoinHeading">@_coin.Name</h1>
+        <span class="eyebrow">@_coin.CoinSymbol · @T("Daily candles")</span>
+        <h1 data-testid="@TestIds.CoinHeading"><Icon Name="prices" Class="page-icon" Size="28" />@_coin.Name</h1>
         <p class="page-lead">
-            Daily prices in USD from <DataSourceCredit Source="_historySource" />.
-            Latest candle: <strong>@PriceFormatting.Date(_latest.Date)</strong>.
+            @T("Daily prices in USD from") <DataSourceCredit Source="_historySource" />.
+            @T("Latest candle:") <strong>@PriceFormatting.Date(_latest.Date)</strong>.
         </p>
     </header>
 
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
             <div class="card stat is-accent">
-                <div class="stat-label">Latest close</div>
+                <div class="stat-label">@T("Latest close")</div>
                 <div class="stat-value">$@PriceFormatting.Price(_latest.Close)</div>
-                <div class="stat-sub @PriceStyle.ChangeClass(_latestChange)">@PriceFormatting.Percent(_latestChange) vs previous day</div>
+                <div class="stat-sub @PriceStyle.ChangeClass(_latestChange)">@PriceFormatting.Percent(_latestChange) @T("vs previous day")</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat @(_rangeChange is null ? "" : _rangeChange >= 0 ? "is-up" : "is-down")">
-                <div class="stat-label">Change over @_selectedRange.Label</div>
+                <div class="stat-label">@F("Change over {0}", _selectedRange.Label)</div>
                 <div class="stat-value @PriceStyle.ChangeClass(_rangeChange)">@PriceFormatting.Percent(_rangeChange)</div>
-                <div class="stat-sub">@_windowRows.Count daily candles</div>
+                <div class="stat-sub">@F("{0} daily candles", _windowRows.Count)</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat">
-                <div class="stat-label">High in @_selectedRange.Label</div>
+                <div class="stat-label">@F("High in {0}", _selectedRange.Label)</div>
                 <div class="stat-value">$@PriceFormatting.Price(_rangeHigh?.High ?? 0)</div>
                 <div class="stat-sub">@(_rangeHigh is null ? "" : PriceFormatting.Date(_rangeHigh.Date))</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat">
-                <div class="stat-label">Low in @_selectedRange.Label</div>
+                <div class="stat-label">@F("Low in {0}", _selectedRange.Label)</div>
                 <div class="stat-value">$@PriceFormatting.Price(_rangeLow?.Low ?? 0)</div>
                 <div class="stat-sub">@(_rangeLow is null ? "" : PriceFormatting.Date(_rangeLow.Date))</div>
             </div>
@@ -70,7 +70,7 @@ else
     <div class="card chart-card mb-4">
         <div class="card-body">
             <div class="chart-toolbar">
-                <div class="btn-group segmented" role="group" aria-label="Chart range">
+                <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))">
                     @foreach (var range in Ranges)
                     {
                         <button type="button"
@@ -79,7 +79,7 @@ else
                                 @onclick="() => SelectRange(range)">@range.Label</button>
                     }
                 </div>
-                <span class="chart-hint">Drag or scroll to zoom and pan. Use the toolbar to reset.</span>
+                <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the toolbar to reset.")</span>
             </div>
 
             <SfChart @key="@($"{_coin.Symbol}-{_selectedRange.Label}")"
@@ -89,7 +89,7 @@ else
                 <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
                                    LabelFormat="MMM yyyy"
                                    EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
-                <ChartPrimaryYAxis LabelFormat="$#,##0.00##" Title="Price (USD)" />
+                <ChartPrimaryYAxis LabelFormat="$#,##0.00##" Title="@(T("Price (USD)"))" />
                 <ChartTooltipSettings Enable="true" />
                 <ChartZoomSettings EnableSelectionZooming="true"
                                    EnablePan="true"
@@ -111,20 +111,20 @@ else
         </div>
     </div>
 
-    <h2 class="section-title">Daily history</h2>
-    <p class="section-lead">Newest first. Green changes rose against the previous day, red changes fell.</p>
+    <h2 class="section-title">@T("Daily history")</h2>
+    <p class="section-lead">@T("Newest first. Green changes rose against the previous day, red changes fell.")</p>
     <div class="table-card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead>
                     <tr>
-                        <th scope="col">Date</th>
-                        <th scope="col" class="text-end">Open</th>
-                        <th scope="col" class="text-end">High</th>
-                        <th scope="col" class="text-end">Low</th>
-                        <th scope="col" class="text-end">Close</th>
-                        <th scope="col" class="text-end">Change</th>
-                        <th scope="col" class="text-end d-none d-md-table-cell">Volume (USDT)</th>
+                        <th scope="col">@T("Date")</th>
+                        <th scope="col" class="text-end">@T("Open")</th>
+                        <th scope="col" class="text-end">@T("High")</th>
+                        <th scope="col" class="text-end">@T("Low")</th>
+                        <th scope="col" class="text-end">@T("Close")</th>
+                        <th scope="col" class="text-end">@T("Change")</th>
+                        <th scope="col" class="text-end d-none d-md-table-cell">@T("Volume (USDT)")</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -145,10 +145,10 @@ else
         </div>
     </div>
 
-    <nav class="pager" aria-label="History pages">
-        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page == 0)" @onclick="() => GoToPage(_page - 1)">&larr; Newer</button>
-        <span class="small text-muted" aria-live="polite">Page @(_page + 1) of @PageCount</span>
-        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page >= PageCount - 1)" @onclick="() => GoToPage(_page + 1)">Older &rarr;</button>
+    <nav class="pager" aria-label="@(T("History pages"))">
+        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page == 0)" @onclick="() => GoToPage(_page - 1)">&larr; @T("Newer")</button>
+        <span class="small text-muted" aria-live="polite">@F("Page {0} of {1}", _page + 1, PageCount)</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page >= PageCount - 1)" @onclick="() => GoToPage(_page + 1)">@T("Older") &rarr;</button>
     </nav>
 }
 
@@ -176,7 +176,7 @@ else
     private CoinHistory? _coin;
     private CoinPrice? _latest;
     private decimal? _latestChange;
-    private string _pageTitle = "Price history";
+    private string _pageTitle = T("Price history");
 
     // Full history in ascending date order, computed once per coin.
     private List<HistoryRow> _allRows = [];
@@ -184,6 +184,7 @@ else
     private RangeOption _selectedRange = Ranges[3];
     private List<HistoryRow> _windowRows = [];
     private PriceSource? _historySource;
+    private string _dailySource = "";
     private List<ChartCandle> _chartData = [];
     private decimal? _rangeChange;
     private CoinPrice? _rangeHigh;
@@ -197,14 +198,15 @@ else
     {
         var settings = await UserSettings.LoadAsync();
         _historySource = DataSourceSelection.HistorySources(settings).FirstOrDefault();
+        _dailySource = settings.DailySource;
     }
 
     protected override void OnParametersSet()
     {
-        _coin = PriceHistory.Coins.FirstOrDefault(c =>
+        _coin = PriceHistory.CoinsFrom(_dailySource).FirstOrDefault(c =>
             string.Equals(c.Symbol, Symbol, StringComparison.OrdinalIgnoreCase) && c.Latest is not null);
         _latest = _coin?.Latest;
-        _pageTitle = _coin is null ? "Price history" : $"{_coin.Name} price history";
+        _pageTitle = _coin is null ? T("Price history") : F("{0} price history", _coin.Name);
 
         if (_coin is null)
         {

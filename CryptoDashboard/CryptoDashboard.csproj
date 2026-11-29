@@ -5,6 +5,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <!-- The translations (satellite resource assemblies) of every language are downloaded at startup, not only the
+         browser's own language, so the language the visitor picks in the app can be loaded. -->
+    <BlazorWebAssemblyLoadAllGlobalizationData>true</BlazorWebAssemblyLoadAllGlobalizationData>
     <!-- Version is 0.0.0.<build number>. CI passes the run number through GITHUB_RUN_NUMBER; local builds use 0. -->
     <BuildNr Condition="'$(BuildNr)' == '' And '$(GITHUB_RUN_NUMBER)' != ''">$(GITHUB_RUN_NUMBER)</BuildNr>
     <BuildNr Condition="'$(BuildNr)' == ''">0</BuildNr>

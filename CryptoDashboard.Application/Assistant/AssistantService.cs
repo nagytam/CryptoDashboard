@@ -1,5 +1,6 @@
 using System.Text;
 using CryptoDashboard.Application.Formatting;
+using CryptoDashboard.Application.Localization;
 using CryptoDashboard.Application.Prices;
 
 namespace CryptoDashboard.Application.Assistant;
@@ -43,7 +44,7 @@ public sealed class AssistantService(
 
             if (reply.ToolCalls is not { Count: > 0 } calls)
             {
-                return reply.Content?.Trim() is { Length: > 0 } text ? text : "The model returned an empty answer.";
+                return reply.Content?.Trim() is { Length: > 0 } text ? text : Messages.T("The model returned an empty answer.");
             }
 
             foreach (var call in calls)
@@ -54,7 +55,9 @@ public sealed class AssistantService(
             }
         }
 
-        return $"The assistant stopped after {options.MaxToolRounds} rounds of tool calls without an answer. Try a narrower question.";
+        return Messages.F(
+            "The assistant stopped after {0} rounds of tool calls without an answer. Try a narrower question.",
+            options.MaxToolRounds);
     }
 
     private async Task<string> RunToolAsync(ToolCall call, CancellationToken cancellationToken)

@@ -2,9 +2,11 @@ using System.Globalization;
 using System.IO.Compression;
 using System.Text.Json;
 
-// CryptoUpdater: downloads daily OHLCV candles from the Yahoo Finance chart API
-// and maintains one history file per coin, e.g. BTCUSDT.txt.gz. The file is gzip-compressed at the
-// highest level (CompressionLevel.SmallestSize). Its content, once decompressed:
+// CryptoUpdater: downloads daily OHLCV candles from three daily sources and maintains one history file per
+// coin and source, e.g. BTCUSDT.txt.gz (Yahoo Finance chart API, in the output directory),
+// binance/BTCUSDT.txt.gz (Binance public market data API, in the "binance" subdirectory) and
+// coinbase/BTCUSDT.txt.gz (Coinbase Exchange market data API, in the "coinbase" subdirectory). The file is
+// gzip-compressed at the highest level (CompressionLevel.SmallestSize). Its content, once decompressed:
 //
 //   Date;Open;High;Low;Close;Volume
 //   2020-01-01;7200.17;7254.80;7174.00;7200.85;16792.97
@@ -29,9 +31,21 @@ using System.Text.Json;
 //   --start   First day to download when a file does not exist yet (default: 2020-01-01).
 
 const string YahooChartUrl = "https://query1.finance.yahoo.com/v8/finance/chart";
+// Binance's public market data mirror: the same klines as api.binance.com, without its regional restrictions.
+const string BinanceKlinesUrl = "https://data-api.binance.vision/api/v3/klines";
+const string BinanceSubdirectory = "binance";
+const int BinanceMaxCandlesPerRequest = 1000;
+const long MillisecondsPerDay = 86_400_000;
+// Coinbase Exchange's public market data API. It quotes the pairs in USD and returns at most 300 candles per request.
+const string CoinbaseProductsUrl = "https://api.exchange.coinbase.com/products";
+const string CoinbaseSubdirectory = "coinbase";
+const int CoinbaseMaxCandlesPerRequest = 300;
+const int CoinbaseDailyGranularitySeconds = 86_400;
+// Coinbase allows about 10 public requests per second; stay well under that.
+const int CoinbaseDelayMilliseconds = 350;
 const string FredCsvUrl = "https://fred.stlouisfed.org/graph/fredgraph.csv";
 
-// Local symbol (used for file names) -> Yahoo ticker.
+// Local symbol (used for file names). Yahoo maps it to a ticker, Binance uses it as is, Coinbase maps it to a product.
 string[] symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT"];
 
 // FRED series id "M2SL" (M2 money stock, billions of USD) -> file name.
@@ -57,9 +71,14 @@ for (var i = 0; i < args.Length; i++)
     }
 }
 
-if (!Directory.Exists(outputDir))
+var binanceDir = Path.Combine(outputDir, BinanceSubdirectory);
+var coinbaseDir = Path.Combine(outputDir, CoinbaseSubdirectory);
+foreach (var directory in new[] { outputDir, binanceDir, coinbaseDir })
 {
-    Directory.CreateDirectory(outputDir);
+    if (!Directory.Exists(directory))
+    {
+        Directory.CreateDirectory(directory);
+    }
 }
 
 using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
@@ -75,15 +94,48 @@ foreach (var symbol in symbols)
 {
     try
     {
-        anyChanged |= await UpdateSymbolAsync(http, symbol, outputDir, startDate, today);
+        anyChanged |= await UpdateSymbolAsync("Yahoo", symbol, outputDir, startDate, today,
+            (local, from, to) => FetchDailyCandlesAsync(http, YahooTicker(local), from, to));
     }
     catch (Exception ex)
     {
         failures++;
-        Console.Error.WriteLine($"[{symbol}] failed: {ex.Message}");
+        Console.Error.WriteLine($"[Yahoo {symbol}] failed: {ex.Message}");
     }
 
     // Be polite to Yahoo between symbols.
+    await Task.Delay(500);
+}
+
+foreach (var symbol in symbols)
+{
+    try
+    {
+        anyChanged |= await UpdateSymbolAsync("Binance", symbol, binanceDir, startDate, today,
+            (pair, from, to) => FetchBinanceDailyCandlesAsync(http, pair, from, to));
+    }
+    catch (Exception ex)
+    {
+        failures++;
+        Console.Error.WriteLine($"[Binance {symbol}] failed: {ex.Message}");
+    }
+
+    await Task.Delay(500);
+}
+
+foreach (var symbol in symbols)
+{
+    try
+    {
+        anyChanged |= await UpdateSymbolAsync("Coinbase", symbol, coinbaseDir, startDate, today,
+            (local, from, to) => FetchCoinbaseDailyCandlesAsync(http, CoinbaseProduct(local), from, to));
+    }
+    catch (Exception ex)
+    {
+        failures++;
+        Console.Error.WriteLine($"[Coinbase {symbol}] failed: {ex.Message}");
+    }
+
     await Task.Delay(500);
 }
 
@@ -109,10 +161,16 @@ if (anyChanged)
 
 return failures == 0 ? 0 : 1;
 
-// Returns true when the stored history changed.
-static async Task<bool> UpdateSymbolAsync(HttpClient http, string symbol, string outputDir, DateOnly startDate, DateOnly today)
+// Returns true when the stored history changed. The fetch function gets the local symbol, the first and the last day.
+static async Task<bool> UpdateSymbolAsync(
+    string source,
+    string symbol,
+    string directory,
+    DateOnly startDate,
+    DateOnly today,
+    Func<string, DateOnly, DateOnly, Task<List<(DateOnly Date, string Line)>>> fetch)
 {
-    var path = Path.Combine(outputDir, $"{symbol}.txt.gz");
+    var path = Path.Combine(directory, $"{symbol}.txt.gz");
 
     // Existing rows keyed by date, so re-fetched days replace older copies.
     var rows = new SortedDictionary<DateOnly, string>();
@@ -137,7 +195,7 @@ static async Task<bool> UpdateSymbolAsync(HttpClient http, string symbol, string
 
     var before = new Dictionary<DateOnly, string>(rows);
 
-    var fetched = await FetchDailyCandlesAsync(http, YahooTicker(symbol), fetchFrom, today);
+    var fetched = await fetch(symbol, fetchFrom, today);
     foreach (var (date, line) in fetched)
     {
         rows[date] = line;
@@ -158,7 +216,7 @@ static async Task<bool> UpdateSymbolAsync(HttpClient http, string symbol, string
         }
     }
 
-    Console.WriteLine($"[{symbol}] {fetched.Count} candle(s) fetched, {rows.Count} total, changed: {changed} -> {path}");
+    Console.WriteLine($"[{source} {symbol}] {fetched.Count} candle(s) fetched, {rows.Count} total, changed: {changed} -> {path}");
     return changed;
 }
 
@@ -228,6 +286,124 @@ static string YahooTicker(string symbol) =>
     symbol.EndsWith("USDT", StringComparison.Ordinal)
         ? $"{symbol[..^4]}-USD"
         : throw new ArgumentException($"Unsupported symbol: {symbol}");
+
+// Binance quotes the pair under the same name as the local symbol ("BTCUSDT"). Its daily klines come in pages of
+// up to 1000 candles, oldest first. Each kline is an array: [openTime, open, high, low, close, volume, closeTime, ...],
+// with the prices as strings. Returns the candles from "from" to "to", both inclusive.
+static async Task<List<(DateOnly Date, string Line)>> FetchBinanceDailyCandlesAsync(
+    HttpClient http, string pair, DateOnly from, DateOnly to)
+{
+    var result = new List<(DateOnly, string)>();
+    var startMs = new DateTimeOffset(from.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero).ToUnixTimeMilliseconds();
+
+    // endTime is inclusive, so it is the last millisecond of "to".
+    var endMs = new DateTimeOffset(to.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.Zero).ToUnixTimeMilliseconds() - 1;
+
+    while (startMs <= endMs)
+    {
+        var url = $"{BinanceKlinesUrl}?symbol={Uri.EscapeDataString(pair)}&interval=1d"
+            + $"&startTime={startMs}&endTime={endMs}&limit={BinanceMaxCandlesPerRequest}";
+        using var response = await http.GetAsync(url);
+        response.EnsureSuccessStatusCode();
+
+        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var page = doc.RootElement.EnumerateArray().ToList();
+        foreach (var kline in page)
+        {
+            var openMs = kline[0].GetInt64();
+            var date = DateOnly.FromDateTime(DateTimeOffset.FromUnixTimeMilliseconds(openMs).UtcDateTime);
+
+            var line = string.Join(';',
+                date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                FormatDecimalText(kline[1].GetString()),
+                FormatDecimalText(kline[2].GetString()),
+                FormatDecimalText(kline[3].GetString()),
+                FormatDecimalText(kline[4].GetString()),
+                FormatDecimalText(kline[5].GetString()));
+
+            result.Add((date, line));
+        }
+
+        // A short page is the last one.
+        if (page.Count < BinanceMaxCandlesPerRequest)
+        {
+            break;
+        }
+
+        startMs = page[^1][0].GetInt64() + MillisecondsPerDay;
+    }
+
+    return result;
+}
+
+// "BTCUSDT" -> "BTC-USD". Coinbase quotes the pair in USD.
+static string CoinbaseProduct(string symbol) =>
+    symbol.EndsWith("USDT", StringComparison.Ordinal)
+        ? $"{symbol[..^4]}-USD"
+        : throw new ArgumentException($"Unsupported symbol: {symbol}");
+
+// Coinbase returns the daily candles of a product as [time, low, high, open, close, volume] arrays, newest first,
+// with the time as Unix seconds at the start of the UTC day. At most 300 come back per request, so the range is
+// walked backwards in windows of 299 days: with the boundary candle the window still fits in one request.
+// Products that did not trade yet return an empty array for the older windows.
+static async Task<List<(DateOnly Date, string Line)>> FetchCoinbaseDailyCandlesAsync(
+    HttpClient http, string product, DateOnly from, DateOnly to)
+{
+    var result = new List<(DateOnly, string)>();
+    var windowEnd = to;
+    var isFirstRequest = true;
+
+    while (windowEnd >= from)
+    {
+        var windowStart = windowEnd.AddDays(-(CoinbaseMaxCandlesPerRequest - 2));
+        if (windowStart < from)
+        {
+            windowStart = from;
+        }
+
+        if (!isFirstRequest)
+        {
+            await Task.Delay(CoinbaseDelayMilliseconds);
+        }
+        isFirstRequest = false;
+
+        // The end is the day after the window, so the candle of its last day is included and the filter below drops it.
+        var url = $"{CoinbaseProductsUrl}/{Uri.EscapeDataString(product)}/candles?granularity={CoinbaseDailyGranularitySeconds}"
+            + $"&start={windowStart:yyyy-MM-dd}T00:00:00Z&end={windowEnd.AddDays(1):yyyy-MM-dd}T00:00:00Z";
+        using var response = await http.GetAsync(url);
+        response.EnsureSuccessStatusCode();
+
+        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        foreach (var candle in doc.RootElement.EnumerateArray())
+        {
+            var date = DateOnly.FromDateTime(DateTimeOffset.FromUnixTimeSeconds(candle[0].GetInt64()).UtcDateTime);
+            if (date < from || date > to)
+            {
+                continue;
+            }
+
+            var line = string.Join(';',
+                date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+                FormatDecimalText(candle[3].GetRawText()),
+                FormatDecimalText(candle[2].GetRawText()),
+                FormatDecimalText(candle[1].GetRawText()),
+                FormatDecimalText(candle[4].GetRawText()),
+                FormatDecimalText(candle[5].GetRawText()));
+
+            result.Add((date, line));
+        }
+
+        windowEnd = windowStart.AddDays(-1);
+    }
+
+    return result;
+}
+
+// Binance and Coinbase send prices as decimal text, such as "59923.10000000" or a JSON number. A decimal keeps its
+// trailing zeros, so the value is formatted with optional digits: "59923.1". The format never uses an exponent.
+static string FormatDecimalText(string? text) =>
+    decimal.Parse(text ?? throw new InvalidOperationException("A candle has no value."),
+        NumberStyles.Float, CultureInfo.InvariantCulture).ToString("0.############################", CultureInfo.InvariantCulture);
 
 static async Task<List<(DateOnly Date, string Line)>> FetchDailyCandlesAsync(
     HttpClient http, string ticker, DateOnly from, DateOnly to)

@@ -40,6 +40,17 @@ public class AppSettingsTests
     }
 
     [TestMethod]
+    public void Normalize_KeepsTheBinanceDailySourceAndTellsItApartFromTheLiveFeed()
+    {
+        var daily = AppSettings.Normalize(null, "Binance Daily", "Binance");
+
+        Assert.AreEqual("Binance Daily", daily.DailySource);
+        Assert.AreEqual("Binance", daily.RealtimeSource);
+        // The live feed's name is not a daily source, so it cannot be the daily one.
+        Assert.AreEqual(AppSettings.Defaults.DailySource, AppSettings.Normalize(null, "Binance", null).DailySource);
+    }
+
+    [TestMethod]
     public void Normalize_KeepsTheKnownActiveSources()
     {
         var settings = AppSettings.Normalize(null, "Yahoo Finance", "Kraken");
@@ -61,7 +72,7 @@ public class AppSettingsTests
     [TestMethod]
     public void DataSources_AreListedByKind()
     {
-        CollectionAssert.AreEqual(new[] { "Yahoo Finance" }, DataSources.Of(DataSourceKind.Daily).Select(s => s.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "Yahoo Finance", "Binance Daily", "Coinbase Daily" }, DataSources.Of(DataSourceKind.Daily).Select(s => s.Name).ToArray());
         CollectionAssert.AreEqual(new[] { "Binance", "Coinbase", "Kraken" }, DataSources.Of(DataSourceKind.Realtime).Select(s => s.Name).ToArray());
     }
 

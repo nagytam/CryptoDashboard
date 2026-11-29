@@ -13,50 +13,49 @@
 @inject IJSRuntime JS
 @inject SettingsStore UserSettings
 
-<PageTitle>Price history · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@T("Price history") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
-    <span class="eyebrow">Daily market data</span>
-    <h1 data-testid="@TestIds.PriceHistoryHeading">Price history</h1>
+    <span class="eyebrow">@T("Daily market data")</span>
+    <h1 data-testid="@TestIds.PriceHistoryHeading"><Icon Name="history" Class="page-icon" Size="28" />@T("Price history")</h1>
     <p class="page-lead">
-        Every daily candle of one coin, newest or oldest first. The export downloads the full history of the selected coin,
-        as CSV or as an Excel workbook, newest candle first.
+        @T("Every daily candle of one coin, newest or oldest first. The export downloads the full history of the selected coin, as CSV or as an Excel workbook, newest candle first.")
     </p>
 </header>
 
 @if (_coins.Count == 0)
 {
-    <div class="alert alert-warning">No price history has been embedded in this build.</div>
+    <div class="alert alert-warning">@T("No price history has been embedded in this build.")</div>
 }
 else
 {
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
             <div class="card stat is-accent">
-                <div class="stat-label">Last updated</div>
+                <div class="stat-label">@T("Last updated")</div>
                 <div class="stat-value" data-testid="@TestIds.PriceHistoryUpdated">@_lastUpdated</div>
-                <div class="stat-sub">When the prices were last downloaded</div>
+                <div class="stat-sub">@T("When the prices were last downloaded")</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat">
-                <div class="stat-label">Latest candle</div>
+                <div class="stat-label">@T("Latest candle")</div>
                 <div class="stat-value">@_latestCandle</div>
-                <div class="stat-sub">Most recent trading day of @_coin.CoinSymbol</div>
+                <div class="stat-sub">@F("Most recent trading day of {0}", _coin.CoinSymbol)</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat">
-                <div class="stat-label">Daily candles</div>
+                <div class="stat-label">@T("Daily candles")</div>
                 <div class="stat-value">@_rows.Count</div>
-                <div class="stat-sub">@_firstCandle to @_latestCandle</div>
+                <div class="stat-sub">@F("{0} to {1}", _firstCandle, _latestCandle)</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat">
-                <div class="stat-label">Source</div>
+                <div class="stat-label">@T("Source")</div>
                 <div class="stat-value fs-5"><DataSourceCredit Source="_source" /></div>
-                <div class="stat-sub">Daily prices in USD</div>
+                <div class="stat-sub">@T("Daily prices in USD")</div>
             </div>
         </div>
     </div>
@@ -64,7 +63,7 @@ else
     <div class="card control-panel mb-4">
         <div class="row g-3 align-items-end">
             <div class="col-md-6 col-lg-3">
-                <label class="form-label" for="history-coin">Coin</label>
+                <label class="form-label" for="history-coin">@T("Coin")</label>
                 <select id="history-coin" class="form-select" @bind="_symbol" @bind:after="Refresh">
                     @foreach (var coin in _coins)
                     {
@@ -73,7 +72,7 @@ else
                 </select>
             </div>
             <div class="col-md-6 col-lg-3">
-                <label class="form-label" for="history-source">Source</label>
+                <label class="form-label" for="history-source">@T("Source")</label>
                 <select id="history-source" class="form-select" @bind="_sourceName" @bind:after="Refresh">
                     @foreach (var source in _historySources)
                     {
@@ -82,16 +81,16 @@ else
                 </select>
             </div>
             <div class="col-md-6 col-lg-3">
-                <label class="form-label" for="history-order">Order</label>
+                <label class="form-label" for="history-order">@T("Order")</label>
                 <select id="history-order" class="form-select" @bind="_order" @bind:after="Refresh">
-                    <option value="@NewestFirst">Newest first</option>
-                    <option value="@OldestFirst">Oldest first</option>
+                    <option value="@NewestFirst">@T("Newest first")</option>
+                    <option value="@OldestFirst">@T("Oldest first")</option>
                 </select>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-                    <button type="button" class="btn btn-outline-primary" disabled="@(_rows.Count == 0)" @onclick="ExportCsvAsync">Export CSV</button>
-                    <button type="button" class="btn btn-primary" disabled="@(_rows.Count == 0)" @onclick="ExportExcelAsync">Export Excel</button>
+                    <button type="button" class="btn btn-outline-primary" disabled="@(_rows.Count == 0)" @onclick="ExportCsvAsync">@T("Export CSV")</button>
+                    <button type="button" class="btn btn-primary" disabled="@(_rows.Count == 0)" @onclick="ExportExcelAsync">@T("Export Excel")</button>
                 </div>
             </div>
         </div>
@@ -104,27 +103,28 @@ else
     @if (_source is null)
     {
         <div class="alert alert-info" role="status">
-            No daily price source is selected in Settings, so there are no daily candles to show.
+            @T("No daily price source is selected in Settings, so there are no daily candles to show.")
         </div>
     }
 
-    <h2 class="section-title">@_coin.Name daily prices</h2>
+    <h2 class="section-title">@F("{0} daily prices", _coin.Name)</h2>
     <p class="section-lead">
-        Green changes rose against the previous day, red changes fell. Showing @_gridRows.Count candles,
-        @(_order == OldestFirst ? "oldest" : "newest") first. The grid loads rows as you scroll.
+        @T("Green changes rose against the previous day, red changes fell.")
+        @F("Showing {0} candles, {1} first.", _gridRows.Count, _order == OldestFirst ? T("oldest") : T("newest"))
+        @T("The grid loads rows as you scroll.")
     </p>
     <div class="table-card">
-        <div class="history-grid" role="table" aria-label="Daily prices of @_coin.Name in USD"
+        <div class="history-grid" role="table" aria-label="@(F("Daily prices of {0} in USD", _coin.Name))"
              aria-rowcount="@(_gridRows.Count + 1)" data-testid="@TestIds.PriceHistoryTable">
             <div class="history-grid-row history-grid-head" role="row">
-                <span role="columnheader">Date</span>
-                <span role="columnheader" class="text-end">Open</span>
-                <span role="columnheader" class="text-end">High</span>
-                <span role="columnheader" class="text-end">Low</span>
-                <span role="columnheader" class="text-end">Close</span>
-                <span role="columnheader" class="text-end">Change</span>
-                <span role="columnheader" class="text-end">Volume (USDT)</span>
-                <span role="columnheader">Source</span>
+                <span role="columnheader">@T("Date")</span>
+                <span role="columnheader" class="text-end">@T("Open")</span>
+                <span role="columnheader" class="text-end">@T("High")</span>
+                <span role="columnheader" class="text-end">@T("Low")</span>
+                <span role="columnheader" class="text-end">@T("Close")</span>
+                <span role="columnheader" class="text-end">@T("Change")</span>
+                <span role="columnheader" class="text-end">@T("Volume (USDT)")</span>
+                <span role="columnheader">@T("Source")</span>
             </div>
             <Virtualize Items="_gridRows" Context="row" ItemSize="40">
                 <div class="history-grid-row" role="row">
@@ -156,9 +156,9 @@ else
     private CoinHistory _coin = null!;
     private IReadOnlyList<PriceHistoryRow> _rows = [];
     private List<PriceHistoryRow> _gridRows = [];
-    private string _lastUpdated = "unknown";
-    private string _latestCandle = "n/a";
-    private string _firstCandle = "n/a";
+    private string _lastUpdated = T("unknown");
+    private string _latestCandle = T("n/a");
+    private string _firstCandle = T("n/a");
     private string? _exportError;
 
     private IJSObjectReference? _download;
@@ -167,13 +167,13 @@ else
     {
         // Only the coins selected in Settings, as on the prices page, the market cap page and the simulator.
         var settings = await UserSettings.LoadAsync();
-        _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
+        _coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins);
         _historySources = DataSourceSelection.HistorySources(settings);
         _sourceName = _historySources.FirstOrDefault()?.Name ?? "";
         _symbol = _coins.FirstOrDefault()?.Symbol ?? "";
         _lastUpdated = PriceHistory.LastUpdatedUtc is { } updated
             ? updated.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) + " UTC"
-            : "unknown";
+            : T("unknown");
 
         Refresh();
     }
@@ -197,8 +197,8 @@ else
         // Only the embedded history has daily candles. The live feeds are listed, but they show no rows.
         _rows = PriceHistoryRows.From(coin, _source);
 
-        _latestCandle = _rows.Count == 0 ? "n/a" : PriceFormatting.Date(_rows[^1].Date);
-        _firstCandle = _rows.Count == 0 ? "n/a" : PriceFormatting.Date(_rows[0].Date);
+        _latestCandle = _rows.Count == 0 ? T("n/a") : PriceFormatting.Date(_rows[^1].Date);
+        _firstCandle = _rows.Count == 0 ? T("n/a") : PriceFormatting.Date(_rows[0].Date);
 
         _gridRows = _order == OldestFirst ? _rows.ToList() : _rows.Reverse().ToList();
     }
@@ -216,7 +216,7 @@ else
 
     private async Task ExportExcelAsync()
     {
-        var bytes = WorkbookWriter.Write($"{_coin.CoinSymbol} daily prices", NewestFirstRows());
+        var bytes = WorkbookWriter.Write(F("{0} daily prices", _coin.CoinSymbol), NewestFirstRows());
         await SaveAsync(
             PriceHistoryExport.FileName(_coin.CoinSymbol, "xlsx"),
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -233,7 +233,7 @@ else
         }
         catch (JSException ex)
         {
-            _exportError = $"The file could not be downloaded: {ex.Message}";
+            _exportError = F("The file could not be downloaded: {0}", ex.Message);
         }
     }
 

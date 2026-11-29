@@ -7,7 +7,8 @@ namespace CryptoDashboard.Infrastructure.Prices;
 
 /// <summary>
 /// The price history files embedded into this assembly at build time. The files are produced by the
-/// CryptoUpdater console app.
+/// CryptoUpdater console app: one set per daily source. Yahoo Finance files sit at the root of the
+/// embedded resources, the Binance files under the "binance/" prefix.
 /// </summary>
 public sealed class EmbeddedPriceHistory : IPriceHistory
 {
@@ -21,7 +22,15 @@ public sealed class EmbeddedPriceHistory : IPriceHistory
         ("DOGEUSDT", "Dogecoin"),
     ];
 
-    private readonly Lazy<IReadOnlyList<CoinHistory>> _coins;
+    /// <summary>The embedded resource prefix of each daily source's files.</summary>
+    private static readonly IReadOnlyDictionary<string, string> ResourcePrefixes = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        [PriceSources.YahooFinance.Name] = string.Empty,
+        [PriceSources.BinanceDaily.Name] = "binance/",
+        [PriceSources.CoinbaseDaily.Name] = "coinbase/",
+    };
+
+    private readonly IReadOnlyDictionary<string, Lazy<IReadOnlyList<CoinHistory>>> _coinsBySource;
     private readonly Lazy<DateTime?> _lastUpdated;
 
     public EmbeddedPriceHistory()
@@ -32,11 +41,17 @@ public sealed class EmbeddedPriceHistory : IPriceHistory
     /// <param name="resources">The assembly whose manifest resources hold the price files.</param>
     public EmbeddedPriceHistory(Assembly resources)
     {
-        _coins = new Lazy<IReadOnlyList<CoinHistory>>(() => LoadAll(resources));
+        _coinsBySource = ResourcePrefixes.ToDictionary(
+            entry => entry.Key,
+            entry => new Lazy<IReadOnlyList<CoinHistory>>(() => LoadAll(resources, entry.Value)),
+            StringComparer.Ordinal);
         _lastUpdated = new Lazy<DateTime?>(() => LoadLastUpdated(resources));
     }
 
-    public IReadOnlyList<CoinHistory> Coins => _coins.Value;
+    public IReadOnlyList<CoinHistory> Coins => CoinsFrom(PriceSources.YahooFinance.Name);
+
+    public IReadOnlyList<CoinHistory> CoinsFrom(string sourceName) =>
+        _coinsBySource.TryGetValue(sourceName, out var coins) ? coins.Value : [];
 
     public DateTime? LastUpdatedUtc => _lastUpdated.Value;
 
@@ -52,13 +67,13 @@ public sealed class EmbeddedPriceHistory : IPriceHistory
         return PriceHistoryCsv.ParseUpdatedUtc(reader.ReadLine());
     }
 
-    private static IReadOnlyList<CoinHistory> LoadAll(Assembly assembly)
+    private static IReadOnlyList<CoinHistory> LoadAll(Assembly assembly, string resourcePrefix)
     {
         var result = new List<CoinHistory>();
 
         foreach (var (symbol, name) in CoinDefinitions)
         {
-            using var stream = assembly.GetManifestResourceStream($"{symbol}.txt.gz");
+            using var stream = assembly.GetManifestResourceStream($"{resourcePrefix}{symbol}.txt.gz");
             if (stream is null)
             {
                 continue;

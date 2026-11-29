@@ -18,8 +18,11 @@
 
   <ItemGroup>
     <!-- Price history files written by CryptoUpdater, gzip-compressed at the highest level.
-         Embedded under their file name, e.g. "BTCUSDT.txt.gz". -->
+         Yahoo Finance files are embedded under their file name, e.g. "BTCUSDT.txt.gz";
+         Binance files under "binance/", e.g. "binance/BTCUSDT.txt.gz"; Coinbase files under "coinbase/". -->
     <EmbeddedResource Include="Data\*.txt.gz" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Data\binance\*.txt.gz" LogicalName="binance/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Data\coinbase\*.txt.gz" LogicalName="coinbase/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\updated.txt" LogicalName="updated.txt" />
   </ItemGroup>
 

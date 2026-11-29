@@ -181,6 +181,63 @@ public class LivePriceServiceTests
         service.Stop();
     }
 
+    [TestMethod]
+    public async Task History_KeepsTheTicksOldestFirst()
+    {
+        var feed = new FakeRealtimeFeed(Binance, Tick("BTCUSDT", 1m), Tick("ETHUSDT", 9m), Tick("BTCUSDT", 2m), Tick("BTCUSDT", 3m));
+        var service = new LivePriceService([feed]);
+        var changes = 0;
+        service.Changed += () => changes++;
+
+        service.Subscribe(["BTCUSDT", "ETHUSDT"], [Binance]);
+        await WaitUntilAsync(() => changes >= 4);
+
+        CollectionAssert.AreEqual(new[] { 1m, 2m, 3m }, service.History("BTCUSDT").Select(tick => tick.Price).ToArray());
+        CollectionAssert.AreEqual(new[] { 9m }, service.History("ETHUSDT").Select(tick => tick.Price).ToArray());
+        Assert.AreEqual(0, service.History("XRPUSDT").Count);
+
+        service.Stop();
+    }
+
+    [TestMethod]
+    public async Task History_KeepsOnlyTheNewestTicks()
+    {
+        var ticks = Enumerable.Range(1, LivePriceService.HistoryLength + 5).Select(i => Tick("BTCUSDT", i)).ToArray();
+        var feed = new FakeRealtimeFeed(Binance, ticks);
+        var service = new LivePriceService([feed]);
+        var changes = 0;
+        service.Changed += () => changes++;
+
+        service.Subscribe(["BTCUSDT"], [Binance]);
+        await WaitUntilAsync(() => changes >= ticks.Length);
+
+        var history = service.History("BTCUSDT");
+        Assert.AreEqual(LivePriceService.HistoryLength, history.Count);
+        Assert.AreEqual(6m, history[0].Price);
+        Assert.AreEqual((decimal)ticks.Length, history[^1].Price);
+
+        service.Stop();
+    }
+
+    [TestMethod]
+    public async Task History_StartsAgainAfterTheStreamWasStopped()
+    {
+        var feed = new FakeRealtimeFeed(Binance, Tick("BTCUSDT", 1m));
+        var service = new LivePriceService([feed]);
+        var changes = 0;
+        service.Changed += () => changes++;
+
+        service.Subscribe(["BTCUSDT"], [Binance]);
+        await WaitUntilAsync(() => service.History("BTCUSDT").Count == 1);
+        service.Stop();
+
+        service.Subscribe(["BTCUSDT"], [Binance]);
+        await WaitUntilAsync(() => service.History("BTCUSDT").Count == 1 && service.State == LiveFeedState.Live);
+
+        Assert.AreEqual(1, service.History("BTCUSDT").Count);
+        service.Stop();
+    }
+
     private static async Task WaitUntilAsync(Func<bool> condition)
     {
         for (var i = 0; i < 200 && !condition(); i++)

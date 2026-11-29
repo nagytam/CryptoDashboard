@@ -1,27 +1,29 @@
 @inherits LayoutComponentBase
 @using CryptoDashboard.Services
+@using CryptoDashboard.Components
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">@T("Skip to content")</a>
 
 <header class="site-header">
     <div class="site-header-inner">
         <a href="" class="brand">
             <span class="brand-mark" aria-hidden="true">CD</span>
             <span class="brand-name">CryptoDashboard</span>
-            <span class="brand-version" title="Application version">v@(AppInfo.Version)</span>
+            <span class="brand-version" title="@(T("Application version"))">v@(AppInfo.Version)</span>
         </a>
-        <nav class="site-nav" aria-label="Main">
-            <NavLink href="" Match="NavLinkMatch.All" class="site-nav-link">Prices</NavLink>
-            <NavLink href="live-prices" class="site-nav-link">Live prices</NavLink>
-            <NavLink href="history" class="site-nav-link">History</NavLink>
-            <NavLink href="market-cap" class="site-nav-link">Market cap</NavLink>
-            <NavLink href="money-supply" class="site-nav-link">Money supply</NavLink>
-            <NavLink href="simulator" class="site-nav-link">Simulator</NavLink>
-            <NavLink href="forecast" class="site-nav-link">Forecast</NavLink>
-            <NavLink href="ai-model" class="site-nav-link">AI model</NavLink>
-            <NavLink href="settings" class="site-nav-link">Settings</NavLink>
-            <NavLink href="disclaimer" class="site-nav-link">Disclaimer</NavLink>
+        <nav class="site-nav" aria-label="@(T("Main"))">
+            <NavLink href="" Match="NavLinkMatch.All" class="site-nav-link"><Icon Name="prices" Class="site-nav-icon" Size="16" />@T("Prices")</NavLink>
+            <NavLink href="live-prices" class="site-nav-link"><Icon Name="live" Class="site-nav-icon" Size="16" />@T("Live prices")</NavLink>
+            <NavLink href="history" class="site-nav-link"><Icon Name="history" Class="site-nav-icon" Size="16" />@T("History")</NavLink>
+            <NavLink href="market-cap" class="site-nav-link"><Icon Name="market" Class="site-nav-icon" Size="16" />@T("Market cap")</NavLink>
+            <NavLink href="money-supply" class="site-nav-link"><Icon Name="coins" Class="site-nav-icon" Size="16" />@T("Money supply")</NavLink>
+            <NavLink href="simulator" class="site-nav-link"><Icon Name="simulator" Class="site-nav-icon" Size="16" />@T("Simulator")</NavLink>
+            <NavLink href="forecast" class="site-nav-link"><Icon Name="forecast" Class="site-nav-icon" Size="16" />@T("Forecast")</NavLink>
+            <NavLink href="ai-model" class="site-nav-link"><Icon Name="ai" Class="site-nav-icon" Size="16" />@T("AI model")</NavLink>
+            <NavLink href="settings" class="site-nav-link"><Icon Name="settings" Class="site-nav-icon" Size="16" />@T("Settings")</NavLink>
+            <NavLink href="disclaimer" class="site-nav-link"><Icon Name="disclaimer" Class="site-nav-icon" Size="16" />@T("Disclaimer")</NavLink>
         </nav>
+        <LanguageSelector />
     </div>
 </header>
 
@@ -34,6 +36,6 @@
 <footer class="site-footer">
     <div class="site-footer-inner">
         <span>&copy; 2026 Tamas Nagy · MIT License</span>
-        <a href="disclaimer">Disclaimer and third-party licenses</a>
+        <a href="disclaimer">@T("Disclaimer and third-party licenses")</a>
     </div>
 </footer>
