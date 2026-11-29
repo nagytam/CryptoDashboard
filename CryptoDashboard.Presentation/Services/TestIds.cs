@@ -11,10 +11,15 @@ public static class TestIds
     public const string HomeHeading = "home-heading";
     public const string SimulatorHeading = "simulator-heading";
     public const string CoinHeading = "coin-heading";
-    public const string GeminiNanoHeading = "gemini-nano-heading";
+    public const string AiModelHeading = "ai-model-heading";
     public const string PriceHistoryHeading = "price-history-heading";
     public const string MarketCapHeading = "market-cap-heading";
     public const string SettingsHeading = "settings-heading";
+
+    // AI model page
+    public const string AiModelChecklistProgress = "ai-model-checklist-progress";
+    public const string AiModelFacts = "ai-model-facts";
+    public static string AiModelStep(string stepId) => $"ai-model-step-{stepId}";
 
     // Settings page
     public const string SettingsCoinsTab = "settings-coins-tab";

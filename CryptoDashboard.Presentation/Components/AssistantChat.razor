@@ -15,11 +15,11 @@ else if (_availability != "available")
             <div>
                 <h2 id="assistant-hint-heading" class="h5 mb-1">Price assistant unavailable</h2>
                 <p class="small text-muted mb-0">
-                    The assistant answers with Gemini Nano, which this browser does not provide right now
+                    The assistant answers with the AI model, which is not ready right now
                     (status: <code>@_availability</code>).
                 </p>
             </div>
-            <a class="btn btn-sm btn-outline-primary" href="gemini-nano">Why, and how to enable it</a>
+            <a class="btn btn-sm btn-outline-primary" href="ai-model">Why, and how to enable it</a>
         </div>
     </section>
 }
@@ -77,7 +77,7 @@ else
             // The HTTP transport is always reported as available, so a failure of the endpoint shows up here.
             var hint = ChatModel.RunsInBrowser
                 ? ""
-                : " Check that the GeminiNano endpoint is running and its settings are correct; the Gemini Nano page explains the configuration.";
+                : " Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration.";
             args.Response = $"The assistant could not answer: {exception.Message}{hint}";
         }
     }

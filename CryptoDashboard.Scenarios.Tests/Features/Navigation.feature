@@ -11,7 +11,7 @@ Feature: Navigation
       | Market cap  | Market capitalization |
       | Simulator   | Trade simulator    |
       | History     | Price history      |
-      | Gemini Nano | Gemini Nano status |
+      | AI model    | AI model           |
       | Settings    | Settings           |
       | Disclaimer  | Disclaimer         |
       | Prices      | Crypto prices      |
@@ -26,7 +26,7 @@ Feature: Navigation
       | simulator      | Trade simulator    |
       | history        | Price history      |
       | coin/BTCUSDT   | Bitcoin            |
-      | gemini-nano    | Gemini Nano status |
+      | ai-model       | AI model           |
       | settings       | Settings           |
       | disclaimer     | Disclaimer         |
 
