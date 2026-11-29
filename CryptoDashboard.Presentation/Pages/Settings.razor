@@ -239,7 +239,6 @@ else if (_tab == SettingsTab.DataSources)
 
     protected override async Task OnInitializedAsync()
     {
-        _available = PriceHistory.Coins.Where(c => c.Latest is not null).ToList();
         await LoadSettingsAsync();
         _loaded = true;
     }
@@ -308,6 +307,8 @@ else if (_tab == SettingsTab.DataSources)
     private void ApplySettings(AppSettings settings)
     {
         _settings = settings;
+        // The coins offered are those of the chosen daily source, so the list follows that choice.
+        _available = PriceHistory.CoinsFrom(settings.DailySource).Where(c => c.Latest is not null).ToList();
         _selected = settings.Coins.ToHashSet();
         _isDefault = _selected.SetEquals(AppSettings.Defaults.Coins);
         _sourcesAreDefault = settings.DailySource == AppSettings.Defaults.DailySource

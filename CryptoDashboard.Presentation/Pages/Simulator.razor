@@ -482,7 +482,7 @@ else
     protected override async Task OnInitializedAsync()
     {
         var settings = await UserSettings.LoadAsync();
-        _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
+        _coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins);
         if (_coins.Count > 0 && !_coins.Any(c => c.Symbol == _symbol))
         {
             _symbol = _coins[0].Symbol;
@@ -648,6 +648,15 @@ else
         return _range.Days is { } days ? end.AddDays(-days) : null;
     }
 
+    /// <summary>
+    /// The candles from the start of the history up to the chosen To date. The strategies are computed on all of
+    /// them, so their indicators are warmed up before the period starts; the simulator begins trading at the period's start.
+    /// </summary>
+    private IReadOnlyList<CoinPrice> HistoryThroughEnd(CoinHistory coin) =>
+        coin.Candles
+            .Where(c => _toDate is not { } end || c.Date <= end)
+            .ToList();
+
     /// <summary>The candles of the period, up to the chosen To date when there is one.</summary>
     private IReadOnlyList<CoinPrice> PeriodCandles(CoinHistory coin, DateOnly? from) =>
         coin.Candles
@@ -706,7 +715,7 @@ else
         try
         {
             var from = PeriodStart(latest);
-            var candles = PeriodCandles(coin, from);
+            var candles = HistoryThroughEnd(coin);
             var fee = _feePercent / 100m;
             _coinSymbol = coin.CoinSymbol;
             foreach (var kind in CompareOrder)
@@ -717,7 +726,7 @@ else
             }
 
             // The coin's closing price over the same period as the portfolio lines, drawn on the right-hand axis.
-            _priceSeries = candles
+            _priceSeries = PeriodCandles(coin, from)
                 .Select(c => new ChartPoint(c.Date.ToDateTime(TimeOnly.MinValue), (double)c.Close))
                 .ToList();
 
@@ -766,7 +775,7 @@ else
         try
         {
             var from = PeriodStart(latest);
-            var candles = PeriodCandles(coin, from);
+            var candles = HistoryThroughEnd(coin);
             var fee = _feePercent / 100m;
             void OnProgress(double p)
             {

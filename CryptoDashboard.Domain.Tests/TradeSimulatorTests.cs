@@ -62,6 +62,20 @@ public class TradeSimulatorTests
     }
 
     [TestMethod]
+    public void WarmedUpStrategy_KeepsItsPositionAcrossTheWindowStart()
+    {
+        // Decided on the whole history, the SMA strategy is already invested on the window's first day (close 20),
+        // so the only trade is that initial buy. A history cut to the window would leave the averages unready and sell on day 2.
+        var candles = Candles.Closes(10m, 10m, 10m, 20m, 30m, 40m);
+
+        var result = TradeSimulator.Run(candles, new DateOnly(2024, 1, 4), 1000m, 0m, new SmaCrossoverStrategy(2, 3));
+
+        var trade = Assert.ContainsSingle(result.Trades);
+        Assert.AreEqual(TradeSide.Buy, trade.Side);
+        Assert.AreEqual(2000m, result.FinalValue);
+    }
+
+    [TestMethod]
     public void FromDateAfterTheHistory_ReturnsNoTradesAndTheInitialInvestment()
     {
         var result = TradeSimulator.Run(Candles.Closes(100m), new DateOnly(2030, 1, 1), 1000m, 0m, new BuyAndHoldStrategy());
