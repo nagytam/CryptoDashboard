@@ -307,7 +307,7 @@ else
                             disabled="@(_fromDate is null && _toDate is null)"
                             @onclick="ClearCustomDates">@T("Clear dates")</button>
                 </div>
-                <SfChart @key="_runId"
+                <SfChart @key="(_runId, _signalsVersion)"
                          Height="420px"
                          Width="100%"
                          EnableAnimation="false"
@@ -489,6 +489,7 @@ else
     private string _strategyName = "";
     private string? _error;
     private int _runId;
+    private int _signalsVersion;
     private bool _linkReady;
 
     private bool _optimizing;
@@ -865,7 +866,13 @@ else
 
     private void SetPlotted(StrategyKind kind, bool plotted) => _plotted[kind] = plotted;
 
-    private void SetSignals(StrategyKind kind, bool shown) => _showSignals[kind] = shown;
+    // Changing a signal toggles series visibility. The chart is re-created for each change (see @key on SfChart), since
+    // Syncfusion's in-place update of a live chart can throw in its own script when the series change during rendering.
+    private void SetSignals(StrategyKind kind, bool shown)
+    {
+        _showSignals[kind] = shown;
+        _signalsVersion++;
+    }
 
     /// <summary>Runs every strategy of the comparison, and buy-and-hold, over the selected period.</summary>
     private void Run()
