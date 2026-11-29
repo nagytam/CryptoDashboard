@@ -11,7 +11,8 @@ public static class DataSourceSelection
 {
     /// <summary>The active daily source as a list: empty only if the settings name no known daily source.</summary>
     public static IReadOnlyList<PriceSource> HistorySources(AppSettings settings) =>
-        PriceSources.All.Where(source => string.Equals(source.Name, settings.DailySource, StringComparison.Ordinal)).ToList();
+        PriceSources.All.Where(source => PriceSources.HasDailyHistory(source)
+            && string.Equals(source.Name, settings.DailySource, StringComparison.Ordinal)).ToList();
 
     /// <summary>The active realtime source as a list: empty only if the settings name no known realtime source.</summary>
     public static IReadOnlyList<RealtimeSource> LiveSources(AppSettings settings) =>

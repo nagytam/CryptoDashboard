@@ -67,6 +67,8 @@ else
     {
         var last = _forecast.Points[^1];
         var changeFromLast = PercentChange(last.Expected, _forecast.LastClose);
+        var lowerChange = PercentChange(last.LowerBound, _forecast.LastClose);
+        var upperChange = PercentChange(last.UpperBound, _forecast.LastClose);
 
         <div class="row g-3 mb-4">
             <div class="col-6 col-lg-4">
@@ -87,7 +89,11 @@ else
                 <div class="card stat">
                     <div class="stat-label">95% range on @PriceFormatting.Date(last.Date)</div>
                     <div class="stat-value">$@PriceFormatting.Price(last.LowerBound) to $@PriceFormatting.Price(last.UpperBound)</div>
-                    <div class="stat-sub">The model's band of likely closes, not a guarantee</div>
+                    <div class="stat-sub">
+                        <span class="@PriceStyle.ChangeClass(lowerChange)">@PriceFormatting.Percent(lowerChange)</span> to
+                        <span class="@PriceStyle.ChangeClass(upperChange)">@PriceFormatting.Percent(upperChange)</span>
+                        versus the latest close. The model's band of likely closes, not a guarantee
+                    </div>
                 </div>
             </div>
         </div>

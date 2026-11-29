@@ -18,7 +18,9 @@ public static class DataSources
 {
     public static readonly IReadOnlyList<DataSource> All =
     [
-        .. PriceSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Daily)),
+        .. PriceSources.All
+            .Where(PriceSources.HasDailyHistory)
+            .Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Daily)),
         .. RealtimeSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Realtime)),
     ];
 
