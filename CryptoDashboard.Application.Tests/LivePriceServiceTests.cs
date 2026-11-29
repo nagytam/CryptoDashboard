@@ -6,9 +6,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace CryptoDashboard.Application.Tests;
 
 /// <summary>A feed that sends the given ticks, then stays open until it is cancelled.</summary>
-internal sealed class FakeRealtimeFeed(params LiveTick[] ticks) : IRealtimePriceFeed
+internal sealed class FakeRealtimeFeed(string sourceName, params LiveTick[] ticks) : IRealtimePriceFeed
 {
     public List<IReadOnlyList<string>> Requests { get; } = [];
+
+    public string SourceName { get; } = sourceName;
 
     public async IAsyncEnumerable<LiveTick> StreamAsync(
         IReadOnlyList<string> symbols,
@@ -16,7 +18,7 @@ internal sealed class FakeRealtimeFeed(params LiveTick[] ticks) : IRealtimePrice
     {
         Requests.Add(symbols);
 
-        foreach (var tick in ticks.Where(tick => symbols.Contains(tick.Symbol)))
+        foreach (var tick in ticks.Where(tick => symbols.Contains(tick.Symbol) && tick.Source == SourceName))
         {
             yield return tick;
         }
@@ -25,21 +27,41 @@ internal sealed class FakeRealtimeFeed(params LiveTick[] ticks) : IRealtimePrice
     }
 }
 
+/// <summary>A feed whose connection fails at once.</summary>
+internal sealed class FailingRealtimeFeed(string sourceName) : IRealtimePriceFeed
+{
+    public string SourceName { get; } = sourceName;
+
+    public async IAsyncEnumerable<LiveTick> StreamAsync(
+        IReadOnlyList<string> symbols,
+        [EnumeratorCancellation] CancellationToken cancellationToken)
+    {
+        await Task.Yield();
+        throw new InvalidOperationException("The connection failed.");
+#pragma warning disable CS0162
+        yield break;
+#pragma warning restore CS0162
+    }
+}
+
 [TestClass]
 public class LivePriceServiceTests
 {
-    private static LiveTick Tick(string symbol, decimal price) =>
-        new(symbol, price, 0m, price, price, 1m, price, DateTime.UtcNow);
+    private const string Binance = "Binance";
+    private const string Kraken = "Kraken";
+
+    private static LiveTick Tick(string symbol, decimal price, string source = Binance) =>
+        new(symbol, price, 0m, price, price, 1m, price, DateTime.UtcNow, source);
 
     [TestMethod]
     public async Task Subscribe_KeepsTheLatestTickPerSymbol()
     {
-        var feed = new FakeRealtimeFeed(Tick("BTCUSDT", 1m), Tick("ETHUSDT", 2m), Tick("BTCUSDT", 3m));
-        var service = new LivePriceService(feed);
+        var feed = new FakeRealtimeFeed(Binance, Tick("BTCUSDT", 1m), Tick("ETHUSDT", 2m), Tick("BTCUSDT", 3m));
+        var service = new LivePriceService([feed]);
         var changes = 0;
         service.Changed += () => changes++;
 
-        service.Subscribe(["BTCUSDT", "ETHUSDT"]);
+        service.Subscribe(["BTCUSDT", "ETHUSDT"], [Binance]);
         await WaitUntilAsync(() => changes >= 3);
 
         Assert.AreEqual(3m, service.Latest["BTCUSDT"].Price);
@@ -52,11 +74,11 @@ public class LivePriceServiceTests
     [TestMethod]
     public async Task Subscribe_WithTheSameSymbols_DoesNotRestartTheStream()
     {
-        var feed = new FakeRealtimeFeed();
-        var service = new LivePriceService(feed);
+        var feed = new FakeRealtimeFeed(Binance);
+        var service = new LivePriceService([feed]);
 
-        service.Subscribe(["ETHUSDT", "BTCUSDT"]);
-        service.Subscribe(["BTCUSDT", "ETHUSDT"]);
+        service.Subscribe(["ETHUSDT", "BTCUSDT"], [Binance]);
+        service.Subscribe(["BTCUSDT", "ETHUSDT"], [Binance]);
         await WaitUntilAsync(() => feed.Requests.Count >= 1);
         await Task.Delay(50);
 
@@ -68,12 +90,12 @@ public class LivePriceServiceTests
     [TestMethod]
     public async Task Stop_ReturnsToStoppedAndKeepsTheLastTicks()
     {
-        var feed = new FakeRealtimeFeed(Tick("BTCUSDT", 5m));
-        var service = new LivePriceService(feed);
+        var feed = new FakeRealtimeFeed(Binance, Tick("BTCUSDT", 5m));
+        var service = new LivePriceService([feed]);
         var changes = 0;
         service.Changed += () => changes++;
 
-        service.Subscribe(["BTCUSDT"]);
+        service.Subscribe(["BTCUSDT"], [Binance]);
         await WaitUntilAsync(() => service.State == LiveFeedState.Live);
 
         service.Stop();
@@ -85,16 +107,76 @@ public class LivePriceServiceTests
     [TestMethod]
     public async Task Subscribe_DropsTicksOfSymbolsNoLongerSubscribed()
     {
-        var feed = new FakeRealtimeFeed(Tick("BTCUSDT", 1m), Tick("XRPUSDT", 2m));
-        var service = new LivePriceService(feed);
+        var feed = new FakeRealtimeFeed(Binance, Tick("BTCUSDT", 1m), Tick("XRPUSDT", 2m));
+        var service = new LivePriceService([feed]);
 
-        service.Subscribe(["BTCUSDT", "XRPUSDT"]);
+        service.Subscribe(["BTCUSDT", "XRPUSDT"], [Binance]);
         await WaitUntilAsync(() => service.Latest.Count == 2);
 
-        service.Subscribe(["BTCUSDT"]);
+        service.Subscribe(["BTCUSDT"], [Binance]);
 
         Assert.IsFalse(service.Latest.ContainsKey("XRPUSDT"));
         Assert.IsTrue(service.Latest.ContainsKey("BTCUSDT"));
+
+        service.Stop();
+    }
+
+    [TestMethod]
+    public async Task Subscribe_FetchesFromEverySelectedSource()
+    {
+        var binance = new FakeRealtimeFeed(Binance, Tick("BTCUSDT", 1m), Tick("BTCUSDT", 2m, Binance));
+        var kraken = new FakeRealtimeFeed(Kraken, Tick("BTCUSDT", 3m, Kraken));
+        var service = new LivePriceService([binance, kraken]);
+        var changes = 0;
+        service.Changed += () => changes++;
+
+        service.Subscribe(["BTCUSDT"], [Binance, Kraken]);
+        await WaitUntilAsync(() => service.SourceStates.Values.All(state => state == LiveFeedState.Live));
+
+        Assert.AreEqual(1, binance.Requests.Count);
+        Assert.AreEqual(1, kraken.Requests.Count);
+        Assert.AreEqual(LiveFeedState.Live, service.State);
+        Assert.AreEqual(Kraken, service.Latest["BTCUSDT"].Source);
+
+        service.Stop();
+    }
+
+    [TestMethod]
+    public async Task Subscribe_DoesNotFetchFromUnselectedSources()
+    {
+        var binance = new FakeRealtimeFeed(Binance);
+        var kraken = new FakeRealtimeFeed(Kraken);
+        var service = new LivePriceService([binance, kraken]);
+
+        service.Subscribe(["BTCUSDT"], [Kraken]);
+        await WaitUntilAsync(() => kraken.Requests.Count >= 1);
+
+        Assert.AreEqual(0, binance.Requests.Count);
+        Assert.IsFalse(service.SourceStates.ContainsKey(Binance));
+
+        service.Stop();
+    }
+
+    [TestMethod]
+    public void Subscribe_RejectsASourceWithoutAFeed()
+    {
+        var service = new LivePriceService([new FakeRealtimeFeed(Binance)]);
+
+        Assert.ThrowsExactly<ArgumentException>(() => service.Subscribe(["BTCUSDT"], ["Unknown"]));
+        Assert.AreEqual(LiveFeedState.Stopped, service.State);
+    }
+
+    [TestMethod]
+    public async Task Subscribe_WhenOneSourceFails_KeepsTheOthersLive()
+    {
+        var failing = new FailingRealtimeFeed(Kraken);
+        var binance = new FakeRealtimeFeed(Binance, Tick("BTCUSDT", 1m));
+        var service = new LivePriceService([failing, binance]);
+
+        service.Subscribe(["BTCUSDT"], [Kraken, Binance]);
+        await WaitUntilAsync(() => service.SourceStates[Kraken] == LiveFeedState.Failed && service.State == LiveFeedState.Live);
+
+        Assert.AreEqual(LiveFeedState.Live, service.SourceStates[Binance]);
 
         service.Stop();
     }

@@ -38,7 +38,8 @@ public static class BinanceTickerParser
                 Low24h: Decimal(root, "l"),
                 Volume24h: Decimal(root, "v"),
                 QuoteVolume24h: Decimal(root, "q"),
-                EventTimeUtc: DateTimeOffset.FromUnixTimeMilliseconds(root.GetProperty("E").GetInt64()).UtcDateTime);
+                EventTimeUtc: DateTimeOffset.FromUnixTimeMilliseconds(root.GetProperty("E").GetInt64()).UtcDateTime,
+                Source: RealtimeSources.Binance.Name);
         }
         catch (Exception exception) when (exception is JsonException or FormatException or KeyNotFoundException
                                               or InvalidOperationException)

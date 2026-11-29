@@ -23,6 +23,8 @@ public static class TestIds
 
     // Settings page
     public const string SettingsCoinsTab = "settings-coins-tab";
+    public const string SettingsDataSourcesTab = "settings-data-sources-tab";
+    public const string SettingsDataSourceList = "settings-data-source-list";
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
     public const string SettingsStatus = "settings-status";

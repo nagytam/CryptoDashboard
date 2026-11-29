@@ -22,7 +22,8 @@ public sealed class SettingsStore(IJSRuntime js)
                 return AppSettings.Defaults;
             }
 
-            return AppSettings.Normalize(JsonSerializer.Deserialize<StoredSettings>(json)?.Coins);
+            var stored = JsonSerializer.Deserialize<StoredSettings>(json);
+            return AppSettings.Normalize(stored?.Coins, stored?.DataSources);
         }
         catch (JsonException)
         {
@@ -38,7 +39,7 @@ public sealed class SettingsStore(IJSRuntime js)
     /// <summary>Stores the settings in this browser. Returns false when the browser refuses to store them.</summary>
     public async Task<bool> SaveAsync(AppSettings settings)
     {
-        var json = JsonSerializer.Serialize(new StoredSettings(settings.Coins));
+        var json = JsonSerializer.Serialize(new StoredSettings(settings.Coins, settings.DataSources));
         try
         {
             await js.InvokeVoidAsync("localStorage.setItem", StorageKey, json);
@@ -50,6 +51,9 @@ public sealed class SettingsStore(IJSRuntime js)
         }
     }
 
-    /// <summary>The shape of the stored JSON. Its own type, so the stored format can be read even if the record changes.</summary>
-    private sealed record StoredSettings(IReadOnlyList<string>? Coins);
+    /// <summary>
+    /// The shape of the stored JSON. Its own type, so the stored format can be read even if the record changes.
+    /// Settings saved before data sources existed have no <c>DataSources</c> and load with the default source.
+    /// </summary>
+    private sealed record StoredSettings(IReadOnlyList<string>? Coins, IReadOnlyList<string>? DataSources);
 }

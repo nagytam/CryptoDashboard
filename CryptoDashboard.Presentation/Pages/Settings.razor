@@ -22,6 +22,13 @@
                 data-testid="@TestIds.SettingsCoinsTab"
                 @onclick="() => _tab = SettingsTab.Coins">Coins</button>
     </li>
+    <li class="nav-item" role="presentation">
+        <button type="button" role="tab" id="tab-data-sources" aria-controls="panel-data-sources"
+                class="nav-link @(_tab == SettingsTab.DataSources ? "active" : "")"
+                aria-selected="@(_tab == SettingsTab.DataSources ? "true" : "false")"
+                data-testid="@TestIds.SettingsDataSourcesTab"
+                @onclick="() => _tab = SettingsTab.DataSources">Data sources</button>
+    </li>
 </ul>
 
 @if (!_loaded)
@@ -79,17 +86,62 @@ else if (_tab == SettingsTab.Coins)
         </div>
     </section>
 }
+else if (_tab == SettingsTab.DataSources)
+{
+    <section id="panel-data-sources" role="tabpanel" aria-labelledby="tab-data-sources" class="card">
+        <div class="card-body">
+            <h2 class="h5">Realtime data sources</h2>
+            <p class="text-muted">
+                The live prices are streamed from every source you select here, at the same time. A coin that a
+                source does not list is simply not sent by that source. At least one source stays selected.
+                The default selection is Binance.
+            </p>
+
+            <fieldset>
+                <legend class="visually-hidden">Realtime data sources</legend>
+                <div class="row" data-testid="@TestIds.SettingsDataSourceList">
+                    @foreach (var source in RealtimeSources.All)
+                    {
+                        var isSelected = _selectedSources.Contains(source.Name);
+                        var isLastSelected = isSelected && _selectedSources.Count == 1;
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="source-@source.Name"
+                                       checked="@isSelected" disabled="@isLastSelected"
+                                       @onchange="e => ToggleSourceAsync(source.Name, (bool)(e.Value ?? false))" />
+                                <label class="form-check-label" for="source-@source.Name">
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+                <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
+            </div>
+
+            @if (_error is not null)
+            {
+                <div class="alert alert-danger mt-3" role="alert">@_error</div>
+            }
+        </div>
+    </section>
+}
 
 @code {
     private enum SettingsTab
     {
         Coins,
+        DataSources,
     }
 
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;
     private IReadOnlyList<CoinHistory> _available = [];
     private HashSet<string> _selected = [];
+    private HashSet<string> _selectedSources = [];
     private bool _isDefault;
     private string _status = "";
     private string? _error;
@@ -104,8 +156,7 @@ else if (_tab == SettingsTab.Coins)
     private async Task LoadSettingsAsync()
     {
         var settings = await UserSettings.LoadAsync();
-        _selected = settings.Coins.ToHashSet();
-        _isDefault = _selected.SetEquals(AppSettings.Defaults.Coins);
+        ApplySettings(settings);
     }
 
     private async Task ToggleCoinAsync(string symbol, bool isSelected)
@@ -113,10 +164,18 @@ else if (_tab == SettingsTab.Coins)
         var symbols = isSelected
             ? _selected.Append(symbol)
             : _selected.Where(s => s != symbol);
-        await SaveAsync(AppSettings.Normalize(symbols));
+        await SaveAsync(AppSettings.Normalize(symbols, _selectedSources));
     }
 
-    private async Task ResetCoinsAsync() => await SaveAsync(AppSettings.Defaults);
+    private async Task ToggleSourceAsync(string name, bool isSelected)
+    {
+        var sources = isSelected
+            ? _selectedSources.Append(name)
+            : _selectedSources.Where(s => s != name);
+        await SaveAsync(AppSettings.Normalize(_selected, sources));
+    }
+
+    private async Task ResetCoinsAsync() => await SaveAsync(AppSettings.Normalize(AppSettings.Defaults.Coins, _selectedSources));
 
     private async Task SaveAsync(AppSettings settings)
     {
@@ -128,8 +187,14 @@ else if (_tab == SettingsTab.Coins)
             return;
         }
 
-        _selected = settings.Coins.ToHashSet();
-        _isDefault = _selected.SetEquals(AppSettings.Defaults.Coins);
+        ApplySettings(settings);
         _status = "Saved in this browser.";
+    }
+
+    private void ApplySettings(AppSettings settings)
+    {
+        _selected = settings.Coins.ToHashSet();
+        _selectedSources = settings.DataSources.ToHashSet(StringComparer.Ordinal);
+        _isDefault = _selected.SetEquals(AppSettings.Defaults.Coins);
     }
 }

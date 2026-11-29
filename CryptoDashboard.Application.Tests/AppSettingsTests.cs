@@ -33,6 +33,27 @@ public class AppSettingsTests
     }
 
     [TestMethod]
+    public void Defaults_UseBinanceAsTheOnlyDataSource()
+    {
+        CollectionAssert.AreEqual(new[] { "Binance" }, AppSettings.Defaults.DataSources.ToArray());
+    }
+
+    [TestMethod]
+    public void Normalize_KeepsTheKnownDataSourcesWithoutDuplicates()
+    {
+        var settings = AppSettings.Normalize(null, ["Kraken", "Coinbase", "Kraken", "Nope", ""]);
+
+        CollectionAssert.AreEqual(new[] { "Kraken", "Coinbase" }, settings.DataSources.ToArray());
+    }
+
+    [TestMethod]
+    public void Normalize_FallsBackToBinanceWhenNoKnownDataSourceIsSelected()
+    {
+        Assert.AreEqual(AppSettings.Defaults.DataSources, AppSettings.Normalize(null, []).DataSources);
+        Assert.AreEqual(AppSettings.Defaults.DataSources, AppSettings.Normalize(null, ["Nope"]).DataSources);
+    }
+
+    [TestMethod]
     public void Selected_ShowsOnlyTheChosenCoinsThatHaveCandles()
     {
         var coins = new[]
