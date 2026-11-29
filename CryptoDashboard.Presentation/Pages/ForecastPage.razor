@@ -196,7 +196,7 @@ else
     {
         // Only the coins selected in Settings, as on the prices page, the market cap page and the simulator.
         var settings = await UserSettings.LoadAsync();
-        _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins).ToList();
+        _coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins).ToList();
         if (_coins.Count == 0)
         {
             return;

@@ -189,7 +189,7 @@ else
     protected override async Task OnInitializedAsync()
     {
         var settings = await UserSettings.LoadAsync();
-        _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
+        _coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins);
         _historySource = DataSourceSelection.HistorySources(settings).FirstOrDefault();
 
         var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();

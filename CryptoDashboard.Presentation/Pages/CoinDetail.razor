@@ -184,6 +184,7 @@ else
     private RangeOption _selectedRange = Ranges[3];
     private List<HistoryRow> _windowRows = [];
     private PriceSource? _historySource;
+    private string _dailySource = "";
     private List<ChartCandle> _chartData = [];
     private decimal? _rangeChange;
     private CoinPrice? _rangeHigh;
@@ -197,11 +198,12 @@ else
     {
         var settings = await UserSettings.LoadAsync();
         _historySource = DataSourceSelection.HistorySources(settings).FirstOrDefault();
+        _dailySource = settings.DailySource;
     }
 
     protected override void OnParametersSet()
     {
-        _coin = PriceHistory.Coins.FirstOrDefault(c =>
+        _coin = PriceHistory.CoinsFrom(_dailySource).FirstOrDefault(c =>
             string.Equals(c.Symbol, Symbol, StringComparison.OrdinalIgnoreCase) && c.Latest is not null);
         _latest = _coin?.Latest;
         _pageTitle = _coin is null ? T("Price history") : F("{0} price history", _coin.Name);
