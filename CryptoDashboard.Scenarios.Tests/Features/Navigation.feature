@@ -12,6 +12,7 @@ Feature: Navigation
       | Simulator   | Trade simulator    |
       | History     | Price history      |
       | Gemini Nano | Gemini Nano status |
+      | Settings    | Settings           |
       | Disclaimer  | Disclaimer         |
       | Prices      | Crypto prices      |
 
@@ -26,6 +27,7 @@ Feature: Navigation
       | history        | Price history      |
       | coin/BTCUSDT   | Bitcoin            |
       | gemini-nano    | Gemini Nano status |
+      | settings       | Settings           |
       | disclaimer     | Disclaimer         |
 
   Scenario: An unknown address explains that the page was not found

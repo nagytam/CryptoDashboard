@@ -8,6 +8,7 @@
 @using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Domain.Simulation
 @inject IPriceHistory PriceHistory
+@inject SettingsStore UserSettings
 @inject NavigationManager Navigation
 
 <PageTitle>Trade simulator · CryptoDashboard v@(AppInfo.Version)</PageTitle>
@@ -445,9 +446,10 @@ else
     private List<OptimizationRow>? _optimizationRows;
     private int _optimizedCount;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
-        _coins = DisplayedCoins.Default(PriceHistory.Coins);
+        var settings = await UserSettings.LoadAsync();
+        _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
         if (_coins.Count > 0 && !_coins.Any(c => c.Symbol == _symbol))
         {
             _symbol = _coins[0].Symbol;

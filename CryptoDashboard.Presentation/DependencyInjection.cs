@@ -1,3 +1,4 @@
+using CryptoDashboard.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Syncfusion.Blazor;
 
@@ -9,6 +10,7 @@ public static class DependencyInjection
     public static IServiceCollection AddPresentation(this IServiceCollection services)
     {
         services.AddSyncfusionBlazor();
+        services.AddScoped<SettingsStore>();
         return services;
     }
 }

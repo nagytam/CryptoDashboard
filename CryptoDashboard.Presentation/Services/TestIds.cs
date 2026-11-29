@@ -14,6 +14,13 @@ public static class TestIds
     public const string GeminiNanoHeading = "gemini-nano-heading";
     public const string PriceHistoryHeading = "price-history-heading";
     public const string MarketCapHeading = "market-cap-heading";
+    public const string SettingsHeading = "settings-heading";
+
+    // Settings page
+    public const string SettingsCoinsTab = "settings-coins-tab";
+    public const string SettingsCoinList = "settings-coin-list";
+    public const string SettingsResetCoins = "settings-reset-coins";
+    public const string SettingsStatus = "settings-status";
 
     // Market capitalization page
     public const string MarketCapTotal = "market-cap-total";

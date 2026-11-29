@@ -1,0 +1,135 @@
+@page "/settings"
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Application.Settings
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+@inject IPriceHistory PriceHistory
+@inject SettingsStore UserSettings
+
+<PageTitle>Settings · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">Preferences</span>
+    <h1 data-testid="@TestIds.SettingsHeading">Settings</h1>
+    <p class="page-lead">Settings are saved in this browser only. Each category has its own tab.</p>
+</header>
+
+<ul class="nav nav-tabs mb-4" role="tablist" aria-label="Setting categories">
+    <li class="nav-item" role="presentation">
+        <button type="button" role="tab" id="tab-coins" aria-controls="panel-coins"
+                class="nav-link @(_tab == SettingsTab.Coins ? "active" : "")"
+                aria-selected="@(_tab == SettingsTab.Coins ? "true" : "false")"
+                data-testid="@TestIds.SettingsCoinsTab"
+                @onclick="() => _tab = SettingsTab.Coins">Coins</button>
+    </li>
+</ul>
+
+@if (!_loaded)
+{
+    <p class="text-muted">Loading settings…</p>
+}
+else if (_tab == SettingsTab.Coins)
+{
+    <section id="panel-coins" role="tabpanel" aria-labelledby="tab-coins" class="card">
+        <div class="card-body">
+            <h2 class="h5">Coins shown</h2>
+            <p class="text-muted">
+                The prices page and the trade simulator list the coins you select here.
+                At least one coin stays selected. The default selection is BTC, ETH and SOL.
+            </p>
+
+            @if (_available.Count == 0)
+            {
+                <div class="alert alert-warning">No price history has been embedded in this build, so there are no coins to choose from.</div>
+            }
+            else
+            {
+                <fieldset>
+                    <legend class="visually-hidden">Coins shown</legend>
+                    <div class="row" data-testid="@TestIds.SettingsCoinList">
+                        @foreach (var coin in _available)
+                        {
+                            var isSelected = _selected.Contains(coin.Symbol);
+                            var isLastSelected = isSelected && _selected.Count == 1;
+                            <div class="col-12 col-sm-6 col-lg-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="coin-@coin.Symbol"
+                                           checked="@isSelected" disabled="@isLastSelected"
+                                           @onchange="e => ToggleCoinAsync(coin.Symbol, (bool)(e.Value ?? false))" />
+                                    <label class="form-check-label" for="coin-@coin.Symbol">
+                                        @coin.Name <span class="text-muted">@coin.CoinSymbol</span>
+                                    </label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+
+                <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+                    <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetCoins"
+                            disabled="@_isDefault" @onclick="ResetCoinsAsync">Reset to defaults</button>
+                    <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
+                </div>
+            }
+
+            @if (_error is not null)
+            {
+                <div class="alert alert-danger mt-3" role="alert">@_error</div>
+            }
+        </div>
+    </section>
+}
+
+@code {
+    private enum SettingsTab
+    {
+        Coins,
+    }
+
+    private SettingsTab _tab = SettingsTab.Coins;
+    private bool _loaded;
+    private IReadOnlyList<CoinHistory> _available = [];
+    private HashSet<string> _selected = [];
+    private bool _isDefault;
+    private string _status = "";
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _available = PriceHistory.Coins.Where(c => c.Latest is not null).ToList();
+        await LoadSettingsAsync();
+        _loaded = true;
+    }
+
+    private async Task LoadSettingsAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        _selected = settings.Coins.ToHashSet();
+        _isDefault = _selected.SetEquals(AppSettings.Defaults.Coins);
+    }
+
+    private async Task ToggleCoinAsync(string symbol, bool isSelected)
+    {
+        var symbols = isSelected
+            ? _selected.Append(symbol)
+            : _selected.Where(s => s != symbol);
+        await SaveAsync(AppSettings.Normalize(symbols));
+    }
+
+    private async Task ResetCoinsAsync() => await SaveAsync(AppSettings.Defaults);
+
+    private async Task SaveAsync(AppSettings settings)
+    {
+        _error = null;
+        if (!await UserSettings.SaveAsync(settings))
+        {
+            _error = "The browser would not store the setting, so it was not saved.";
+            _status = "";
+            return;
+        }
+
+        _selected = settings.Coins.ToHashSet();
+        _isDefault = _selected.SetEquals(AppSettings.Defaults.Coins);
+        _status = "Saved in this browser.";
+    }
+}
