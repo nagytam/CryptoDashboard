@@ -1,4 +1,5 @@
 using CryptoDashboard.Application.Assistant;
+using CryptoDashboard.Application.Prices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -17,6 +18,7 @@ public static class DependencyInjection
         services.AddSingleton<IAiTool, GetPriceChangeTool>();
         services.AddSingleton<IAiTool, GetPriceRangeTool>();
         services.AddSingleton<AssistantService>();
+        services.AddSingleton<LivePriceService>();
 
         return services;
     }
