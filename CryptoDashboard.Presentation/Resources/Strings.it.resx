@@ -1078,4 +1078,16 @@
   <data name="Low {0}" xml:space="preserve">
     <value>Minimo {0}</value>
   </data>
+  <data name="Drag or scroll to zoom and pan on both the time and the price axis. Reset returns to the full window." xml:space="preserve">
+    <value>Trascina o scorri per zoomare e spostarti sull'asse del tempo e su quello del prezzo. Ripristina torna alla finestra completa.</value>
+  </data>
+  <data name="Reset zoom" xml:space="preserve">
+    <value>Ripristina zoom</value>
+  </data>
+  <data name="Time, UTC" xml:space="preserve">
+    <value>Ora, UTC</value>
+  </data>
+  <data name="Price (USDT)" xml:space="preserve">
+    <value>Prezzo (USDT)</value>
+  </data>
 </root>
