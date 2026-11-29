@@ -1,0 +1,48 @@
+name: Deploy to Azure Static Web Apps
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "azure-static-web-app"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # Same Syncfusion license handling as the GitHub Pages deployment: the key comes from a
+      # repository secret and is written only into the published appsettings.json.
+      - name: Write Syncfusion license key
+        env:
+          SYNCFUSION_LICENSE_KEY: ${{ secrets.SYNCFUSION_LICENSE_KEY }}
+        run: |
+          jq --arg key "$SYNCFUSION_LICENSE_KEY" '.Syncfusion.LicenseKey = $key' \
+            CryptoDashboard/wwwroot/appsettings.json > appsettings.tmp
+          mv appsettings.tmp CryptoDashboard/wwwroot/appsettings.json
+
+      - name: Publish CryptoDashboard
+        run: dotnet publish CryptoDashboard/CryptoDashboard.csproj -c Release -o dist --nologo
+
+      # Azure Static Web Apps serves the site from the root, so the base href stays "/".
+      # The SPA fallback for page refreshes is configured in staticwebapp.config.json.
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: dist/wwwroot
+          skip_app_build: true
+          skip_api_build: true
