@@ -1,0 +1,165 @@
+@page "/national-debt"
+@using CryptoDashboard.Components
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Services
+@inject INationalDebtHistory DebtHistory
+@inject IPriceHistory PriceHistory
+
+<PageTitle>@T("National debt") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Public finance")</span>
+    <h1 data-testid="@TestIds.NationalDebtHeading"><Icon Name="debt" Class="page-icon" Size="28" />@T("National debt")</h1>
+    <p class="page-lead">
+        @T("The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds.")
+    </p>
+</header>
+
+@if (_latest is null)
+{
+    <div class="alert alert-warning">@T("No national debt figures are available in the application.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-4">
+            <div class="card stat is-accent">
+                <div class="stat-label">@T("Total public debt")</div>
+                <div class="stat-value" data-testid="@TestIds.NationalDebtTotal">$@PriceFormatting.Compact(_latest.Value * 1_000_000m)</div>
+                <div class="stat-sub">@F("Quarter starting {0}", PriceFormatting.Date(_latest.Date))</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-4">
+            <div class="card stat">
+                <div class="stat-label">@T("Change over the last year")</div>
+                <div class="stat-value @PriceStyle.ChangeClass(_yearChangePercent)" data-testid="@TestIds.NationalDebtYearChange">@PriceFormatting.Percent(_yearChangePercent)</div>
+                <div class="stat-sub">@(_yearAgo is null ? T("n/a") : F("Compared with {0}", PriceFormatting.Date(_yearAgo.Date)))</div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card stat">
+                <div class="stat-label">@T("Latest data")</div>
+                <div class="stat-value">@_latestData</div>
+                <div class="stat-sub">@T("Figures are quarterly and published with a delay")</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card chart-card mb-4">
+        <div class="card-body">
+            <div class="stat-label">@T("Total public debt over time")</div>
+            <div class="chart-toolbar">
+                <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))" data-testid="@TestIds.NationalDebtRangeButtons">
+                    @foreach (var range in Ranges)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _selectedRange ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _selectedRange)"
+                                @onclick="() => SelectRange(range)">@range.Label</button>
+                    }
+                </div>
+                <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
+            </div>
+            <div data-testid="@TestIds.NationalDebtChart">
+            <SfChart @key="_selectedRange.Label"
+                     Height="420px"
+                     Width="100%"
+                     Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                   LabelFormat="yyyy"
+                                   EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                <ChartPrimaryYAxis LabelFormat="$#,##0" Title="@(T("Total public debt (USD trillions)"))" />
+                <ChartTooltipSettings Enable="true" />
+                <ChartZoomSettings EnableSelectionZooming="true"
+                                   EnablePan="true"
+                                   EnableMouseWheelZooming="true" />
+                <ChartLegendSettings Visible="false" />
+                <ChartSeriesCollection>
+                    <ChartSeries DataSource="_history"
+                                 Type="ChartSeriesType.Line"
+                                 Name="@(T("Total public debt"))"
+                                 XName="Date"
+                                 YName="Value"
+                                 Fill="#1565d8"
+                                 Width="2" />
+                </ChartSeriesCollection>
+            </SfChart>
+            </div>
+        </div>
+    </div>
+
+    <p class="chart-hint mt-2 mb-0">
+        @T("Total public debt is the debt held by the public plus the government's own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation.")
+    </p>
+}
+
+@code {
+    private List<ChartPoint> _allHistory = [];
+    private List<ChartPoint> _history = [];
+    private NationalDebtPoint? _latest;
+    private NationalDebtPoint? _yearAgo;
+    private decimal? _yearChangePercent;
+    private string _latestData = "";
+
+    private sealed record RangeOption(string Label, int? Days);
+
+    private static readonly RangeOption[] Ranges =
+    [
+        new("5Y", 1826),
+        new("10Y", 3652),
+        new("20Y", 7305),
+        new("All", null),
+    ];
+
+    private RangeOption _selectedRange = Ranges[^1];
+
+    protected override void OnInitialized()
+    {
+        var debt = DebtHistory.UsTotalDebt;
+        if (debt is null || debt.Latest is null)
+        {
+            return;
+        }
+
+        // The chart shows trillions of dollars; the series is in millions.
+        _allHistory = debt.Points
+            .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)(point.Value / 1_000_000m)))
+            .ToList();
+
+        _latest = debt.Latest;
+        _yearAgo = debt.Points.LastOrDefault(point => point.Date <= _latest.Date.AddYears(-1));
+        if (_yearAgo is { Value: > 0 })
+        {
+            _yearChangePercent = (_latest.Value - _yearAgo.Value) / _yearAgo.Value * 100m;
+        }
+
+        _latestData = PriceHistory.LastUpdatedUtc is { } updated
+            ? updated.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)
+            : T("n/a");
+
+        ApplyRange(_selectedRange);
+    }
+
+    private void SelectRange(RangeOption range) => ApplyRange(range);
+
+    /// <summary>Limits the chart to the years inside the range, counted back from the latest quarter.</summary>
+    private void ApplyRange(RangeOption range)
+    {
+        _selectedRange = range;
+        if (_allHistory.Count == 0)
+        {
+            _history = [];
+            return;
+        }
+
+        var latest = _allHistory[^1].Date;
+        var start = range.Days is { } days
+            ? Math.Max(0, _allHistory.FindIndex(p => p.Date >= latest.AddDays(-days)))
+            : 0;
+        _history = _allHistory.Skip(start).ToList();
+    }
+}

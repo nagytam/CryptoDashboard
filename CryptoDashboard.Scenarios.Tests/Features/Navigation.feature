@@ -10,6 +10,7 @@ Feature: Navigation
       | menu item   | heading            |
       | Market cap  | Market capitalization |
       | Money supply | Money supply |
+      | National debt | National debt |
       | Simulator   | Trade simulator    |
       | Forecast    | Price forecast     |
       | History     | Price history      |
@@ -26,6 +27,7 @@ Feature: Navigation
       | route          | heading            |
       | market-cap     | Market capitalization |
       | money-supply   | Money supply |
+      | national-debt  | National debt |
       | simulator      | Trade simulator    |
       | forecast       | Price forecast     |
       | history        | Price history      |

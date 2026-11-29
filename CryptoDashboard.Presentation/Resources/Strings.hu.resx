@@ -1093,4 +1093,43 @@
   <data name="Price (USDT)" xml:space="preserve">
     <value>Ár (USDT)</value>
   </data>
+  <data name="National debt" xml:space="preserve">
+    <value>Államadósság</value>
+  </data>
+  <data name="Public finance" xml:space="preserve">
+    <value>Közpénzügyek</value>
+  </data>
+  <data name="The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds." xml:space="preserve">
+    <value>Az amerikai szövetségi kormány teljes állami adóssága: a magánszektor által birtokolt adósság és a kormány saját vagyonkezelő alapjaival szembeni tartozása.</value>
+  </data>
+  <data name="No national debt figures are available in the application." xml:space="preserve">
+    <value>Az alkalmazásban nem állnak rendelkezésre államadósság-adatok.</value>
+  </data>
+  <data name="Total public debt" xml:space="preserve">
+    <value>Teljes állami adósság</value>
+  </data>
+  <data name="Quarter starting {0}" xml:space="preserve">
+    <value>Negyedév kezdete: {0}</value>
+  </data>
+  <data name="Change over the last year" xml:space="preserve">
+    <value>Változás az elmúlt évben</value>
+  </data>
+  <data name="Compared with {0}" xml:space="preserve">
+    <value>Összehasonlítva: {0}</value>
+  </data>
+  <data name="Latest data" xml:space="preserve">
+    <value>Legfrissebb adat</value>
+  </data>
+  <data name="Figures are quarterly and published with a delay" xml:space="preserve">
+    <value>Az adatok negyedévesek, és késéssel jelennek meg</value>
+  </data>
+  <data name="Total public debt over time" xml:space="preserve">
+    <value>Teljes állami adósság időben</value>
+  </data>
+  <data name="Total public debt (USD trillions)" xml:space="preserve">
+    <value>Teljes állami adósság (billió USD)</value>
+  </data>
+  <data name="Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation." xml:space="preserve">
+    <value>A teljes állami adósság a magánszektor által birtokolt adósság plusz a kormány intézményen belüli állományai. Az adatok a St. Louis-i Federal Reserve (FRED) GFDEBTN negyedéves sorozatából származnak, amely az amerikai Kincstártól veszi át őket. Csak a nagyságrendet mutatják, nem előrejelzés és nem ajánlás.</value>
+  </data>
 </root>

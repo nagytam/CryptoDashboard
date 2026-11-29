@@ -1093,4 +1093,43 @@
   <data name="Price (USDT)" xml:space="preserve">
     <value>Price (USDT)</value>
   </data>
+  <data name="National debt" xml:space="preserve">
+    <value>National debt</value>
+  </data>
+  <data name="Public finance" xml:space="preserve">
+    <value>Public finance</value>
+  </data>
+  <data name="The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds." xml:space="preserve">
+    <value>The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds.</value>
+  </data>
+  <data name="No national debt figures are available in the application." xml:space="preserve">
+    <value>No national debt figures are available in the application.</value>
+  </data>
+  <data name="Total public debt" xml:space="preserve">
+    <value>Total public debt</value>
+  </data>
+  <data name="Quarter starting {0}" xml:space="preserve">
+    <value>Quarter starting {0}</value>
+  </data>
+  <data name="Change over the last year" xml:space="preserve">
+    <value>Change over the last year</value>
+  </data>
+  <data name="Compared with {0}" xml:space="preserve">
+    <value>Compared with {0}</value>
+  </data>
+  <data name="Latest data" xml:space="preserve">
+    <value>Latest data</value>
+  </data>
+  <data name="Figures are quarterly and published with a delay" xml:space="preserve">
+    <value>Figures are quarterly and published with a delay</value>
+  </data>
+  <data name="Total public debt over time" xml:space="preserve">
+    <value>Total public debt over time</value>
+  </data>
+  <data name="Total public debt (USD trillions)" xml:space="preserve">
+    <value>Total public debt (USD trillions)</value>
+  </data>
+  <data name="Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation." xml:space="preserve">
+    <value>Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation.</value>
+  </data>
 </root>
