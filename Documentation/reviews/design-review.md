@@ -1,16 +1,22 @@
-# Design review: CryptoDashboard (branch docs/design-review-refresh, code at 8aafdc0)
+# Design review: CryptoDashboard (code at 4a4e412, update on branch docs/design-review-fixes)
 
-Previous version: commit 1b982cf (112 findings, written on branch feature/economic-data-sources). This file replaces it. The earlier text stays in git history at that commit.
+Previous version: the refresh on branch docs/design-review-refresh (code at 8aafdc0). The earlier text stays in git history.
 
 ## Summary
 
-CryptoDashboard is a static Blazor WebAssembly site with a clean layering and a useful set of price, economic and simulation pages. This update fixes ten findings and removes them from the list: D-05, D-06, D-14, D-19, U-01, U-02, U-03, U-05, U-06 and U-07. The committed price files no longer contain the open day or the six invalid candles. The updater now checks every candle before it writes, and a failed check stops the run, so no price pull request opens. The market cap history chart is empty until a coin has dated supply figures; the latest-day table still uses the current figures. The most important open problems are these. The Volume column is labelled USDT but mixes units across sources (D-02), and the forecast page names the wrong model (G-01). Google Tag Manager loads on every page with no notice (S-02), and the deploy does not depend on a passing CI run (T-01). Browser coverage still omits most newer pages, and no accessibility checks run.
+CryptoDashboard is a static Blazor WebAssembly site with a clean layering and a useful set of price, economic and simulation pages. This update fixes ten findings and removes them from the list: D-05, D-06, D-14, D-19, U-01, U-02, U-03, U-05, U-06 and U-07. A second fix update, on branch docs/design-review-fixes, removes sixteen more: D-11, D-17, U-04, U-08, U-12, U-14, U-15, U-16, F-03, F-05, G-01, G-04, G-06, G-07, G-08 and G-09. Two findings are partly fixed and stay open with narrower text: A-01 and U-09. The committed price files no longer contain the open day or the six invalid candles. The updater now checks every candle before it writes, and a failed check stops the run, so no price pull request opens. The market cap history chart is empty until a coin has dated supply figures; the latest-day table still uses the current figures. The most important open problems are these. The Volume column is labelled USDT but mixes units across sources (D-02). Google Tag Manager loads on every page with no notice (S-02), and the deploy does not depend on a passing CI run (T-01). Browser coverage still omits most newer pages, and no accessibility checks run.
 
-Findings by severity: high 2, medium 47, low 51, total 100.
+Findings by severity: high 1, medium 41, low 42, total 84.
 
-By category: Usability 17 (0, 4, 13); Accessibility 11 (0, 5, 6); Functionality 12 (0, 5, 7); Architecture and code design 12 (0, 5, 7); Data and price history 11 (1, 7, 3); Performance 5 (0, 4, 1); Security and privacy 13 (0, 5, 8); Testing and CI 11 (0, 9, 2); Documentation 8 (1, 3, 4).
+By category: Usability 11 (0, 2, 9); Accessibility 11 (0, 5, 6); Functionality 10 (0, 3, 7); Architecture and code design 12 (0, 5, 7); Data and price history 9 (1, 6, 2); Performance 5 (0, 4, 1); Security and privacy 13 (0, 5, 8); Testing and CI 11 (0, 9, 2); Documentation 2 (0, 2, 0).
 
 ## Method and scope
+
+- Second fix update (branch docs/design-review-fixes): each fixed finding was checked in the code. The solution builds with warnings as errors, and all five test projects pass, including the 35 browser scenarios. Changes: the trade record gained a fee, and the simulator can export trades to CSV; a new `DataFreshness` rule shows a warning on the home and price history pages when the newest candle is more than three days old; the assistant has a progress line, a stop control (the view's Stop button cancels the request) and a clear control; the money supply page is translated; the chart summaries, the national debt date and the disclaimer sections were added; the updater logs each revised stored day with its old and new row. Translations were added in all five languages, and the existing localisation tests pass.
+- Not checked in a browser in this update. The visual result of the new banners, summaries and buttons, and the layout of the simulator and assistant, still needs a look in a browser.
+- Line references in the Presentation pages changed in this update (Home, PriceHistoryPage, Simulator, CoinDetail, NationalDebt, MoneySupply, MarketCap, AssistantChat, Disclaimer, ForecastPage, Settings) have moved. Re-check them before acting on a finding that cites those files.
+- A-01 is partly fixed: the coin, national debt, money supply and market cap charts now have a text summary, but the simulator's equity chart and the data-table toggle are still missing.
+- U-09 is partly fixed: Settings now says that numbers and dates use English notation in every language, but the display itself still uses invariant formatting.
 
 - Basis: HEAD 8aafdc0 on branch docs/design-review-refresh. The diff from 1b982cf to HEAD, excluding the bundled Bootstrap library, is empty (two merge commits only), so the code is unchanged since the previous version. However, 1b982cf already contained commit 48f47ba ("Fix open-day prices, source selection and simulator warm-up"), which fixed several findings the previous version still reported as open. The previous version was therefore partly stale when committed. This refresh checked the current code and data, not the commit log.
 - Removed in this refresh: D-01, D-03, D-04, D-15, G-03, G-10 and T-10. Their IDs are retired and not reused. Added: C-11, C-12, D-19, S-13 and T-12. Other IDs keep their numbers; some line references and wording were updated.
@@ -24,25 +30,13 @@ By category: Usability 17 (0, 4, 13); Accessibility 11 (0, 5, 6); Functionality 
 
 ### Usability
 
-- **U-04** (low) The "Auto" button label is unclear, its explanation is a tooltip only, and there is no way to restore the stored optimal values after editing. Evidence: Simulator.razor:111-112 (text "Auto", `title` attribute only), :95 (pre-fill note), :36 and :594-607 (optimal values applied only on coin change). Suggestion: rename to "Optimise parameters" with visible help text, and add a "Restore optimal values" button.
-
-- **U-08** (medium) The money supply page is entirely English while the rest of the site is translated. Evidence: Presentation/Pages/MoneySupply.razor:15-28 (title, eyebrow, heading, lead, empty state), :36-52 (stat labels), :87 (aria-label "Chart range"), :96 (hint), :129 (series name "M2 money stock"), :161 (footnote). Compare NationalDebt.razor, which uses T(). Suggestion: wrap these strings in T() or F() and add keys to Presentation/Resources/Strings.*.resx; add a test that flags plain English text in pages.
-
 - **U-09** (low) Numbers and currency use English conventions in every language. Evidence: Application/Formatting/PriceFormatting.cs:8-18 (invariant culture); Presentation/Localization/Languages.cs:28-31 (the decision is documented for developers); Pages/Home.razor:92 (literal "$" prefix). Issue: visitors in German, French, Hungarian, Italian or Spanish see 1,234.56 and "$" throughout, without a note. Suggestion: keep invariant parsing, but format the display in the UI culture and state the choice in Settings.
 
 - **U-10** (low) English literals appear in shared formatting and on the live page. Evidence: Application/Formatting/PriceFormatting.cs:15 ("n/a" returned by Percent); Presentation/Pages/LivePrices.razor:528-529 (PercentText returns a literal "n/a"). Suggestion: have presentation pass a localised "n/a" into the formatters, or return null and let the page decide.
 
 - **U-11** (low) A language change reloads the whole application. Evidence: Presentation/Components/LanguageSelector.razor:47 (`forceLoad: true`). Issue: this resets simulator inputs, stops live streams and reloads the WebAssembly runtime. Suggestion: apply the new culture in place and re-render; if that is too costly, say so in the selector's help text.
 
-- **U-12** (medium) The assistant gives no progress indication, no way to stop, and no way to clear the conversation. Evidence: Presentation/Components/AssistantChat.razor:76 (AskAsync called with no progress callback and no cancellation token); Application/Assistant/AssistantService.cs:31-34 (the onToolCalled callback exists) and :52 (it is invoked, but the component does not pass one). Suggestion: pass the callback to show "Looking up BTC...", add a Clear button, and pass a cancellation token from a Stop button.
-
 - **U-13** (low) The assistant sits below the table and the signal list on the home page, so it is easy to miss. Evidence: Presentation/Pages/Home.razor:170 (`<AssistantChat />` after the tables). Suggestion: add an anchor link in the page header, or move the chat to a dedicated page.
-
-- **U-14** (low) The export buttons are disabled with no explanation. Evidence: Presentation/Pages/PriceHistoryPage.razor:92-93. Suggestion: show a hint or a tooltip with the reason, such as "no candles for this source".
-
-- **U-15** (low) Coin pages remain reachable for coins the user has deselected, which conflicts with the Settings text. Evidence: Presentation/Pages/CoinDetail.razor:206 (CoinsFrom without DisplayedCoins); Settings.razor:45 (says the pages list only the selected coins). Suggestion: apply the selection on the coin page too, or reword the Settings text to say "list".
-
-- **U-16** (low) The home page repeats the same explanation twice and adds a note to every row. Evidence: Home.razor:62 and :138-143 (same explanation in two places), :103 and :117 (per-row note in the title attribute). Suggestion: keep one explanation next to the table and use a tooltip or info panel.
 
 - **U-17** (medium) Columns are hidden at smaller widths with no way to reach them. Evidence: Home.razor:74-77 (30-day change, day high, day low and volume are hidden below large breakpoints); CoinDetail.razor:127 (volume column hidden below medium); ForecastPage.razor:150-151 (low and high hidden below medium). Suggestion: add a details row or expander per row that shows the hidden values, or reorder columns by priority.
 
@@ -88,11 +82,7 @@ By category: Usability 17 (0, 4, 13); Accessibility 11 (0, 5, 6); Functionality 
 
 - **F-02** (medium) The forecast page gives no evidence of how accurate the model has been. Evidence: Presentation/Pages/ForecastPage.razor:57-98 (forecast and band only); Infrastructure/Forecasting/MlNetPriceForecaster.cs (no evaluation or backtest output). Suggestion: show a backtest of the last 30 to 90 days (mean absolute error and share of closes inside the band) next to the forecast.
 
-- **F-03** (medium) Simulated trades cannot be exported, and the trades table has no fee column. Evidence: Pages/Simulator.razor:362-372 (trades table; no export control anywhere on the page). Suggestion: add a CSV export of the trades, with a fee column, reusing the CSV approach of the price history page.
-
 - **F-04** (low) The simulator reports few metrics and one benchmark. Evidence: Simulator.razor:180-210 (four stat cards: final value, total return, versus buy and hold, max drawdown); :191 (buy and hold is the only benchmark). Suggestion: add time in market, annualised return and the benchmark for each strategy.
-
-- **F-05** (medium) There is no data-freshness warning. Evidence: Pages/Home.razor:199-201 and PriceHistoryPage.razor:174-176 (show the update time only); NationalDebt.razor:223-225. Suggestion: show a banner when the newest candle or updated.txt is older than an agreed number of days, with localised text.
 
 - **F-06** (low) There are no alerts, watchlists, or copy-to-clipboard for the trigger levels. Evidence: Pages/Home.razor:62 and :138-143 (the explanations describe the triggers, but nothing can be copied or saved; no clipboard code exists in the app). Suggestion: add a copy button per trigger; consider price alerts later, as a separate feature.
 
@@ -146,15 +136,11 @@ By category: Usability 17 (0, 4, 13); Accessibility 11 (0, 5, 6); Functionality 
 
 - **D-10** (medium) updated.txt records the last run that changed data, but the history page says the prices were "last downloaded". Evidence: CryptoUpdater/Program.cs:167-170 (written only when a value changed); Presentation/Pages/PriceHistoryPage.razor:37 ("When the prices were last downloaded"); Infrastructure/Prices/EmbeddedPriceHistory.cs:58-68 (reads the file). Suggestion: show both times, "last checked" and "last changed", or correct the label.
 
-- **D-11** (medium) The national debt page's "Latest data" shows the time of the price update, not the date of the debt series. Evidence: Presentation/Pages/NationalDebt.razor:49-50 and :223-225 (uses PriceHistory.LastUpdatedUtc); the committed Infrastructure/Data/USDDebt.txt.gz ends with 2026-04-01 (checked this refresh). Suggestion: show the series' own latest quarter and its publication date.
-
 - **D-12** (medium) The market cap history is limited to the days on which every selected coin has a candle, so the shortest series sets the start. Evidence: Application/Prices/MarketCapitalization.cs:81-85 (intersection of days); committed coinbase files have 1,921 to 2,525 rows per coin (checked this refresh), against 2,525 for BTC. Suggestion: show the start date of the total, or compute the total over the days where at least one coin has data and label the partial coverage.
 
 - **D-13** (medium) One failed fetch makes the updater exit with an error, and the workflow then skips the commit and pull request steps, even though other files were fetched. Evidence: CryptoUpdater/Program.cs:173 (exit code 1 when any failure is counted); .github/workflows/update-prices.yml:37-38 (no continue-on-error) and :40-75 (the PR and commit steps run only after success). README.md:54-55 now documents this behaviour, so it is a choice, not an accident, but it still discards successful updates. Suggestion: commit the files that succeeded and report the failures separately, or make the failure visible without discarding successful updates.
 
 - **D-16** (low) A single malformed line makes the whole source fail, not just that coin. Evidence: Infrastructure/Prices/PriceHistoryCsv.cs:10-20 and :23-37 (no per-line handling); Infrastructure/Prices/EmbeddedPriceHistory.cs:46 and :70 (one exception in the Lazy loader breaks the source). Suggestion: skip and count bad lines, and show a data warning.
-
-- **D-17** (low) Re-fetched days overwrite stored rows silently, and the log records only counts. Evidence: CryptoUpdater/Program.cs:200 and :212 (rows replaced by key), :238 (only counts printed). Suggestion: log changed values, or keep a short revision record for each date.
 
 - **D-18** (low) The Yahoo price conversion through a 32-bit float may not recover the intended decimals (needs verification). Evidence: CryptoUpdater/Program.cs:492-498 (the comment says the shortest round-trip string recovers the intended value). Suggestion: parse the Yahoo JSON values with the decimal type, or test the conversion against known values.
 
@@ -224,28 +210,15 @@ By category: Usability 17 (0, 4, 13); Accessibility 11 (0, 5, 6); Functionality 
 
 ### Documentation
 
-- **G-01** (high) The forecast page says the model uses ML.NET singular spectrum analysis (SSA). The code and the README say it is a linear SDCA regression. Evidence: Presentation/Pages/ForecastPage.razor:20; Infrastructure/Forecasting/MlNetPriceForecaster.cs:15-18 (SDCA regression) and :27 (SSA cannot run in WebAssembly); README.md:93-102 ("Price forecast" section). Suggestion: correct the page text to "a linear regression (ML.NET SDCA) on past log returns".
-
 - **G-02** (medium) The forecast band is called a "95% confidence range", but it is a scaled volatility band that is not learned or calibrated. Evidence: ForecastPage.razor:20 and :89 ("95% range", "confidence range"), :122 (chart series name); MlNetPriceForecaster.cs:21-24 (the band is not learned; it is recent volatility scaled by the square root of the horizon). Suggestion: call it a "volatility band" and explain how it is derived.
-
-- **G-04** (low) The README says a re-run "only fetches new days", but the updater also refreshes the last stored day. Evidence: README.md:28 ("Re-running it only fetches new days"); CryptoUpdater/Program.cs:14-15 (comment: the last stored day is fetched again) and :205 (fetchFrom is the last stored day). Suggestion: reword to match the behaviour.
 
 - **G-05** (medium) The home page and the disclaimer do not say that the optimal parameters were fitted to the same history. Evidence: Pages/Home.razor:62 and :143; Pages/Disclaimer.razor:15-50 (no mention). The simulator does say it (Simulator.razor:95). Suggestion: add the same caveat to the home page and the disclaimer.
 
-- **G-06** (medium) The assistant's text overstates what the model does, and it names the wrong scope. Evidence: Presentation/Components/AssistantChat.razor:39 ("Answers come from the daily price history on this page ... so it quotes the data rather than recalling prices"). The answers come from the source chosen in Settings, not from this page, and the code only instructs the model to use the tools (Application/Assistant/AssistantService.cs:82-86). Suggestion: say the model is instructed to use the price tools, that the data is the daily source chosen in Settings, and that its answers should be checked against the tables.
-
-- **G-07** (low) The disclaimer covers only daily prices. It does not cover the economic series, the circulating supply figures, the forecast or the assistant. Evidence: Pages/Disclaimer.razor:17-35 (sections: not financial advice, data, no warranty, licences). Suggestion: add short sections for each data area.
-
-- **G-08** (low) A code comment no longer matches the code. Evidence: Pages/PriceHistoryPage.razor:197 (says live feeds are listed; the source list at :171 names only the daily source, through DataSourceSelection.HistorySources at Application/Prices/DataSourceSelection.cs:13-15). Suggestion: correct the comment.
-
-- **G-09** (low) The prerequisites for the browser tests are not documented. Evidence: README.md:33-36 (only the dotnet test command); ci.yml:41-42 (Playwright Chromium installation). Suggestion: document the Playwright install step and the expected runtime.
-
 ## Prioritised next steps
 1. D-02: fix the Volume unit labels per source, after checking each provider's documentation.
-2. G-01: correct the forecast page's description of the method (SSA to SDCA regression).
-3. D-05 follow-up: add dated supply figures for the coins that need a market cap history; until then the history chart is empty.
-4. S-02: add a consent notice or remove the analytics tag; state what is measured.
-5. T-01: make the deploy depend on a passing CI run (and check branch protection).
-6. D-09: regenerate the stored optimal parameters from the corrected data and add a test that flags a mismatch.
-7. T-12: add tests for the assistant's source selection, which reads the source chosen in Settings.
-8. Add browser scenarios for the simulator's input checks and stale note, and for the live page's reconnect and no-tick messages; the fixes are covered by unit tests and the build only.
+2. S-02: add a consent notice or remove the analytics tag; state what is measured.
+3. T-01: make the deploy depend on a passing CI run (and check branch protection).
+4. D-09: regenerate the stored optimal parameters from the corrected data and add a test that flags a mismatch.
+5. T-12: add tests for the assistant's source selection, which reads the source chosen in Settings.
+6. D-05 follow-up: add dated supply figures for the coins that need a market cap history; until then the history chart is empty.
+7. Add browser scenarios for the simulator's input checks and stale note, the live page's reconnect and no-tick messages, and the new trade export and assistant controls; the fixes are covered by unit tests and the build only.

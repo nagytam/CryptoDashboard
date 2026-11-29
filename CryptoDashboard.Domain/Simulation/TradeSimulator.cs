@@ -109,7 +109,7 @@ public static class TradeSimulator
 
         var bought = cash * (1 - feeRate) / price;
         var newQuantity = quantity + bought;
-        trades.Add(new SimulatedTrade(date, TradeSide.Buy, price, bought, bought * price, newQuantity * price));
+        trades.Add(new SimulatedTrade(date, TradeSide.Buy, price, bought, bought * price, newQuantity * price, cash - bought * price));
         return (0m, newQuantity);
     }
 
@@ -124,7 +124,7 @@ public static class TradeSimulator
 
         var proceeds = quantity * price * (1 - feeRate);
         var newCash = cash + proceeds;
-        trades.Add(new SimulatedTrade(date, TradeSide.Sell, price, quantity, quantity * price, newCash));
+        trades.Add(new SimulatedTrade(date, TradeSide.Sell, price, quantity, quantity * price, newCash, quantity * price - proceeds));
         return (newCash, 0m);
     }
 

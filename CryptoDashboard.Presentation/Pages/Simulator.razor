@@ -7,9 +7,13 @@
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Charts
 @using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Application.Simulation
 @using CryptoDashboard.Domain.Simulation
+@using System.Text
+@implements IAsyncDisposable
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
+@inject IJSRuntime JS
 @inject NavigationManager Navigation
 
 <PageTitle>@T("Trade simulator") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
@@ -98,8 +102,10 @@ else
 
             @if (_strategy != StrategyKind.BuyAndHold && OptimalDefaults.For(_symbol) is not null)
             {
-                <div class="small text-muted mt-2">
-                    @T("Pre-filled with the optimal values for this coin, fitted to its full price history.")
+                <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mt-2">
+                    <span>@T("Pre-filled with the optimal values for this coin, fitted to its full price history.")</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@_optimizing"
+                            @onclick="RestoreOptimalDefaults">@T("Restore optimal values")</button>
                 </div>
             }
 
@@ -115,11 +121,14 @@ else
                 </div>
                 <div class="d-flex gap-2">
                     <button type="button" class="btn btn-outline-primary" disabled="@(_optimizing || FieldErrors.Count > 0)"
-                            title="@(T("Search the parameter grid of the selected strategy and apply the best parameters"))"
-                            @onclick="AutoOptimizeAsync">@T("Auto")</button>
+                            @onclick="AutoOptimizeAsync">@T("Optimise parameters")</button>
                     <button type="button" class="btn btn-primary" disabled="@(_optimizing || FieldErrors.Count > 0)" @onclick="Run">@T("Run simulation")</button>
                 </div>
             </div>
+
+            <p class="small text-muted mt-2 mb-0">
+                @T("Optimise parameters searches the parameter grid of the selected strategy over the selected coin and period, fills in the best values and runs the simulation.")
+            </p>
 
             @if (_optimizing)
             {
@@ -369,7 +378,14 @@ else
             </div>
         </div>
 
-        <h2 class="h5">@T("Simulated trades")</h2>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h2 class="h5 mb-0">@T("Simulated trades")</h2>
+            <button type="button" class="btn btn-sm btn-outline-primary" disabled="@(result.Trades.Count == 0)" @onclick="ExportTradesAsync">@T("Export CSV")</button>
+        </div>
+        @if (_exportError is not null)
+        {
+            <div class="alert alert-danger mt-2 mb-0 py-2" role="alert">@_exportError</div>
+        }
         @if (result.Trades.Count == 0)
         {
             <p class="text-muted">@T("The strategy did not trade in this period.")</p>
@@ -385,6 +401,7 @@ else
                             <th class="text-end">@T("Price")</th>
                             <th class="text-end">@T("Quantity")</th>
                             <th class="text-end">@T("Amount (USD)")</th>
+                            <th class="text-end">@T("Fee (USD)")</th>
                             <th class="text-end">@T("Portfolio after (USD)")</th>
                         </tr>
                     </thead>
@@ -397,6 +414,7 @@ else
                                 <td class="text-end">$@PriceFormatting.Price(trade.Price)</td>
                                 <td class="text-end">@PriceFormatting.Quantity(trade.Quantity) @_coinSymbol</td>
                                 <td class="text-end">$@PriceFormatting.Price(trade.Amount)</td>
+                                <td class="text-end">$@PriceFormatting.Price(trade.Fee)</td>
                                 <td class="text-end">$@PriceFormatting.Price(trade.PortfolioValue)</td>
                             </tr>
                         }
@@ -485,6 +503,8 @@ else
     private readonly Dictionary<StrategyKind, bool> _showSignals = [];
 
     private SimulationResult? _result;
+    private string? _exportError;
+    private IJSObjectReference? _download;
     private SimulationResult? _benchmark;
     private string _strategyName = "";
     private string? _error;
@@ -743,6 +763,39 @@ else
         if (target != Navigation.Uri)
         {
             Navigation.NavigateTo(target, replace: true);
+        }
+    }
+
+    /// <summary>Puts the stored optimal values back into the fields, after the user has changed them. Run starts the simulation.</summary>
+    private void RestoreOptimalDefaults() => ApplyOptimalDefaults();
+
+    private async Task ExportTradesAsync()
+    {
+        if (_result is null)
+        {
+            return;
+        }
+
+        _exportError = null;
+        var csv = SimulatedTradesExport.ToCsv(_coinSymbol, _result.Trades);
+        // A byte order mark tells Excel that the file is UTF-8.
+        var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv)).ToArray();
+        try
+        {
+            _download ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/download.js");
+            await _download.InvokeVoidAsync("saveFile", SimulatedTradesExport.FileName(_coinSymbol), "text/csv", Convert.ToBase64String(bytes));
+        }
+        catch (JSException ex)
+        {
+            _exportError = F("The file could not be downloaded: {0}", ex.Message);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_download is not null)
+        {
+            await _download.DisposeAsync();
         }
     }
 

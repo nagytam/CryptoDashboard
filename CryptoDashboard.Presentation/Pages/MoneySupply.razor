@@ -12,20 +12,20 @@
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
 
-<PageTitle>Money supply · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@T("Money supply") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
-    <span class="eyebrow">Money supply</span>
-    <h1 data-testid="@TestIds.MoneySupplyHeading">Money supply</h1>
+    <span class="eyebrow">@T("Money supply")</span>
+    <h1 data-testid="@TestIds.MoneySupplyHeading">@T("Money supply")</h1>
     <p class="page-lead">
-        The US M2 money stock: cash, checking and savings deposits, small time deposits and retail money market funds.
-        Monthly, seasonally adjusted, from the St. Louis Fed (FRED, series M2SL).
+        @T("The US M2 money stock: cash, checking and savings deposits, small time deposits and retail money market funds.")
+        @T("Monthly, seasonally adjusted, from the St. Louis Fed (FRED, series M2SL).")
     </p>
 </header>
 
 @if (_series is null || _series.Points.Count == 0)
 {
-    <div class="alert alert-warning">No money supply history is embedded in this build.</div>
+    <div class="alert alert-warning">@T("No money supply history is embedded in this build.")</div>
 }
 else
 {
@@ -33,30 +33,30 @@ else
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-4">
             <div class="card stat is-accent">
-                <div class="stat-label">Latest M2 money stock</div>
+                <div class="stat-label">@T("Latest M2 money stock")</div>
                 <div class="stat-value" data-testid="@TestIds.MoneySupplyLatest">$@PriceFormatting.Compact(ToUsd(latest.Value))</div>
-                <div class="stat-sub">As of @PriceFormatting.Date(latest.Date) · @_series.Unit</div>
+                <div class="stat-sub">@F("As of {0}", PriceFormatting.Date(latest.Date)) · @_series.Unit</div>
             </div>
         </div>
         <div class="col-6 col-lg-4">
             <div class="card stat">
-                <div class="stat-label">Change over the last year</div>
-                <div class="stat-value @PriceStyle.ChangeClass(_yearOverYear)" data-testid="@TestIds.MoneySupplyChange">@(_yearOverYear is { } change ? PriceFormatting.Percent(change) : "n/a")</div>
-                <div class="stat-sub">Latest month against the same month one year earlier</div>
+                <div class="stat-label">@T("Change over the last year")</div>
+                <div class="stat-value @PriceStyle.ChangeClass(_yearOverYear)" data-testid="@TestIds.MoneySupplyChange">@(_yearOverYear is { } change ? PriceFormatting.Percent(change) : T("n/a"))</div>
+                <div class="stat-sub">@T("Latest month against the same month one year earlier")</div>
             </div>
         </div>
         <div class="col-12 col-lg-4">
             <div class="card stat">
-                <div class="stat-label">History</div>
-                <div class="stat-value">@_series.Points.Count months</div>
-                <div class="stat-sub">From @PriceFormatting.Date(_series.Points[0].Date) to @PriceFormatting.Date(latest.Date)</div>
+                <div class="stat-label">@T("History")</div>
+                <div class="stat-value">@F("{0} months", _series.Points.Count)</div>
+                <div class="stat-sub">@F("From {0} to {1}", PriceFormatting.Date(_series.Points[0].Date), PriceFormatting.Date(latest.Date))</div>
             </div>
         </div>
     </div>
 
     <div class="card chart-card mb-4">
         <div class="card-body">
-            <div class="stat-label">M2 money stock over time</div>
+            <div class="stat-label">@T("M2 money stock over time")</div>
             <div class="chart-overlays d-flex flex-wrap align-items-center gap-3 mt-2 mb-2" data-testid="@TestIds.MoneySupplyOverlays">
                 <span class="stat-label mb-0">@T("Show on the chart")</span>
                 @if (_allDebt.Count > 0)
@@ -84,7 +84,7 @@ else
                 }
             </div>
             <div class="chart-toolbar">
-                <div class="btn-group segmented" role="group" aria-label="Chart range">
+                <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))">
                     @foreach (var range in Ranges)
                     {
                         <button type="button"
@@ -93,12 +93,13 @@ else
                                 @onclick="() => SelectRange(range)">@range.Label</button>
                     }
                 </div>
-                <span class="chart-hint">Drag or scroll to zoom and pan. Use the range buttons to reset.</span>
+                <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
             </div>
             @if (_showPrice)
             {
                 <p class="chart-hint mt-1 mb-0">@T("The coin price uses the right-hand axis in USD. The range buttons apply to every line shown.")</p>
             }
+            <p class="chart-hint mt-2 mb-2">@F("Chart summary: latest M2 money stock of {0} as of {1}. Change over the last year: {2}.", "$" + PriceFormatting.Compact(ToUsd(latest.Value)), PriceFormatting.Date(latest.Date), _yearOverYear is { } summaryChange ? PriceFormatting.Percent(summaryChange) : T("n/a"))</p>
             <div data-testid="@TestIds.MoneySupplyHistoryChart">
             <SfChart @key="ChartKey"
                      Height="420px"
@@ -108,7 +109,7 @@ else
                                    LabelFormat="MMM yyyy"
                                    EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
                 <ChartPrimaryYAxis LabelFormat="$#,##0.0"
-                                   Title="@(_showDebt ? T("M2 and national debt (USD trillions)") : "M2 (USD trillions)")" />
+                                   Title="@(_showDebt ? T("M2 and national debt (USD trillions)") : T("M2 (USD trillions)"))" />
                 @if (_showPrice)
                 {
                     <ChartAxes>
@@ -126,7 +127,7 @@ else
                 <ChartSeriesCollection>
                     <ChartSeries DataSource="_history"
                                  Type="ChartSeriesType.Line"
-                                 Name="M2 money stock"
+                                 Name="@(T("M2 money stock"))"
                                  XName="Date"
                                  YName="Value"
                                  Fill="#1565d8"
@@ -159,8 +160,8 @@ else
     </div>
 
     <p class="chart-hint mt-2 mb-0">
-        Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data.
-        A rising money stock does not by itself predict crypto prices, and this page is not a recommendation.
+        @T("Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data.")
+        @T("A rising money stock does not by itself predict crypto prices, and this page is not a recommendation.")
     </p>
 }
 

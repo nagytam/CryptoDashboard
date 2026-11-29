@@ -92,6 +92,10 @@ else
             {
                 <p class="section-lead" data-testid="@TestIds.MarketCapHistoryEmpty">@T("No selected coin has a dated supply history yet, so there is no history to show. The table above still shows the current market capitalization.")</p>
             }
+            @if (_allHistory.Count > 0)
+            {
+                <p class="chart-hint mt-2 mb-2">@F("Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin.", PriceFormatting.Compact((decimal)_allHistory[^1].Value), PriceFormatting.Date(DateOnly.FromDateTime(_allHistory[^1].Date)), _history.Count, PriceFormatting.Date(DateOnly.FromDateTime(_history.Count > 0 ? _history[0].Date : _allHistory[^1].Date)))</p>
+            }
             <div data-testid="@TestIds.MarketCapHistoryChart">
             <SfChart @key="_selectedRange.Label"
                      Height="420px"

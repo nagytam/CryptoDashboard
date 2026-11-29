@@ -229,6 +229,20 @@ static async Task<bool> UpdateSymbolAsync(
     var changed = rows.Count != before.Count
         || rows.Any(kv => !before.TryGetValue(kv.Key, out var old) || old != kv.Value);
 
+    // Days that were already stored and now carry different values are logged with both copies, so a revision
+    // is visible in the workflow log. Only the first few are printed, to keep the log short.
+    var revised = rows
+        .Where(kv => before.TryGetValue(kv.Key, out var old) && old != kv.Value)
+        .ToList();
+    foreach (var (date, line) in revised.Take(10))
+    {
+        Console.WriteLine($"[{source} {symbol}] {date:yyyy-MM-dd} revised: {before[date]} -> {line}");
+    }
+    if (revised.Count > 10)
+    {
+        Console.WriteLine($"[{source} {symbol}] {revised.Count - 10} more revised day(s) not shown.");
+    }
+
     // SmallestSize is the highest compression level: gzip level 9.
     using (var file = File.Create(path))
     using (var gzip = new GZipStream(file, CompressionLevel.SmallestSize))
