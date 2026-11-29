@@ -12,6 +12,11 @@ public static class TestIds
     public const string SimulatorHeading = "simulator-heading";
     public const string CoinHeading = "coin-heading";
     public const string GeminiNanoHeading = "gemini-nano-heading";
+    public const string MarketCapHeading = "market-cap-heading";
+
+    // Market capitalization page
+    public const string MarketCapTotal = "market-cap-total";
+    public const string MarketCapTable = "market-cap-table";
 
     // Home page
     public const string CoinChartLink = "coin-chart-link";
