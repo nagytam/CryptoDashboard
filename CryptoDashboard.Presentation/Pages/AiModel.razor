@@ -5,24 +5,23 @@
 @inject IAiModelProvider Model
 @inject IChatCompletionClient ChatModel
 
-<PageTitle>AI model · CryptoDashboard</PageTitle>
+<PageTitle>@T("AI model") · CryptoDashboard</PageTitle>
 
 <header class="page-header">
-    <span class="eyebrow">Assistant</span>
-    <h1 data-testid="@TestIds.AiModelHeading">AI model</h1>
+    <span class="eyebrow">@T("Assistant")</span>
+    <h1 data-testid="@TestIds.AiModelHeading">@T("AI model")</h1>
 </header>
 
 <p>
-    The assistant answers with <strong>@Model.Name</strong>. @(Model.RunsInBrowser
-        ? "The model runs in your browser, so your questions and the prices never leave this device."
-        : "The model runs on a server you configured, so questions are sent to that server.")
+    @T("The assistant answers with") <strong>@Model.Name</strong>. @(Model.RunsInBrowser
+        ? T("The model runs in your browser, so your questions and the prices never leave this device.")
+        : T("The model runs on a server you configured, so questions are sent to that server."))
 </p>
 
 @if (!ChatModel.RunsInBrowser)
 {
     <div class="alert alert-info small">
-        The assistant is configured to use an HTTP endpoint (<code>@ChatModel.Description</code>), not this browser.
-        The checks below describe the browser model and are informational only.
+        @T("The assistant is configured to use an HTTP endpoint") (<code>@ChatModel.Description</code>)@T(", not this browser. The checks below describe the browser model and are informational only.")
     </div>
 }
 
@@ -30,7 +29,7 @@
     <div class="card-body">
         @if (_status is null)
         {
-            <p class="text-muted mb-0" role="status">Checking the model…</p>
+            <p class="text-muted mb-0" role="status">@T("Checking the model…")</p>
         }
         else
         {
@@ -45,24 +44,24 @@
                 <div class="d-flex flex-wrap gap-2">
                     @if (_status.Availability == AiModelAvailability.Downloadable)
                     {
-                        <button class="btn btn-primary" @onclick="DownloadAsync" disabled="@_downloading">Download @Model.Name</button>
+                        <button class="btn btn-primary" @onclick="DownloadAsync" disabled="@_downloading">@F("Download {0}", Model.Name)</button>
                     }
                     @if (_status.Ready)
                     {
-                        <button class="btn btn-outline-primary" @onclick="TestAsync" disabled="@_testing">Run a test prompt</button>
+                        <button class="btn btn-outline-primary" @onclick="TestAsync" disabled="@_testing">@T("Run a test prompt")</button>
                     }
-                    <button class="btn btn-outline-secondary" @onclick="RefreshAsync" disabled="@_downloading">Check again</button>
+                    <button class="btn btn-outline-secondary" @onclick="RefreshAsync" disabled="@_downloading">@T("Check again")</button>
                 </div>
             </div>
 
             @if (_downloading)
             {
                 <div class="mt-3">
-                    <div class="small mb-1">Downloading @Model.Name… @((int)(_progress * 100))%</div>
-                    <div class="progress" role="progressbar" aria-label="Download progress" aria-valuenow="@((int)(_progress * 100))" aria-valuemin="0" aria-valuemax="100">
+                    <div class="small mb-1">@F("Downloading {0}…", Model.Name) @((int)(_progress * 100))%</div>
+                    <div class="progress" role="progressbar" aria-label="@(T("Download progress"))" aria-valuenow="@((int)(_progress * 100))" aria-valuemin="0" aria-valuemax="100">
                         <div class="progress-bar" style="width: @(_progress * 100)%"></div>
                     </div>
-                    <p class="small text-muted mt-1 mb-0">Keep this page open until the download finishes.</p>
+                    <p class="small text-muted mt-1 mb-0">@T("Keep this page open until the download finishes.")</p>
                 </div>
             }
 
@@ -78,18 +77,18 @@
 
             @if (_testing)
             {
-                <p class="small text-muted mt-3 mb-0" role="status">Asking the model…</p>
+                <p class="small text-muted mt-3 mb-0" role="status">@T("Asking the model…")</p>
             }
             else if (_test is { } test)
             {
                 <div class="alert @(test.Ok ? "alert-success" : "alert-danger") small mt-3 mb-0" role="status">
                     @if (test.Ok)
                     {
-                        <span>The model answered <code>@test.Reply</code> in @test.Milliseconds ms. The first answer is the slowest, because the model is loaded into memory.</span>
+                        <span>@T("The model answered") <code>@test.Reply</code> @F("in {0} ms.", test.Milliseconds) @T("The first answer is the slowest, because the model is loaded into memory.")</span>
                     }
                     else
                     {
-                        <span>The test prompt failed after @test.Milliseconds ms: @test.Error</span>
+                        <span>@F("The test prompt failed after {0} ms: {1}", test.Milliseconds, test.Error)</span>
                     }
                 </div>
             }
@@ -104,30 +103,30 @@
 
     <section aria-labelledby="checklist-heading" class="mb-4">
         <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-            <h2 id="checklist-heading" class="section-title mb-0">Activation checklist</h2>
-            <span class="small text-muted" data-testid="@TestIds.AiModelChecklistProgress">@done of @_status.Steps.Count complete</span>
+            <h2 id="checklist-heading" class="section-title mb-0">@T("Activation checklist")</h2>
+            <span class="small text-muted" data-testid="@TestIds.AiModelChecklistProgress">@F("{0} of {1} complete", done, _status.Steps.Count)</span>
         </div>
 
         @if (_status.Ready)
         {
-            <p class="small text-success mb-3">The model is available, so every step is complete.</p>
+            <p class="small text-success mb-3">@T("The model is available, so every step is complete.")</p>
         }
 
-        <ul class="checklist" aria-label="Activation steps">
+        <ul class="checklist" aria-label="@(T("Activation steps"))">
             @foreach (var step in _status.Steps)
             {
                 <li class="checklist-item @(step.Completed ? "is-complete" : "")" data-testid="@TestIds.AiModelStep(step.Id)">
-                    <input class="form-check-input checklist-box" type="checkbox" checked="@step.Completed" disabled aria-label="@step.Title, @(step.Completed ? "complete" : "not complete")" />
+                    <input class="form-check-input checklist-box" type="checkbox" checked="@step.Completed" disabled aria-label="@(F("{0}, {1}", step.Title, step.Completed ? T("complete") : T("not complete")))" />
                     <div class="checklist-body">
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <strong>@step.Title</strong>
                             @if (step.Completed)
                             {
-                                <span class="badge text-bg-success">Done</span>
+                                <span class="badge text-bg-success">@T("Done")</span>
                             }
                             else if (next is not null && next.Id == step.Id)
                             {
-                                <span class="badge text-bg-primary">Next</span>
+                                <span class="badge text-bg-primary">@T("Next")</span>
                             }
                         </div>
                         <p class="small text-muted mb-0 mt-1">@step.Detail</p>
@@ -138,7 +137,7 @@
     </section>
 
     <details class="mb-4">
-        <summary class="section-title">Model and browser details</summary>
+        <summary class="section-title">@T("Model and browser details")</summary>
         <table class="table table-sm small mt-2" data-testid="@TestIds.AiModelFacts">
             <tbody>
                 @foreach (var fact in _status.Facts)
@@ -154,12 +153,10 @@
 }
 
 <p class="small text-muted">
-    The assistant appears on the dashboard once the model is available. Reload the dashboard after it is ready.
-    Hardware and version requirements come from the browser's documentation and may change; the browser's own
-    pages are the authority.
+    @T("The assistant appears on the dashboard once the model is available. Reload the dashboard after it is ready. Hardware and version requirements come from the browser's documentation and may change; the browser's own pages are the authority.")
 </p>
 
-<p class="mt-4"><a href="./">Back to the dashboard</a></p>
+<p class="mt-4"><a href="./">@T("Back to the dashboard")</a></p>
 
 @code {
     private AiModelStatus? _status;
@@ -193,7 +190,7 @@
         }
         catch (Exception exception)
         {
-            _downloadError = $"The download did not complete: {exception.Message}";
+            _downloadError = F("The download did not complete: {0}", exception.Message);
         }
         finally
         {
@@ -217,10 +214,10 @@
 
     private string BadgeText() => _status!.Availability switch
     {
-        AiModelAvailability.Available => "Ready",
-        AiModelAvailability.Downloadable => "Download needed",
-        AiModelAvailability.Downloading => "Downloading",
-        _ => "Not available",
+        AiModelAvailability.Available => T("Ready"),
+        AiModelAvailability.Downloadable => T("Download needed"),
+        AiModelAvailability.Downloading => T("Downloading"),
+        _ => T("Not available"),
     };
 
     private string BadgeClass() => _status!.Availability switch

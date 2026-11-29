@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="The model returned an empty answer." xml:space="preserve">
+    <value>Das Modell hat eine leere Antwort geliefert.</value>
+  </data>
+  <data name="The assistant stopped after {0} rounds of tool calls without an answer. Try a narrower question." xml:space="preserve">
+    <value>Der Assistent hat nach {0} Runden mit Werkzeugaufrufen keine Antwort gegeben. Versuchen Sie eine enger gefasste Frage.</value>
+  </data>
+  <data name="Browser reported: {0}" xml:space="preserve">
+    <value>Der Browser meldete: {0}</value>
+  </data>
+  <data name="Use desktop Chrome" xml:space="preserve">
+    <value>Desktop-Chrome verwenden</value>
+  </data>
+  <data name="The built-in model is available only in desktop Chrome. Check the version at chrome://version and update it under Chrome&#x27;s menu, Help, About Google Chrome." xml:space="preserve">
+    <value>Das integrierte Modell ist nur in Desktop-Chrome verfügbar. Prüfen Sie die Version unter chrome://version und aktualisieren Sie Chrome über das Menü unter Hilfe, Über Google Chrome.</value>
+  </data>
+  <data name="Open the dashboard in a secure context" xml:space="preserve">
+    <value>Das Dashboard in einem sicheren Kontext öffnen</value>
+  </data>
+  <data name="Use HTTPS or http://localhost. Chrome gives the Prompt API only in a secure context." xml:space="preserve">
+    <value>Verwenden Sie HTTPS oder http://localhost. Chrome stellt die Prompt API nur in einem sicheren Kontext bereit.</value>
+  </data>
+  <data name="Enable the Prompt API flag" xml:space="preserve">
+    <value>Das Prompt-API-Flag aktivieren</value>
+  </data>
+  <data name="Open chrome://flags/#prompt-api-for-gemini-nano and set it to Enabled. If the model stays unavailable, also try chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement). Relaunch Chrome after changing a flag. Flag names change between versions, so search the flags page if one is missing." xml:space="preserve">
+    <value>Öffnen Sie chrome://flags/#prompt-api-for-gemini-nano und setzen Sie den Wert auf Enabled. Bleibt das Modell nicht verfügbar, probieren Sie außerdem chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement). Starten Sie Chrome nach jeder Flag-Änderung neu. Flag-Namen ändern sich zwischen Versionen. Fehlt ein Flag, suchen Sie auf der Flag-Seite danach.</value>
+  </data>
+  <data name="Meet the hardware and disk requirements" xml:space="preserve">
+    <value>Die Anforderungen an Hardware und Speicherplatz erfüllen</value>
+  </data>
+  <data name="Chrome needs several gigabytes of free space on the profile&#x27;s drive (about 22 GB per Chrome&#x27;s documentation), and either a GPU with more than 4 GB of video memory or a CPU with at least 4 cores and 16 GB of RAM. Chrome reports the model as unavailable on devices that cannot run it." xml:space="preserve">
+    <value>Chrome benötigt mehrere Gigabyte freien Speicher auf dem Laufwerk des Profils (laut Chrome-Dokumentation etwa 22 GB) sowie entweder eine GPU mit mehr als 4 GB Videospeicher oder eine CPU mit mindestens 4 Kernen und 16 GB RAM. Auf Geräten, die das Modell nicht ausführen können, meldet Chrome es als nicht verfügbar.</value>
+  </data>
+  <data name="Download the model" xml:space="preserve">
+    <value>Das Modell herunterladen</value>
+  </data>
+  <data name="Open chrome://components, find Optimization Guide On Device Model and choose Check for update, then press Download Gemini Nano on this page. Chrome needs that click to start the download. The step completes when the model is available." xml:space="preserve">
+    <value>Öffnen Sie chrome://components, suchen Sie Optimization Guide On Device Model und wählen Sie Auf Updates prüfen. Klicken Sie dann auf dieser Seite auf Gemini Nano herunterladen. Chrome benötigt diesen Klick, um den Download zu starten. Der Schritt ist erledigt, wenn das Modell verfügbar ist.</value>
+  </data>
+  <data name="Gemini Nano, in this browser" xml:space="preserve">
+    <value>Gemini Nano, in diesem Browser</value>
+  </data>
+  <data name="Ready. The assistant answers with this model." xml:space="preserve">
+    <value>Bereit. Der Assistent antwortet mit diesem Modell.</value>
+  </data>
+  <data name="Supported on this device, but not downloaded yet." xml:space="preserve">
+    <value>Auf diesem Gerät unterstützt, aber noch nicht heruntergeladen.</value>
+  </data>
+  <data name="Chrome is downloading the model. Check again later." xml:space="preserve">
+    <value>Chrome lädt das Modell herunter. Prüfen Sie später erneut.</value>
+  </data>
+  <data name="This page is not a secure context. Open it over HTTPS or as http://localhost." xml:space="preserve">
+    <value>Diese Seite ist kein sicherer Kontext. Öffnen Sie sie über HTTPS oder als http://localhost.</value>
+  </data>
+  <data name="This browser has no Prompt API. Use desktop Chrome." xml:space="preserve">
+    <value>Dieser Browser hat keine Prompt API. Verwenden Sie Desktop-Chrome.</value>
+  </data>
+  <data name="Chrome reports the model as unavailable on this device. Follow the checklist." xml:space="preserve">
+    <value>Chrome meldet das Modell auf diesem Gerät als nicht verfügbar. Folgen Sie der Checkliste.</value>
+  </data>
+  <data name="Browser" xml:space="preserve">
+    <value>Browser</value>
+  </data>
+  <data name="Not Chrome" xml:space="preserve">
+    <value>Nicht Chrome</value>
+  </data>
+  <data name="Chrome {0}" xml:space="preserve">
+    <value>Chrome {0}</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Plattform</value>
+  </data>
+  <data name="(mobile)" xml:space="preserve">
+    <value>(mobil)</value>
+  </data>
+  <data name="Secure context" xml:space="preserve">
+    <value>Sicherer Kontext</value>
+  </data>
+  <data name="Prompt API" xml:space="preserve">
+    <value>Prompt API</value>
+  </data>
+  <data name="Model state reported by Chrome" xml:space="preserve">
+    <value>Von Chrome gemeldeter Modellstatus</value>
+  </data>
+  <data name="n/a" xml:space="preserve">
+    <value>k. A.</value>
+  </data>
+  <data name="WebGPU" xml:space="preserve">
+    <value>WebGPU</value>
+  </data>
+  <data name="CPU threads" xml:space="preserve">
+    <value>CPU-Threads</value>
+  </data>
+  <data name="unknown" xml:space="preserve">
+    <value>unbekannt</value>
+  </data>
+  <data name="Device memory" xml:space="preserve">
+    <value>Gerätespeicher</value>
+  </data>
+  <data name="{0} GB (rounded by the browser)" xml:space="preserve">
+    <value>{0} GB (vom Browser gerundet)</value>
+  </data>
+  <data name="yes" xml:space="preserve">
+    <value>ja</value>
+  </data>
+  <data name="no" xml:space="preserve">
+    <value>nein</value>
+  </data>
+  <data name="Sampling defaults" xml:space="preserve">
+    <value>Standardwerte für die Stichprobe</value>
+  </data>
+  <data name="topK {0} (max {1}), temperature {2} (max {3})" xml:space="preserve">
+    <value>topK {0} (max. {1}), Temperatur {2} (max. {3})</value>
+  </data>
+  <data name="The model endpoint answered {0}: {1}" xml:space="preserve">
+    <value>Der Modell-Endpunkt antwortete mit {0}: {1}</value>
+  </data>
+  <data name="The model endpoint returned no choices." xml:space="preserve">
+    <value>Der Modell-Endpunkt hat keine Antwortoptionen geliefert.</value>
+  </data>
+  <data name="Could not load the Gemini Nano bridge: {0}" xml:space="preserve">
+    <value>Die Gemini-Nano-Brücke konnte nicht geladen werden: {0}</value>
+  </data>
+</root>

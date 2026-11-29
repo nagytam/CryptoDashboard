@@ -6,53 +6,52 @@
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
 
-<PageTitle>Settings · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@T("Settings") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
-    <span class="eyebrow">Preferences</span>
-    <h1 data-testid="@TestIds.SettingsHeading">Settings</h1>
-    <p class="page-lead">Settings are saved in this browser only. Each category has its own tab.</p>
+    <span class="eyebrow">@T("Preferences")</span>
+    <h1 data-testid="@TestIds.SettingsHeading">@T("Settings")</h1>
+    <p class="page-lead">@T("Settings are saved in this browser only. Each category has its own tab.")</p>
 </header>
 
-<ul class="nav nav-tabs mb-4" role="tablist" aria-label="Setting categories">
+<ul class="nav nav-tabs mb-4" role="tablist" aria-label="@(T("Setting categories"))">
     <li class="nav-item" role="presentation">
         <button type="button" role="tab" id="tab-coins" aria-controls="panel-coins"
                 class="nav-link @(_tab == SettingsTab.Coins ? "active" : "")"
                 aria-selected="@(_tab == SettingsTab.Coins ? "true" : "false")"
                 data-testid="@TestIds.SettingsCoinsTab"
-                @onclick="() => _tab = SettingsTab.Coins">Coins</button>
+                @onclick="() => _tab = SettingsTab.Coins">@T("Coins")</button>
     </li>
     <li class="nav-item" role="presentation">
         <button type="button" role="tab" id="tab-data-sources" aria-controls="panel-data-sources"
                 class="nav-link @(_tab == SettingsTab.DataSources ? "active" : "")"
                 aria-selected="@(_tab == SettingsTab.DataSources ? "true" : "false")"
                 data-testid="@TestIds.SettingsDataSourcesTab"
-                @onclick="() => _tab = SettingsTab.DataSources">Data sources</button>
+                @onclick="() => _tab = SettingsTab.DataSources">@T("Data sources")</button>
     </li>
 </ul>
 
 @if (!_loaded)
 {
-    <p class="text-muted">Loading settings…</p>
+    <p class="text-muted">@T("Loading settings…")</p>
 }
 else if (_tab == SettingsTab.Coins)
 {
     <section id="panel-coins" role="tabpanel" aria-labelledby="tab-coins" class="card">
         <div class="card-body">
-            <h2 class="h5">Coins shown</h2>
+            <h2 class="h5">@T("Coins shown")</h2>
             <p class="text-muted">
-                The prices, market cap, price history, forecast and trade simulator pages list only the coins you select here.
-                At least one coin stays selected. The default selection is BTC, ETH and SOL.
+                @T("The prices, market cap, price history, forecast and trade simulator pages list only the coins you select here. At least one coin stays selected. The default selection is BTC, ETH and SOL.")
             </p>
 
             @if (_available.Count == 0)
             {
-                <div class="alert alert-warning">No price history has been embedded in this build, so there are no coins to choose from.</div>
+                <div class="alert alert-warning">@T("No price history has been embedded in this build, so there are no coins to choose from.")</div>
             }
             else
             {
                 <fieldset>
-                    <legend class="visually-hidden">Coins shown</legend>
+                    <legend class="visually-hidden">@T("Coins shown")</legend>
                     <div class="row" data-testid="@TestIds.SettingsCoinList">
                         @foreach (var coin in _available)
                         {
@@ -74,7 +73,7 @@ else if (_tab == SettingsTab.Coins)
 
                 <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
                     <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetCoins"
-                            disabled="@_isDefault" @onclick="ResetCoinsAsync">Reset to defaults</button>
+                            disabled="@_isDefault" @onclick="ResetCoinsAsync">@T("Reset to defaults")</button>
                     <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
                 </div>
             }
@@ -90,15 +89,13 @@ else if (_tab == SettingsTab.DataSources)
 {
     <section id="panel-data-sources" role="tabpanel" aria-labelledby="tab-data-sources" class="card">
         <div class="card-body">
-            <h2 class="h5">Daily data source</h2>
+            <h2 class="h5">@T("Daily data source")</h2>
             <p class="text-muted">
-                The daily prices on the home, coin, market cap, simulator and forecast pages, and on the price history
-                page, come from the one daily source selected here. Its daily candles are retrieved ahead of time and
-                embedded in the app. The default is Yahoo Finance.
+                @T("The daily prices on the home, coin, market cap, simulator and forecast pages, and on the price history page, come from the one daily source selected here. Its daily candles are retrieved ahead of time and embedded in the app. The default is Yahoo Finance.")
             </p>
 
             <fieldset>
-                <legend class="visually-hidden">Daily data source</legend>
+                <legend class="visually-hidden">@T("Daily data source")</legend>
                 <div class="row" data-testid="@TestIds.SettingsDailySourceList">
                     @foreach (var source in DailySources)
                     {
@@ -117,14 +114,13 @@ else if (_tab == SettingsTab.DataSources)
                 </div>
             </fieldset>
 
-            <h2 class="h5 mt-4">Realtime data source</h2>
+            <h2 class="h5 mt-4">@T("Realtime data source")</h2>
             <p class="text-muted">
-                The live prices are streamed from the one realtime source selected here. A coin that the source does
-                not list is not sent. The default is Binance.
+                @T("The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance.")
             </p>
 
             <fieldset>
-                <legend class="visually-hidden">Realtime data source</legend>
+                <legend class="visually-hidden">@T("Realtime data source")</legend>
                 <div class="row" data-testid="@TestIds.SettingsRealtimeSourceList">
                     @foreach (var source in RealtimeOptions)
                     {
@@ -145,7 +141,7 @@ else if (_tab == SettingsTab.DataSources)
 
             <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
                 <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetSources"
-                        disabled="@_sourcesAreDefault" @onclick="ResetSourcesAsync">Reset to defaults</button>
+                        disabled="@_sourcesAreDefault" @onclick="ResetSourcesAsync">@T("Reset to defaults")</button>
                 <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
             </div>
 
@@ -219,13 +215,13 @@ else if (_tab == SettingsTab.DataSources)
         _error = null;
         if (!await UserSettings.SaveAsync(settings))
         {
-            _error = "The browser would not store the setting, so it was not saved.";
+            _error = T("The browser would not store the setting, so it was not saved.");
             _status = "";
             return;
         }
 
         ApplySettings(settings);
-        _status = "Saved in this browser.";
+        _status = T("Saved in this browser.");
     }
 
     private void ApplySettings(AppSettings settings)

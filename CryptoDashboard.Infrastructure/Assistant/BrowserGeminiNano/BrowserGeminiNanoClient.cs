@@ -28,7 +28,9 @@ public sealed class BrowserGeminiNanoClient(IJSRuntime js) : IChatCompletionClie
         }
         catch (JSException exception)
         {
-            throw new InvalidOperationException($"Could not load the Gemini Nano bridge: {exception.Message}", exception);
+            throw new InvalidOperationException(
+                CryptoDashboard.Application.Localization.Messages.F("Could not load the Gemini Nano bridge: {0}", exception.Message),
+                exception);
         }
     }
 

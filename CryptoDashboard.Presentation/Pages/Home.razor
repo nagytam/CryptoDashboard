@@ -12,73 +12,72 @@
 <PageTitle>CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
-    <span class="eyebrow">Daily market data</span>
-    <h1 data-testid="@TestIds.HomeHeading">Crypto prices</h1>
+    <span class="eyebrow">@T("Daily market data")</span>
+    <h1 data-testid="@TestIds.HomeHeading">@T("Crypto prices")</h1>
     <p class="page-lead">
-        Daily prices in USD from <DataSourceCredit Source="_historySource" />.
-        Latest data: <strong>@_latestData</strong>.
-        Want to test a strategy? Try the <a href="simulator">trade simulator</a>.
+        @T("Daily prices in USD from") <DataSourceCredit Source="_historySource" />.
+        @T("Latest data:") <strong>@_latestData</strong>.
+        @((MarkupString)F("Want to test a strategy? Try the <a href=\"simulator\">trade simulator</a>."))
     </p>
 </header>
 
 @if (_coins.Count == 0)
 {
-    <div class="alert alert-warning">No price history has been embedded in this build.</div>
+    <div class="alert alert-warning">@T("No price history has been embedded in this build.")</div>
 }
 else
 {
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
             <div class="card stat is-accent">
-                <div class="stat-label">Coins tracked</div>
+                <div class="stat-label">@T("Coins tracked")</div>
                 <div class="stat-value">@_coins.Count</div>
-                <div class="stat-sub">Daily candles per coin</div>
+                <div class="stat-sub">@T("Daily candles per coin")</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat">
-                <div class="stat-label">Latest candle</div>
+                <div class="stat-label">@T("Latest candle")</div>
                 <div class="stat-value">@_latestCandle</div>
-                <div class="stat-sub">Most recent trading day</div>
+                <div class="stat-sub">@T("Most recent trading day")</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat is-up">
-                <div class="stat-label">Buy signals</div>
+                <div class="stat-label">@T("Buy signals")</div>
                 <div class="stat-value">@_signals.Count(s => s.Side == TradeSide.Buy)</div>
-                <div class="stat-sub">Latest buy signals, all strategies</div>
+                <div class="stat-sub">@T("Latest buy signals, all strategies")</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat is-down">
-                <div class="stat-label">Sell signals</div>
+                <div class="stat-label">@T("Sell signals")</div>
                 <div class="stat-value">@_signals.Count(s => s.Side == TradeSide.Sell)</div>
-                <div class="stat-sub">Latest sell signals, all strategies</div>
+                <div class="stat-sub">@T("Latest sell signals, all strategies")</div>
             </div>
         </div>
     </div>
 
     <p class="small text-muted mb-2">
-        Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored optimal parameters.
-        Each shows its percentage from the latest close and the strategy name.
+        @T("Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored optimal parameters. Each shows its percentage from the latest close and the strategy name.")
     </p>
     <div class="table-card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <caption class="visually-hidden">Latest daily prices, price changes and next buy and sell triggers for each coin</caption>
+                <caption class="visually-hidden">@T("Latest daily prices, price changes and next buy and sell triggers for each coin")</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Coin</th>
-                        <th scope="col" class="text-end">Price</th>
-                        <th scope="col" class="text-end">24h</th>
-                        <th scope="col" class="text-end">7d</th>
-                        <th scope="col" class="text-end d-none d-lg-table-cell">30d</th>
-                        <th scope="col" class="text-end d-none d-lg-table-cell">Day high</th>
-                        <th scope="col" class="text-end d-none d-lg-table-cell">Day low</th>
-                        <th scope="col" class="text-end d-none d-xl-table-cell">Volume (USDT)</th>
-                        <th scope="col" class="text-end" title="The price at which the strategy would change its decision to buy. It is a trigger, not a suggested buy price.">Next buy</th>
-                        <th scope="col" class="text-end" title="The price at which the strategy would change its decision to sell. It is a trigger, not a suggested sell price.">Next sell</th>
-                        <th scope="col"><span class="visually-hidden">Details</span></th>
+                        <th scope="col">@T("Coin")</th>
+                        <th scope="col" class="text-end">@T("Price")</th>
+                        <th scope="col" class="text-end">@T("24h")</th>
+                        <th scope="col" class="text-end">@T("7d")</th>
+                        <th scope="col" class="text-end d-none d-lg-table-cell">@T("30d")</th>
+                        <th scope="col" class="text-end d-none d-lg-table-cell">@T("Day high")</th>
+                        <th scope="col" class="text-end d-none d-lg-table-cell">@T("Day low")</th>
+                        <th scope="col" class="text-end d-none d-xl-table-cell">@T("Volume (USDT)")</th>
+                        <th scope="col" class="text-end" title="@(T("The price at which the strategy would change its decision to buy. It is a trigger, not a suggested buy price."))">@T("Next buy")</th>
+                        <th scope="col" class="text-end" title="@(T("The price at which the strategy would change its decision to sell. It is a trigger, not a suggested sell price."))">@T("Next sell")</th>
+                        <th scope="col"><span class="visually-hidden">@T("Details")</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -100,33 +99,33 @@ else
                             <td class="text-end">
                                 @if (_nextSignals[coin.Symbol].Buy is { } level)
                                 {
-                                    <div class="fw-semibold text-success"><span class="visually-hidden">Buy trigger: </span>$@PriceFormatting.Price(level.TriggerClose)</div>
-                                    <div class="cell-note" title="Close of tomorrow's candle that would trigger the signal">
+                                    <div class="fw-semibold text-success"><span class="visually-hidden">@T("Buy trigger:") </span>$@PriceFormatting.Price(level.TriggerClose)</div>
+                                    <div class="cell-note" title="@(T("Close of tomorrow's candle that would trigger the signal"))">
                                         @PriceFormatting.Percent(level.PercentFromCurrent) · @level.StrategyName
                                     </div>
-                                    <div class="cell-note">Based on the @PriceFormatting.Date(latest.Date) close</div>
+                                    <div class="cell-note">@F("Based on the {0} close", PriceFormatting.Date(latest.Date))</div>
                                 }
                                 else
                                 {
-                                    <span class="text-muted">n/a</span>
+                                    <span class="text-muted">@T("n/a")</span>
                                 }
                             </td>
                             <td class="text-end">
                                 @if (_nextSignals[coin.Symbol].Sell is { } sellLevel)
                                 {
-                                    <div class="fw-semibold text-danger"><span class="visually-hidden">Sell trigger: </span>$@PriceFormatting.Price(sellLevel.TriggerClose)</div>
-                                    <div class="cell-note" title="Close of tomorrow's candle that would trigger the signal">
+                                    <div class="fw-semibold text-danger"><span class="visually-hidden">@T("Sell trigger:") </span>$@PriceFormatting.Price(sellLevel.TriggerClose)</div>
+                                    <div class="cell-note" title="@(T("Close of tomorrow's candle that would trigger the signal"))">
                                         @PriceFormatting.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
                                     </div>
-                                    <div class="cell-note">Based on the @PriceFormatting.Date(latest.Date) close</div>
+                                    <div class="cell-note">@F("Based on the {0} close", PriceFormatting.Date(latest.Date))</div>
                                 }
                                 else
                                 {
-                                    <span class="text-muted">n/a</span>
+                                    <span class="text-muted">@T("n/a")</span>
                                 }
                             </td>
                             <td class="text-end">
-                                <a href="@CoinPageUrl(coin.Symbol)" class="btn btn-sm btn-outline-primary" data-testid="@TestIds.CoinChartLink" aria-label="Chart of @coin.Name">Chart</a>
+                                <a href="@CoinPageUrl(coin.Symbol)" class="btn btn-sm btn-outline-primary" data-testid="@TestIds.CoinChartLink" aria-label="@(F("Chart of {0}", coin.Name))">@T("Chart")</a>
                             </td>
                         </tr>
                     }
@@ -136,18 +135,16 @@ else
     </div>
 
     <p class="chart-hint mt-2 mb-0">
-        Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow's candle that would trigger it.
-        These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.
+        @T("Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.")
     </p>
 
-    <h2 class="section-title">Trading signals</h2>
+    <h2 class="section-title">@T("Trading signals")</h2>
     <p class="section-lead">
-        The latest buy or sell signal of each known strategy, using the optimal parameters stored for each coin.
-        A signal is set at a day's close and executed at the next day's opening price. It is based on past prices only, not financial advice.
+        @T("The latest buy or sell signal of each known strategy, using the optimal parameters stored for each coin. A signal is set at a day's close and executed at the next day's opening price. It is based on past prices only, not financial advice.")
     </p>
     @if (_signals.Count == 0)
     {
-        <div class="card"><div class="card-body text-muted">The known strategies have no buy or sell signals in the embedded history.</div></div>
+        <div class="card"><div class="card-body text-muted">@T("The known strategies have no buy or sell signals in the embedded history.")</div></div>
     }
     else
     {
@@ -156,13 +153,13 @@ else
             {
                 <li class="signal-item @(signal.Side == TradeSide.Buy ? "is-buy" : "is-sell")">
                     <div class="signal-main">
-                        <span class="@(signal.Side == TradeSide.Buy ? "tag-buy" : "tag-sell")">@(signal.Side == TradeSide.Buy ? "Buy" : "Sell")</span>
+                        <span class="@(signal.Side == TradeSide.Buy ? "tag-buy" : "tag-sell")">@(signal.Side == TradeSide.Buy ? T("Buy") : T("Sell"))</span>
                         <span class="fw-bold">@signal.CoinName</span>
                         <span class="coin-symbol">@signal.CoinSymbol</span>
                         <span class="signal-meta">@signal.StrategyName</span>
                     </div>
                     <div class="signal-meta">
-                        @PriceFormatting.Date(signal.Date) at close <strong class="text-body">$@PriceFormatting.Price(signal.Close)</strong> · @DaysAgoText(signal.DaysAgo)
+                        @F("{0} at close", PriceFormatting.Date(signal.Date)) <strong class="text-body">$@PriceFormatting.Price(signal.Close)</strong> · @DaysAgoText(signal.DaysAgo)
                     </div>
                 </li>
             }
@@ -177,8 +174,8 @@ else
     private PriceSource? _historySource;
     private IReadOnlyList<SignalRow> _signals = [];
     private Dictionary<string, (NextSignal? Buy, NextSignal? Sell)> _nextSignals = [];
-    private string _latestData = "n/a";
-    private string _latestCandle = "n/a";
+    private string _latestData = T("n/a");
+    private string _latestCandle = T("n/a");
 
     private sealed record SignalRow(
         string CoinName,
@@ -196,12 +193,12 @@ else
         _historySource = DataSourceSelection.HistorySources(settings).FirstOrDefault();
 
         var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
-        var candleDate = newest == default ? "n/a" : PriceFormatting.Date(newest);
+        var candleDate = newest == default ? T("n/a") : PriceFormatting.Date(newest);
         _latestCandle = candleDate;
 
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
             ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"
-            : $"daily candle of {candleDate}";
+            : F("daily candle of {0}", candleDate);
 
         _nextSignals = _coins.ToDictionary(c => c.Symbol, TradingSignals.NextBuyAndSellForOptimalDefaults);
 
@@ -226,8 +223,8 @@ else
 
     private static string DaysAgoText(int days) => days switch
     {
-        0 => "today",
-        1 => "1 day ago",
-        _ => $"{days} days ago",
+        0 => T("today"),
+        1 => T("1 day ago"),
+        _ => F("{0} days ago", days),
     };
 }
