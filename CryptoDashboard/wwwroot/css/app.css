@@ -143,8 +143,9 @@ code {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
+/* The header uses the full width of the window, so the menu and the language selector have room on one line. */
 .site-header-inner {
-    max-width: 1200px;
+    max-width: none;
     margin: 0 auto;
     padding: 0.6rem 1.25rem;
     display: flex;
@@ -187,6 +188,7 @@ code {
     border: 1px solid rgba(255, 255, 255, 0.28);
     color: rgba(255, 255, 255, 0.85);
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .brand-mark {
@@ -237,9 +239,11 @@ code {
     display: none;
 }
 
+/* The selector never wraps its own label or moves to a second row: it keeps its width, the menu gives way instead. */
 .language-selector {
     flex: 0 0 auto;
     margin-left: auto;
+    white-space: nowrap;
 }
 
 .language-select {
@@ -1066,9 +1070,28 @@ footer .small {
         flex-wrap: wrap;
     }
 
-    /* Small screens: brand and language share the first row, the menu scrolls on the second. */
+    /* Small screens: brand and language share the first row, the menu scrolls on the second.
+       A long brand name is cut short with an ellipsis rather than pushing the language selector down. */
     .language-selector {
         order: 0;
+    }
+
+    .brand {
+        min-width: 0;
+    }
+
+    .brand-name {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .brand-mark {
+        flex-shrink: 0;
+    }
+
+    .language-select {
+        min-width: 6rem;
     }
 
     .site-nav {
@@ -1130,6 +1153,13 @@ footer .small {
 }
 
 /* ---------- Reduced motion ---------- */
+
+/* Very narrow phones: the version badge is dropped so the brand and the language selector fit on one row. */
+@media (max-width: 575.98px) {
+    .brand-version {
+        display: none;
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     *,
