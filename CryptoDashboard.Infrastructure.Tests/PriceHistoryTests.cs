@@ -1,4 +1,5 @@
 using System.Reflection;
+using CryptoDashboard.Domain.Prices;
 using CryptoDashboard.Infrastructure.Prices;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -68,6 +69,32 @@ public class EmbeddedPriceHistoryTests
         {
             Assert.IsNotEmpty(coin.Candles);
         }
+    }
+
+    [TestMethod]
+    public void CoinsFrom_LoadsEachDailySourceFromItsOwnFiles()
+    {
+        var history = new EmbeddedPriceHistory();
+
+        var binance = history.CoinsFrom(PriceSources.BinanceDaily.Name);
+        CollectionAssert.AreEqual(
+            new[] { "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT" },
+            binance.Select(coin => coin.Symbol).ToArray());
+        foreach (var coin in binance)
+        {
+            Assert.IsNotEmpty(coin.Candles);
+        }
+
+        // Each exchange quotes its own price, so the same coin differs between the two files.
+        var yahooBtc = history.CoinsFrom(PriceSources.YahooFinance.Name).Single(coin => coin.Symbol == "BTCUSDT");
+        var binanceBtc = binance.Single(coin => coin.Symbol == "BTCUSDT");
+        Assert.AreNotEqual(yahooBtc.Latest!.Close, binanceBtc.Latest!.Close);
+    }
+
+    [TestMethod]
+    public void CoinsFrom_IsEmptyForAnUnknownSource()
+    {
+        Assert.IsEmpty(new EmbeddedPriceHistory().CoinsFrom("Nope"));
     }
 
     [TestMethod]

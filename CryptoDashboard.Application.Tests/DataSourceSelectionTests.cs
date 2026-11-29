@@ -18,6 +18,14 @@ public class DataSourceSelectionTests
     }
 
     [TestMethod]
+    public void HistorySources_NamesTheBinanceDailySourceWhenItIsActive()
+    {
+        var binance = new AppSettings(["BTCUSDT"], "Binance Daily", "Binance");
+
+        CollectionAssert.AreEqual(new[] { "Binance Daily" }, DataSourceSelection.HistorySources(binance).Select(s => s.Name).ToArray());
+    }
+
+    [TestMethod]
     public void LiveSources_NamesOnlyTheActiveRealtimeSource()
     {
         var settings = new AppSettings(["BTCUSDT"], "Yahoo Finance", "Kraken");

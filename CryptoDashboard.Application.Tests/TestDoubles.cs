@@ -53,6 +53,8 @@ internal sealed class FakePriceHistory(params CoinHistory[] coins) : IPriceHisto
 {
     public IReadOnlyList<CoinHistory> Coins => coins;
 
+    public IReadOnlyList<CoinHistory> CoinsFrom(string sourceName) => coins;
+
     public DateTime? LastUpdatedUtc => null;
 }
 

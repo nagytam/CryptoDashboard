@@ -198,7 +198,7 @@ else
     protected override async Task OnInitializedAsync()
     {
         var settings = await UserSettings.LoadAsync();
-        var coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
+        var coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins);
 
         _rows = MarketCapitalization.Compute(coins, CirculatingSupply.Default);
         _total = MarketCapitalization.Total(_rows);
