@@ -1,4 +1,5 @@
 @page "/forecast"
+@using CryptoDashboard.Components
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Forecasting
 @using CryptoDashboard.Application.Prices
@@ -14,7 +15,7 @@
 
 <header class="page-header">
     <span class="eyebrow">@T("Machine learning")</span>
-    <h1 data-testid="@TestIds.ForecastHeading">@T("Price forecast")</h1>
+    <h1 data-testid="@TestIds.ForecastHeading"><Icon Name="forecast" Class="page-icon" Size="28" />@T("Price forecast")</h1>
     <p class="page-lead">
         @T("Forecast the daily close of a coin with ML.NET singular spectrum analysis (SSA). The model learns only from the daily closes of the coin you pick. The shaded band is the 95% confidence range.")
     </p>

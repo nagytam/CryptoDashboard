@@ -1,4 +1,5 @@
 @page "/settings"
+@using CryptoDashboard.Components
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Application.Settings
 @using CryptoDashboard.Domain.Prices
@@ -10,7 +11,7 @@
 
 <header class="page-header">
     <span class="eyebrow">@T("Preferences")</span>
-    <h1 data-testid="@TestIds.SettingsHeading">@T("Settings")</h1>
+    <h1 data-testid="@TestIds.SettingsHeading"><Icon Name="settings" Class="page-icon" Size="28" />@T("Settings")</h1>
     <p class="page-lead">@T("Settings are saved in this browser only. Each category has its own tab.")</p>
 </header>
 
@@ -20,14 +21,14 @@
                 class="nav-link @(_tab == SettingsTab.Coins ? "active" : "")"
                 aria-selected="@(_tab == SettingsTab.Coins ? "true" : "false")"
                 data-testid="@TestIds.SettingsCoinsTab"
-                @onclick="() => _tab = SettingsTab.Coins">@T("Coins")</button>
+                @onclick="() => _tab = SettingsTab.Coins"><Icon Name="coins" Class="tab-icon" Size="16" />@T("Coins")</button>
     </li>
     <li class="nav-item" role="presentation">
         <button type="button" role="tab" id="tab-data-sources" aria-controls="panel-data-sources"
                 class="nav-link @(_tab == SettingsTab.DataSources ? "active" : "")"
                 aria-selected="@(_tab == SettingsTab.DataSources ? "true" : "false")"
                 data-testid="@TestIds.SettingsDataSourcesTab"
-                @onclick="() => _tab = SettingsTab.DataSources">@T("Data sources")</button>
+                @onclick="() => _tab = SettingsTab.DataSources"><Icon Name="sources" Class="tab-icon" Size="16" />@T("Data sources")</button>
     </li>
 </ul>
 

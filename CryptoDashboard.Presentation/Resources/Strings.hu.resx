@@ -1012,4 +1012,70 @@
   <data name="Want to test a strategy? Try the &lt;a href=&quot;simulator&quot;&gt;trade simulator&lt;/a&gt;." xml:space="preserve">
     <value>Szeretne stratégiát tesztelni? Próbálja ki a &lt;a href="simulator"&gt;kereskedési szimulátort&lt;/a&gt;.</value>
   </data>
+  <data name="Stale" xml:space="preserve">
+    <value>Elavult</value>
+  </data>
+  <data name="Not streaming" xml:space="preserve">
+    <value>Nincs adatfolyam</value>
+  </data>
+  <data name="Waiting for ticks" xml:space="preserve">
+    <value>Árfolyamokra várunk</value>
+  </data>
+  <data name="Live chart" xml:space="preserve">
+    <value>Élő grafikon</value>
+  </data>
+  <data name="The last {0} ticks, newest on the right." xml:space="preserve">
+    <value>Az utolsó {0} árfolyam, a legfrissebb jobbra.</value>
+  </data>
+  <data name="Need at least two ticks to draw the chart." xml:space="preserve">
+    <value>A grafikonhoz legalább két árfolyam kell.</value>
+  </data>
+  <data name="Since {0}" xml:space="preserve">
+    <value>{0} óta</value>
+  </data>
+  <data name="Since the previous tick" xml:space="preserve">
+    <value>Az előző árfolyamhoz képest</value>
+  </data>
+  <data name="Change, live window" xml:space="preserve">
+    <value>Változás, élő időszak</value>
+  </data>
+  <data name="Recent ticks" xml:space="preserve">
+    <value>Legutóbbi árfolyamok</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Idő</value>
+  </data>
+  <data name="24 h high" xml:space="preserve">
+    <value>24 órás csúcs</value>
+  </data>
+  <data name="24 h low" xml:space="preserve">
+    <value>24 órás mélypont</value>
+  </data>
+  <data name="24 h volume" xml:space="preserve">
+    <value>24 órás forgalom</value>
+  </data>
+  <data name="About {0} USDT" xml:space="preserve">
+    <value>Kb. {0} USDT</value>
+  </data>
+  <data name="Updated {0} s ago" xml:space="preserve">
+    <value>{0} másodperce frissítve</value>
+  </data>
+  <data name="Green means the price rose since the previous tick, red means it fell." xml:space="preserve">
+    <value>Zöld: az ár emelkedett, piros: csökkent, az előző árfolyamhoz képest.</value>
+  </data>
+  <data name="Position in the 24 h range" xml:space="preserve">
+    <value>Helyzet a 24 órás sávban</value>
+  </data>
+  <data name="{0}% of the 24 h range" xml:space="preserve">
+    <value>a 24 órás sáv {0}%-a</value>
+  </data>
+  <data name="Price chart of the latest ticks" xml:space="preserve">
+    <value>Az utolsó árfolyamok grafikonja</value>
+  </data>
+  <data name="High {0}" xml:space="preserve">
+    <value>Csúcs {0}</value>
+  </data>
+  <data name="Low {0}" xml:space="preserve">
+    <value>Mélypont {0}</value>
+  </data>
 </root>

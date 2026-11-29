@@ -1,4 +1,5 @@
 @page "/market-cap"
+@using CryptoDashboard.Components
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Charts
@@ -10,7 +11,7 @@
 
 <header class="page-header">
     <span class="eyebrow">@T("Market size")</span>
-    <h1 data-testid="@TestIds.MarketCapHeading">@T("Market capitalization")</h1>
+    <h1 data-testid="@TestIds.MarketCapHeading"><Icon Name="market" Class="page-icon" Size="28" />@T("Market capitalization")</h1>
     <p class="page-lead">
         @T("Market capitalization is the latest daily close multiplied by the circulating supply. The total covers the coins selected in Settings, not the whole crypto market.")
     </p>

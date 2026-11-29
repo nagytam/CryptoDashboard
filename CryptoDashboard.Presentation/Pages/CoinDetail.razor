@@ -16,7 +16,7 @@
         <a href="">@T("Prices")</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">@T("Not found")</span>
     </nav>
     <div class="empty-state">
-        <h1 data-testid="@TestIds.CoinHeading">@T("Coin not found")</h1>
+        <h1 data-testid="@TestIds.CoinHeading"><Icon Name="prices" Class="page-icon" Size="28" />@T("Coin not found")</h1>
         <p>@F("No price history is available for \"{0}\".", Symbol)</p>
         <a class="btn btn-primary" href="">@T("Back to prices")</a>
     </div>
@@ -29,7 +29,7 @@ else
 
     <header class="page-header">
         <span class="eyebrow">@_coin.CoinSymbol · @T("Daily candles")</span>
-        <h1 data-testid="@TestIds.CoinHeading">@_coin.Name</h1>
+        <h1 data-testid="@TestIds.CoinHeading"><Icon Name="prices" Class="page-icon" Size="28" />@_coin.Name</h1>
         <p class="page-lead">
             @T("Daily prices in USD from") <DataSourceCredit Source="_historySource" />.
             @T("Latest candle:") <strong>@PriceFormatting.Date(_latest.Date)</strong>.
