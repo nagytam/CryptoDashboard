@@ -1132,4 +1132,16 @@
   <data name="Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation." xml:space="preserve">
     <value>Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation.</value>
   </data>
+  <data name="Show on the chart" xml:space="preserve">
+    <value>Show on the chart</value>
+  </data>
+  <data name="Coin price" xml:space="preserve">
+    <value>Coin price</value>
+  </data>
+  <data name="M2 and national debt (USD trillions)" xml:space="preserve">
+    <value>M2 and national debt (USD trillions)</value>
+  </data>
+  <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
+    <value>The coin price uses the right-hand axis in USD. The range buttons apply to every line shown.</value>
+  </data>
 </root>

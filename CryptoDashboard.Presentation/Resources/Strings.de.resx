@@ -1132,4 +1132,16 @@
   <data name="Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation." xml:space="preserve">
     <value>Die gesamten Staatsschulden sind die von der Öffentlichkeit gehaltenen Schulden zuzüglich der Bestände der Regierung innerhalb der Regierung. Die Werte stammen aus der vierteljährlichen Reihe GFDEBTN der Federal Reserve Bank of St. Louis (FRED), die sie vom US-Finanzministerium übernimmt. Sie dienen nur als Größenangabe, nicht als Prognose oder Empfehlung.</value>
   </data>
+  <data name="Show on the chart" xml:space="preserve">
+    <value>Im Diagramm anzeigen</value>
+  </data>
+  <data name="Coin price" xml:space="preserve">
+    <value>Coin-Kurs</value>
+  </data>
+  <data name="M2 and national debt (USD trillions)" xml:space="preserve">
+    <value>M2 und Staatsverschuldung (Billionen USD)</value>
+  </data>
+  <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
+    <value>Der Coin-Kurs verwendet die rechte Achse in USD. Die Zeitraum-Schaltflächen gelten für alle angezeigten Linien.</value>
+  </data>
 </root>

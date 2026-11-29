@@ -55,6 +55,7 @@ public static class TestIds
     public const string MoneySupplyLatest = "money-supply-latest";
     public const string MoneySupplyChange = "money-supply-change";
     public const string MoneySupplyHistoryChart = "money-supply-history-chart";
+    public const string MoneySupplyOverlays = "money-supply-overlays";
     // National debt page
     public const string NationalDebtHeading = "national-debt-heading";
     public const string NationalDebtTotal = "national-debt-total";
