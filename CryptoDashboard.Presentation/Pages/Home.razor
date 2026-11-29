@@ -21,6 +21,11 @@
     </p>
 </header>
 
+@if (_stale)
+{
+    <div class="alert alert-warning" role="status">@F("The newest daily price is from {0}, more than {1} days ago. The prices may be out of date.", _latestCandle, DataFreshness.MaxAgeDays)</div>
+}
+
 @if (_coins.Count == 0)
 {
     <div class="alert alert-warning">@T("No price history has been embedded in this build.")</div>
@@ -58,9 +63,6 @@ else
         </div>
     </div>
 
-    <p class="small text-muted mb-2">
-        @T("Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored fitted parameters. The parameters were fitted to the full price history, so the levels describe past prices and are not a forecast. Each shows its percentage from the latest close and the strategy name.")
-    </p>
     <div class="table-card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -100,10 +102,9 @@ else
                                 @if (_nextSignals[coin.Symbol].Buy is { } level)
                                 {
                                     <div class="fw-semibold text-success"><span class="visually-hidden">@T("Buy trigger:") </span>$@PriceFormatting.Price(level.TriggerClose)</div>
-                                    <div class="cell-note" title="@(T("Close of tomorrow's candle that would trigger the signal"))">
+                                    <div class="cell-note">
                                         @PriceFormatting.Percent(level.PercentFromCurrent) · @level.StrategyName
                                     </div>
-                                    <div class="cell-note">@F("Based on the {0} close", PriceFormatting.Date(latest.Date))</div>
                                 }
                                 else
                                 {
@@ -114,10 +115,9 @@ else
                                 @if (_nextSignals[coin.Symbol].Sell is { } sellLevel)
                                 {
                                     <div class="fw-semibold text-danger"><span class="visually-hidden">@T("Sell trigger:") </span>$@PriceFormatting.Price(sellLevel.TriggerClose)</div>
-                                    <div class="cell-note" title="@(T("Close of tomorrow's candle that would trigger the signal"))">
+                                    <div class="cell-note">
                                         @PriceFormatting.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
                                     </div>
-                                    <div class="cell-note">@F("Based on the {0} close", PriceFormatting.Date(latest.Date))</div>
                                 }
                                 else
                                 {
@@ -136,6 +136,7 @@ else
 
     <p class="chart-hint mt-2 mb-0">
         @T("Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored fitted parameters would signal. The parameters were fitted to the full price history, so these levels describe past prices and are not a forecast. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.")
+        @F("The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level.", _latestCandle)
     </p>
 
     <h2 class="section-title">@T("Trading signals")</h2>
@@ -176,6 +177,7 @@ else
     private Dictionary<string, (NextSignal? Buy, NextSignal? Sell)> _nextSignals = [];
     private string _latestData = T("n/a");
     private string _latestCandle = T("n/a");
+    private bool _stale;
 
     private sealed record SignalRow(
         string CoinName,
@@ -195,6 +197,7 @@ else
         var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
         var candleDate = newest == default ? T("n/a") : PriceFormatting.Date(newest);
         _latestCandle = candleDate;
+        _stale = newest != default && DataFreshness.IsStale(newest, DateOnly.FromDateTime(DateTime.UtcNow));
 
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
             ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"

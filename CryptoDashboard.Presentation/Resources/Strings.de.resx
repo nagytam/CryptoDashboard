@@ -76,9 +76,6 @@
   <data name="Ask about the prices" xml:space="preserve">
     <value>Fragen Sie nach den Kursen</value>
   </data>
-  <data name="Answers come from the daily price history on this page. The model looks up figures with tools, so it quotes the data rather than recalling prices." xml:space="preserve">
-    <value>Die Antworten stammen aus der täglichen Kurshistorie auf dieser Seite. Das Modell ruft Zahlen mit Werkzeugen ab und zitiert daher die Daten, statt Kurse aus dem Gedächtnis wiederzugeben.</value>
-  </data>
   <data name="Ask about a coin or a period…" xml:space="preserve">
     <value>Fragen Sie nach einer Kryptowährung oder einem Zeitraum…</value>
   </data>
@@ -192,9 +189,6 @@
   </data>
   <data name="Close of tomorrow&#x27;s candle that would trigger the signal" xml:space="preserve">
     <value>Schlusskurs der Kerze von morgen, der das Signal auslösen würde</value>
-  </data>
-  <data name="Based on the {0} close" xml:space="preserve">
-    <value>Basierend auf dem Schlusskurs vom {0}</value>
   </data>
   <data name="n/a" xml:space="preserve">
     <value>k. A.</value>
@@ -408,12 +402,6 @@
   </data>
   <data name="Simulation period" xml:space="preserve">
     <value>Simulationszeitraum</value>
-  </data>
-  <data name="Search the parameter grid of the selected strategy and apply the best parameters" xml:space="preserve">
-    <value>Das Parameterraster der gewählten Strategie durchsuchen und die besten Parameter übernehmen</value>
-  </data>
-  <data name="Auto" xml:space="preserve">
-    <value>Auto</value>
   </data>
   <data name="Run simulation" xml:space="preserve">
     <value>Simulation starten</value>
@@ -759,9 +747,6 @@
   </data>
   <data name="Machine learning" xml:space="preserve">
     <value>Maschinelles Lernen</value>
-  </data>
-  <data name="Forecast the daily close of a coin with ML.NET singular spectrum analysis (SSA). The model learns only from the daily closes of the coin you pick. The shaded band is the 95% confidence range." xml:space="preserve">
-    <value>Prognostizieren Sie den täglichen Schlusskurs einer Kryptowährung mit ML.NET-Singulärspektrumanalyse (SSA). Das Modell lernt nur aus den täglichen Schlusskursen der gewählten Kryptowährung. Das schattierte Band ist der 95-%-Konfidenzbereich.</value>
   </data>
   <data name="No price history has been embedded in this build, so there is nothing to forecast." xml:space="preserve">
     <value>In diesem Build sind keine Kursdaten eingebettet, daher gibt es nichts zu prognostizieren.</value>
@@ -1120,9 +1105,6 @@
   <data name="Latest data" xml:space="preserve">
     <value>Neueste Daten</value>
   </data>
-  <data name="Figures are quarterly and published with a delay" xml:space="preserve">
-    <value>Die Werte erscheinen vierteljährlich und mit Verzögerung</value>
-  </data>
   <data name="Total public debt over time" xml:space="preserve">
     <value>Gesamte Staatsschulden im Zeitverlauf</value>
   </data>
@@ -1155,9 +1137,6 @@
   </data>
   <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
     <value>Die M2-Geldmenge nutzt die linke Achse in Billionen USD, der Coin-Kurs die rechte Achse in USD. Die Bereichsschaltflächen gelten für beide Linien.</value>
-  </data>
-  <data name="Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored fitted parameters. The parameters were fitted to the full price history, so the levels describe past prices and are not a forecast. Each shows its percentage from the latest close and the strategy name." xml:space="preserve">
-    <value>Nächster Kauf (grün) und nächster Verkauf (rot) sind Auslösekurse der RSI-Strategie mit den gespeicherten angepassten Parametern. Die Parameter wurden an die gesamte Kursgeschichte angepasst, daher beschreiben die Werte vergangene Kurse und sind keine Prognose. Jeder Wert zeigt seinen Prozentsatz zum letzten Schlusskurs und den Namen der Strategie.</value>
   </data>
   <data name="The latest buy or sell signal of each known strategy, using the fitted parameters stored for each coin. The parameters were fitted to the full price history, so they describe past prices and do not predict the future. A signal is set at a day's close and executed at the next day's opening price. It is based on past prices only, not financial advice." xml:space="preserve">
     <value>Das jeweils letzte Kauf- oder Verkaufssignal jeder bekannten Strategie mit den gespeicherten angepassten Parametern je Kryptowährung. Die Parameter wurden an die gesamte Kursgeschichte angepasst, sie beschreiben also vergangene Kurse und sagen die Zukunft nicht voraus. Ein Signal entsteht zum Tagesschluss und wird zum Eröffnungskurs des nächsten Tages ausgeführt. Es beruht nur auf vergangenen Kursen und ist keine Finanzberatung.</value>
@@ -1215,5 +1194,128 @@
   </data>
   <data name="Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored fitted parameters would signal. The parameters were fitted to the full price history, so these levels describe past prices and are not a forecast. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time." xml:space="preserve">
     <value>Der nächste Kauf ist der Kurs am oder unter dem letzten Schlusskurs, der nächste Verkauf der Kurs am oder über ihm, bei dem die RSI-Strategie mit den gespeicherten angepassten Parametern ein Signal gäbe. Die Parameter wurden an die gesamte Kursgeschichte angepasst, diese Niveaus beschreiben also vergangene Kurse und sind keine Prognose. Jeder ist der Schlusskurs der Kerze von morgen, die ihn auslösen würde. Das sind Auslöser, keine empfohlenen Orders: Die Strategie bleibt bis zu diesem Schlusskurs in ihrer Position, und Sie können jederzeit handeln.</value>
+  </data>
+  <data name="The US M2 money stock: cash, checking and savings deposits, small time deposits and retail money market funds." xml:space="preserve">
+    <value>Der US-Geldbestand M2: Bargeld, Giro- und Spareinlagen, kleine Termineinlagen und Geldmarktfonds für Privatkunden.</value>
+  </data>
+  <data name="Monthly, seasonally adjusted, from the St. Louis Fed (FRED, series M2SL)." xml:space="preserve">
+    <value>Monatlich, saisonbereinigt, von der St. Louis Fed (FRED, Reihe M2SL).</value>
+  </data>
+  <data name="No money supply history is embedded in this build." xml:space="preserve">
+    <value>In diesem Build ist kein Geldmengenverlauf enthalten.</value>
+  </data>
+  <data name="Latest M2 money stock" xml:space="preserve">
+    <value>Aktueller M2-Geldbestand</value>
+  </data>
+  <data name="As of {0}" xml:space="preserve">
+    <value>Stand {0}</value>
+  </data>
+  <data name="Latest month against the same month one year earlier" xml:space="preserve">
+    <value>Letzter Monat gegenüber demselben Monat ein Jahr zuvor</value>
+  </data>
+  <data name="{0} months" xml:space="preserve">
+    <value>{0} Monate</value>
+  </data>
+  <data name="From {0} to {1}" xml:space="preserve">
+    <value>Von {0} bis {1}</value>
+  </data>
+  <data name="M2 money stock over time" xml:space="preserve">
+    <value>M2-Geldbestand im Zeitverlauf</value>
+  </data>
+  <data name="M2 (USD trillions)" xml:space="preserve">
+    <value>M2 (Billionen USD)</value>
+  </data>
+  <data name="Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data." xml:space="preserve">
+    <value>Geldmengenzahlen werden mit Verzögerung veröffentlicht und können korrigiert werden. Es sind die amtlichen Reihen, wie sie in diesem Build enthalten sind, keine Live-Daten.</value>
+  </data>
+  <data name="A rising money stock does not by itself predict crypto prices, and this page is not a recommendation." xml:space="preserve">
+    <value>Ein steigender Geldbestand allein sagt keine Kryptopreise voraus, und diese Seite ist keine Empfehlung.</value>
+  </data>
+  <data name="Chart summary: latest M2 money stock of {0} as of {1}. Change over the last year: {2}." xml:space="preserve">
+    <value>Diagrammzusammenfassung: aktueller M2-Geldbestand von {0}, Stand {1}. Veränderung im letzten Jahr: {2}.</value>
+  </data>
+  <data name="Latest quarter of the debt series. Figures are quarterly and published with a delay" xml:space="preserve">
+    <value>Letztes Quartal der Schuldenreihe. Die Werte erscheinen quartalsweise und mit Verzögerung</value>
+  </data>
+  <data name="Chart summary: total public debt of {0} in the quarter starting {1}. Change over the last year: {2}." xml:space="preserve">
+    <value>Diagrammzusammenfassung: Staatsverschuldung insgesamt von {0} im Quartal ab {1}. Veränderung im letzten Jahr: {2}.</value>
+  </data>
+  <data name="Optimise parameters" xml:space="preserve">
+    <value>Parameter optimieren</value>
+  </data>
+  <data name="Optimise parameters searches the parameter grid of the selected strategy over the selected coin and period, fills in the best values and runs the simulation." xml:space="preserve">
+    <value>Parameter optimieren durchsucht das Parameterraster der gewählten Strategie für die gewählte Münze und den Zeitraum, trägt die besten Werte ein und startet die Simulation.</value>
+  </data>
+  <data name="Restore optimal values" xml:space="preserve">
+    <value>Optimale Werte wiederherstellen</value>
+  </data>
+  <data name="Fee (USD)" xml:space="preserve">
+    <value>Gebühr (USD)</value>
+  </data>
+  <data name="The newest daily price is from {0}, more than {1} days ago. The prices may be out of date." xml:space="preserve">
+    <value>Der neueste Tageskurs stammt vom {0}, vor mehr als {1} Tagen. Die Kurse sind möglicherweise veraltet.</value>
+  </data>
+  <data name="The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level." xml:space="preserve">
+    <value>Die Auslöser und ihre Prozentwerte beruhen auf dem letzten Schlusskurs vom {0}. Jede Zeile nennt die Strategie, die den Wert liefert.</value>
+  </data>
+  <data name="The newest daily candle of this coin is from {0}, more than {1} days ago. The prices may be out of date." xml:space="preserve">
+    <value>Die neueste Tageskerze dieser Münze stammt vom {0}, vor mehr als {1} Tagen. Die Kurse sind möglicherweise veraltet.</value>
+  </data>
+  <data name="Choose a daily source in Settings to export its prices." xml:space="preserve">
+    <value>Wählen Sie unter Einstellungen eine tägliche Quelle, um ihre Kurse zu exportieren.</value>
+  </data>
+  <data name="This coin has no daily candles in this source, so there is nothing to export." xml:space="preserve">
+    <value>Diese Münze hat in dieser Quelle keine Tageskerzen, daher gibt es nichts zu exportieren.</value>
+  </data>
+  <data name="This coin is not selected in Settings, so its page is hidden. Select it there to show it." xml:space="preserve">
+    <value>Diese Münze ist in den Einstellungen nicht ausgewählt, daher ist ihre Seite ausgeblendet. Wählen Sie sie dort aus, um sie anzuzeigen.</value>
+  </data>
+  <data name="Chart summary: {0} daily candles from {1} to {2}, closing at ${3} on the last day. Change over {4}: {5}. The daily history table below lists every candle." xml:space="preserve">
+    <value>Diagrammzusammenfassung: {0} Tageskerzen von {1} bis {2}, letzter Schlusskurs ${3}. Veränderung über {4}: {5}. Die Tabelle der täglichen Kurse unten listet jede Kerze auf.</value>
+  </data>
+  <data name="The assistant answers from the daily price source chosen in Settings. It is instructed to look up each figure with its price tools rather than recall it, but its answers can still be wrong, so check them against the price tables." xml:space="preserve">
+    <value>Der Assistent antwortet mit der in den Einstellungen gewählten täglichen Kursquelle. Er soll jede Zahl mit seinen Kurswerkzeugen nachschlagen statt sie aus dem Gedächtnis zu nennen, doch seine Antworten können trotzdem falsch sein. Prüfen Sie sie daher anhand der Kurstabellen.</value>
+  </data>
+  <data name="Thinking…" xml:space="preserve">
+    <value>Denke nach…</value>
+  </data>
+  <data name="Looking up the price data…" xml:space="preserve">
+    <value>Kursdaten werden abgefragt…</value>
+  </data>
+  <data name="Clear conversation" xml:space="preserve">
+    <value>Unterhaltung löschen</value>
+  </data>
+  <data name="Stopped. Ask again when you are ready." xml:space="preserve">
+    <value>Angehalten. Stellen Sie die Frage gern erneut.</value>
+  </data>
+  <data name="Economic data" xml:space="preserve">
+    <value>Wirtschaftsdaten</value>
+  </data>
+  <data name="The money supply and national debt figures come from the Federal Reserve Bank of St. Louis (FRED), which takes them from the Federal Reserve and the US Treasury. They are published with a delay and can be revised. They describe the US economy only, and they are not a forecast of crypto prices." xml:space="preserve">
+    <value>Die Angaben zur Geldmenge und zur Staatsverschuldung stammen von der Federal Reserve Bank of St. Louis (FRED), die sie von der Federal Reserve und dem US-Finanzministerium übernimmt. Sie werden mit Verzögerung veröffentlicht und können korrigiert werden. Sie beschreiben nur die US-Wirtschaft und sind keine Prognose für Kryptopreise.</value>
+  </data>
+  <data name="Circulating supply figures" xml:space="preserve">
+    <value>Umlaufmengen</value>
+  </data>
+  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values, each with its date. These figures are not live data and can be out of date." xml:space="preserve">
+    <value>Die Umlaufmenge für die Seite Marktkapitalisierung wird von Hand als Näherungswerte eingetragen, jeweils mit Datum. Diese Zahlen sind keine Live-Daten und können veraltet sein.</value>
+  </data>
+  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
+    <value>Die Prognoseseite zeigt ein statistisches Modell, das an die vergangenen täglichen Schlusskurse einer Münze angepasst ist. Es kennt keine Nachrichten, Ereignisse oder Marktlagen. Das Band ist eine Schätzung der jüngsten Volatilität, keine Garantie für den künftigen Kurs, und die Seite zeigt nicht, wie genau das Modell in der Vergangenheit war.</value>
+  </data>
+  <data name="Price assistant" xml:space="preserve">
+    <value>Preisassistent</value>
+  </data>
+  <data name="The price assistant is an AI model. Its answers can be wrong, even when it uses the price tools, so check any figure you rely on against the price tables." xml:space="preserve">
+    <value>Der Preisassistent ist ein KI-Modell. Seine Antworten können falsch sein, auch wenn er die Kurswerkzeuge nutzt. Prüfen Sie daher jede Zahl, auf die Sie sich verlassen, anhand der Kurstabellen.</value>
+  </data>
+  <data name="Forecast the daily close of a coin with a linear regression (ML.NET SDCA) on its past daily log returns. The model learns only from the daily closes of the coin you pick. The shaded band is the 95% confidence range." xml:space="preserve">
+    <value>Prognostiziert den täglichen Schlusskurs einer Münze mit einer linearen Regression (ML.NET SDCA) auf ihren vergangenen täglichen logarithmischen Renditen. Das Modell lernt nur aus den täglichen Schlusskursen der gewählten Münze. Das farbige Band ist der 95-%-Konfidenzbereich.</value>
+  </data>
+  <data name="Only the text is translated. Numbers, dates and prices use the same notation in every language, such as 1,234.56 and 2026-11-29, and all amounts are in USD." xml:space="preserve">
+    <value>Nur der Text ist übersetzt. Zahlen, Datumsangaben und Preise verwenden in jeder Sprache dieselbe Schreibweise, etwa 1,234.56 und 2026-11-29, und alle Beträge sind in USD.</value>
+  </data>
+  <data name="Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin." xml:space="preserve">
+    <value>Diagrammzusammenfassung: Gesamtmarktkapitalisierung von ${0} am {1}, über {2} Tage ab {3}. Die Tabelle oben listet jede Münze auf.</value>
   </data>
 </root>

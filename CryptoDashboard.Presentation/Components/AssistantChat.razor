@@ -36,12 +36,19 @@ else
         </div>
         <div class="card-body">
             <p class="text-muted small mb-3">
-                @T("Answers come from the daily price history on this page. The model looks up figures with tools, so it quotes the data rather than recalling prices.")
+                @T("The assistant answers from the daily price source chosen in Settings. It is instructed to look up each figure with its price tools rather than recall it, but its answers can still be wrong, so check them against the price tables.")
             </p>
 
-            <SfAIAssistView Height="420px"
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <span class="small text-muted" role="status" aria-live="polite">@_progress</span>
+                <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_busy || _history.Count == 0)" @onclick="ClearConversation">@T("Clear conversation")</button>
+            </div>
+
+            <SfAIAssistView @key="_viewKey"
+                            Height="420px"
                             PromptPlaceholder="@(T("Ask about a coin or a period…"))"
-                            PromptRequested="OnPromptRequested" />
+                            PromptRequested="OnPromptRequested"
+                            ResponseStopped="OnResponseStopped" />
         </div>
     </section>
 }
@@ -52,6 +59,17 @@ else
 
     /// <summary>Null while the model is being asked; then its availability word, "available" when it can answer.</summary>
     private string? _availability;
+
+    /// <summary>Cancels the question being answered when the user presses Stop in the view.</summary>
+    private CancellationTokenSource? _cancellation;
+
+    /// <summary>A short status line shown while the model works, such as the lookup it is doing.</summary>
+    private string? _progress;
+
+    /// <summary>Changed to start a new view, which clears the conversation shown on screen.</summary>
+    private int _viewKey;
+
+    private bool _busy => _cancellation is not null;
 
     protected override async Task OnInitializedAsync()
     {
@@ -68,12 +86,26 @@ else
 
         var historyLength = _history.Count;
         _history.Add(ChatMessage.User(question));
+        _cancellation = new CancellationTokenSource();
+        _progress = T("Thinking…");
 
         try
         {
             // The assistant answers from the daily source the user chose in Settings.
             ActiveSource.Name = (await UserSettings.LoadAsync()).DailySource;
-            args.Response = await Assistant.AskAsync(_history);
+            args.Response = await Assistant.AskAsync(
+                _history,
+                _ =>
+                {
+                    _progress = T("Looking up the price data…");
+                    StateHasChanged();
+                },
+                _cancellation.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            _history.RemoveRange(historyLength, _history.Count - historyLength);
+            args.Response = T("Stopped. Ask again when you are ready.");
         }
         catch (Exception exception)
         {
@@ -85,5 +117,19 @@ else
                 : T(" Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration.");
             args.Response = F("The assistant could not answer: {0}", exception.Message) + hint;
         }
+        finally
+        {
+            _progress = null;
+            _cancellation?.Dispose();
+            _cancellation = null;
+        }
+    }
+
+    private void OnResponseStopped(ResponseStoppedEventArgs args) => _cancellation?.Cancel();
+
+    private void ClearConversation()
+    {
+        _history.Clear();
+        _viewKey++;
     }
 }

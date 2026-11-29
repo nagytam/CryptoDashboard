@@ -17,7 +17,14 @@
     </nav>
     <div class="empty-state">
         <h1 data-testid="@TestIds.CoinHeading"><Icon Name="prices" Class="page-icon" Size="28" />@T("Coin not found")</h1>
-        <p>@F("No price history is available for \"{0}\".", Symbol)</p>
+        @if (_notSelected)
+        {
+            <p>@T("This coin is not selected in Settings, so its page is hidden. Select it there to show it.")</p>
+        }
+        else
+        {
+            <p>@F("No price history is available for \"{0}\".", Symbol)</p>
+        }
         <a class="btn btn-primary" href="">@T("Back to prices")</a>
     </div>
 }
@@ -82,6 +89,10 @@ else
                 <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the toolbar to reset.")</span>
             </div>
 
+            @if (_windowRows.Count > 0)
+            {
+                <p class="chart-hint mt-2 mb-2">@F("Chart summary: {0} daily candles from {1} to {2}, closing at ${3} on the last day. Change over {4}: {5}. The daily history table below lists every candle.", _windowRows.Count, PriceFormatting.Date(DateOnly.FromDateTime(_windowRows[0].Date)), PriceFormatting.Date(DateOnly.FromDateTime(_windowRows[^1].Date)), PriceFormatting.Price(_windowRows[^1].Close), _selectedRange.Label, PriceFormatting.Percent(_rangeChange))</p>
+            }
             <SfChart @key="@($"{_coin.Symbol}-{_selectedRange.Label}")"
                      Height="480px"
                      Width="100%"
@@ -185,6 +196,8 @@ else
     private List<HistoryRow> _windowRows = [];
     private PriceSource? _historySource;
     private string _dailySource = "";
+    private IReadOnlyList<string> _selectedCoins = [];
+    private bool _notSelected;
     private List<ChartCandle> _chartData = [];
     private decimal? _rangeChange;
     private CoinPrice? _rangeHigh;
@@ -199,12 +212,17 @@ else
         var settings = await UserSettings.LoadAsync();
         _historySource = DataSourceSelection.HistorySources(settings).FirstOrDefault();
         _dailySource = settings.DailySource;
+        _selectedCoins = settings.Coins;
     }
 
     protected override void OnParametersSet()
     {
-        _coin = PriceHistory.CoinsFrom(_dailySource).FirstOrDefault(c =>
+        var candidate = PriceHistory.CoinsFrom(_dailySource).FirstOrDefault(c =>
             string.Equals(c.Symbol, Symbol, StringComparison.OrdinalIgnoreCase) && c.Latest is not null);
+
+        // The coin pages follow the selection in Settings, as the lists do: a deselected coin has no page.
+        _notSelected = candidate is not null && !_selectedCoins.Contains(candidate.Symbol, StringComparer.Ordinal);
+        _coin = _notSelected ? null : candidate;
         _latest = _coin?.Latest;
         _pageTitle = _coin is null ? T("Price history") : F("{0} price history", _coin.Name);
 

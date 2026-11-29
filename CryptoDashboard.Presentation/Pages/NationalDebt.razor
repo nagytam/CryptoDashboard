@@ -48,7 +48,7 @@ else
             <div class="card stat">
                 <div class="stat-label">@T("Latest data")</div>
                 <div class="stat-value">@_latestData</div>
-                <div class="stat-sub">@T("Figures are quarterly and published with a delay")</div>
+                <div class="stat-sub">@T("Latest quarter of the debt series. Figures are quarterly and published with a delay")</div>
             </div>
         </div>
     </div>
@@ -68,6 +68,7 @@ else
                 </div>
                 <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
             </div>
+            <p class="chart-hint mt-2 mb-2">@F("Chart summary: total public debt of {0} in the quarter starting {1}. Change over the last year: {2}.", "$" + PriceFormatting.Compact(_latest.Value * 1_000_000m), PriceFormatting.Date(_latest.Date), PriceFormatting.Percent(_yearChangePercent))</p>
             <div data-testid="@TestIds.NationalDebtChart">
             <SfChart @key="_selectedRange.Label"
                      Height="420px"
@@ -220,9 +221,8 @@ else
             _yearChangePercent = (_latest.Value - _yearAgo.Value) / _yearAgo.Value * 100m;
         }
 
-        _latestData = PriceHistory.LastUpdatedUtc is { } updated
-            ? updated.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)
-            : T("n/a");
+        // The date of the debt series itself, not the time the prices were last updated.
+        _latestData = PriceFormatting.Date(_latest.Date);
 
         ApplyRange(_selectedRange);
     }

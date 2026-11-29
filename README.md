@@ -25,7 +25,7 @@ inside it, never the ones outside it.
   one gzip-compressed (highest level) history file per coin and source into `CryptoDashboard.Infrastructure/Data/`:
   Yahoo Finance to `BTCUSDT.txt.gz`, ..., Binance Daily (public market data API) to `binance/BTCUSDT.txt.gz`, ...
   and Coinbase Daily (Coinbase Exchange market data API, USD pairs) to `coinbase/BTCUSDT.txt.gz`, ...
-  Re-running it only fetches new days.
+  Re-running it fetches the last stored day again, together with any newer days, and it logs every stored day whose values changed.
 - `CryptoDashboard.Server/` – serves the published client, for local runs and the scenario tests.
 
 Unit tests sit next to each layer (`CryptoDashboard.*.Tests/`), and `CryptoDashboard.Scenarios.Tests/` holds
@@ -36,6 +36,16 @@ Playwright:
 ```bash
 dotnet test CryptoDashboard.slnx
 ```
+
+The browser scenarios need Chromium for Playwright, which is not part of the NuGet package. Install it once after
+a build, from the scenario project's output folder (the path below is for Release):
+
+```bash
+pwsh CryptoDashboard.Scenarios.Tests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
+```
+
+`--with-deps` installs the system libraries Chromium needs on Ubuntu; leave it out on other systems if they are
+already present. CI runs the same steps.
 
 
 ## Updating the prices

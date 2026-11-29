@@ -23,6 +23,11 @@
     </p>
 </header>
 
+@if (_stale)
+{
+    <div class="alert alert-warning" role="status">@F("The newest daily candle of this coin is from {0}, more than {1} days ago. The prices may be out of date.", _latestCandle, DataFreshness.MaxAgeDays)</div>
+}
+
 @if (_coins.Count == 0)
 {
     <div class="alert alert-warning">@T("No price history has been embedded in this build.")</div>
@@ -92,6 +97,10 @@ else
                     <button type="button" class="btn btn-outline-primary" disabled="@(_rows.Count == 0)" @onclick="ExportCsvAsync">@T("Export CSV")</button>
                     <button type="button" class="btn btn-primary" disabled="@(_rows.Count == 0)" @onclick="ExportExcelAsync">@T("Export Excel")</button>
                 </div>
+                @if (ExportUnavailableReason is { } reason)
+                {
+                    <div class="small text-muted text-lg-end mt-1">@reason</div>
+                }
             </div>
         </div>
         @if (_exportError is not null)
@@ -160,6 +169,15 @@ else
     private string _latestCandle = T("n/a");
     private string _firstCandle = T("n/a");
     private string? _exportError;
+    private bool _stale;
+
+    /// <summary>Why the export buttons are disabled, or null when they can be used.</summary>
+    private string? ExportUnavailableReason =>
+        _source is null
+            ? T("Choose a daily source in Settings to export its prices.")
+            : _rows.Count == 0
+                ? T("This coin has no daily candles in this source, so there is nothing to export.")
+                : null;
 
     private IJSObjectReference? _download;
 
@@ -194,10 +212,11 @@ else
         }
 
         _coin = coin;
-        // Only the embedded history has daily candles. The live feeds are listed, but they show no rows.
+        // Only the embedded daily history has candles. The page lists no live feeds, because they have none.
         _rows = PriceHistoryRows.From(coin, _source);
 
         _latestCandle = _rows.Count == 0 ? T("n/a") : PriceFormatting.Date(_rows[^1].Date);
+        _stale = _rows.Count > 0 && DataFreshness.IsStale(_rows[^1].Date, DateOnly.FromDateTime(DateTime.UtcNow));
         _firstCandle = _rows.Count == 0 ? T("n/a") : PriceFormatting.Date(_rows[0].Date);
 
         _gridRows = _order == OldestFirst ? _rows.ToList() : _rows.Reverse().ToList();
