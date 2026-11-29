@@ -9,6 +9,7 @@ Feature: Navigation
     Examples:
       | menu item   | heading            |
       | Simulator   | Trade simulator    |
+      | History     | Price history      |
       | Gemini Nano | Gemini Nano status |
       | Disclaimer  | Disclaimer         |
       | Prices      | Crypto prices      |
@@ -20,6 +21,7 @@ Feature: Navigation
     Examples:
       | route          | heading            |
       | simulator      | Trade simulator    |
+      | history        | Price history      |
       | coin/BTCUSDT   | Bitcoin            |
       | gemini-nano    | Gemini Nano status |
       | disclaimer     | Disclaimer         |

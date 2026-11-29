@@ -12,10 +12,15 @@ public static class TestIds
     public const string SimulatorHeading = "simulator-heading";
     public const string CoinHeading = "coin-heading";
     public const string GeminiNanoHeading = "gemini-nano-heading";
+    public const string PriceHistoryHeading = "price-history-heading";
 
     // Home page
     public const string CoinChartLink = "coin-chart-link";
 
     // Simulator
     public const string CompareTable = "compare-table";
+
+    // Price history
+    public const string PriceHistoryUpdated = "price-history-updated";
+    public const string PriceHistoryTable = "price-history-table";
 }
