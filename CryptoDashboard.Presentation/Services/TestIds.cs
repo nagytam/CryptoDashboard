@@ -33,6 +33,7 @@ public static class TestIds
     public const string MarketCapShareBar = "market-cap-share-bar";
     public const string MarketCapShareLegend = "market-cap-share-legend";
     public const string MarketCapHistoryChart = "market-cap-history-chart";
+    public const string MarketCapRangeButtons = "market-cap-range-buttons";
 
     // Home page
     public const string CoinChartLink = "coin-chart-link";
