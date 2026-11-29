@@ -17,6 +17,21 @@ public static class PriceFormatting
 
     public static string Volume(decimal value) => value.ToString("N0", CultureInfo.InvariantCulture);
 
+    /// <summary>A large USD amount with a unit suffix, e.g. 1.23T, 456.7B, 12.3M.</summary>
+    public static string Compact(decimal value)
+    {
+        var (scaled, suffix) = Math.Abs(value) switch
+        {
+            >= 1_000_000_000_000m => (value / 1_000_000_000_000m, "T"),
+            >= 1_000_000_000m => (value / 1_000_000_000m, "B"),
+            >= 1_000_000m => (value / 1_000_000m, "M"),
+            _ => (value, ""),
+        };
+
+        var digits = suffix.Length == 0 ? "#,##0" : "#,##0.00";
+        return scaled.ToString(digits, CultureInfo.InvariantCulture) + suffix;
+    }
+
     public static string Quantity(decimal value) => value.ToString("#,##0.########", CultureInfo.InvariantCulture);
 
     public static string Date(DateOnly value) => value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);

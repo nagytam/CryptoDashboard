@@ -8,6 +8,7 @@ Feature: Navigation
 
     Examples:
       | menu item   | heading            |
+      | Market cap  | Market capitalization |
       | Simulator   | Trade simulator    |
       | Gemini Nano | Gemini Nano status |
       | Disclaimer  | Disclaimer         |
@@ -19,6 +20,7 @@ Feature: Navigation
 
     Examples:
       | route          | heading            |
+      | market-cap     | Market capitalization |
       | simulator      | Trade simulator    |
       | coin/BTCUSDT   | Bitcoin            |
       | gemini-nano    | Gemini Nano status |
