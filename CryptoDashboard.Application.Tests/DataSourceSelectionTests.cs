@@ -26,6 +26,14 @@ public class DataSourceSelectionTests
     }
 
     [TestMethod]
+    public void HistorySources_NamesTheCoinbaseDailySourceWhenItIsActive()
+    {
+        var coinbase = new AppSettings(["BTCUSDT"], "Coinbase Daily", "Binance");
+
+        CollectionAssert.AreEqual(new[] { "Coinbase Daily" }, DataSourceSelection.HistorySources(coinbase).Select(s => s.Name).ToArray());
+    }
+
+    [TestMethod]
     public void LiveSources_NamesOnlyTheActiveRealtimeSource()
     {
         var settings = new AppSettings(["BTCUSDT"], "Yahoo Finance", "Kraken");

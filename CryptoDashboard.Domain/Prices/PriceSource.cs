@@ -15,8 +15,14 @@ public static class PriceSources
     /// </summary>
     public static readonly PriceSource BinanceDaily = new("Binance Daily", "https://www.binance.com/");
 
+    /// <summary>
+    /// The source of the embedded Coinbase history: CryptoUpdater downloads the daily USD candles from Coinbase's public
+    /// market data API. Named apart from the Coinbase live feed, for the same reason as Binance Daily.
+    /// </summary>
+    public static readonly PriceSource CoinbaseDaily = new("Coinbase Daily", "https://www.coinbase.com/");
+
     /// <summary>The daily sources, each with its own embedded history.</summary>
-    public static readonly IReadOnlyList<PriceSource> DailyHistory = [YahooFinance, BinanceDaily];
+    public static readonly IReadOnlyList<PriceSource> DailyHistory = [YahooFinance, BinanceDaily, CoinbaseDaily];
 
     /// <summary>Every source the price history selector lists: the history sources and the live price feeds.</summary>
     public static readonly IReadOnlyList<PriceSource> All =

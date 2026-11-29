@@ -92,6 +92,26 @@ public class EmbeddedPriceHistoryTests
     }
 
     [TestMethod]
+    public void CoinsFrom_LoadsTheCoinbaseDailySourceFromItsOwnFiles()
+    {
+        var history = new EmbeddedPriceHistory();
+
+        var coinbase = history.CoinsFrom(PriceSources.CoinbaseDaily.Name);
+        CollectionAssert.AreEqual(
+            new[] { "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT" },
+            coinbase.Select(coin => coin.Symbol).ToArray());
+        foreach (var coin in coinbase)
+        {
+            Assert.IsNotEmpty(coin.Candles);
+        }
+
+        // Coinbase quotes the same USD pairs as Yahoo, but its own trades set the price, so the closes differ.
+        var yahooBtc = history.CoinsFrom(PriceSources.YahooFinance.Name).Single(coin => coin.Symbol == "BTCUSDT");
+        var coinbaseBtc = coinbase.Single(coin => coin.Symbol == "BTCUSDT");
+        Assert.AreNotEqual(yahooBtc.Latest!.Close, coinbaseBtc.Latest!.Close);
+    }
+
+    [TestMethod]
     public void CoinsFrom_IsEmptyForAnUnknownSource()
     {
         Assert.IsEmpty(new EmbeddedPriceHistory().CoinsFrom("Nope"));

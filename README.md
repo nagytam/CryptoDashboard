@@ -21,9 +21,10 @@ inside it, never the ones outside it.
   components, charts and the static assets they use. It depends only on the Application.
 - `CryptoDashboard/` – the Blazor WebAssembly host and the composition root (`Program.cs`), which
   wires the adapters to the ports and hosts the UI. It is the only project that knows every layer.
-- `CryptoUpdater/` – a console app that downloads daily candles from two daily sources and writes
+- `CryptoUpdater/` – a console app that downloads daily candles from three daily sources and writes
   one gzip-compressed (highest level) history file per coin and source into `CryptoDashboard.Infrastructure/Data/`:
-  Yahoo Finance to `BTCUSDT.txt.gz`, ... and Binance Daily (public market data API) to `binance/BTCUSDT.txt.gz`, ...
+  Yahoo Finance to `BTCUSDT.txt.gz`, ..., Binance Daily (public market data API) to `binance/BTCUSDT.txt.gz`, ...
+  and Coinbase Daily (Coinbase Exchange market data API, USD pairs) to `coinbase/BTCUSDT.txt.gz`, ...
   Re-running it only fetches new days.
 - `CryptoDashboard.Server/` – serves the published client, for local runs and the scenario tests.
 
