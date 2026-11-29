@@ -20,7 +20,7 @@
     <h1 data-testid="@TestIds.PriceHistoryHeading">Price history</h1>
     <p class="page-lead">
         Every daily candle of one coin, newest or oldest first. The export downloads the full history of the selected coin,
-        as CSV or as an Excel workbook.
+        as CSV or as an Excel workbook, newest candle first.
     </p>
 </header>
 
@@ -101,55 +101,48 @@ else
         }
     </div>
 
+    @if (_source is null)
+    {
+        <div class="alert alert-info" role="status">
+            No daily price source is selected in Settings, so there are no daily candles to show.
+        </div>
+    }
+
     <h2 class="section-title">@_coin.Name daily prices</h2>
     <p class="section-lead">
         Green changes rose against the previous day, red changes fell. Showing @_gridRows.Count candles,
-        @(_order == OldestFirst ? "oldest" : "newest") first.
+        @(_order == OldestFirst ? "oldest" : "newest") first. The grid loads rows as you scroll.
     </p>
     <div class="table-card">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0" data-testid="@TestIds.PriceHistoryTable">
-                <caption class="visually-hidden">Daily prices of @_coin.Name in USD</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Date</th>
-                        <th scope="col" class="text-end">Open</th>
-                        <th scope="col" class="text-end">High</th>
-                        <th scope="col" class="text-end">Low</th>
-                        <th scope="col" class="text-end">Close</th>
-                        <th scope="col" class="text-end">Change</th>
-                        <th scope="col" class="text-end d-none d-md-table-cell">Volume (USDT)</th>
-                        <th scope="col" class="d-none d-lg-table-cell">Source</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var row in _pageRows)
-                    {
-                        <tr>
-                            <td class="fw-semibold">@PriceFormatting.Date(row.Date)</td>
-                            <td class="text-end">$@PriceFormatting.Price(row.Open)</td>
-                            <td class="text-end">$@PriceFormatting.Price(row.High)</td>
-                            <td class="text-end">$@PriceFormatting.Price(row.Low)</td>
-                            <td class="text-end fw-semibold">$@PriceFormatting.Price(row.Close)</td>
-                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(row.ChangePercent)">@PriceFormatting.Percent(row.ChangePercent)</td>
-                            <td class="text-end d-none d-md-table-cell">@PriceFormatting.Volume(row.Volume)</td>
-                            <td class="d-none d-lg-table-cell text-muted">@row.Source</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+        <div class="history-grid" role="table" aria-label="Daily prices of @_coin.Name in USD"
+             aria-rowcount="@(_gridRows.Count + 1)" data-testid="@TestIds.PriceHistoryTable">
+            <div class="history-grid-row history-grid-head" role="row">
+                <span role="columnheader">Date</span>
+                <span role="columnheader" class="text-end">Open</span>
+                <span role="columnheader" class="text-end">High</span>
+                <span role="columnheader" class="text-end">Low</span>
+                <span role="columnheader" class="text-end">Close</span>
+                <span role="columnheader" class="text-end">Change</span>
+                <span role="columnheader" class="text-end">Volume (USDT)</span>
+                <span role="columnheader">Source</span>
+            </div>
+            <Virtualize Items="_gridRows" Context="row" ItemSize="40">
+                <div class="history-grid-row" role="row">
+                    <span role="cell" class="fw-semibold">@PriceFormatting.Date(row.Date)</span>
+                    <span role="cell" class="text-end">$@PriceFormatting.Price(row.Open)</span>
+                    <span role="cell" class="text-end">$@PriceFormatting.Price(row.High)</span>
+                    <span role="cell" class="text-end">$@PriceFormatting.Price(row.Low)</span>
+                    <span role="cell" class="text-end fw-semibold">$@PriceFormatting.Price(row.Close)</span>
+                    <span role="cell" class="text-end fw-semibold @PriceStyle.ChangeClass(row.ChangePercent)">@PriceFormatting.Percent(row.ChangePercent)</span>
+                    <span role="cell" class="text-end">@PriceFormatting.Volume(row.Volume)</span>
+                    <span role="cell" class="text-muted">@row.Source</span>
+                </div>
+            </Virtualize>
         </div>
     </div>
-
-    <nav class="pager" aria-label="History pages">
-        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page == 0)" @onclick="() => GoToPage(_page - 1)">&larr; Previous</button>
-        <span class="small text-muted" aria-live="polite">Page @(_page + 1) of @PageCount</span>
-        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page >= PageCount - 1)" @onclick="() => GoToPage(_page + 1)">Next &rarr;</button>
-    </nav>
 }
 
 @code {
-    private const int PageSize = 25;
     private const string NewestFirst = "newest";
     private const string OldestFirst = "oldest";
 
@@ -163,16 +156,12 @@ else
     private CoinHistory _coin = null!;
     private IReadOnlyList<PriceHistoryRow> _rows = [];
     private List<PriceHistoryRow> _gridRows = [];
-    private List<PriceHistoryRow> _pageRows = [];
-    private int _page;
     private string _lastUpdated = "unknown";
     private string _latestCandle = "n/a";
     private string _firstCandle = "n/a";
     private string? _exportError;
 
     private IJSObjectReference? _download;
-
-    private int PageCount => Math.Max(1, (int)Math.Ceiling(_gridRows.Count / (double)PageSize));
 
     protected override async Task OnInitializedAsync()
     {
@@ -201,34 +190,25 @@ else
         {
             _rows = [];
             _gridRows = [];
-            _pageRows = [];
             return;
         }
 
         _coin = coin;
+        // Only the embedded history has daily candles. The live feeds are listed, but they show no rows.
         _rows = PriceHistoryRows.From(coin, _source);
 
-        var latest = _rows[^1].Date;
-        _latestCandle = PriceFormatting.Date(latest);
-        _firstCandle = PriceFormatting.Date(_rows[0].Date);
+        _latestCandle = _rows.Count == 0 ? "n/a" : PriceFormatting.Date(_rows[^1].Date);
+        _firstCandle = _rows.Count == 0 ? "n/a" : PriceFormatting.Date(_rows[0].Date);
 
         _gridRows = _order == OldestFirst ? _rows.ToList() : _rows.Reverse().ToList();
-        _page = 0;
-        UpdatePage();
     }
 
-    private void GoToPage(int page)
-    {
-        _page = Math.Clamp(page, 0, PageCount - 1);
-        UpdatePage();
-    }
-
-    private void UpdatePage() =>
-        _pageRows = _gridRows.Skip(_page * PageSize).Take(PageSize).ToList();
+    /// <summary>The exports always list the newest candle first, whatever order the grid shows.</summary>
+    private List<PriceHistoryRow> NewestFirstRows() => _rows.Reverse().ToList();
 
     private async Task ExportCsvAsync()
     {
-        var csv = PriceHistoryExport.ToCsv(_rows);
+        var csv = PriceHistoryExport.ToCsv(NewestFirstRows());
         // A byte order mark tells Excel that the file is UTF-8.
         var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv)).ToArray();
         await SaveAsync(PriceHistoryExport.FileName(_coin.CoinSymbol, "csv"), "text/csv", bytes);
@@ -236,7 +216,7 @@ else
 
     private async Task ExportExcelAsync()
     {
-        var bytes = WorkbookWriter.Write($"{_coin.CoinSymbol} daily prices", _rows);
+        var bytes = WorkbookWriter.Write($"{_coin.CoinSymbol} daily prices", NewestFirstRows());
         await SaveAsync(
             PriceHistoryExport.FileName(_coin.CoinSymbol, "xlsx"),
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

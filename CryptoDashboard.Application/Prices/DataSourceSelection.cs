@@ -11,7 +11,7 @@ public static class DataSourceSelection
 {
     /// <summary>The selected sources that provide daily price history, in the order the history sources are declared.</summary>
     public static IReadOnlyList<PriceSource> HistorySources(AppSettings settings) =>
-        PriceSources.All.Where(source => IsSelected(settings, source.Name)).ToList();
+        PriceSources.All.Where(source => PriceSources.HasDailyHistory(source) && IsSelected(settings, source.Name)).ToList();
 
     /// <summary>The selected sources that stream live prices, in the order the realtime sources are declared.</summary>
     public static IReadOnlyList<RealtimeSource> LiveSources(AppSettings settings) =>

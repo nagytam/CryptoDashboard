@@ -813,7 +813,8 @@ code {
 }
 
 .form-control:focus-visible {
-    outline: none;
+    outline: 2px solid var(--cd-blue);
+    outline-offset: 2px;
 }
 
 .form-text {
@@ -833,7 +834,8 @@ code {
 .form-control:focus,
 .form-select:focus,
 .form-check-input:focus {
-    outline: none;
+    outline: 2px solid var(--cd-blue);
+    outline-offset: 2px;
 }
 
 .control-panel {
@@ -1107,6 +1109,41 @@ footer .small {
     .stat:hover {
         transform: none;
     }
+}
+
+/* ---------- Virtualized history grid ---------- */
+
+/* One scroll container holds the sticky header and the rows that Virtualize renders. Rows are a fixed 40px,
+   which matches the ItemSize of the Virtualize component. */
+.history-grid {
+    height: 560px;
+    overflow: auto;
+}
+
+.history-grid-row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1.2fr) repeat(4, minmax(6rem, 1fr)) minmax(6rem, 1fr) minmax(7rem, 1fr) minmax(7rem, 1fr);
+    gap: 0.5rem;
+    align-items: center;
+    height: 40px;
+    min-width: 60rem;
+    padding: 0 0.75rem;
+    border-bottom: 1px solid var(--cd-line-strong);
+}
+
+.history-grid-row > span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.history-grid-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--cd-surface);
+    color: var(--cd-muted);
+    font-weight: 600;
 }
 
 /* ---------- Blazor system UI ---------- */
