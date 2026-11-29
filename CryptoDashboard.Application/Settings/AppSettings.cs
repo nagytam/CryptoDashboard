@@ -9,13 +9,16 @@ namespace CryptoDashboard.Application.Settings;
 /// </summary>
 public sealed record AppSettings(IReadOnlyList<string> Coins, IReadOnlyList<string> DataSources)
 {
-    /// <summary>The settings a browser starts with: BTC, ETH and SOL, from Binance.</summary>
-    public static AppSettings Defaults { get; } = new(DisplayedCoins.DefaultSymbols, RealtimeSources.DefaultNames);
+    /// <summary>The settings a browser starts with: BTC, ETH and SOL, from Yahoo Finance (history) and Binance (live).</summary>
+    public static AppSettings Defaults { get; } = new(
+        DisplayedCoins.DefaultSymbols,
+        [PriceSources.YahooFinance.Name, .. RealtimeSources.DefaultNames]);
 
     /// <summary>
     /// Returns a valid copy of the given settings. Coin symbols are trimmed, upper-cased, without duplicates or blanks.
-    /// Data sources must be known ones, without duplicates. An empty selection is not allowed, because a page without
-    /// coins has nothing to show and a price feed without a source has nothing to stream, so each falls back to its default.
+    /// Data sources must be known ones, without duplicates. The daily history sources and the live sources are both
+    /// known here. An empty selection is not allowed, because a page without coins has nothing to show and a price feed
+    /// without a source has nothing to stream, so each falls back to its default.
     /// </summary>
     public static AppSettings Normalize(IEnumerable<string>? coins, IEnumerable<string>? dataSources = null)
     {
@@ -25,7 +28,9 @@ public sealed record AppSettings(IReadOnlyList<string> Coins, IReadOnlyList<stri
             .Distinct(StringComparer.Ordinal)
             .ToList();
 
-        var knownSources = RealtimeSources.All.Select(source => source.Name).ToHashSet(StringComparer.Ordinal);
+        var knownSources = PriceSources.All.Select(source => source.Name)
+            .Concat(RealtimeSources.All.Select(source => source.Name))
+            .ToHashSet(StringComparer.Ordinal);
         var cleanSources = (dataSources ?? [])
             .Where(name => knownSources.Contains(name))
             .Distinct(StringComparer.Ordinal)

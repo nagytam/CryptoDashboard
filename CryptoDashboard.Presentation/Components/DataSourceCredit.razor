@@ -1,0 +1,16 @@
+@using CryptoDashboard.Domain.Prices
+
+@if (Source is { } source)
+{
+    <a href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Name</a>
+}
+else
+{
+    <span class="text-warning">no daily price source selected in Settings</span>
+}
+
+@code {
+    /// <summary>The selected daily price source, or null when none is selected.</summary>
+    [Parameter]
+    public PriceSource? Source { get; set; }
+}

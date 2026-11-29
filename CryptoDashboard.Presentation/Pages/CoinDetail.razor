@@ -3,8 +3,10 @@
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Charts
 @using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Components
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
+@inject SettingsStore UserSettings
 
 <PageTitle>@_pageTitle · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -29,8 +31,7 @@ else
         <span class="eyebrow">@_coin.CoinSymbol · Daily candles</span>
         <h1 data-testid="@TestIds.CoinHeading">@_coin.Name</h1>
         <p class="page-lead">
-            Daily prices in USD from
-            <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a>.
+            Daily prices in USD from <DataSourceCredit Source="_historySource" />.
             Latest candle: <strong>@PriceFormatting.Date(_latest.Date)</strong>.
         </p>
     </header>
@@ -182,6 +183,7 @@ else
 
     private RangeOption _selectedRange = Ranges[3];
     private List<HistoryRow> _windowRows = [];
+    private PriceSource? _historySource;
     private List<ChartCandle> _chartData = [];
     private decimal? _rangeChange;
     private CoinPrice? _rangeHigh;
@@ -190,6 +192,12 @@ else
     private int _page;
     private int PageCount => Math.Max(1, (int)Math.Ceiling(_windowRows.Count / (double)PageSize));
     private List<HistoryRow> _pageRows = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        _historySource = DataSourceSelection.HistorySources(settings).FirstOrDefault();
+    }
 
     protected override void OnParametersSet()
     {
