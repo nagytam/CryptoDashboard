@@ -881,6 +881,45 @@ code {
     border-radius: 999px;
 }
 
+/* ---------- 100% stacked share bar (market cap) ---------- */
+
+.share-bar {
+    display: flex;
+    height: 1.25rem;
+    margin-top: 0.6rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--cd-neutral-tint);
+}
+
+.share-bar-segment {
+    flex: 0 0 auto;
+    height: 100%;
+}
+
+.share-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.share-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.share-swatch {
+    flex: 0 0 auto;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 3px;
+}
+
 /* ---------- Simple list and prose blocks ---------- */
 
 .prose {

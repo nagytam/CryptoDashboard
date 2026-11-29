@@ -18,6 +18,8 @@ public static class TestIds
     // Market capitalization page
     public const string MarketCapTotal = "market-cap-total";
     public const string MarketCapTable = "market-cap-table";
+    public const string MarketCapShareBar = "market-cap-share-bar";
+    public const string MarketCapShareLegend = "market-cap-share-legend";
 
     // Home page
     public const string CoinChartLink = "coin-chart-link";
