@@ -35,6 +35,15 @@ public static class TestIds
     public const string MarketCapHistoryChart = "market-cap-history-chart";
     public const string MarketCapRangeButtons = "market-cap-range-buttons";
 
+    // Price forecast page
+    public const string ForecastHeading = "forecast-heading";
+    public const string ForecastCoin = "forecast-coin";
+    public const string ForecastHorizon = "forecast-horizon";
+    public const string ForecastExpected = "forecast-expected";
+    public const string ForecastUnavailable = "forecast-unavailable";
+    public const string ForecastTraining = "forecast-training";
+    public const string ForecastTable = "forecast-table";
+
     // Home page
     public const string CoinChartLink = "coin-chart-link";
 
