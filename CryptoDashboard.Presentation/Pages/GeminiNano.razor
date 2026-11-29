@@ -1,7 +1,2 @@
 @page "/gemini-nano"
 @inject NavigationManager Navigation
-
-@code {
-    // The page was renamed to the generic AI model page. Old links and bookmarks land there.
-    protected override void OnInitialized() => Navigation.NavigateTo("ai-model", replace: true);
-}

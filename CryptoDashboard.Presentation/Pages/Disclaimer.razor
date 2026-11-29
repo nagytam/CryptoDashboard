@@ -53,13 +53,3 @@
 
 <p class="mt-4"><a href="./">&larr; Back to the dashboard</a></p>
 </div>
-
-@code {
-    private PriceSource? _historySource;
-
-    protected override async Task OnInitializedAsync()
-    {
-        var settings = await UserSettings.LoadAsync();
-        _historySource = DataSourceSelection.HistorySources(settings).FirstOrDefault();
-    }
-}
