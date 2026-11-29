@@ -46,6 +46,9 @@ dotnet run --project CryptoUpdater
 Run it from the repository root. Then commit the changed files in `CryptoDashboard.Infrastructure/Data/`;
 pushing to `main` triggers the deployment.
 
+The run also downloads the US M2 money stock (FRED series `M2SL`, monthly, billions of USD) into
+`USDM2.txt.gz`. The file is embedded like the price files and is read through `IMoneySupplyHistory`.
+
 Options: `--output <dir>` (default `CryptoDashboard.Infrastructure/Data`), `--start <yyyy-MM-dd>` (first day
 for new files, default `2020-01-01`).
 
