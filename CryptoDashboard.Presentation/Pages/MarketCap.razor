@@ -75,9 +75,22 @@ else
     <div class="card chart-card mb-4">
         <div class="card-body">
             <div class="stat-label">Total market capitalization over time</div>
+            <div class="chart-toolbar">
+                <div class="btn-group segmented" role="group" aria-label="Chart range" data-testid="@TestIds.MarketCapRangeButtons">
+                    @foreach (var range in Ranges)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _selectedRange ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _selectedRange)"
+                                @onclick="() => SelectRange(range)">@range.Label</button>
+                    }
+                </div>
+                <span class="chart-hint">Drag or scroll to zoom and pan. Use the range buttons to reset.</span>
+            </div>
             <p class="chart-hint mb-2">Daily close × circulating supply, summed over the coins selected in Settings. Days where a selected coin has no candle are left out.</p>
             <div data-testid="@TestIds.MarketCapHistoryChart">
-            <SfChart Height="420px"
+            <SfChart @key="_selectedRange.Label"
+                     Height="420px"
                      Width="100%"
                      Theme="Syncfusion.Blazor.Theme.Bootstrap5">
                 <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
@@ -156,10 +169,25 @@ else
 
 @code {
     private IReadOnlyList<CoinMarketCap> _rows = [];
+    private List<ChartPoint> _allHistory = [];
     private List<ChartPoint> _history = [];
     private decimal _total;
     private string _latestCandle = "n/a";
     private string _latestData = "";
+
+    private sealed record RangeOption(string Label, int? Days);
+
+    private static readonly RangeOption[] Ranges =
+    [
+        new("1M", 30),
+        new("3M", 91),
+        new("6M", 182),
+        new("1Y", 365),
+        new("3Y", 1095),
+        new("All", null),
+    ];
+
+    private RangeOption _selectedRange = Ranges[3];
 
     // Colors for the market share bar and its legend, assigned in table order and repeated if there are more coins.
     private static readonly string[] SharePalette =
@@ -175,9 +203,10 @@ else
 
         _rows = MarketCapitalization.Compute(coins, CirculatingSupply.Default);
         _total = MarketCapitalization.Total(_rows);
-        _history = MarketCapitalization.History(coins, CirculatingSupply.Default)
+        _allHistory = MarketCapitalization.History(coins, CirculatingSupply.Default)
             .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Total))
             .ToList();
+        ApplyRange(_selectedRange);
 
         var newest = coins
             .Where(c => c.Latest is not null)
@@ -188,5 +217,24 @@ else
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
             ? "Data updated " + updated.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " UTC"
             : "";
+    }
+
+    private void SelectRange(RangeOption range) => ApplyRange(range);
+
+    /// <summary>Limits the chart to the days inside the range, counted back from the latest day in the history.</summary>
+    private void ApplyRange(RangeOption range)
+    {
+        _selectedRange = range;
+        if (_allHistory.Count == 0)
+        {
+            _history = [];
+            return;
+        }
+
+        var latest = _allHistory[^1].Date;
+        var start = range.Days is { } days
+            ? Math.Max(0, _allHistory.FindIndex(p => p.Date >= latest.AddDays(-days)))
+            : 0;
+        _history = _allHistory.Skip(start).ToList();
     }
 }
