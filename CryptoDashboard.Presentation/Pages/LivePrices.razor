@@ -1,10 +1,10 @@
 @page "/live-prices"
 @implements IAsyncDisposable
 @using System.Globalization
-@using System.Text
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Application.Settings
+@using CryptoDashboard.Charts
 @using CryptoDashboard.Components
 @using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Services
@@ -161,17 +161,37 @@ else
             }
             else
             {
-                <div class="live-chart @TrendClass(_windowTrend, "is-")" data-testid="@TestIds.LivePriceChart">
-                    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img"
-                         aria-label="@T("Price chart of the latest ticks")">
-                        <path class="live-chart-area" d="@_areaPath" />
-                        <polyline class="live-chart-line" points="@_linePoints" vector-effect="non-scaling-stroke" />
-                    </svg>
-                    <span class="live-chart-dot" style="top:@Invariant(_dotTop)%" aria-hidden="true"></span>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <span class="chart-hint">@T("Drag or scroll to zoom and pan on both the time and the price axis. Reset returns to the full window.")</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-testid="@TestIds.LivePriceChartReset"
+                            @onclick="ResetChart">@T("Reset zoom")</button>
                 </div>
-                <div class="d-flex justify-content-between small text-muted mt-1">
-                    <span>@_windowStart</span>
-                    <span>@(_tick is null ? "" : _tick.EventTimeUtc.ToString("HH:mm:ss", CultureInfo.InvariantCulture))</span>
+                <div data-testid="@TestIds.LivePriceChart">
+                    <SfChart @key="@($"{_symbol}-{_chartKey}")"
+                             Height="320px"
+                             Width="100%"
+                             EnableAnimation="false"
+                             Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                        <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                           LabelFormat="HH:mm:ss"
+                                           Title="@T("Time, UTC")"
+                                           EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                        <ChartPrimaryYAxis LabelFormat="@_priceLabelFormat" Title="@T("Price (USDT)")" />
+                        <ChartTooltipSettings Enable="true" />
+                        <ChartZoomSettings EnableSelectionZooming="true"
+                                           EnablePan="true"
+                                           EnableMouseWheelZooming="true" />
+                        <ChartLegendSettings Visible="false" />
+                        <ChartSeriesCollection>
+                            <ChartSeries DataSource="_chartPoints"
+                                         Type="ChartSeriesType.Line"
+                                         Name="@_coinSymbol"
+                                         XName="Date"
+                                         YName="Value"
+                                         Fill="@TrendColor(_windowTrend)"
+                                         Width="2" />
+                        </ChartSeriesCollection>
+                    </SfChart>
                 </div>
             }
             <p class="small text-muted mt-3 mb-0">@T("Green means the price rose since the previous tick, red means it fell.")</p>
@@ -253,10 +273,10 @@ else
 @code {
     private const int TableRows = 50;
     private const int StaleAfterSeconds = 30;
-    // The chart is drawn in a 1000 x 300 box; the SVG scales it to the container.
-    private const double ChartWidth = 1000;
-    private const double ChartHeight = 300;
-    private const double ChartPadding = 16;
+    // Trend colours, the same green and red as the candle charts.
+    private const string UpColor = "#1d7a35";
+    private const string DownColor = "#c62828";
+    private const string FlatColor = "#1565d8";
 
     private IReadOnlyList<CoinHistory> _coins = [];
     private IReadOnlyList<RealtimeSource> _sources = [];
@@ -278,9 +298,10 @@ else
     private decimal? _rangePercent;
     private string _chartMin = "";
     private string _chartMax = "";
-    private string _linePoints = "";
-    private string _areaPath = "";
-    private double _dotTop;
+    private IReadOnlyList<ChartPoint> _chartPoints = [];
+    private string _priceLabelFormat = "#,##0.00";
+    // Bumped by the reset button, which rebuilds the chart and so drops the zoom and pan.
+    private int _chartKey;
     private List<TickRow> _rows = [];
 
     private sealed record TickRow(string Time, string Price, string Change, string Source, string Icon, string ColorClass);
@@ -363,10 +384,10 @@ else
 
     private void BuildChart()
     {
-        _linePoints = "";
-        _areaPath = "";
+        _chartPoints = _history.Select(tick => new ChartPoint(tick.EventTimeUtc, (double)tick.Price)).ToList();
         _chartMin = "";
         _chartMax = "";
+        _priceLabelFormat = "#,##0.00";
         if (_history.Count < 2)
         {
             return;
@@ -374,32 +395,34 @@ else
 
         var low = _history.Min(tick => tick.Price);
         var high = _history.Max(tick => tick.Price);
-        var range = high - low;
-        var usable = ChartHeight - 2 * ChartPadding;
-        var points = new StringBuilder();
-
-        for (var i = 0; i < _history.Count; i++)
-        {
-            var x = i * ChartWidth / (_history.Count - 1);
-            // A flat window is drawn across the middle rather than dividing by zero.
-            var y = range == 0
-                ? ChartHeight / 2
-                : ChartPadding + (1 - (double)((_history[i].Price - low) / range)) * usable;
-            points.Append(x.ToString("0.##", CultureInfo.InvariantCulture))
-                  .Append(',')
-                  .Append(y.ToString("0.##", CultureInfo.InvariantCulture))
-                  .Append(' ');
-        }
-
-        _linePoints = points.ToString().TrimEnd();
-        _areaPath = $"M0,{ChartHeight} L{_linePoints} L{ChartWidth},{ChartHeight} Z";
-        _dotTop = _tick is null || range == 0
-            ? 50
-            : (1 - (double)((_tick.Price - low) / range)) * (ChartHeight - 2 * ChartPadding) / ChartHeight * 100
-              + ChartPadding / ChartHeight * 100;
         _chartMin = FormatPrice(low);
         _chartMax = FormatPrice(high);
+        _priceLabelFormat = PriceAxisFormat(low, high);
     }
+
+    /// <summary>
+    /// A price axis format with enough decimals for the spacing of its ticks, so a coin priced at 0.00001234
+    /// is not labelled as zeros, while a coin priced at 60,000 keeps two decimals.
+    /// </summary>
+    private static string PriceAxisFormat(decimal low, decimal high)
+    {
+        // The axis shows about five ticks across the visible range.
+        var step = high > low ? (high - low) / 5m : high;
+        if (step <= 0)
+        {
+            return "#,##0.00";
+        }
+
+        var decimals = step >= 1
+            ? 2
+            : Math.Clamp(1 - (int)Math.Floor(Math.Log10((double)step)), 2, 10);
+        return "#,##0." + new string('0', decimals);
+    }
+
+    private void ResetChart() => _chartKey++;
+
+    private static string TrendColor(int sign) =>
+        sign > 0 ? UpColor : sign < 0 ? DownColor : FlatColor;
 
     private void BuildRows()
     {

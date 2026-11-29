@@ -1314,59 +1314,6 @@ footer .small {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
-.live-chart-card .card-body {
-    padding-bottom: 1rem;
-}
-
-.live-chart {
-    position: relative;
-    height: 260px;
-    color: var(--cd-blue);
-    background-image: linear-gradient(var(--cd-line) 1px, transparent 1px);
-    background-size: 100% 25%;
-    border-radius: var(--cd-radius-sm);
-}
-
-.live-chart.is-up {
-    color: var(--cd-green);
-}
-
-.live-chart.is-down {
-    color: var(--cd-red);
-}
-
-.live-chart svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-.live-chart-line {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.25;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-}
-
-.live-chart-area {
-    fill: currentColor;
-    opacity: 0.1;
-}
-
-.live-chart-dot {
-    position: absolute;
-    right: -6px;
-    width: 12px;
-    height: 12px;
-    margin-top: -6px;
-    border-radius: 50%;
-    background: currentColor;
-    border: 2px solid #fff;
-    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.06);
-}
-
 .live-chart-scale {
     font-variant-numeric: tabular-nums;
 }
