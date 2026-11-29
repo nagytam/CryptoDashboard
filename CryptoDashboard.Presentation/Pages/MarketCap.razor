@@ -1,6 +1,7 @@
 @page "/market-cap"
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Charts
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
@@ -71,6 +72,37 @@ else
         </div>
     </div>
 
+    <div class="card chart-card mb-4">
+        <div class="card-body">
+            <div class="stat-label">Total market capitalization over time</div>
+            <p class="chart-hint mb-2">Daily close × circulating supply, summed over the coins selected in Settings. Days where a selected coin has no candle are left out.</p>
+            <div data-testid="@TestIds.MarketCapHistoryChart">
+            <SfChart Height="420px"
+                     Width="100%"
+                     Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                   LabelFormat="MMM yyyy"
+                                   EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                <ChartPrimaryYAxis LabelFormat="$#,##0,,," Title="Market cap (USD billions)" />
+                <ChartTooltipSettings Enable="true" />
+                <ChartZoomSettings EnableSelectionZooming="true"
+                                   EnablePan="true"
+                                   EnableMouseWheelZooming="true" />
+                <ChartLegendSettings Visible="false" />
+                <ChartSeriesCollection>
+                    <ChartSeries DataSource="_history"
+                                 Type="ChartSeriesType.Line"
+                                 Name="Total market cap"
+                                 XName="Date"
+                                 YName="Value"
+                                 Fill="#1565d8"
+                                 Width="2" />
+                </ChartSeriesCollection>
+            </SfChart>
+            </div>
+        </div>
+    </div>
+
     <div class="table-card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0" data-testid="@TestIds.MarketCapTable">
@@ -124,6 +156,7 @@ else
 
 @code {
     private IReadOnlyList<CoinMarketCap> _rows = [];
+    private List<ChartPoint> _history = [];
     private decimal _total;
     private string _latestCandle = "n/a";
     private string _latestData = "";
@@ -142,6 +175,9 @@ else
 
         _rows = MarketCapitalization.Compute(coins, CirculatingSupply.Default);
         _total = MarketCapitalization.Total(_rows);
+        _history = MarketCapitalization.History(coins, CirculatingSupply.Default)
+            .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Total))
+            .ToList();
 
         var newest = coins
             .Where(c => c.Latest is not null)

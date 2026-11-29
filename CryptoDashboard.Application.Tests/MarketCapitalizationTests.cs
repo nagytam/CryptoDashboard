@@ -114,4 +114,59 @@ public class MarketCapitalizationTests
         Assert.AreEqual("12.35M", PriceFormatting.Compact(12_345_678m));
         Assert.AreEqual("999", PriceFormatting.Compact(999m));
     }
+
+    [TestMethod]
+    public void History_SumsEachDayOldestFirst()
+    {
+        var coins = new[]
+        {
+            Coin("ETHUSDT", "Ethereum", 3000m, 3100m),
+            Coin("BTCUSDT", "Bitcoin", 100m, 110m),
+        };
+        var supply = new Dictionary<string, decimal>
+        {
+            ["BTCUSDT"] = 10m,
+            ["ETHUSDT"] = 100m,
+        };
+
+        var history = MarketCapitalization.History(coins, supply);
+
+        Assert.AreEqual(2, history.Count);
+        Assert.AreEqual(new DateOnly(2024, 1, 1), history[0].Date);
+        Assert.AreEqual(301_000m, history[0].Total);
+        Assert.AreEqual(new DateOnly(2024, 1, 2), history[1].Date);
+        Assert.AreEqual(311_100m, history[1].Total);
+    }
+
+    [TestMethod]
+    public void History_OnlyCountsDaysWhereEveryCoinHasACandle()
+    {
+        var eth = Coin("ETHUSDT", "Ethereum", 3000m, 3100m, 3200m);
+        var btc = new CoinHistory("BTCUSDT", "Bitcoin",
+        [
+            new CoinPrice(new DateOnly(2024, 1, 1), 100m, 100m, 100m, 100m, 1m),
+            new CoinPrice(new DateOnly(2024, 1, 3), 120m, 120m, 120m, 120m, 1m),
+        ]);
+        var supply = new Dictionary<string, decimal>
+        {
+            ["BTCUSDT"] = 10m,
+            ["ETHUSDT"] = 100m,
+        };
+
+        var history = MarketCapitalization.History([eth, btc], supply);
+
+        Assert.AreEqual(2, history.Count);
+        Assert.AreEqual(new DateOnly(2024, 1, 1), history[0].Date);
+        Assert.AreEqual(301_000m, history[0].Total);
+        Assert.AreEqual(new DateOnly(2024, 1, 3), history[1].Date);
+        Assert.AreEqual(321_200m, history[1].Total);
+    }
+
+    [TestMethod]
+    public void History_IsEmptyWithoutTrackedCoins()
+    {
+        var coin = Coin("XYZUSDT", "Unknown", 1m);
+
+        Assert.AreEqual(0, MarketCapitalization.History([coin], new Dictionary<string, decimal>()).Count);
+    }
 }
