@@ -269,12 +269,29 @@ else
                         </tbody>
                     </table>
                 </div>
-                <div class="small text-muted mt-2">Green triangles mark buys and red triangles mark sells. Each strategy's signals are shown or hidden separately.</div>
+                <div class="small text-muted mt-2">The coin's closing price is drawn on the right-hand axis. Green triangles mark buys and red triangles mark sells. Each strategy's signals are shown or hidden separately.</div>
             </div>
         </div>
 
         <div class="card mb-4">
             <div class="card-body p-2">
+                <div class="d-flex flex-wrap align-items-end gap-2 px-2 pt-2">
+                    <div>
+                        <label class="form-label small mb-0" for="sim-from">From</label>
+                        <input id="sim-from" type="date" class="form-control form-control-sm"
+                               value="@_fromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+                               @onchange="OnFromChanged" />
+                    </div>
+                    <div>
+                        <label class="form-label small mb-0" for="sim-to">To</label>
+                        <input id="sim-to" type="date" class="form-control form-control-sm"
+                               value="@_toDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+                               @onchange="OnToChanged" />
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                            disabled="@(_fromDate is null && _toDate is null)"
+                            @onclick="ClearCustomDates">Clear dates</button>
+                </div>
                 <SfChart @key="_runId"
                          Height="420px"
                          Width="100%"
@@ -283,9 +300,23 @@ else
                                        LabelFormat="MMM yyyy"
                                        EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
                     <ChartPrimaryYAxis LabelFormat="$#,##0" Title="Portfolio value (USD)" />
+                    <ChartAxes>
+                        <ChartAxis Name="priceAxis"
+                                   OpposedPosition="true"
+                                   LabelFormat="$#,##0.##"
+                                   Title="@($"{_coinSymbol} price (USD)")" />
+                    </ChartAxes>
                     <ChartTooltipSettings Enable="true" />
                     <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
                     <ChartSeriesCollection>
+                        <ChartSeries DataSource="@_priceSeries"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@($"{_coinSymbol} price")"
+                                     XName="Date"
+                                     YName="Value"
+                                     YAxisName="priceAxis"
+                                     Fill="#e0a100"
+                                     Width="2" />
                         @foreach (var run in _runs.Values)
                         {
                             <ChartSeries DataSource="@run.Equity"
@@ -388,6 +419,8 @@ else
     private decimal _investment = 1000m;
     private decimal _feePercent = 0.1m;
     private RangeOption _range = Ranges[3];
+    private DateOnly? _fromDate;
+    private DateOnly? _toDate;
 
     private int _fastPeriod = 20;
     private int _slowPeriod = 50;
@@ -427,6 +460,7 @@ else
     };
 
     private readonly Dictionary<StrategyKind, StrategyRun> _runs = [];
+    private IReadOnlyList<ChartPoint> _priceSeries = [];
     private readonly Dictionary<StrategyKind, bool> _plotted = new()
     {
         [StrategyKind.SmaCrossover] = true,
@@ -576,8 +610,51 @@ else
     private void SelectRange(RangeOption range)
     {
         _range = range;
+        _fromDate = null;
+        _toDate = null;
         Run();
     }
+
+    private void OnFromChanged(ChangeEventArgs e)
+    {
+        _fromDate = ParseDate(e.Value);
+        Run();
+    }
+
+    private void OnToChanged(ChangeEventArgs e)
+    {
+        _toDate = ParseDate(e.Value);
+        Run();
+    }
+
+    private void ClearCustomDates()
+    {
+        _fromDate = null;
+        _toDate = null;
+        Run();
+    }
+
+    private static DateOnly? ParseDate(object? value) =>
+        DateOnly.TryParse(value?.ToString(), CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : null;
+
+    /// <summary>The first day of the period: the chosen From date, or the preset range counted back from the end.</summary>
+    private DateOnly? PeriodStart(CoinPrice latest)
+    {
+        if (_fromDate is { } from)
+        {
+            return from;
+        }
+
+        var end = _toDate ?? latest.Date;
+        return _range.Days is { } days ? end.AddDays(-days) : null;
+    }
+
+    /// <summary>The candles of the period, up to the chosen To date when there is one.</summary>
+    private IReadOnlyList<CoinPrice> PeriodCandles(CoinHistory coin, DateOnly? from) =>
+        coin.Candles
+            .Where(c => from is not { } start || c.Date >= start)
+            .Where(c => _toDate is not { } end || c.Date <= end)
+            .ToList();
 
     private string _strategyLabel => _strategy == StrategyKind.SmaCrossover ? "SMA crossover" : "RSI mean reversion";
 
@@ -616,15 +693,21 @@ else
 
         try
         {
-            var from = _range.Days is { } days ? latest.Date.AddDays(-days) : (DateOnly?)null;
+            var from = PeriodStart(latest);
+            var candles = PeriodCandles(coin, from);
             var fee = _feePercent / 100m;
             _coinSymbol = coin.CoinSymbol;
             foreach (var kind in CompareOrder)
             {
                 var strategy = CreateStrategy(kind);
-                var result = TradeSimulator.Run(coin.Candles, from, _investment, fee, strategy);
+                var result = TradeSimulator.Run(candles, from, _investment, fee, strategy);
                 _runs[kind] = new StrategyRun(kind, strategy.Name, StrategyColors[kind], result);
             }
+
+            // The coin's closing price over the same period as the portfolio lines, drawn on the right-hand axis.
+            _priceSeries = candles
+                .Select(c => new ChartPoint(c.Date.ToDateTime(TimeOnly.MinValue), (double)c.Close))
+                .ToList();
 
             _benchmark = _runs[StrategyKind.BuyAndHold].Result;
             _result = _runs[_strategy].Result;
@@ -670,7 +753,8 @@ else
 
         try
         {
-            var from = _range.Days is { } days ? latest.Date.AddDays(-days) : (DateOnly?)null;
+            var from = PeriodStart(latest);
+            var candles = PeriodCandles(coin, from);
             var fee = _feePercent / 100m;
             void OnProgress(double p)
             {
@@ -680,7 +764,7 @@ else
 
             if (_strategy == StrategyKind.SmaCrossover)
             {
-                var report = await StrategyOptimizer.OptimizeSmaAsync(coin.Candles, from, _investment, fee, OnProgress);
+                var report = await StrategyOptimizer.OptimizeSmaAsync(candles, from, _investment, fee, OnProgress);
                 _fastPeriod = report.Top[0].Parameters.FastPeriod;
                 _slowPeriod = report.Top[0].Parameters.SlowPeriod;
                 _optimizedCount = report.Evaluated;
@@ -690,7 +774,7 @@ else
             }
             else
             {
-                var report = await StrategyOptimizer.OptimizeRsiAsync(coin.Candles, from, _investment, fee, OnProgress);
+                var report = await StrategyOptimizer.OptimizeRsiAsync(candles, from, _investment, fee, OnProgress);
                 _rsiPeriod = report.Top[0].Parameters.Period;
                 _oversold = report.Top[0].Parameters.Oversold;
                 _overbought = report.Top[0].Parameters.Overbought;
