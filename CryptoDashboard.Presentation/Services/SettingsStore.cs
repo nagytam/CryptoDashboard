@@ -29,7 +29,9 @@ public sealed class SettingsStore(IJSRuntime js)
             return AppSettings.Normalize(
                 stored?.Coins,
                 stored?.DailySource ?? FirstOfKind(legacy, DataSourceKind.Daily),
-                stored?.RealtimeSource ?? FirstOfKind(legacy, DataSourceKind.Realtime));
+                stored?.RealtimeSource ?? FirstOfKind(legacy, DataSourceKind.Realtime),
+                stored?.MoneySupplySource,
+                stored?.NationalDebtSource);
         }
         catch (JsonException)
         {
@@ -45,7 +47,13 @@ public sealed class SettingsStore(IJSRuntime js)
     /// <summary>Stores the settings in this browser. Returns false when the browser refuses to store them.</summary>
     public async Task<bool> SaveAsync(AppSettings settings)
     {
-        var json = JsonSerializer.Serialize(new StoredSettings(settings.Coins, settings.DailySource, settings.RealtimeSource, null));
+        var json = JsonSerializer.Serialize(new StoredSettings(
+            settings.Coins,
+            settings.DailySource,
+            settings.RealtimeSource,
+            settings.MoneySupplySource,
+            settings.NationalDebtSource,
+            null));
         try
         {
             await js.InvokeVoidAsync("localStorage.setItem", StorageKey, json);
@@ -64,11 +72,14 @@ public sealed class SettingsStore(IJSRuntime js)
     /// <summary>
     /// The shape of the stored JSON. Its own type, so the stored format can be read even if the record changes.
     /// <c>DataSources</c> is the list used before there were separate daily and realtime sources. It is read
-    /// for migration only and never written.
+    /// for migration only and never written. The money supply and national debt sources are missing from settings
+    /// stored before they existed, and then read as null, which falls back to their defaults.
     /// </summary>
     private sealed record StoredSettings(
         IReadOnlyList<string>? Coins,
         string? DailySource,
         string? RealtimeSource,
+        string? MoneySupplySource,
+        string? NationalDebtSource,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? DataSources);
 }

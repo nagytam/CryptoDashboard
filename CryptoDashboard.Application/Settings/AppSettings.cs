@@ -1,4 +1,5 @@
 using CryptoDashboard.Application.Prices;
+using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Prices;
 
 namespace CryptoDashboard.Application.Settings;
@@ -10,20 +11,37 @@ namespace CryptoDashboard.Application.Settings;
 /// <param name="Coins">The coin symbols shown on the pages.</param>
 /// <param name="DailySource">The active daily data source, by name: where the daily candles come from.</param>
 /// <param name="RealtimeSource">The active realtime data source, by name: the exchange that streams live prices.</param>
-public sealed record AppSettings(IReadOnlyList<string> Coins, string DailySource, string RealtimeSource)
+/// <param name="MoneySupplySource">The active money supply data source, by name: where the money supply series comes from.</param>
+/// <param name="NationalDebtSource">The active national debt data source, by name: where the national debt series comes from.</param>
+public sealed record AppSettings(
+    IReadOnlyList<string> Coins,
+    string DailySource,
+    string RealtimeSource,
+    string MoneySupplySource,
+    string NationalDebtSource)
 {
-    /// <summary>The settings a browser starts with: BTC, ETH and SOL, from Yahoo Finance (daily) and Binance (realtime).</summary>
+    /// <summary>
+    /// The settings a browser starts with: BTC, ETH and SOL, from Yahoo Finance (daily), Binance (realtime) and
+    /// FRED (money supply and national debt).
+    /// </summary>
     public static AppSettings Defaults { get; } = new(
         DisplayedCoins.DefaultSymbols,
         PriceSources.YahooFinance.Name,
-        RealtimeSources.Binance.Name);
+        RealtimeSources.Binance.Name,
+        MoneySupplySources.Fred.Name,
+        NationalDebtSources.Fred.Name);
 
     /// <summary>
     /// Returns a valid copy of the given settings. Coin symbols are trimmed, upper-cased, without duplicates or blanks.
     /// Each data source must be a known source of its own kind, otherwise that kind falls back to its default.
     /// An empty coin selection falls back to the default coins, because a page without coins has nothing to show.
     /// </summary>
-    public static AppSettings Normalize(IEnumerable<string>? coins, string? dailySource, string? realtimeSource)
+    public static AppSettings Normalize(
+        IEnumerable<string>? coins,
+        string? dailySource,
+        string? realtimeSource,
+        string? moneySupplySource,
+        string? nationalDebtSource)
     {
         var cleanCoins = (coins ?? [])
             .Where(symbol => !string.IsNullOrWhiteSpace(symbol))
@@ -34,7 +52,9 @@ public sealed record AppSettings(IReadOnlyList<string> Coins, string DailySource
         return new AppSettings(
             cleanCoins.Count == 0 ? Defaults.Coins : cleanCoins,
             IsKnown(dailySource, DataSourceKind.Daily) ? dailySource! : Defaults.DailySource,
-            IsKnown(realtimeSource, DataSourceKind.Realtime) ? realtimeSource! : Defaults.RealtimeSource);
+            IsKnown(realtimeSource, DataSourceKind.Realtime) ? realtimeSource! : Defaults.RealtimeSource,
+            IsKnown(moneySupplySource, DataSourceKind.MoneySupply) ? moneySupplySource! : Defaults.MoneySupplySource,
+            IsKnown(nationalDebtSource, DataSourceKind.NationalDebt) ? nationalDebtSource! : Defaults.NationalDebtSource);
     }
 
     private static bool IsKnown(string? name, DataSourceKind kind) =>

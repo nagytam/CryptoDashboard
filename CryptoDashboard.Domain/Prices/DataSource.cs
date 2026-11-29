@@ -1,6 +1,8 @@
+using CryptoDashboard.Domain.Economy;
+
 namespace CryptoDashboard.Domain.Prices;
 
-/// <summary>How a data source delivers prices.</summary>
+/// <summary>What a data source delivers: prices, or one of the economic series.</summary>
 public enum DataSourceKind
 {
     /// <summary>Daily candles. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
@@ -8,12 +10,18 @@ public enum DataSourceKind
 
     /// <summary>A live stream of ticks from an exchange.</summary>
     Realtime,
+
+    /// <summary>The money supply series. CryptoUpdater retrieves it and it is embedded in the web app.</summary>
+    MoneySupply,
+
+    /// <summary>The national debt series. CryptoUpdater retrieves it and it is embedded in the web app.</summary>
+    NationalDebt,
 }
 
 /// <summary>A named data source of one kind. The name is the key the settings store.</summary>
 public sealed record DataSource(string Name, string Url, DataSourceKind Kind);
 
-/// <summary>Every data source the application knows about, of both kinds.</summary>
+/// <summary>Every data source the application knows about, of every kind.</summary>
 public static class DataSources
 {
     public static readonly IReadOnlyList<DataSource> All =
@@ -22,6 +30,8 @@ public static class DataSources
             .Where(PriceSources.HasDailyHistory)
             .Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Daily)),
         .. RealtimeSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Realtime)),
+        .. MoneySupplySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.MoneySupply)),
+        .. NationalDebtSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.NationalDebt)),
     ];
 
     /// <summary>The sources of one kind, in declaration order.</summary>

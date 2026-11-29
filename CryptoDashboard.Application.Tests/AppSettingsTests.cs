@@ -19,7 +19,7 @@ public class AppSettingsTests
     [TestMethod]
     public void Normalize_CleansTheSymbols()
     {
-        var settings = AppSettings.Normalize([" xrpusdt ", "XRPUSDT", "", "  ", "adausdt"], null, null);
+        var settings = AppSettings.Normalize([" xrpusdt ", "XRPUSDT", "", "  ", "adausdt"], null, null, null, null);
 
         CollectionAssert.AreEqual(new[] { "XRPUSDT", "ADAUSDT" }, settings.Coins.ToArray());
     }
@@ -27,9 +27,9 @@ public class AppSettingsTests
     [TestMethod]
     public void Normalize_FallsBackToDefaultsWhenNothingIsSelected()
     {
-        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize([], null, null));
-        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize(null, null, null));
-        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize([" "], null, null));
+        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize([], null, null, null, null));
+        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize(null, null, null, null, null));
+        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize([" "], null, null, null, null));
     }
 
     [TestMethod]
@@ -42,18 +42,18 @@ public class AppSettingsTests
     [TestMethod]
     public void Normalize_KeepsTheBinanceDailySourceAndTellsItApartFromTheLiveFeed()
     {
-        var daily = AppSettings.Normalize(null, "Binance Daily", "Binance");
+        var daily = AppSettings.Normalize(null, "Binance Daily", "Binance", null, null);
 
         Assert.AreEqual("Binance Daily", daily.DailySource);
         Assert.AreEqual("Binance", daily.RealtimeSource);
         // The live feed's name is not a daily source, so it cannot be the daily one.
-        Assert.AreEqual(AppSettings.Defaults.DailySource, AppSettings.Normalize(null, "Binance", null).DailySource);
+        Assert.AreEqual(AppSettings.Defaults.DailySource, AppSettings.Normalize(null, "Binance", null, null, null).DailySource);
     }
 
     [TestMethod]
     public void Normalize_KeepsTheKnownActiveSources()
     {
-        var settings = AppSettings.Normalize(null, "Yahoo Finance", "Kraken");
+        var settings = AppSettings.Normalize(null, "Yahoo Finance", "Kraken", null, null);
 
         Assert.AreEqual("Yahoo Finance", settings.DailySource);
         Assert.AreEqual("Kraken", settings.RealtimeSource);
@@ -63,7 +63,7 @@ public class AppSettingsTests
     public void Normalize_FallsBackToTheDefaultOfTheKindWhenASourceIsUnknownOrOfTheWrongKind()
     {
         // A realtime exchange in the daily slot, or an unknown name, is not a valid active source of that kind.
-        var settings = AppSettings.Normalize(null, "Binance", "Nope");
+        var settings = AppSettings.Normalize(null, "Binance", "Nope", null, null);
 
         Assert.AreEqual(AppSettings.Defaults.DailySource, settings.DailySource);
         Assert.AreEqual(AppSettings.Defaults.RealtimeSource, settings.RealtimeSource);
@@ -74,6 +74,40 @@ public class AppSettingsTests
     {
         CollectionAssert.AreEqual(new[] { "Yahoo Finance", "Binance Daily", "Coinbase Daily" }, DataSources.Of(DataSourceKind.Daily).Select(s => s.Name).ToArray());
         CollectionAssert.AreEqual(new[] { "Binance", "Coinbase", "Kraken" }, DataSources.Of(DataSourceKind.Realtime).Select(s => s.Name).ToArray());
+    }
+
+    [TestMethod]
+    public void DataSources_ListTheMoneySupplyAndNationalDebtSourcesAsTheirOwnKinds()
+    {
+        CollectionAssert.AreEqual(new[] { "FRED" }, DataSources.Of(DataSourceKind.MoneySupply).Select(s => s.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "FRED" }, DataSources.Of(DataSourceKind.NationalDebt).Select(s => s.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "Yahoo Finance", "Binance Daily", "Coinbase Daily" }, DataSources.Of(DataSourceKind.Daily).Select(s => s.Name).ToArray());
+    }
+
+    [TestMethod]
+    public void Defaults_UseFredForMoneySupplyAndNationalDebt()
+    {
+        Assert.AreEqual("FRED", AppSettings.Defaults.MoneySupplySource);
+        Assert.AreEqual("FRED", AppSettings.Defaults.NationalDebtSource);
+    }
+
+    [TestMethod]
+    public void Normalize_KeepsTheKnownMoneySupplyAndNationalDebtSources()
+    {
+        var settings = AppSettings.Normalize(null, null, null, "FRED", "FRED");
+
+        Assert.AreEqual("FRED", settings.MoneySupplySource);
+        Assert.AreEqual("FRED", settings.NationalDebtSource);
+    }
+
+    [TestMethod]
+    public void Normalize_FallsBackForUnknownOrWrongKindEconomicSources()
+    {
+        // A price source in the money supply slot, or an unknown name in the debt slot, is not a valid source of that kind.
+        var settings = AppSettings.Normalize(null, null, null, "Yahoo Finance", "Nope");
+
+        Assert.AreEqual(AppSettings.Defaults.MoneySupplySource, settings.MoneySupplySource);
+        Assert.AreEqual(AppSettings.Defaults.NationalDebtSource, settings.NationalDebtSource);
     }
 
     [TestMethod]
