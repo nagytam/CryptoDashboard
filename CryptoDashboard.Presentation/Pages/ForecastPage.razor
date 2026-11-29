@@ -190,15 +190,15 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        _coins = PriceHistory.Coins.Where(coin => coin.Latest is not null).ToList();
+        // Only the coins selected in Settings, as on the prices page, the market cap page and the simulator.
+        var settings = await UserSettings.LoadAsync();
+        _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins).ToList();
         if (_coins.Count == 0)
         {
             return;
         }
 
-        // Start with the first coin the user has selected in Settings, or with the first coin available.
-        var settings = await UserSettings.LoadAsync();
-        _symbol = DisplayedCoins.Selected(_coins, settings.Coins).FirstOrDefault()?.Symbol ?? _coins[0].Symbol;
+        _symbol = _coins[0].Symbol;
         _training = true;
     }
 
