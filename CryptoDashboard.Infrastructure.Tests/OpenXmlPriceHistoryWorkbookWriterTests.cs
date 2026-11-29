@@ -20,7 +20,7 @@ public class OpenXmlPriceHistoryWorkbookWriterTests
         SpreadsheetDocument.Open(new MemoryStream(bytes), isEditable: false);
 
     private static Cell CellAt(SpreadsheetDocument document, string reference) =>
-        document.WorkbookPart!.WorksheetParts.Single().Worksheet.Descendants<Cell>()
+        document.WorkbookPart!.WorksheetParts.Single().Worksheet!.Descendants<Cell>()
             .Single(cell => cell.CellReference == reference);
 
     [TestMethod]
@@ -28,7 +28,7 @@ public class OpenXmlPriceHistoryWorkbookWriterTests
     {
         using var document = Open(new OpenXmlPriceHistoryWorkbookWriter().Write("BTC daily prices", Rows));
 
-        var sheet = document.WorkbookPart!.Workbook.Sheets!.Elements<Sheet>().Single();
+        var sheet = document.WorkbookPart!.Workbook!.Sheets!.Elements<Sheet>().Single();
         Assert.AreEqual("BTC daily prices", sheet.Name!.Value);
     }
 
@@ -37,7 +37,7 @@ public class OpenXmlPriceHistoryWorkbookWriterTests
     {
         using var document = Open(new OpenXmlPriceHistoryWorkbookWriter().Write("BTC", Rows));
 
-        var worksheet = document.WorkbookPart!.WorksheetParts.Single().Worksheet;
+        var worksheet = document.WorkbookPart!.WorksheetParts.Single().Worksheet!;
         Assert.AreEqual(3, worksheet.Descendants<Row>().Count());
         Assert.AreEqual("Date", CellAt(document, "A1").InnerText);
         Assert.AreEqual("Volume (USDT)", CellAt(document, "I1").InnerText);
@@ -71,7 +71,7 @@ public class OpenXmlPriceHistoryWorkbookWriterTests
     {
         using var document = Open(new OpenXmlPriceHistoryWorkbookWriter().Write("BTC", Rows));
 
-        var worksheet = document.WorkbookPart!.WorksheetParts.Single().Worksheet;
+        var worksheet = document.WorkbookPart!.WorksheetParts.Single().Worksheet!;
         Assert.AreEqual(PaneStateValues.Frozen, worksheet.Descendants<Pane>().Single().State!.Value);
         Assert.AreEqual("A1:I3", worksheet.Descendants<AutoFilter>().Single().Reference!.Value);
     }
@@ -81,6 +81,6 @@ public class OpenXmlPriceHistoryWorkbookWriterTests
     {
         using var document = Open(new OpenXmlPriceHistoryWorkbookWriter().Write("A/B:C?", []));
 
-        Assert.AreEqual("A B C", document.WorkbookPart!.Workbook.Sheets!.Elements<Sheet>().Single().Name!.Value);
+        Assert.AreEqual("A B C", document.WorkbookPart!.Workbook!.Sheets!.Elements<Sheet>().Single().Name!.Value);
     }
 }
