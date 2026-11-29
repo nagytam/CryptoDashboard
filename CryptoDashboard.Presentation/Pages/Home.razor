@@ -59,7 +59,7 @@ else
     </div>
 
     <p class="small text-muted mb-2">
-        @T("Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored optimal parameters. Each shows its percentage from the latest close and the strategy name.")
+        @T("Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored fitted parameters. The parameters were fitted to the full price history, so the levels describe past prices and are not a forecast. Each shows its percentage from the latest close and the strategy name.")
     </p>
     <div class="table-card">
         <div class="table-responsive">
@@ -135,12 +135,12 @@ else
     </div>
 
     <p class="chart-hint mt-2 mb-0">
-        @T("Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.")
+        @T("Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored fitted parameters would signal. The parameters were fitted to the full price history, so these levels describe past prices and are not a forecast. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.")
     </p>
 
     <h2 class="section-title">@T("Trading signals")</h2>
     <p class="section-lead">
-        @T("The latest buy or sell signal of each known strategy, using the optimal parameters stored for each coin. A signal is set at a day's close and executed at the next day's opening price. It is based on past prices only, not financial advice.")
+        @T("The latest buy or sell signal of each known strategy, using the fitted parameters stored for each coin. The parameters were fitted to the full price history, so they describe past prices and do not predict the future. A signal is set at a day's close and executed at the next day's opening price. It is based on past prices only, not financial advice.")
     </p>
     @if (_signals.Count == 0)
     {

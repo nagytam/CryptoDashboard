@@ -26,6 +26,25 @@ public static class Languages
         ?? Default;
 
     /// <summary>
+    /// The first browser language whose main part is supported ("de-AT" gives "de"), in the browser's order of
+    /// preference. The default when none is supported.
+    /// </summary>
+    public static string FromBrowserLanguages(IEnumerable<string?> browserLanguages)
+    {
+        foreach (var tag in browserLanguages)
+        {
+            var main = (tag ?? string.Empty).Split('-', '_')[0];
+            var code = Normalize(main);
+            if (string.Equals(code, main, StringComparison.OrdinalIgnoreCase))
+            {
+                return code;
+            }
+        }
+
+        return Default;
+    }
+
+    /// <summary>
     /// Makes the given language the UI culture of this app, so every <see cref="Loc"/> lookup and every
     /// resource of the application uses it. Only the UI culture changes: number and date formats stay as they are,
     /// because the price inputs are parsed with the current culture.

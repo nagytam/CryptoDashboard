@@ -46,6 +46,21 @@ public class LocalizationTests
     }
 
     [TestMethod]
+    public void FromBrowserLanguages_UsesTheFirstSupportedMainLanguage()
+    {
+        Assert.AreEqual("de", Languages.FromBrowserLanguages(["de-AT", "en"]));
+        Assert.AreEqual("hu", Languages.FromBrowserLanguages(["xx", "hu_HU"]));
+        Assert.AreEqual("fr", Languages.FromBrowserLanguages(["fr"]));
+    }
+
+    [TestMethod]
+    public void FromBrowserLanguages_FallsBackToEnglishWhenNoneIsSupported()
+    {
+        Assert.AreEqual("en", Languages.FromBrowserLanguages(["ja-JP", ""]));
+        Assert.AreEqual("en", Languages.FromBrowserLanguages([]));
+    }
+
+    [TestMethod]
     public void Loc_TranslatesIntoTheCurrentUiCulture()
     {
         Languages.Apply("de");

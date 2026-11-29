@@ -9,6 +9,9 @@ public enum LiveFeedState
     Connecting,
     Live,
     Failed,
+
+    /// <summary>The connection dropped or failed, and the feed is trying again.</summary>
+    Reconnecting,
 }
 
 /// <summary>
@@ -36,6 +39,11 @@ public sealed class LivePriceService
     public LivePriceService(IEnumerable<IRealtimePriceFeed> feeds)
     {
         _feeds = feeds.ToList();
+        foreach (var feed in _feeds)
+        {
+            var source = feed.SourceName;
+            feed.Reconnecting += () => OnReconnecting(source);
+        }
     }
 
     public event Action? Changed;
@@ -133,6 +141,34 @@ public sealed class LivePriceService
         }
     }
 
+    /// <summary>
+    /// Opens every stream of the current subscription again, with the same symbols and sources. The history of the
+    /// symbols is kept. Does nothing when nothing is subscribed.
+    /// </summary>
+    public void Restart()
+    {
+        lock (_gate)
+        {
+            if (_cancellation is null)
+            {
+                return;
+            }
+
+            _cancellation.Cancel();
+            _cancellation.Dispose();
+            _cancellation = new CancellationTokenSource();
+            _sourceStates.Clear();
+
+            foreach (var feed in _feeds.Where(feed => _sources.Contains(feed.SourceName, StringComparer.Ordinal)))
+            {
+                _sourceStates[feed.SourceName] = LiveFeedState.Connecting;
+                _ = RunAsync(feed, _symbols, _cancellation.Token);
+            }
+
+            SetAggregateState();
+        }
+    }
+
     /// <summary>Stops every stream and keeps the last ticks.</summary>
     public void Stop()
     {
@@ -195,6 +231,18 @@ public sealed class LivePriceService
         }
     }
 
+    private void OnReconnecting(string source)
+    {
+        // Only a source of the current subscription shows the state; a feed stopped by a restart does not.
+        lock (_gate)
+        {
+            if (_sourceStates.ContainsKey(source))
+            {
+                SetSourceState(source, LiveFeedState.Reconnecting, CancellationToken.None);
+            }
+        }
+    }
+
     private void SetSourceState(string source, LiveFeedState state, CancellationToken cancellationToken)
     {
         lock (_gate)
@@ -222,6 +270,7 @@ public sealed class LivePriceService
         var states = _sourceStates.Values.ToList();
         var state = states.Count == 0 ? LiveFeedState.Stopped
             : states.Contains(LiveFeedState.Live) ? LiveFeedState.Live
+            : states.Contains(LiveFeedState.Reconnecting) ? LiveFeedState.Reconnecting
             : states.Contains(LiveFeedState.Connecting) ? LiveFeedState.Connecting
             : LiveFeedState.Failed;
 

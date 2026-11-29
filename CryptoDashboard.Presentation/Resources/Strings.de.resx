@@ -145,9 +145,6 @@
   <data name="Latest sell signals, all strategies" xml:space="preserve">
     <value>Neueste Verkaufssignale, alle Strategien</value>
   </data>
-  <data name="Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored optimal parameters. Each shows its percentage from the latest close and the strategy name." xml:space="preserve">
-    <value>Nächster Kauf (grün) und nächster Verkauf (rot) sind Auslösekurse der RSI-Strategie mit den gespeicherten optimalen Parametern. Jeder zeigt seinen prozentualen Abstand vom letzten Schlusskurs und den Namen der Strategie.</value>
-  </data>
   <data name="Latest daily prices, price changes and next buy and sell triggers for each coin" xml:space="preserve">
     <value>Aktuelle Tageskurse, Kursänderungen sowie nächste Kauf- und Verkaufsauslöser je Kryptowährung</value>
   </data>
@@ -211,14 +208,8 @@
   <data name="Chart" xml:space="preserve">
     <value>Chart</value>
   </data>
-  <data name="Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored optimal parameters would signal. Each is the close of tomorrow&#x27;s candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time." xml:space="preserve">
-    <value>Der nächste Kauf ist der Kurs am oder unter dem letzten Schlusskurs, der nächste Verkauf der Kurs am oder über ihm, bei dem die RSI-Strategie mit den gespeicherten optimalen Parametern ein Signal gäbe. Jeder ist der Schlusskurs der Kerze von morgen, die ihn auslösen würde. Das sind Auslöser, keine empfohlenen Orders: Die Strategie bleibt bis zu diesem Schlusskurs in ihrer Position, und Sie können jederzeit handeln.</value>
-  </data>
   <data name="Trading signals" xml:space="preserve">
     <value>Handelssignale</value>
-  </data>
-  <data name="The latest buy or sell signal of each known strategy, using the optimal parameters stored for each coin. A signal is set at a day&#x27;s close and executed at the next day&#x27;s opening price. It is based on past prices only, not financial advice." xml:space="preserve">
-    <value>Das jeweils neueste Kauf- oder Verkaufssignal jeder bekannten Strategie, mit den für jede Kryptowährung gespeicherten optimalen Parametern. Ein Signal entsteht zum Tagesschluss und wird zum Eröffnungskurs des nächsten Tages ausgeführt. Es beruht nur auf vergangenen Kursen und ist keine Finanzberatung.</value>
   </data>
   <data name="The known strategies have no buy or sell signals in the embedded history." xml:space="preserve">
     <value>Die bekannten Strategien haben im eingebetteten Verlauf keine Kauf- oder Verkaufssignale.</value>
@@ -279,9 +270,6 @@
   </data>
   <data name="Drag or scroll to zoom and pan. Use the range buttons to reset." xml:space="preserve">
     <value>Zum Zoomen und Verschieben ziehen oder scrollen. Mit den Zeitraumschaltflächen zurücksetzen.</value>
-  </data>
-  <data name="Daily close × circulating supply, summed over the coins selected in Settings. Days where a selected coin has no candle are left out." xml:space="preserve">
-    <value>Täglicher Schlusskurs × Umlaufbestand, summiert über die in den Einstellungen gewählten Kryptowährungen. Tage, an denen eine gewählte Kryptowährung keine Kerze hat, werden ausgelassen.</value>
   </data>
   <data name="Market cap (USD billions)" xml:space="preserve">
     <value>Marktkapitalisierung (Mrd. USD)</value>
@@ -1167,5 +1155,65 @@
   </data>
   <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
     <value>Die M2-Geldmenge nutzt die linke Achse in Billionen USD, der Coin-Kurs die rechte Achse in USD. Die Bereichsschaltflächen gelten für beide Linien.</value>
+  </data>
+  <data name="Next buy (green) and next sell (red) are trigger prices of the RSI strategy with the stored fitted parameters. The parameters were fitted to the full price history, so the levels describe past prices and are not a forecast. Each shows its percentage from the latest close and the strategy name." xml:space="preserve">
+    <value>Nächster Kauf (grün) und nächster Verkauf (rot) sind Auslösekurse der RSI-Strategie mit den gespeicherten angepassten Parametern. Die Parameter wurden an die gesamte Kursgeschichte angepasst, daher beschreiben die Werte vergangene Kurse und sind keine Prognose. Jeder Wert zeigt seinen Prozentsatz zum letzten Schlusskurs und den Namen der Strategie.</value>
+  </data>
+  <data name="The latest buy or sell signal of each known strategy, using the fitted parameters stored for each coin. The parameters were fitted to the full price history, so they describe past prices and do not predict the future. A signal is set at a day's close and executed at the next day's opening price. It is based on past prices only, not financial advice." xml:space="preserve">
+    <value>Das jeweils letzte Kauf- oder Verkaufssignal jeder bekannten Strategie mit den gespeicherten angepassten Parametern je Kryptowährung. Die Parameter wurden an die gesamte Kursgeschichte angepasst, sie beschreiben also vergangene Kurse und sagen die Zukunft nicht voraus. Ein Signal entsteht zum Tagesschluss und wird zum Eröffnungskurs des nächsten Tages ausgeführt. Es beruht nur auf vergangenen Kursen und ist keine Finanzberatung.</value>
+  </data>
+  <data name="Daily close × dated circulating supply, summed over the selected coins that have a supply history. Days where a counted coin has no candle or no supply figure are left out." xml:space="preserve">
+    <value>Täglicher Schlusskurs × datierter Umlaufbestand, summiert über die gewählten Kryptowährungen mit Umlaufbestands-Verlauf. Tage, an denen eine gezählte Kryptowährung keine Kerze oder keinen Bestandswert hat, werden ausgelassen.</value>
+  </data>
+  <data name="No selected coin has a dated supply history yet, so there is no history to show. The table above still shows the current market capitalization." xml:space="preserve">
+    <value>Für keine der gewählten Kryptowährungen gibt es bisher einen datierten Umlaufbestands-Verlauf, daher gibt es keinen Verlauf anzuzeigen. Die Tabelle oben zeigt weiterhin die aktuelle Marktkapitalisierung.</value>
+  </data>
+  <data name="The settings changed since this result was calculated. The results below are for the previous settings." xml:space="preserve">
+    <value>Die Einstellungen haben sich seit der Berechnung dieses Ergebnisses geändert. Die Ergebnisse unten gehören zu den früheren Einstellungen.</value>
+  </data>
+  <data name="Enter an amount above zero." xml:space="preserve">
+    <value>Geben Sie einen Betrag über null ein.</value>
+  </data>
+  <data name="Enter a fee from 0 to 99." xml:space="preserve">
+    <value>Geben Sie eine Gebühr von 0 bis 99 ein.</value>
+  </data>
+  <data name="Enter at least 1 day." xml:space="preserve">
+    <value>Geben Sie mindestens 1 Tag ein.</value>
+  </data>
+  <data name="Enter at least 2 days." xml:space="preserve">
+    <value>Geben Sie mindestens 2 Tage ein.</value>
+  </data>
+  <data name="The slow average must be longer than the fast average." xml:space="preserve">
+    <value>Der langsame Durchschnitt muss länger sein als der schnelle.</value>
+  </data>
+  <data name="Enter a value from 1 to 99." xml:space="preserve">
+    <value>Geben Sie einen Wert von 1 bis 99 ein.</value>
+  </data>
+  <data name="Sell above RSI must be higher than buy below RSI." xml:space="preserve">
+    <value>„Verkaufen über RSI“ muss höher sein als „Kaufen unter RSI“.</value>
+  </data>
+  <data name="Enter a complete date." xml:space="preserve">
+    <value>Geben Sie ein vollständiges Datum ein.</value>
+  </data>
+  <data name="Choose a date from {0} to {1}." xml:space="preserve">
+    <value>Wählen Sie ein Datum von {0} bis {1}.</value>
+  </data>
+  <data name="The To date is before the From date." xml:space="preserve">
+    <value>Das Enddatum liegt vor dem Startdatum.</value>
+  </data>
+  <data name="reconnecting" xml:space="preserve">
+    <value>verbindet neu</value>
+  </data>
+  <data name="Reconnect" xml:space="preserve">
+    <value>Neu verbinden</value>
+  </data>
+  <data name="No tick for {0} from the selected sources after {1} seconds. An exchange that does not list this coin sends no price for it. Choose another coin, or select other sources in Settings." xml:space="preserve">
+    <value>Kein Kurs für {0} von den gewählten Quellen nach {1} Sekunden. Eine Börse, die diese Kryptowährung nicht führt, sendet dafür keinen Kurs. Wählen Sie eine andere Kryptowährung oder andere Quellen in den Einstellungen.</value>
+  </data>
+  <data name="Open Settings" xml:space="preserve">
+    <value>Einstellungen öffnen</value>
+  </data>
+  <data name="Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored fitted parameters would signal. The parameters were fitted to the full price history, so these levels describe past prices and are not a forecast. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time." xml:space="preserve">
+    <value>Der nächste Kauf ist der Kurs am oder unter dem letzten Schlusskurs, der nächste Verkauf der Kurs am oder über ihm, bei dem die RSI-Strategie mit den gespeicherten angepassten Parametern ein Signal gäbe. Die Parameter wurden an die gesamte Kursgeschichte angepasst, diese Niveaus beschreiben also vergangene Kurse und sind keine Prognose. Jeder ist der Schlusskurs der Kerze von morgen, die ihn auslösen würde. Das sind Auslöser, keine empfohlenen Orders: Die Strategie bleibt bis zu diesem Schlusskurs in ihrer Position, und Sie können jederzeit handeln.</value>
   </data>
 </root>

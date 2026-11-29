@@ -38,22 +38,26 @@ builder.Services.AddPresentation();
 
 var host = builder.Build();
 
-// The language the visitor chose, applied before the first page renders. English until a language is chosen.
+// The language applied before the first page renders. The language the visitor chose wins. Without a choice, the first
+// browser language the app supports is used, and English when none is.
 using (var scope = host.Services.CreateScope())
 {
-    var language = await scope.ServiceProvider.GetRequiredService<LanguageStore>().LoadAsync();
-    Languages.Apply(language);
+    var language = await scope.ServiceProvider.GetRequiredService<LanguageStore>().LoadStoredAsync();
 
     try
     {
         var js = scope.ServiceProvider.GetRequiredService<IJSRuntime>();
         await using var languageModule = await js.InvokeAsync<IJSObjectReference>("import", "./js/language.js");
+        language ??= Languages.FromBrowserLanguages(await languageModule.InvokeAsync<string[]>("browserLanguages"));
+        language = Languages.Normalize(language);
         await languageModule.InvokeVoidAsync("setDocumentLanguage", language);
     }
     catch (JSException)
     {
         // The texts are translated either way; only the document's lang attribute is left as it is.
     }
+
+    Languages.Apply(Languages.Normalize(language));
 }
 
 await host.RunAsync();

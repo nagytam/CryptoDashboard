@@ -18,6 +18,9 @@ public abstract class WebSocketRealtimeFeed : IRealtimePriceFeed
 
     public abstract string SourceName { get; }
 
+    /// <inheritdoc />
+    public event Action? Reconnecting;
+
     /// <summary>The URI to connect to for the given application symbols.</summary>
     protected abstract Uri CreateUri(IReadOnlyList<string> symbols);
 
@@ -46,6 +49,7 @@ public abstract class WebSocketRealtimeFeed : IRealtimePriceFeed
             if (socket is null || !await TrySubscribeAsync(socket, symbols, cancellationToken))
             {
                 socket?.Dispose();
+                NotifyReconnecting(cancellationToken);
                 await Task.Delay(backoff, cancellationToken);
                 backoff = TimeSpan.FromTicks(Math.Min(backoff.Ticks * 2, MaxBackoff.Ticks));
                 continue;
@@ -73,6 +77,17 @@ public abstract class WebSocketRealtimeFeed : IRealtimePriceFeed
             {
                 socket.Dispose();
             }
+
+            NotifyReconnecting(cancellationToken);
+        }
+    }
+
+    /// <summary>Tells the service that the stream is reconnecting. Not raised when the stream is being stopped on purpose.</summary>
+    private void NotifyReconnecting(CancellationToken cancellationToken)
+    {
+        if (!cancellationToken.IsCancellationRequested)
+        {
+            Reconnecting?.Invoke();
         }
     }
 

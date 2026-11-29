@@ -32,6 +32,12 @@ public sealed class SimulatorSteps(ScenarioContext scenario)
         await Assertions.Expect(Box(label)).Not.ToBeCheckedAsync(new() { Timeout = Timeouts.Render });
     }
 
+    // Syncfusion draws the chart in a script after the page renders. Waiting until its drawing is in the page keeps the
+    // scenario from ending, and the browser from closing, while the chart is still being set up.
+    [Then("the comparison chart is drawn")]
+    public async Task ThenTheComparisonChartIsDrawn() =>
+        await Assertions.Expect(Page.Locator(".e-chart svg").First).ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+
     private async Task SetBoxAsync(string label, bool check)
     {
         var box = Box(label);

@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.IO.Compression;
 using System.Text.Json;
+using CryptoDashboard.Domain.Prices;
 
 // CryptoUpdater: downloads daily OHLCV candles from three daily sources and maintains one history file per
 // coin and source, e.g. BTCUSDT.txt.gz (Yahoo Finance chart API, in the output directory),
@@ -220,6 +221,11 @@ static async Task<bool> UpdateSymbolAsync(
         rows.Remove(date);
     }
 
+    // Checks before anything is written. A row that breaks the candle rules is dropped, so it never reaches the
+    // committed files. Too many bad rows, or a large move on a newly fetched day, throw instead: nothing is written
+    // for this symbol, the run fails, and the workflow opens no pull request.
+    ValidateRows(source, symbol, rows, fetched.Select(f => f.Date).ToHashSet());
+
     var changed = rows.Count != before.Count
         || rows.Any(kv => !before.TryGetValue(kv.Key, out var old) || old != kv.Value);
 
@@ -238,6 +244,53 @@ static async Task<bool> UpdateSymbolAsync(
     Console.WriteLine($"[{source} {symbol}] {fetched.Count} candle(s) fetched, {rows.Count} total, changed: {changed} -> {path}");
     return changed;
 }
+
+// Drops the rows that break the candle rules (logged), then throws when the data looks wrong: no rows at all, more
+// than 1 % of the rows invalid, or a close that moved more than CandleRules.MaxDailyMove on a newly fetched day.
+static void ValidateRows(string source, string symbol, SortedDictionary<DateOnly, string> rows, HashSet<DateOnly> fetchedDates)
+{
+    if (rows.Count == 0)
+    {
+        throw new InvalidOperationException($"{source} {symbol}: no candles to store.");
+    }
+
+    var invalid = new List<DateOnly>();
+    foreach (var (date, line) in rows)
+    {
+        var parts = line.Split(';');
+        var problem = CandleRules.Problem(
+            ParseDecimal(parts[1]), ParseDecimal(parts[2]), ParseDecimal(parts[3]), ParseDecimal(parts[4]), ParseDecimal(parts[5]));
+        if (problem is not null)
+        {
+            invalid.Add(date);
+            Console.Error.WriteLine($"[{source} {symbol}] dropped {date:yyyy-MM-dd}: {problem}.");
+        }
+    }
+
+    if (invalid.Count * 100 > rows.Count)
+    {
+        throw new InvalidOperationException(
+            $"{source} {symbol}: {invalid.Count} of {rows.Count} candles break the candle rules; nothing is stored.");
+    }
+
+    foreach (var date in invalid)
+    {
+        rows.Remove(date);
+    }
+
+    foreach (var date in fetchedDates.Where(rows.ContainsKey).OrderBy(d => d))
+    {
+        if (rows.TryGetValue(date.AddDays(-1), out var previous)
+            && CandleRules.IsLargeMove(ParseDecimal(previous.Split(';')[4]), ParseDecimal(rows[date].Split(';')[4])))
+        {
+            throw new InvalidOperationException(
+                $"{source} {symbol}: the close on {date:yyyy-MM-dd} moved more than {CandleRules.MaxDailyMove:P0} "
+                + "on the previous day. Check the data before it is stored.");
+        }
+    }
+}
+
+static decimal ParseDecimal(string text) => decimal.Parse(text, NumberStyles.Float, CultureInfo.InvariantCulture);
 
 // Returns true when the stored FRED series changed.
 static async Task<bool> UpdateFredSeriesAsync(HttpClient http, string outputDir, string seriesId, string fileName)
