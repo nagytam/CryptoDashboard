@@ -37,6 +37,9 @@ public static class TestIds
     public const string LivePriceValue = "live-price-value";
     public const string LivePriceTime = "live-price-time";
     public const string LivePriceSource = "live-price-source";
+    public const string LivePriceStatus = "live-price-status";
+    public const string LivePriceChart = "live-price-chart";
+    public const string LivePriceTicks = "live-price-ticks";
 
     // Market capitalization page
     public const string MarketCapTotal = "market-cap-total";

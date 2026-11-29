@@ -1,4 +1,5 @@
 @page "/simulator"
+@using CryptoDashboard.Components
 
 @using System.Globalization
 @using CryptoDashboard.Services
@@ -15,7 +16,7 @@
 
 <header class="page-header">
     <span class="eyebrow">@T("Backtesting")</span>
-    <h1 data-testid="@TestIds.SimulatorHeading">@T("Trade simulator")</h1>
+    <h1 data-testid="@TestIds.SimulatorHeading"><Icon Name="simulator" Class="page-icon" Size="28" />@T("Trade simulator")</h1>
     <p class="page-lead">
     @T("Backtest a simple strategy on the daily prices. The portfolio starts with the initial buy, then the strategy sells all or buys all at the next day's opening price, and every trade pays the fee. This is a historical simulation only and not financial advice.")
     </p>

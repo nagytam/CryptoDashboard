@@ -1,4 +1,5 @@
 @page "/ai-model"
+@using CryptoDashboard.Components
 @using CryptoDashboard.Application.AiModels
 @using CryptoDashboard.Application.Assistant
 @using CryptoDashboard.Services
@@ -9,7 +10,7 @@
 
 <header class="page-header">
     <span class="eyebrow">@T("Assistant")</span>
-    <h1 data-testid="@TestIds.AiModelHeading">@T("AI model")</h1>
+    <h1 data-testid="@TestIds.AiModelHeading"><Icon Name="ai" Class="page-icon" Size="28" />@T("AI model")</h1>
 </header>
 
 <p>

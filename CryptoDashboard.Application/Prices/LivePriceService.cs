@@ -20,8 +20,12 @@ public enum LiveFeedState
 /// </summary>
 public sealed class LivePriceService
 {
+    /// <summary>How many of the newest ticks per symbol are kept for the live chart.</summary>
+    public const int HistoryLength = 300;
+
     private readonly IReadOnlyList<IRealtimePriceFeed> _feeds;
     private readonly ConcurrentDictionary<string, LiveTick> _latest = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Queue<LiveTick>> _history = new(StringComparer.Ordinal);
     private readonly Dictionary<string, LiveFeedState> _sourceStates = new(StringComparer.Ordinal);
     private readonly object _gate = new();
 
@@ -55,6 +59,18 @@ public sealed class LivePriceService
     public IReadOnlyDictionary<string, LiveTick> Latest => _latest;
 
     /// <summary>
+    /// The newest ticks of a symbol, oldest first, at most <see cref="HistoryLength"/>. The history of a symbol
+    /// starts again whenever its stream is started, so a gap in the feed never shows as a continuous line.
+    /// </summary>
+    public IReadOnlyList<LiveTick> History(string symbol)
+    {
+        lock (_gate)
+        {
+            return _history.TryGetValue(symbol, out var ticks) ? ticks.ToArray() : [];
+        }
+    }
+
+    /// <summary>
     /// Starts streaming the given symbols from every given source, or restarts the streams when either set
     /// changes. Ticks of symbols that are no longer subscribed are dropped.
     /// </summary>
@@ -85,6 +101,15 @@ public sealed class LivePriceService
             foreach (var symbol in _latest.Keys.Where(symbol => !wantedSymbols.Contains(symbol, StringComparer.Ordinal)))
             {
                 _latest.TryRemove(symbol, out _);
+            }
+
+            // A history continues only for a symbol that was already streaming, not one that was stopped or is new.
+            foreach (var symbol in _history.Keys.ToList())
+            {
+                if (!wantedSymbols.Contains(symbol, StringComparer.Ordinal) || !_symbols.Contains(symbol, StringComparer.Ordinal))
+                {
+                    _history.Remove(symbol);
+                }
             }
 
             _symbols = wantedSymbols;
@@ -135,7 +160,7 @@ public sealed class LivePriceService
                     break;
                 }
 
-                _latest[tick.Symbol] = tick;
+                RecordTick(tick);
                 SetSourceState(feed.SourceName, LiveFeedState.Live, cancellationToken);
                 Changed?.Invoke();
             }
@@ -147,6 +172,26 @@ public sealed class LivePriceService
         catch (Exception)
         {
             SetSourceState(feed.SourceName, LiveFeedState.Failed, cancellationToken);
+        }
+    }
+
+    private void RecordTick(LiveTick tick)
+    {
+        lock (_gate)
+        {
+            _latest[tick.Symbol] = tick;
+
+            if (!_history.TryGetValue(tick.Symbol, out var ticks))
+            {
+                ticks = new Queue<LiveTick>(HistoryLength);
+                _history[tick.Symbol] = ticks;
+            }
+
+            ticks.Enqueue(tick);
+            while (ticks.Count > HistoryLength)
+            {
+                ticks.Dequeue();
+            }
         }
     }
 

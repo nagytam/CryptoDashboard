@@ -1012,4 +1012,70 @@
   <data name="Want to test a strategy? Try the &lt;a href=&quot;simulator&quot;&gt;trade simulator&lt;/a&gt;." xml:space="preserve">
     <value>¿Quieres probar una estrategia? Prueba el &lt;a href="simulator"&gt;simulador de operaciones&lt;/a&gt;.</value>
   </data>
+  <data name="Stale" xml:space="preserve">
+    <value>Desactualizado</value>
+  </data>
+  <data name="Not streaming" xml:space="preserve">
+    <value>Sin transmisión</value>
+  </data>
+  <data name="Waiting for ticks" xml:space="preserve">
+    <value>Esperando precios</value>
+  </data>
+  <data name="Live chart" xml:space="preserve">
+    <value>Gráfico en vivo</value>
+  </data>
+  <data name="The last {0} ticks, newest on the right." xml:space="preserve">
+    <value>Los últimos {0} precios, el más reciente a la derecha.</value>
+  </data>
+  <data name="Need at least two ticks to draw the chart." xml:space="preserve">
+    <value>Se necesitan al menos dos precios para dibujar el gráfico.</value>
+  </data>
+  <data name="Since {0}" xml:space="preserve">
+    <value>Desde las {0}</value>
+  </data>
+  <data name="Since the previous tick" xml:space="preserve">
+    <value>Desde el precio anterior</value>
+  </data>
+  <data name="Change, live window" xml:space="preserve">
+    <value>Variación, ventana en vivo</value>
+  </data>
+  <data name="Recent ticks" xml:space="preserve">
+    <value>Últimos precios</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Hora</value>
+  </data>
+  <data name="24 h high" xml:space="preserve">
+    <value>Máximo 24 h</value>
+  </data>
+  <data name="24 h low" xml:space="preserve">
+    <value>Mínimo 24 h</value>
+  </data>
+  <data name="24 h volume" xml:space="preserve">
+    <value>Volumen 24 h</value>
+  </data>
+  <data name="About {0} USDT" xml:space="preserve">
+    <value>Aprox. {0} USDT</value>
+  </data>
+  <data name="Updated {0} s ago" xml:space="preserve">
+    <value>Actualizado hace {0} s</value>
+  </data>
+  <data name="Green means the price rose since the previous tick, red means it fell." xml:space="preserve">
+    <value>Verde: el precio subió, rojo: bajó, respecto al precio anterior.</value>
+  </data>
+  <data name="Position in the 24 h range" xml:space="preserve">
+    <value>Posición en el rango de 24 h</value>
+  </data>
+  <data name="{0}% of the 24 h range" xml:space="preserve">
+    <value>{0} % del rango de 24 h</value>
+  </data>
+  <data name="Price chart of the latest ticks" xml:space="preserve">
+    <value>Gráfico de los últimos precios</value>
+  </data>
+  <data name="High {0}" xml:space="preserve">
+    <value>Máx. {0}</value>
+  </data>
+  <data name="Low {0}" xml:space="preserve">
+    <value>Mín. {0}</value>
+  </data>
 </root>
