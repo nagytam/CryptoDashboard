@@ -90,31 +90,52 @@ else if (_tab == SettingsTab.DataSources)
 {
     <section id="panel-data-sources" role="tabpanel" aria-labelledby="tab-data-sources" class="card">
         <div class="card-body">
-            <h2 class="h5">Data sources</h2>
+            <h2 class="h5">Daily data source</h2>
             <p class="text-muted">
-                Choose where the prices come from. Yahoo Finance supplies the daily candles shown on the price,
-                market cap, simulator and forecast pages, and the price history page names it as the source. The
-                exchanges stream live prices from every one you select, at the same time. A coin that an exchange
-                does not list is simply not sent by that exchange. At least one source stays selected.
-                The default selection is Yahoo Finance and Binance.
+                The daily prices on the home, coin, market cap, simulator and forecast pages, and on the price history
+                page, come from the one daily source selected here. Its daily candles are retrieved ahead of time and
+                embedded in the app. The default is Yahoo Finance.
             </p>
 
             <fieldset>
-                <legend class="visually-hidden">Data sources</legend>
-                <div class="row" data-testid="@TestIds.SettingsDataSourceList">
-                    @foreach (var source in DataSourceOptions)
+                <legend class="visually-hidden">Daily data source</legend>
+                <div class="row" data-testid="@TestIds.SettingsDailySourceList">
+                    @foreach (var source in DailySources)
                     {
-                        var isSelected = _selectedSources.Contains(source.Name);
-                        var isLastSelected = isSelected && _selectedSources.Count == 1;
-                        var inputId = "source-" + source.Name.Replace(' ', '-');
+                        var inputId = InputId(source);
                         <div class="col-12 col-sm-6 col-lg-4">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="@inputId"
-                                       checked="@isSelected" disabled="@isLastSelected"
-                                       @onchange="e => ToggleSourceAsync(source.Name, (bool)(e.Value ?? false))" />
+                                <input class="form-check-input" type="radio" name="daily-source" id="@inputId"
+                                       checked="@(_dailySource == source.Name)"
+                                       @onchange="() => SelectDailySourceAsync(source.Name)" />
                                 <label class="form-check-label" for="@inputId">
-                                    @source.Name <span class="small text-muted">(@source.Role)</span>
-                                    <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <h2 class="h5 mt-4">Realtime data source</h2>
+            <p class="text-muted">
+                The live prices are streamed from the one realtime source selected here. A coin that the source does
+                not list is not sent. The default is Binance.
+            </p>
+
+            <fieldset>
+                <legend class="visually-hidden">Realtime data source</legend>
+                <div class="row" data-testid="@TestIds.SettingsRealtimeSourceList">
+                    @foreach (var source in RealtimeOptions)
+                    {
+                        var inputId = InputId(source);
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="realtime-source" id="@inputId"
+                                       checked="@(_realtimeSource == source.Name)"
+                                       @onchange="() => SelectRealtimeSourceAsync(source.Name)" />
+                                <label class="form-check-label" for="@inputId">
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
                                 </label>
                             </div>
                         </div>
@@ -123,11 +144,10 @@ else if (_tab == SettingsTab.DataSources)
             </fieldset>
 
             <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-                    <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetCoins"
-                            disabled="@_isDefault" @onclick="ResetCoinsAsync">Reset to defaults</button>
-                    <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
-                </div>
-            }
+                <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetSources"
+                        disabled="@_sourcesAreDefault" @onclick="ResetSourcesAsync">Reset to defaults</button>
+                <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
+            </div>
 
             @if (_error is not null)
             {
@@ -136,6 +156,7 @@ else if (_tab == SettingsTab.DataSources)
         </div>
     </section>
 }
+
 @code {
     private enum SettingsTab
     {
@@ -143,22 +164,22 @@ else if (_tab == SettingsTab.DataSources)
         DataSources,
     }
 
-    private sealed record SourceOption(string Name, string Url, string Role);
-
-    private static readonly IReadOnlyList<SourceOption> DataSourceOptions =
-        PriceSources.All
-            .Select(source => new SourceOption(
-                source.Name, source.Url, PriceSources.HasDailyHistory(source) ? "daily history" : "live prices"))
-            .ToList();
+    private static readonly IReadOnlyList<DataSource> DailySources = DataSources.Of(DataSourceKind.Daily);
+    private static readonly IReadOnlyList<DataSource> RealtimeOptions = DataSources.Of(DataSourceKind.Realtime);
 
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;
     private IReadOnlyList<CoinHistory> _available = [];
     private HashSet<string> _selected = [];
-    private HashSet<string> _selectedSources = [];
+    private string _dailySource = "";
+    private string _realtimeSource = "";
     private bool _isDefault;
+    private bool _sourcesAreDefault;
     private string _status = "";
     private string? _error;
+
+    private static string InputId(DataSource source) =>
+        (source.Kind == DataSourceKind.Daily ? "daily-" : "realtime-") + source.Name.Replace(' ', '-');
 
     protected override async Task OnInitializedAsync()
     {
@@ -178,18 +199,20 @@ else if (_tab == SettingsTab.DataSources)
         var symbols = isSelected
             ? _selected.Append(symbol)
             : _selected.Where(s => s != symbol);
-        await SaveAsync(AppSettings.Normalize(symbols, _selectedSources));
+        await SaveAsync(AppSettings.Normalize(symbols, _dailySource, _realtimeSource));
     }
 
-    private async Task ToggleSourceAsync(string name, bool isSelected)
-    {
-        var sources = isSelected
-            ? _selectedSources.Append(name)
-            : _selectedSources.Where(s => s != name);
-        await SaveAsync(AppSettings.Normalize(_selected, sources));
-    }
+    private async Task SelectDailySourceAsync(string name) =>
+        await SaveAsync(AppSettings.Normalize(_selected, name, _realtimeSource));
 
-    private async Task ResetCoinsAsync() => await SaveAsync(AppSettings.Normalize(AppSettings.Defaults.Coins, _selectedSources));
+    private async Task SelectRealtimeSourceAsync(string name) =>
+        await SaveAsync(AppSettings.Normalize(_selected, _dailySource, name));
+
+    private async Task ResetCoinsAsync() =>
+        await SaveAsync(AppSettings.Normalize(AppSettings.Defaults.Coins, _dailySource, _realtimeSource));
+
+    private async Task ResetSourcesAsync() =>
+        await SaveAsync(AppSettings.Normalize(_selected, AppSettings.Defaults.DailySource, AppSettings.Defaults.RealtimeSource));
 
     private async Task SaveAsync(AppSettings settings)
     {
@@ -208,7 +231,10 @@ else if (_tab == SettingsTab.DataSources)
     private void ApplySettings(AppSettings settings)
     {
         _selected = settings.Coins.ToHashSet();
-        _selectedSources = settings.DataSources.ToHashSet(StringComparer.Ordinal);
+        _dailySource = settings.DailySource;
+        _realtimeSource = settings.RealtimeSource;
         _isDefault = _selected.SetEquals(AppSettings.Defaults.Coins);
+        _sourcesAreDefault = _dailySource == AppSettings.Defaults.DailySource
+            && _realtimeSource == AppSettings.Defaults.RealtimeSource;
     }
 }

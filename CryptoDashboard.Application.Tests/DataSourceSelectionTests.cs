@@ -8,20 +8,20 @@ namespace CryptoDashboard.Application.Tests;
 public class DataSourceSelectionTests
 {
     [TestMethod]
-    public void HistorySources_NamesYahooFinanceOnlyWhenItIsSelected()
+    public void HistorySources_NamesOnlyTheActiveDailySource()
     {
-        var selected = new AppSettings(["BTCUSDT"], ["Yahoo Finance", "Binance"]);
-        var notSelected = new AppSettings(["BTCUSDT"], ["Binance"]);
+        var yahoo = new AppSettings(["BTCUSDT"], "Yahoo Finance", "Binance");
+        var none = new AppSettings(["BTCUSDT"], "Nope", "Binance");
 
-        CollectionAssert.AreEqual(new[] { "Yahoo Finance" }, DataSourceSelection.HistorySources(selected).Select(s => s.Name).ToArray());
-        CollectionAssert.AreEqual(Array.Empty<string>(), DataSourceSelection.HistorySources(notSelected).Select(s => s.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "Yahoo Finance" }, DataSourceSelection.HistorySources(yahoo).Select(s => s.Name).ToArray());
+        CollectionAssert.AreEqual(Array.Empty<string>(), DataSourceSelection.HistorySources(none).Select(s => s.Name).ToArray());
     }
 
     [TestMethod]
-    public void LiveSources_NamesOnlyTheSelectedExchanges()
+    public void LiveSources_NamesOnlyTheActiveRealtimeSource()
     {
-        var settings = new AppSettings(["BTCUSDT"], ["Yahoo Finance", "Kraken", "Binance"]);
+        var settings = new AppSettings(["BTCUSDT"], "Yahoo Finance", "Kraken");
 
-        CollectionAssert.AreEqual(new[] { "Binance", "Kraken" }, DataSourceSelection.LiveSources(settings).Select(s => s.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "Kraken" }, DataSourceSelection.LiveSources(settings).Select(s => s.Name).ToArray());
     }
 }

@@ -1,0 +1,191 @@
+@page "/live-prices"
+@implements IAsyncDisposable
+@using System.Globalization
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Application.Settings
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+@inject IPriceHistory PriceHistory
+@inject LivePriceService PriceFeed
+@inject SettingsStore UserSettings
+
+<PageTitle>Live prices · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">Realtime market data</span>
+    <h1 data-testid="@TestIds.LivePricesHeading">Live prices</h1>
+    <p class="page-lead">
+        The latest price of one coin, streamed from the realtime data source selected in Settings.
+    </p>
+</header>
+
+@if (!_loaded)
+{
+    <p class="text-muted">Loading live prices…</p>
+}
+else if (_coins.Count == 0)
+{
+    <div class="alert alert-warning">No price history has been embedded in this build, so there are no coins to choose from.</div>
+}
+else
+{
+    <div class="row g-3 align-items-end mb-4">
+        <div class="col-12 col-sm-6 col-lg-4">
+            <label class="form-label" for="live-coin">Coin</label>
+            <select id="live-coin" class="form-select" data-testid="@TestIds.LivePriceCoin"
+                    @bind="_symbol" @bind:after="OnCoinChangedAsync">
+                @foreach (var coin in _coins)
+                {
+                    <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-lg-6">
+            <div class="card stat is-accent h-100">
+                <div class="stat-label">Latest price</div>
+                <div class="stat-value" data-testid="@TestIds.LivePriceValue" aria-live="polite">
+                    @if (_tick is null)
+                    {
+                        <span class="fs-5 text-muted">Waiting for the first tick</span>
+                    }
+                    else
+                    {
+                        @($"{FormatPrice(_tick.Price)} USDT")
+                    }
+                </div>
+                <div class="stat-sub">@_coinLabel, streamed live</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat h-100">
+                <div class="stat-label">Change, 24 h</div>
+                <div class="stat-value">@(_tick is null ? "n/a" : _tick.ChangePercent24h.ToString("+0.00%;-0.00%;0.00%", CultureInfo.InvariantCulture))</div>
+                <div class="stat-sub">Rolling, as reported by the exchange</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat h-100">
+                <div class="stat-label">Last tick</div>
+                <div class="stat-value fs-5" data-testid="@TestIds.LivePriceTime">@_lastTick</div>
+                <div class="stat-sub">Time of the latest update, UTC</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="card" aria-labelledby="live-source-heading">
+        <div class="card-body">
+            <h2 class="h5" id="live-source-heading">Realtime data source</h2>
+            @if (_sources.Count == 0)
+            {
+                <p class="text-muted mb-0">No realtime data source is selected in Settings.</p>
+            }
+            else
+            {
+                <ul class="list-unstyled mb-0" data-testid="@TestIds.LivePriceSource">
+                    @foreach (var source in _sources)
+                    {
+                        <li class="mb-1">
+                            <a href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Name</a>
+                            <span class="small text-muted">@StateLabel(source.Name)</span>
+                        </li>
+                    }
+                </ul>
+            }
+            @if (_tick is not null)
+            {
+                <p class="small text-muted mt-2 mb-0">The latest tick came from @_tick.Source.</p>
+            }
+            else if (_sources.Count > 0 && _symbol.Length > 0)
+            {
+                <p class="small text-muted mt-2 mb-0">An exchange that does not list this coin sends no price for it.</p>
+            }
+        </div>
+    </section>
+}
+
+@code {
+    private IReadOnlyList<CoinHistory> _coins = [];
+    private IReadOnlyList<RealtimeSource> _sources = [];
+    private string _symbol = "";
+    private string _coinLabel = "";
+    private LiveTick? _tick;
+    private string _lastTick = "n/a";
+    private bool _loaded;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Only the coins selected in Settings, as on the other price pages.
+        var settings = await UserSettings.LoadAsync();
+        _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
+        _sources = DataSourceSelection.LiveSources(settings);
+        _symbol = _coins.FirstOrDefault()?.Symbol ?? "";
+        PriceFeed.Changed += OnLiveChanged;
+        _loaded = true;
+
+        Subscribe();
+    }
+
+    /// <summary>Streams the selected coin from the active realtime source, and shows what has arrived so far.</summary>
+    private void Subscribe()
+    {
+        if (_symbol.Length == 0 || _sources.Count == 0)
+        {
+            PriceFeed.Stop();
+        }
+        else
+        {
+            PriceFeed.Subscribe([_symbol], _sources.Select(source => source.Name));
+        }
+
+        _coinLabel = _coins.FirstOrDefault(coin => coin.Symbol == _symbol) is { } coin
+            ? $"{coin.Name} ({coin.CoinSymbol})"
+            : "";
+        ReadLatest();
+    }
+
+    private async Task OnCoinChangedAsync()
+    {
+        Subscribe();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void ReadLatest()
+    {
+        _tick = PriceFeed.Latest.TryGetValue(_symbol, out var tick) ? tick : null;
+        _lastTick = _tick is null
+            ? "n/a"
+            : _tick.EventTimeUtc.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC";
+    }
+
+    /// <summary>Raised on the thread that received a tick, so the update is marshalled back to the page.</summary>
+    private void OnLiveChanged() => _ = InvokeAsync(() =>
+    {
+        ReadLatest();
+        StateHasChanged();
+    });
+
+    private string StateLabel(string sourceName) =>
+        PriceFeed.SourceStates.TryGetValue(sourceName, out var state)
+            ? state switch
+            {
+                LiveFeedState.Live => "live",
+                LiveFeedState.Connecting => "connecting",
+                LiveFeedState.Failed => "connection failed",
+                _ => "stopped",
+            }
+            : "stopped";
+
+    private static string FormatPrice(decimal price) =>
+        price.ToString(price >= 1 ? "#,0.00######" : "0.########", CultureInfo.InvariantCulture);
+
+    public ValueTask DisposeAsync()
+    {
+        PriceFeed.Changed -= OnLiveChanged;
+        // The streams are only for this page, so they close when the visitor leaves it.
+        PriceFeed.Stop();
+        return ValueTask.CompletedTask;
+    }
+}

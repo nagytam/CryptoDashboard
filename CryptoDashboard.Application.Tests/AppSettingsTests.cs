@@ -19,7 +19,7 @@ public class AppSettingsTests
     [TestMethod]
     public void Normalize_CleansTheSymbols()
     {
-        var settings = AppSettings.Normalize([" xrpusdt ", "XRPUSDT", "", "  ", "adausdt"]);
+        var settings = AppSettings.Normalize([" xrpusdt ", "XRPUSDT", "", "  ", "adausdt"], null, null);
 
         CollectionAssert.AreEqual(new[] { "XRPUSDT", "ADAUSDT" }, settings.Coins.ToArray());
     }
@@ -27,38 +27,42 @@ public class AppSettingsTests
     [TestMethod]
     public void Normalize_FallsBackToDefaultsWhenNothingIsSelected()
     {
-        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize([]));
-        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize(null));
-        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize([" "]));
+        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize([], null, null));
+        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize(null, null, null));
+        Assert.AreEqual(AppSettings.Defaults, AppSettings.Normalize([" "], null, null));
     }
 
     [TestMethod]
-    public void Defaults_UseYahooFinanceAndBinance()
+    public void Defaults_UseYahooFinanceForDailyAndBinanceForRealtime()
     {
-        CollectionAssert.AreEqual(new[] { "Yahoo Finance", "Binance" }, AppSettings.Defaults.DataSources.ToArray());
+        Assert.AreEqual("Yahoo Finance", AppSettings.Defaults.DailySource);
+        Assert.AreEqual("Binance", AppSettings.Defaults.RealtimeSource);
     }
 
     [TestMethod]
-    public void Normalize_KeepsYahooFinanceAsASelectableSource()
+    public void Normalize_KeepsTheKnownActiveSources()
     {
-        var settings = AppSettings.Normalize(null, ["Yahoo Finance"]);
+        var settings = AppSettings.Normalize(null, "Yahoo Finance", "Kraken");
 
-        CollectionAssert.AreEqual(new[] { "Yahoo Finance" }, settings.DataSources.ToArray());
+        Assert.AreEqual("Yahoo Finance", settings.DailySource);
+        Assert.AreEqual("Kraken", settings.RealtimeSource);
     }
 
     [TestMethod]
-    public void Normalize_KeepsTheKnownDataSourcesWithoutDuplicates()
+    public void Normalize_FallsBackToTheDefaultOfTheKindWhenASourceIsUnknownOrOfTheWrongKind()
     {
-        var settings = AppSettings.Normalize(null, ["Kraken", "Coinbase", "Kraken", "Nope", ""]);
+        // A realtime exchange in the daily slot, or an unknown name, is not a valid active source of that kind.
+        var settings = AppSettings.Normalize(null, "Binance", "Nope");
 
-        CollectionAssert.AreEqual(new[] { "Kraken", "Coinbase" }, settings.DataSources.ToArray());
+        Assert.AreEqual(AppSettings.Defaults.DailySource, settings.DailySource);
+        Assert.AreEqual(AppSettings.Defaults.RealtimeSource, settings.RealtimeSource);
     }
 
     [TestMethod]
-    public void Normalize_FallsBackToTheDefaultsWhenNoKnownDataSourceIsSelected()
+    public void DataSources_AreListedByKind()
     {
-        CollectionAssert.AreEqual(AppSettings.Defaults.DataSources.ToArray(), AppSettings.Normalize(null, []).DataSources.ToArray());
-        CollectionAssert.AreEqual(AppSettings.Defaults.DataSources.ToArray(), AppSettings.Normalize(null, ["Nope"]).DataSources.ToArray());
+        CollectionAssert.AreEqual(new[] { "Yahoo Finance" }, DataSources.Of(DataSourceKind.Daily).Select(s => s.Name).ToArray());
+        CollectionAssert.AreEqual(new[] { "Binance", "Coinbase", "Kraken" }, DataSources.Of(DataSourceKind.Realtime).Select(s => s.Name).ToArray());
     }
 
     [TestMethod]

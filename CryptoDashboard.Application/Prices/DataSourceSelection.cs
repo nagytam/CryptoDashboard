@@ -4,19 +4,17 @@ using CryptoDashboard.Domain.Prices;
 namespace CryptoDashboard.Application.Prices;
 
 /// <summary>
-/// Reads the data sources the user selected in Settings. Every reference to a data source on a page is built from
-/// these lists, so only the selected sources are named.
+/// Reads the active data sources the user selected in Settings. Every reference to a data source on a page is built
+/// from these, so only the active daily source and the active realtime source are named.
 /// </summary>
 public static class DataSourceSelection
 {
-    /// <summary>The selected sources that provide daily price history, in the order the history sources are declared.</summary>
+    /// <summary>The active daily source as a list: empty only if the settings name no known daily source.</summary>
     public static IReadOnlyList<PriceSource> HistorySources(AppSettings settings) =>
-        PriceSources.All.Where(source => PriceSources.HasDailyHistory(source) && IsSelected(settings, source.Name)).ToList();
+        PriceSources.All.Where(source => PriceSources.HasDailyHistory(source)
+            && string.Equals(source.Name, settings.DailySource, StringComparison.Ordinal)).ToList();
 
-    /// <summary>The selected sources that stream live prices, in the order the realtime sources are declared.</summary>
+    /// <summary>The active realtime source as a list: empty only if the settings name no known realtime source.</summary>
     public static IReadOnlyList<RealtimeSource> LiveSources(AppSettings settings) =>
-        RealtimeSources.All.Where(source => IsSelected(settings, source.Name)).ToList();
-
-    private static bool IsSelected(AppSettings settings, string name) =>
-        settings.DataSources.Contains(name, StringComparer.Ordinal);
+        RealtimeSources.All.Where(source => string.Equals(source.Name, settings.RealtimeSource, StringComparison.Ordinal)).ToList();
 }
