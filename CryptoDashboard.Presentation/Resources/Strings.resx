@@ -355,6 +355,18 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance.</value>
   </data>
+  <data name="Money supply data source" xml:space="preserve">
+    <value>Money supply data source</value>
+  </data>
+  <data name="The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
+  </data>
+  <data name="National debt data source" xml:space="preserve">
+    <value>National debt data source</value>
+  </data>
+  <data name="The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
+  </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>The browser would not store the setting, so it was not saved.</value>
   </data>

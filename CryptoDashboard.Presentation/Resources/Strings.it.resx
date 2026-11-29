@@ -355,6 +355,18 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>I prezzi in tempo reale sono trasmessi dall'unica fonte in tempo reale selezionata qui. Una criptovaluta che la fonte non elenca non viene inviata. L'impostazione predefinita è Binance.</value>
   </data>
+  <data name="Money supply data source" xml:space="preserve">
+    <value>Fonte dei dati dell'offerta di moneta</value>
+  </data>
+  <data name="The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>La pagina dell'offerta di moneta mostra la serie dell'offerta di moneta dall'unica fonte selezionata qui. I dati sono scaricati in anticipo e incorporati nell'app. L'impostazione predefinita è FRED.</value>
+  </data>
+  <data name="National debt data source" xml:space="preserve">
+    <value>Fonte dei dati del debito pubblico</value>
+  </data>
+  <data name="The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>La pagina del debito nazionale mostra la serie del debito pubblico totale dall'unica fonte selezionata qui. I dati sono scaricati in anticipo e incorporati nell'app. L'impostazione predefinita è FRED.</value>
+  </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>Il browser non ha potuto salvare l'impostazione, quindi non è stata salvata.</value>
   </data>

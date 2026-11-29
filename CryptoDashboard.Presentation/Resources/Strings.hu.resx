@@ -355,6 +355,18 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>Az élő árak az itt kiválasztott egyetlen valós idejű forrásból folyamatosan érkeznek. Azt a kriptovalutát, amelyet a forrás nem jelöl, nem küldik el. Az alapértelmezett forrás a Binance.</value>
   </data>
+  <data name="Money supply data source" xml:space="preserve">
+    <value>Pénzmennyiség adatforrása</value>
+  </data>
+  <data name="The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>A pénzmennyiség oldal a Beállításokban itt kiválasztott egyetlen forrásból származó pénzmennyiség-idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
+  </data>
+  <data name="National debt data source" xml:space="preserve">
+    <value>Államadósság adatforrása</value>
+  </data>
+  <data name="The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>Az államadósság oldal a Beállításokban itt kiválasztott egyetlen forrásból származó teljes államadósság-idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
+  </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>A böngésző nem tudta menteni a beállítást, ezért nem lett mentve.</value>
   </data>

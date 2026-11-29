@@ -104,7 +104,7 @@ else if (_tab == SettingsTab.DataSources)
                         <div class="col-12 col-sm-6 col-lg-4">
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="daily-source" id="@inputId"
-                                       checked="@(_dailySource == source.Name)"
+                                       checked="@(_settings.DailySource == source.Name)"
                                        @onchange="() => SelectDailySourceAsync(source.Name)" />
                                 <label class="form-check-label" for="@inputId">
                                     @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
@@ -129,8 +129,58 @@ else if (_tab == SettingsTab.DataSources)
                         <div class="col-12 col-sm-6 col-lg-4">
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="realtime-source" id="@inputId"
-                                       checked="@(_realtimeSource == source.Name)"
+                                       checked="@(_settings.RealtimeSource == source.Name)"
                                        @onchange="() => SelectRealtimeSourceAsync(source.Name)" />
+                                <label class="form-check-label" for="@inputId">
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <h2 class="h5 mt-4">@T("Money supply data source")</h2>
+            <p class="text-muted">
+                @T("The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.")
+            </p>
+
+            <fieldset>
+                <legend class="visually-hidden">@T("Money supply data source")</legend>
+                <div class="row" data-testid="@TestIds.SettingsMoneySupplySourceList">
+                    @foreach (var source in MoneySupplyOptions)
+                    {
+                        var inputId = InputId(source);
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="money-supply-source" id="@inputId"
+                                       checked="@(_settings.MoneySupplySource == source.Name)"
+                                       @onchange="() => SelectMoneySupplySourceAsync(source.Name)" />
+                                <label class="form-check-label" for="@inputId">
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <h2 class="h5 mt-4">@T("National debt data source")</h2>
+            <p class="text-muted">
+                @T("The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.")
+            </p>
+
+            <fieldset>
+                <legend class="visually-hidden">@T("National debt data source")</legend>
+                <div class="row" data-testid="@TestIds.SettingsNationalDebtSourceList">
+                    @foreach (var source in NationalDebtOptions)
+                    {
+                        var inputId = InputId(source);
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="national-debt-source" id="@inputId"
+                                       checked="@(_settings.NationalDebtSource == source.Name)"
+                                       @onchange="() => SelectNationalDebtSourceAsync(source.Name)" />
                                 <label class="form-check-label" for="@inputId">
                                     @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
                                 </label>
@@ -163,20 +213,29 @@ else if (_tab == SettingsTab.DataSources)
 
     private static readonly IReadOnlyList<DataSource> DailySources = DataSources.Of(DataSourceKind.Daily);
     private static readonly IReadOnlyList<DataSource> RealtimeOptions = DataSources.Of(DataSourceKind.Realtime);
+    private static readonly IReadOnlyList<DataSource> MoneySupplyOptions = DataSources.Of(DataSourceKind.MoneySupply);
+    private static readonly IReadOnlyList<DataSource> NationalDebtOptions = DataSources.Of(DataSourceKind.NationalDebt);
 
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;
     private IReadOnlyList<CoinHistory> _available = [];
     private HashSet<string> _selected = [];
-    private string _dailySource = "";
-    private string _realtimeSource = "";
+    private AppSettings _settings = AppSettings.Defaults;
     private bool _isDefault;
     private bool _sourcesAreDefault;
     private string _status = "";
     private string? _error;
 
     private static string InputId(DataSource source) =>
-        (source.Kind == DataSourceKind.Daily ? "daily-" : "realtime-") + source.Name.Replace(' ', '-');
+        KindPrefix(source.Kind) + source.Name.Replace(' ', '-');
+
+    private static string KindPrefix(DataSourceKind kind) => kind switch
+    {
+        DataSourceKind.Daily => "daily-",
+        DataSourceKind.Realtime => "realtime-",
+        DataSourceKind.MoneySupply => "money-supply-",
+        _ => "national-debt-",
+    };
 
     protected override async Task OnInitializedAsync()
     {
@@ -196,20 +255,41 @@ else if (_tab == SettingsTab.DataSources)
         var symbols = isSelected
             ? _selected.Append(symbol)
             : _selected.Where(s => s != symbol);
-        await SaveAsync(AppSettings.Normalize(symbols, _dailySource, _realtimeSource));
+        await SaveCoinsAsync(symbols);
     }
 
     private async Task SelectDailySourceAsync(string name) =>
-        await SaveAsync(AppSettings.Normalize(_selected, name, _realtimeSource));
+        await SaveAsync(_settings with { DailySource = name });
 
     private async Task SelectRealtimeSourceAsync(string name) =>
-        await SaveAsync(AppSettings.Normalize(_selected, _dailySource, name));
+        await SaveAsync(_settings with { RealtimeSource = name });
+
+    private async Task SelectMoneySupplySourceAsync(string name) =>
+        await SaveAsync(_settings with { MoneySupplySource = name });
+
+    private async Task SelectNationalDebtSourceAsync(string name) =>
+        await SaveAsync(_settings with { NationalDebtSource = name });
 
     private async Task ResetCoinsAsync() =>
-        await SaveAsync(AppSettings.Normalize(AppSettings.Defaults.Coins, _dailySource, _realtimeSource));
+        await SaveCoinsAsync(AppSettings.Defaults.Coins);
 
     private async Task ResetSourcesAsync() =>
-        await SaveAsync(AppSettings.Normalize(_selected, AppSettings.Defaults.DailySource, AppSettings.Defaults.RealtimeSource));
+        await SaveAsync(_settings with
+        {
+            DailySource = AppSettings.Defaults.DailySource,
+            RealtimeSource = AppSettings.Defaults.RealtimeSource,
+            MoneySupplySource = AppSettings.Defaults.MoneySupplySource,
+            NationalDebtSource = AppSettings.Defaults.NationalDebtSource,
+        });
+
+    /// <summary>Saves the given coins with the sources as they are now, after the usual cleaning up.</summary>
+    private async Task SaveCoinsAsync(IEnumerable<string> coins) =>
+        await SaveAsync(AppSettings.Normalize(
+            coins,
+            _settings.DailySource,
+            _settings.RealtimeSource,
+            _settings.MoneySupplySource,
+            _settings.NationalDebtSource));
 
     private async Task SaveAsync(AppSettings settings)
     {
@@ -227,11 +307,12 @@ else if (_tab == SettingsTab.DataSources)
 
     private void ApplySettings(AppSettings settings)
     {
+        _settings = settings;
         _selected = settings.Coins.ToHashSet();
-        _dailySource = settings.DailySource;
-        _realtimeSource = settings.RealtimeSource;
         _isDefault = _selected.SetEquals(AppSettings.Defaults.Coins);
-        _sourcesAreDefault = _dailySource == AppSettings.Defaults.DailySource
-            && _realtimeSource == AppSettings.Defaults.RealtimeSource;
+        _sourcesAreDefault = settings.DailySource == AppSettings.Defaults.DailySource
+            && settings.RealtimeSource == AppSettings.Defaults.RealtimeSource
+            && settings.MoneySupplySource == AppSettings.Defaults.MoneySupplySource
+            && settings.NationalDebtSource == AppSettings.Defaults.NationalDebtSource;
     }
 }
