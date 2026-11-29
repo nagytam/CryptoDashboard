@@ -15,8 +15,7 @@
     <span class="eyebrow">Daily market data</span>
     <h1 data-testid="@TestIds.HomeHeading">Crypto prices</h1>
     <p class="page-lead">
-        Daily prices in USD from
-        <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a>.
+        Daily prices in USD from <DataSourceCredit Source="_historySource" />.
         Latest data: <strong>@_latestData</strong>.
         Want to test a strategy? Try the <a href="simulator">trade simulator</a>.
     </p>
@@ -175,6 +174,7 @@ else
 
 @code {
     private IReadOnlyList<CoinHistory> _coins = [];
+    private PriceSource? _historySource;
     private IReadOnlyList<SignalRow> _signals = [];
     private Dictionary<string, (NextSignal? Buy, NextSignal? Sell)> _nextSignals = [];
     private string _latestData = "n/a";
@@ -193,6 +193,7 @@ else
     {
         var settings = await UserSettings.LoadAsync();
         _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
+        _historySource = DataSourceSelection.HistorySources(settings).FirstOrDefault();
 
         var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
         var candleDate = newest == default ? "n/a" : PriceFormatting.Date(newest);
