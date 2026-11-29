@@ -1,6 +1,6 @@
 namespace CryptoDashboard.Application.Assistant;
 
-/// <summary>What the browser reports about Gemini Nano, as read by the diagnostics page.</summary>
+/// <summary>What the browser reports about Gemini Nano. Read by <see cref="IGeminiNanoBrowser"/> and mapped to an <see cref="AiModels.AiModelStatus"/>.</summary>
 public sealed class BrowserModelDiagnostics
 {
     public bool SecureContext { get; init; }
@@ -36,7 +36,7 @@ public sealed class BrowserModelDiagnostics
     }
 }
 
-/// <summary>The outcome of the one-word test prompt.</summary>
+/// <summary>The outcome of the one-word test prompt, as the JavaScript bridge reports it.</summary>
 public sealed class BrowserModelTest
 {
     public bool Ok { get; init; }

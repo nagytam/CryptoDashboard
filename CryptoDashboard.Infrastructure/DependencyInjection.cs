@@ -1,7 +1,9 @@
+using CryptoDashboard.Application.AiModels;
 using CryptoDashboard.Application.Assistant;
 using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Application.History;
 using CryptoDashboard.Application.Prices;
+using CryptoDashboard.Infrastructure.AiModels.GeminiNano;
 using CryptoDashboard.Infrastructure.Assistant;
 using CryptoDashboard.Infrastructure.Assistant.BrowserGeminiNano;
 using CryptoDashboard.Infrastructure.Assistant.OpenAi;
@@ -24,6 +26,8 @@ public static class DependencyInjection
         services.AddSingleton(settings);
         services.AddSingleton<BrowserGeminiNanoClient>();
         services.AddSingleton<IGeminiNanoBrowser>(sp => sp.GetRequiredService<BrowserGeminiNanoClient>());
+        // The AI model the status page reports on. A new model is one more provider and one more line here.
+        services.AddSingleton<IAiModelProvider, GeminiNanoAiModel>();
         services.AddSingleton<OpenAiChatClient>(_ => new OpenAiChatClient(new HttpClient(), settings));
         services.AddSingleton<IChatCompletionClient>(sp => settings.Transport == GeminiNanoTransport.Browser
             ? sp.GetRequiredService<BrowserGeminiNanoClient>()

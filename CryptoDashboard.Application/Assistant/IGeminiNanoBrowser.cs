@@ -1,6 +1,9 @@
 namespace CryptoDashboard.Application.Assistant;
 
-/// <summary>Port: the browser-only checks and downloads behind the Gemini Nano status page.</summary>
+/// <summary>
+/// Port: the browser-only checks and downloads for Gemini Nano. Implemented by the JavaScript bridge and
+/// consumed by <c>GeminiNanoAiModel</c>, which maps these raw results to the generic AI model contract.
+/// </summary>
 public interface IGeminiNanoBrowser
 {
     /// <summary>Probes the browser and the Prompt API. Never throws.</summary>
