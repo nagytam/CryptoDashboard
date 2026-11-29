@@ -1,11 +1,16 @@
 @page "/money-supply"
 @using CryptoDashboard.Application.Economy
 @using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Charts
 @using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Services
 @using Syncfusion.Blazor.Charts
 @inject IMoneySupplyHistory MoneySupplyData
+@inject INationalDebtHistory DebtHistory
+@inject IPriceHistory PriceHistory
+@inject SettingsStore UserSettings
 
 <PageTitle>Money supply · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -52,6 +57,32 @@ else
     <div class="card chart-card mb-4">
         <div class="card-body">
             <div class="stat-label">M2 money stock over time</div>
+            <div class="chart-overlays d-flex flex-wrap align-items-center gap-3 mt-2 mb-2" data-testid="@TestIds.MoneySupplyOverlays">
+                <span class="stat-label mb-0">@T("Show on the chart")</span>
+                @if (_allDebt.Count > 0)
+                {
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="money-supply-show-debt"
+                               @bind="_showDebt" @bind:after="UpdateChart" />
+                        <label class="form-check-label" for="money-supply-show-debt">@T("National debt")</label>
+                    </div>
+                }
+                @if (_coins.Count > 0)
+                {
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="money-supply-show-price"
+                               @bind="_showPrice" @bind:after="UpdateChart" />
+                        <label class="form-check-label" for="money-supply-show-price">@T("Coin price")</label>
+                    </div>
+                    <select id="money-supply-coin" class="form-select form-select-sm w-auto" aria-label="@T("Coin")"
+                            disabled="@(!_showPrice)" @bind="_symbol" @bind:after="UpdateChart">
+                        @foreach (var coin in _coins)
+                        {
+                            <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
+                        }
+                    </select>
+                }
+            </div>
             <div class="chart-toolbar">
                 <div class="btn-group segmented" role="group" aria-label="Chart range">
                     @foreach (var range in Ranges)
@@ -64,20 +95,34 @@ else
                 </div>
                 <span class="chart-hint">Drag or scroll to zoom and pan. Use the range buttons to reset.</span>
             </div>
+            @if (_showPrice)
+            {
+                <p class="chart-hint mt-1 mb-0">@T("The coin price uses the right-hand axis in USD. The range buttons apply to every line shown.")</p>
+            }
             <div data-testid="@TestIds.MoneySupplyHistoryChart">
-            <SfChart @key="_selectedRange.Label"
+            <SfChart @key="ChartKey"
                      Height="420px"
                      Width="100%"
                      Theme="Syncfusion.Blazor.Theme.Bootstrap5">
                 <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
                                    LabelFormat="MMM yyyy"
                                    EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
-                <ChartPrimaryYAxis LabelFormat="$#,##0.0" Title="M2 (USD trillions)" />
+                <ChartPrimaryYAxis LabelFormat="$#,##0.0"
+                                   Title="@(_showDebt ? T("M2 and national debt (USD trillions)") : "M2 (USD trillions)")" />
+                @if (_showPrice)
+                {
+                    <ChartAxes>
+                        <ChartAxis Name="priceAxis"
+                                   OpposedPosition="true"
+                                   LabelFormat="$#,##0.##"
+                                   Title="@(F("{0} price (USD)", _coin?.CoinSymbol ?? ""))" />
+                    </ChartAxes>
+                }
                 <ChartTooltipSettings Enable="true" />
                 <ChartZoomSettings EnableSelectionZooming="true"
                                    EnablePan="true"
                                    EnableMouseWheelZooming="true" />
-                <ChartLegendSettings Visible="false" />
+                <ChartLegendSettings Visible="@(_showDebt || _showPrice)" Position="LegendPosition.Top" />
                 <ChartSeriesCollection>
                     <ChartSeries DataSource="_history"
                                  Type="ChartSeriesType.Line"
@@ -86,6 +131,27 @@ else
                                  YName="Value"
                                  Fill="#1565d8"
                                  Width="2" />
+                    @if (_showDebt)
+                    {
+                        <ChartSeries DataSource="_debtHistory"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@T("Total public debt")"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="#c0392b"
+                                     Width="2" />
+                    }
+                    @if (_showPrice)
+                    {
+                        <ChartSeries DataSource="_priceHistory"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@F("{0} price", _coin?.CoinSymbol ?? "")"
+                                     XName="Date"
+                                     YName="Value"
+                                     YAxisName="priceAxis"
+                                     Fill="#e0a100"
+                                     Width="2" />
+                    }
                 </ChartSeriesCollection>
             </SfChart>
             </div>
@@ -101,8 +167,18 @@ else
 @code {
     private MoneySupplyHistory? _series;
     private List<ChartPoint> _allHistory = [];
+    private List<ChartPoint> _allDebt = [];
+    private List<ChartPoint> _allPrice = [];
     private List<ChartPoint> _history = [];
+    private List<ChartPoint> _debtHistory = [];
+    private List<ChartPoint> _priceHistory = [];
     private decimal? _yearOverYear;
+
+    private IReadOnlyList<CoinHistory> _coins = [];
+    private CoinHistory? _coin;
+    private string _symbol = "";
+    private bool _showDebt;
+    private bool _showPrice;
 
     private sealed record RangeOption(string Label, int? Years);
 
@@ -117,7 +193,10 @@ else
 
     private RangeOption _selectedRange = Ranges[^1];
 
-    protected override void OnInitialized()
+    /// <summary>A new chart is created whenever the range or the overlays change, so the zoom starts again.</summary>
+    private string ChartKey => $"{_selectedRange.Label}-{_showDebt}-{_showPrice}-{_symbol}";
+
+    protected override async Task OnInitializedAsync()
     {
         _series = MoneySupplyData.UsdM2;
         if (_series is null)
@@ -130,28 +209,71 @@ else
         _allHistory = _series.Points
             .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Value / 1000))
             .ToList();
-        ApplyRange(_selectedRange);
+
+        // The national debt is in millions of USD, the same trillions scale as M2.
+        _allDebt = (DebtHistory.UsTotalDebt?.Points ?? [])
+            .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)(point.Value / 1_000_000m)))
+            .ToList();
+
+        // Only the coins selected in Settings, as on the other pages that list coins.
+        var settings = await UserSettings.LoadAsync();
+        _coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins).ToList();
+        _symbol = _coins.FirstOrDefault()?.Symbol ?? "";
+
+        UpdateChart();
     }
 
-    private void SelectRange(RangeOption range) => ApplyRange(range);
-
-    /// <summary>Limits the chart to the years inside the range, counted back from the latest month.</summary>
-    private void ApplyRange(RangeOption range)
+    private void SelectRange(RangeOption range)
     {
         _selectedRange = range;
-        if (_series?.Latest is not { } latest)
+        ApplyRange();
+    }
+
+    /// <summary>Rebuilds the coin price line for the selected coin, then the visible windows of all lines.</summary>
+    private void UpdateChart()
+    {
+        _coin = _coins.FirstOrDefault(coin => coin.Symbol == _symbol);
+        _allPrice = _coin is null
+            ? []
+            : _coin.Candles
+                .Select(candle => new ChartPoint(candle.Date.ToDateTime(TimeOnly.MinValue), (double)candle.Close))
+                .ToList();
+        ApplyRange();
+    }
+
+    /// <summary>
+    /// Limits every line to the years inside the range, counted back from the latest date of the lines shown.
+    /// The coin price runs to today, so the range ends there only when it is shown.
+    /// </summary>
+    private void ApplyRange()
+    {
+        if (_allHistory.Count == 0)
         {
             _history = [];
+            _debtHistory = [];
+            _priceHistory = [];
             return;
         }
 
-        var start = range.Years is { } years
-            ? latest.Date.AddYears(-years)
-            : _series.Points[0].Date;
-        _history = _allHistory
-            .Where(point => DateOnly.FromDateTime(point.Date) >= start)
-            .ToList();
+        var shown = new List<List<ChartPoint>> { _allHistory };
+        if (_showDebt)
+        {
+            shown.Add(_allDebt);
+        }
+        if (_showPrice)
+        {
+            shown.Add(_allPrice);
+        }
+        var latest = shown.Where(series => series.Count > 0).Max(series => series[^1].Date);
+
+        var start = _selectedRange.Years is { } years ? latest.AddYears(-years) : DateTime.MinValue;
+        _history = Window(_allHistory, start);
+        _debtHistory = Window(_allDebt, start);
+        _priceHistory = Window(_allPrice, start);
     }
+
+    private static List<ChartPoint> Window(List<ChartPoint> series, DateTime start) =>
+        series.Where(point => point.Date >= start).ToList();
 
     /// <summary>The series is in billions of USD; the formatter expects whole dollars.</summary>
     private static decimal ToUsd(decimal billions) => billions * 1_000_000_000m;

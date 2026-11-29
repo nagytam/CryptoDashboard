@@ -1132,4 +1132,16 @@
   <data name="Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation." xml:space="preserve">
     <value>Il debito pubblico totale è il debito detenuto dal pubblico più le partite intragovernative. I valori provengono dalla serie trimestrale GFDEBTN della Federal Reserve Bank di St. Louis (FRED), che li riprende dal Tesoro statunitense. Sono solo una misura di grandezza, non una previsione né una raccomandazione.</value>
   </data>
+  <data name="Show on the chart" xml:space="preserve">
+    <value>Mostra nel grafico</value>
+  </data>
+  <data name="Coin price" xml:space="preserve">
+    <value>Prezzo della moneta</value>
+  </data>
+  <data name="M2 and national debt (USD trillions)" xml:space="preserve">
+    <value>M2 e debito pubblico (migliaia di miliardi USD)</value>
+  </data>
+  <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
+    <value>Il prezzo della moneta usa l’asse destro in USD. I pulsanti dell’intervallo valgono per tutte le linee mostrate.</value>
+  </data>
 </root>

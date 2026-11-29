@@ -1132,4 +1132,16 @@
   <data name="Total public debt is the debt held by the public plus the government&#x27;s own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation." xml:space="preserve">
     <value>A teljes állami adósság a magánszektor által birtokolt adósság plusz a kormány intézményen belüli állományai. Az adatok a St. Louis-i Federal Reserve (FRED) GFDEBTN negyedéves sorozatából származnak, amely az amerikai Kincstártól veszi át őket. Csak a nagyságrendet mutatják, nem előrejelzés és nem ajánlás.</value>
   </data>
+  <data name="Show on the chart" xml:space="preserve">
+    <value>Megjelenítés a diagramon</value>
+  </data>
+  <data name="Coin price" xml:space="preserve">
+    <value>Kriptovaluta árfolyama</value>
+  </data>
+  <data name="M2 and national debt (USD trillions)" xml:space="preserve">
+    <value>M2 és államadósság (billió USD)</value>
+  </data>
+  <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
+    <value>A kriptovaluta árfolyama a jobb oldali tengelyen, USD-ben látszik. Az időtartam-gombok minden megjelenített vonalra vonatkoznak.</value>
+  </data>
 </root>
