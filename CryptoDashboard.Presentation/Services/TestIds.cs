@@ -62,6 +62,7 @@ public static class TestIds
     public const string NationalDebtYearChange = "national-debt-year-change";
     public const string NationalDebtChart = "national-debt-chart";
     public const string NationalDebtRangeButtons = "national-debt-range-buttons";
+    public const string NationalDebtMoneyChart = "national-debt-money-chart";
 
     // Price forecast page
     public const string ForecastHeading = "forecast-heading";

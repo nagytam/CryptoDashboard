@@ -1144,4 +1144,16 @@
   <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
     <value>The coin price uses the right-hand axis in USD. The range buttons apply to every line shown.</value>
   </data>
+  <data name="Money supply and coin price over time" xml:space="preserve">
+    <value>Money supply and coin price over time</value>
+  </data>
+  <data name="M2 money stock" xml:space="preserve">
+    <value>M2 money stock</value>
+  </data>
+  <data name="M2 money stock (USD trillions)" xml:space="preserve">
+    <value>M2 money stock (USD trillions)</value>
+  </data>
+  <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
+    <value>The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines.</value>
+  </data>
 </root>

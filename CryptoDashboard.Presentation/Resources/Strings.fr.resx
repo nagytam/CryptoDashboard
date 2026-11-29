@@ -1144,4 +1144,16 @@
   <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
     <value>Le cours de la crypto-monnaie utilise l’axe de droite en USD. Les boutons de période s’appliquent à toutes les courbes affichées.</value>
   </data>
+  <data name="Money supply and coin price over time" xml:space="preserve">
+    <value>Masse monétaire et cours de la crypto-monnaie au fil du temps</value>
+  </data>
+  <data name="M2 money stock" xml:space="preserve">
+    <value>Masse monétaire M2</value>
+  </data>
+  <data name="M2 money stock (USD trillions)" xml:space="preserve">
+    <value>Masse monétaire M2 (billions de USD)</value>
+  </data>
+  <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
+    <value>La masse monétaire M2 utilise l'axe de gauche en billions de USD, le cours de la crypto-monnaie l'axe de droite en USD. Les boutons de période s'appliquent aux deux courbes.</value>
+  </data>
 </root>
