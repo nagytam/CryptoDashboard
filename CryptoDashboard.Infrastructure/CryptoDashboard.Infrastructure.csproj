@@ -23,6 +23,8 @@
     <EmbeddedResource Include="Data\*.txt.gz" LogicalName="%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\binance\*.txt.gz" LogicalName="binance/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\coinbase\*.txt.gz" LogicalName="coinbase/%(Filename)%(Extension)" />
+    <!-- Daily US dollar exchange rates from FRED, in the "fx" subdirectory, e.g. "fx/DEXUSEU.txt.gz". -->
+    <EmbeddedResource Include="Data\fx\*.txt.gz" LogicalName="fx/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\updated.txt" LogicalName="updated.txt" />
   </ItemGroup>
 

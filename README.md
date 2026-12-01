@@ -83,6 +83,12 @@ index (FRED series `CPIAUCSL`, monthly, index 1982-1984 = 100) into `USDCPI.txt.
 price files and are read through `IMoneySupplyHistory`, `INationalDebtHistory` and `IConsumerPriceHistory`. The
 Economy page shows them together.
 
+The run also downloads the daily US dollar exchange rates of the Federal Reserve's H.10 release (FRED series `DEXUSEU`,
+`DEXUSUK`, `DEXUSAL`, `DEXJPUS`, `DEXCAUS`, `DEXSZUS`, `DEXCHUS`, `DEXINUS`, `DEXKOUS`, `DEXMXUS`) into the `fx/`
+folder, one file per series. FRED sets the direction of each series, and `IExchangeRateHistory` returns them with the
+direction kept (`EUR` to `USD`, `USD` to `JPY`, ...). `CurrencyConversion.ConvertAmount` converts an amount between two
+currencies on a given day, through US dollars.
+
 Options: `--output <dir>` (default `CryptoDashboard.Infrastructure/Data`), `--start <yyyy-MM-dd>` (first day
 for new files, default `2020-01-01`).
 
