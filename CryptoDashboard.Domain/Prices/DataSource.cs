@@ -1,4 +1,5 @@
 using CryptoDashboard.Domain.Economy;
+using CryptoDashboard.Domain.Regulation;
 
 namespace CryptoDashboard.Domain.Prices;
 
@@ -19,6 +20,9 @@ public enum DataSourceKind
 
     /// <summary>The consumer price index series. CryptoUpdater retrieves it and it is embedded in the web app.</summary>
     Inflation,
+
+    /// <summary>The crypto regulation survey of each country. It is compiled ahead of time and embedded in the web app.</summary>
+    Regulation,
 }
 
 /// <summary>A named data source of one kind. The name is the key the settings store.</summary>
@@ -36,6 +40,7 @@ public static class DataSources
         .. MoneySupplySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.MoneySupply)),
         .. NationalDebtSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.NationalDebt)),
         .. InflationSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Inflation)),
+        .. RegulationSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Regulation)),
     ];
 
     /// <summary>The sources of one kind, in declaration order.</summary>

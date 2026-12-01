@@ -140,6 +140,35 @@ public class AppSettingsTests
     }
 
     [TestMethod]
+    public void DataSources_ListTheRegulationSourceAsItsOwnKind()
+    {
+        CollectionAssert.AreEqual(new[] { "Crypto regulation survey" }, DataSources.Of(DataSourceKind.Regulation).Select(s => s.Name).ToArray());
+    }
+
+    [TestMethod]
+    public void Defaults_UseTheCryptoRegulationSurvey()
+    {
+        Assert.AreEqual("Crypto regulation survey", AppSettings.Defaults.RegulationSource);
+    }
+
+    [TestMethod]
+    public void Normalize_KeepsTheKnownRegulationSource()
+    {
+        var settings = AppSettings.Normalize(null, null, null, null, null, null, "Crypto regulation survey");
+
+        Assert.AreEqual("Crypto regulation survey", settings.RegulationSource);
+    }
+
+    [TestMethod]
+    public void Normalize_FallsBackForUnknownOrWrongKindRegulationSource()
+    {
+        // An inflation source in the regulation slot, or an unknown name, is not a valid regulation source.
+        Assert.AreEqual(AppSettings.Defaults.RegulationSource, AppSettings.Normalize(null, null, null, null, null, "FRED", "FRED").RegulationSource);
+        Assert.AreEqual(AppSettings.Defaults.RegulationSource, AppSettings.Normalize(null, null, null, null, null, null, "Nope").RegulationSource);
+        Assert.AreEqual(AppSettings.Defaults.RegulationSource, AppSettings.Normalize(null, null, null, null, null, null).RegulationSource);
+    }
+
+    [TestMethod]
     public void Selected_ShowsOnlyTheChosenCoinsThatHaveCandles()
     {
         var coins = new[]

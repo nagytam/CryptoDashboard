@@ -1,0 +1,173 @@
+@page "/regulation"
+@using CryptoDashboard.Application.Regulation
+@using CryptoDashboard.Domain.Regulation
+@using CryptoDashboard.Maps
+@using CryptoDashboard.Services
+@inject ICryptoRegulationSurvey Surveys
+@inject SettingsStore UserSettings
+
+<PageTitle>@T("Crypto regulation") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Compliance")</span>
+    <h1 data-testid="@TestIds.RegulationHeading">@T("Crypto regulation")</h1>
+    <p class="page-lead">
+        @T("How each country treats crypto assets, on a world map. Hover over a country to see its summary, or click a status to show only the countries with that status. The survey is chosen in Settings.")
+    </p>
+    <p class="small text-muted">
+        @T("The summaries are a snapshot compiled from public sources, not legal advice. Laws change quickly, so check the official sources before relying on them.")
+    </p>
+</header>
+
+@if (_survey is null)
+{
+    <div class="alert alert-warning">@T("No crypto regulation survey is embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3" data-testid="@TestIds.RegulationLegend">
+                <div class="btn-group segmented" role="group" aria-label="@T("Show countries with this status")">
+                    <button type="button" class="btn btn-sm @(_filter is null ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(_filter is null)" @onclick="() => SetFilter(null)">@T("All countries") (@_survey.Countries.Count)</button>
+                    @foreach (var status in Statuses)
+                    {
+                        var count = _survey.Countries.Count(c => c.Status == status);
+                        <button type="button" class="btn btn-sm @(_filter == status ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(_filter == status)" @onclick="() => SetFilter(status)">
+                            <span class="regulation-swatch @StatusClass(status)" aria-hidden="true"></span>@StatusLabel(status) (@count)
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <svg class="regulation-map" viewBox="0 0 1000 470" role="img" aria-label="@T("World map of crypto regulation by country")"
+                 data-testid="@TestIds.RegulationMap">
+                @foreach (var shape in WorldCountries.All)
+                {
+                    var countryCode = shape.Code;
+                    var name = NameOf(shape);
+                    <path d="@shape.Path" class="@PathClass(shape)" data-code="@countryCode"
+                          tabindex="0" role="button" aria-label="@name"
+                          @onclick="() => Select(countryCode)"
+                          @onkeydown="e => OnKey(e, countryCode)">
+                        <title>@Tooltip(shape)</title>
+                    </path>
+                }
+            </svg>
+
+            <p class="small text-muted mt-2 mb-0">@T("Countries shown in grey have no entry in the survey. Small countries without an outline on the map are listed below.")</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h2 class="h5">@T("Countries")</h2>
+            <div class="table-responsive" style="max-height: 32rem; overflow-y: auto;">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.RegulationTable">
+                    <thead class="sticky-top">
+                        <tr>
+                            <th scope="col">@T("Country")</th>
+                            <th scope="col">@T("Status")</th>
+                            <th scope="col">@T("Summary")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var country in VisibleCountries)
+                        {
+                            <tr id="regulation-row-@country.Code" class="@(country.Code == _selected ? "table-active" : "")">
+                                <th scope="row">@country.Name</th>
+                                <td><span class="regulation-badge @StatusClass(country.Status)">@StatusLabel(country.Status)</span></td>
+                                <td>@country.Hint</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                <a href="@RegulationSources.Survey.Url" target="_blank" rel="noopener noreferrer">@RegulationSources.Survey.Name</a>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private static readonly RegulationStatus[] Statuses = Enum.GetValues<RegulationStatus>();
+
+    private RegulationSurvey? _survey;
+    private Dictionary<string, CountryRegulation> _byCode = [];
+    private IReadOnlyList<CountryRegulation> _countries = [];
+    private RegulationStatus? _filter;
+    private string? _selected;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        _survey = Surveys.For(settings.RegulationSource);
+        if (_survey is not null)
+        {
+            _countries = _survey.Countries.OrderBy(c => c.Status).ThenBy(c => c.Name, StringComparer.CurrentCulture).ToList();
+            _byCode = _survey.Countries.ToDictionary(c => c.Code, StringComparer.Ordinal);
+        }
+    }
+
+    /// <summary>The countries the table shows: all of them, or only the chosen status.</summary>
+    private IEnumerable<CountryRegulation> VisibleCountries =>
+        _filter is { } status ? _countries.Where(c => c.Status == status) : _countries;
+
+    private void SetFilter(RegulationStatus? status) => _filter = status;
+
+    private void Select(string code) => _selected = _selected == code ? null : code;
+
+    private void OnKey(KeyboardEventArgs e, string code)
+    {
+        if (e.Key is "Enter" or " ")
+        {
+            Select(code);
+        }
+    }
+
+    private CountryRegulation? RegulationOf(string code) =>
+        _byCode.TryGetValue(code, out var country) ? country : null;
+
+    private string NameOf(WorldCountryShape shape) => RegulationOf(shape.Code)?.Name ?? shape.Name;
+
+    private string PathClass(WorldCountryShape shape)
+    {
+        var status = RegulationOf(shape.Code)?.Status;
+        var classes = $"country {(status is { } s ? StatusClass(s) : "regulation-status-nodata")}";
+        if (_filter is { } filter && status != filter)
+        {
+            classes += " dimmed";
+        }
+
+        if (shape.Code == _selected)
+        {
+            classes += " selected";
+        }
+
+        return classes;
+    }
+
+    private string Tooltip(WorldCountryShape shape) =>
+        RegulationOf(shape.Code) is { } country
+            ? $"{country.Name}: {StatusLabel(country.Status)}. {country.Hint}"
+            : $"{shape.Name}: {T("No data")}";
+
+    private static string StatusClass(RegulationStatus status) => status switch
+    {
+        RegulationStatus.Regulated => "regulation-status-regulated",
+        RegulationStatus.Unregulated => "regulation-status-unregulated",
+        RegulationStatus.Restricted => "regulation-status-restricted",
+        _ => "regulation-status-prohibited",
+    };
+
+    private static string StatusLabel(RegulationStatus status) => status switch
+    {
+        RegulationStatus.Regulated => T("Regulated"),
+        RegulationStatus.Unregulated => T("Unregulated"),
+        RegulationStatus.Restricted => T("Restricted"),
+        _ => T("Prohibited"),
+    };
+}
