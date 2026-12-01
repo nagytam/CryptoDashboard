@@ -1927,4 +1927,31 @@
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Taux du {0} (unités de chaque devise par dollar américain)</value>
   </data>
+  <data name="Rate chart" xml:space="preserve">
+    <value>Graphique des taux de change</value>
+  </data>
+  <data name="Daily rates of the selected currencies against US dollars, from the Federal Reserve&#x27;s H.10 release. Choose one or more currencies to chart them together. The rates are published once a day, so the chart is not real-time." xml:space="preserve">
+    <value>Taux de change quotidiens des devises sélectionnées par rapport au dollar américain, selon la publication H.10 de la Réserve fédérale. Choisissez une ou plusieurs devises pour les afficher ensemble. Les taux sont publiés une fois par jour, le graphique n'est donc pas en temps réel.</value>
+  </data>
+  <data name="Charted currencies" xml:space="preserve">
+    <value>Devises affichées</value>
+  </data>
+  <data name="Chart values" xml:space="preserve">
+    <value>Valeurs du graphique</value>
+  </data>
+  <data name="Indexed (start = 100)" xml:space="preserve">
+    <value>Indexé (début = 100)</value>
+  </data>
+  <data name="Units per US dollar" xml:space="preserve">
+    <value>Unités par dollar américain</value>
+  </data>
+  <data name="Index (start = 100)" xml:space="preserve">
+    <value>Indice (début = 100)</value>
+  </data>
+  <data name="Indexed shows each currency relative to its first rate in the range, so the lines compare how much each has moved. Per US dollar shows the units each currency buys for one dollar." xml:space="preserve">
+    <value>Indexé ramène chaque devise à 100 selon son premier taux de la période, pour comparer ses variations. Par dollar indique le nombre d'unités de chaque devise obtenues pour un dollar.</value>
+  </data>
+  <data name="Select at least one currency to chart it." xml:space="preserve">
+    <value>Choisissez au moins une devise à afficher.</value>
+  </data>
 </root>

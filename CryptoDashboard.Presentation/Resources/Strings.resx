@@ -1927,4 +1927,31 @@
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Rates on {0} (units of each currency per US dollar)</value>
   </data>
+  <data name="Rate chart" xml:space="preserve">
+    <value>Rate chart</value>
+  </data>
+  <data name="Daily rates of the selected currencies against US dollars, from the Federal Reserve&#x27;s H.10 release. Choose one or more currencies to chart them together. The rates are published once a day, so the chart is not real-time." xml:space="preserve">
+    <value>Daily rates of the selected currencies against US dollars, from the Federal Reserve's H.10 release. Choose one or more currencies to chart them together. The rates are published once a day, so the chart is not real-time.</value>
+  </data>
+  <data name="Charted currencies" xml:space="preserve">
+    <value>Charted currencies</value>
+  </data>
+  <data name="Chart values" xml:space="preserve">
+    <value>Chart values</value>
+  </data>
+  <data name="Indexed (start = 100)" xml:space="preserve">
+    <value>Indexed (start = 100)</value>
+  </data>
+  <data name="Units per US dollar" xml:space="preserve">
+    <value>Units per US dollar</value>
+  </data>
+  <data name="Index (start = 100)" xml:space="preserve">
+    <value>Index (start = 100)</value>
+  </data>
+  <data name="Indexed shows each currency relative to its first rate in the range, so the lines compare how much each has moved. Per US dollar shows the units each currency buys for one dollar." xml:space="preserve">
+    <value>Indexed shows each currency relative to its first rate in the range, so the lines compare how much each has moved. Per US dollar shows the units each currency buys for one dollar.</value>
+  </data>
+  <data name="Select at least one currency to chart it." xml:space="preserve">
+    <value>Select at least one currency to chart it.</value>
+  </data>
 </root>

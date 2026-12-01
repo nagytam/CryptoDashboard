@@ -72,6 +72,52 @@ public class CurrencyConversionTests
     }
 
     [TestMethod]
+    public void PerDollarSeries_OfADollarQuotedCurrency_InvertsTheRates()
+    {
+        var points = CurrencyConversion.PerDollarSeries(Series, "EUR");
+
+        Assert.IsNotNull(points);
+        Assert.AreEqual(1, points.Count);
+        Assert.AreEqual(new DateOnly(2026, 1, 1), points[0].Date);
+        Assert.AreEqual(1m / 1.25m, points[0].Rate, 0.0000000001m);
+    }
+
+    [TestMethod]
+    public void PerDollarSeries_OfADollarBaseSeries_KeepsTheRates()
+    {
+        var points = CurrencyConversion.PerDollarSeries(Series, "JPY");
+
+        Assert.IsNotNull(points);
+        Assert.AreEqual(150m, points[0].Rate);
+    }
+
+    [TestMethod]
+    public void PerDollarSeries_IsNullForDollarsOrAnUnlinkedCurrency()
+    {
+        Assert.IsNull(CurrencyConversion.PerDollarSeries(Series, "USD"));
+        Assert.IsNull(CurrencyConversion.PerDollarSeries(Series, "GBP"));
+    }
+
+    [TestMethod]
+    public void PerDollarSeries_SkipsZeroRates()
+    {
+        var series = new List<ExchangeRateHistory>
+        {
+            new("USD", "CHF", "US dollar to Swiss franc",
+            [
+                new ExchangeRatePoint(new DateOnly(2026, 1, 1), 0m),
+                new ExchangeRatePoint(new DateOnly(2026, 1, 2), 0.9m),
+            ]),
+        };
+
+        var points = CurrencyConversion.PerDollarSeries(series, "CHF");
+
+        Assert.IsNotNull(points);
+        Assert.AreEqual(1, points.Count);
+        Assert.AreEqual(new DateOnly(2026, 1, 2), points[0].Date);
+    }
+
+    [TestMethod]
     public void ConvertAmount_IsNullWhenARateIsMissing()
     {
         Assert.IsNull(CurrencyConversion.ConvertAmount(Series, 100m, "GBP", "USD", Day));

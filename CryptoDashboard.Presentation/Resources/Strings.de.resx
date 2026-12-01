@@ -1927,4 +1927,31 @@
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Kurse am {0} (Einheiten jeder Währung pro US-Dollar)</value>
   </data>
+  <data name="Rate chart" xml:space="preserve">
+    <value>Kursdiagramm</value>
+  </data>
+  <data name="Daily rates of the selected currencies against US dollars, from the Federal Reserve&#x27;s H.10 release. Choose one or more currencies to chart them together. The rates are published once a day, so the chart is not real-time." xml:space="preserve">
+    <value>Tageskurse der ausgewählten Währungen gegenüber dem US-Dollar aus der H.10-Veröffentlichung der US-Notenbank Federal Reserve. Wählen Sie eine oder mehrere Währungen, um sie gemeinsam darzustellen. Die Kurse werden einmal täglich veröffentlicht, das Diagramm ist daher nicht in Echtzeit.</value>
+  </data>
+  <data name="Charted currencies" xml:space="preserve">
+    <value>Dargestellte Währungen</value>
+  </data>
+  <data name="Chart values" xml:space="preserve">
+    <value>Werte im Diagramm</value>
+  </data>
+  <data name="Indexed (start = 100)" xml:space="preserve">
+    <value>Indexiert (Start = 100)</value>
+  </data>
+  <data name="Units per US dollar" xml:space="preserve">
+    <value>Einheiten pro US-Dollar</value>
+  </data>
+  <data name="Index (start = 100)" xml:space="preserve">
+    <value>Index (Start = 100)</value>
+  </data>
+  <data name="Indexed shows each currency relative to its first rate in the range, so the lines compare how much each has moved. Per US dollar shows the units each currency buys for one dollar." xml:space="preserve">
+    <value>Indexiert setzt jede Währung auf ihren ersten Kurs im Zeitraum = 100, sodass die Linien die Veränderung vergleichen. Pro US-Dollar zeigt, wie viele Einheiten jede Währung für einen Dollar erhält.</value>
+  </data>
+  <data name="Select at least one currency to chart it." xml:space="preserve">
+    <value>Wählen Sie mindestens eine Währung aus, um sie darzustellen.</value>
+  </data>
 </root>
