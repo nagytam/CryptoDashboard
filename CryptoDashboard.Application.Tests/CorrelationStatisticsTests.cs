@@ -80,4 +80,21 @@ public class CorrelationStatisticsTests
         Assert.AreEqual(new DateOnly(2021, 1, 1), growth[0].Date);
         Assert.AreEqual(10m, growth[0].Value);
     }
+
+    [TestMethod]
+    public void LastOfMonth_KeepsTheLastValueOfEachMonthOnTheFirstDay()
+    {
+        var daily = new List<(DateOnly Date, decimal Value)>
+        {
+            (new DateOnly(2021, 1, 5), 1m),
+            (new DateOnly(2021, 1, 30), 2m),
+            (new DateOnly(2021, 2, 2), 3m),
+        };
+
+        var monthly = GrowthStatistics.LastOfMonth(daily);
+
+        Assert.AreEqual(2, monthly.Count);
+        Assert.AreEqual((new DateOnly(2021, 1, 1), 2m), monthly[0]);
+        Assert.AreEqual((new DateOnly(2021, 2, 1), 3m), monthly[1]);
+    }
 }

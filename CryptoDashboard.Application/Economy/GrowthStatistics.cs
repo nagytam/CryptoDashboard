@@ -4,6 +4,17 @@ namespace CryptoDashboard.Application.Economy;
 public static class GrowthStatistics
 {
     /// <summary>
+    /// The last value of each calendar month, dated on the first day of that month, so that a daily series lines up
+    /// with monthly ones.
+    /// </summary>
+    public static IReadOnlyList<(DateOnly Date, decimal Value)> LastOfMonth(IEnumerable<(DateOnly Date, decimal Value)> points) =>
+        points
+            .GroupBy(point => new DateOnly(point.Date.Year, point.Date.Month, 1))
+            .OrderBy(group => group.Key)
+            .Select(group => (group.Key, group.MaxBy(point => point.Date)!.Value))
+            .ToList();
+
+    /// <summary>
     /// The percentage change against the observation exactly one year earlier, for every observation that has one.
     /// Observations without a comparable earlier value, or with a zero earlier value, are left out.
     /// </summary>
