@@ -160,7 +160,7 @@ else
                                     {
                                         @Amount(price.Price)
                                         <div class="small text-muted">
-                                            @(price.IsLive ? T("Live") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))
+                                            @(price.IsLive ? T("Live price") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))
                                         </div>
                                     }
                                     else

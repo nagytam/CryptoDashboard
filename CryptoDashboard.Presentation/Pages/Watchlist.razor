@@ -91,7 +91,7 @@ else
                                     @if (LatestPrice(symbol) is { } price)
                                     {
                                         @PriceFormatting.Price(price.Price)
-                                        <div class="small text-muted">@(price.IsLive ? T("Live") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))</div>
+                                        <div class="small text-muted">@(price.IsLive ? T("Live price") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))</div>
                                     }
                                     else
                                     {
@@ -317,7 +317,17 @@ else
 
     private async Task DeleteAlertAsync(Guid id)
     {
-        var confirmed = await JS.InvokeAsync<bool>("confirm", T("Delete this alert?"));
+        bool confirmed;
+        try
+        {
+            confirmed = await JS.InvokeAsync<bool>("confirm", T("Delete this alert?"));
+        }
+        catch (JSException)
+        {
+            // Without a dialog nothing is deleted.
+            return;
+        }
+
         if (confirmed)
         {
             _storeWarning = !await Data.SetAlertsAsync(Data.Alerts.Where(alert => alert.Id != id).ToList());
