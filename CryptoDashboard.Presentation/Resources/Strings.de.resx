@@ -277,8 +277,8 @@
   <data name="Market cap" xml:space="preserve">
     <value>Marktkapitalisierung</value>
   </data>
-  <data name="Money supply" xml:space="preserve">
-    <value>Geldmenge</value>
+  <data name="US money supply" xml:space="preserve">
+    <value>US-Geldmenge</value>
   </data>
   <data name="Share of total" xml:space="preserve">
     <value>Anteil am Gesamtwert</value>
@@ -337,14 +337,14 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>Die Live-Kurse werden von der hier gewählten einen Echtzeitquelle gestreamt. Ein Kryptowert, den die Quelle nicht führt, wird nicht gesendet. Standard ist Binance.</value>
   </data>
-  <data name="Money supply data source" xml:space="preserve">
-    <value>Datenquelle für die Geldmenge</value>
+  <data name="US money supply data source" xml:space="preserve">
+    <value>Datenquelle für die US-Geldmenge</value>
   </data>
   <data name="The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
     <value>Die Seite Geldmenge zeigt die Geldmengenreihe aus der hier gewählten einen Quelle. Ihre Werte werden vorab abgerufen und in die App eingebettet. Standard ist FRED.</value>
   </data>
-  <data name="National debt data source" xml:space="preserve">
-    <value>Datenquelle für die Staatsverschuldung</value>
+  <data name="US national debt data source" xml:space="preserve">
+    <value>Datenquelle für die US-Staatsverschuldung</value>
   </data>
   <data name="The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
     <value>Die Seite Staatsverschuldung zeigt die Reihe der gesamten öffentlichen Schulden aus der hier gewählten einen Quelle. Ihre Werte werden vorab abgerufen und in die App eingebettet. Standard ist FRED.</value>
@@ -1078,8 +1078,8 @@
   <data name="Price (USDT)" xml:space="preserve">
     <value>Preis (USDT)</value>
   </data>
-  <data name="National debt" xml:space="preserve">
-    <value>Staatsverschuldung</value>
+  <data name="US national debt" xml:space="preserve">
+    <value>US-Staatsverschuldung</value>
   </data>
   <data name="Public finance" xml:space="preserve">
     <value>Öffentliche Finanzen</value>
@@ -1120,14 +1120,14 @@
   <data name="Coin price" xml:space="preserve">
     <value>Coin-Kurs</value>
   </data>
-  <data name="M2 and national debt (USD trillions)" xml:space="preserve">
-    <value>M2 und Staatsverschuldung (Billionen USD)</value>
+  <data name="M2 and US national debt (USD trillions)" xml:space="preserve">
+    <value>M2 und US-Staatsverschuldung (Billionen USD)</value>
   </data>
   <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
     <value>Der Coin-Kurs verwendet die rechte Achse in USD. Die Zeitraum-Schaltflächen gelten für alle angezeigten Linien.</value>
   </data>
-  <data name="Money supply and coin price over time" xml:space="preserve">
-    <value>Geldmenge und Coin-Kurs im Zeitverlauf</value>
+  <data name="US money supply and coin price over time" xml:space="preserve">
+    <value>US-Geldmenge und Coin-Kurs im Zeitverlauf</value>
   </data>
   <data name="M2 money stock" xml:space="preserve">
     <value>M2-Geldmenge</value>

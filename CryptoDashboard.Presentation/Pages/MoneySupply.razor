@@ -12,11 +12,11 @@
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
 
-<PageTitle>@T("Money supply") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@T("US money supply") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
-    <span class="eyebrow">@T("Money supply")</span>
-    <h1 data-testid="@TestIds.MoneySupplyHeading">@T("Money supply")</h1>
+    <span class="eyebrow">@T("US money supply")</span>
+    <h1 data-testid="@TestIds.MoneySupplyHeading">@T("US money supply")</h1>
     <p class="page-lead">
         @T("The US M2 money stock: cash, checking and savings deposits, small time deposits and retail money market funds.")
         @T("Monthly, seasonally adjusted, from the St. Louis Fed (FRED, series M2SL).")
@@ -64,7 +64,7 @@ else
                     <div class="form-check mb-0">
                         <input class="form-check-input" type="checkbox" id="money-supply-show-debt"
                                @bind="_showDebt" @bind:after="UpdateChart" />
-                        <label class="form-check-label" for="money-supply-show-debt">@T("National debt")</label>
+                        <label class="form-check-label" for="money-supply-show-debt">@T("US national debt")</label>
                     </div>
                 }
                 @if (_coins.Count > 0)
@@ -109,7 +109,7 @@ else
                                    LabelFormat="MMM yyyy"
                                    EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
                 <ChartPrimaryYAxis LabelFormat="$#,##0.0"
-                                   Title="@(_showDebt ? T("M2 and national debt (USD trillions)") : T("M2 (USD trillions)"))" />
+                                   Title="@(_showDebt ? T("M2 and US national debt (USD trillions)") : T("M2 (USD trillions)"))" />
                 @if (_showPrice)
                 {
                     <ChartAxes>

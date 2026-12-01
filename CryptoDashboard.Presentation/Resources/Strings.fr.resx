@@ -277,8 +277,8 @@
   <data name="Market cap" xml:space="preserve">
     <value>Capitalisation</value>
   </data>
-  <data name="Money supply" xml:space="preserve">
-    <value>Masse monétaire</value>
+  <data name="US money supply" xml:space="preserve">
+    <value>Masse monétaire américaine</value>
   </data>
   <data name="Share of total" xml:space="preserve">
     <value>Part du total</value>
@@ -337,14 +337,14 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>Les cours en direct proviennent du flux de l'unique source en temps réel sélectionnée ici. Une crypto que la source ne référence pas n'est pas envoyée. La valeur par défaut est Binance.</value>
   </data>
-  <data name="Money supply data source" xml:space="preserve">
-    <value>Source de données de la masse monétaire</value>
+  <data name="US money supply data source" xml:space="preserve">
+    <value>Source de données de la masse monétaire américaine</value>
   </data>
   <data name="The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
     <value>La page masse monétaire affiche la série de la masse monétaire de l'unique source sélectionnée ici. Ses chiffres sont récupérés à l'avance et intégrés à l'application. La valeur par défaut est FRED.</value>
   </data>
-  <data name="National debt data source" xml:space="preserve">
-    <value>Source de données de la dette publique</value>
+  <data name="US national debt data source" xml:space="preserve">
+    <value>Source de données de la dette publique américaine</value>
   </data>
   <data name="The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
     <value>La page dette nationale affiche la série de la dette publique totale de l'unique source sélectionnée ici. Ses chiffres sont récupérés à l'avance et intégrés à l'application. La valeur par défaut est FRED.</value>
@@ -1078,8 +1078,8 @@
   <data name="Price (USDT)" xml:space="preserve">
     <value>Prix (USDT)</value>
   </data>
-  <data name="National debt" xml:space="preserve">
-    <value>Dette publique</value>
+  <data name="US national debt" xml:space="preserve">
+    <value>Dette publique américaine</value>
   </data>
   <data name="Public finance" xml:space="preserve">
     <value>Finances publiques</value>
@@ -1120,14 +1120,14 @@
   <data name="Coin price" xml:space="preserve">
     <value>Cours de la crypto-monnaie</value>
   </data>
-  <data name="M2 and national debt (USD trillions)" xml:space="preserve">
-    <value>M2 et dette publique (billions USD)</value>
+  <data name="M2 and US national debt (USD trillions)" xml:space="preserve">
+    <value>M2 et dette publique américaine (billions USD)</value>
   </data>
   <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
     <value>Le cours de la crypto-monnaie utilise l’axe de droite en USD. Les boutons de période s’appliquent à toutes les courbes affichées.</value>
   </data>
-  <data name="Money supply and coin price over time" xml:space="preserve">
-    <value>Masse monétaire et cours de la crypto-monnaie au fil du temps</value>
+  <data name="US money supply and coin price over time" xml:space="preserve">
+    <value>Masse monétaire américaine et cours de la crypto-monnaie au fil du temps</value>
   </data>
   <data name="M2 money stock" xml:space="preserve">
     <value>Masse monétaire M2</value>
