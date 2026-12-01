@@ -1573,4 +1573,292 @@
   <data name="US inflation" xml:space="preserve">
     <value>Amerikai infláció</value>
   </data>
+  <data name="Portfolio" xml:space="preserve">
+    <value>Portfólió</value>
+  </data>
+  <data name="Personal, stored in this browser" xml:space="preserve">
+    <value>Személyes, ebben a böngészőben tárolva</value>
+  </data>
+  <data name="Your holdings, valued at the current price or at the price on a past date. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again." xml:space="preserve">
+    <value>Az Ön pozíciói, értékelve az aktuális árfolyamon vagy egy múltbeli napon. A pozíciók csak ebben a böngészőben vannak tárolva, a kiszolgálóra semmi sem kerül. XML-fájlba exportálhatók, és később újra importálhatók.</value>
+  </data>
+  <data name="Loading holdings…" xml:space="preserve">
+    <value>Pozíciók betöltése…</value>
+  </data>
+  <data name="No price history has been embedded in this build, so there are no coins to hold." xml:space="preserve">
+    <value>Ebben a verzióban nincs beágyazott árfolyamelőzmény, ezért nincs tartható kriptovaluta.</value>
+  </data>
+  <data name="This browser did not keep the change. It stays until the page is reloaded." xml:space="preserve">
+    <value>Ez a böngésző nem tárolta a módosítást. Az oldal újratöltéséig marad érvényben.</value>
+  </data>
+  <data name="Total value" xml:space="preserve">
+    <value>Teljes érték</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>Költség</value>
+  </data>
+  <data name="Amount times purchase price, where it is known" xml:space="preserve">
+    <value>Mennyiség szorozva a vételi árral, ahol ismert</value>
+  </data>
+  <data name="Profit or loss" xml:space="preserve">
+    <value>Nyereség vagy veszteség</value>
+  </data>
+  <data name="Holdings" xml:space="preserve">
+    <value>Pozíciók</value>
+  </data>
+  <data name="{0} of {1} with a price" xml:space="preserve">
+    <value>{0} / {1} árfolyammal</value>
+  </data>
+  <data name="Valuation" xml:space="preserve">
+    <value>Értékelés</value>
+  </data>
+  <data name="Current prices" xml:space="preserve">
+    <value>Aktuális árfolyamok</value>
+  </data>
+  <data name="Prices on a date" xml:space="preserve">
+    <value>Árfolyamok egy adott napon</value>
+  </data>
+  <data name="Each coin is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out." xml:space="preserve">
+    <value>Minden kriptovaluta az adott napi záróárfolyamon, vagy az azt megelőző legutolsó záróárfolyamon számít. A megadott dátum után vásárolt pozíciók kimaradnak.</value>
+  </data>
+  <data name="Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close." xml:space="preserve">
+    <value>Minden kriptovaluta az élő árfolyamán számít, amíg a valós idejű adatfolyam közvetíti, egyébként a legutolsó napi záróárfolyamán.</value>
+  </data>
+  <data name="No holdings yet. Add one below, or import an XML file." xml:space="preserve">
+    <value>Még nincs pozíció. Adjon hozzá egyet lentebb, vagy importáljon XML-fájlt.</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Mennyiség</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Érték</value>
+  </data>
+  <data name="Bought" xml:space="preserve">
+    <value>Vásárlás</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Műveletek</value>
+  </data>
+  <data name="Live" xml:space="preserve">
+    <value>Élő</value>
+  </data>
+  <data name="Close of {0}" xml:space="preserve">
+    <value>Záróár: {0}</value>
+  </data>
+  <data name="Not bought yet" xml:space="preserve">
+    <value>Még nem vásárolt</value>
+  </data>
+  <data name="No price" xml:space="preserve">
+    <value>Nincs árfolyam</value>
+  </data>
+  <data name="at {0} USD" xml:space="preserve">
+    <value>{0} USD áron</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Szerkesztés</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="Add a holding" xml:space="preserve">
+    <value>Pozíció hozzáadása</value>
+  </data>
+  <data name="Edit the holding" xml:space="preserve">
+    <value>Pozíció szerkesztése</value>
+  </data>
+  <data name="Choose a coin" xml:space="preserve">
+    <value>Válasszon kriptovalutát</value>
+  </data>
+  <data name="Purchase date (optional)" xml:space="preserve">
+    <value>Vásárlás dátuma (opcionális)</value>
+  </data>
+  <data name="Purchase price in USD (optional)" xml:space="preserve">
+    <value>Vételi ár USD-ben (opcionális)</value>
+  </data>
+  <data name="Note (optional)" xml:space="preserve">
+    <value>Megjegyzés (opcionális)</value>
+  </data>
+  <data name="Add holding" xml:space="preserve">
+    <value>Pozíció hozzáadása</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Módosítások mentése</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="Export and import" xml:space="preserve">
+    <value>Exportálás és importálás</value>
+  </data>
+  <data name="The file is an XML document with one holding element per holding. Only the coin and the amount are required." xml:space="preserve">
+    <value>A fájl egy XML-dokumentum, pozíciónként egy holding elemmel. Csak a kriptovaluta és a mennyiség kötelező.</value>
+  </data>
+  <data name="Export XML" xml:space="preserve">
+    <value>Exportálás XML-be</value>
+  </data>
+  <data name="Import an XML file" xml:space="preserve">
+    <value>XML-fájl importálása</value>
+  </data>
+  <data name="Replace the current holdings instead of adding to them" xml:space="preserve">
+    <value>A jelenlegi pozíciók cseréje a hozzáadás helyett</value>
+  </data>
+  <data name="Choose a coin with price history." xml:space="preserve">
+    <value>Válasszon olyan kriptovalutát, amelynek van árfolyamelőzménye.</value>
+  </data>
+  <data name="Delete this holding?" xml:space="preserve">
+    <value>Törli ezt a pozíciót?</value>
+  </data>
+  <data name="The file is larger than {0} KB." xml:space="preserve">
+    <value>A fájl nagyobb, mint {0} KB.</value>
+  </data>
+  <data name="No valid holding was found, so the current holdings were kept." xml:space="preserve">
+    <value>Nem található érvényes pozíció, ezért a jelenlegi pozíciók megmaradtak.</value>
+  </data>
+  <data name="Imported {0} holdings, {1} rejected." xml:space="preserve">
+    <value>{0} pozíció importálva, {1} elutasítva.</value>
+  </data>
+  <data name="Prices on {0}" xml:space="preserve">
+    <value>Árfolyamok: {0}</value>
+  </data>
+  <data name="Current prices, live where streamed" xml:space="preserve">
+    <value>Aktuális árfolyamok, élőben ahol érhető el</value>
+  </data>
+  <data name="Watchlist" xml:space="preserve">
+    <value>Figyelőlista</value>
+  </data>
+  <data name="The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
+    <value>Az Ön által követett kriptovaluták, valamint árriasztások, amelyek jeleznek, ha egy kriptovaluta elér egy megadott szintet. A riasztások az élő árfolyamokat használják, ezért akkor is működnek, ha az oldal nyitva van egy böngészőlapon, bármely oldalon. Ha az oldal zárva van, nem futnak.</value>
+  </data>
+  <data name="Loading the watchlist…" xml:space="preserve">
+    <value>Figyelőlista betöltése…</value>
+  </data>
+  <data name="No price history has been embedded in this build, so there are no coins to follow." xml:space="preserve">
+    <value>Ebben a verzióban nincs beágyazott árfolyamelőzmény, ezért nincs követhető kriptovaluta.</value>
+  </data>
+  <data name="Watched coins" xml:space="preserve">
+    <value>Követett kriptovaluták</value>
+  </data>
+  <data name="Add to watchlist" xml:space="preserve">
+    <value>Hozzáadás a figyelőlistához</value>
+  </data>
+  <data name="Nothing is watched yet." xml:space="preserve">
+    <value>Még nincs követett kriptovaluta.</value>
+  </data>
+  <data name="1 day" xml:space="preserve">
+    <value>1 nap</value>
+  </data>
+  <data name="7 days" xml:space="preserve">
+    <value>7 nap</value>
+  </data>
+  <data name="30 days" xml:space="preserve">
+    <value>30 nap</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="Changes are measured between daily closes. The price is live while the realtime feed streams the coin." xml:space="preserve">
+    <value>A változások napi záróárfolyamok között számítódnak. Az ár élő, amíg a valós idejű adatfolyam közvetíti a kriptovalutát.</value>
+  </data>
+  <data name="Price alerts" xml:space="preserve">
+    <value>Árriasztások</value>
+  </data>
+  <data name="An alert fires once, when the live price first reaches the level. It then shows as fired until you re-arm it. Alerts are checked against the live price, and a notice appears at the top of every page." xml:space="preserve">
+    <value>A riasztás egyszer szólal meg, amikor az élő ár először eléri a szintet. Ezután megszólalt állapotban marad, amíg újra nem aktiválja. A riasztásokat az élő árfolyam alapján ellenőrzi, és minden oldal tetején értesítés jelenik meg.</value>
+  </data>
+  <data name="Fires when the price" xml:space="preserve">
+    <value>Akkor aktiválódik, ha az ár</value>
+  </data>
+  <data name="Rises to or above" xml:space="preserve">
+    <value>Eléri vagy meghaladja</value>
+  </data>
+  <data name="Falls to or below" xml:space="preserve">
+    <value>Eléri vagy alá csökken</value>
+  </data>
+  <data name="Level in USD" xml:space="preserve">
+    <value>Szint USD-ben</value>
+  </data>
+  <data name="Add alert" xml:space="preserve">
+    <value>Riasztás hozzáadása</value>
+  </data>
+  <data name="Current price: {0} USD" xml:space="preserve">
+    <value>Aktuális ár: {0} USD</value>
+  </data>
+  <data name="No alerts yet." xml:space="preserve">
+    <value>Még nincs riasztás.</value>
+  </data>
+  <data name="Condition" xml:space="preserve">
+    <value>Feltétel</value>
+  </data>
+  <data name="Fired at {0} USD on {1} UTC" xml:space="preserve">
+    <value>Megszólalt {0} USD-nál, {1} UTC-kor</value>
+  </data>
+  <data name="Waiting for the price" xml:space="preserve">
+    <value>Az árra vár</value>
+  </data>
+  <data name="Re-arm" xml:space="preserve">
+    <value>Újra aktiválás</value>
+  </data>
+  <data name="Choose a coin and a level above zero." xml:space="preserve">
+    <value>Válasszon kriptovalutát, és nullánál nagyobb szintet adjon meg.</value>
+  </data>
+  <data name="Delete this alert?" xml:space="preserve">
+    <value>Törli ezt a riasztást?</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="Price alert: {0} is at {1} USD. Your alert: {2}." xml:space="preserve">
+    <value>Árriasztás: {0} ára {1} USD. Az Ön riasztása: {2}.</value>
+  </data>
+  <data name="Choose a coin." xml:space="preserve">
+    <value>Válasszon kriptovalutát.</value>
+  </data>
+  <data name="The amount must be more than zero." xml:space="preserve">
+    <value>A mennyiségnek nullánál nagyobbnak kell lennie.</value>
+  </data>
+  <data name="The purchase price cannot be negative." xml:space="preserve">
+    <value>A vételi ár nem lehet negatív.</value>
+  </data>
+  <data name="The note can be at most {0} characters." xml:space="preserve">
+    <value>A megjegyzés legfeljebb {0} karakter lehet.</value>
+  </data>
+  <data name="The file is not well-formed XML: {0}" xml:space="preserve">
+    <value>A fájl nem jól formált XML: {0}</value>
+  </data>
+  <data name="The file must start with a holdings element, not '{0}'." xml:space="preserve">
+    <value>A fájlnak holdings elemmel kell kezdődnie, nem '{0}' elemmel.</value>
+  </data>
+  <data name="The element '{0}' is not a holding and was skipped." xml:space="preserve">
+    <value>A(z) '{0}' elem nem pozíció, ezért kihagytuk.</value>
+  </data>
+  <data name="Holding {0}: the attribute '{1}' is missing." xml:space="preserve">
+    <value>{0}. pozíció: a(z) '{1}' attribútum hiányzik.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a number." xml:space="preserve">
+    <value>{0}. pozíció: a(z) '{1}' nem szám.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a date in the form yyyy-MM-dd." xml:space="preserve">
+    <value>{0}. pozíció: a(z) '{1}' nem dátum éééé-hh-nn formában.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a coin with price history." xml:space="preserve">
+    <value>{0}. pozíció: a(z) '{1}' nem olyan kriptovaluta, amelynek van árfolyamelőzménye.</value>
+  </data>
+  <data name="Holding {0}: the amount must be more than zero." xml:space="preserve">
+    <value>{0}. pozíció: a mennyiségnek nullánál nagyobbnak kell lennie.</value>
+  </data>
+  <data name="Holding {0}: the purchase price cannot be negative." xml:space="preserve">
+    <value>{0}. pozíció: a vételi ár nem lehet negatív.</value>
+  </data>
+  <data name="Holding {0}: the note can be at most {1} characters." xml:space="preserve">
+    <value>{0}. pozíció: a megjegyzés legfeljebb {1} karakter lehet.</value>
+  </data>
+  <data name="{0} {1} USD" xml:space="preserve">
+    <value>{0} {1} USD</value>
+  </data>
+  <data name="Above" xml:space="preserve">
+    <value>Felette</value>
+  </data>
+  <data name="Below" xml:space="preserve">
+    <value>Alatta</value>
+  </data>
 </root>

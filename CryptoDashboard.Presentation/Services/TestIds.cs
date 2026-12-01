@@ -16,6 +16,9 @@ public static class TestIds
     public const string PriceHistoryHeading = "price-history-heading";
     public const string MarketCapHeading = "market-cap-heading";
     public const string SettingsHeading = "settings-heading";
+    public const string PortfolioHeading = "portfolio-heading";
+    public const string WatchlistHeading = "watchlist-heading";
+    public const string AlertNotices = "alert-notices";
 
     // AI model page
     public const string AiModelChecklistProgress = "ai-model-checklist-progress";

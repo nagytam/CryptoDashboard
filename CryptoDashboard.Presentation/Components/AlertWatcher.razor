@@ -1,0 +1,111 @@
+@* Checks the price alerts against the live prices on every page, and shows a notice when one fires.
+   It keeps the realtime streams of the watchlist and the alerts open while the site is open. *@
+@implements IAsyncDisposable
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Domain.Alerts
+@using CryptoDashboard.Services
+@inject LivePriceService PriceFeed
+@inject RealtimeSubscriptions Subscriptions
+@inject PersonalData Data
+@inject SettingsStore UserSettings
+
+@if (_notices.Count > 0)
+{
+    <div class="alert-notices" role="status" aria-live="polite" data-testid="@TestIds.AlertNotices">
+        @foreach (var notice in _notices)
+        {
+            <div class="alert alert-warning d-flex justify-content-between align-items-start gap-2" role="alert">
+                <span>@notice.Text</span>
+                <button type="button" class="btn-close" aria-label="@T("Dismiss")" @onclick="() => Dismiss(notice.Id)"></button>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private readonly List<AlertNotice> _notices = [];
+
+    private sealed record AlertNotice(Guid Id, string Text);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Data.LoadAsync();
+        Data.Changed += OnDataChanged;
+        PriceFeed.Changed += OnPriceChanged;
+        await SubscribeAsync();
+    }
+
+    private void OnDataChanged() => _ = SubscribeAsync();
+
+    /// <summary>Keeps the streams of the watchlist and the alerts open, and nothing else.</summary>
+    private async Task SubscribeAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        var symbols = Data.Watchlist.Concat(Data.Alerts.Select(alert => alert.Symbol)).Distinct(StringComparer.Ordinal);
+        Subscriptions.Set(RealtimeOwners.WatchAndAlerts, symbols, [settings.RealtimeSource]);
+    }
+
+    /// <summary>
+    /// Checks every armed alert against the newest tick of its symbol. The feed raises this on the tick thread,
+    /// so the work is passed on to the component's context when a notice is shown.
+    /// </summary>
+    private void OnPriceChanged()
+    {
+        var alerts = Data.Alerts;
+        if (alerts.Count == 0 || alerts.All(alert => alert.TriggeredAtUtc is not null))
+        {
+            return;
+        }
+
+        var current = alerts;
+        var fired = new List<PriceAlert>();
+        foreach (var symbol in alerts.Select(alert => alert.Symbol).Distinct(StringComparer.Ordinal))
+        {
+            if (!PriceFeed.Latest.TryGetValue(symbol, out var tick))
+            {
+                continue;
+            }
+
+            var check = PriceAlerts.Check(current, symbol, tick.Price, DateTime.UtcNow);
+            current = check.Alerts;
+            fired.AddRange(check.Fired);
+        }
+
+        if (fired.Count == 0)
+        {
+            return;
+        }
+
+        // The armed state is stored before the notice is shown, so a second tick cannot fire the same alert again.
+        _ = AnnounceAsync(current, fired);
+    }
+
+    private async Task AnnounceAsync(IReadOnlyList<PriceAlert> alerts, IReadOnlyList<PriceAlert> fired)
+    {
+        await Data.SetAlertsAsync(alerts);
+        foreach (var alert in fired)
+        {
+            var text = F("Price alert: {0} is at {1} USD. Your alert: {2}.",
+                PersonalText.Ticker(alert.Symbol),
+                PriceFormatting.Price(alert.TriggeredPrice ?? alert.Threshold),
+                PersonalText.Condition(alert));
+            _notices.Add(new AlertNotice(Guid.NewGuid(), text));
+        }
+
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private void Dismiss(Guid id)
+    {
+        _notices.RemoveAll(notice => notice.Id == id);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        Data.Changed -= OnDataChanged;
+        PriceFeed.Changed -= OnPriceChanged;
+        Subscriptions.Clear(RealtimeOwners.WatchAndAlerts);
+        await ValueTask.CompletedTask;
+    }
+}

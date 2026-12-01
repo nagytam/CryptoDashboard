@@ -18,6 +18,8 @@
             <NavLink href="market-cap" class="site-nav-link"><Icon Name="market" Class="site-nav-icon" Size="16" />@T("Market cap")</NavLink>
             <NavLink href="economy" class="site-nav-link"><Icon Name="coins" Class="site-nav-icon" Size="16" />@T("Economy")</NavLink>
             <NavLink href="regulation" class="site-nav-link"><Icon Name="globe" Class="site-nav-icon" Size="16" />@T("Regulation")</NavLink>
+            <NavLink href="portfolio" class="site-nav-link"><Icon Name="portfolio" Class="site-nav-icon" Size="16" />@T("Portfolio")</NavLink>
+            <NavLink href="watchlist" class="site-nav-link"><Icon Name="watchlist" Class="site-nav-icon" Size="16" />@T("Watchlist")</NavLink>
             <NavLink href="simulator" class="site-nav-link"><Icon Name="simulator" Class="site-nav-icon" Size="16" />@T("Simulator")</NavLink>
             <NavLink href="forecast" class="site-nav-link"><Icon Name="forecast" Class="site-nav-icon" Size="16" />@T("Forecast")</NavLink>
             <NavLink href="ai-model" class="site-nav-link"><Icon Name="ai" Class="site-nav-icon" Size="16" />@T("AI model")</NavLink>
@@ -31,6 +33,7 @@
 <main id="main" class="site-main">
     <article class="content">
         <AnalyticsNotice />
+        <AlertWatcher />
         <ErrorBoundary @ref="_errorBoundary">
             <ChildContent>@Body</ChildContent>
             <ErrorContent>

@@ -28,6 +28,7 @@ public static class DependencyInjection
             sp.GetRequiredService<SelectedDailyPriceHistory>(),
             sp.GetRequiredService<TimeProvider>()));
         services.AddSingleton<LivePriceService>();
+        services.AddSingleton<RealtimeSubscriptions>();
 
         return services;
     }

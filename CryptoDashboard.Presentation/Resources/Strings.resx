@@ -1573,4 +1573,292 @@
   <data name="US inflation" xml:space="preserve">
     <value>US inflation</value>
   </data>
+  <data name="Portfolio" xml:space="preserve">
+    <value>Portfolio</value>
+  </data>
+  <data name="Personal, stored in this browser" xml:space="preserve">
+    <value>Personal, stored in this browser</value>
+  </data>
+  <data name="Your holdings, valued at the current price or at the price on a past date. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again." xml:space="preserve">
+    <value>Your holdings, valued at the current price or at the price on a past date. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again.</value>
+  </data>
+  <data name="Loading holdings…" xml:space="preserve">
+    <value>Loading holdings…</value>
+  </data>
+  <data name="No price history has been embedded in this build, so there are no coins to hold." xml:space="preserve">
+    <value>No price history has been embedded in this build, so there are no coins to hold.</value>
+  </data>
+  <data name="This browser did not keep the change. It stays until the page is reloaded." xml:space="preserve">
+    <value>This browser did not keep the change. It stays until the page is reloaded.</value>
+  </data>
+  <data name="Total value" xml:space="preserve">
+    <value>Total value</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="Amount times purchase price, where it is known" xml:space="preserve">
+    <value>Amount times purchase price, where it is known</value>
+  </data>
+  <data name="Profit or loss" xml:space="preserve">
+    <value>Profit or loss</value>
+  </data>
+  <data name="Holdings" xml:space="preserve">
+    <value>Holdings</value>
+  </data>
+  <data name="{0} of {1} with a price" xml:space="preserve">
+    <value>{0} of {1} with a price</value>
+  </data>
+  <data name="Valuation" xml:space="preserve">
+    <value>Valuation</value>
+  </data>
+  <data name="Current prices" xml:space="preserve">
+    <value>Current prices</value>
+  </data>
+  <data name="Prices on a date" xml:space="preserve">
+    <value>Prices on a date</value>
+  </data>
+  <data name="Each coin is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out." xml:space="preserve">
+    <value>Each coin is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out.</value>
+  </data>
+  <data name="Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close." xml:space="preserve">
+    <value>Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close.</value>
+  </data>
+  <data name="No holdings yet. Add one below, or import an XML file." xml:space="preserve">
+    <value>No holdings yet. Add one below, or import an XML file.</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Bought" xml:space="preserve">
+    <value>Bought</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Close of {0}" xml:space="preserve">
+    <value>Close of {0}</value>
+  </data>
+  <data name="Not bought yet" xml:space="preserve">
+    <value>Not bought yet</value>
+  </data>
+  <data name="No price" xml:space="preserve">
+    <value>No price</value>
+  </data>
+  <data name="at {0} USD" xml:space="preserve">
+    <value>at {0} USD</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Add a holding" xml:space="preserve">
+    <value>Add a holding</value>
+  </data>
+  <data name="Edit the holding" xml:space="preserve">
+    <value>Edit the holding</value>
+  </data>
+  <data name="Choose a coin" xml:space="preserve">
+    <value>Choose a coin</value>
+  </data>
+  <data name="Purchase date (optional)" xml:space="preserve">
+    <value>Purchase date (optional)</value>
+  </data>
+  <data name="Purchase price in USD (optional)" xml:space="preserve">
+    <value>Purchase price in USD (optional)</value>
+  </data>
+  <data name="Note (optional)" xml:space="preserve">
+    <value>Note (optional)</value>
+  </data>
+  <data name="Add holding" xml:space="preserve">
+    <value>Add holding</value>
+  </data>
+  <data name="Save changes" xml:space="preserve">
+    <value>Save changes</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Export and import" xml:space="preserve">
+    <value>Export and import</value>
+  </data>
+  <data name="The file is an XML document with one holding element per holding. Only the coin and the amount are required." xml:space="preserve">
+    <value>The file is an XML document with one holding element per holding. Only the coin and the amount are required.</value>
+  </data>
+  <data name="Export XML" xml:space="preserve">
+    <value>Export XML</value>
+  </data>
+  <data name="Import an XML file" xml:space="preserve">
+    <value>Import an XML file</value>
+  </data>
+  <data name="Replace the current holdings instead of adding to them" xml:space="preserve">
+    <value>Replace the current holdings instead of adding to them</value>
+  </data>
+  <data name="Choose a coin with price history." xml:space="preserve">
+    <value>Choose a coin with price history.</value>
+  </data>
+  <data name="Delete this holding?" xml:space="preserve">
+    <value>Delete this holding?</value>
+  </data>
+  <data name="The file is larger than {0} KB." xml:space="preserve">
+    <value>The file is larger than {0} KB.</value>
+  </data>
+  <data name="No valid holding was found, so the current holdings were kept." xml:space="preserve">
+    <value>No valid holding was found, so the current holdings were kept.</value>
+  </data>
+  <data name="Imported {0} holdings, {1} rejected." xml:space="preserve">
+    <value>Imported {0} holdings, {1} rejected.</value>
+  </data>
+  <data name="Prices on {0}" xml:space="preserve">
+    <value>Prices on {0}</value>
+  </data>
+  <data name="Current prices, live where streamed" xml:space="preserve">
+    <value>Current prices, live where streamed</value>
+  </data>
+  <data name="Watchlist" xml:space="preserve">
+    <value>Watchlist</value>
+  </data>
+  <data name="The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
+    <value>The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed.</value>
+  </data>
+  <data name="Loading the watchlist…" xml:space="preserve">
+    <value>Loading the watchlist…</value>
+  </data>
+  <data name="No price history has been embedded in this build, so there are no coins to follow." xml:space="preserve">
+    <value>No price history has been embedded in this build, so there are no coins to follow.</value>
+  </data>
+  <data name="Watched coins" xml:space="preserve">
+    <value>Watched coins</value>
+  </data>
+  <data name="Add to watchlist" xml:space="preserve">
+    <value>Add to watchlist</value>
+  </data>
+  <data name="Nothing is watched yet." xml:space="preserve">
+    <value>Nothing is watched yet.</value>
+  </data>
+  <data name="1 day" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="7 days" xml:space="preserve">
+    <value>7 days</value>
+  </data>
+  <data name="30 days" xml:space="preserve">
+    <value>30 days</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Changes are measured between daily closes. The price is live while the realtime feed streams the coin." xml:space="preserve">
+    <value>Changes are measured between daily closes. The price is live while the realtime feed streams the coin.</value>
+  </data>
+  <data name="Price alerts" xml:space="preserve">
+    <value>Price alerts</value>
+  </data>
+  <data name="An alert fires once, when the live price first reaches the level. It then shows as fired until you re-arm it. Alerts are checked against the live price, and a notice appears at the top of every page." xml:space="preserve">
+    <value>An alert fires once, when the live price first reaches the level. It then shows as fired until you re-arm it. Alerts are checked against the live price, and a notice appears at the top of every page.</value>
+  </data>
+  <data name="Fires when the price" xml:space="preserve">
+    <value>Fires when the price</value>
+  </data>
+  <data name="Rises to or above" xml:space="preserve">
+    <value>Rises to or above</value>
+  </data>
+  <data name="Falls to or below" xml:space="preserve">
+    <value>Falls to or below</value>
+  </data>
+  <data name="Level in USD" xml:space="preserve">
+    <value>Level in USD</value>
+  </data>
+  <data name="Add alert" xml:space="preserve">
+    <value>Add alert</value>
+  </data>
+  <data name="Current price: {0} USD" xml:space="preserve">
+    <value>Current price: {0} USD</value>
+  </data>
+  <data name="No alerts yet." xml:space="preserve">
+    <value>No alerts yet.</value>
+  </data>
+  <data name="Condition" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="Fired at {0} USD on {1} UTC" xml:space="preserve">
+    <value>Fired at {0} USD on {1} UTC</value>
+  </data>
+  <data name="Waiting for the price" xml:space="preserve">
+    <value>Waiting for the price</value>
+  </data>
+  <data name="Re-arm" xml:space="preserve">
+    <value>Re-arm</value>
+  </data>
+  <data name="Choose a coin and a level above zero." xml:space="preserve">
+    <value>Choose a coin and a level above zero.</value>
+  </data>
+  <data name="Delete this alert?" xml:space="preserve">
+    <value>Delete this alert?</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="Price alert: {0} is at {1} USD. Your alert: {2}." xml:space="preserve">
+    <value>Price alert: {0} is at {1} USD. Your alert: {2}.</value>
+  </data>
+  <data name="Choose a coin." xml:space="preserve">
+    <value>Choose a coin.</value>
+  </data>
+  <data name="The amount must be more than zero." xml:space="preserve">
+    <value>The amount must be more than zero.</value>
+  </data>
+  <data name="The purchase price cannot be negative." xml:space="preserve">
+    <value>The purchase price cannot be negative.</value>
+  </data>
+  <data name="The note can be at most {0} characters." xml:space="preserve">
+    <value>The note can be at most {0} characters.</value>
+  </data>
+  <data name="The file is not well-formed XML: {0}" xml:space="preserve">
+    <value>The file is not well-formed XML: {0}</value>
+  </data>
+  <data name="The file must start with a holdings element, not '{0}'." xml:space="preserve">
+    <value>The file must start with a holdings element, not '{0}'.</value>
+  </data>
+  <data name="The element '{0}' is not a holding and was skipped." xml:space="preserve">
+    <value>The element '{0}' is not a holding and was skipped.</value>
+  </data>
+  <data name="Holding {0}: the attribute '{1}' is missing." xml:space="preserve">
+    <value>Holding {0}: the attribute '{1}' is missing.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a number." xml:space="preserve">
+    <value>Holding {0}: '{1}' is not a number.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a date in the form yyyy-MM-dd." xml:space="preserve">
+    <value>Holding {0}: '{1}' is not a date in the form yyyy-MM-dd.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a coin with price history." xml:space="preserve">
+    <value>Holding {0}: '{1}' is not a coin with price history.</value>
+  </data>
+  <data name="Holding {0}: the amount must be more than zero." xml:space="preserve">
+    <value>Holding {0}: the amount must be more than zero.</value>
+  </data>
+  <data name="Holding {0}: the purchase price cannot be negative." xml:space="preserve">
+    <value>Holding {0}: the purchase price cannot be negative.</value>
+  </data>
+  <data name="Holding {0}: the note can be at most {1} characters." xml:space="preserve">
+    <value>Holding {0}: the note can be at most {1} characters.</value>
+  </data>
+  <data name="{0} {1} USD" xml:space="preserve">
+    <value>{0} {1} USD</value>
+  </data>
+  <data name="Above" xml:space="preserve">
+    <value>Above</value>
+  </data>
+  <data name="Below" xml:space="preserve">
+    <value>Below</value>
+  </data>
 </root>
