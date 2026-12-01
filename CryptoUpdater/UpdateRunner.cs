@@ -1,0 +1,84 @@
+using System.Globalization;
+
+namespace CryptoUpdater;
+
+/// <summary>A candle source and the directory its history files are written to.</summary>
+internal sealed record CandleTarget(ICandleSource Source, string Directory);
+
+/// <summary>A FRED series and the file it is written to, relative to the output directory.</summary>
+internal sealed record FredTarget(string SeriesId, string FileName);
+
+/// <summary>
+/// Runs one update: every coin from each candle source, then every FRED series. A failure in one item is logged and the
+/// run goes on with the next one. When any stored data changed, the UTC time of the run is written to updated.txt.
+/// </summary>
+internal sealed class UpdateRunner(
+    string outputDirectory,
+    DateOnly startDate,
+    SymbolHistoryUpdater symbolUpdater,
+    FredSeriesUpdater fredUpdater)
+{
+    private const string UpdatedFileName = "updated.txt";
+
+    // The sources are polite: a short pause after each symbol.
+    private const int DelayBetweenSymbolsMilliseconds = 500;
+
+    /// <summary>Returns the process exit code: 0 when every item succeeded, 1 otherwise.</summary>
+    public async Task<int> RunAsync(IReadOnlyList<string> symbols, IReadOnlyList<CandleTarget> candleTargets, IReadOnlyList<FredTarget> fredTargets)
+    {
+        Directory.CreateDirectory(outputDirectory);
+        foreach (var target in candleTargets)
+        {
+            Directory.CreateDirectory(target.Directory);
+        }
+
+        foreach (var target in fredTargets)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(outputDirectory, target.FileName))!);
+        }
+
+        var runStartedUtc = DateTime.UtcNow;
+        var today = DateOnly.FromDateTime(runStartedUtc);
+        var failures = 0;
+        var anyChanged = false;
+
+        foreach (var target in candleTargets)
+        {
+            foreach (var symbol in symbols)
+            {
+                try
+                {
+                    anyChanged |= await symbolUpdater.UpdateAsync(target.Source, symbol, target.Directory, startDate, today);
+                }
+                catch (Exception ex)
+                {
+                    failures++;
+                    Console.Error.WriteLine($"[{target.Source.Name} {symbol}] failed: {ex.Message}");
+                }
+
+                await Task.Delay(DelayBetweenSymbolsMilliseconds);
+            }
+        }
+
+        foreach (var target in fredTargets)
+        {
+            try
+            {
+                anyChanged |= await fredUpdater.UpdateAsync(outputDirectory, target.SeriesId, target.FileName);
+            }
+            catch (Exception ex)
+            {
+                failures++;
+                Console.Error.WriteLine($"[{target.SeriesId}] failed: {ex.Message}");
+            }
+        }
+
+        if (anyChanged)
+        {
+            var stamp = runStartedUtc.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+            await File.WriteAllTextAsync(Path.Combine(outputDirectory, UpdatedFileName), stamp + " UTC" + Environment.NewLine);
+        }
+
+        return failures == 0 ? 0 : 1;
+    }
+}
