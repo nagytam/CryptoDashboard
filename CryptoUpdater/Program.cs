@@ -41,7 +41,9 @@ using CryptoDashboard.Domain.Prices;
 //
 //   --output  Directory the history files are written to (default: CryptoDashboard.Infrastructure/Data
 //             relative to the current directory, which works when run from the repository root).
-//   --start   First day to download when a file does not exist yet (default: 2020-01-01).
+//   --start   First day to download when a file does not exist yet (default: 2020-01-01). The Yahoo files of
+//             BTCUSDT and ETHUSDT start earlier, on their first trade day (see yahooFirstDays), and are
+//             extended back to it on the next run.
 
 const string YahooChartUrl = "https://query1.finance.yahoo.com/v8/finance/chart";
 // Binance's public market data mirror: the same klines as api.binance.com, without its regional restrictions.
@@ -60,6 +62,18 @@ const string FredCsvUrl = "https://fred.stlouisfed.org/graph/fredgraph.csv";
 
 // Local symbol (used for file names). Yahoo maps it to a ticker, Binance uses it as is, Coinbase maps it to a product.
 string[] symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT"];
+
+// The first day Yahoo has a candle for a coin (its first trade date). Yahoo's history for these coins reaches back
+// before --start, so their Yahoo files begin here, and a file that starts later is extended back to this day.
+Dictionary<string, DateOnly> yahooFirstDays = new()
+{
+    ["BTCUSDT"] = new DateOnly(2014, 9, 17),
+    ["ETHUSDT"] = new DateOnly(2017, 11, 9),
+    ["SOLUSDT"] = new DateOnly(2020, 4, 10),
+    ["XRPUSDT"] = new DateOnly(2017, 11, 9),
+    ["ADAUSDT"] = new DateOnly(2017, 11, 9),
+    ["DOGEUSDT"] = new DateOnly(2017, 11, 9),
+};
 
 // FRED series ids and the file names they are written to.
 const string MoneySupplySeriesId = "M2SL";
@@ -112,7 +126,8 @@ foreach (var symbol in symbols)
     try
     {
         anyChanged |= await UpdateSymbolAsync("Yahoo", symbol, outputDir, startDate, today,
-            (local, from, to) => FetchDailyCandlesAsync(http, YahooTicker(local), from, to));
+            (local, from, to) => FetchDailyCandlesAsync(http, YahooTicker(local), from, to),
+            yahooFirstDays.TryGetValue(symbol, out var firstDay) ? firstDay : null);
     }
     catch (Exception ex)
     {
@@ -187,13 +202,16 @@ if (anyChanged)
 return failures == 0 ? 0 : 1;
 
 // Returns true when the stored history changed. The fetch function gets the local symbol, the first and the last day.
+// earliestDay, when set, is the first day the source has for the symbol: a new file starts there, and a stored file
+// that starts later is extended back to it.
 static async Task<bool> UpdateSymbolAsync(
     string source,
     string symbol,
     string directory,
     DateOnly startDate,
     DateOnly today,
-    Func<string, DateOnly, DateOnly, Task<List<(DateOnly Date, string Line)>>> fetch)
+    Func<string, DateOnly, DateOnly, Task<List<(DateOnly Date, string Line)>>> fetch,
+    DateOnly? earliestDay = null)
 {
     var path = Path.Combine(directory, $"{symbol}.txt.gz");
 
@@ -215,12 +233,22 @@ static async Task<bool> UpdateSymbolAsync(
         }
     }
 
-    // Fetch from the last stored day (it is refreshed too), or from the start date for a new file.
-    var fetchFrom = rows.Count > 0 ? rows.Keys.Max() : startDate;
+    // Fetch from the last stored day (it is refreshed too), or from the first day of the history for a new file.
+    var fetchFrom = rows.Count > 0 ? rows.Keys.Max() : earliestDay ?? startDate;
 
     var before = new Dictionary<DateOnly, string>(rows);
 
     var fetched = await fetch(symbol, fetchFrom, today);
+    var newDates = fetched.Select(f => f.Date).ToHashSet();
+
+    // A stored file that starts after the earliest day is extended back to it. The older days are fetched once:
+    // afterwards the file starts on the earliest day and nothing more is requested for them. Their large moves are
+    // not checked: the early history of the altcoins has real one-day moves of over 50 % (December 2017).
+    if (rows.Count > 0 && earliestDay is { } earliest && rows.Keys.Min() > earliest)
+    {
+        fetched.AddRange(await fetch(symbol, earliest, rows.Keys.Min().AddDays(-1)));
+    }
+
     foreach (var (date, line) in fetched)
     {
         rows[date] = line;
@@ -237,7 +265,7 @@ static async Task<bool> UpdateSymbolAsync(
     // Checks before anything is written. A row that breaks the candle rules is dropped, so it never reaches the
     // committed files. Too many bad rows, or a large move on a newly fetched day, throw instead: nothing is written
     // for this symbol, the run fails, and the workflow opens no pull request.
-    ValidateRows(source, symbol, rows, fetched.Select(f => f.Date).ToHashSet());
+    ValidateRows(source, symbol, rows, newDates);
 
     var changed = rows.Count != before.Count
         || rows.Any(kv => !before.TryGetValue(kv.Key, out var old) || old != kv.Value);
