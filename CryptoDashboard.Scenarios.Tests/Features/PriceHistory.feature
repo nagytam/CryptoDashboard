@@ -5,4 +5,4 @@ Feature: Price history page
     Given I open the page "history"
     Then I see the page heading "Price history"
     And I see the section "Bitcoin daily prices"
-    And I see the text "Last updated"
+    And I see the text "Last price change"
