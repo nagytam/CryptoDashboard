@@ -33,7 +33,16 @@ using CryptoDashboard.Domain.Prices;
 //   Date;Value
 //   2026-10-01;337.476
 //
-// Whenever a run changes any price, the money supply, the national debt or the consumer price index, the UTC time of that run is written to
+// The daily US dollar exchange rates of the Federal Reserve's H.10 release (FRED series DEXUSEU, DEXJPUS, ...) are
+// written the same way to the "fx" subdirectory, one file per series, e.g. fx/DEXUSEU.txt.gz. Each series is listed in
+// exchangeRateSeries below. The value is as FRED publishes it, and the direction differs by series: DEXUSEU is US dollars
+// per euro, DEXJPUS is yen per US dollar. The app's EmbeddedExchangeRates keeps the direction. Days without a rate
+// (weekends and holidays) are not stored:
+//
+//   Date;Value
+//   2026-11-23;1.0894
+//
+// Whenever a run changes any price, the money supply, the national debt, the consumer price index or an exchange rate, the UTC time of that run is written to
 // updated.txt in the output directory. The dashboard shows it as the time of the latest data.
 //
 // Usage:
@@ -83,6 +92,10 @@ const string NationalDebtFileName = "USDDebt.txt.gz";
 const string ConsumerPriceSeriesId = "CPIAUCSL";
 const string ConsumerPriceFileName = "USDCPI.txt.gz";
 
+// FRED's daily exchange rate series (H.10). Each is stored in the "fx" subdirectory under the series id.
+const string FxSubdirectory = "fx";
+string[] exchangeRateSeries = ["DEXUSEU", "DEXUSUK", "DEXUSAL", "DEXJPUS", "DEXCAUS", "DEXSZUS", "DEXCHUS", "DEXINUS", "DEXKOUS", "DEXMXUS"];
+
 var outputDir = "CryptoDashboard.Infrastructure/Data";
 var startDate = new DateOnly(2020, 1, 1);
 
@@ -104,7 +117,8 @@ for (var i = 0; i < args.Length; i++)
 
 var binanceDir = Path.Combine(outputDir, BinanceSubdirectory);
 var coinbaseDir = Path.Combine(outputDir, CoinbaseSubdirectory);
-foreach (var directory in new[] { outputDir, binanceDir, coinbaseDir })
+var fxDir = Path.Combine(outputDir, FxSubdirectory);
+foreach (var directory in new[] { outputDir, binanceDir, coinbaseDir, fxDir })
 {
     if (!Directory.Exists(directory))
     {
@@ -185,6 +199,19 @@ foreach (var (seriesId, fileName) in new[]
     try
     {
         anyChanged |= await UpdateFredSeriesAsync(fred, outputDir, seriesId, fileName);
+    }
+    catch (Exception ex)
+    {
+        failures++;
+        Console.Error.WriteLine($"[{seriesId}] failed: {ex.Message}");
+    }
+}
+
+foreach (var seriesId in exchangeRateSeries)
+{
+    try
+    {
+        anyChanged |= await UpdateFredSeriesAsync(fred, outputDir, seriesId, Path.Combine(FxSubdirectory, $"{seriesId}.txt.gz"));
     }
     catch (Exception ex)
     {

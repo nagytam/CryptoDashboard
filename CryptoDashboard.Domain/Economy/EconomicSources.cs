@@ -25,6 +25,18 @@ public static class NationalDebtSources
     public static readonly IReadOnlyList<EconomicSource> All = [Fred];
 }
 
+/// <summary>The exchange rate sources the application knows about.</summary>
+public static class ExchangeRateSources
+{
+    /// <summary>
+    /// The St. Louis Fed. CryptoUpdater downloads the daily exchange rates of the Federal Reserve's H.10 release from
+    /// FRED, and they are embedded in the app.
+    /// </summary>
+    public static readonly EconomicSource Fred = new("FRED", "https://fred.stlouisfed.org/");
+
+    public static readonly IReadOnlyList<EconomicSource> All = [Fred];
+}
+
 /// <summary>The inflation sources the application knows about.</summary>
 public static class InflationSources
 {
