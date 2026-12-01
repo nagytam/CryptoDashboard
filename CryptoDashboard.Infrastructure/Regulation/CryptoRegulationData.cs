@@ -10,6 +10,9 @@ namespace CryptoDashboard.Infrastructure.Regulation;
 /// </summary>
 internal static class CryptoRegulationData
 {
+    /// <summary>The date this snapshot was compiled into the application. Update it whenever the entries change.</summary>
+    public static readonly DateOnly AsOf = new(2026, 12, 1);
+
     public static readonly IReadOnlyList<CountryRegulation> Countries =
     [
         new("ALB", "Albania", Regulated, "A law on virtual assets sets licensing for crypto service providers."),

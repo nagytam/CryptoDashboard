@@ -7,6 +7,37 @@ namespace CryptoDashboard.Domain.Tests;
 public class CandleRulesTests
 {
     [TestMethod]
+    public void MissingRanges_IsEmpty_ForConsecutiveDays()
+    {
+        var dates = new[] { new DateOnly(2024, 1, 1), new DateOnly(2024, 1, 2), new DateOnly(2024, 1, 3) };
+
+        CollectionAssert.AreEqual(Array.Empty<(DateOnly From, DateOnly To)>(), CandleRules.MissingRanges(dates).ToArray());
+    }
+
+    [TestMethod]
+    public void MissingRanges_ReportsEachGapAsAnInclusiveRange()
+    {
+        var dates = new[]
+        {
+            new DateOnly(2024, 1, 1), new DateOnly(2024, 1, 4), new DateOnly(2024, 1, 5), new DateOnly(2024, 1, 9),
+        };
+
+        var ranges = CandleRules.MissingRanges(dates);
+
+        Assert.AreEqual(2, ranges.Count);
+        Assert.AreEqual((new DateOnly(2024, 1, 2), new DateOnly(2024, 1, 3)), ranges[0]);
+        Assert.AreEqual((new DateOnly(2024, 1, 6), new DateOnly(2024, 1, 8)), ranges[1]);
+    }
+
+    [TestMethod]
+    public void MissingRanges_SortsAndIgnoresDuplicates()
+    {
+        var dates = new[] { new DateOnly(2024, 1, 3), new DateOnly(2024, 1, 1), new DateOnly(2024, 1, 1) };
+
+        Assert.AreEqual((new DateOnly(2024, 1, 2), new DateOnly(2024, 1, 2)), CandleRules.MissingRanges(dates).Single());
+    }
+
+    [TestMethod]
     public void Problem_AcceptsAConsistentCandle()
     {
         Assert.IsNull(CandleRules.Problem(100m, 110m, 95m, 105m, 1000m));

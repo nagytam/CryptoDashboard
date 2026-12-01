@@ -31,7 +31,15 @@
 <main id="main" class="site-main">
     <article class="content">
         <AnalyticsNotice />
-        @Body
+        <ErrorBoundary @ref="_errorBoundary">
+            <ChildContent>@Body</ChildContent>
+            <ErrorContent>
+                <div class="alert alert-danger" role="alert" data-testid="@TestIds.PageError">
+                    <p class="mb-2">@T("This page could not be shown. The other pages still work.")</p>
+                    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="Recover">@T("Try again")</button>
+                </div>
+            </ErrorContent>
+        </ErrorBoundary>
     </article>
 </main>
 
@@ -41,3 +49,20 @@
         <a href="disclaimer">@T("Disclaimer and third-party licenses")</a>
     </div>
 </footer>
+
+@implements IDisposable
+@inject NavigationManager Navigation
+
+@code {
+    // Set by the page boundary. The boundary logs the exception itself through ILogger; this only lets the user retry.
+    private ErrorBoundary? _errorBoundary;
+
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    // The layout outlives the pages, so a failed page is cleared when the user goes somewhere else.
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args) => _errorBoundary?.Recover();
+
+    private void Recover() => _errorBoundary?.Recover();
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}
