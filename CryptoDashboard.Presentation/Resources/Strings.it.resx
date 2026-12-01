@@ -355,6 +355,15 @@
   <data name="The Economy page shows the US inflation series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
     <value>La pagina Economia mostra la serie dell&apos;inflazione USA dall&apos;unica fonte selezionata qui. Le cifre vengono recuperate in anticipo e incluse nell&apos;app. Il valore predefinito è FRED.</value>
   </data>
+  <data name="Correlation matrix" xml:space="preserve">
+    <value>Matrice di correlazione</value>
+  </data>
+  <data name="Indicator" xml:space="preserve">
+    <value>Indicatore</value>
+  </data>
+  <data name="Correlation between the year-over-year changes of the money supply, the national debt and inflation, over the dates they share. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
+    <value>Correlazione tra le variazioni annue della massa monetaria, del debito pubblico e dell'inflazione, nelle date in comune. 1 significa che si muovono insieme, -1 che si muovono in direzioni opposte, e valori vicini a 0 indicano poca relazione lineare. Il numero tra parentesi conta le date in comune. La correlazione non mostra cause e non è una previsione. Si usa tutta la storia incorporata, non l'intervallo del grafico.</value>
+  </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>Il browser non ha potuto salvare l'impostazione, quindi non è stata salvata.</value>
   </data>

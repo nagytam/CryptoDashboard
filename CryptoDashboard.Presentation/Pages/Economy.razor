@@ -1,4 +1,5 @@
 @page "/economy"
+@using System.Globalization
 @using CryptoDashboard.Application.Economy
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
@@ -202,6 +203,41 @@ else
         </div>
     </div>
 
+    @if (_hasCorrelation)
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="stat-label">@T("Correlation matrix")</div>
+                <p class="chart-hint mt-1">@T("Correlation between the year-over-year changes of the money supply, the national debt and inflation, over the dates they share. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range.")</p>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0" data-testid="@TestIds.EconomyCorrelation">
+                        <thead>
+                            <tr>
+                                <th scope="col"><span class="visually-hidden">@T("Indicator")</span></th>
+                                @foreach (var name in _indicatorNames)
+                                {
+                                    <th scope="col">@name</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var row = 0; row < _indicatorNames.Count; row++)
+                            {
+                                <tr>
+                                    <th scope="row">@_indicatorNames[row]</th>
+                                    @foreach (var cell in _correlationGrid[row])
+                                    {
+                                        <td style="@cell.Style">@cell.Text</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
     <p class="chart-hint mt-2 mb-0">
         @T("Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data.")
         @T("Total public debt is the debt held by the public plus the government's own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation.")
@@ -251,6 +287,12 @@ else
 
     private RangeOption _selectedRange = Ranges[^1];
 
+    private bool _hasCorrelation;
+    private List<string> _indicatorNames = [];
+    private List<List<CorrelationCellView>> _correlationGrid = [];
+
+    private sealed record CorrelationCellView(string Text, string Style);
+
     /// <summary>A new chart is created whenever the range or the lines shown change, so the zoom starts again.</summary>
     private string ChartKey => $"{_selectedRange.Label}-{_showMoney}-{_showDebt}-{_showInflation}-{_showPrice}-{_symbol}";
 
@@ -278,6 +320,8 @@ else
         _debtLatest = _debtSeries?.Latest;
         _inflationLatest = inflation.Count > 0 ? inflation[^1] : null;
         _hasData = _allMoney.Count > 0 || _allDebt.Count > 0 || _allInflation.Count > 0;
+
+        BuildCorrelationMatrix(inflation);
 
         // Only the coins selected in Settings, as on the other pages that list coins.
         var settings = await UserSettings.LoadAsync();
@@ -334,6 +378,46 @@ else
 
     private static List<ChartPoint> Window(List<ChartPoint> series, DateTime start) =>
         series.Where(point => point.Date >= start).ToList();
+
+    /// <summary>
+    /// Fills the matrix of correlations between the year-over-year changes of the money supply, the national debt and
+    /// inflation. Each cell is the correlation over the dates both series share, with that count in brackets.
+    /// </summary>
+    private void BuildCorrelationMatrix(IReadOnlyList<ConsumerPricePoint> inflation)
+    {
+        _indicatorNames = [T("US money supply"), T("US national debt"), T("US inflation (year over year)")];
+
+        var changes = new List<IReadOnlyList<(DateOnly Date, decimal Value)>>
+        {
+            GrowthStatistics.YearOverYearPercent((_moneySeries?.Points ?? []).Select(point => (point.Date, point.Value)).ToList()),
+            GrowthStatistics.YearOverYearPercent((_debtSeries?.Points ?? []).Select(point => (point.Date, point.Value)).ToList()),
+            inflation.Select(point => (point.Date, point.Value)).ToList(),
+        };
+
+        _hasCorrelation = changes.Count(series => series.Count > 0) >= 2;
+        _correlationGrid = Enumerable.Range(0, changes.Count)
+            .Select(row => Enumerable.Range(0, changes.Count)
+                .Select(column => row == column
+                    ? new CorrelationCellView(changes[row].Count > 0 ? "1.00" : "–", "")
+                    : CorrelationCell(CorrelationStatistics.Between(changes[row], changes[column])))
+                .ToList())
+            .ToList();
+    }
+
+    private static CorrelationCellView CorrelationCell(Correlation correlation) =>
+        correlation.Coefficient is { } coefficient
+            ? new CorrelationCellView(
+                $"{coefficient.ToString("0.00", CultureInfo.InvariantCulture)} ({correlation.Observations})",
+                ShadeStyle(coefficient))
+            : new CorrelationCellView("–", "");
+
+    /// <summary>A blue tint for positive and a red tint for negative correlation, stronger the further from zero.</summary>
+    private static string ShadeStyle(decimal coefficient)
+    {
+        var rgb = coefficient >= 0 ? "21, 101, 216" : "192, 57, 43";
+        var alpha = (double)Math.Abs(coefficient) * 0.5;
+        return $"background-color: rgba({rgb}, {alpha.ToString("0.00", CultureInfo.InvariantCulture)});";
+    }
 
     /// <summary>The money supply series is in billions of USD; the formatter expects whole dollars.</summary>
     private static decimal ToUsd(decimal billions) => billions * 1_000_000_000m;

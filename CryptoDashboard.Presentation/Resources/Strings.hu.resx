@@ -355,6 +355,15 @@
   <data name="The Economy page shows the US inflation series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
     <value>A Gazdaság oldal a Beállításokban itt kiválasztott egyetlen forrásból származó USA-infláció idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
   </data>
+  <data name="Correlation matrix" xml:space="preserve">
+    <value>Korrelációs mátrix</value>
+  </data>
+  <data name="Indicator" xml:space="preserve">
+    <value>Mutató</value>
+  </data>
+  <data name="Correlation between the year-over-year changes of the money supply, the national debt and inflation, over the dates they share. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
+    <value>A pénzmennyiség, az államadósság és az infláció éves változásainak korrelációja a közös időpontokon. Az 1 azt jelenti, hogy együtt mozognak, a -1 azt, hogy ellentétesen, a 0 közeli értékek pedig kevés lineáris kapcsolatot jeleznek. A zárójelben a közös időpontok száma látszik. A korreláció nem mutat okot, és nem előrejelzés. A teljes beágyazott történet szerepel, nem a diagram tartománya.</value>
+  </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>A böngésző nem tudta menteni a beállítást, ezért nem lett mentve.</value>
   </data>

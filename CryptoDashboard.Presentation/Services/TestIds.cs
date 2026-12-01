@@ -64,6 +64,7 @@ public static class TestIds
     public const string EconomyOverlays = "economy-overlays";
     public const string EconomyRangeButtons = "economy-range-buttons";
     public const string EconomyChart = "economy-chart";
+    public const string EconomyCorrelation = "economy-correlation";
 
     // Price forecast page
     public const string ForecastHeading = "forecast-heading";
