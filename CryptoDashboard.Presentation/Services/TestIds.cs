@@ -28,6 +28,7 @@ public static class TestIds
     public const string SettingsRealtimeSourceList = "settings-realtime-source-list";
     public const string SettingsMoneySupplySourceList = "settings-money-supply-source-list";
     public const string SettingsNationalDebtSourceList = "settings-national-debt-source-list";
+    public const string SettingsInflationSourceList = "settings-inflation-source-list";
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
     public const string SettingsResetSources = "settings-reset-sources";

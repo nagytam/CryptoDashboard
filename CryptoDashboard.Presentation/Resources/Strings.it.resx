@@ -349,6 +349,12 @@
   <data name="The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
     <value>La pagina Economia mostra la serie del debito pubblico degli USA dall&apos;unica fonte selezionata qui. Le cifre vengono recuperate in anticipo e incluse nell&apos;app. Il valore predefinito è FRED.</value>
   </data>
+  <data name="US inflation data source" xml:space="preserve">
+    <value>Fonte dei dati dell&apos;inflazione USA</value>
+  </data>
+  <data name="The Economy page shows the US inflation series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>La pagina Economia mostra la serie dell&apos;inflazione USA dall&apos;unica fonte selezionata qui. Le cifre vengono recuperate in anticipo e incluse nell&apos;app. Il valore predefinito è FRED.</value>
+  </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>Il browser non ha potuto salvare l'impostazione, quindi non è stata salvata.</value>
   </data>

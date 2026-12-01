@@ -13,23 +13,26 @@ namespace CryptoDashboard.Application.Settings;
 /// <param name="RealtimeSource">The active realtime data source, by name: the exchange that streams live prices.</param>
 /// <param name="MoneySupplySource">The active money supply data source, by name: where the money supply series comes from.</param>
 /// <param name="NationalDebtSource">The active national debt data source, by name: where the national debt series comes from.</param>
+/// <param name="InflationSource">The active inflation data source, by name: where the consumer price index series comes from.</param>
 public sealed record AppSettings(
     IReadOnlyList<string> Coins,
     string DailySource,
     string RealtimeSource,
     string MoneySupplySource,
-    string NationalDebtSource)
+    string NationalDebtSource,
+    string InflationSource)
 {
     /// <summary>
     /// The settings a browser starts with: BTC, ETH and SOL, from Yahoo Finance (daily), Binance (realtime) and
-    /// FRED (money supply and national debt).
+    /// FRED (money supply, national debt and inflation).
     /// </summary>
     public static AppSettings Defaults { get; } = new(
         DisplayedCoins.DefaultSymbols,
         PriceSources.YahooFinance.Name,
         RealtimeSources.Binance.Name,
         MoneySupplySources.Fred.Name,
-        NationalDebtSources.Fred.Name);
+        NationalDebtSources.Fred.Name,
+        InflationSources.Fred.Name);
 
     /// <summary>
     /// Returns a valid copy of the given settings. Coin symbols are trimmed, upper-cased, without duplicates or blanks.
@@ -41,7 +44,8 @@ public sealed record AppSettings(
         string? dailySource,
         string? realtimeSource,
         string? moneySupplySource,
-        string? nationalDebtSource)
+        string? nationalDebtSource,
+        string? inflationSource)
     {
         var cleanCoins = (coins ?? [])
             .Where(symbol => !string.IsNullOrWhiteSpace(symbol))
@@ -54,7 +58,8 @@ public sealed record AppSettings(
             IsKnown(dailySource, DataSourceKind.Daily) ? dailySource! : Defaults.DailySource,
             IsKnown(realtimeSource, DataSourceKind.Realtime) ? realtimeSource! : Defaults.RealtimeSource,
             IsKnown(moneySupplySource, DataSourceKind.MoneySupply) ? moneySupplySource! : Defaults.MoneySupplySource,
-            IsKnown(nationalDebtSource, DataSourceKind.NationalDebt) ? nationalDebtSource! : Defaults.NationalDebtSource);
+            IsKnown(nationalDebtSource, DataSourceKind.NationalDebt) ? nationalDebtSource! : Defaults.NationalDebtSource,
+            IsKnown(inflationSource, DataSourceKind.Inflation) ? inflationSource! : Defaults.InflationSource);
     }
 
     private static bool IsKnown(string? name, DataSourceKind kind) =>
