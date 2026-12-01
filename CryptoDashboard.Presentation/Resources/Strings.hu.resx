@@ -112,9 +112,6 @@
   <data name="Daily prices in USD from" xml:space="preserve">
     <value>Napi árfolyamok USD-ben, forrás:</value>
   </data>
-  <data name="Latest data:" xml:space="preserve">
-    <value>Legutóbbi adatok:</value>
-  </data>
   <data name="No price history has been embedded in this build." xml:space="preserve">
     <value>Ebben a buildben nincs beágyazott árelőzmény.</value>
   </data>
@@ -288,9 +285,6 @@
   </data>
   <data name="Circulating supply figures are approximate values kept in the application and are not live data. Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation." xml:space="preserve">
     <value>A forgalomban lévő mennyiség adatai az alkalmazásban tárolt közelítő értékek, nem élő adatok. Csak a beállításokban kiválasztott kriptovalutákat soroljuk fel; a forgalomban lévő mennyiség adata nélküli kiválasztott kriptovaluta nem szerepel. A piaci kapitalizáció csak méretmérő, nem értékbecslés és nem ajánlás.</value>
-  </data>
-  <data name="Data updated {0}" xml:space="preserve">
-    <value>Adatok frissítve: {0}</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Beállítások</value>
@@ -678,12 +672,6 @@
   </data>
   <data name="Every daily candle of one coin, newest or oldest first. The export downloads the full history of the selected coin, as CSV or as an Excel workbook, newest candle first." xml:space="preserve">
     <value>Egy kriptovaluta minden napi gyertyája, a legújabb vagy a legrégebbi elöl. Az exportálás a kiválasztott kriptovaluta teljes előzményét tölti le CSV-ben vagy Excel-munkafüzetben, a legújabb gyertyával elöl.</value>
-  </data>
-  <data name="Last updated" xml:space="preserve">
-    <value>Utoljára frissítve</value>
-  </data>
-  <data name="When the prices were last downloaded" xml:space="preserve">
-    <value>Mikor töltötték le legutóbb az árakat</value>
   </data>
   <data name="Most recent trading day of {0}" xml:space="preserve">
     <value>{0} legutóbbi kereskedési napja</value>
@@ -1401,5 +1389,83 @@
   </data>
   <data name="You have not made a choice yet." xml:space="preserve">
     <value>Még nem hozott döntést.</value>
+  </data>
+  <data name="All countries" xml:space="preserve">
+    <value>Minden ország</value>
+  </data>
+  <data name="Compliance" xml:space="preserve">
+    <value>Megfelelőség</value>
+  </data>
+  <data name="Countries" xml:space="preserve">
+    <value>Országok</value>
+  </data>
+  <data name="Countries shown in grey have no entry in the survey. Small countries without an outline on the map are listed below." xml:space="preserve">
+    <value>A szürkével jelölt országok nem szerepelnek a felmérésben. A térképen körvonal nélküli kis országok az alábbi listában szerepelnek.</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Ország</value>
+  </data>
+  <data name="Crypto regulation" xml:space="preserve">
+    <value>Kriptoszabályozás</value>
+  </data>
+  <data name="Crypto regulation data source" xml:space="preserve">
+    <value>A kriptoszabályozás adatforrása</value>
+  </data>
+  <data name="How each country treats crypto assets, on a world map. Hover over a country to see its summary, or click a status to show only the countries with that status. The survey is chosen in Settings." xml:space="preserve">
+    <value>Hogy kezeli minden ország a kriptoeszközöket, világtérképen. Vigye az egeret egy ország fölé az összefoglalójához, vagy kattintson egy állapotra, hogy csak az ahhoz tartozó országokat lássa. A felmérést a Beállításokban lehet kiválasztani.</value>
+  </data>
+  <data name="No crypto regulation survey is embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincs beágyazva kriptoszabályozási felmérés.</value>
+  </data>
+  <data name="No data" xml:space="preserve">
+    <value>Nincs adat</value>
+  </data>
+  <data name="Prohibited" xml:space="preserve">
+    <value>Tiltott</value>
+  </data>
+  <data name="Regulated" xml:space="preserve">
+    <value>Szabályozott</value>
+  </data>
+  <data name="Regulation" xml:space="preserve">
+    <value>Szabályozás</value>
+  </data>
+  <data name="Restricted" xml:space="preserve">
+    <value>Korlátozott</value>
+  </data>
+  <data name="Show countries with this status" xml:space="preserve">
+    <value>Ezzel az állapottal rendelkező országok megjelenítése</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Összefoglaló</value>
+  </data>
+  <data name="The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey." xml:space="preserve">
+    <value>A Szabályozás oldal minden ország kriptoszabályait mutatja az itt kiválasztott forrásból. Az összefoglalók előre készülnek és be vannak építve az alkalmazásba. Alapértelmezett a kriptoszabályozási felmérés.</value>
+  </data>
+  <data name="The summaries are a snapshot compiled from public sources, not legal advice. Laws change quickly, so check the official sources before relying on them." xml:space="preserve">
+    <value>Az összefoglalók nyilvános forrásokból készült pillanatfelvételek, nem jogi tanácsok. A jogszabályok gyorsan változnak, ezért használat előtt ellenőrizze a hivatalos forrásokat.</value>
+  </data>
+  <data name="Unregulated" xml:space="preserve">
+    <value>Nem szabályozott</value>
+  </data>
+  <data name="World map of crypto regulation by country" xml:space="preserve">
+    <value>Kriptoszabályozás világtérképe országonként</value>
+  </data>
+  <data name="The country summaries are written in English." xml:space="preserve">
+    <value>Az országösszefoglalók angol nyelvűek.</value>
+  </data>
+  <data name="Prices last changed:" xml:space="preserve">
+    <value>Az árak utoljára változtak:</value>
+  </data>
+  <data name="Prices last changed {0}" xml:space="preserve">
+    <value>Az árak utoljára ekkor változtak: {0}</value>
+  </data>
+  <data name="Last price change" xml:space="preserve">
+    <value>Utolsó árváltozás</value>
+  </data>
+  <data name="The last time a daily price changed. The updater checks every hour, and this time moves only when a price changes." xml:space="preserve">
+    <value>A napi árak utolsó változásának ideje. A frissítő óránként ellenőriz, és ez az időpont csak akkor változik, ha változik valamelyik ár.</value>
   </data>
 </root>

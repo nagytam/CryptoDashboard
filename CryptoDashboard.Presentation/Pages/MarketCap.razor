@@ -222,7 +222,7 @@ else
             .Max();
         _latestCandle = newest == default ? T("n/a") : PriceFormatting.Date(newest);
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
-            ? F("Data updated {0}", updated.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " UTC")
+            ? F("Prices last changed {0}", updated.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " UTC")
             : "";
     }
 

@@ -112,9 +112,6 @@
   <data name="Daily prices in USD from" xml:space="preserve">
     <value>Precios diarios en USD de</value>
   </data>
-  <data name="Latest data:" xml:space="preserve">
-    <value>Últimos datos:</value>
-  </data>
   <data name="No price history has been embedded in this build." xml:space="preserve">
     <value>Esta versión no incluye historial de precios.</value>
   </data>
@@ -288,9 +285,6 @@
   </data>
   <data name="Circulating supply figures are approximate values kept in the application and are not live data. Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation." xml:space="preserve">
     <value>Las cifras de suministro circulante son valores aproximados guardados en la aplicación y no son datos en vivo. Solo se enumeran las criptomonedas seleccionadas en Ajustes, y una criptomoneda seleccionada sin cifra de suministro no se muestra. La capitalización de mercado es solo una medida de tamaño, no una valoración ni una recomendación.</value>
-  </data>
-  <data name="Data updated {0}" xml:space="preserve">
-    <value>Datos actualizados {0}</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Ajustes</value>
@@ -678,12 +672,6 @@
   </data>
   <data name="Every daily candle of one coin, newest or oldest first. The export downloads the full history of the selected coin, as CSV or as an Excel workbook, newest candle first." xml:space="preserve">
     <value>Cada vela diaria de una criptomoneda, de la más reciente a la más antigua o al revés. La exportación descarga el historial completo de la criptomoneda seleccionada, en CSV o en libro de Excel, con la vela más reciente primero.</value>
-  </data>
-  <data name="Last updated" xml:space="preserve">
-    <value>Última actualización</value>
-  </data>
-  <data name="When the prices were last downloaded" xml:space="preserve">
-    <value>Cuándo se descargaron los precios por última vez</value>
   </data>
   <data name="Most recent trading day of {0}" xml:space="preserve">
     <value>Último día de negociación de {0}</value>
@@ -1401,5 +1389,83 @@
   </data>
   <data name="You have not made a choice yet." xml:space="preserve">
     <value>Todavía no ha elegido.</value>
+  </data>
+  <data name="All countries" xml:space="preserve">
+    <value>Todos los países</value>
+  </data>
+  <data name="Compliance" xml:space="preserve">
+    <value>Cumplimiento</value>
+  </data>
+  <data name="Countries" xml:space="preserve">
+    <value>Países</value>
+  </data>
+  <data name="Countries shown in grey have no entry in the survey. Small countries without an outline on the map are listed below." xml:space="preserve">
+    <value>Los países en gris no tienen entrada en el estudio. Los países pequeños sin contorno en el mapa aparecen en la lista de abajo.</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>País</value>
+  </data>
+  <data name="Crypto regulation" xml:space="preserve">
+    <value>Regulación de criptomonedas</value>
+  </data>
+  <data name="Crypto regulation data source" xml:space="preserve">
+    <value>Fuente de datos de regulación de criptomonedas</value>
+  </data>
+  <data name="How each country treats crypto assets, on a world map. Hover over a country to see its summary, or click a status to show only the countries with that status. The survey is chosen in Settings." xml:space="preserve">
+    <value>Cómo trata cada país los activos cripto, en un mapa mundial. Pase el cursor sobre un país para ver su resumen, o haga clic en un estado para mostrar solo los países con ese estado. El estudio se elige en Ajustes.</value>
+  </data>
+  <data name="No crypto regulation survey is embedded in this build." xml:space="preserve">
+    <value>Esta versión no incluye ningún estudio sobre la regulación de criptomonedas.</value>
+  </data>
+  <data name="No data" xml:space="preserve">
+    <value>Sin datos</value>
+  </data>
+  <data name="Prohibited" xml:space="preserve">
+    <value>Prohibido</value>
+  </data>
+  <data name="Regulated" xml:space="preserve">
+    <value>Regulado</value>
+  </data>
+  <data name="Regulation" xml:space="preserve">
+    <value>Regulación</value>
+  </data>
+  <data name="Restricted" xml:space="preserve">
+    <value>Restringido</value>
+  </data>
+  <data name="Show countries with this status" xml:space="preserve">
+    <value>Mostrar países con este estado</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey." xml:space="preserve">
+    <value>La página Regulación muestra las normas sobre criptomonedas de cada país desde la única fuente elegida aquí. Sus resúmenes se preparan con antelación e integran en la aplicación. El valor predeterminado es el estudio sobre la regulación de criptomonedas.</value>
+  </data>
+  <data name="The summaries are a snapshot compiled from public sources, not legal advice. Laws change quickly, so check the official sources before relying on them." xml:space="preserve">
+    <value>Los resúmenes son una instantánea elaborada a partir de fuentes públicas, no asesoramiento jurídico. Las leyes cambian rápidamente, así que consulte las fuentes oficiales antes de confiar en ellas.</value>
+  </data>
+  <data name="Unregulated" xml:space="preserve">
+    <value>No regulado</value>
+  </data>
+  <data name="World map of crypto regulation by country" xml:space="preserve">
+    <value>Mapa mundial de la regulación de criptomonedas por país</value>
+  </data>
+  <data name="The country summaries are written in English." xml:space="preserve">
+    <value>Los resúmenes de los países están escritos en inglés.</value>
+  </data>
+  <data name="Prices last changed:" xml:space="preserve">
+    <value>Precios cambiados por última vez:</value>
+  </data>
+  <data name="Prices last changed {0}" xml:space="preserve">
+    <value>Precios cambiados por última vez {0}</value>
+  </data>
+  <data name="Last price change" xml:space="preserve">
+    <value>Último cambio de precio</value>
+  </data>
+  <data name="The last time a daily price changed. The updater checks every hour, and this time moves only when a price changes." xml:space="preserve">
+    <value>La última vez que cambió un precio diario. El actualizador comprueba cada hora, y esta hora solo cambia cuando cambia un precio.</value>
   </data>
 </root>

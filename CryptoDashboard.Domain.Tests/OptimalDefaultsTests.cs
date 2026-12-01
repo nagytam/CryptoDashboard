@@ -13,7 +13,7 @@ public class OptimalDefaultsTests
 
         Assert.IsNotNull(defaults);
         Assert.AreEqual(new SmaParameters(2, 35), defaults.SmaCrossover);
-        Assert.AreEqual(new RsiParameters(29, 30m, 85m), defaults.RsiMeanReversion);
+        Assert.AreEqual(new RsiParameters(23, 25m, 90m), defaults.RsiMeanReversion);
     }
 
     [TestMethod]
