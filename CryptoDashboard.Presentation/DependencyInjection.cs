@@ -13,6 +13,7 @@ public static class DependencyInjection
         services.AddScoped<SettingsStore>();
         services.AddScoped<LanguageStore>();
         services.AddScoped<AnalyticsConsent>();
+        services.AddScoped<PersonalData>();
         return services;
     }
 }

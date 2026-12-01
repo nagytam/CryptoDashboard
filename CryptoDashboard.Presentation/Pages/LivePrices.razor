@@ -10,6 +10,7 @@
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
 @inject LivePriceService PriceFeed
+@inject RealtimeSubscriptions Subscriptions
 @inject SettingsStore UserSettings
 
 <PageTitle>@T("Live prices") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
@@ -346,11 +347,11 @@ else
         _subscribedAtUtc = DateTime.UtcNow;
         if (_symbol.Length == 0 || _sources.Count == 0)
         {
-            PriceFeed.Stop();
+            Subscriptions.Clear(RealtimeOwners.LivePage);
         }
         else
         {
-            PriceFeed.Subscribe([_symbol], _sources.Select(source => source.Name));
+            Subscriptions.Set(RealtimeOwners.LivePage, [_symbol], _sources.Select(source => source.Name));
         }
 
         var coin = _coins.FirstOrDefault(coin => coin.Symbol == _symbol);
@@ -583,8 +584,8 @@ else
     public async ValueTask DisposeAsync()
     {
         PriceFeed.Changed -= OnLiveChanged;
-        // The streams are only for this page, so they close when the visitor leaves it.
-        PriceFeed.Stop();
+        // This page's stream closes when the visitor leaves it. Streams that other parts of the app need keep running.
+        Subscriptions.Clear(RealtimeOwners.LivePage);
         _clock?.Dispose();
         _clock = null;
         await ValueTask.CompletedTask;
