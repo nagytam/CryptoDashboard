@@ -121,16 +121,25 @@ export async function diagnostics() {
         info.availabilityError = String(error?.message || error);
     }
 
-    try {
-        const params = await LanguageModel.params();
-        info.params = params
-            ? { defaultTopK: params.defaultTopK, maxTopK: params.maxTopK, defaultTemperature: params.defaultTemperature, maxTemperature: params.maxTemperature }
-            : null;
-    } catch (error) {
-        info.paramsError = String(error?.message || error);
+    // The sampling defaults are informational only. Chrome builds differ: some expose params() as a
+    // function, some expose it as a plain object, and some not at all. Only a real failure is reported.
+    if (typeof LanguageModel.params === "function") {
+        try {
+            info.params = toParams(await LanguageModel.params());
+        } catch (error) {
+            info.paramsError = String(error?.message || error);
+        }
+    } else if (LanguageModel.params && typeof LanguageModel.params === "object") {
+        info.params = toParams(LanguageModel.params);
     }
 
     return info;
+}
+
+function toParams(params) {
+    return params
+        ? { defaultTopK: params.defaultTopK, maxTopK: params.maxTopK, defaultTemperature: params.defaultTemperature, maxTemperature: params.maxTemperature }
+        : null;
 }
 
 /** Runs a one-word prompt and reports the reply and how long it took. Used to prove the model loads and answers. */
