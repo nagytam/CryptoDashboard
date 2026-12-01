@@ -1,0 +1,299 @@
+@page "/portfolio"
+@using System.Globalization
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Domain.Portfolio
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+@inject IPriceHistory PriceHistory
+@inject IExchangeRateHistory ExchangeRates
+@inject SettingsStore UserSettings
+@inject PortfolioStore Holdings
+@inject CurrencyStore CurrencyPreference
+
+<PageTitle>@T("Portfolio") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Holdings")</span>
+    <h1 data-testid="@TestIds.PortfolioHeading"><Icon Name="wallet" Class="page-icon" Size="28" />@T("Portfolio")</h1>
+    <p class="page-lead">
+        @T("Enter the coins you hold. The value is the daily close of each coin on the day you pick, in US dollars, converted to the currency you choose at that day's exchange rate. The holdings are stored only in this browser. Nothing is sent to the server, and this is not financial advice.")
+    </p>
+</header>
+
+@if (_coins.Count == 0)
+{
+    <div class="alert alert-warning">@T("No daily prices are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label" for="portfolio-currency">@T("Show values in")</label>
+                    <select id="portfolio-currency" class="form-select" value="@_display" @onchange="OnDisplayChanged">
+                        @foreach (var currency in _currencies)
+                        {
+                            <option value="@currency">@currency</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="portfolio-day">@T("Valuation day")</label>
+                    <input id="portfolio-day" type="date" class="form-control" data-testid="@TestIds.PortfolioDay"
+                           min="@_earliestText" max="@_latestText" value="@_dateText" disabled="@_latest" @onchange="OnDateChanged" />
+                </div>
+                <div class="col-md-auto">
+                    <button type="button" class="btn @(_latest ? "btn-primary" : "btn-outline-primary")" aria-pressed="@_latest"
+                            data-testid="@TestIds.PortfolioLatest" @onclick="() => SetLatest(true)">@T("Latest prices")</button>
+                    <button type="button" class="btn @(_latest ? "btn-outline-primary" : "btn-primary")" aria-pressed="@(!_latest)"
+                            data-testid="@TestIds.PortfolioHistorical" @onclick="() => SetLatest(false)">@T("Historical day")</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label" for="portfolio-coin">@T("Coin")</label>
+                    <select id="portfolio-coin" class="form-select" @bind="_newSymbol">
+                        @foreach (var coin in _coins)
+                        {
+                            <option value="@coin.CoinSymbol">@coin.CoinSymbol · @coin.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="portfolio-quantity">@T("Quantity")</label>
+                    <input id="portfolio-quantity" type="number" min="0" step="any" class="form-control" @bind="_newQuantity" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="portfolio-cost">@T("Cost in US dollars (optional)")</label>
+                    <input id="portfolio-cost" type="number" min="0" step="any" class="form-control" @bind="_newCost" />
+                </div>
+                <div class="col-md-auto">
+                    <button type="button" class="btn btn-primary" data-testid="@TestIds.PortfolioAdd" @onclick="AddHolding"
+                            disabled="@(!CanAdd)">@T("Add holding")</button>
+                </div>
+            </div>
+            @if (_formError is not null)
+            {
+                <div class="alert alert-warning mt-3 mb-0">@_formError</div>
+            }
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-4">
+            <div class="card stat">
+                <div class="stat-label">@T("Value")</div>
+                <div class="stat-value" data-testid="@TestIds.PortfolioTotal">@(_totalDisplay is { } totalValue ? $"{Format(totalValue)} {_display}" : "–")</div>
+                <div class="stat-sub">@F("On {0}", PriceFormatting.Date(_day))</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-4">
+            <div class="card stat">
+                <div class="stat-label">@T("Cost")</div>
+                <div class="stat-value">@(_costDisplay is { } totalCost ? $"{Format(totalCost)} {_display}" : "–")</div>
+                <div class="stat-sub">@T("Only holdings with a cost")</div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card stat">
+                <div class="stat-label">@T("Gain or loss")</div>
+                <div class="stat-value" data-testid="@TestIds.PortfolioGain">@(_gainDisplay is { } totalGain ? $"{Format(totalGain, signed: true)} {_display}" : "–")</div>
+                <div class="stat-sub">@T("Value minus cost")</div>
+            </div>
+        </div>
+    </div>
+
+    @if (_valuation.UnpricedSymbols.Count > 0)
+    {
+        <div class="alert alert-warning">
+            @F("No price on or before this day for: {0}. They are not in the value.", string.Join(", ", _valuation.UnpricedSymbols))
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            @if (_rows.Count == 0)
+            {
+                <p class="text-muted mb-0">@T("No holdings yet. Add a coin above.")</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0" data-testid="@TestIds.PortfolioHoldings">
+                        <thead>
+                            <tr>
+                                <th>@T("Coin")</th>
+                                <th class="text-end">@T("Quantity")</th>
+                                <th class="text-end">@T("Price (USD)")</th>
+                                <th class="text-end">@F("Value ({0})", _display)</th>
+                                <th class="text-end">@T("Gain or loss")</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in _rows)
+                            {
+                                <tr>
+                                    <td>@row.Holding.Symbol</td>
+                                    <td class="text-end">@PriceFormatting.Quantity(row.Holding.Quantity)</td>
+                                    <td class="text-end">@(row.Line is { } line ? $"${PriceFormatting.Price(line.PriceUsd)}" : "–")</td>
+                                    <td class="text-end">@(row.DisplayValue is { } value ? Format(value) : "–")</td>
+                                    <td class="text-end">@(row.DisplayGain is { } gain ? Format(gain, signed: true) : "–")</td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => RemoveHolding(row.Index)">@T("Remove")</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private sealed record Row(int Index, Holding Holding, HoldingValue? Line, decimal? DisplayValue, decimal? DisplayGain);
+
+    private IReadOnlyList<CoinHistory> _coins = [];
+    private IReadOnlyList<ExchangeRateHistory> _series = [];
+    private IReadOnlyList<string> _currencies = [];
+    private IReadOnlyList<Holding> _holdings = [];
+    private IReadOnlyList<Row> _rows = [];
+    private PortfolioValue _valuation = new(DateOnly.MinValue, [], []);
+    private DateOnly _latestDay;
+    private DateOnly _earliestDay;
+    private DateOnly _day;
+    private DateOnly _date;
+    private string _latestText = "";
+    private string _earliestText = "";
+    private string _dateText = "";
+    private bool _latest = true;
+    private string _display = CurrencyConversion.HubCurrency;
+    private string _newSymbol = "";
+    private decimal? _newQuantity;
+    private decimal? _newCost;
+    private string? _formError;
+    private decimal? _totalDisplay;
+    private decimal? _costDisplay;
+    private decimal? _gainDisplay;
+
+    private bool CanAdd => _coins.Count > 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        _coins = PriceHistory.CoinsFrom(settings.DailySource);
+        _series = ExchangeRates.Series;
+        _currencies = CurrencyConversion.Currencies(_series);
+        _newSymbol = _coins.FirstOrDefault()?.CoinSymbol ?? "";
+
+        var candles = _coins.SelectMany(c => c.Candles).ToList();
+        _latestDay = candles.Count == 0 ? DateOnly.FromDateTime(DateTime.UtcNow) : candles.Max(c => c.Date);
+        _earliestDay = candles.Count == 0 ? _latestDay : candles.Min(c => c.Date);
+        _latestText = PriceFormatting.Date(_latestDay);
+        _earliestText = PriceFormatting.Date(_earliestDay);
+        _date = _latestDay;
+        _dateText = _latestText;
+
+        var stored = await CurrencyPreference.LoadAsync();
+        if (stored is not null && _currencies.Contains(stored))
+        {
+            _display = stored;
+        }
+
+        _holdings = await Holdings.LoadAsync();
+        Recalculate();
+    }
+
+    private void SetLatest(bool latest)
+    {
+        _latest = latest;
+        Recalculate();
+    }
+
+    private void OnDateChanged(ChangeEventArgs e)
+    {
+        if (DateOnly.TryParseExact(e.Value?.ToString(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
+        {
+            _date = date;
+            _dateText = PriceFormatting.Date(date);
+        }
+        Recalculate();
+    }
+
+    private async Task OnDisplayChanged(ChangeEventArgs e)
+    {
+        _display = e.Value?.ToString() ?? _display;
+        await CurrencyPreference.SaveAsync(_display);
+        Recalculate();
+    }
+
+    private async Task AddHolding()
+    {
+        _formError = null;
+        if (_newQuantity is not > 0)
+        {
+            _formError = T("Enter a quantity above zero.");
+            return;
+        }
+        if (_newCost is < 0)
+        {
+            _formError = T("The cost cannot be negative.");
+            return;
+        }
+        if (string.IsNullOrEmpty(_newSymbol))
+        {
+            _formError = T("Choose a coin.");
+            return;
+        }
+
+        _holdings = _holdings.Append(new Holding(_newSymbol, _newQuantity.Value, _newCost)).ToList();
+        _newQuantity = null;
+        _newCost = null;
+        await Holdings.SaveAsync(_holdings);
+        Recalculate();
+    }
+
+    private async Task RemoveHolding(int index)
+    {
+        _holdings = _holdings.Where((_, i) => i != index).ToList();
+        await Holdings.SaveAsync(_holdings);
+        Recalculate();
+    }
+
+    // Each holding is valued on the chosen day from its coin's daily close, in US dollars. Those amounts are then
+    // converted to the display currency at that day's exchange rate. A day with no rate leaves the amount empty.
+    private void Recalculate()
+    {
+        _day = _latest ? _latestDay : _date;
+        _valuation = PortfolioValuation.ValueOn(_holdings, _coins, _day);
+
+        _rows = _holdings.Select((holding, index) =>
+        {
+            var line = PortfolioValuation.ValueOn([holding], _coins, _day).Lines.FirstOrDefault();
+            var value = line is null ? null : ToDisplay(line.ValueUsd);
+            var gain = line?.CostUsd is { } cost ? ToDisplay(line.ValueUsd - cost) : null;
+            return new Row(index, holding, line, value, gain);
+        }).ToList();
+
+        _totalDisplay = _holdings.Count == 0 ? null : ToDisplay(_valuation.TotalUsd);
+        _costDisplay = _valuation.CostUsd is { } cost2 ? ToDisplay(cost2) : null;
+        _gainDisplay = _valuation.GainUsd is { } gain2 ? ToDisplay(gain2) : null;
+    }
+
+    private decimal? ToDisplay(decimal usd) =>
+        CurrencyConversion.ConvertAmount(_series, usd, CurrencyConversion.HubCurrency, _display, _day);
+
+    private static string Format(decimal value, bool signed = false) =>
+        (signed && value > 0 ? "+" : "") + value.ToString("#,##0.00", CultureInfo.InvariantCulture);
+}

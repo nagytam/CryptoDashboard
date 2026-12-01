@@ -33,6 +33,7 @@ public static class DependencyInjection
         services.AddSingleton<IMoneySupplyHistory, EmbeddedMoneySupply>();
         services.AddSingleton<INationalDebtHistory, EmbeddedNationalDebt>();
         services.AddSingleton<IConsumerPriceHistory, EmbeddedConsumerPrices>();
+        services.AddSingleton<IExchangeRateHistory, EmbeddedExchangeRates>();
         services.AddSingleton<ICryptoRegulationSurvey, EmbeddedCryptoRegulationSurvey>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
         services.AddSingleton<IPriceForecaster, MlNetPriceForecaster>();

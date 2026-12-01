@@ -93,4 +93,26 @@ public static class TestIds
     // Price history
     public const string PriceHistoryUpdated = "price-history-updated";
     public const string PriceHistoryTable = "price-history-table";
+
+    // Currency converter page
+    public const string CurrencyHeading = "currency-heading";
+    public const string CurrencyLatestMode = "currency-latest-mode";
+    public const string CurrencyHistoricalMode = "currency-historical-mode";
+    public const string CurrencyAmount = "currency-amount";
+    public const string CurrencyFrom = "currency-from";
+    public const string CurrencyTo = "currency-to";
+    public const string CurrencySwap = "currency-swap";
+    public const string CurrencyDate = "currency-date";
+    public const string CurrencyResult = "currency-result";
+    public const string CurrencyRatesTable = "currency-rates-table";
+
+    // Portfolio page
+    public const string PortfolioHeading = "portfolio-heading";
+    public const string PortfolioTotal = "portfolio-total";
+    public const string PortfolioGain = "portfolio-gain";
+    public const string PortfolioHoldings = "portfolio-holdings";
+    public const string PortfolioDay = "portfolio-day";
+    public const string PortfolioLatest = "portfolio-latest";
+    public const string PortfolioHistorical = "portfolio-historical";
+    public const string PortfolioAdd = "portfolio-add";
 }

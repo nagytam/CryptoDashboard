@@ -12,6 +12,8 @@ public static class DependencyInjection
         services.AddSyncfusionBlazor();
         services.AddScoped<SettingsStore>();
         services.AddScoped<LanguageStore>();
+        services.AddScoped<CurrencyStore>();
+        services.AddScoped<PortfolioStore>();
         services.AddScoped<AnalyticsConsent>();
         return services;
     }
