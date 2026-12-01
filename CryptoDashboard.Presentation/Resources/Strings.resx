@@ -361,8 +361,8 @@
   <data name="Indicator" xml:space="preserve">
     <value>Indicator</value>
   </data>
-  <data name="Correlation between the year-over-year changes of the money supply, the national debt and inflation, over the dates they share. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
-    <value>Correlation between the year-over-year changes of the money supply, the national debt and inflation, over the dates they share. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range.</value>
+  <data name="Correlation between the year-over-year changes of the money supply, the national debt, inflation and the selected coin's price, over the dates they share. Coin prices are the last close of each month. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
+    <value>Correlation between the year-over-year changes of the money supply, the national debt, inflation and the selected coin's price, over the dates they share. Coin prices are the last close of each month. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range.</value>
   </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>The browser would not store the setting, so it was not saved.</value>
