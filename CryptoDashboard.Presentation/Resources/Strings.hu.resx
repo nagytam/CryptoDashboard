@@ -334,20 +334,11 @@
   <data name="US money supply data source" xml:space="preserve">
     <value>USA pénzmennyiség adatforrása</value>
   </data>
-  <data name="The Economy page shows the US money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>A Gazdaság oldal a Beállításokban itt kiválasztott egyetlen forrásból származó USA pénzmennyiség-idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
-  </data>
   <data name="US national debt data source" xml:space="preserve">
     <value>USA államadósság adatforrása</value>
   </data>
-  <data name="The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>A Gazdaság oldal a Beállításokban itt kiválasztott egyetlen forrásból származó USA államadósság-idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
-  </data>
   <data name="US inflation data source" xml:space="preserve">
     <value>USA infláció adatforrása</value>
-  </data>
-  <data name="The Economy page shows the US inflation series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>A Gazdaság oldal a Beállításokban itt kiválasztott egyetlen forrásból származó USA-infláció idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
   </data>
   <data name="Correlation matrix" xml:space="preserve">
     <value>Korrelációs mátrix</value>
@@ -1315,9 +1306,6 @@
   <data name="Forecast the daily close of a coin with a linear regression (ML.NET SDCA) on its past daily log returns. The model learns only from the daily closes of the coin you pick. The shaded band is the 95% confidence range." xml:space="preserve">
     <value>Egy coin napi záróárát becsli lineáris regresszióval (ML.NET SDCA) a múltbeli napi logaritmikus hozamaira. A modell csak a kiválasztott coin napi záróárairól tanul. Az árnyékolt sáv a 95%-os konfidenciatartomány.</value>
   </data>
-  <data name="Only the text is translated. Numbers, dates and prices use the same notation in every language, such as 1,234.56 and 2026-11-29, and all amounts are in USD." xml:space="preserve">
-    <value>Csak a szöveg van lefordítva. A számok, dátumok és árak minden nyelven ugyanazt a jelölést használják, például 1,234.56 és 2026-11-29, és minden összeg USD-ben van.</value>
-  </data>
   <data name="Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin." xml:space="preserve">
     <value>A diagram összefoglalója: a teljes piaci kapitalizáció ${0} {1} szerint, a {3}-tól mutatott {2} napon át. A fenti táblázat minden coint felsorol.</value>
   </data>
@@ -1476,5 +1464,113 @@
   </data>
   <data name="The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}." xml:space="preserve">
     <value>Az optimális értékeket a Yahoo Finance adatsorra illesztettük, ezért a(z) {0} forrásnál nem töltjük ki őket.</value>
+  </data>
+  <data name="MIT License" xml:space="preserve">
+    <value>MIT-licenc</value>
+  </data>
+  <data name="Reloads the page" xml:space="preserve">
+    <value>Újratölti az oldalt</value>
+  </data>
+  <data name="Ask the assistant" xml:space="preserve">
+    <value>Kérdezés az asszisztenstől</value>
+  </data>
+  <data name="(opens in a new tab)" xml:space="preserve">
+    <value>(új lapon nyílik meg)</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="Copy buy trigger for {0}" xml:space="preserve">
+    <value>{0} vételi küszöbének másolása</value>
+  </data>
+  <data name="Copy sell trigger for {0}" xml:space="preserve">
+    <value>{0} eladási küszöbének másolása</value>
+  </data>
+  <data name="Copied: {0}" xml:space="preserve">
+    <value>Másolva: {0}</value>
+  </data>
+  <data name="The browser would not copy the value." xml:space="preserve">
+    <value>A böngésző nem tudta átmásolni az értéket.</value>
+  </data>
+  <data name="Only the text and the numbers follow the chosen language, such as 1,234.56 in English and 1.234,56 in German. Dates are always written as 2026-11-29, and all amounts are in USD." xml:space="preserve">
+    <value>Csak a szöveg és a számok követik a választott nyelvet, például 1 234,56 magyarul és 1,234.56 angolul. A dátumok mindig 2026-11-29 alakban szerepelnek, és minden összeg USD.</value>
+  </data>
+  <data name="The Economy page shows the US money supply series from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Gazdaság oldal az alábbi forrásból mutatja az amerikai pénzmennyiség idősorát. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba.</value>
+  </data>
+  <data name="The Economy page shows the US national debt series from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Gazdaság oldal az alábbi forrásból mutatja az amerikai államadósság idősorát. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba.</value>
+  </data>
+  <data name="The Economy page shows the US inflation series from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Gazdaság oldal az alábbi forrásból mutatja az amerikai infláció idősorát. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba.</value>
+  </data>
+  <data name="Optimiser results, best first" xml:space="preserve">
+    <value>Optimalizálási eredmények, a legjobb elöl</value>
+  </data>
+  <data name="Time in market" xml:space="preserve">
+    <value>Piaci jelenlét ideje</value>
+  </data>
+  <data name="Share of the days the portfolio holds the coin" xml:space="preserve">
+    <value>Azon napok aránya, amikor a portfólió tartja a coint</value>
+  </data>
+  <data name="Annualised return" xml:space="preserve">
+    <value>Éves hozam</value>
+  </data>
+  <data name="Compounded per year, for periods of 30 days or more" xml:space="preserve">
+    <value>Évente kamatoztatva, legalább 30 napos időszakra</value>
+  </data>
+  <data name="Winning trades" xml:space="preserve">
+    <value>Nyereséges kereskedések</value>
+  </data>
+  <data name="{0} of {1}" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Closed round trips that made money after fees" xml:space="preserve">
+    <value>Lezárt körök, amelyek a díjak után nyereséget hoztak</value>
+  </data>
+  <data name="The chart has no days to show." xml:space="preserve">
+    <value>A diagramon nincs megjeleníthető nap.</value>
+  </data>
+  <data name="Chart summary: {0} days from {1} to {2}. The portfolio value went from ${3} to ${4}, a change of {5}. The simulated trades table below lists every trade." xml:space="preserve">
+    <value>Diagram összefoglaló: {0} nap, {1} és {2} között. A portfólió értéke ${3}-ról ${4}-ra változott, ez {5}. Az alatta lévő szimulált kereskedések táblázata minden kereskedést felsorol.</value>
+  </data>
+  <data name="Chart summary, latest value of each line in the range: {0}." xml:space="preserve">
+    <value>Diagram összefoglaló, az egyes vonalak utolsó értéke a tartományban: {0}.</value>
+  </data>
+  <data name="{0}: {1} on {2}" xml:space="preserve">
+    <value>{0}: {1}, {2}</value>
+  </data>
+  <data name="{0} trillion USD" xml:space="preserve">
+    <value>{0} billió USD</value>
+  </data>
+  <data name="Past accuracy" xml:space="preserve">
+    <value>Korábbi pontosság</value>
+  </data>
+  <data name="Each of the last {0} days was forecast {1} days ahead, using only the days before it. The model was trained once, on the days before the first of them, so no forecast saw a later day." xml:space="preserve">
+    <value>Az utolsó {0} nap mindegyikét {1} nappal előre becsültük, csak a megelőző napok alapján. A modellt egyszer tanítottuk be, az első ilyen nap előtti napokon, így egyetlen becslés sem látott későbbi napot.</value>
+  </data>
+  <data name="Average error, model" xml:space="preserve">
+    <value>Átlagos hiba, modell</value>
+  </data>
+  <data name="Mean absolute error, as a share of the actual close" xml:space="preserve">
+    <value>Átlagos abszolút hiba, a tényleges záróár arányában</value>
+  </data>
+  <data name="Average error, no change" xml:space="preserve">
+    <value>Átlagos hiba, változatlan ár</value>
+  </data>
+  <data name="The baseline keeps the latest close for every day" xml:space="preserve">
+    <value>Az alap minden napra az utolsó záróárat tartja</value>
+  </data>
+  <data name="Inside the 95% band" xml:space="preserve">
+    <value>A 95%-os sávon belül</value>
+  </data>
+  <data name="A calibrated 95% band would give about 95%" xml:space="preserve">
+    <value>Egy jól kalibrált 95%-os sáv körülbelül 95%-ot adna</value>
+  </data>
+  <data name="The history is too short for a test over the last {0} days." xml:space="preserve">
+    <value>A történet túl rövid a utolsó {0} napos teszthez.</value>
+  </data>
+  <data name="US inflation" xml:space="preserve">
+    <value>Amerikai infláció</value>
   </data>
 </root>

@@ -13,9 +13,10 @@
             <option value="@language.Code">@language.Name</option>
         }
     </select>
+    <span class="language-note">@T("Reloads the page")</span>
     @if (_saveFailed)
     {
-        <span class="small text-warning" role="status">@T("The browser would not store the language, so it was not saved.")</span>
+        <span class="small language-warning" role="status">@T("The browser would not store the language, so it was not saved.")</span>
     }
 </div>
 

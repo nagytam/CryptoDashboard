@@ -36,7 +36,7 @@ else
             <div class="col-6 col-lg-4">
                 <div class="card stat">
                     <div class="stat-label">@T("US money supply")</div>
-                    <div class="stat-value" data-testid="@TestIds.EconomyMoneyLatest">$@PriceFormatting.Compact(ToUsd(money.Value))</div>
+                    <div class="stat-value" data-testid="@TestIds.EconomyMoneyLatest">$@DisplayFormat.Compact(ToUsd(money.Value))</div>
                     <div class="stat-sub">@F("As of {0}", PriceFormatting.Date(money.Date)) · @_moneyUnit</div>
                 </div>
             </div>
@@ -46,7 +46,7 @@ else
             <div class="col-6 col-lg-4">
                 <div class="card stat">
                     <div class="stat-label">@T("US national debt")</div>
-                    <div class="stat-value" data-testid="@TestIds.EconomyDebtLatest">$@PriceFormatting.Compact(debt.Value * 1_000_000m)</div>
+                    <div class="stat-value" data-testid="@TestIds.EconomyDebtLatest">$@DisplayFormat.Compact(debt.Value * 1_000_000m)</div>
                     <div class="stat-sub">@F("Quarter starting {0}", PriceFormatting.Date(debt.Date))</div>
                 </div>
             </div>
@@ -56,7 +56,7 @@ else
             <div class="col-12 col-lg-4">
                 <div class="card stat">
                     <div class="stat-label">@T("US inflation (year over year)")</div>
-                    <div class="stat-value" data-testid="@TestIds.EconomyInflationLatest">@PriceFormatting.Percent(inflation.Value)</div>
+                    <div class="stat-value" data-testid="@TestIds.EconomyInflationLatest">@DisplayFormat.Percent(inflation.Value)</div>
                     <div class="stat-sub">@F("As of {0}", PriceFormatting.Date(inflation.Date))</div>
                 </div>
             </div>
@@ -121,6 +121,10 @@ else
                 <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
             </div>
             <p class="chart-hint mt-1 mb-0">@T("The money supply and national debt use the left-hand axis in USD trillions. Inflation is shown in percent on the right-hand axis, and the coin price in USD on its own axis. The range buttons apply to every line shown.")</p>
+            @if (_chartSummary.Length > 0)
+            {
+                <p class="chart-hint mt-1 mb-2">@_chartSummary</p>
+            }
             <div data-testid="@TestIds.EconomyChart">
             <SfChart @key="ChartKey"
                      Height="420px"
@@ -256,6 +260,8 @@ else
     private NationalDebtPoint? _debtLatest;
     private ConsumerPricePoint? _inflationLatest;
 
+    private string _chartSummary = "";
+
     private List<ChartPoint> _allMoney = [];
     private List<ChartPoint> _allDebt = [];
     private List<ChartPoint> _allInflation = [];
@@ -371,6 +377,7 @@ else
         if (nonEmpty.Count == 0)
         {
             _money = _debt = _inflation = _price = [];
+            _chartSummary = "";
             return;
         }
 
@@ -380,6 +387,35 @@ else
         _debt = Window(_allDebt, start);
         _inflation = Window(_allInflation, start);
         _price = Window(_allPrice, start);
+        _chartSummary = ChartSummary();
+    }
+
+    /// <summary>The latest value of each line in the range, in words, for the chart's text alternative.</summary>
+    private string ChartSummary()
+    {
+        var parts = new List<string>();
+        void Add(string name, List<ChartPoint> series, Func<double, string> format)
+        {
+            if (series.Count == 0)
+            {
+                return;
+            }
+
+            var last = series[^1];
+            parts.Add(F("{0}: {1} on {2}", name, format(last.Value), PriceFormatting.Date(DateOnly.FromDateTime(last.Date))));
+        }
+
+        Add(T("US money supply"), _money, value => F("{0} trillion USD", DisplayFormat.Fixed((decimal)value)));
+        Add(T("US national debt"), _debt, value => F("{0} trillion USD", DisplayFormat.Fixed((decimal)value)));
+        Add(T("US inflation"), _inflation, value => F("{0}%", DisplayFormat.Fixed((decimal)value, 1)));
+        if (_coin is not null)
+        {
+            Add(_coin.Name, _price, value => "$" + DisplayFormat.Price((decimal)value));
+        }
+
+        return parts.Count == 0
+            ? ""
+            : F("Chart summary, latest value of each line in the range: {0}.", string.Join("; ", parts));
     }
 
     private static List<ChartPoint> Window(List<ChartPoint> series, DateTime start) =>

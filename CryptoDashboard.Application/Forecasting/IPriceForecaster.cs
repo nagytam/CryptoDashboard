@@ -12,6 +12,13 @@ public interface IPriceForecaster
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException">The horizon is outside <see cref="ForecastRules.HorizonRange"/>.</exception>
     PriceForecast? Forecast(CoinHistory coin, int horizonDays);
+
+    /// <summary>
+    /// Tests the forecast method on the last <see cref="ForecastRules.BacktestDays"/> days, each forecast made only from
+    /// the days before it. Returns null when the history is too short for that test.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The horizon is outside <see cref="ForecastRules.HorizonRange"/>.</exception>
+    ForecastBacktest? Backtest(CoinHistory coin, int horizonDays);
 }
 
 /// <summary>The rules every forecast must follow, shared by the page and the model adapters.</summary>
@@ -29,6 +36,9 @@ public static class ForecastRules
 
     /// <summary>The fewest daily candles a coin needs before a forecast is made.</summary>
     public const int MinHistoryDays = 60;
+
+    /// <summary>How many of the latest days the backtest tests, one forecast per day.</summary>
+    public const int BacktestDays = 90;
 
     public static (int Min, int Max) HorizonRange => (MinHorizonDays, MaxHorizonDays);
 

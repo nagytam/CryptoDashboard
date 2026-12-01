@@ -13,19 +13,21 @@
     <span class="eyebrow">@T("Preferences")</span>
     <h1 data-testid="@TestIds.SettingsHeading"><Icon Name="settings" Class="page-icon" Size="28" />@T("Settings")</h1>
     <p class="page-lead">@T("Settings are saved in this browser only. Each category has its own tab.")</p>
-    <p class="small text-muted">@T("Only the text is translated. Numbers, dates and prices use the same notation in every language, such as 1,234.56 and 2026-11-29, and all amounts are in USD.")</p>
+    <p class="small text-muted">@T("Only the text and the numbers follow the chosen language, such as 1,234.56 in English and 1.234,56 in German. Dates are always written as 2026-11-29, and all amounts are in USD.")</p>
 </header>
 
-<ul class="nav nav-tabs mb-4" role="tablist" aria-label="@(T("Setting categories"))">
+<ul class="nav nav-tabs mb-4" role="tablist" aria-label="@(T("Setting categories"))" @onkeydown="OnTabKeyAsync">
     <li class="nav-item" role="presentation">
-        <button type="button" role="tab" id="tab-coins" aria-controls="panel-coins"
+        <button type="button" role="tab" id="tab-coins" aria-controls="panel-coins" @ref="_coinsTab"
+                tabindex="@(_tab == SettingsTab.Coins ? "0" : "-1")"
                 class="nav-link @(_tab == SettingsTab.Coins ? "active" : "")"
                 aria-selected="@(_tab == SettingsTab.Coins ? "true" : "false")"
                 data-testid="@TestIds.SettingsCoinsTab"
                 @onclick="() => _tab = SettingsTab.Coins"><Icon Name="coins" Class="tab-icon" Size="16" />@T("Coins")</button>
     </li>
     <li class="nav-item" role="presentation">
-        <button type="button" role="tab" id="tab-data-sources" aria-controls="panel-data-sources"
+        <button type="button" role="tab" id="tab-data-sources" aria-controls="panel-data-sources" @ref="_dataSourcesTab"
+                tabindex="@(_tab == SettingsTab.DataSources ? "0" : "-1")"
                 class="nav-link @(_tab == SettingsTab.DataSources ? "active" : "")"
                 aria-selected="@(_tab == SettingsTab.DataSources ? "true" : "false")"
                 data-testid="@TestIds.SettingsDataSourcesTab"
@@ -108,7 +110,7 @@ else if (_tab == SettingsTab.DataSources)
                                        checked="@(_settings.DailySource == source.Name)"
                                        @onchange="() => SelectDailySourceAsync(source.Name)" />
                                 <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
                                 </label>
                             </div>
                         </div>
@@ -133,7 +135,7 @@ else if (_tab == SettingsTab.DataSources)
                                        checked="@(_settings.RealtimeSource == source.Name)"
                                        @onchange="() => SelectRealtimeSourceAsync(source.Name)" />
                                 <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
                                 </label>
                             </div>
                         </div>
@@ -143,78 +145,42 @@ else if (_tab == SettingsTab.DataSources)
 
             <h2 class="h5 mt-4">@T("US money supply data source")</h2>
             <p class="text-muted">
-                @T("The Economy page shows the US money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.")
+                @T("The Economy page shows the US money supply series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
             </p>
 
-            <fieldset>
-                <legend class="visually-hidden">@T("US money supply data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsMoneySupplySourceList">
-                    @foreach (var source in MoneySupplyOptions)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="money-supply-source" id="@inputId"
-                                       checked="@(_settings.MoneySupplySource == source.Name)"
-                                       @onchange="() => SelectMoneySupplySourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
+            <p class="mb-0" data-testid="@TestIds.SettingsMoneySupplySourceList">
+                <span class="fw-semibold">@T("Source"):</span>
+                @foreach (var source in MoneySupplyOptions.Take(1))
+                {
+                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                }
+            </p>
 
             <h2 class="h5 mt-4">@T("US national debt data source")</h2>
             <p class="text-muted">
-                @T("The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.")
+                @T("The Economy page shows the US national debt series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
             </p>
 
-            <fieldset>
-                <legend class="visually-hidden">@T("US national debt data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsNationalDebtSourceList">
-                    @foreach (var source in NationalDebtOptions)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="national-debt-source" id="@inputId"
-                                       checked="@(_settings.NationalDebtSource == source.Name)"
-                                       @onchange="() => SelectNationalDebtSourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
+            <p class="mb-0" data-testid="@TestIds.SettingsNationalDebtSourceList">
+                <span class="fw-semibold">@T("Source"):</span>
+                @foreach (var source in NationalDebtOptions.Take(1))
+                {
+                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                }
+            </p>
 
             <h2 class="h5 mt-4">@T("US inflation data source")</h2>
             <p class="text-muted">
-                @T("The Economy page shows the US inflation series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.")
+                @T("The Economy page shows the US inflation series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
             </p>
 
-            <fieldset>
-                <legend class="visually-hidden">@T("US inflation data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsInflationSourceList">
-                    @foreach (var source in InflationOptions)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="inflation-source" id="@inputId"
-                                       checked="@(_settings.InflationSource == source.Name)"
-                                       @onchange="() => SelectInflationSourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
+            <p class="mb-0" data-testid="@TestIds.SettingsInflationSourceList">
+                <span class="fw-semibold">@T("Source"):</span>
+                @foreach (var source in InflationOptions.Take(1))
+                {
+                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                }
+            </p>
 
             <h2 class="h5 mt-4">@T("Crypto regulation data source")</h2>
             <p class="text-muted">
@@ -233,7 +199,7 @@ else if (_tab == SettingsTab.DataSources)
                                        checked="@(_settings.RegulationSource == source.Name)"
                                        @onchange="() => SelectRegulationSourceAsync(source.Name)" />
                                 <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
                                 </label>
                             </div>
                         </div>
@@ -256,6 +222,31 @@ else if (_tab == SettingsTab.DataSources)
 }
 
 @code {
+    private ElementReference _coinsTab;
+    private ElementReference _dataSourcesTab;
+
+    /// <summary>The arrow keys, Home and End move between the tabs, as the ARIA tab pattern asks. Focus follows the tab.</summary>
+    private async Task OnTabKeyAsync(KeyboardEventArgs e)
+    {
+        SettingsTab[] tabs = [SettingsTab.Coins, SettingsTab.DataSources];
+        var index = Array.IndexOf(tabs, _tab);
+        var next = e.Key switch
+        {
+            "ArrowRight" => (index + 1) % tabs.Length,
+            "ArrowLeft" => (index + tabs.Length - 1) % tabs.Length,
+            "Home" => 0,
+            "End" => tabs.Length - 1,
+            _ => -1,
+        };
+        if (next < 0 || next == index)
+        {
+            return;
+        }
+
+        _tab = tabs[next];
+        await (_tab == SettingsTab.Coins ? _coinsTab : _dataSourcesTab).FocusAsync();
+    }
+
     private enum SettingsTab
     {
         Coins,
