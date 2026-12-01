@@ -138,12 +138,12 @@ else
             <Virtualize Items="_gridRows" Context="row" ItemSize="40">
                 <div class="history-grid-row" role="row">
                     <span role="cell" class="fw-semibold">@PriceFormatting.Date(row.Date)</span>
-                    <span role="cell" class="text-end">$@PriceFormatting.Price(row.Open)</span>
-                    <span role="cell" class="text-end">$@PriceFormatting.Price(row.High)</span>
-                    <span role="cell" class="text-end">$@PriceFormatting.Price(row.Low)</span>
-                    <span role="cell" class="text-end fw-semibold">$@PriceFormatting.Price(row.Close)</span>
-                    <span role="cell" class="text-end fw-semibold @PriceStyle.ChangeClass(row.ChangePercent)">@PriceFormatting.Percent(row.ChangePercent)</span>
-                    <span role="cell" class="text-end">@PriceFormatting.Volume(row.Volume)</span>
+                    <span role="cell" class="text-end">$@DisplayFormat.Price(row.Open)</span>
+                    <span role="cell" class="text-end">$@DisplayFormat.Price(row.High)</span>
+                    <span role="cell" class="text-end">$@DisplayFormat.Price(row.Low)</span>
+                    <span role="cell" class="text-end fw-semibold">$@DisplayFormat.Price(row.Close)</span>
+                    <span role="cell" class="text-end fw-semibold @PriceStyle.ChangeClass(row.ChangePercent)">@DisplayFormat.Percent(row.ChangePercent)</span>
+                    <span role="cell" class="text-end">@DisplayFormat.Volume(row.Volume)</span>
                     <span role="cell" class="text-muted">@row.Source</span>
                 </div>
             </Virtualize>

@@ -334,20 +334,11 @@
   <data name="US money supply data source" xml:space="preserve">
     <value>Fuente de datos de la oferta monetaria de EE. UU.</value>
   </data>
-  <data name="The Economy page shows the US money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>La página Economía muestra la serie de la oferta monetaria de EE. UU. de la única fuente seleccionada aquí. Sus cifras se descargan de antemano y se incluyen en la aplicación. El valor predeterminado es FRED.</value>
-  </data>
   <data name="US national debt data source" xml:space="preserve">
     <value>Fuente de datos de la deuda pública de EE. UU.</value>
   </data>
-  <data name="The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>La página Economía muestra la serie de la deuda pública de EE. UU. de la única fuente seleccionada aquí. Sus cifras se descargan de antemano y se incluyen en la aplicación. El valor predeterminado es FRED.</value>
-  </data>
   <data name="US inflation data source" xml:space="preserve">
     <value>Fuente de datos de la inflación de EE. UU.</value>
-  </data>
-  <data name="The Economy page shows the US inflation series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>La página Economía muestra la serie de inflación de EE. UU. de la única fuente seleccionada aquí. Sus cifras se descargan de antemano y se incluyen en la aplicación. El valor predeterminado es FRED.</value>
   </data>
   <data name="Correlation matrix" xml:space="preserve">
     <value>Matriz de correlación</value>
@@ -1315,9 +1306,6 @@
   <data name="Forecast the daily close of a coin with a linear regression (ML.NET SDCA) on its past daily log returns. The model learns only from the daily closes of the coin you pick. The shaded band is the 95% confidence range." xml:space="preserve">
     <value>Pronostica el cierre diario de una moneda con una regresión lineal (ML.NET SDCA) sobre sus rendimientos logarítmicos diarios pasados. El modelo aprende solo de los cierres diarios de la moneda que elija. La banda sombreada es el rango de confianza del 95 %.</value>
   </data>
-  <data name="Only the text is translated. Numbers, dates and prices use the same notation in every language, such as 1,234.56 and 2026-11-29, and all amounts are in USD." xml:space="preserve">
-    <value>Solo se traduce el texto. Los números, las fechas y los precios usan la misma notación en todos los idiomas, por ejemplo 1,234.56 y 2026-11-29, y todos los importes están en USD.</value>
-  </data>
   <data name="Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin." xml:space="preserve">
     <value>Resumen del gráfico: capitalización de mercado total de ${0} a fecha de {1}, en {2} días mostrados desde el {3}. La tabla de arriba enumera cada moneda.</value>
   </data>
@@ -1476,5 +1464,113 @@
   </data>
   <data name="The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}." xml:space="preserve">
     <value>Los valores óptimos se ajustaron al historial de Yahoo Finance, así que no se rellenan para {0}.</value>
+  </data>
+  <data name="MIT License" xml:space="preserve">
+    <value>Licencia MIT</value>
+  </data>
+  <data name="Reloads the page" xml:space="preserve">
+    <value>Recarga la página</value>
+  </data>
+  <data name="Ask the assistant" xml:space="preserve">
+    <value>Preguntar al asistente</value>
+  </data>
+  <data name="(opens in a new tab)" xml:space="preserve">
+    <value>(se abre en una pestaña nueva)</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Copy buy trigger for {0}" xml:space="preserve">
+    <value>Copiar el disparador de compra de {0}</value>
+  </data>
+  <data name="Copy sell trigger for {0}" xml:space="preserve">
+    <value>Copiar el disparador de venta de {0}</value>
+  </data>
+  <data name="Copied: {0}" xml:space="preserve">
+    <value>Copiado: {0}</value>
+  </data>
+  <data name="The browser would not copy the value." xml:space="preserve">
+    <value>El navegador no pudo copiar el valor.</value>
+  </data>
+  <data name="Only the text and the numbers follow the chosen language, such as 1,234.56 in English and 1.234,56 in German. Dates are always written as 2026-11-29, and all amounts are in USD." xml:space="preserve">
+    <value>Solo el texto y los números siguen el idioma elegido, por ejemplo 1.234,56 en español y 1,234.56 en inglés. Las fechas se escriben siempre como 2026-11-29, y todos los importes están en USD.</value>
+  </data>
+  <data name="The Economy page shows the US money supply series from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>La página Economía muestra la serie de la masa monetaria de EE. UU. desde la fuente indicada abajo. Sus cifras se obtienen con antelación y se incluyen en la aplicación.</value>
+  </data>
+  <data name="The Economy page shows the US national debt series from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>La página Economía muestra la serie de la deuda nacional de EE. UU. desde la fuente indicada abajo. Sus cifras se obtienen con antelación y se incluyen en la aplicación.</value>
+  </data>
+  <data name="The Economy page shows the US inflation series from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>La página Economía muestra la serie de la inflación de EE. UU. desde la fuente indicada abajo. Sus cifras se obtienen con antelación y se incluyen en la aplicación.</value>
+  </data>
+  <data name="Optimiser results, best first" xml:space="preserve">
+    <value>Resultados de la optimización, el mejor primero</value>
+  </data>
+  <data name="Time in market" xml:space="preserve">
+    <value>Tiempo en el mercado</value>
+  </data>
+  <data name="Share of the days the portfolio holds the coin" xml:space="preserve">
+    <value>Proporción de días en que la cartera mantiene la moneda</value>
+  </data>
+  <data name="Annualised return" xml:space="preserve">
+    <value>Rentabilidad anualizada</value>
+  </data>
+  <data name="Compounded per year, for periods of 30 days or more" xml:space="preserve">
+    <value>Compuesta por año, para periodos de 30 días o más</value>
+  </data>
+  <data name="Winning trades" xml:space="preserve">
+    <value>Operaciones ganadoras</value>
+  </data>
+  <data name="{0} of {1}" xml:space="preserve">
+    <value>{0} de {1}</value>
+  </data>
+  <data name="Closed round trips that made money after fees" xml:space="preserve">
+    <value>Ciclos cerrados que dieron beneficio tras las comisiones</value>
+  </data>
+  <data name="The chart has no days to show." xml:space="preserve">
+    <value>El gráfico no tiene días que mostrar.</value>
+  </data>
+  <data name="Chart summary: {0} days from {1} to {2}. The portfolio value went from ${3} to ${4}, a change of {5}. The simulated trades table below lists every trade." xml:space="preserve">
+    <value>Resumen del gráfico: {0} días del {1} al {2}. El valor de la cartera pasó de ${3} a ${4}, un cambio de {5}. La tabla de operaciones simuladas de abajo lista cada operación.</value>
+  </data>
+  <data name="Chart summary, latest value of each line in the range: {0}." xml:space="preserve">
+    <value>Resumen del gráfico, último valor de cada línea del periodo: {0}.</value>
+  </data>
+  <data name="{0}: {1} on {2}" xml:space="preserve">
+    <value>{0}: {1} el {2}</value>
+  </data>
+  <data name="{0} trillion USD" xml:space="preserve">
+    <value>{0} billones de USD</value>
+  </data>
+  <data name="Past accuracy" xml:space="preserve">
+    <value>Precisión pasada</value>
+  </data>
+  <data name="Each of the last {0} days was forecast {1} days ahead, using only the days before it. The model was trained once, on the days before the first of them, so no forecast saw a later day." xml:space="preserve">
+    <value>Cada uno de los últimos {0} días se pronosticó con {1} días de antelación, usando solo los días anteriores. El modelo se entrenó una vez, con los días previos al primero de ellos, así que ningún pronóstico vio un día posterior.</value>
+  </data>
+  <data name="Average error, model" xml:space="preserve">
+    <value>Error medio, modelo</value>
+  </data>
+  <data name="Mean absolute error, as a share of the actual close" xml:space="preserve">
+    <value>Error absoluto medio, como proporción del cierre real</value>
+  </data>
+  <data name="Average error, no change" xml:space="preserve">
+    <value>Error medio, sin cambio</value>
+  </data>
+  <data name="The baseline keeps the latest close for every day" xml:space="preserve">
+    <value>La referencia mantiene el último cierre para cada día</value>
+  </data>
+  <data name="Inside the 95% band" xml:space="preserve">
+    <value>Dentro de la banda del 95 %</value>
+  </data>
+  <data name="A calibrated 95% band would give about 95%" xml:space="preserve">
+    <value>Una banda del 95 % bien calibrada daría alrededor del 95 %</value>
+  </data>
+  <data name="The history is too short for a test over the last {0} days." xml:space="preserve">
+    <value>El historial es demasiado corto para una prueba de los últimos {0} días.</value>
+  </data>
+  <data name="US inflation" xml:space="preserve">
+    <value>Inflación de EE. UU.</value>
   </data>
 </root>

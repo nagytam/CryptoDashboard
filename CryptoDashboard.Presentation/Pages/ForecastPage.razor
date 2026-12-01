@@ -73,24 +73,24 @@ else
             <div class="col-6 col-lg-4">
                 <div class="card stat">
                     <div class="stat-label">@T("Latest close")</div>
-                    <div class="stat-value">$@PriceFormatting.Price(_forecast.LastClose)</div>
+                    <div class="stat-value">$@DisplayFormat.Price(_forecast.LastClose)</div>
                     <div class="stat-sub">@F("{0} on {1}", _coin.CoinSymbol, PriceFormatting.Date(_forecast.LastObservedDate))</div>
                 </div>
             </div>
             <div class="col-6 col-lg-4">
                 <div class="card stat is-accent">
                     <div class="stat-label">@F("Expected close in {0} days", _horizon)</div>
-                    <div class="stat-value" data-testid="@TestIds.ForecastExpected">$@PriceFormatting.Price(last.Expected)</div>
-                    <div class="stat-sub @PriceStyle.ChangeClass(changeFromLast)">@PriceFormatting.Percent(changeFromLast) @(T("versus the latest close")).</div>
+                    <div class="stat-value" data-testid="@TestIds.ForecastExpected">$@DisplayFormat.Price(last.Expected)</div>
+                    <div class="stat-sub @PriceStyle.ChangeClass(changeFromLast)">@DisplayFormat.Percent(changeFromLast) @(T("versus the latest close")).</div>
                 </div>
             </div>
             <div class="col-12 col-lg-4">
                 <div class="card stat">
                     <div class="stat-label">@F("95% range on {0}", PriceFormatting.Date(last.Date))</div>
-                    <div class="stat-value">@F("{0} to {1}", "$" + PriceFormatting.Price(last.LowerBound), "$" + PriceFormatting.Price(last.UpperBound))</div>
+                    <div class="stat-value">@F("{0} to {1}", "$" + DisplayFormat.Price(last.LowerBound), "$" + DisplayFormat.Price(last.UpperBound))</div>
                     <div class="stat-sub">
-                        <span class="@PriceStyle.ChangeClass(lowerChange)">@PriceFormatting.Percent(lowerChange)</span> –
-                        <span class="@PriceStyle.ChangeClass(upperChange)">@PriceFormatting.Percent(upperChange)</span>
+                        <span class="@PriceStyle.ChangeClass(lowerChange)">@DisplayFormat.Percent(lowerChange)</span> –
+                        <span class="@PriceStyle.ChangeClass(upperChange)">@DisplayFormat.Percent(upperChange)</span>
                         @(T("versus the latest close")). @T("The model's band of likely closes, not a guarantee")
                     </div>
                 </div>
@@ -138,6 +138,39 @@ else
             </div>
         </div>
 
+        @if (_backtest is { } test)
+        {
+            <h2 class="section-title">@T("Past accuracy")</h2>
+            <p class="section-lead">@F("Each of the last {0} days was forecast {1} days ahead, using only the days before it. The model was trained once, on the days before the first of them, so no forecast saw a later day.", test.Forecasts, test.HorizonDays)</p>
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-4">
+                    <div class="card stat is-accent">
+                        <div class="stat-label">@T("Average error, model")</div>
+                        <div class="stat-value">@DisplayFormat.Fixed(test.ModelErrorPercent)%</div>
+                        <div class="stat-sub">@T("Mean absolute error, as a share of the actual close")</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <div class="card stat">
+                        <div class="stat-label">@T("Average error, no change")</div>
+                        <div class="stat-value">@DisplayFormat.Fixed(test.NoChangeErrorPercent)%</div>
+                        <div class="stat-sub">@T("The baseline keeps the latest close for every day")</div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div class="card stat">
+                        <div class="stat-label">@T("Inside the 95% band")</div>
+                        <div class="stat-value">@DisplayFormat.Fixed(test.InsideBandPercent, 0)%</div>
+                        <div class="stat-sub">@T("A calibrated 95% band would give about 95%")</div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <p class="small text-muted">@F("The history is too short for a test over the last {0} days.", ForecastRules.BacktestDays)</p>
+        }
+
         <h2 class="section-title">@T("Forecast by day")</h2>
         <p class="section-lead">@T("Each row is one day after the latest close, with the expected close and its 95% range.")</p>
         <div class="table-card">
@@ -158,10 +191,11 @@ else
                             var change = PercentChange(point.Expected, _forecast.LastClose);
                             <tr>
                                 <td>@PriceFormatting.Date(point.Date)</td>
-                                <td class="text-end fw-semibold">$@PriceFormatting.Price(point.Expected)</td>
-                                <td class="text-end d-none d-md-table-cell">$@PriceFormatting.Price(point.LowerBound)</td>
-                                <td class="text-end d-none d-md-table-cell">$@PriceFormatting.Price(point.UpperBound)</td>
-                                <td class="text-end @PriceStyle.ChangeClass(change)">@PriceFormatting.Percent(change)</td>
+                                <td class="text-end fw-semibold">$@DisplayFormat.Price(point.Expected)
+                                    <span class="d-md-none d-block small fw-normal text-muted">@T("Low (95%)") $@DisplayFormat.Price(point.LowerBound) · @T("High (95%)") $@DisplayFormat.Price(point.UpperBound)</span></td>
+                                <td class="text-end d-none d-md-table-cell">$@DisplayFormat.Price(point.LowerBound)</td>
+                                <td class="text-end d-none d-md-table-cell">$@DisplayFormat.Price(point.UpperBound)</td>
+                                <td class="text-end @PriceStyle.ChangeClass(change)">@DisplayFormat.Percent(change)</td>
                             </tr>
                         }
                     </tbody>
@@ -185,6 +219,7 @@ else
     private int _horizon = ForecastRules.DefaultHorizonDays;
     private CoinHistory? _coin;
     private PriceForecast? _forecast;
+    private ForecastBacktest? _backtest;
 
     // The model trains in the browser's only thread, so it runs after the first render: the page shows at once,
     // and the forecast appears when training is done.
@@ -222,6 +257,7 @@ else
     {
         _coin = _coins.FirstOrDefault(coin => coin.Symbol == _symbol);
         _forecast = _coin is null ? null : Forecaster.Forecast(_coin, _horizon);
+        _backtest = _coin is null ? null : Forecaster.Backtest(_coin, _horizon);
 
         _history = _coin is null
             ? []

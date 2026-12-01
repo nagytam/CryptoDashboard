@@ -334,20 +334,11 @@
   <data name="US money supply data source" xml:space="preserve">
     <value>US money supply data source</value>
   </data>
-  <data name="The Economy page shows the US money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>The Economy page shows the US money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
-  </data>
   <data name="US national debt data source" xml:space="preserve">
     <value>US national debt data source</value>
   </data>
-  <data name="The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
-  </data>
   <data name="US inflation data source" xml:space="preserve">
     <value>US inflation data source</value>
-  </data>
-  <data name="The Economy page shows the US inflation series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>The Economy page shows the US inflation series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
   </data>
   <data name="Correlation matrix" xml:space="preserve">
     <value>Correlation matrix</value>
@@ -1315,9 +1306,6 @@
   <data name="Forecast the daily close of a coin with a linear regression (ML.NET SDCA) on its past daily log returns. The model learns only from the daily closes of the coin you pick. The shaded band is the 95% confidence range." xml:space="preserve">
     <value>Forecast the daily close of a coin with a linear regression (ML.NET SDCA) on its past daily log returns. The model learns only from the daily closes of the coin you pick. The shaded band is the 95% confidence range.</value>
   </data>
-  <data name="Only the text is translated. Numbers, dates and prices use the same notation in every language, such as 1,234.56 and 2026-11-29, and all amounts are in USD." xml:space="preserve">
-    <value>Only the text is translated. Numbers, dates and prices use the same notation in every language, such as 1,234.56 and 2026-11-29, and all amounts are in USD.</value>
-  </data>
   <data name="Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin." xml:space="preserve">
     <value>Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin.</value>
   </data>
@@ -1476,5 +1464,113 @@
   </data>
   <data name="The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}." xml:space="preserve">
     <value>The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}.</value>
+  </data>
+  <data name="MIT License" xml:space="preserve">
+    <value>MIT License</value>
+  </data>
+  <data name="Reloads the page" xml:space="preserve">
+    <value>Reloads the page</value>
+  </data>
+  <data name="Ask the assistant" xml:space="preserve">
+    <value>Ask the assistant</value>
+  </data>
+  <data name="(opens in a new tab)" xml:space="preserve">
+    <value>(opens in a new tab)</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Copy buy trigger for {0}" xml:space="preserve">
+    <value>Copy buy trigger for {0}</value>
+  </data>
+  <data name="Copy sell trigger for {0}" xml:space="preserve">
+    <value>Copy sell trigger for {0}</value>
+  </data>
+  <data name="Copied: {0}" xml:space="preserve">
+    <value>Copied: {0}</value>
+  </data>
+  <data name="The browser would not copy the value." xml:space="preserve">
+    <value>The browser would not copy the value.</value>
+  </data>
+  <data name="Only the text and the numbers follow the chosen language, such as 1,234.56 in English and 1.234,56 in German. Dates are always written as 2026-11-29, and all amounts are in USD." xml:space="preserve">
+    <value>Only the text and the numbers follow the chosen language, such as 1,234.56 in English and 1.234,56 in German. Dates are always written as 2026-11-29, and all amounts are in USD.</value>
+  </data>
+  <data name="The Economy page shows the US money supply series from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>The Economy page shows the US money supply series from the source below. Its figures are retrieved ahead of time and embedded in the app.</value>
+  </data>
+  <data name="The Economy page shows the US national debt series from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>The Economy page shows the US national debt series from the source below. Its figures are retrieved ahead of time and embedded in the app.</value>
+  </data>
+  <data name="The Economy page shows the US inflation series from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>The Economy page shows the US inflation series from the source below. Its figures are retrieved ahead of time and embedded in the app.</value>
+  </data>
+  <data name="Optimiser results, best first" xml:space="preserve">
+    <value>Optimiser results, best first</value>
+  </data>
+  <data name="Time in market" xml:space="preserve">
+    <value>Time in market</value>
+  </data>
+  <data name="Share of the days the portfolio holds the coin" xml:space="preserve">
+    <value>Share of the days the portfolio holds the coin</value>
+  </data>
+  <data name="Annualised return" xml:space="preserve">
+    <value>Annualised return</value>
+  </data>
+  <data name="Compounded per year, for periods of 30 days or more" xml:space="preserve">
+    <value>Compounded per year, for periods of 30 days or more</value>
+  </data>
+  <data name="Winning trades" xml:space="preserve">
+    <value>Winning trades</value>
+  </data>
+  <data name="{0} of {1}" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Closed round trips that made money after fees" xml:space="preserve">
+    <value>Closed round trips that made money after fees</value>
+  </data>
+  <data name="The chart has no days to show." xml:space="preserve">
+    <value>The chart has no days to show.</value>
+  </data>
+  <data name="Chart summary: {0} days from {1} to {2}. The portfolio value went from ${3} to ${4}, a change of {5}. The simulated trades table below lists every trade." xml:space="preserve">
+    <value>Chart summary: {0} days from {1} to {2}. The portfolio value went from ${3} to ${4}, a change of {5}. The simulated trades table below lists every trade.</value>
+  </data>
+  <data name="Chart summary, latest value of each line in the range: {0}." xml:space="preserve">
+    <value>Chart summary, latest value of each line in the range: {0}.</value>
+  </data>
+  <data name="{0}: {1} on {2}" xml:space="preserve">
+    <value>{0}: {1} on {2}</value>
+  </data>
+  <data name="{0} trillion USD" xml:space="preserve">
+    <value>{0} trillion USD</value>
+  </data>
+  <data name="Past accuracy" xml:space="preserve">
+    <value>Past accuracy</value>
+  </data>
+  <data name="Each of the last {0} days was forecast {1} days ahead, using only the days before it. The model was trained once, on the days before the first of them, so no forecast saw a later day." xml:space="preserve">
+    <value>Each of the last {0} days was forecast {1} days ahead, using only the days before it. The model was trained once, on the days before the first of them, so no forecast saw a later day.</value>
+  </data>
+  <data name="Average error, model" xml:space="preserve">
+    <value>Average error, model</value>
+  </data>
+  <data name="Mean absolute error, as a share of the actual close" xml:space="preserve">
+    <value>Mean absolute error, as a share of the actual close</value>
+  </data>
+  <data name="Average error, no change" xml:space="preserve">
+    <value>Average error, no change</value>
+  </data>
+  <data name="The baseline keeps the latest close for every day" xml:space="preserve">
+    <value>The baseline keeps the latest close for every day</value>
+  </data>
+  <data name="Inside the 95% band" xml:space="preserve">
+    <value>Inside the 95% band</value>
+  </data>
+  <data name="A calibrated 95% band would give about 95%" xml:space="preserve">
+    <value>A calibrated 95% band would give about 95%</value>
+  </data>
+  <data name="The history is too short for a test over the last {0} days." xml:space="preserve">
+    <value>The history is too short for a test over the last {0} days.</value>
+  </data>
+  <data name="US inflation" xml:space="preserve">
+    <value>US inflation</value>
   </data>
 </root>

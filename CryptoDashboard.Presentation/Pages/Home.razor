@@ -8,6 +8,7 @@
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
+@inject IJSRuntime JS
 
 <PageTitle>CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -17,7 +18,7 @@
     <p class="page-lead">
         @T("Daily prices in USD from") <DataSourceCredit Source="_historySource" />.
         @T("Prices last changed:") <strong>@_latestData</strong>.
-        @((MarkupString)F("Want to test a strategy? Try the <a href=\"simulator\">trade simulator</a>."))
+        @((MarkupString)F("Want to test a strategy? Try the <a href=\"simulator\">trade simulator</a>.")) <a href="#assistant">@T("Ask the assistant")</a>.
     </p>
 </header>
 
@@ -77,8 +78,8 @@ else
                         <th scope="col" class="text-end d-none d-lg-table-cell">@T("Day high")</th>
                         <th scope="col" class="text-end d-none d-lg-table-cell">@T("Day low")</th>
                         <th scope="col" class="text-end d-none d-xl-table-cell">@T("Volume (USDT)")</th>
-                        <th scope="col" class="text-end" title="@(T("The price at which the strategy would change its decision to buy. It is a trigger, not a suggested buy price."))">@T("Next buy")</th>
-                        <th scope="col" class="text-end" title="@(T("The price at which the strategy would change its decision to sell. It is a trigger, not a suggested sell price."))">@T("Next sell")</th>
+                        <th scope="col" class="text-end">@T("Next buy")</th>
+                        <th scope="col" class="text-end">@T("Next sell")</th>
                         <th scope="col"><span class="visually-hidden">@T("Details")</span></th>
                     </tr>
                 </thead>
@@ -90,14 +91,16 @@ else
                             <td>
                                 <a href="@CoinPageUrl(coin.Symbol)" class="coin-link">@coin.Name</a>
                                 <span class="coin-symbol">@coin.CoinSymbol</span>
+                                <div class="d-lg-none cell-note">@T("30d") @DisplayFormat.Percent(coin.ChangePercent(30)) · @T("Day high") $@DisplayFormat.Price(latest.High) · @T("Day low") $@DisplayFormat.Price(latest.Low)</div>
+                                <div class="d-xl-none cell-note">@T("Volume (USDT)") @DisplayFormat.Volume(latest.Volume)</div>
                             </td>
-                            <td class="text-end fw-semibold">$@PriceFormatting.Price(latest.Close)</td>
-                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(coin.ChangePercent(1))">@PriceFormatting.Percent(coin.ChangePercent(1))</td>
-                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(coin.ChangePercent(7))">@PriceFormatting.Percent(coin.ChangePercent(7))</td>
-                            <td class="text-end d-none d-lg-table-cell @PriceStyle.ChangeClass(coin.ChangePercent(30))">@PriceFormatting.Percent(coin.ChangePercent(30))</td>
-                            <td class="text-end d-none d-lg-table-cell">$@PriceFormatting.Price(latest.High)</td>
-                            <td class="text-end d-none d-lg-table-cell">$@PriceFormatting.Price(latest.Low)</td>
-                            <td class="text-end d-none d-xl-table-cell">@PriceFormatting.Volume(latest.Volume)</td>
+                            <td class="text-end fw-semibold">$@DisplayFormat.Price(latest.Close)</td>
+                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(coin.ChangePercent(1))">@DisplayFormat.Percent(coin.ChangePercent(1))</td>
+                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(coin.ChangePercent(7))">@DisplayFormat.Percent(coin.ChangePercent(7))</td>
+                            <td class="text-end d-none d-lg-table-cell @PriceStyle.ChangeClass(coin.ChangePercent(30))">@DisplayFormat.Percent(coin.ChangePercent(30))</td>
+                            <td class="text-end d-none d-lg-table-cell">$@DisplayFormat.Price(latest.High)</td>
+                            <td class="text-end d-none d-lg-table-cell">$@DisplayFormat.Price(latest.Low)</td>
+                            <td class="text-end d-none d-xl-table-cell">@DisplayFormat.Volume(latest.Volume)</td>
                             <td class="text-end">
                                 @if (!_fitted)
                                 {
@@ -105,10 +108,12 @@ else
                                 }
                                 else if (_nextSignals[coin.Symbol].Buy is { } level)
                                 {
-                                    <div class="fw-semibold text-success"><span class="visually-hidden">@T("Buy trigger:") </span>$@PriceFormatting.Price(level.TriggerClose)</div>
+                                    <div class="fw-semibold text-success"><span class="visually-hidden">@T("Buy trigger:") </span>$@DisplayFormat.Price(level.TriggerClose)</div>
                                     <div class="cell-note">
-                                        @PriceFormatting.Percent(level.PercentFromCurrent) · @level.StrategyName
+                                        @DisplayFormat.Percent(level.PercentFromCurrent) · @level.StrategyName
                                     </div>
+                                    <button type="button" class="btn btn-sm btn-link p-0 small" aria-label="@(F("Copy buy trigger for {0}", coin.Name))"
+                                            @onclick="() => CopyTriggerAsync(level.TriggerClose)">@T("Copy")</button>
                                 }
                                 else if (_nextSignals[coin.Symbol].Holding)
                                 {
@@ -126,10 +131,12 @@ else
                                 }
                                 else if (_nextSignals[coin.Symbol].Sell is { } sellLevel)
                                 {
-                                    <div class="fw-semibold text-danger"><span class="visually-hidden">@T("Sell trigger:") </span>$@PriceFormatting.Price(sellLevel.TriggerClose)</div>
+                                    <div class="fw-semibold text-danger"><span class="visually-hidden">@T("Sell trigger:") </span>$@DisplayFormat.Price(sellLevel.TriggerClose)</div>
                                     <div class="cell-note">
-                                        @PriceFormatting.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
+                                        @DisplayFormat.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
                                     </div>
+                                    <button type="button" class="btn btn-sm btn-link p-0 small" aria-label="@(F("Copy sell trigger for {0}", coin.Name))"
+                                            @onclick="() => CopyTriggerAsync(sellLevel.TriggerClose)">@T("Copy")</button>
                                 }
                                 else if (!_nextSignals[coin.Symbol].Holding)
                                 {
@@ -149,6 +156,8 @@ else
             </table>
         </div>
     </div>
+
+    <p class="small mt-1 mb-0" role="status">@_copyStatus</p>
 
     <p class="chart-hint mt-2 mb-0">
         @T("Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored fitted parameters would signal. The parameters were fitted to the full price history, so these levels describe past prices and are not a forecast. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.")
@@ -181,7 +190,7 @@ else
                         <span class="signal-meta">@signal.StrategyName</span>
                     </div>
                     <div class="signal-meta">
-                        @F("{0} at close", PriceFormatting.Date(signal.Date)) <strong class="text-body">$@PriceFormatting.Price(signal.Close)</strong> · @DaysAgoText(signal.DaysAgo)
+                        @F("{0} at close", PriceFormatting.Date(signal.Date)) <strong class="text-body">$@DisplayFormat.Price(signal.Close)</strong> · @DaysAgoText(signal.DaysAgo)
                     </div>
                 </li>
             }
@@ -189,9 +198,27 @@ else
     }
 }
 
-<AssistantChat />
+<div id="assistant"><AssistantChat /></div>
 
 @code {
+    private string _copyStatus = "";
+
+    /// <summary>Copies a trigger price, as a plain number with two decimals, to the clipboard.</summary>
+    private async Task CopyTriggerAsync(decimal value)
+    {
+        var text = value.ToString("0.00", CultureInfo.InvariantCulture);
+        try
+        {
+            var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/clipboard.js");
+            await module.InvokeVoidAsync("copyText", text);
+            _copyStatus = F("Copied: {0}", text);
+        }
+        catch (JSException)
+        {
+            _copyStatus = T("The browser would not copy the value.");
+        }
+    }
+
     private IReadOnlyList<CoinHistory> _coins = [];
     private PriceSource? _historySource;
     private IReadOnlyList<SignalRow> _signals = [];

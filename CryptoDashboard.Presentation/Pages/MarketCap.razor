@@ -27,7 +27,7 @@ else
         <div class="col-6 col-lg-4">
             <div class="card stat is-accent">
                 <div class="stat-label">@T("Total market cap")</div>
-                <div class="stat-value" data-testid="@TestIds.MarketCapTotal">$@PriceFormatting.Compact(_total)</div>
+                <div class="stat-value" data-testid="@TestIds.MarketCapTotal">$@DisplayFormat.Compact(_total)</div>
                 <div class="stat-sub">@F("{0} tracked coins, latest daily close", _rows.Count)</div>
             </div>
         </div>
@@ -35,7 +35,7 @@ else
             <div class="card stat">
                 <div class="stat-label">@T("Largest coin")</div>
                 <div class="stat-value">@_rows[0].CoinSymbol</div>
-                <div class="stat-sub">$@PriceFormatting.Compact(_rows[0].MarketCap) · @PriceFormatting.Percent(_rows[0].SharePercent) @T("of total")</div>
+                <div class="stat-sub">$@DisplayFormat.Compact(_rows[0].MarketCap) · @DisplayFormat.Percent(_rows[0].SharePercent) @T("of total")</div>
             </div>
         </div>
         <div class="col-12 col-lg-4">
@@ -54,7 +54,7 @@ else
                 @for (var i = 0; i < _rows.Count; i++)
                 {
                     var row = _rows[i];
-                    <div class="share-bar-segment" title="@row.Name: @PriceFormatting.Percent(row.SharePercent).Replace("+", "")"
+                    <div class="share-bar-segment" title="@row.Name: @DisplayFormat.Percent(row.SharePercent).Replace("+", "")"
                          style="width: @(row.SharePercent.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))%; background-color: @SharePalette[i % SharePalette.Length]"></div>
                 }
             </div>
@@ -65,7 +65,7 @@ else
                     <li class="share-legend-item">
                         <span class="share-swatch" style="background-color: @SharePalette[i % SharePalette.Length]"></span>
                         <span>@row.CoinSymbol</span>
-                        <span class="text-muted">@PriceFormatting.Percent(row.SharePercent).Replace("+", "")</span>
+                        <span class="text-muted">@DisplayFormat.Percent(row.SharePercent).Replace("+", "")</span>
                     </li>
                 }
             </ul>
@@ -94,7 +94,7 @@ else
             }
             @if (_allHistory.Count > 0)
             {
-                <p class="chart-hint mt-2 mb-2">@F("Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin.", PriceFormatting.Compact((decimal)_allHistory[^1].Value), PriceFormatting.Date(DateOnly.FromDateTime(_allHistory[^1].Date)), _history.Count, PriceFormatting.Date(DateOnly.FromDateTime(_history.Count > 0 ? _history[0].Date : _allHistory[^1].Date)))</p>
+                <p class="chart-hint mt-2 mb-2">@F("Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin.", DisplayFormat.Compact((decimal)_allHistory[^1].Value), PriceFormatting.Date(DateOnly.FromDateTime(_allHistory[^1].Date)), _history.Count, PriceFormatting.Date(DateOnly.FromDateTime(_history.Count > 0 ? _history[0].Date : _allHistory[^1].Date)))</p>
             }
             <div data-testid="@TestIds.MarketCapHistoryChart">
             <SfChart @key="_selectedRange.Label"
@@ -148,12 +148,13 @@ else
                             <td>
                                 <a href="@($"coin/{row.Symbol}")" class="coin-link">@row.Name</a>
                                 <span class="coin-symbol">@row.CoinSymbol</span>
+                                <span class="d-md-none d-block small text-muted">@T("Circulating supply") @DisplayFormat.Quantity(row.CirculatingSupply) @row.CoinSymbol</span>
                             </td>
-                            <td class="text-end">$@PriceFormatting.Price(row.Price)</td>
-                            <td class="text-end d-none d-md-table-cell">@PriceFormatting.Quantity(row.CirculatingSupply) @row.CoinSymbol</td>
-                            <td class="text-end fw-semibold">$@PriceFormatting.Compact(row.MarketCap)</td>
+                            <td class="text-end">$@DisplayFormat.Price(row.Price)</td>
+                            <td class="text-end d-none d-md-table-cell">@DisplayFormat.Quantity(row.CirculatingSupply) @row.CoinSymbol</td>
+                            <td class="text-end fw-semibold">$@DisplayFormat.Compact(row.MarketCap)</td>
                             <td class="text-end">
-                                <div>@PriceFormatting.Percent(row.SharePercent).Replace("+", "")</div>
+                                <div>@DisplayFormat.Percent(row.SharePercent).Replace("+", "")</div>
                                 <div class="progress mt-1 ms-auto market-cap-share" role="progressbar"
                                      aria-label="@(F("Share of total market cap for {0}", row.Name))"
                                      aria-valuemin="0" aria-valuemax="100"
@@ -161,7 +162,7 @@ else
                                     <div class="progress-bar" style="width: @(row.SharePercent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%"></div>
                                 </div>
                             </td>
-                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(row.Change24hPercent)">@PriceFormatting.Percent(row.Change24hPercent)</td>
+                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(row.Change24hPercent)">@DisplayFormat.Percent(row.Change24hPercent)</td>
                         </tr>
                     }
                 </tbody>
@@ -199,8 +200,8 @@ else
     // Colors for the market share bar and its legend, assigned in table order and repeated if there are more coins.
     private static readonly string[] SharePalette =
     [
-        "#1565d8", "#c62828", "#1d7a35", "#b26a00",
-        "#6a1b9a", "#00838f", "#ad1457", "#4e5d6c",
+        "#1565d8", "#b26a00", "#6a1b9a", "#00838f",
+        "#c62828", "#4e5d6c", "#ad1457", "#1d7a35",
     ];
 
     protected override async Task OnInitializedAsync()
