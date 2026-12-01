@@ -27,7 +27,13 @@ using CryptoDashboard.Domain.Prices;
 //   Date;Value
 //   2026-07-01;39000000
 //
-// Whenever a run changes any price, the money supply or the national debt, the UTC time of that run is written to
+// The US consumer price index for all urban consumers (FRED series CPIAUCSL, monthly, seasonally adjusted, index
+// 1982-1984 = 100) is written the same way to USDCPI.txt.gz:
+//
+//   Date;Value
+//   2026-10-01;337.476
+//
+// Whenever a run changes any price, the money supply, the national debt or the consumer price index, the UTC time of that run is written to
 // updated.txt in the output directory. The dashboard shows it as the time of the latest data.
 //
 // Usage:
@@ -60,6 +66,8 @@ const string MoneySupplySeriesId = "M2SL";
 const string MoneySupplyFileName = "USDM2.txt.gz";
 const string NationalDebtSeriesId = "GFDEBTN";
 const string NationalDebtFileName = "USDDebt.txt.gz";
+const string ConsumerPriceSeriesId = "CPIAUCSL";
+const string ConsumerPriceFileName = "USDCPI.txt.gz";
 
 var outputDir = "CryptoDashboard.Infrastructure/Data";
 var startDate = new DateOnly(2020, 1, 1);
@@ -152,7 +160,12 @@ foreach (var symbol in symbols)
 using var fred = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 fred.DefaultRequestHeaders.UserAgent.ParseAdd("CryptoUpdater/1.0 (+https://github.com)");
 
-foreach (var (seriesId, fileName) in new[] { (MoneySupplySeriesId, MoneySupplyFileName), (NationalDebtSeriesId, NationalDebtFileName) })
+foreach (var (seriesId, fileName) in new[]
+    {
+        (MoneySupplySeriesId, MoneySupplyFileName),
+        (NationalDebtSeriesId, NationalDebtFileName),
+        (ConsumerPriceSeriesId, ConsumerPriceFileName),
+    })
 {
     try
     {

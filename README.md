@@ -76,7 +76,10 @@ dotnet run --project CryptoUpdater
 Then commit the changed files in `CryptoDashboard.Infrastructure/Data/`; pushing to `main` triggers the deployment.
 
 The run also downloads the US M2 money stock (FRED series `M2SL`, monthly, billions of USD) into
-`USDM2.txt.gz`. The file is embedded like the price files and is read through `IMoneySupplyHistory`.
+`USDM2.txt.gz`, the total public debt (FRED series `GFDEBTN`) into `USDDebt.txt.gz`, and the US consumer price
+index (FRED series `CPIAUCSL`, monthly, index 1982-1984 = 100) into `USDCPI.txt.gz`. The files are embedded like the
+price files and are read through `IMoneySupplyHistory`, `INationalDebtHistory` and `IConsumerPriceHistory`. The
+Economy page shows them together.
 
 Options: `--output <dir>` (default `CryptoDashboard.Infrastructure/Data`), `--start <yyyy-MM-dd>` (first day
 for new files, default `2020-01-01`).
