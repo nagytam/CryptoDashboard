@@ -21,6 +21,12 @@ public class CryptoRegulationSurveyTests
     }
 
     [TestMethod]
+    public void Survey_HasAnAsOfDate()
+    {
+        Assert.AreNotEqual(default, Survey.AsOf);
+    }
+
+    [TestMethod]
     public void Survey_HasOneEntryPerCountryCode()
     {
         var codes = Survey.Countries.Select(c => c.Code).ToArray();

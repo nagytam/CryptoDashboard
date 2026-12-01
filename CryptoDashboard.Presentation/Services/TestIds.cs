@@ -16,6 +16,9 @@ public static class TestIds
     public const string PriceHistoryHeading = "price-history-heading";
     public const string MarketCapHeading = "market-cap-heading";
     public const string SettingsHeading = "settings-heading";
+    public const string PortfolioHeading = "portfolio-heading";
+    public const string WatchlistHeading = "watchlist-heading";
+    public const string AlertNotices = "alert-notices";
 
     // AI model page
     public const string AiModelChecklistProgress = "ai-model-checklist-progress";
@@ -63,6 +66,8 @@ public static class TestIds
     public const string RegulationMap = "regulation-map";
     public const string RegulationLegend = "regulation-legend";
     public const string RegulationTable = "regulation-table";
+    public const string RegulationAsOf = "regulation-as-of";
+    public const string PageError = "page-error";
 
     // Economy page
     public const string EconomyHeading = "economy-heading";
@@ -106,13 +111,4 @@ public static class TestIds
     public const string CurrencyResult = "currency-result";
     public const string CurrencyRatesTable = "currency-rates-table";
 
-    // Portfolio page
-    public const string PortfolioHeading = "portfolio-heading";
-    public const string PortfolioTotal = "portfolio-total";
-    public const string PortfolioGain = "portfolio-gain";
-    public const string PortfolioHoldings = "portfolio-holdings";
-    public const string PortfolioDay = "portfolio-day";
-    public const string PortfolioLatest = "portfolio-latest";
-    public const string PortfolioHistorical = "portfolio-historical";
-    public const string PortfolioAdd = "portfolio-add";
 }

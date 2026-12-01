@@ -2,64 +2,93 @@ using CryptoDashboard.Domain.Prices;
 
 namespace CryptoDashboard.Domain.Portfolio;
 
-/// <summary>
-/// A holding the user has entered: a quantity of one coin and, optionally, what the user paid for it in US dollars.
-/// The symbol is the coin's base symbol, such as "BTC" (the same as <see cref="CoinHistory.CoinSymbol"/>).
-/// </summary>
-public sealed record Holding(string Symbol, decimal Quantity, decimal? CostUsd);
+/// <summary>A price used to value a holding. <see cref="Date"/> is the day of a daily close; it is null for a live tick.</summary>
+public sealed record HoldingPrice(decimal Price, DateOnly? Date, bool IsLive = false);
 
-/// <summary>One holding valued on a day. The price is the close of the newest candle on or before that day.</summary>
-public sealed record HoldingValue(string Symbol, decimal Quantity, decimal PriceUsd, decimal ValueUsd, decimal? CostUsd);
-
-/// <summary>The value of a whole portfolio on a day, in US dollars.</summary>
-/// <param name="Date">The day the holdings are valued on.</param>
-/// <param name="Lines">The holdings that have a price on or before the day.</param>
-/// <param name="UnpricedSymbols">Holdings whose coin has no candle on or before the day. They are not in the total.</param>
-public sealed record PortfolioValue(
-    DateOnly Date,
-    IReadOnlyList<HoldingValue> Lines,
-    IReadOnlyList<string> UnpricedSymbols)
+public enum HoldingStatus
 {
-    /// <summary>The total value of the priced holdings in US dollars.</summary>
-    public decimal TotalUsd => Lines.Sum(line => line.ValueUsd);
+    /// <summary>The holding has a price and is valued.</summary>
+    Priced,
 
-    /// <summary>The total the user paid for the priced holdings, or null when no priced holding has a cost.</summary>
-    public decimal? CostUsd =>
-        Lines.Any(line => line.CostUsd is not null) ? Lines.Sum(line => line.CostUsd ?? 0m) : null;
+    /// <summary>There is no price for the coin, or none on or before the valuation date.</summary>
+    NoPrice,
 
-    /// <summary>The gain or loss in US dollars against the cost, or null when there is no cost.</summary>
-    public decimal? GainUsd => CostUsd is { } cost ? TotalUsd - cost : null;
+    /// <summary>The valuation date is before the purchase date, so the holding did not exist yet.</summary>
+    NotBoughtYet,
 }
 
-/// <summary>Values a portfolio from the daily prices. The coins are the daily price history of the chosen source.</summary>
+/// <summary>
+/// One holding valued. <see cref="Value"/> is the amount times the price. <see cref="Cost"/> and <see cref="ProfitLoss"/>
+/// are null when the purchase price is unknown or the holding is not priced.
+/// </summary>
+public sealed record HoldingLine(
+    Holding Holding,
+    HoldingStatus Status,
+    HoldingPrice? Price,
+    decimal? Value,
+    decimal? Cost,
+    decimal? ProfitLoss);
+
+/// <summary>
+/// The totals of a valuation. <see cref="Value"/> adds the priced holdings. <see cref="Cost"/> and <see cref="ProfitLoss"/>
+/// cover only the priced holdings that have a purchase price, and are null when there are none.
+/// </summary>
+public sealed record PortfolioSummary(decimal Value, decimal? Cost, decimal? ProfitLoss, int PricedCount, int Count);
+
 public static class PortfolioValuation
 {
     /// <summary>
-    /// Values the holdings on the given day. A holding's price is the close of its coin's newest candle on or before
-    /// the day, so a day without a candle (a weekend in a source that has none) keeps the price of the day before.
-    /// Symbols are matched without case, and a holding with several entries for one coin is valued as each entry.
+    /// Values each holding with the price of its symbol. The price is looked up with <paramref name="prices"/>;
+    /// <paramref name="asOf"/> is the valuation date, or null for the current value. A holding bought after that
+    /// date is reported as <see cref="HoldingStatus.NotBoughtYet"/> and left out of the totals.
     /// </summary>
-    public static PortfolioValue ValueOn(IReadOnlyList<Holding> holdings, IReadOnlyList<CoinHistory> coins, DateOnly date)
+    public static IReadOnlyList<HoldingLine> Value(
+        IEnumerable<Holding> holdings,
+        IReadOnlyDictionary<string, HoldingPrice> prices,
+        DateOnly? asOf)
     {
-        ArgumentNullException.ThrowIfNull(holdings);
-        ArgumentNullException.ThrowIfNull(coins);
-
-        var lines = new List<HoldingValue>();
-        var unpriced = new List<string>();
+        var lines = new List<HoldingLine>();
         foreach (var holding in holdings)
         {
-            var coin = coins.FirstOrDefault(c => string.Equals(c.CoinSymbol, holding.Symbol, StringComparison.OrdinalIgnoreCase));
-            var candle = coin?.Candles.LastOrDefault(c => c.Date <= date);
-            if (candle is null)
+            if (asOf is { } date && holding.PurchaseDate is { } bought && bought > date)
             {
-                unpriced.Add(holding.Symbol);
+                lines.Add(new HoldingLine(holding, HoldingStatus.NotBoughtYet, null, null, null, null));
                 continue;
             }
 
-            var price = candle.Close;
-            lines.Add(new HoldingValue(holding.Symbol, holding.Quantity, price, holding.Quantity * price, holding.CostUsd));
+            if (!prices.TryGetValue(holding.Symbol, out var price))
+            {
+                lines.Add(new HoldingLine(holding, HoldingStatus.NoPrice, null, null, null, null));
+                continue;
+            }
+
+            var value = holding.Amount * price.Price;
+            var cost = holding.PurchasePrice is { } purchase ? holding.Amount * purchase : (decimal?)null;
+            lines.Add(new HoldingLine(holding, HoldingStatus.Priced, price, value, cost, cost is { } c ? value - c : null));
         }
 
-        return new PortfolioValue(date, lines, unpriced);
+        return lines;
+    }
+
+    public static PortfolioSummary Summarise(IReadOnlyList<HoldingLine> lines)
+    {
+        var priced = lines.Where(line => line.Status == HoldingStatus.Priced).ToList();
+        var withCost = priced.Where(line => line.Cost is not null).ToList();
+        return new PortfolioSummary(
+            priced.Sum(line => line.Value ?? 0m),
+            withCost.Count == 0 ? null : withCost.Sum(line => line.Cost!.Value),
+            withCost.Count == 0 ? null : withCost.Sum(line => line.ProfitLoss!.Value),
+            priced.Count,
+            lines.Count);
+    }
+
+    /// <summary>
+    /// The price of a coin on a date: the close of that day, or of the most recent day before it when that day has no
+    /// candle. Null when the coin has no candle on or before the date.
+    /// </summary>
+    public static HoldingPrice? PriceOn(CoinHistory coin, DateOnly date)
+    {
+        var candle = coin.Candles.LastOrDefault(candle => candle.Date <= date);
+        return candle is null ? null : new HoldingPrice(candle.Close, candle.Date);
     }
 }

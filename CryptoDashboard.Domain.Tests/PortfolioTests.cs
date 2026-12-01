@@ -1,4 +1,3 @@
-using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Portfolio;
 using CryptoDashboard.Domain.Prices;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -6,81 +5,107 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace CryptoDashboard.Domain.Tests;
 
 [TestClass]
-public class PortfolioValuationTests
+public class PortfolioTests
 {
-    private static readonly CoinHistory Btc = new("BTCUSDT", "Bitcoin",
-    [
-        new CoinPrice(new DateOnly(2026, 1, 1), 0, 0, 0, 100m, 0),
-        new CoinPrice(new DateOnly(2026, 1, 3), 0, 0, 0, 120m, 0),
-    ]);
+    private static Holding Held(string symbol, decimal amount, DateOnly? bought = null, decimal? price = null, string? note = null) =>
+        new(Guid.NewGuid(), symbol, amount, bought, price, note);
 
     [TestMethod]
-    public void ValueOn_PricesEachHoldingAtTheCloseOfTheDay()
+    public void Check_AValidHolding_HasNoProblems()
     {
-        var holdings = new[] { new Holding("BTC", 2m, 150m) };
-
-        var valuation = PortfolioValuation.ValueOn(holdings, [Btc], new DateOnly(2026, 1, 3));
-
-        Assert.AreEqual(240m, valuation.TotalUsd);
-        Assert.AreEqual(150m, valuation.CostUsd);
-        Assert.AreEqual(90m, valuation.GainUsd);
+        Assert.AreEqual(0, HoldingRules.Check(Held("BTCUSDT", 0.5m, new DateOnly(2024, 1, 2), 40000m)).Count);
     }
 
     [TestMethod]
-    public void ValueOn_UsesTheNewestCandleOnOrBeforeTheDay()
+    public void Check_ReportsEveryBrokenRule()
     {
-        var valuation = PortfolioValuation.ValueOn([new Holding("BTC", 1m, null)], [Btc], new DateOnly(2026, 1, 2));
+        var problems = HoldingRules.Check(new Holding(Guid.NewGuid(), " ", 0m, null, -1m, new string('x', HoldingRules.MaxNoteLength + 1)));
 
-        Assert.AreEqual(100m, valuation.TotalUsd);
+        CollectionAssert.AreEqual(
+            new[] { HoldingProblem.SymbolMissing, HoldingProblem.AmountNotPositive, HoldingProblem.PurchasePriceNegative, HoldingProblem.NoteTooLong },
+            problems.ToArray());
     }
 
     [TestMethod]
-    public void ValueOn_BeforeTheFirstCandle_ReportsTheSymbolAsUnpriced()
+    public void Value_MultipliesTheAmountByThePrice()
     {
-        var valuation = PortfolioValuation.ValueOn([new Holding("BTC", 1m, null)], [Btc], new DateOnly(2025, 12, 31));
+        var prices = new Dictionary<string, HoldingPrice> { ["ETHUSDT"] = new(2000m, null, IsLive: true) };
 
-        Assert.IsEmpty(valuation.Lines);
-        Assert.AreEqual(0m, valuation.TotalUsd);
-        CollectionAssert.AreEqual(new[] { "BTC" }, valuation.UnpricedSymbols.ToList());
+        var lines = PortfolioValuation.Value([Held("ETHUSDT", 1.5m)], prices, null);
+
+        Assert.AreEqual(HoldingStatus.Priced, lines[0].Status);
+        Assert.AreEqual(3000m, lines[0].Value);
+        Assert.IsNull(lines[0].Cost, "no purchase price, so no cost");
+        Assert.IsNull(lines[0].ProfitLoss);
     }
 
     [TestMethod]
-    public void ValueOn_WithoutAnyCost_HasNoCostOrGain()
+    public void Value_WithAPurchasePrice_ComputesCostAndProfitOrLoss()
     {
-        var valuation = PortfolioValuation.ValueOn([new Holding("BTC", 1m, null)], [Btc], new DateOnly(2026, 1, 3));
+        var prices = new Dictionary<string, HoldingPrice> { ["BTCUSDT"] = new(50000m, new DateOnly(2024, 6, 1)) };
 
-        Assert.IsNull(valuation.CostUsd);
-        Assert.IsNull(valuation.GainUsd);
+        var line = PortfolioValuation.Value([Held("BTCUSDT", 2m, price: 40000m)], prices, null)[0];
+
+        Assert.AreEqual(80000m, line.Cost);
+        Assert.AreEqual(20000m, line.ProfitLoss);
     }
 
     [TestMethod]
-    public void ValueOn_MatchesSymbolsWithoutCase()
+    public void Value_WithoutAPrice_IsNoPriceAndLeftOutOfTheTotals()
     {
-        var valuation = PortfolioValuation.ValueOn([new Holding("btc", 1m, null)], [Btc], new DateOnly(2026, 1, 3));
+        var lines = PortfolioValuation.Value([Held("XRPUSDT", 10m)], new Dictionary<string, HoldingPrice>(), null);
 
-        Assert.AreEqual(120m, valuation.TotalUsd);
-    }
-}
-
-[TestClass]
-public class CurrencyListTests
-{
-    private static readonly IReadOnlyList<ExchangeRateHistory> Series =
-    [
-        new ExchangeRateHistory("EUR", "USD", "Euro", [new ExchangeRatePoint(new DateOnly(2026, 11, 20), 1.1m)]),
-        new ExchangeRateHistory("USD", "JPY", "Yen", [new ExchangeRatePoint(new DateOnly(2026, 11, 24), 150m)]),
-    ];
-
-    [TestMethod]
-    public void Currencies_ListsEveryCodeWithUsdOnceInAlphabeticalOrder()
-    {
-        CollectionAssert.AreEqual(new[] { "EUR", "JPY", "USD" }, CurrencyConversion.Currencies(Series).ToList());
+        Assert.AreEqual(HoldingStatus.NoPrice, lines[0].Status);
+        var summary = PortfolioValuation.Summarise(lines);
+        Assert.AreEqual(0m, summary.Value);
+        Assert.AreEqual(0, summary.PricedCount);
+        Assert.AreEqual(1, summary.Count);
     }
 
     [TestMethod]
-    public void LatestDate_IsTheNewestRateDayOfAnySeries()
+    public void Value_OnADateBeforeThePurchase_IsNotBoughtYet()
     {
-        Assert.AreEqual(new DateOnly(2026, 11, 24), CurrencyConversion.LatestDate(Series));
-        Assert.IsNull(CurrencyConversion.LatestDate([]));
+        var prices = new Dictionary<string, HoldingPrice> { ["BTCUSDT"] = new(30000m, new DateOnly(2024, 3, 1)) };
+
+        var line = PortfolioValuation.Value([Held("BTCUSDT", 1m, new DateOnly(2024, 6, 1))], prices, new DateOnly(2024, 3, 1))[0];
+
+        Assert.AreEqual(HoldingStatus.NotBoughtYet, line.Status);
+        Assert.IsNull(line.Value);
+    }
+
+    [TestMethod]
+    public void Summarise_AddsOnlyPricedHoldingsAndTheirCost()
+    {
+        var prices = new Dictionary<string, HoldingPrice>
+        {
+            ["BTCUSDT"] = new(50000m, null, IsLive: true),
+            ["ETHUSDT"] = new(2000m, null, IsLive: true),
+        };
+        var lines = PortfolioValuation.Value(
+            [Held("BTCUSDT", 1m, price: 25000m), Held("ETHUSDT", 10m), Held("SOLUSDT", 5m)],
+            prices,
+            null);
+
+        var summary = PortfolioValuation.Summarise(lines);
+
+        Assert.AreEqual(70000m, summary.Value);
+        Assert.AreEqual(25000m, summary.Cost, "only the BTC holding has a purchase price");
+        Assert.AreEqual(25000m, summary.ProfitLoss);
+        Assert.AreEqual(2, summary.PricedCount);
+        Assert.AreEqual(3, summary.Count);
+    }
+
+    [TestMethod]
+    public void PriceOn_UsesTheCloseOfTheDayOrTheLastDayBefore()
+    {
+        var coin = new CoinHistory("BTCUSDT", "Bitcoin", [
+            new CoinPrice(new DateOnly(2024, 1, 1), 1, 1, 1, 100m, 1),
+            new CoinPrice(new DateOnly(2024, 1, 3), 1, 1, 1, 300m, 1),
+        ]);
+
+        Assert.AreEqual(100m, PortfolioValuation.PriceOn(coin, new DateOnly(2024, 1, 1))!.Price);
+        Assert.AreEqual(100m, PortfolioValuation.PriceOn(coin, new DateOnly(2024, 1, 2))!.Price, "the 2nd has no candle");
+        Assert.AreEqual(new DateOnly(2024, 1, 1), PortfolioValuation.PriceOn(coin, new DateOnly(2024, 1, 2))!.Date);
+        Assert.IsNull(PortfolioValuation.PriceOn(coin, new DateOnly(2023, 12, 31)), "before the history starts");
     }
 }

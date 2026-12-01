@@ -19,7 +19,8 @@
             <NavLink href="economy" class="site-nav-link"><Icon Name="coins" Class="site-nav-icon" Size="16" />@T("Economy")</NavLink>
             <NavLink href="regulation" class="site-nav-link"><Icon Name="globe" Class="site-nav-icon" Size="16" />@T("Regulation")</NavLink>
             <NavLink href="currency" class="site-nav-link"><Icon Name="exchange" Class="site-nav-icon" Size="16" />@T("Currency")</NavLink>
-            <NavLink href="portfolio" class="site-nav-link"><Icon Name="wallet" Class="site-nav-icon" Size="16" />@T("Portfolio")</NavLink>
+            <NavLink href="portfolio" class="site-nav-link"><Icon Name="portfolio" Class="site-nav-icon" Size="16" />@T("Portfolio")</NavLink>
+            <NavLink href="watchlist" class="site-nav-link"><Icon Name="watchlist" Class="site-nav-icon" Size="16" />@T("Watchlist")</NavLink>
             <NavLink href="simulator" class="site-nav-link"><Icon Name="simulator" Class="site-nav-icon" Size="16" />@T("Simulator")</NavLink>
             <NavLink href="forecast" class="site-nav-link"><Icon Name="forecast" Class="site-nav-icon" Size="16" />@T("Forecast")</NavLink>
             <NavLink href="ai-model" class="site-nav-link"><Icon Name="ai" Class="site-nav-icon" Size="16" />@T("AI model")</NavLink>
@@ -33,13 +34,39 @@
 <main id="main" class="site-main">
     <article class="content">
         <AnalyticsNotice />
-        @Body
+        <AlertWatcher />
+        <ErrorBoundary @ref="_errorBoundary">
+            <ChildContent>@Body</ChildContent>
+            <ErrorContent>
+                <div class="alert alert-danger" role="alert" data-testid="@TestIds.PageError">
+                    <p class="mb-2">@T("This page could not be shown. The other pages still work.")</p>
+                    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="Recover">@T("Try again")</button>
+                </div>
+            </ErrorContent>
+        </ErrorBoundary>
     </article>
 </main>
 
 <footer class="site-footer">
     <div class="site-footer-inner">
-        <span>&copy; 2026 Tamas Nagy · MIT License</span>
+        <span>&copy; @DateTime.Now.Year Tamas Nagy · @T("MIT License")</span>
         <a href="disclaimer">@T("Disclaimer and third-party licenses")</a>
     </div>
 </footer>
+
+@implements IDisposable
+@inject NavigationManager Navigation
+
+@code {
+    // Set by the page boundary. The boundary logs the exception itself through ILogger; this only lets the user retry.
+    private ErrorBoundary? _errorBoundary;
+
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    // The layout outlives the pages, so a failed page is cleared when the user goes somewhere else.
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args) => _errorBoundary?.Recover();
+
+    private void Recover() => _errorBoundary?.Recover();
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}

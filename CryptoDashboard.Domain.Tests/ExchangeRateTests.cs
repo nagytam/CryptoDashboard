@@ -78,3 +78,26 @@ public class CurrencyConversionTests
         Assert.IsNull(CurrencyConversion.ConvertAmount(Series, 100m, "EUR", "USD", new DateOnly(2025, 1, 1)));
     }
 }
+
+[TestClass]
+public class CurrencyListTests
+{
+    private static readonly IReadOnlyList<ExchangeRateHistory> Series =
+    [
+        new ExchangeRateHistory("EUR", "USD", "Euro", [new ExchangeRatePoint(new DateOnly(2026, 11, 20), 1.1m)]),
+        new ExchangeRateHistory("USD", "JPY", "Yen", [new ExchangeRatePoint(new DateOnly(2026, 11, 24), 150m)]),
+    ];
+
+    [TestMethod]
+    public void Currencies_ListsEveryCodeWithUsdOnceInAlphabeticalOrder()
+    {
+        CollectionAssert.AreEqual(new[] { "EUR", "JPY", "USD" }, CurrencyConversion.Currencies(Series).ToList());
+    }
+
+    [TestMethod]
+    public void LatestDate_IsTheNewestRateDayOfAnySeries()
+    {
+        Assert.AreEqual(new DateOnly(2026, 11, 24), CurrencyConversion.LatestDate(Series));
+        Assert.IsNull(CurrencyConversion.LatestDate([]));
+    }
+}

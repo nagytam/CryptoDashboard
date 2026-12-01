@@ -10,6 +10,7 @@
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
 @inject LivePriceService PriceFeed
+@inject RealtimeSubscriptions Subscriptions
 @inject SettingsStore UserSettings
 
 <PageTitle>@T("Live prices") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
@@ -125,8 +126,8 @@ else
                 <div class="col-6">
                     <div class="card stat h-100">
                         <div class="stat-label">@T("24 h volume")</div>
-                        <div class="stat-value live-tile-value">@(_tick is null ? T("n/a") : PriceFormatting.Compact(_tick.Volume24h))</div>
-                        <div class="stat-sub">@_coinSymbol @(_tick is null ? "" : F("About {0} {1}", PriceFormatting.Compact(_tick.QuoteVolume24h), _quote))</div>
+                        <div class="stat-value live-tile-value">@(_tick is null ? T("n/a") : DisplayFormat.Compact(_tick.Volume24h))</div>
+                        <div class="stat-sub">@_coinSymbol @(_tick is null ? "" : F("About {0} {1}", DisplayFormat.Compact(_tick.QuoteVolume24h), _quote))</div>
                     </div>
                 </div>
                 <div class="col-6">
@@ -206,6 +207,7 @@ else
                 </div>
                 <div class="table-responsive">
                     <table class="table table-sm align-middle mb-0" data-testid="@TestIds.LivePriceTicks">
+                        <caption class="visually-hidden">@T("Recent ticks")</caption>
                         <thead>
                             <tr>
                                 <th scope="col" class="ps-3">@T("Time")</th>
@@ -248,7 +250,7 @@ else
                             {
                                 var state = StateOf(source.Name);
                                 <li class="d-flex justify-content-between align-items-center gap-2 py-1">
-                                    <a href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Name</a>
+                                    <a href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Name</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
                                     <span class="live-source-state live-source-state-@state.Kind">
                                         <span class="live-dot" aria-hidden="true"></span>@state.Text
                                     </span>
@@ -345,11 +347,11 @@ else
         _subscribedAtUtc = DateTime.UtcNow;
         if (_symbol.Length == 0 || _sources.Count == 0)
         {
-            PriceFeed.Stop();
+            Subscriptions.Clear(RealtimeOwners.LivePage);
         }
         else
         {
-            PriceFeed.Subscribe([_symbol], _sources.Select(source => source.Name));
+            Subscriptions.Set(RealtimeOwners.LivePage, [_symbol], _sources.Select(source => source.Name));
         }
 
         var coin = _coins.FirstOrDefault(coin => coin.Symbol == _symbol);
@@ -582,8 +584,8 @@ else
     public async ValueTask DisposeAsync()
     {
         PriceFeed.Changed -= OnLiveChanged;
-        // The streams are only for this page, so they close when the visitor leaves it.
-        PriceFeed.Stop();
+        // This page's stream closes when the visitor leaves it. Streams that other parts of the app need keep running.
+        Subscriptions.Clear(RealtimeOwners.LivePage);
         _clock?.Dispose();
         _clock = null;
         await ValueTask.CompletedTask;

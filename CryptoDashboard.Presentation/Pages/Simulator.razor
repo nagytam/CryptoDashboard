@@ -164,7 +164,7 @@ else
 
     @if (_error is not null)
     {
-        <div class="alert alert-danger">@_error</div>
+        <div class="alert alert-danger" role="alert">@_error</div>
     }
     else if (_result is { } result && _benchmark is { } benchmark)
     {
@@ -178,13 +178,14 @@ else
                     </div>
                     <div class="table-responsive mt-2">
                         <table class="table table-sm mb-2">
+                            <caption class="visually-hidden">@T("Optimiser results, best first")</caption>
                             <thead>
                                 <tr>
-                                    <th>#</th>
-                                    <th>@T("Parameters")</th>
-                                    <th class="text-end">@T("Final value")</th>
-                                    <th class="text-end">@T("Return")</th>
-                                    <th class="text-end">@T("Trades")</th>
+                                    <th scope="col">#</th>
+                                    <th scope="col">@T("Parameters")</th>
+                                    <th scope="col" class="text-end">@T("Final value")</th>
+                                    <th scope="col" class="text-end">@T("Return")</th>
+                                    <th scope="col" class="text-end">@T("Trades")</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -194,8 +195,8 @@ else
                                     <tr class="@(rank == 0 ? "table-success" : "")">
                                         <td>@(rank + 1)</td>
                                         <td>@row.Parameters</td>
-                                        <td class="text-end">$@PriceFormatting.Price(row.FinalValue)</td>
-                                        <td class="text-end @PriceStyle.ChangeClass(row.ReturnPercent)">@PriceFormatting.Percent(row.ReturnPercent)</td>
+                                        <td class="text-end">$@DisplayFormat.Price(row.FinalValue)</td>
+                                        <td class="text-end @PriceStyle.ChangeClass(row.ReturnPercent)">@DisplayFormat.Percent(row.ReturnPercent)</td>
                                         <td class="text-end">@row.TradeCount</td>
                                     </tr>
                                 }
@@ -213,30 +214,30 @@ else
             <div class="col-6 col-lg-3">
                 <div class="card stat is-accent">
                     <div class="stat-label">@T("Final value")</div>
-                    <div class="stat-value">$@PriceFormatting.Price(result.FinalValue)</div>
-                    <div class="small text-muted">@F("from {0}", "$" + PriceFormatting.Price(result.InitialInvestment))</div>
+                    <div class="stat-value">$@DisplayFormat.Price(result.FinalValue)</div>
+                    <div class="small text-muted">@F("from {0}", "$" + DisplayFormat.Price(result.InitialInvestment))</div>
                 </div>
             </div>
             <div class="col-6 col-lg-3">
                 <div class="card stat is-accent">
                     <div class="stat-label">@T("Total return")</div>
-                    <div class="stat-value @PriceStyle.ChangeClass(result.ReturnPercent)">@PriceFormatting.Percent(result.ReturnPercent)</div>
-                    <div class="small text-muted">@T("Buy and hold:") @PriceFormatting.Percent(benchmark.ReturnPercent)</div>
+                    <div class="stat-value @PriceStyle.ChangeClass(result.ReturnPercent)">@DisplayFormat.Percent(result.ReturnPercent)</div>
+                    <div class="small text-muted">@T("Buy and hold:") @DisplayFormat.Percent(benchmark.ReturnPercent)</div>
                 </div>
             </div>
             <div class="col-6 col-lg-3">
                 <div class="card stat is-accent">
                     <div class="stat-label">@T("Versus buy and hold")</div>
                     <div class="stat-value @PriceStyle.ChangeClass(result.FinalValue - benchmark.FinalValue)">
-                        @((result.FinalValue >= benchmark.FinalValue ? "+" : "-"))$@PriceFormatting.Price(Math.Abs(result.FinalValue - benchmark.FinalValue))
+                        @((result.FinalValue >= benchmark.FinalValue ? "+" : "-"))$@DisplayFormat.Price(Math.Abs(result.FinalValue - benchmark.FinalValue))
                     </div>
-                    <div class="small text-muted">@T("Buy and hold final value:") $@PriceFormatting.Price(benchmark.FinalValue)</div>
+                    <div class="small text-muted">@T("Buy and hold final value:") $@DisplayFormat.Price(benchmark.FinalValue)</div>
                 </div>
             </div>
             <div class="col-6 col-lg-3">
                 <div class="card stat is-accent">
                     <div class="stat-label">@T("Max drawdown")</div>
-                    <div class="stat-value">@PriceFormatting.Percent(result.MaxDrawdownPercent)</div>
+                    <div class="stat-value">@DisplayFormat.Percent(result.MaxDrawdownPercent)</div>
                     <div class="stat-sub">@F("{0} trades", result.Trades.Count) · @_strategyName</div>
                 </div>
             </div>
@@ -292,8 +293,8 @@ else
                                                    @onchange="e => SetSignals(run.Kind, e.Value is true)" />
                                         }
                                     </td>
-                                    <td class="text-end">$@PriceFormatting.Price(run.Result.FinalValue)</td>
-                                    <td class="text-end fw-semibold @PriceStyle.ChangeClass(run.Result.ReturnPercent)">@PriceFormatting.Percent(run.Result.ReturnPercent)</td>
+                                    <td class="text-end">$@DisplayFormat.Price(run.Result.FinalValue)</td>
+                                    <td class="text-end fw-semibold @PriceStyle.ChangeClass(run.Result.ReturnPercent)">@DisplayFormat.Percent(run.Result.ReturnPercent)</td>
                                     <td class="text-end">@run.Result.Trades.Count</td>
                                 </tr>
                             }
@@ -303,6 +304,33 @@ else
                 <div class="small text-muted mt-2">@T("The coin's closing price is drawn on the right-hand axis. Green triangles mark buys and red triangles mark sells. Each strategy's signals are shown or hidden separately.")</div>
             </div>
         </div>
+
+        @foreach (var metrics in new[] { SimulationMetrics.For(result) })
+        {
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-lg-4">
+                <div class="card stat">
+                    <div class="stat-label">@T("Time in market")</div>
+                    <div class="stat-value">@DisplayFormat.Fixed(metrics.TimeInMarketPercent, 1)%</div>
+                    <div class="stat-sub">@T("Share of the days the portfolio holds the coin")</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-4">
+                <div class="card stat">
+                    <div class="stat-label">@T("Annualised return")</div>
+                    <div class="stat-value">@(metrics.AnnualisedReturnPercent is { } annual ? DisplayFormat.Percent(annual) : T("n/a"))</div>
+                    <div class="stat-sub">@T("Compounded per year, for periods of 30 days or more")</div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="card stat">
+                    <div class="stat-label">@T("Winning trades")</div>
+                    <div class="stat-value">@F("{0} of {1}", metrics.WinningTrades, metrics.ClosedTrades)</div>
+                    <div class="stat-sub">@T("Closed round trips that made money after fees")</div>
+                </div>
+            </div>
+        </div>
+        }
 
         <div class="card mb-4">
             <div class="card-body p-2">
@@ -325,6 +353,7 @@ else
                             disabled="@(_fromDate is null && _toDate is null)"
                             @onclick="ClearCustomDates">@T("Clear dates")</button>
                 </div>
+                <p class="chart-hint px-2 pt-2 mb-0">@EquitySummary(result)</p>
                 <SfChart @key="(_runId, _signalsVersion)"
                          Height="420px"
                          Width="100%"
@@ -403,15 +432,16 @@ else
         {
             <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
                 <table class="table table-sm table-hover align-middle">
+                    <caption class="visually-hidden">@T("Simulated trades")</caption>
                     <thead>
                         <tr>
-                            <th>@T("Date")</th>
-                            <th>@T("Action")</th>
-                            <th class="text-end">@T("Price")</th>
-                            <th class="text-end">@T("Quantity")</th>
-                            <th class="text-end">@T("Amount (USD)")</th>
-                            <th class="text-end">@T("Fee (USD)")</th>
-                            <th class="text-end">@T("Portfolio after (USD)")</th>
+                            <th scope="col">@T("Date")</th>
+                            <th scope="col">@T("Action")</th>
+                            <th scope="col" class="text-end">@T("Price")</th>
+                            <th scope="col" class="text-end">@T("Quantity")</th>
+                            <th scope="col" class="text-end">@T("Amount (USD)")</th>
+                            <th scope="col" class="text-end">@T("Fee (USD)")</th>
+                            <th scope="col" class="text-end">@T("Portfolio after (USD)")</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -420,11 +450,11 @@ else
                             <tr>
                                 <td>@PriceFormatting.Date(trade.Date)</td>
                                 <td><span class="badge @(trade.Side == TradeSide.Buy ? "bg-success" : "bg-danger")">@(trade.Side == TradeSide.Buy ? T("Buy all") : T("Sell all"))</span></td>
-                                <td class="text-end">$@PriceFormatting.Price(trade.Price)</td>
-                                <td class="text-end">@PriceFormatting.Quantity(trade.Quantity) @_coinSymbol</td>
-                                <td class="text-end">$@PriceFormatting.Price(trade.Amount)</td>
-                                <td class="text-end">$@PriceFormatting.Price(trade.Fee)</td>
-                                <td class="text-end">$@PriceFormatting.Price(trade.PortfolioValue)</td>
+                                <td class="text-end">$@DisplayFormat.Price(trade.Price)</td>
+                                <td class="text-end">@DisplayFormat.Quantity(trade.Quantity) @_coinSymbol</td>
+                                <td class="text-end">$@DisplayFormat.Price(trade.Amount)</td>
+                                <td class="text-end">$@DisplayFormat.Price(trade.Fee)</td>
+                                <td class="text-end">$@DisplayFormat.Price(trade.PortfolioValue)</td>
                             </tr>
                         }
                     </tbody>
@@ -556,6 +586,25 @@ else
         _range, _fromDate, _toDate);
 
     /// <summary>True when a result is shown but the form has changed since it was calculated.</summary>
+    /// <summary>The start, end and change of the equity line, in words, for the chart's text alternative.</summary>
+    private string EquitySummary(SimulationResult result)
+    {
+        if (result.Equity.Count == 0)
+        {
+            return T("The chart has no days to show.");
+        }
+
+        var first = result.Equity[0];
+        var last = result.Equity[^1];
+        return F("Chart summary: {0} days from {1} to {2}. The portfolio value went from ${3} to ${4}, a change of {5}. The simulated trades table below lists every trade.",
+            result.Equity.Count,
+            PriceFormatting.Date(first.Date),
+            PriceFormatting.Date(last.Date),
+            DisplayFormat.Price(first.Value),
+            DisplayFormat.Price(last.Value),
+            DisplayFormat.Percent(result.ReturnPercent));
+    }
+
     private bool IsResultStale => _result is not null && _runInputs != CurrentInputs();
 
     /// <summary>The problem with each input, keyed by the input's id. Empty when the simulation can run.</summary>
@@ -877,32 +926,19 @@ else
         DateOnly.TryParse(value?.ToString(), CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : null;
 
     /// <summary>The first day of the period: the chosen From date, or the preset range counted back from the end.</summary>
-    private DateOnly? PeriodStart(CoinPrice latest)
-    {
-        if (_fromDate is { } from)
-        {
-            return from;
-        }
-
-        var end = _toDate ?? latest.Date;
-        return _range.Days is { } days ? end.AddDays(-days) : null;
-    }
+    private DateOnly? PeriodStart(CoinPrice latest) =>
+        SimulationPeriod.Start(latest.Date, _fromDate, _toDate, _range.Days);
 
     /// <summary>
     /// The candles from the start of the history up to the chosen To date. The strategies are computed on all of
     /// them, so their indicators are warmed up before the period starts; the simulator begins trading at the period's start.
     /// </summary>
     private IReadOnlyList<CoinPrice> HistoryThroughEnd(CoinHistory coin) =>
-        coin.Candles
-            .Where(c => _toDate is not { } end || c.Date <= end)
-            .ToList();
+        SimulationPeriod.ThroughEnd(coin.Candles, _toDate);
 
     /// <summary>The candles of the period, up to the chosen To date when there is one.</summary>
     private IReadOnlyList<CoinPrice> PeriodCandles(CoinHistory coin, DateOnly? from) =>
-        coin.Candles
-            .Where(c => from is not { } start || c.Date >= start)
-            .Where(c => _toDate is not { } end || c.Date <= end)
-            .ToList();
+        SimulationPeriod.Between(coin.Candles, from, _toDate);
 
     private string _strategyLabel => _strategy == StrategyKind.SmaCrossover ? T("SMA crossover") : T("RSI mean reversion");
 
