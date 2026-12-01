@@ -1,0 +1,49 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Services
+
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+            <h2 class="h6 mb-0">@T("Auto optimizer")</h2>
+            <span class="small text-muted">@F("Searched {0} parameter sets over the selected period. Best first.", SearchedCount)</span>
+        </div>
+        <div class="table-responsive mt-2">
+            <table class="table table-sm mb-2">
+                <caption class="visually-hidden">@T("Optimiser results, best first")</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">@T("Parameters")</th>
+                        <th scope="col" class="text-end">@T("Final value")</th>
+                        <th scope="col" class="text-end">@T("Return")</th>
+                        <th scope="col" class="text-end">@T("Trades")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var rank = 0; rank < Rows.Count; rank++)
+                    {
+                        var row = Rows[rank];
+                        <tr class="@(rank == 0 ? "table-success" : "")">
+                            <td>@(rank + 1)</td>
+                            <td>@row.Parameters</td>
+                            <td class="text-end">$@DisplayFormat.Price(row.FinalValue)</td>
+                            <td class="text-end @PriceStyle.ChangeClass(row.ReturnPercent)">@DisplayFormat.Percent(row.ReturnPercent)</td>
+                            <td class="text-end">@row.TradeCount</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="small text-muted">
+            @T("The best row is applied and simulated above. It was fitted to this same history, so it shows what would have worked in the past, not what will work next.")
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<OptimizationRow> Rows { get; set; } = [];
+
+    /// <summary>How many parameter sets the optimizer evaluated.</summary>
+    [Parameter] public int SearchedCount { get; set; }
+}

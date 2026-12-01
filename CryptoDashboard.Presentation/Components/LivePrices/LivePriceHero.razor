@@ -1,0 +1,64 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+@using static CryptoDashboard.Components.LiveFormat
+
+<section class="card live-hero h-100 @TrendClass(Trend, "is-")" aria-labelledby="live-price-heading">
+    <div class="card-body">
+        <div class="stat-label" id="live-price-heading">@T("Latest price")</div>
+        <div class="live-price-row" data-testid="@TestIds.LivePriceValue">
+            @if (Tick is null)
+            {
+                <span class="fs-5 text-muted">@T("Waiting for the first tick")</span>
+            }
+            else
+            {
+                <span @key="Tick" class="live-price @FlashClass(Trend)">@FormatPrice(Tick.Price)</span>
+                <span class="live-price-unit">@Quote</span>
+            }
+        </div>
+        <div class="live-move @ColorClass(Trend)">
+            <Icon Name="@IconFor(Trend)" Size="16" />
+            <span class="fw-semibold">@MoveText</span>
+            <span class="live-move-label">@T("Since the previous tick")</span>
+        </div>
+        <div class="stat-sub">@F("{0}, streamed live", CoinLabel)</div>
+
+        <div class="row g-2 mt-3 live-metrics">
+            <div class="col-6">
+                <div class="stat-label">@T("Change, live window")</div>
+                <div class="live-metric @PriceStyle.ChangeClass(WindowChange)">@PercentText(WindowChange)</div>
+                <div class="stat-sub">@(WindowStart is null ? T("n/a") : F("Since {0}", WindowStart))</div>
+            </div>
+            <div class="col-6">
+                <div class="stat-label">@T("Change, 24 h")</div>
+                <div class="live-metric @PriceStyle.ChangeClass(Tick?.ChangePercent24h)">@PercentText(Tick?.ChangePercent24h)</div>
+                <div class="stat-sub">@T("Rolling, as reported by the exchange")</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@code {
+    /// <summary>The newest tick of the selected coin, or null before the first one.</summary>
+    [Parameter] public LiveTick? Tick { get; set; }
+
+    /// <summary>The sign of the last move: 1 up, -1 down, 0 flat.</summary>
+    [Parameter] public int Trend { get; set; }
+
+    [Parameter, EditorRequired] public string MoveText { get; set; } = "";
+
+    /// <summary>The quote currency shown after the price, such as USDT.</summary>
+    [Parameter, EditorRequired] public string Quote { get; set; } = "";
+
+    [Parameter, EditorRequired] public string CoinLabel { get; set; } = "";
+
+    /// <summary>The change since the first tick of the live window, as a fraction.</summary>
+    [Parameter] public decimal? WindowChange { get; set; }
+
+    /// <summary>The time the live window starts, or null when there is not yet a window.</summary>
+    [Parameter] public string? WindowStart { get; set; }
+}

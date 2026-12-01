@@ -1,0 +1,14 @@
+@namespace CryptoDashboard.Components
+
+@if (Errors.TryGetValue(Id, out var message))
+{
+    <div class="invalid-feedback d-block">@message</div>
+}
+
+@code {
+    /// <summary>The problem with each input, keyed by the input's id.</summary>
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, string> Errors { get; set; } = new Dictionary<string, string>();
+
+    /// <summary>The id of the input whose message is shown, if it has one.</summary>
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+}

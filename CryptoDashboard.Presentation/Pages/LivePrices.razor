@@ -8,6 +8,7 @@
 @using CryptoDashboard.Components
 @using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Services
+@using static CryptoDashboard.Components.LiveFormat
 @inject IPriceHistory PriceHistory
 @inject LivePriceService PriceFeed
 @inject RealtimeSubscriptions Subscriptions
@@ -57,228 +58,52 @@ else
 
     <div class="row g-3 mb-3">
         <div class="col-12 col-lg-7">
-            <section class="card live-hero h-100 @TrendClass(_trend, "is-")" aria-labelledby="live-price-heading">
-                <div class="card-body">
-                    <div class="stat-label" id="live-price-heading">@T("Latest price")</div>
-                    <div class="live-price-row" data-testid="@TestIds.LivePriceValue">
-                        @if (_tick is null)
-                        {
-                            <span class="fs-5 text-muted">@T("Waiting for the first tick")</span>
-                        }
-                        else
-                        {
-                            <span @key="_tick" class="live-price @FlashClass(_trend)">@FormatPrice(_tick.Price)</span>
-                            <span class="live-price-unit">@_quote</span>
-                        }
-                    </div>
-                    <div class="live-move @ColorClass(_trend)">
-                        <Icon Name="@IconFor(_trend)" Size="16" />
-                        <span class="fw-semibold">@_moveText</span>
-                        <span class="live-move-label">@T("Since the previous tick")</span>
-                    </div>
-                    <div class="stat-sub">@F("{0}, streamed live", _coinLabel)</div>
-
-                    <div class="row g-2 mt-3 live-metrics">
-                        <div class="col-6">
-                            <div class="stat-label">@T("Change, live window")</div>
-                            <div class="live-metric @PriceStyle.ChangeClass(_windowChange)">@PercentText(_windowChange)</div>
-                            <div class="stat-sub">@(_windowStart is null ? T("n/a") : F("Since {0}", _windowStart))</div>
-                        </div>
-                        <div class="col-6">
-                            <div class="stat-label">@T("Change, 24 h")</div>
-                            <div class="live-metric @PriceStyle.ChangeClass(_tick?.ChangePercent24h)">@PercentText(_tick?.ChangePercent24h)</div>
-                            <div class="stat-sub">@T("Rolling, as reported by the exchange")</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <LivePriceHero Tick="@_tick"
+                           Trend="@_trend"
+                           MoveText="@_moveText"
+                           Quote="@_quote"
+                           CoinLabel="@_coinLabel"
+                           WindowChange="@_windowChange"
+                           WindowStart="@_windowStart" />
         </div>
-
         <div class="col-12 col-lg-5">
-            <div class="row g-3 h-100">
-                <div class="col-6">
-                    <div class="card stat h-100">
-                        <div class="stat-label">@T("24 h high")</div>
-                        <div class="stat-value live-tile-value">@(_tick is null ? T("n/a") : FormatPrice(_tick.High24h))</div>
-                        <div class="stat-sub">@_quote</div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="card stat h-100">
-                        <div class="stat-label">@T("24 h low")</div>
-                        <div class="stat-value live-tile-value">@(_tick is null ? T("n/a") : FormatPrice(_tick.Low24h))</div>
-                        <div class="stat-sub">@_quote</div>
-                    </div>
-                </div>
-                <div class="col-12">
-                    <div class="card stat">
-                        <div class="stat-label">@T("Position in the 24 h range")</div>
-                        <div class="live-range" role="img" aria-label="@RangeLabel()">
-                            <span class="live-range-marker" style="left:@Invariant((double)(_rangePercent ?? 0m))%"></span>
-                        </div>
-                        <div class="d-flex justify-content-between small text-muted">
-                            <span>@(_tick is null ? "" : FormatPrice(_tick.Low24h))</span>
-                            <span>@(_rangePercent is null ? T("n/a") : _rangePercent.Value.ToString("0", CultureInfo.InvariantCulture) + "%")</span>
-                            <span>@(_tick is null ? "" : FormatPrice(_tick.High24h))</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="card stat h-100">
-                        <div class="stat-label">@T("24 h volume")</div>
-                        <div class="stat-value live-tile-value">@(_tick is null ? T("n/a") : DisplayFormat.Compact(_tick.Volume24h))</div>
-                        <div class="stat-sub">@_coinSymbol @(_tick is null ? "" : F("About {0} {1}", DisplayFormat.Compact(_tick.QuoteVolume24h), _quote))</div>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="card stat h-100">
-                        <div class="stat-label">@T("Last tick")</div>
-                        <div class="stat-value live-tile-value" data-testid="@TestIds.LivePriceTime">@_lastTick</div>
-                        <div class="stat-sub">@(_tick is null ? T("Time of the latest update, UTC") : F("Updated {0} s ago", AgeSeconds()))</div>
-                    </div>
-                </div>
-            </div>
+            <LivePriceTiles Tick="@_tick"
+                            Quote="@_quote"
+                            CoinSymbol="@_coinSymbol"
+                            RangePercent="@_rangePercent"
+                            RangeLabel="@RangeLabel()"
+                            LastTick="@_lastTick"
+                            AgeSeconds="@AgeSeconds()" />
         </div>
     </div>
 
-    <section class="card live-chart-card mb-3" aria-labelledby="live-chart-heading">
-        <div class="card-body">
-            <div class="chart-toolbar">
-                <div>
-                    <h2 class="h5 mb-0" id="live-chart-heading">@T("Live chart")</h2>
-                    <div class="chart-hint">@F("The last {0} ticks, newest on the right.", LivePriceService.HistoryLength)</div>
-                </div>
-                @if (_history.Count >= 2)
-                {
-                    <div class="small text-muted live-chart-scale">
-                        <span>@F("High {0}", _chartMax)</span> · <span>@F("Low {0}", _chartMin)</span>
-                    </div>
-                }
-            </div>
-
-            @if (_history.Count < 2)
-            {
-                <p class="text-muted mb-0">@T("Need at least two ticks to draw the chart.")</p>
-            }
-            else
-            {
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-                    <span class="chart-hint">@T("Drag or scroll to zoom and pan on both the time and the price axis. Reset returns to the full window.")</span>
-                    <button type="button" class="btn btn-sm btn-outline-primary" data-testid="@TestIds.LivePriceChartReset"
-                            @onclick="ResetChart">@T("Reset zoom")</button>
-                </div>
-                <div data-testid="@TestIds.LivePriceChart">
-                    <SfChart @key="@($"{_symbol}-{_chartKey}")"
-                             Height="320px"
-                             Width="100%"
-                             EnableAnimation="false"
-                             Theme="Syncfusion.Blazor.Theme.Bootstrap5">
-                        <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
-                                           LabelFormat="HH:mm:ss"
-                                           Title="@T("Time, UTC")"
-                                           EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
-                        <ChartPrimaryYAxis LabelFormat="@_priceLabelFormat" Title="@F("Price ({0})", _quote)" />
-                        <ChartTooltipSettings Enable="true" />
-                        <ChartZoomSettings EnableSelectionZooming="true"
-                                           EnablePan="true"
-                                           EnableMouseWheelZooming="true" />
-                        <ChartLegendSettings Visible="false" />
-                        <ChartSeriesCollection>
-                            <ChartSeries DataSource="_chartPoints"
-                                         Type="ChartSeriesType.Line"
-                                         Name="@_coinSymbol"
-                                         XName="Date"
-                                         YName="Value"
-                                         Fill="@TrendColor(_windowTrend)"
-                                         Width="2" />
-                        </ChartSeriesCollection>
-                    </SfChart>
-                </div>
-            }
-            <p class="small text-muted mt-3 mb-0">@T("Green means the price rose since the previous tick, red means it fell.")</p>
-        </div>
-    </section>
+    <LiveChartCard HistoryLength="@LivePriceService.HistoryLength"
+                   HistoryCount="@_history.Count"
+                   Symbol="@_symbol"
+                   ChartKey="@_chartKey"
+                   Points="@_chartPoints"
+                   ChartMin="@_chartMin"
+                   ChartMax="@_chartMax"
+                   PriceLabelFormat="@_priceLabelFormat"
+                   Quote="@_quote"
+                   CoinSymbol="@_coinSymbol"
+                   WindowTrend="@_windowTrend"
+                   OnReset="@ResetChart" />
 
     <div class="row g-3">
         <div class="col-12 col-lg-8">
-            <section class="card h-100" aria-labelledby="live-ticks-heading">
-                <div class="card-body pb-0">
-                    <h2 class="h5" id="live-ticks-heading">@T("Recent ticks")</h2>
-                </div>
-                <div class="table-responsive">
-                    <table class="table table-sm align-middle mb-0" data-testid="@TestIds.LivePriceTicks">
-                        <caption class="visually-hidden">@T("Recent ticks")</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col" class="ps-3">@T("Time")</th>
-                                <th scope="col" class="text-end">@T("Price")</th>
-                                <th scope="col" class="text-end">@T("Change")</th>
-                                <th scope="col" class="pe-3">@T("Source")</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var row in _rows)
-                            {
-                                <tr>
-                                    <td class="ps-3 cell-note">@row.Time</td>
-                                    <td class="text-end fw-semibold">@row.Price</td>
-                                    <td class="text-end @row.ColorClass">
-                                        <Icon Name="@row.Icon" Size="14" />
-                                        <span>@row.Change</span>
-                                    </td>
-                                    <td class="pe-3 small text-muted">@row.Source</td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+            <RecentTicksTable Rows="@_rows" />
         </div>
-
         <div class="col-12 col-lg-4">
-            <section class="card h-100" aria-labelledby="live-source-heading">
-                <div class="card-body">
-                    <h2 class="h5" id="live-source-heading">@T("Realtime data source")</h2>
-                    @if (_sources.Count == 0)
-                    {
-                        <p class="text-muted mb-0">@T("No realtime data source is selected in Settings.")</p>
-                    }
-                    else
-                    {
-                        <ul class="list-unstyled mb-0 live-sources" data-testid="@TestIds.LivePriceSource">
-                            @foreach (var source in _sources)
-                            {
-                                var state = StateOf(source.Name);
-                                <li class="d-flex justify-content-between align-items-center gap-2 py-1">
-                                    <a href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Name</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                                    <span class="live-source-state live-source-state-@state.Kind">
-                                        <span class="live-dot" aria-hidden="true"></span>@state.Text
-                                    </span>
-                                </li>
-                            }
-                        </ul>
-                    }
-                    @if (CanReconnect)
-                    {
-                        <button type="button" class="btn btn-sm btn-outline-primary mt-3" data-testid="@TestIds.LivePriceReconnect" @onclick="Reconnect">@T("Reconnect")</button>
-                    }
-                    @if (_tick is not null)
-                    {
-                        <p class="small text-muted mt-3 mb-0">@F("The latest tick came from {0}.", _tick.Source)</p>
-                    }
-                    else if (NoTickYet)
-                    {
-                        <div class="alert alert-warning small mt-3 mb-0" data-testid="@TestIds.LivePriceNoTick">
-                            @F("No tick for {0} from the selected sources after {1} seconds. An exchange that does not list this coin sends no price for it. Choose another coin, or select other sources in Settings.", _coinSymbol, NoTickTimeoutSeconds)
-                            <a href="/settings" class="d-block mt-1">@T("Open Settings")</a>
-                        </div>
-                    }
-                    else if (_sources.Count > 0 && _symbol.Length > 0)
-                    {
-                        <p class="small text-muted mt-3 mb-0">@T("An exchange that does not list this coin sends no price for it.")</p>
-                    }
-                </div>
-            </section>
+            <RealtimeSourcesCard Sources="@_sources"
+                                 Tick="@_tick"
+                                 CoinSymbol="@_coinSymbol"
+                                 NoTickYet="@NoTickYet"
+                                 CanReconnect="@CanReconnect"
+                                 ShowAwaitingHint="@(_sources.Count > 0 && _symbol.Length > 0)"
+                                 TimeoutSeconds="@NoTickTimeoutSeconds"
+                                 StateOf="@StateOf"
+                                 OnReconnect="@Reconnect" />
         </div>
     </div>
 }
@@ -287,10 +112,6 @@ else
     private const int TableRows = 50;
     private const int StaleAfterSeconds = 30;
     private const int NoTickTimeoutSeconds = 15;
-    // Trend colours, the same green and red as the candle charts.
-    private const string UpColor = "#1d7a35";
-    private const string DownColor = "#c62828";
-    private const string FlatColor = "#1565d8";
 
     private IReadOnlyList<CoinHistory> _coins = [];
     private IReadOnlyList<RealtimeSource> _sources = [];
@@ -319,8 +140,6 @@ else
     // Bumped by the reset button, which rebuilds the chart and so drops the zoom and pan.
     private int _chartKey;
     private List<TickRow> _rows = [];
-
-    private sealed record TickRow(string Time, string Price, string Change, string Source, string Icon, string ColorClass);
 
     protected override async Task OnInitializedAsync()
     {
@@ -419,29 +238,7 @@ else
         _priceLabelFormat = PriceAxisFormat(low, high);
     }
 
-    /// <summary>
-    /// A price axis format with enough decimals for the spacing of its ticks, so a coin priced at 0.00001234
-    /// is not labelled as zeros, while a coin priced at 60,000 keeps two decimals.
-    /// </summary>
-    private static string PriceAxisFormat(decimal low, decimal high)
-    {
-        // The axis shows about five ticks across the visible range.
-        var step = high > low ? (high - low) / 5m : high;
-        if (step <= 0)
-        {
-            return "#,##0.00";
-        }
-
-        var decimals = step >= 1
-            ? 2
-            : Math.Clamp(1 - (int)Math.Floor(Math.Log10((double)step)), 2, 10);
-        return "#,##0." + new string('0', decimals);
-    }
-
     private void ResetChart() => _chartKey++;
-
-    private static string TrendColor(int sign) =>
-        sign > 0 ? UpColor : sign < 0 ? DownColor : FlatColor;
 
     private void BuildRows()
     {
@@ -550,36 +347,6 @@ else
         _rangePercent is null
             ? T("n/a")
             : F("{0}% of the 24 h range", _rangePercent.Value.ToString("0", CultureInfo.InvariantCulture));
-
-    /// <summary>A number for CSS and SVG, always with a dot as the decimal separator whatever the language.</summary>
-    private static string Invariant(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
-
-    /// <summary>Price text: whole numbers keep two decimals, small prices keep the significant digits.</summary>
-    private static string FormatPrice(decimal price) =>
-        price.ToString(price >= 1 ? "#,0.00######" : "0.########", CultureInfo.InvariantCulture);
-
-    private static string SignedPrice(decimal value) =>
-        value.ToString("+#,0.########;-#,0.########;0", CultureInfo.InvariantCulture);
-
-    private static string SignedPercent(decimal? fraction) =>
-        fraction is null ? "" : $"({fraction.Value.ToString("+0.000%;-0.000%;0.000%", CultureInfo.InvariantCulture)})";
-
-    private static string PercentText(decimal? fraction) =>
-        fraction is null ? "n/a" : fraction.Value.ToString("+0.00%;-0.00%;0.00%", CultureInfo.InvariantCulture);
-
-    /// <summary>The colour of a move: green up, red down, muted when the price did not move.</summary>
-    private static string ColorClass(int sign) =>
-        sign > 0 ? "text-success" : sign < 0 ? "text-danger" : "text-muted";
-
-    private static string IconFor(int sign) =>
-        sign > 0 ? "up" : sign < 0 ? "down" : "flat";
-
-    /// <summary>The flash that runs once when a price moves. The element is keyed by the tick, so each tick replays it.</summary>
-    private static string FlashClass(int sign) =>
-        sign > 0 ? "live-flash-up" : sign < 0 ? "live-flash-down" : "";
-
-    private static string TrendClass(int sign, string prefix) =>
-        sign > 0 ? prefix + "up" : sign < 0 ? prefix + "down" : prefix + "flat";
 
     public async ValueTask DisposeAsync()
     {

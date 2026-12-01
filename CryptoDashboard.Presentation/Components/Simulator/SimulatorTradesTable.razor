@@ -1,0 +1,61 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Simulation
+@using CryptoDashboard.Services
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <h2 class="h5 mb-0">@T("Simulated trades")</h2>
+    <button type="button" class="btn btn-sm btn-outline-primary" disabled="@(Result.Trades.Count == 0)" @onclick="() => OnExport.InvokeAsync()">@T("Export CSV")</button>
+</div>
+@if (ExportError is not null)
+{
+    <div class="alert alert-danger mt-2 mb-0 py-2" role="alert">@ExportError</div>
+}
+@if (Result.Trades.Count == 0)
+{
+    <p class="text-muted">@T("The strategy did not trade in this period.")</p>
+}
+else
+{
+    <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
+        <table class="table table-sm table-hover align-middle">
+            <caption class="visually-hidden">@T("Simulated trades")</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@T("Date")</th>
+                    <th scope="col">@T("Action")</th>
+                    <th scope="col" class="text-end">@T("Price")</th>
+                    <th scope="col" class="text-end">@T("Quantity")</th>
+                    <th scope="col" class="text-end">@T("Amount (USD)")</th>
+                    <th scope="col" class="text-end">@T("Fee (USD)")</th>
+                    <th scope="col" class="text-end">@T("Portfolio after (USD)")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var trade in Result.Trades)
+                {
+                    <tr>
+                        <td>@PriceFormatting.Date(trade.Date)</td>
+                        <td><span class="badge @(trade.Side == TradeSide.Buy ? "bg-success" : "bg-danger")">@(trade.Side == TradeSide.Buy ? T("Buy all") : T("Sell all"))</span></td>
+                        <td class="text-end">$@DisplayFormat.Price(trade.Price)</td>
+                        <td class="text-end">@DisplayFormat.Quantity(trade.Quantity) @CoinSymbol</td>
+                        <td class="text-end">$@DisplayFormat.Price(trade.Amount)</td>
+                        <td class="text-end">$@DisplayFormat.Price(trade.Fee)</td>
+                        <td class="text-end">$@DisplayFormat.Price(trade.PortfolioValue)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public SimulationResult Result { get; set; } = null!;
+
+    [Parameter, EditorRequired] public string CoinSymbol { get; set; } = "";
+
+    /// <summary>The message when the CSV could not be downloaded, or null.</summary>
+    [Parameter] public string? ExportError { get; set; }
+
+    [Parameter] public EventCallback OnExport { get; set; }
+}

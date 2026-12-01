@@ -1,0 +1,74 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Settings
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+
+<section class="card h-100" aria-labelledby="live-source-heading">
+    <div class="card-body">
+        <h2 class="h5" id="live-source-heading">@T("Realtime data source")</h2>
+        @if (Sources.Count == 0)
+        {
+            <p class="text-muted mb-0">@T("No realtime data source is selected in Settings.")</p>
+        }
+        else
+        {
+            <ul class="list-unstyled mb-0 live-sources" data-testid="@TestIds.LivePriceSource">
+                @foreach (var source in Sources)
+                {
+                    var state = StateOf(source.Name);
+                    <li class="d-flex justify-content-between align-items-center gap-2 py-1">
+                        <a href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Name</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                        <span class="live-source-state live-source-state-@state.Kind">
+                            <span class="live-dot" aria-hidden="true"></span>@state.Text
+                        </span>
+                    </li>
+                }
+            </ul>
+        }
+        @if (CanReconnect)
+        {
+            <button type="button" class="btn btn-sm btn-outline-primary mt-3" data-testid="@TestIds.LivePriceReconnect" @onclick="() => OnReconnect.InvokeAsync()">@T("Reconnect")</button>
+        }
+        @if (Tick is not null)
+        {
+            <p class="small text-muted mt-3 mb-0">@F("The latest tick came from {0}.", Tick.Source)</p>
+        }
+        else if (NoTickYet)
+        {
+            <div class="alert alert-warning small mt-3 mb-0" data-testid="@TestIds.LivePriceNoTick">
+                @F("No tick for {0} from the selected sources after {1} seconds. An exchange that does not list this coin sends no price for it. Choose another coin, or select other sources in Settings.", CoinSymbol, TimeoutSeconds)
+                <a href="/settings" class="d-block mt-1">@T("Open Settings")</a>
+            </div>
+        }
+        else if (ShowAwaitingHint)
+        {
+            <p class="small text-muted mt-3 mb-0">@T("An exchange that does not list this coin sends no price for it.")</p>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<RealtimeSource> Sources { get; set; } = [];
+
+    /// <summary>The newest tick of the selected coin, or null before the first one.</summary>
+    [Parameter] public LiveTick? Tick { get; set; }
+
+    [Parameter, EditorRequired] public string CoinSymbol { get; set; } = "";
+
+    /// <summary>True when the subscription has run for the timeout without a tick of the coin.</summary>
+    [Parameter] public bool NoTickYet { get; set; }
+
+    /// <summary>True when the feed failed or is retrying, or its last tick is old.</summary>
+    [Parameter] public bool CanReconnect { get; set; }
+
+    /// <summary>Whether a coin is selected and sources are chosen, so the "no price from an exchange" note applies.</summary>
+    [Parameter] public bool ShowAwaitingHint { get; set; }
+
+    [Parameter] public int TimeoutSeconds { get; set; }
+
+    /// <summary>The state word and its colour class for a source, by its name.</summary>
+    [Parameter, EditorRequired] public Func<string, (string Kind, string Text)> StateOf { get; set; } = _ => ("idle", "");
+
+    [Parameter] public EventCallback OnReconnect { get; set; }
+}

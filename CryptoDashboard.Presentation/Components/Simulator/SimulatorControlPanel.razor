@@ -1,0 +1,164 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Simulation
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Domain.Simulation
+@using CryptoDashboard.Services
+
+<div class="card control-panel mb-4">
+    <div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label" for="sim-coin">@T("Coin")</label>
+                <select id="sim-coin" class="form-select" @bind="Form.Symbol" @bind:after="() => OnCoinChanged.InvokeAsync()">
+                    @foreach (var coin in Coins)
+                    {
+                        <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label" for="sim-strategy">@T("Strategy")</label>
+                <select id="sim-strategy" class="form-select" @bind="Form.Strategy">
+                    <option value="@StrategyKind.BuyAndHold">@T("Buy and hold")</option>
+                    <option value="@StrategyKind.SmaCrossover">@T("SMA crossover (trend following)")</option>
+                    <option value="@StrategyKind.RsiMeanReversion">@T("RSI mean reversion")</option>
+                </select>
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="sim-investment">@T("Initial buy (USD)")</label>
+                <input id="sim-investment" type="number" min="1" step="any" class="@SimulatorFields.InputClass(Errors, "sim-investment", "form-control")" @bind="Form.Investment" />
+                <SimulatorFieldError Errors="Errors" Id="sim-investment" />
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="sim-fee">@T("Fee per trade (%)")</label>
+                <input id="sim-fee" type="number" min="0" max="99" step="0.01" class="@SimulatorFields.InputClass(Errors, "sim-fee", "form-control")" @bind="Form.FeePercent" />
+                <SimulatorFieldError Errors="Errors" Id="sim-fee" />
+            </div>
+        </div>
+
+        @if (Form.Strategy == StrategyKind.SmaCrossover)
+        {
+            <div class="row g-3 mt-0">
+                <div class="col-6 col-lg-3">
+                    <label class="form-label" for="sim-fast">@T("Fast average (days)")</label>
+                    <input id="sim-fast" type="number" min="1" step="1" class="@SimulatorFields.InputClass(Errors, "sim-fast", "form-control")" @bind="Form.FastPeriod" />
+                    <SimulatorFieldError Errors="Errors" Id="sim-fast" />
+                </div>
+                <div class="col-6 col-lg-3">
+                    <label class="form-label" for="sim-slow">@T("Slow average (days)")</label>
+                    <input id="sim-slow" type="number" min="2" step="1" class="@SimulatorFields.InputClass(Errors, "sim-slow", "form-control")" @bind="Form.SlowPeriod" />
+                    <SimulatorFieldError Errors="Errors" Id="sim-slow" />
+                </div>
+            </div>
+        }
+        else if (Form.Strategy == StrategyKind.RsiMeanReversion)
+        {
+            <div class="row g-3 mt-0">
+                <div class="col-6 col-lg-3">
+                    <label class="form-label" for="sim-rsi-period">@T("RSI period (days)")</label>
+                    <input id="sim-rsi-period" type="number" min="2" step="1" class="@SimulatorFields.InputClass(Errors, "sim-rsi-period", "form-control")" @bind="Form.RsiPeriod" />
+                    <SimulatorFieldError Errors="Errors" Id="sim-rsi-period" />
+                </div>
+                <div class="col-6 col-lg-3">
+                    <label class="form-label" for="sim-oversold">@T("Buy below RSI")</label>
+                    <input id="sim-oversold" type="number" min="1" max="99" step="1" class="@SimulatorFields.InputClass(Errors, "sim-oversold", "form-control")" @bind="Form.Oversold" />
+                    <SimulatorFieldError Errors="Errors" Id="sim-oversold" />
+                </div>
+                <div class="col-6 col-lg-3">
+                    <label class="form-label" for="sim-overbought">@T("Sell above RSI")</label>
+                    <input id="sim-overbought" type="number" min="1" max="99" step="1" class="@SimulatorFields.InputClass(Errors, "sim-overbought", "form-control")" @bind="Form.Overbought" />
+                    <SimulatorFieldError Errors="Errors" Id="sim-overbought" />
+                </div>
+            </div>
+        }
+
+        @if (Form.Strategy != StrategyKind.BuyAndHold && OptimalDefaults.For(Form.Symbol) is not null)
+        {
+            @if (OptimalFitted)
+            {
+                <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mt-2">
+                    <span>@T("Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history.")</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@Optimizing"
+                            @onclick="() => OnRestoreOptimal.InvokeAsync()">@T("Restore optimal values")</button>
+                </div>
+            }
+            else
+            {
+                <div class="small text-muted mt-2">
+                    @F("The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}.", DailySource)
+                </div>
+            }
+        }
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+            <div class="btn-group" role="group" aria-label="@(T("Simulation period"))">
+                @foreach (var range in Ranges)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(range == Range ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(range == Range)"
+                            @onclick="() => OnRangeSelected.InvokeAsync(range)">@range.Label</button>
+                }
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-primary" disabled="@(Optimizing || Errors.Count > 0)"
+                        @onclick="() => OnOptimize.InvokeAsync()">@T("Optimise parameters")</button>
+                <button type="button" class="btn btn-primary" disabled="@(Optimizing || Errors.Count > 0)" @onclick="() => OnRun.InvokeAsync()">@T("Run simulation")</button>
+            </div>
+        </div>
+
+        <p class="small text-muted mt-2 mb-0">
+            @T("Optimise parameters searches the parameter grid of the selected strategy over the selected coin and period, fills in the best values and runs the simulation.")
+        </p>
+
+        @if (Optimizing)
+        {
+            <div class="mt-3">
+                <div class="d-flex justify-content-between small text-muted">
+                    <span>@F("Optimizing {0} parameters…", StrategyLabel)</span>
+                    <span>@((int)(Progress * 100))%</span>
+                </div>
+                <div class="progress" role="progressbar" aria-label="@(T("Optimizer progress"))" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@((int)(Progress * 100))">
+                    <div class="progress-bar" style="width: @((int)(Progress * 100))%"></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<CoinHistory> Coins { get; set; } = [];
+
+    /// <summary>The parameter fields. The panel binds them directly, so the page sees each change.</summary>
+    [Parameter, EditorRequired] public SimulatorForm Form { get; set; } = new();
+
+    /// <summary>The problem with each input, keyed by the input's id. A non-empty set disables the run buttons.</summary>
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, string> Errors { get; set; } = new Dictionary<string, string>();
+
+    /// <summary>Whether the stored optimal values apply to the daily source in use.</summary>
+    [Parameter] public bool OptimalFitted { get; set; }
+
+    [Parameter, EditorRequired] public string DailySource { get; set; } = "";
+
+    [Parameter] public bool Optimizing { get; set; }
+
+    /// <summary>The optimizer's progress, from 0 to 1.</summary>
+    [Parameter] public double Progress { get; set; }
+
+    [Parameter, EditorRequired] public string StrategyLabel { get; set; } = "";
+
+    [Parameter] public RangeOption Range { get; set; } = SimulatorRanges.All[3];
+
+    [Parameter] public IReadOnlyList<RangeOption> Ranges { get; set; } = SimulatorRanges.All;
+
+    /// <summary>The coin changed, so the page fills in that coin's optimal values.</summary>
+    [Parameter] public EventCallback OnCoinChanged { get; set; }
+
+    [Parameter] public EventCallback<RangeOption> OnRangeSelected { get; set; }
+
+    [Parameter] public EventCallback OnRestoreOptimal { get; set; }
+
+    [Parameter] public EventCallback OnOptimize { get; set; }
+
+    [Parameter] public EventCallback OnRun { get; set; }
+}

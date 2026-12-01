@@ -1,0 +1,47 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Simulation
+@using CryptoDashboard.Services
+
+<div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3">
+        <div class="card stat is-accent">
+            <div class="stat-label">@T("Final value")</div>
+            <div class="stat-value">$@DisplayFormat.Price(Result.FinalValue)</div>
+            <div class="small text-muted">@F("from {0}", "$" + DisplayFormat.Price(Result.InitialInvestment))</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat is-accent">
+            <div class="stat-label">@T("Total return")</div>
+            <div class="stat-value @PriceStyle.ChangeClass(Result.ReturnPercent)">@DisplayFormat.Percent(Result.ReturnPercent)</div>
+            <div class="small text-muted">@T("Buy and hold:") @DisplayFormat.Percent(Benchmark.ReturnPercent)</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat is-accent">
+            <div class="stat-label">@T("Versus buy and hold")</div>
+            <div class="stat-value @PriceStyle.ChangeClass(Result.FinalValue - Benchmark.FinalValue)">
+                @((Result.FinalValue >= Benchmark.FinalValue ? "+" : "-"))$@DisplayFormat.Price(Math.Abs(Result.FinalValue - Benchmark.FinalValue))
+            </div>
+            <div class="small text-muted">@T("Buy and hold final value:") $@DisplayFormat.Price(Benchmark.FinalValue)</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat is-accent">
+            <div class="stat-label">@T("Max drawdown")</div>
+            <div class="stat-value">@DisplayFormat.Percent(Result.MaxDrawdownPercent)</div>
+            <div class="stat-sub">@F("{0} trades", Result.Trades.Count) · @StrategyName</div>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>The selected strategy's result.</summary>
+    [Parameter, EditorRequired] public SimulationResult Result { get; set; } = null!;
+
+    /// <summary>The buy-and-hold result over the same period, to compare against.</summary>
+    [Parameter, EditorRequired] public SimulationResult Benchmark { get; set; } = null!;
+
+    [Parameter, EditorRequired] public string StrategyName { get; set; } = "";
+}

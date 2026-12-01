@@ -1,0 +1,70 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+@using static CryptoDashboard.Components.LiveFormat
+
+<div class="row g-3 h-100">
+    <div class="col-6">
+        <div class="card stat h-100">
+            <div class="stat-label">@T("24 h high")</div>
+            <div class="stat-value live-tile-value">@(Tick is null ? T("n/a") : FormatPrice(Tick.High24h))</div>
+            <div class="stat-sub">@Quote</div>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="card stat h-100">
+            <div class="stat-label">@T("24 h low")</div>
+            <div class="stat-value live-tile-value">@(Tick is null ? T("n/a") : FormatPrice(Tick.Low24h))</div>
+            <div class="stat-sub">@Quote</div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card stat">
+            <div class="stat-label">@T("Position in the 24 h range")</div>
+            <div class="live-range" role="img" aria-label="@RangeLabel">
+                <span class="live-range-marker" style="left:@Invariant((double)(RangePercent ?? 0m))%"></span>
+            </div>
+            <div class="d-flex justify-content-between small text-muted">
+                <span>@(Tick is null ? "" : FormatPrice(Tick.Low24h))</span>
+                <span>@(RangePercent is null ? T("n/a") : RangePercent.Value.ToString("0", CultureInfo.InvariantCulture) + "%")</span>
+                <span>@(Tick is null ? "" : FormatPrice(Tick.High24h))</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="card stat h-100">
+            <div class="stat-label">@T("24 h volume")</div>
+            <div class="stat-value live-tile-value">@(Tick is null ? T("n/a") : DisplayFormat.Compact(Tick.Volume24h))</div>
+            <div class="stat-sub">@CoinSymbol @(Tick is null ? "" : F("About {0} {1}", DisplayFormat.Compact(Tick.QuoteVolume24h), Quote))</div>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="card stat h-100">
+            <div class="stat-label">@T("Last tick")</div>
+            <div class="stat-value live-tile-value" data-testid="@TestIds.LivePriceTime">@LastTick</div>
+            <div class="stat-sub">@(Tick is null ? T("Time of the latest update, UTC") : F("Updated {0} s ago", AgeSeconds))</div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public LiveTick? Tick { get; set; }
+
+    [Parameter, EditorRequired] public string Quote { get; set; } = "";
+
+    [Parameter, EditorRequired] public string CoinSymbol { get; set; } = "";
+
+    /// <summary>Where the price sits in the 24 h range, from 0 (low) to 100 (high), or null when unknown.</summary>
+    [Parameter] public decimal? RangePercent { get; set; }
+
+    [Parameter, EditorRequired] public string RangeLabel { get; set; } = "";
+
+    /// <summary>The time of the newest tick, in words.</summary>
+    [Parameter, EditorRequired] public string LastTick { get; set; } = "";
+
+    /// <summary>Seconds since the newest tick.</summary>
+    [Parameter] public long AgeSeconds { get; set; }
+}
