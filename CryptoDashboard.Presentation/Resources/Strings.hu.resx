@@ -1927,4 +1927,31 @@
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Árfolyamok: {0} (egy USA-dollárra jutó egységek pénznemenként)</value>
   </data>
+  <data name="Rate chart" xml:space="preserve">
+    <value>Árfolyamdiagram</value>
+  </data>
+  <data name="Daily rates of the selected currencies against US dollars, from the Federal Reserve&#x27;s H.10 release. Choose one or more currencies to chart them together. The rates are published once a day, so the chart is not real-time." xml:space="preserve">
+    <value>A kiválasztott devizák napi árfolyamai az amerikai dollárhoz képest, az amerikai jegybank (Federal Reserve) H.10 kiadványa szerint. Válasszon egy vagy több devizát, hogy együtt jelenjenek meg. Az árfolyamokat naponta egyszer teszik közzé, ezért a diagram nem valós idejű.</value>
+  </data>
+  <data name="Charted currencies" xml:space="preserve">
+    <value>Ábrázolt devizák</value>
+  </data>
+  <data name="Chart values" xml:space="preserve">
+    <value>Diagram értékei</value>
+  </data>
+  <data name="Indexed (start = 100)" xml:space="preserve">
+    <value>Indexelt (kezdet = 100)</value>
+  </data>
+  <data name="Units per US dollar" xml:space="preserve">
+    <value>Egység amerikai dolláronként</value>
+  </data>
+  <data name="Index (start = 100)" xml:space="preserve">
+    <value>Index (kezdet = 100)</value>
+  </data>
+  <data name="Indexed shows each currency relative to its first rate in the range, so the lines compare how much each has moved. Per US dollar shows the units each currency buys for one dollar." xml:space="preserve">
+    <value>Az indexelt nézet minden devizát a tartomány első árfolyamához (100) viszonyít, így a vonalak a változást hasonlítják össze. A dolláronkénti nézet azt mutatja, hány egységet ér egy dollár az egyes devizákban.</value>
+  </data>
+  <data name="Select at least one currency to chart it." xml:space="preserve">
+    <value>Válasszon legalább egy devizát a megjelenítéshez.</value>
+  </data>
 </root>

@@ -111,5 +111,8 @@ public static class TestIds
     public const string CurrencyDate = "currency-date";
     public const string CurrencyResult = "currency-result";
     public const string CurrencyRatesTable = "currency-rates-table";
+    public const string CurrencyChartCurrencies = "currency-chart-currencies";
+    public const string CurrencyChartRanges = "currency-chart-ranges";
+    public const string CurrencyChart = "currency-chart";
 
 }

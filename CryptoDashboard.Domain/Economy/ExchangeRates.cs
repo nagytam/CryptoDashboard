@@ -72,6 +72,39 @@ public static class CurrencyConversion
             .ToList();
 
     /// <summary>
+    /// The daily rates of one currency against US dollars: the units of the currency that one US dollar buys, on each
+    /// day its series has a rate. Null when the currency is US dollars itself or no series links it to dollars.
+    /// </summary>
+    public static IReadOnlyList<ExchangeRatePoint>? PerDollarSeries(IReadOnlyList<ExchangeRateHistory> series, string currency)
+    {
+        if (currency == HubCurrency)
+        {
+            return null;
+        }
+
+        var link = series.FirstOrDefault(s =>
+            (s.Base == currency && s.Quote == HubCurrency) || (s.Base == HubCurrency && s.Quote == currency));
+        if (link is null)
+        {
+            return null;
+        }
+
+        var points = new List<ExchangeRatePoint>(link.Points.Count);
+        foreach (var point in link.Points)
+        {
+            if (point.Rate <= 0)
+            {
+                continue;
+            }
+
+            // A series quoted in dollars (USD to JPY) already gives units per dollar; one quoted in the currency inverts.
+            points.Add(new ExchangeRatePoint(point.Date, link.Base == HubCurrency ? point.Rate : 1m / point.Rate));
+        }
+
+        return points;
+    }
+
+    /// <summary>
     /// The newest day that any series has a rate for: the day a "latest" conversion uses. Null when no series has a rate.
     /// </summary>
     public static DateOnly? LatestDate(IReadOnlyList<ExchangeRateHistory> series)
