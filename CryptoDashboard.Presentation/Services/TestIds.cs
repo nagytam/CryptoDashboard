@@ -29,6 +29,7 @@ public static class TestIds
     public const string SettingsMoneySupplySourceList = "settings-money-supply-source-list";
     public const string SettingsNationalDebtSourceList = "settings-national-debt-source-list";
     public const string SettingsInflationSourceList = "settings-inflation-source-list";
+    public const string SettingsRegulationSourceList = "settings-regulation-source-list";
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
     public const string SettingsResetSources = "settings-reset-sources";
@@ -55,6 +56,12 @@ public static class TestIds
     public const string MarketCapHistoryChart = "market-cap-history-chart";
     public const string MarketCapHistoryEmpty = "market-cap-history-empty";
     public const string MarketCapRangeButtons = "market-cap-range-buttons";
+
+    // Crypto regulation page
+    public const string RegulationHeading = "regulation-heading";
+    public const string RegulationMap = "regulation-map";
+    public const string RegulationLegend = "regulation-legend";
+    public const string RegulationTable = "regulation-table";
 
     // Economy page
     public const string EconomyHeading = "economy-heading";

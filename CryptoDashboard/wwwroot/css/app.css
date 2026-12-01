@@ -1535,3 +1535,66 @@ h1:focus {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
 }
+
+/* Crypto regulation map: one colour per status, shared by the map, the legend and the badges. */
+.regulation-status-regulated { --status-color: #1d7a35; }
+.regulation-status-unregulated { --status-color: #3b78c9; }
+.regulation-status-restricted { --status-color: #e8a317; }
+.regulation-status-prohibited { --status-color: #c62828; }
+.regulation-status-nodata { --status-color: #d5dbe3; }
+
+.regulation-map {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.regulation-map .country {
+    fill: var(--status-color);
+    stroke: var(--cd-page);
+    stroke-width: 0.6;
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.15s ease;
+}
+
+.regulation-map .country:hover,
+.regulation-map .country:focus-visible {
+    stroke: var(--cd-ink);
+    stroke-width: 1.4;
+}
+
+.regulation-map .country.selected {
+    stroke: var(--cd-ink);
+    stroke-width: 1.8;
+}
+
+.regulation-map .country.dimmed {
+    opacity: 0.2;
+}
+
+.regulation-swatch {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border-radius: 2px;
+    background: var(--status-color);
+    vertical-align: -0.05rem;
+}
+
+.regulation-badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--status-color);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.regulation-badge.regulation-status-restricted,
+.regulation-badge.regulation-status-nodata {
+    color: #1b1b1b;
+}
