@@ -14,9 +14,9 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.0" />
-    <PackageReference Include="Syncfusion.Blazor.Charts" Version="35.2.13" />
-    <PackageReference Include="Syncfusion.Blazor.InteractiveChat" Version="35.2.13" />
-    <PackageReference Include="Syncfusion.Blazor.Themes" Version="35.2.13" />
+    <PackageReference Include="Syncfusion.Blazor.Charts" Version="35.2.15" />
+    <PackageReference Include="Syncfusion.Blazor.InteractiveChat" Version="35.2.15" />
+    <PackageReference Include="Syncfusion.Blazor.Themes" Version="35.2.15" />
   </ItemGroup>
 
   <!-- The presentation layer. It depends only on the application layer: the components talk to the use cases

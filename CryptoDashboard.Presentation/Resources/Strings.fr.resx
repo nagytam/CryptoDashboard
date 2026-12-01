@@ -340,14 +340,14 @@
   <data name="US money supply data source" xml:space="preserve">
     <value>Source de données de la masse monétaire américaine</value>
   </data>
-  <data name="The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>La page masse monétaire affiche la série de la masse monétaire de l'unique source sélectionnée ici. Ses chiffres sont récupérés à l'avance et intégrés à l'application. La valeur par défaut est FRED.</value>
+  <data name="The Economy page shows the US money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>La page Économie affiche la série de la masse monétaire américaine de l&apos;unique source sélectionnée ici. Ses chiffres sont récupérés à l&apos;avance et intégrés à l&apos;application. La valeur par défaut est FRED.</value>
   </data>
   <data name="US national debt data source" xml:space="preserve">
     <value>Source de données de la dette publique américaine</value>
   </data>
-  <data name="The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>La page dette nationale affiche la série de la dette publique totale de l'unique source sélectionnée ici. Ses chiffres sont récupérés à l'avance et intégrés à l'application. La valeur par défaut est FRED.</value>
+  <data name="The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>La page Économie affiche la série de la dette publique américaine de l&apos;unique source sélectionnée ici. Ses chiffres sont récupérés à l&apos;avance et intégrés à l&apos;application. La valeur par défaut est FRED.</value>
   </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>Le navigateur n'a pas pu enregistrer le paramètre, il n'a donc pas été sauvegardé.</value>
@@ -1291,8 +1291,8 @@
   <data name="Economic data" xml:space="preserve">
     <value>Données économiques</value>
   </data>
-  <data name="The money supply and national debt figures come from the Federal Reserve Bank of St. Louis (FRED), which takes them from the Federal Reserve and the US Treasury. They are published with a delay and can be revised. They describe the US economy only, and they are not a forecast of crypto prices." xml:space="preserve">
-    <value>Les chiffres de la masse monétaire et de la dette publique proviennent de la Federal Reserve Bank of St. Louis (FRED), qui les tire de la Réserve fédérale et du Trésor américain. Ils sont publiés avec retard et peuvent être révisés. Ils ne décrivent que l'économie américaine et ne constituent pas une prévision des cours des cryptomonnaies.</value>
+  <data name="The money supply, national debt and inflation figures come from the Federal Reserve Bank of St. Louis (FRED), which takes them from the Federal Reserve, the US Treasury and the Bureau of Labor Statistics. They are published with a delay and can be revised. They describe the US economy only, and they are not a forecast of crypto prices." xml:space="preserve">
+    <value>Les chiffres de la masse monétaire, de la dette publique et de l&apos;inflation proviennent de la Federal Reserve Bank of St. Louis (FRED), qui les tire de la Réserve fédérale, du Trésor américain et du Bureau of Labor Statistics. Ils sont publiés avec retard et peuvent être révisés. Ils ne décrivent que l&apos;économie américaine et ne constituent pas une prévision des cours des cryptomonnaies.</value>
   </data>
   <data name="Circulating supply figures" xml:space="preserve">
     <value>Chiffres de l'offre en circulation</value>
@@ -1317,5 +1317,38 @@
   </data>
   <data name="Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin." xml:space="preserve">
     <value>Résumé du graphique : capitalisation boursière totale de ${0} au {1}, sur {2} jours affichés à partir du {3}. Le tableau ci-dessus liste chaque pièce.</value>
+  </data>
+  <data name="Economy" xml:space="preserve">
+    <value>Économie</value>
+  </data>
+  <data name="Economic series over time" xml:space="preserve">
+    <value>Séries économiques au fil du temps</value>
+  </data>
+  <data name="US inflation (year over year)" xml:space="preserve">
+    <value>Inflation aux États-Unis (sur un an)</value>
+  </data>
+  <data name="Inflation, year over year" xml:space="preserve">
+    <value>Inflation sur un an</value>
+  </data>
+  <data name="Inflation (%)" xml:space="preserve">
+    <value>Inflation (%)</value>
+  </data>
+  <data name="USD trillions" xml:space="preserve">
+    <value>billions USD</value>
+  </data>
+  <data name="No economic figures are embedded in this build." xml:space="preserve">
+    <value>Cette version ne contient aucune donnée économique.</value>
+  </data>
+  <data name="US economic series on one chart: the money supply, the national debt and inflation. Choose one or more of them to show together." xml:space="preserve">
+    <value>Séries économiques américaines sur un même graphique : masse monétaire, dette publique et inflation. Choisissez-en une ou plusieurs pour les afficher ensemble.</value>
+  </data>
+  <data name="The money supply and national debt use the left-hand axis in USD trillions. Inflation is shown in percent on the right-hand axis, and the coin price in USD on its own axis. The range buttons apply to every line shown." xml:space="preserve">
+    <value>La masse monétaire et la dette publique utilisent l&apos;axe de gauche en billions USD. L&apos;inflation est affichée en pourcentage sur l&apos;axe de droite, et le cours de la crypto-monnaie en USD sur un axe propre. Les boutons de période s&apos;appliquent à toutes les courbes affichées.</value>
+  </data>
+  <data name="Inflation is the year-over-year change of the consumer price index CPIAUCSL, published by the Bureau of Labor Statistics and taken from FRED." xml:space="preserve">
+    <value>L&apos;inflation est la variation sur un an de l&apos;indice des prix à la consommation CPIAUCSL, publié par le Bureau of Labor Statistics et repris de FRED.</value>
+  </data>
+  <data name="A rising money stock or inflation does not by itself predict crypto prices, and this page is not a recommendation." xml:space="preserve">
+    <value>Une masse monétaire en hausse ou l&apos;inflation ne prédisent pas à elles seules les cours des cryptomonnaies, et cette page n&apos;est pas une recommandation.</value>
   </data>
 </root>

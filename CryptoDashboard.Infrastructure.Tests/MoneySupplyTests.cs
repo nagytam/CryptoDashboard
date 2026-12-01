@@ -38,3 +38,29 @@ public class EmbeddedMoneySupplyTests
         Assert.IsNotNull(series.Latest);
     }
 }
+
+[TestClass]
+public class EmbeddedConsumerPricesTests
+{
+    [TestMethod]
+    public void UsCpi_IsLoadedFromTheEmbeddedFile()
+    {
+        var series = new EmbeddedConsumerPrices().UsCpi;
+
+        Assert.IsNotNull(series);
+        Assert.AreEqual("CPIAUCSL", series.Code);
+        Assert.IsNotEmpty(series.Points);
+        Assert.IsTrue(series.Points.Zip(series.Points.Skip(1)).All(pair => pair.First.Date < pair.Second.Date));
+        Assert.IsNotNull(series.Latest);
+    }
+
+    [TestMethod]
+    public void ReadPoints_ReadsDateAndIndexValue()
+    {
+        var points = ConsumerPriceCsv.ReadPoints(new StringReader("Date;Value\n2026-10-01;337.476\n"));
+
+        Assert.AreEqual(1, points.Count);
+        Assert.AreEqual(new DateOnly(2026, 10, 1), points[0].Date);
+        Assert.AreEqual(337.476m, points[0].Value);
+    }
+}

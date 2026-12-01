@@ -1,0 +1,340 @@
+@page "/economy"
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+@using Syncfusion.Blazor.Charts
+@inject IMoneySupplyHistory MoneySupplyData
+@inject INationalDebtHistory DebtHistory
+@inject IConsumerPriceHistory ConsumerPrices
+@inject IPriceHistory PriceHistory
+@inject SettingsStore UserSettings
+
+<PageTitle>@T("Economy") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Public finance")</span>
+    <h1 data-testid="@TestIds.EconomyHeading">@T("Economy")</h1>
+    <p class="page-lead">
+        @T("US economic series on one chart: the money supply, the national debt and inflation. Choose one or more of them to show together.")
+    </p>
+</header>
+
+@if (!_hasData)
+{
+    <div class="alert alert-warning">@T("No economic figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        @if (_moneyLatest is { } money)
+        {
+            <div class="col-6 col-lg-4">
+                <div class="card stat">
+                    <div class="stat-label">@T("US money supply")</div>
+                    <div class="stat-value" data-testid="@TestIds.EconomyMoneyLatest">$@PriceFormatting.Compact(ToUsd(money.Value))</div>
+                    <div class="stat-sub">@F("As of {0}", PriceFormatting.Date(money.Date)) · @_moneyUnit</div>
+                </div>
+            </div>
+        }
+        @if (_debtLatest is { } debt)
+        {
+            <div class="col-6 col-lg-4">
+                <div class="card stat">
+                    <div class="stat-label">@T("US national debt")</div>
+                    <div class="stat-value" data-testid="@TestIds.EconomyDebtLatest">$@PriceFormatting.Compact(debt.Value * 1_000_000m)</div>
+                    <div class="stat-sub">@F("Quarter starting {0}", PriceFormatting.Date(debt.Date))</div>
+                </div>
+            </div>
+        }
+        @if (_inflationLatest is { } inflation)
+        {
+            <div class="col-12 col-lg-4">
+                <div class="card stat">
+                    <div class="stat-label">@T("US inflation (year over year)")</div>
+                    <div class="stat-value" data-testid="@TestIds.EconomyInflationLatest">@PriceFormatting.Percent(inflation.Value)</div>
+                    <div class="stat-sub">@F("As of {0}", PriceFormatting.Date(inflation.Date))</div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="card chart-card mb-4">
+        <div class="card-body">
+            <div class="stat-label">@T("Economic series over time")</div>
+            <div class="chart-overlays d-flex flex-wrap align-items-center gap-3 mt-2 mb-2" data-testid="@TestIds.EconomyOverlays">
+                <span class="stat-label mb-0">@T("Show on the chart")</span>
+                @if (_allMoney.Count > 0)
+                {
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="economy-show-money"
+                               @bind="_showMoney" @bind:after="ApplyRange" />
+                        <label class="form-check-label" for="economy-show-money">@T("US money supply")</label>
+                    </div>
+                }
+                @if (_allDebt.Count > 0)
+                {
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="economy-show-debt"
+                               @bind="_showDebt" @bind:after="ApplyRange" />
+                        <label class="form-check-label" for="economy-show-debt">@T("US national debt")</label>
+                    </div>
+                }
+                @if (_allInflation.Count > 0)
+                {
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="economy-show-inflation"
+                               @bind="_showInflation" @bind:after="ApplyRange" />
+                        <label class="form-check-label" for="economy-show-inflation">@T("US inflation (year over year)")</label>
+                    </div>
+                }
+                @if (_coins.Count > 0)
+                {
+                    <div class="form-check mb-0">
+                        <input class="form-check-input" type="checkbox" id="economy-show-price"
+                               @bind="_showPrice" @bind:after="UpdateCoin" />
+                        <label class="form-check-label" for="economy-show-price">@T("Coin price")</label>
+                    </div>
+                    <select id="economy-coin" class="form-select form-select-sm w-auto" aria-label="@T("Coin")"
+                            disabled="@(!_showPrice)" @bind="_symbol" @bind:after="UpdateCoin">
+                        @foreach (var coin in _coins)
+                        {
+                            <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
+                        }
+                    </select>
+                }
+            </div>
+            <div class="chart-toolbar">
+                <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))" data-testid="@TestIds.EconomyRangeButtons">
+                    @foreach (var range in Ranges)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _selectedRange ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _selectedRange)"
+                                @onclick="() => SelectRange(range)">@range.Label</button>
+                    }
+                </div>
+                <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
+            </div>
+            <p class="chart-hint mt-1 mb-0">@T("The money supply and national debt use the left-hand axis in USD trillions. Inflation is shown in percent on the right-hand axis, and the coin price in USD on its own axis. The range buttons apply to every line shown.")</p>
+            <div data-testid="@TestIds.EconomyChart">
+            <SfChart @key="ChartKey"
+                     Height="420px"
+                     Width="100%"
+                     Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                   LabelFormat="MMM yyyy"
+                                   EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                <ChartPrimaryYAxis LabelFormat="$#,##0.0" Title="@(T("USD trillions"))" />
+                @if (_showInflation || (_showPrice && _coin is not null))
+                {
+                    <ChartAxes>
+                        @if (_showInflation)
+                        {
+                            <ChartAxis Name="inflationAxis"
+                                       OpposedPosition="true"
+                                       LabelFormat="0.0"
+                                       Title="@(T("Inflation (%)"))" />
+                        }
+                        @if (_showPrice && _coin is not null)
+                        {
+                            <ChartAxis Name="priceAxis"
+                                       OpposedPosition="true"
+                                       LabelFormat="$#,##0.##"
+                                       Title="@(F("{0} price (USD)", _coin.CoinSymbol))" />
+                        }
+                    </ChartAxes>
+                }
+                <ChartTooltipSettings Enable="true" />
+                <ChartZoomSettings EnableSelectionZooming="true"
+                                   EnablePan="true"
+                                   EnableMouseWheelZooming="true" />
+                <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
+                <ChartSeriesCollection>
+                    @if (_showMoney)
+                    {
+                        <ChartSeries DataSource="_money"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@(T("M2 money stock"))"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="#1565d8"
+                                     Width="2" />
+                    }
+                    @if (_showDebt)
+                    {
+                        <ChartSeries DataSource="_debt"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@(T("Total public debt"))"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="#c0392b"
+                                     Width="2" />
+                    }
+                    @if (_showInflation)
+                    {
+                        <ChartSeries DataSource="_inflation"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@(T("Inflation, year over year"))"
+                                     XName="Date"
+                                     YName="Value"
+                                     YAxisName="inflationAxis"
+                                     Fill="#2e8b57"
+                                     Width="2" />
+                    }
+                    @if (_showPrice && _coin is not null)
+                    {
+                        <ChartSeries DataSource="_price"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@F("{0} price", _coin.CoinSymbol)"
+                                     XName="Date"
+                                     YName="Value"
+                                     YAxisName="priceAxis"
+                                     Fill="#e0a100"
+                                     Width="2" />
+                    }
+                </ChartSeriesCollection>
+            </SfChart>
+            </div>
+        </div>
+    </div>
+
+    <p class="chart-hint mt-2 mb-0">
+        @T("Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data.")
+        @T("Total public debt is the debt held by the public plus the government's own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation.")
+        @T("Inflation is the year-over-year change of the consumer price index CPIAUCSL, published by the Bureau of Labor Statistics and taken from FRED.")
+        @T("A rising money stock or inflation does not by itself predict crypto prices, and this page is not a recommendation.")
+    </p>
+}
+
+@code {
+    private MoneySupplyHistory? _moneySeries;
+    private NationalDebtHistory? _debtSeries;
+
+    private bool _hasData;
+    private string _moneyUnit = "";
+    private MoneySupplyPoint? _moneyLatest;
+    private NationalDebtPoint? _debtLatest;
+    private ConsumerPricePoint? _inflationLatest;
+
+    private List<ChartPoint> _allMoney = [];
+    private List<ChartPoint> _allDebt = [];
+    private List<ChartPoint> _allInflation = [];
+    private List<ChartPoint> _allPrice = [];
+    private List<ChartPoint> _money = [];
+    private List<ChartPoint> _debt = [];
+    private List<ChartPoint> _inflation = [];
+    private List<ChartPoint> _price = [];
+
+    private bool _showMoney = true;
+    private bool _showDebt = true;
+    private bool _showInflation;
+    private bool _showPrice;
+
+    private IReadOnlyList<CoinHistory> _coins = [];
+    private CoinHistory? _coin;
+    private string _symbol = "";
+
+    private sealed record RangeOption(string Label, int? Years);
+
+    private static readonly RangeOption[] Ranges =
+    [
+        new("1Y", 1),
+        new("5Y", 5),
+        new("10Y", 10),
+        new("20Y", 20),
+        new("All", null),
+    ];
+
+    private RangeOption _selectedRange = Ranges[^1];
+
+    /// <summary>A new chart is created whenever the range or the lines shown change, so the zoom starts again.</summary>
+    private string ChartKey => $"{_selectedRange.Label}-{_showMoney}-{_showDebt}-{_showInflation}-{_showPrice}-{_symbol}";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _moneySeries = MoneySupplyData.UsdM2;
+        _debtSeries = DebtHistory.UsTotalDebt;
+        var cpi = ConsumerPrices.UsCpi;
+
+        // The chart shows trillions; the M2 series is in billions and the debt in millions.
+        _allMoney = (_moneySeries?.Points ?? [])
+            .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Value / 1000))
+            .ToList();
+        _allDebt = (_debtSeries?.Points ?? [])
+            .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)(point.Value / 1_000_000m)))
+            .ToList();
+
+        var inflation = cpi is null ? [] : InflationStatistics.YearOverYearPercent(cpi);
+        _allInflation = inflation
+            .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Value))
+            .ToList();
+
+        _moneyLatest = _moneySeries?.Latest;
+        _moneyUnit = _moneySeries?.Unit ?? "";
+        _debtLatest = _debtSeries?.Latest;
+        _inflationLatest = inflation.Count > 0 ? inflation[^1] : null;
+        _hasData = _allMoney.Count > 0 || _allDebt.Count > 0 || _allInflation.Count > 0;
+
+        // Only the coins selected in Settings, as on the other pages that list coins.
+        var settings = await UserSettings.LoadAsync();
+        _coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins).ToList();
+        _symbol = _coins.FirstOrDefault()?.Symbol ?? "";
+
+        UpdateCoin();
+    }
+
+    private void SelectRange(RangeOption range)
+    {
+        _selectedRange = range;
+        ApplyRange();
+    }
+
+    /// <summary>Rebuilds the coin price line for the selected coin, then the visible windows of all lines.</summary>
+    private void UpdateCoin()
+    {
+        _coin = _showPrice ? _coins.FirstOrDefault(coin => coin.Symbol == _symbol) : null;
+        _allPrice = _coin is null
+            ? []
+            : _coin.Candles
+                .Select(candle => new ChartPoint(candle.Date.ToDateTime(TimeOnly.MinValue), (double)candle.Close))
+                .ToList();
+        ApplyRange();
+    }
+
+    /// <summary>
+    /// Limits every shown line to the years inside the range, counted back from the latest date of the lines shown.
+    /// Each line ends at its own latest observation, so the range ends at the most recent of them.
+    /// </summary>
+    private void ApplyRange()
+    {
+        var shown = new List<List<ChartPoint>>();
+        if (_showMoney) shown.Add(_allMoney);
+        if (_showDebt) shown.Add(_allDebt);
+        if (_showInflation) shown.Add(_allInflation);
+        if (_showPrice) shown.Add(_allPrice);
+
+        var nonEmpty = shown.Where(series => series.Count > 0).ToList();
+        if (nonEmpty.Count == 0)
+        {
+            _money = _debt = _inflation = _price = [];
+            return;
+        }
+
+        var latest = nonEmpty.Max(series => series[^1].Date);
+        var start = _selectedRange.Years is { } years ? latest.AddYears(-years) : DateTime.MinValue;
+        _money = Window(_allMoney, start);
+        _debt = Window(_allDebt, start);
+        _inflation = Window(_allInflation, start);
+        _price = Window(_allPrice, start);
+    }
+
+    private static List<ChartPoint> Window(List<ChartPoint> series, DateTime start) =>
+        series.Where(point => point.Date >= start).ToList();
+
+    /// <summary>The money supply series is in billions of USD; the formatter expects whole dollars.</summary>
+    private static decimal ToUsd(decimal billions) => billions * 1_000_000_000m;
+}

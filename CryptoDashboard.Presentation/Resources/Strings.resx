@@ -340,14 +340,14 @@
   <data name="US money supply data source" xml:space="preserve">
     <value>US money supply data source</value>
   </data>
-  <data name="The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
+  <data name="The Economy page shows the US money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>The Economy page shows the US money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
   </data>
   <data name="US national debt data source" xml:space="preserve">
     <value>US national debt data source</value>
   </data>
-  <data name="The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
+  <data name="The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
   </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>The browser would not store the setting, so it was not saved.</value>
@@ -1291,8 +1291,8 @@
   <data name="Economic data" xml:space="preserve">
     <value>Economic data</value>
   </data>
-  <data name="The money supply and national debt figures come from the Federal Reserve Bank of St. Louis (FRED), which takes them from the Federal Reserve and the US Treasury. They are published with a delay and can be revised. They describe the US economy only, and they are not a forecast of crypto prices." xml:space="preserve">
-    <value>The money supply and national debt figures come from the Federal Reserve Bank of St. Louis (FRED), which takes them from the Federal Reserve and the US Treasury. They are published with a delay and can be revised. They describe the US economy only, and they are not a forecast of crypto prices.</value>
+  <data name="The money supply, national debt and inflation figures come from the Federal Reserve Bank of St. Louis (FRED), which takes them from the Federal Reserve, the US Treasury and the Bureau of Labor Statistics. They are published with a delay and can be revised. They describe the US economy only, and they are not a forecast of crypto prices." xml:space="preserve">
+    <value>The money supply, national debt and inflation figures come from the Federal Reserve Bank of St. Louis (FRED), which takes them from the Federal Reserve, the US Treasury and the Bureau of Labor Statistics. They are published with a delay and can be revised. They describe the US economy only, and they are not a forecast of crypto prices.</value>
   </data>
   <data name="Circulating supply figures" xml:space="preserve">
     <value>Circulating supply figures</value>
@@ -1317,5 +1317,38 @@
   </data>
   <data name="Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin." xml:space="preserve">
     <value>Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin.</value>
+  </data>
+  <data name="Economy" xml:space="preserve">
+    <value>Economy</value>
+  </data>
+  <data name="Economic series over time" xml:space="preserve">
+    <value>Economic series over time</value>
+  </data>
+  <data name="US inflation (year over year)" xml:space="preserve">
+    <value>US inflation (year over year)</value>
+  </data>
+  <data name="Inflation, year over year" xml:space="preserve">
+    <value>Inflation, year over year</value>
+  </data>
+  <data name="Inflation (%)" xml:space="preserve">
+    <value>Inflation (%)</value>
+  </data>
+  <data name="USD trillions" xml:space="preserve">
+    <value>USD trillions</value>
+  </data>
+  <data name="No economic figures are embedded in this build." xml:space="preserve">
+    <value>No economic figures are embedded in this build.</value>
+  </data>
+  <data name="US economic series on one chart: the money supply, the national debt and inflation. Choose one or more of them to show together." xml:space="preserve">
+    <value>US economic series on one chart: the money supply, the national debt and inflation. Choose one or more of them to show together.</value>
+  </data>
+  <data name="The money supply and national debt use the left-hand axis in USD trillions. Inflation is shown in percent on the right-hand axis, and the coin price in USD on its own axis. The range buttons apply to every line shown." xml:space="preserve">
+    <value>The money supply and national debt use the left-hand axis in USD trillions. Inflation is shown in percent on the right-hand axis, and the coin price in USD on its own axis. The range buttons apply to every line shown.</value>
+  </data>
+  <data name="Inflation is the year-over-year change of the consumer price index CPIAUCSL, published by the Bureau of Labor Statistics and taken from FRED." xml:space="preserve">
+    <value>Inflation is the year-over-year change of the consumer price index CPIAUCSL, published by the Bureau of Labor Statistics and taken from FRED.</value>
+  </data>
+  <data name="A rising money stock or inflation does not by itself predict crypto prices, and this page is not a recommendation." xml:space="preserve">
+    <value>A rising money stock or inflation does not by itself predict crypto prices, and this page is not a recommendation.</value>
   </data>
 </root>

@@ -55,19 +55,14 @@ public static class TestIds
     public const string MarketCapHistoryEmpty = "market-cap-history-empty";
     public const string MarketCapRangeButtons = "market-cap-range-buttons";
 
-    // Money supply page
-    public const string MoneySupplyHeading = "money-supply-heading";
-    public const string MoneySupplyLatest = "money-supply-latest";
-    public const string MoneySupplyChange = "money-supply-change";
-    public const string MoneySupplyHistoryChart = "money-supply-history-chart";
-    public const string MoneySupplyOverlays = "money-supply-overlays";
-    // National debt page
-    public const string NationalDebtHeading = "national-debt-heading";
-    public const string NationalDebtTotal = "national-debt-total";
-    public const string NationalDebtYearChange = "national-debt-year-change";
-    public const string NationalDebtChart = "national-debt-chart";
-    public const string NationalDebtRangeButtons = "national-debt-range-buttons";
-    public const string NationalDebtMoneyChart = "national-debt-money-chart";
+    // Economy page
+    public const string EconomyHeading = "economy-heading";
+    public const string EconomyMoneyLatest = "economy-money-latest";
+    public const string EconomyDebtLatest = "economy-debt-latest";
+    public const string EconomyInflationLatest = "economy-inflation-latest";
+    public const string EconomyOverlays = "economy-overlays";
+    public const string EconomyRangeButtons = "economy-range-buttons";
+    public const string EconomyChart = "economy-chart";
 
     // Price forecast page
     public const string ForecastHeading = "forecast-heading";

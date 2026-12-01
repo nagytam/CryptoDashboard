@@ -340,14 +340,14 @@
   <data name="US money supply data source" xml:space="preserve">
     <value>USA pénzmennyiség adatforrása</value>
   </data>
-  <data name="The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>A pénzmennyiség oldal a Beállításokban itt kiválasztott egyetlen forrásból származó pénzmennyiség-idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
+  <data name="The Economy page shows the US money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>A Gazdaság oldal a Beállításokban itt kiválasztott egyetlen forrásból származó USA pénzmennyiség-idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
   </data>
   <data name="US national debt data source" xml:space="preserve">
     <value>USA államadósság adatforrása</value>
   </data>
-  <data name="The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
-    <value>Az államadósság oldal a Beállításokban itt kiválasztott egyetlen forrásból származó teljes államadósság-idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
+  <data name="The Economy page shows the US national debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
+    <value>A Gazdaság oldal a Beállításokban itt kiválasztott egyetlen forrásból származó USA államadósság-idősort mutatja. Az adatok előre le vannak töltve, és be vannak ágyazva az alkalmazásba. Alapértelmezett: FRED.</value>
   </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>A böngésző nem tudta menteni a beállítást, ezért nem lett mentve.</value>
@@ -1291,8 +1291,8 @@
   <data name="Economic data" xml:space="preserve">
     <value>Gazdasági adatok</value>
   </data>
-  <data name="The money supply and national debt figures come from the Federal Reserve Bank of St. Louis (FRED), which takes them from the Federal Reserve and the US Treasury. They are published with a delay and can be revised. They describe the US economy only, and they are not a forecast of crypto prices." xml:space="preserve">
-    <value>A pénzkínálat és az állami adósság adatai a Federal Reserve Bank of St. Louis (FRED) forrásából származnak, amely a Federal Reservetől és az amerikai Pénzügyminisztériumtól veszi őket. Késéssel jelennek meg, és utólag módosulhatnak. Csak az amerikai gazdaságot írják le, és nem kriptoárfolyam-előrejelzések.</value>
+  <data name="The money supply, national debt and inflation figures come from the Federal Reserve Bank of St. Louis (FRED), which takes them from the Federal Reserve, the US Treasury and the Bureau of Labor Statistics. They are published with a delay and can be revised. They describe the US economy only, and they are not a forecast of crypto prices." xml:space="preserve">
+    <value>A pénzmennyiség-, államadósság- és inflációs adatok a Federal Reserve Bank of St. Louis (FRED) forrásából származnak, amely a Federal Reservetől, az USA Pénzügyminisztériumától és a Bureau of Labor Statisticstól veszi át őket. Késéssel jelennek meg, és módosulhatnak. Csak az USA gazdaságát írják le, és nem jelentenek előrejelzést a kriptoárfolyamokra.</value>
   </data>
   <data name="Circulating supply figures" xml:space="preserve">
     <value>Forgalomban lévő mennyiség adatai</value>
@@ -1317,5 +1317,38 @@
   </data>
   <data name="Chart summary: total market capitalisation of ${0} on {1}, over {2} days shown from {3}. The table above lists each coin." xml:space="preserve">
     <value>A diagram összefoglalója: a teljes piaci kapitalizáció ${0} {1} szerint, a {3}-tól mutatott {2} napon át. A fenti táblázat minden coint felsorol.</value>
+  </data>
+  <data name="Economy" xml:space="preserve">
+    <value>Gazdaság</value>
+  </data>
+  <data name="Economic series over time" xml:space="preserve">
+    <value>Gazdasági idősorok időben</value>
+  </data>
+  <data name="US inflation (year over year)" xml:space="preserve">
+    <value>USA infláció (éves változás)</value>
+  </data>
+  <data name="Inflation, year over year" xml:space="preserve">
+    <value>Éves infláció</value>
+  </data>
+  <data name="Inflation (%)" xml:space="preserve">
+    <value>Infláció (%)</value>
+  </data>
+  <data name="USD trillions" xml:space="preserve">
+    <value>billió USD</value>
+  </data>
+  <data name="No economic figures are embedded in this build." xml:space="preserve">
+    <value>Ez a verzió nem tartalmaz gazdasági adatokat.</value>
+  </data>
+  <data name="US economic series on one chart: the money supply, the national debt and inflation. Choose one or more of them to show together." xml:space="preserve">
+    <value>Az USA gazdasági idősorai egy diagramon: pénzmennyiség, államadósság és infláció. Válasszon ki egyet vagy többet, hogy együtt jelenjenek meg.</value>
+  </data>
+  <data name="The money supply and national debt use the left-hand axis in USD trillions. Inflation is shown in percent on the right-hand axis, and the coin price in USD on its own axis. The range buttons apply to every line shown." xml:space="preserve">
+    <value>A pénzmennyiség és az államadósság a bal oldali tengelyen, billió USD-ban látszik. Az infláció százalékban, a jobb oldali tengelyen, a kriptovaluta árfolyama USD-ban, saját tengelyen jelenik meg. Az időtartam-gombok minden megjelenített vonalra vonatkoznak.</value>
+  </data>
+  <data name="Inflation is the year-over-year change of the consumer price index CPIAUCSL, published by the Bureau of Labor Statistics and taken from FRED." xml:space="preserve">
+    <value>Az infláció a CPIAUCSL fogyasztói árindex éves változása, amelyet a Bureau of Labor Statistics tesz közzé, a FRED-ből származik.</value>
+  </data>
+  <data name="A rising money stock or inflation does not by itself predict crypto prices, and this page is not a recommendation." xml:space="preserve">
+    <value>A növekvő pénzmennyiség vagy az infláció önmagában nem jelez előre kriptoárfolyamokat, és ez az oldal nem ajánlás.</value>
   </data>
 </root>
