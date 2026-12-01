@@ -277,8 +277,8 @@
   <data name="Market cap" xml:space="preserve">
     <value>Market cap</value>
   </data>
-  <data name="Money supply" xml:space="preserve">
-    <value>Money supply</value>
+  <data name="US money supply" xml:space="preserve">
+    <value>US money supply</value>
   </data>
   <data name="Share of total" xml:space="preserve">
     <value>Share of total</value>
@@ -337,14 +337,14 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance.</value>
   </data>
-  <data name="Money supply data source" xml:space="preserve">
-    <value>Money supply data source</value>
+  <data name="US money supply data source" xml:space="preserve">
+    <value>US money supply data source</value>
   </data>
   <data name="The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
     <value>The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
   </data>
-  <data name="National debt data source" xml:space="preserve">
-    <value>National debt data source</value>
+  <data name="US national debt data source" xml:space="preserve">
+    <value>US national debt data source</value>
   </data>
   <data name="The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED." xml:space="preserve">
     <value>The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.</value>
@@ -1078,8 +1078,8 @@
   <data name="Price (USDT)" xml:space="preserve">
     <value>Price (USDT)</value>
   </data>
-  <data name="National debt" xml:space="preserve">
-    <value>National debt</value>
+  <data name="US national debt" xml:space="preserve">
+    <value>US national debt</value>
   </data>
   <data name="Public finance" xml:space="preserve">
     <value>Public finance</value>
@@ -1120,14 +1120,14 @@
   <data name="Coin price" xml:space="preserve">
     <value>Coin price</value>
   </data>
-  <data name="M2 and national debt (USD trillions)" xml:space="preserve">
-    <value>M2 and national debt (USD trillions)</value>
+  <data name="M2 and US national debt (USD trillions)" xml:space="preserve">
+    <value>M2 and US national debt (USD trillions)</value>
   </data>
   <data name="The coin price uses the right-hand axis in USD. The range buttons apply to every line shown." xml:space="preserve">
     <value>The coin price uses the right-hand axis in USD. The range buttons apply to every line shown.</value>
   </data>
-  <data name="Money supply and coin price over time" xml:space="preserve">
-    <value>Money supply and coin price over time</value>
+  <data name="US money supply and coin price over time" xml:space="preserve">
+    <value>US money supply and coin price over time</value>
   </data>
   <data name="M2 money stock" xml:space="preserve">
     <value>M2 money stock</value>

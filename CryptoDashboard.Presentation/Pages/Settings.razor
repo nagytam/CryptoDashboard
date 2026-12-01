@@ -141,13 +141,13 @@ else if (_tab == SettingsTab.DataSources)
                 </div>
             </fieldset>
 
-            <h2 class="h5 mt-4">@T("Money supply data source")</h2>
+            <h2 class="h5 mt-4">@T("US money supply data source")</h2>
             <p class="text-muted">
                 @T("The money supply page shows the money supply series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.")
             </p>
 
             <fieldset>
-                <legend class="visually-hidden">@T("Money supply data source")</legend>
+                <legend class="visually-hidden">@T("US money supply data source")</legend>
                 <div class="row" data-testid="@TestIds.SettingsMoneySupplySourceList">
                     @foreach (var source in MoneySupplyOptions)
                     {
@@ -166,13 +166,13 @@ else if (_tab == SettingsTab.DataSources)
                 </div>
             </fieldset>
 
-            <h2 class="h5 mt-4">@T("National debt data source")</h2>
+            <h2 class="h5 mt-4">@T("US national debt data source")</h2>
             <p class="text-muted">
                 @T("The national debt page shows the total public debt series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.")
             </p>
 
             <fieldset>
-                <legend class="visually-hidden">@T("National debt data source")</legend>
+                <legend class="visually-hidden">@T("US national debt data source")</legend>
                 <div class="row" data-testid="@TestIds.SettingsNationalDebtSourceList">
                     @foreach (var source in NationalDebtOptions)
                     {

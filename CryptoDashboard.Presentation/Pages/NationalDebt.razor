@@ -13,11 +13,11 @@
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
 
-<PageTitle>@T("National debt") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@T("US national debt") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
     <span class="eyebrow">@T("Public finance")</span>
-    <h1 data-testid="@TestIds.NationalDebtHeading"><Icon Name="debt" Class="page-icon" Size="28" />@T("National debt")</h1>
+    <h1 data-testid="@TestIds.NationalDebtHeading"><Icon Name="debt" Class="page-icon" Size="28" />@T("US national debt")</h1>
     <p class="page-lead">
         @T("The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds.")
     </p>
@@ -99,7 +99,7 @@ else
 
     <div class="card chart-card mb-4">
         <div class="card-body">
-            <div class="stat-label">@T("Money supply and coin price over time")</div>
+            <div class="stat-label">@T("US money supply and coin price over time")</div>
             @if (_coins.Count > 0)
             {
                 <div class="chart-overlays d-flex flex-wrap align-items-center gap-3 mt-2 mb-2">
