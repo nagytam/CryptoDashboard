@@ -1062,6 +1062,22 @@ footer .small {
     border-radius: var(--cd-radius-sm);
 }
 
+/* Warning text. The Bootstrap amber (#ffc107) is 1.6:1 on white, too low for text; this darker amber is 5.9:1.
+   The language selector sits on the dark header and has its own light warning colour (.language-warning). */
+.text-warning {
+    color: #8a5a00 !important;
+}
+
+.language-selector .language-warning,
+.language-selector .language-note {
+    color: #ffc107;
+}
+
+.language-selector .language-note {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.75rem;
+}
+
 /* ---------- Mobile ---------- */
 
 @media (max-width: 767.98px) {
@@ -1094,22 +1110,14 @@ footer .small {
         min-width: 6rem;
     }
 
+    /* Every link stays visible and in reach: the menu wraps onto as many rows as it needs and never scrolls sideways. */
     .site-nav {
         order: 1;
         flex-basis: 100%;
         margin-left: 0;
         width: 100%;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        scrollbar-width: none;
-        /* Fade the right edge so it is clear that the menu scrolls sideways. */
-        padding-right: 1.5rem;
-        mask-image: linear-gradient(to right, #000 80%, transparent);
-        -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
-    }
-
-    .site-nav::-webkit-scrollbar {
-        display: none;
+        overflow: visible;
+        flex-wrap: wrap;
     }
 
     .site-nav-link {
@@ -1476,7 +1484,12 @@ h1:focus {
     }
 
     #blazor-error-ui .dismiss {
+        background: none;
+        border: 0;
+        color: inherit;
         cursor: pointer;
+        font: inherit;
+        padding: 0;
         position: absolute;
         right: 0.75rem;
         top: 0.5rem;

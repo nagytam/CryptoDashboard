@@ -42,16 +42,14 @@ else
                 </div>
             </div>
 
-            <svg class="regulation-map" viewBox="0 0 1000 470" role="img" aria-label="@T("World map of crypto regulation by country")"
+            <svg class="regulation-map" viewBox="0 0 1000 470" aria-hidden="true"
                  data-testid="@TestIds.RegulationMap">
                 @foreach (var shape in WorldCountries.All)
                 {
                     var countryCode = shape.Code;
                     var name = NameOf(shape);
                     <path d="@shape.Path" class="@PathClass(shape)" data-code="@countryCode"
-                          tabindex="0" role="button" aria-label="@name"
-                          @onclick="() => Select(countryCode)"
-                          @onkeydown="e => OnKey(e, countryCode)">
+                          @onclick="() => Select(countryCode)">
                         <title>@Tooltip(shape)</title>
                     </path>
                 }
@@ -87,7 +85,7 @@ else
                 </table>
             </div>
             <p class="small text-muted mt-2 mb-0">
-                <a href="@RegulationSources.Survey.Url" target="_blank" rel="noopener noreferrer">@RegulationSources.Survey.Name</a>
+                <a href="@RegulationSources.Survey.Url" target="_blank" rel="noopener noreferrer">@RegulationSources.Survey.Name</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
             </p>
         </div>
     </div>
@@ -120,14 +118,6 @@ else
     private void SetFilter(RegulationStatus? status) => _filter = status;
 
     private void Select(string code) => _selected = _selected == code ? null : code;
-
-    private void OnKey(KeyboardEventArgs e, string code)
-    {
-        if (e.Key is "Enter" or " ")
-        {
-            Select(code);
-        }
-    }
 
     private CountryRegulation? RegulationOf(string code) =>
         _byCode.TryGetValue(code, out var country) ? country : null;

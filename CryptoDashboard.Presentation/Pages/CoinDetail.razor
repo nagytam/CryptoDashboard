@@ -47,28 +47,28 @@ else
         <div class="col-6 col-lg-3">
             <div class="card stat is-accent">
                 <div class="stat-label">@T("Latest close")</div>
-                <div class="stat-value">$@PriceFormatting.Price(_latest.Close)</div>
-                <div class="stat-sub @PriceStyle.ChangeClass(_latestChange)">@PriceFormatting.Percent(_latestChange) @T("vs previous day")</div>
+                <div class="stat-value">$@DisplayFormat.Price(_latest.Close)</div>
+                <div class="stat-sub @PriceStyle.ChangeClass(_latestChange)">@DisplayFormat.Percent(_latestChange) @T("vs previous day")</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat @(_rangeChange is null ? "" : _rangeChange >= 0 ? "is-up" : "is-down")">
                 <div class="stat-label">@F("Change over {0}", _selectedRange.Label)</div>
-                <div class="stat-value @PriceStyle.ChangeClass(_rangeChange)">@PriceFormatting.Percent(_rangeChange)</div>
+                <div class="stat-value @PriceStyle.ChangeClass(_rangeChange)">@DisplayFormat.Percent(_rangeChange)</div>
                 <div class="stat-sub">@F("{0} daily candles", _windowRows.Count)</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat">
                 <div class="stat-label">@F("High in {0}", _selectedRange.Label)</div>
-                <div class="stat-value">$@PriceFormatting.Price(_rangeHigh?.High ?? 0)</div>
+                <div class="stat-value">$@DisplayFormat.Price(_rangeHigh?.High ?? 0)</div>
                 <div class="stat-sub">@(_rangeHigh is null ? "" : PriceFormatting.Date(_rangeHigh.Date))</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat">
                 <div class="stat-label">@F("Low in {0}", _selectedRange.Label)</div>
-                <div class="stat-value">$@PriceFormatting.Price(_rangeLow?.Low ?? 0)</div>
+                <div class="stat-value">$@DisplayFormat.Price(_rangeLow?.Low ?? 0)</div>
                 <div class="stat-sub">@(_rangeLow is null ? "" : PriceFormatting.Date(_rangeLow.Date))</div>
             </div>
         </div>
@@ -91,7 +91,7 @@ else
 
             @if (_windowRows.Count > 0)
             {
-                <p class="chart-hint mt-2 mb-2">@F("Chart summary: {0} daily candles from {1} to {2}, closing at ${3} on the last day. Change over {4}: {5}. The daily history table below lists every candle.", _windowRows.Count, PriceFormatting.Date(DateOnly.FromDateTime(_windowRows[0].Date)), PriceFormatting.Date(DateOnly.FromDateTime(_windowRows[^1].Date)), PriceFormatting.Price(_windowRows[^1].Close), _selectedRange.Label, PriceFormatting.Percent(_rangeChange))</p>
+                <p class="chart-hint mt-2 mb-2">@F("Chart summary: {0} daily candles from {1} to {2}, closing at ${3} on the last day. Change over {4}: {5}. The daily history table below lists every candle.", _windowRows.Count, PriceFormatting.Date(DateOnly.FromDateTime(_windowRows[0].Date)), PriceFormatting.Date(DateOnly.FromDateTime(_windowRows[^1].Date)), DisplayFormat.Price(_windowRows[^1].Close), _selectedRange.Label, DisplayFormat.Percent(_rangeChange))</p>
             }
             <SfChart @key="@($"{_coin.Symbol}-{_selectedRange.Label}")"
                      Height="480px"
@@ -142,13 +142,14 @@ else
                     @foreach (var row in _pageRows)
                     {
                         <tr>
-                            <td class="fw-semibold">@PriceFormatting.Date(DateOnly.FromDateTime(row.Date))</td>
-                            <td class="text-end">$@PriceFormatting.Price(row.Open)</td>
-                            <td class="text-end">$@PriceFormatting.Price(row.High)</td>
-                            <td class="text-end">$@PriceFormatting.Price(row.Low)</td>
-                            <td class="text-end fw-semibold">$@PriceFormatting.Price(row.Close)</td>
-                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(row.ChangePercent)">@PriceFormatting.Percent(row.ChangePercent)</td>
-                            <td class="text-end d-none d-md-table-cell">@PriceFormatting.Volume(row.Volume)</td>
+                            <td class="fw-semibold">@PriceFormatting.Date(DateOnly.FromDateTime(row.Date))
+                                <span class="d-md-none d-block small fw-normal text-muted">@T("Volume (USDT)") @DisplayFormat.Volume(row.Volume)</span></td>
+                            <td class="text-end">$@DisplayFormat.Price(row.Open)</td>
+                            <td class="text-end">$@DisplayFormat.Price(row.High)</td>
+                            <td class="text-end">$@DisplayFormat.Price(row.Low)</td>
+                            <td class="text-end fw-semibold">$@DisplayFormat.Price(row.Close)</td>
+                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(row.ChangePercent)">@DisplayFormat.Percent(row.ChangePercent)</td>
+                            <td class="text-end d-none d-md-table-cell">@DisplayFormat.Volume(row.Volume)</td>
                         </tr>
                     }
                 </tbody>

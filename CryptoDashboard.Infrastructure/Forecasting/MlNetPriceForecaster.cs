@@ -82,9 +82,110 @@ public sealed class MlNetPriceForecaster : IPriceForecaster
         var engine = Train(rows);
         var volatility = StandardDeviation(returns.TakeLast(VolatilityDays));
 
+        var path = Project(engine, returns, (double)latest.Close, volatility, horizonDays);
+        if (path is null)
+        {
+            return null;
+        }
+
+        var points = new ForecastPoint[horizonDays];
+        for (var step = 1; step <= horizonDays; step++)
+        {
+            var (expected, lower, upper) = path[step - 1];
+            points[step - 1] = new ForecastPoint(latest.Date.AddDays(step), expected, lower, upper);
+        }
+
+        return new PriceForecast(coin.Symbol, coin.Name, latest.Date, latest.Close, points);
+    }
+
+    /// <inheritdoc />
+    /// <remarks>
+    /// The model is trained once, on the returns before the first forecast was made, and each forecast then uses only
+    /// the days up to its own origin. So no forecast sees a later day. The model is not retrained along the test window.
+    /// </remarks>
+    public ForecastBacktest? Backtest(CoinHistory coin, int horizonDays)
+    {
+        if (!ForecastRules.IsValidHorizon(horizonDays))
+        {
+            throw new ArgumentOutOfRangeException(nameof(horizonDays), horizonDays,
+                $"The horizon must be between {ForecastRules.MinHorizonDays} and {ForecastRules.MaxHorizonDays} days.");
+        }
+
+        var testDays = ForecastRules.BacktestDays;
+        var candles = coin.Candles;
+        var count = candles.Count;
+
+        // The first origin leaves the training days before it, and the last target is the latest candle.
+        var firstOrigin = count - testDays - horizonDays;
+        if (firstOrigin < ForecastRules.MinHistoryDays)
+        {
+            return null;
+        }
+
+        var closes = candles.Select(candle => (double)candle.Close).ToArray();
+        if (closes.Any(close => close <= 0))
+        {
+            return null;
+        }
+
+        var returns = LogReturns(closes);
+        var trainingReturns = returns[..firstOrigin];
+        var recentReturns = trainingReturns.Length > TrainingDays ? trainingReturns[^TrainingDays..] : trainingReturns;
+        var rows = LagRows(recentReturns);
+        if (rows.Count == 0)
+        {
+            return null;
+        }
+
+        var engine = Train(rows);
+
+        var modelError = 0m;
+        var noChangeError = 0m;
+        var inside = 0;
+        for (var origin = firstOrigin; origin < count - horizonDays; origin++)
+        {
+            var volatility = StandardDeviation(returns[..origin].TakeLast(VolatilityDays));
+            var path = Project(engine, returns[..origin], closes[origin], volatility, horizonDays);
+            if (path is null)
+            {
+                return null;
+            }
+
+            var target = origin + horizonDays;
+            var actual = candles[target].Close;
+            var (expected, lower, upper) = path[horizonDays - 1];
+            modelError += Math.Abs(expected - actual) / actual;
+            noChangeError += Math.Abs(candles[origin].Close - actual) / actual;
+            if (actual >= lower && actual <= upper)
+            {
+                inside++;
+            }
+        }
+
+        return new ForecastBacktest(
+            horizonDays,
+            testDays,
+            candles[count - testDays].Date,
+            candles[count - 1].Date,
+            modelError / testDays * 100m,
+            noChangeError / testDays * 100m,
+            inside * 100m / testDays);
+    }
+
+    /// <summary>
+    /// Projects the next <paramref name="horizonDays"/> closes from the returns up to the origin, one day at a time:
+    /// the expected close and the band for each day. Null when the model gives no finite prediction.
+    /// </summary>
+    private static (decimal Expected, decimal Lower, decimal Upper)[]? Project(
+        PredictionEngine<LagFeatures, RegressionOutput> engine,
+        double[] returns,
+        double originClose,
+        double volatility,
+        int horizonDays)
+    {
         var recent = returns.TakeLast(LagCount).ToList();
         var cumulativeReturn = 0d;
-        var points = new ForecastPoint[horizonDays];
+        var path = new (decimal Expected, decimal Lower, decimal Upper)[horizonDays];
         for (var step = 1; step <= horizonDays; step++)
         {
             var predicted = Predict(engine, recent);
@@ -97,20 +198,16 @@ public sealed class MlNetPriceForecaster : IPriceForecaster
             recent.RemoveAt(0);
             cumulativeReturn += predicted / PercentScale;
 
-            var center = (double)latest.Close * Math.Exp(cumulativeReturn);
+            var center = originClose * Math.Exp(cumulativeReturn);
             var band = Z95 * volatility / PercentScale * Math.Sqrt(step);
             var expected = (decimal)center;
             var lower = (decimal)(center * Math.Exp(-band));
             var upper = (decimal)(center * Math.Exp(band));
 
-            points[step - 1] = new ForecastPoint(
-                latest.Date.AddDays(step),
-                expected,
-                Math.Min(lower, expected),
-                Math.Max(upper, expected));
+            path[step - 1] = (expected, Math.Min(lower, expected), Math.Max(upper, expected));
         }
 
-        return new PriceForecast(coin.Symbol, coin.Name, latest.Date, latest.Close, points);
+        return path;
     }
 
     /// <summary>Log returns between consecutive closes, oldest first.</summary>

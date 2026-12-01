@@ -1,4 +1,5 @@
 @page "/ai-model"
+@using System.Globalization
 @using CryptoDashboard.Components
 @using CryptoDashboard.Application.AiModels
 @using CryptoDashboard.Application.Assistant
@@ -60,7 +61,7 @@
                 <div class="mt-3">
                     <div class="small mb-1">@F("Downloading {0}…", Model.Name) @((int)(_progress * 100))%</div>
                     <div class="progress" role="progressbar" aria-label="@(T("Download progress"))" aria-valuenow="@((int)(_progress * 100))" aria-valuemin="0" aria-valuemax="100">
-                        <div class="progress-bar" style="width: @(_progress * 100)%"></div>
+                        <div class="progress-bar" style="width: @((_progress * 100).ToString("0.###", CultureInfo.InvariantCulture))%"></div>
                     </div>
                     <p class="small text-muted mt-1 mb-0">@T("Keep this page open until the download finishes.")</p>
                 </div>
@@ -68,12 +69,12 @@
 
             @if (_downloadError is not null)
             {
-                <div class="alert alert-danger py-2 small mt-3 mb-0">@_downloadError</div>
+                <div class="alert alert-danger py-2 small mt-3 mb-0" role="alert">@_downloadError</div>
             }
 
             @foreach (var error in _status.Errors)
             {
-                <div class="alert alert-danger py-2 small mt-3 mb-0">@error</div>
+                <div class="alert alert-danger py-2 small mt-3 mb-0" role="alert">@error</div>
             }
 
             @if (_testing)

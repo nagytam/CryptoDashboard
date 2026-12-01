@@ -20,15 +20,45 @@
             <circle r="40%" cx="50%" cy="50%" />
             <circle r="40%" cx="50%" cy="50%" />
         </svg>
-        <div class="loading-progress-text"></div>
+        <div class="loading-progress-text" id="loading-text" role="status"></div>
     </div>
 
-    <div id="blazor-error-ui">
-        An unhandled error has occurred.
-        <a href="." class="reload">Reload</a>
-        <span class="dismiss">🗙</span>
+    <div id="blazor-error-ui" role="alert">
+        <span id="error-text">An unhandled error has occurred.</span>
+        <a href="." class="reload" id="error-reload">Reload</a>
+        <button type="button" class="dismiss" id="error-dismiss" aria-label="Dismiss">🗙</button>
     </div>
     <script src="_content/Syncfusion.Blazor.Core/scripts/syncfusion-blazor.min.js" type="text/javascript"></script>
+    <script>
+        // The host page loads before the app and its translations, so its few texts are set here. The language is the
+        // one the visitor stored in the app, or else the first supported browser language, as the app chooses it.
+        (function () {
+            var texts = {
+                en: ["Loading…", "An unhandled error has occurred.", "Reload", "Dismiss"],
+                de: ["Wird geladen…", "Ein unerwarteter Fehler ist aufgetreten.", "Neu laden", "Schließen"],
+                fr: ["Chargement…", "Une erreur inattendue s’est produite.", "Recharger", "Fermer"],
+                it: ["Caricamento…", "Si è verificato un errore imprevisto.", "Ricarica", "Chiudi"],
+                es: ["Cargando…", "Se ha producido un error inesperado.", "Recargar", "Cerrar"],
+                hu: ["Betöltés…", "Váratlan hiba történt.", "Újratöltés", "Bezárás"]
+            };
+            var code = "";
+            try { code = localStorage.getItem("cryptodashboard.language") || ""; } catch (e) { code = ""; }
+            if (!texts[code]) {
+                var browser = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+                code = "en";
+                for (var i = 0; i < browser.length; i++) {
+                    var main = String(browser[i] || "").split(/[-_]/)[0].toLowerCase();
+                    if (texts[main]) { code = main; break; }
+                }
+            }
+            var t = texts[code];
+            document.documentElement.lang = code;
+            document.getElementById("loading-text").textContent = t[0];
+            document.getElementById("error-text").textContent = t[1];
+            document.getElementById("error-reload").textContent = t[2];
+            document.getElementById("error-dismiss").setAttribute("aria-label", t[3]);
+        })();
+    </script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
 
