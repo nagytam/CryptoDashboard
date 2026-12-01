@@ -1714,9 +1714,6 @@
   <data name="No valid holding was found, so the current holdings were kept." xml:space="preserve">
     <value>Nem található érvényes pozíció, ezért a jelenlegi pozíciók megmaradtak.</value>
   </data>
-  <data name="Imported {0} holdings, {1} rejected." xml:space="preserve">
-    <value>{0} pozíció importálva, {1} elutasítva.</value>
-  </data>
   <data name="Prices on {0}" xml:space="preserve">
     <value>Árfolyamok: {0}</value>
   </data>
@@ -1860,5 +1857,74 @@
   </data>
   <data name="Below" xml:space="preserve">
     <value>Alatta</value>
+  </data>
+  <data name="Show values in" xml:space="preserve">
+    <value>Értékek megjelenítése ebben</value>
+  </data>
+  <data name="Price in {0}" xml:space="preserve">
+    <value>Ár ({0})</value>
+  </data>
+  <data name="Value in {0}" xml:space="preserve">
+    <value>Érték ({0})</value>
+  </data>
+  <data name="Profit or loss in {0}" xml:space="preserve">
+    <value>Nyereség vagy veszteség ({0})</value>
+  </data>
+  <data name="Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD." xml:space="preserve">
+    <value>Az értékek {0} pénznemre vannak átszámítva a {1}-i árfolyamon. A vételárak USD-ben maradnak.</value>
+  </data>
+  <data name="1 holding" xml:space="preserve">
+    <value>1 tétel</value>
+  </data>
+  <data name="{0} holdings" xml:space="preserve">
+    <value>{0} tétel</value>
+  </data>
+  <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
+    <value>Importálva: {0}, {1} már szerepelt és kihagyva, {2} elutasítva.</value>
+  </data>
+  <data name="Enter an amount of zero or more." xml:space="preserve">
+    <value>Adjon meg nulla vagy nagyobb összeget.</value>
+  </data>
+  <data name="Currency converter" xml:space="preserve">
+    <value>Valutaváltó</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Pénznem</value>
+  </data>
+  <data name="Exchange rates" xml:space="preserve">
+    <value>Árfolyamok</value>
+  </data>
+  <data name="Converts an amount between currencies at the daily exchange rates of the Federal Reserve's H.10 release. Choose a past day for a historical conversion, or the latest published rate. The rates are published once a day, so the latest rate is not real-time." xml:space="preserve">
+    <value>Összeget vált át valuták között a Federal Reserve H.10 kiadványának napi árfolyamain. Válasszon múltbeli napot történeti átváltáshoz, vagy a legutóbb közzétett árfolyamot. Az árfolyamokat naponta egyszer teszik közzé, ezért a legutóbbi nem valós idejű.</value>
+  </data>
+  <data name="Latest rate" xml:space="preserve">
+    <value>Legutóbbi árfolyam</value>
+  </data>
+  <data name="Historical rate" xml:space="preserve">
+    <value>Történeti árfolyam</value>
+  </data>
+  <data name="Swap" xml:space="preserve">
+    <value>Csere</value>
+  </data>
+  <data name="Rate day" xml:space="preserve">
+    <value>Árfolyamnap</value>
+  </data>
+  <data name="Per US dollar" xml:space="preserve">
+    <value>Egy USA-dollárra</value>
+  </data>
+  <data name="Rate of {0}" xml:space="preserve">
+    <value>Árfolyam: {0}</value>
+  </data>
+  <data name="1 {0} = {1} {2}" xml:space="preserve">
+    <value>1 {0} = {1} {2}</value>
+  </data>
+  <data name="No exchange rate converts {0} to {1} on {2}. The rates start on {3}." xml:space="preserve">
+    <value>Nincs olyan árfolyam, amely {0} összegét {1}-ra váltaná {2}-én. Az árfolyamok {3}-tól érhetők el.</value>
+  </data>
+  <data name="No exchange rates are embedded in this build." xml:space="preserve">
+    <value>Ez a verzió nem tartalmaz árfolyamokat.</value>
+  </data>
+  <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
+    <value>Árfolyamok: {0} (egy USA-dollárra jutó egységek pénznemenként)</value>
   </data>
 </root>

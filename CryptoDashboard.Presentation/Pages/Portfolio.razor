@@ -2,11 +2,13 @@
 @implements IAsyncDisposable
 @using System.Globalization
 @using System.Text
+@using CryptoDashboard.Application.Economy
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Portfolio
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Application.Settings
 @using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Economy
 @using CryptoDashboard.Domain.Portfolio
 @using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Services
@@ -15,6 +17,8 @@
 @inject RealtimeSubscriptions Subscriptions
 @inject PersonalData Data
 @inject SettingsStore UserSettings
+@inject IExchangeRateHistory ExchangeRates
+@inject CurrencyStore CurrencyPreference
 @inject IJSRuntime JS
 
 <PageTitle>@T("Portfolio") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
@@ -46,21 +50,21 @@ else
         <div class="col-6 col-lg-3">
             <div class="card stat is-accent">
                 <div class="stat-label">@T("Total value")</div>
-                <div class="stat-value" data-testid="portfolio-total">@PriceFormatting.Price(_summary.Value) USD</div>
+                <div class="stat-value" data-testid="portfolio-total">@Money(_summary.Value)</div>
                 <div class="stat-sub">@ValuationLabel()</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat">
                 <div class="stat-label">@T("Cost")</div>
-                <div class="stat-value">@(_summary.Cost is { } cost ? PriceFormatting.Price(cost) + " USD" : T("n/a"))</div>
+                <div class="stat-value" data-testid="portfolio-cost">@Money(_summary.Cost)</div>
                 <div class="stat-sub">@T("Amount times purchase price, where it is known")</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
             <div class="card stat @ProfitClass()">
                 <div class="stat-label">@T("Profit or loss")</div>
-                <div class="stat-value" data-testid="portfolio-profit">@SignedAmount(_summary.ProfitLoss)</div>
+                <div class="stat-value" data-testid="portfolio-profit">@SignedMoney(_summary.ProfitLoss)</div>
                 <div class="stat-sub">@PercentOfCost()</div>
             </div>
         </div>
@@ -87,18 +91,30 @@ else
                 <input id="portfolio-date" type="date" class="form-control" min="@_minDate" max="@_maxDate"
                        disabled="@(_mode != "date")" @bind="_asOfDate" @bind:after="OnValuationChangedAsync" />
             </div>
-            <div class="col-lg-6">
-                <div class="small text-muted">
-                    @if (_mode == "date")
+            <div class="col-md-6 col-lg-3">
+                <label class="form-label" for="portfolio-currency">@T("Show values in")</label>
+                <select id="portfolio-currency" class="form-select" data-testid="@TestIds.PortfolioCurrency"
+                        @bind="_currency" @bind:after="OnCurrencyChangedAsync">
+                    @foreach (var currency in _currencies)
                     {
-                        @T("Each coin is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out.")
+                        <option value="@currency">@currency</option>
                     }
-                    else
-                    {
-                        @T("Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close.")
-                    }
-                </div>
+                </select>
             </div>
+        </div>
+        <div class="small text-muted mt-3">
+            @if (_mode == "date")
+            {
+                @T("Each coin is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out.")
+            }
+            else
+            {
+                @T("Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close.")
+            }
+            @if (_currency != CurrencyConversion.HubCurrency)
+            {
+                <div>@F("Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD.", _currency, PriceFormatting.Date(_rateDay))</div>
+            }
         </div>
     </div>
 
@@ -119,10 +135,10 @@ else
                         <tr>
                             <th scope="col" class="ps-3">@T("Coin")</th>
                             <th scope="col" class="text-end">@T("Amount")</th>
-                            <th scope="col" class="text-end">@T("Price")</th>
-                            <th scope="col" class="text-end">@T("Value")</th>
+                            <th scope="col" class="text-end">@F("Price in {0}", _currency)</th>
+                            <th scope="col" class="text-end">@F("Value in {0}", _currency)</th>
                             <th scope="col">@T("Bought")</th>
-                            <th scope="col" class="text-end">@T("Profit or loss")</th>
+                            <th scope="col" class="text-end">@F("Profit or loss in {0}", _currency)</th>
                             <th scope="col" class="pe-3"><span class="visually-hidden">@T("Actions")</span></th>
                         </tr>
                     </thead>
@@ -142,7 +158,7 @@ else
                                 <td class="text-end">
                                     @if (line.Status == HoldingStatus.Priced && line.Price is { } price)
                                     {
-                                        @PriceFormatting.Price(price.Price)
+                                        @Amount(price.Price)
                                         <div class="small text-muted">
                                             @(price.IsLive ? T("Live") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))
                                         </div>
@@ -152,7 +168,7 @@ else
                                         <span class="text-muted">@(line.Status == HoldingStatus.NotBoughtYet ? T("Not bought yet") : T("No price"))</span>
                                     }
                                 </td>
-                                <td class="text-end">@(line.Value is { } value ? PriceFormatting.Price(value) : "n/a")</td>
+                                <td class="text-end">@Amount(line.Value)</td>
                                 <td>
                                     @if (line.Holding.PurchaseDate is { } bought)
                                     {
@@ -171,7 +187,7 @@ else
                                     @SignedAmount(line.ProfitLoss)
                                 </td>
                                 <td class="text-end pe-3 text-nowrap">
-                                    <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => BeginEdit(line.Holding)">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => BeginEditAsync(line.Holding)">
                                         @T("Edit")<span class="visually-hidden"> @PersonalText.Ticker(line.Holding.Symbol)</span>
                                     </button>
                                     <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => DeleteAsync(line.Holding.Id)">
@@ -194,7 +210,7 @@ else
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label" for="holding-coin">@T("Coin")</label>
-                            <select id="holding-coin" class="form-select" @bind="_formSymbol">
+                            <select id="holding-coin" class="form-select" @ref="_coinSelect" @bind="_formSymbol">
                                 <option value="">@T("Choose a coin")</option>
                                 @foreach (var coin in _coins)
                                 {
@@ -247,6 +263,10 @@ else
                         @T("The file is an XML document with one holding element per holding. Only the coin and the amount are required.")
                     </p>
                     <button type="button" class="btn btn-outline-primary mb-3" disabled="@(Data.Holdings.Count == 0)" @onclick="ExportAsync">@T("Export XML")</button>
+                    @if (_exportError is not null)
+                    {
+                        <div class="alert alert-danger py-2" role="alert">@_exportError</div>
+                    }
 
                     <div class="mb-2">
                         <label class="form-label" for="holdings-file">@T("Import an XML file")</label>
@@ -302,6 +322,14 @@ else
     private DateOnly? _asOfDate;
     private DateOnly? _asOf;
 
+    // The currency the values are shown in. The holdings and their prices are in US dollars; the rate day is the
+    // valuation date, or the newest rate day for current prices.
+    private IReadOnlyList<ExchangeRateHistory> _series = [];
+    private IReadOnlyList<string> _currencies = [CurrencyConversion.HubCurrency];
+    private string _currency = CurrencyConversion.HubCurrency;
+    private DateOnly _rateDay;
+    private ElementReference _coinSelect;
+
     // The form for a new or an edited holding.
     private Guid? _editingId;
     private string _formSymbol = "";
@@ -316,6 +344,7 @@ else
     private string? _importError;
     private string? _importSummary;
     private List<string> _importIssues = [];
+    private string? _exportError;
     private IJSObjectReference? _download;
     private PeriodicTimer? _clock;
 
@@ -337,6 +366,11 @@ else
 
         Data.Changed += OnDataChanged;
         PriceFeed.Changed += OnLiveChanged;
+
+        _series = ExchangeRates.Series;
+        _currencies = CurrencyConversion.Currencies(_series);
+        var stored = await CurrencyPreference.LoadAsync();
+        _currency = stored is not null && _currencies.Contains(stored) ? stored : CurrencyConversion.HubCurrency;
 
         SyncSubscription();
         Recalculate();
@@ -409,6 +443,7 @@ else
     /// <summary>Values every holding with the price chosen for the valuation.</summary>
     private void Recalculate()
     {
+        _rateDay = _asOf ?? CurrencyConversion.LatestDate(_series) ?? DateOnly.FromDateTime(DateTime.UtcNow);
         var prices = new Dictionary<string, HoldingPrice>(StringComparer.Ordinal);
         foreach (var symbol in Data.Holdings.Select(holding => holding.Symbol).Distinct(StringComparer.Ordinal))
         {
@@ -473,7 +508,7 @@ else
         ResetForm();
     }
 
-    private void BeginEdit(Holding holding)
+    private async Task BeginEditAsync(Holding holding)
     {
         _editingId = holding.Id;
         _formSymbol = holding.Symbol;
@@ -482,6 +517,9 @@ else
         _formPurchasePrice = holding.PurchasePrice;
         _formNote = holding.Note ?? "";
         _formErrors.Clear();
+
+        // Moves the focus to the form, which is below the table, so a keyboard user lands on the fields to change.
+        await _coinSelect.FocusAsync();
     }
 
     private void ResetForm()
@@ -497,7 +535,17 @@ else
 
     private async Task DeleteAsync(Guid id)
     {
-        var confirmed = await JS.InvokeAsync<bool>("confirm", T("Delete this holding?"));
+        bool confirmed;
+        try
+        {
+            confirmed = await JS.InvokeAsync<bool>("confirm", T("Delete this holding?"));
+        }
+        catch (JSException)
+        {
+            // Without a dialog nothing is deleted.
+            return;
+        }
+
         if (!confirmed)
         {
             return;
@@ -512,6 +560,7 @@ else
 
     private async Task ExportAsync()
     {
+        _exportError = null;
         var bytes = Encoding.UTF8.GetBytes(HoldingsXml.Export(Data.Holdings));
         var fileName = $"cryptodashboard-holdings-{DateFormatOf(DateOnly.FromDateTime(DateTime.UtcNow))}.xml";
         try
@@ -521,7 +570,7 @@ else
         }
         catch (JSException ex)
         {
-            _importError = F("The file could not be downloaded: {0}", ex.Message);
+            _exportError = F("The file could not be downloaded: {0}", ex.Message);
         }
     }
 
@@ -557,11 +606,50 @@ else
             return;
         }
 
-        var holdings = _replaceOnImport ? result.Holdings.ToList() : [.. Data.Holdings, .. result.Holdings];
-        _storeWarning = !await Data.SetHoldingsAsync(holdings);
+        // A holding already held is skipped, so importing the same file twice does not double the holdings.
+        var merged = _replaceOnImport ? new List<Holding>() : Data.Holdings.ToList();
+        var added = 0;
+        var skipped = 0;
+        foreach (var incoming in result.Holdings)
+        {
+            if (merged.Any(existing => HoldingRules.IsSameHolding(existing, incoming)))
+            {
+                skipped++;
+                continue;
+            }
+
+            merged.Add(incoming);
+            added++;
+        }
+
+        _storeWarning = !await Data.SetHoldingsAsync(merged);
         _importIssues = result.Issues.Select(PersonalText.Issue).ToList();
-        _importSummary = F("Imported {0} holdings, {1} rejected.", result.Holdings.Count, result.Issues.Count);
+        _importSummary = F("Imported {0}, {1} already held and skipped, {2} rejected.",
+            HoldingCount(added), skipped, result.Issues.Count);
     }
+
+    private async Task OnCurrencyChangedAsync()
+    {
+        await CurrencyPreference.SaveAsync(_currency);
+        Recalculate();
+    }
+
+    private string HoldingCount(int count) => count == 1 ? T("1 holding") : F("{0} holdings", count);
+
+    /// <summary>The amount in the display currency, without the code; null when the rate day has no rate.</summary>
+    private string? Converted(decimal usd)
+    {
+        var value = CurrencyConversion.ConvertAmount(_series, usd, CurrencyConversion.HubCurrency, _currency, _rateDay);
+        return value is { } converted ? PriceFormatting.Price(converted) : null;
+    }
+
+    /// <summary>An amount in the display currency for a table cell.</summary>
+    private string Amount(decimal? usd) =>
+        usd is { } value && Converted(value) is { } text ? text : T("n/a");
+
+    /// <summary>An amount in the display currency with its code, for the summary cards.</summary>
+    private string Money(decimal? usd) =>
+        usd is { } value && Converted(value) is { } text ? text + " " + _currency : T("n/a");
 
     private string NameOf(string symbol) =>
         _coinsBySymbol.TryGetValue(symbol, out var coin) ? coin.Name : PersonalText.Ticker(symbol);
@@ -576,8 +664,13 @@ else
             ? PriceFormatting.Percent(profit / cost * 100m)
             : T("n/a");
 
-    private static string SignedAmount(decimal? amount) =>
-        amount is null ? "n/a" : (amount >= 0 ? "+" : "") + PriceFormatting.Price(amount.Value) + " USD";
+    /// <summary>A profit or loss in the display currency, with a sign, for a table cell.</summary>
+    private string SignedAmount(decimal? usd) =>
+        usd is { } value && Converted(value) is { } text ? (value >= 0 ? "+" : "") + text : T("n/a");
+
+    /// <summary>A profit or loss in the display currency, with a sign and the code, for the summary cards.</summary>
+    private string SignedMoney(decimal? usd) =>
+        usd is { } value && Converted(value) is { } text ? (value >= 0 ? "+" : "") + text + " " + _currency : T("n/a");
 
     private static string DateFormatOf(DateOnly date) => PriceFormatting.Date(date);
 

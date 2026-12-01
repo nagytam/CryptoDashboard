@@ -17,6 +17,14 @@ public class PriceFormattingTests
     }
 
     [TestMethod]
+    [DataRow(-1234.5, "-1,234.50")]
+    [DataRow(-0.5, "-0.5000")]
+    public void Price_OfALoss_KeepsTheSameFormatAsAGain(double value, string expected)
+    {
+        Assert.AreEqual(expected, PriceFormatting.Price((decimal)value));
+    }
+
+    [TestMethod]
     [DataRow(2.5, "+2.50%")]
     [DataRow(0d, "+0.00%")]
     [DataRow(-1d, "-1.00%")]
