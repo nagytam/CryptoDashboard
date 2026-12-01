@@ -67,7 +67,7 @@ else
                         else
                         {
                             <span @key="_tick" class="live-price @FlashClass(_trend)">@FormatPrice(_tick.Price)</span>
-                            <span class="live-price-unit">USDT</span>
+                            <span class="live-price-unit">@_quote</span>
                         }
                     </div>
                     <div class="live-move @ColorClass(_trend)">
@@ -99,14 +99,14 @@ else
                     <div class="card stat h-100">
                         <div class="stat-label">@T("24 h high")</div>
                         <div class="stat-value live-tile-value">@(_tick is null ? T("n/a") : FormatPrice(_tick.High24h))</div>
-                        <div class="stat-sub">USDT</div>
+                        <div class="stat-sub">@_quote</div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="card stat h-100">
                         <div class="stat-label">@T("24 h low")</div>
                         <div class="stat-value live-tile-value">@(_tick is null ? T("n/a") : FormatPrice(_tick.Low24h))</div>
-                        <div class="stat-sub">USDT</div>
+                        <div class="stat-sub">@_quote</div>
                     </div>
                 </div>
                 <div class="col-12">
@@ -126,7 +126,7 @@ else
                     <div class="card stat h-100">
                         <div class="stat-label">@T("24 h volume")</div>
                         <div class="stat-value live-tile-value">@(_tick is null ? T("n/a") : PriceFormatting.Compact(_tick.Volume24h))</div>
-                        <div class="stat-sub">@_coinSymbol @(_tick is null ? "" : F("About {0} USDT", PriceFormatting.Compact(_tick.QuoteVolume24h)))</div>
+                        <div class="stat-sub">@_coinSymbol @(_tick is null ? "" : F("About {0} {1}", PriceFormatting.Compact(_tick.QuoteVolume24h), _quote))</div>
                     </div>
                 </div>
                 <div class="col-6">
@@ -176,7 +176,7 @@ else
                                            LabelFormat="HH:mm:ss"
                                            Title="@T("Time, UTC")"
                                            EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
-                        <ChartPrimaryYAxis LabelFormat="@_priceLabelFormat" Title="@T("Price (USDT)")" />
+                        <ChartPrimaryYAxis LabelFormat="@_priceLabelFormat" Title="@F("Price ({0})", _quote)" />
                         <ChartTooltipSettings Enable="true" />
                         <ChartZoomSettings EnableSelectionZooming="true"
                                            EnablePan="true"
@@ -292,6 +292,7 @@ else
 
     private IReadOnlyList<CoinHistory> _coins = [];
     private IReadOnlyList<RealtimeSource> _sources = [];
+    private string _quote = "USDT";
     private string _symbol = "";
     private string _coinLabel = "";
     private string _coinSymbol = "";
@@ -325,6 +326,8 @@ else
         var settings = await UserSettings.LoadAsync();
         _coins = DisplayedCoins.Selected(PriceHistory.Coins, settings.Coins);
         _sources = DataSourceSelection.LiveSources(settings);
+        // The feeds quote in USDT (Binance) or USD (Coinbase, Kraken). Name each currency the page shows.
+        _quote = _sources.Count == 0 ? "USDT" : string.Join("/", _sources.Select(source => source.Quote).Distinct());
         _symbol = _coins.FirstOrDefault()?.Symbol ?? "";
         PriceFeed.Changed += OnLiveChanged;
         _loaded = true;

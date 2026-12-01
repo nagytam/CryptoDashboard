@@ -406,8 +406,8 @@
   <data name="Sell above RSI" xml:space="preserve">
     <value>Vente au-dessus du RSI</value>
   </data>
-  <data name="Pre-filled with the optimal values for this coin, fitted to its full price history." xml:space="preserve">
-    <value>Pré-rempli avec les valeurs optimales de cette crypto, ajustées sur tout son historique de cours.</value>
+  <data name="Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history." xml:space="preserve">
+    <value>Pré-rempli avec les valeurs optimales de cette pièce, ajustées à tout son historique de cours Yahoo Finance.</value>
   </data>
   <data name="Simulation period" xml:space="preserve">
     <value>Période de simulation</value>
@@ -1045,8 +1045,8 @@
   <data name="24 h volume" xml:space="preserve">
     <value>Volume 24 h</value>
   </data>
-  <data name="About {0} USDT" xml:space="preserve">
-    <value>Environ {0} USDT</value>
+  <data name="About {0} {1}" xml:space="preserve">
+    <value>Environ {0} {1}</value>
   </data>
   <data name="Updated {0} s ago" xml:space="preserve">
     <value>Mis à jour il y a {0} s</value>
@@ -1078,8 +1078,8 @@
   <data name="Time, UTC" xml:space="preserve">
     <value>Heure, UTC</value>
   </data>
-  <data name="Price (USDT)" xml:space="preserve">
-    <value>Prix (USDT)</value>
+  <data name="Price ({0})" xml:space="preserve">
+    <value>Prix ({0})</value>
   </data>
   <data name="US national debt" xml:space="preserve">
     <value>Dette publique américaine</value>
@@ -1300,8 +1300,8 @@
   <data name="Circulating supply figures" xml:space="preserve">
     <value>Chiffres de l'offre en circulation</value>
   </data>
-  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values, each with its date. These figures are not live data and can be out of date." xml:space="preserve">
-    <value>L'offre en circulation utilisée sur la page de capitalisation boursière est saisie à la main sous forme de valeurs approximatives, chacune avec sa date. Ces chiffres ne sont pas en temps réel et peuvent être périmés.</value>
+  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page does not give a date for each figure. These figures are not live data and can be out of date." xml:space="preserve">
+    <value>L'offre en circulation utilisée pour la page de capitalisation boursière est saisie à la main sous forme de valeurs approximatives. La page n'indique pas de date pour chaque chiffre. Ces chiffres ne sont pas des données en direct et peuvent être périmés.</value>
   </data>
   <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
     <value>La page de prévision présente un modèle statistique ajusté aux clôtures quotidiennes passées d'une pièce. Il ignore l'actualité, les événements et les conditions du marché. Sa bande est une estimation de la volatilité récente, non une garantie du cours à venir, et la page n'indique pas la précision passée du modèle.</value>
@@ -1467,5 +1467,14 @@
   </data>
   <data name="The last time a daily price changed. The updater checks every hour, and this time moves only when a price changes." xml:space="preserve">
     <value>La dernière fois qu'un prix quotidien a changé. Le programme de mise à jour vérifie chaque heure, et cette heure ne change que lorsqu'un prix change.</value>
+  </data>
+  <data name="Not fitted to this source" xml:space="preserve">
+    <value>Non ajusté à cette source</value>
+  </data>
+  <data name="The stored parameters were fitted to the Yahoo Finance history. They are not applied to {0}: choose Yahoo Finance as the daily source in Settings to see the triggers and signals." xml:space="preserve">
+    <value>Les paramètres enregistrés ont été ajustés à l'historique Yahoo Finance. Ils ne sont pas appliqués à {0} : choisissez Yahoo Finance comme source quotidienne dans les paramètres pour voir les déclencheurs et les signaux.</value>
+  </data>
+  <data name="The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}." xml:space="preserve">
+    <value>Les valeurs optimales ont été ajustées à l'historique Yahoo Finance, elles ne sont donc pas remplies pour {0}.</value>
   </data>
 </root>

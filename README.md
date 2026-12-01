@@ -55,9 +55,11 @@ every hour, at 7 minutes past the hour (UTC), and:
 
 1. runs `CryptoUpdater`, which writes the price and economic files into `CryptoDashboard.Infrastructure/Data/`;
 2. if any file changed, commits them to a new branch `price-update-<run id>` and opens a pull request into `main`;
-3. enables auto-merge (squash). GitHub merges the pull request once its required checks pass; if it is already
+3. runs the unit tests (Domain, Application, Infrastructure and Presentation) on the new data. A failing test stops the
+   run before anything is pushed. The browser scenarios are not run here; CI runs them on every push to `main`;
+4. enables auto-merge (squash). GitHub merges the pull request once its required checks pass; if it is already
    mergeable with nothing to wait for, the workflow merges it directly;
-4. starts the **Deploy to GitHub Pages** workflow, so the site is rebuilt with the new data. Pushes made with the workflow's own
+5. starts the **Deploy to GitHub Pages** workflow, so the site is rebuilt with the new data. Pushes made with the workflow's own
    token do not start other workflows, which is why the deploy is started explicitly.
 
 If nothing changed, the run stops after step 1. If the updater fails for any symbol, the run exits with an error
@@ -127,8 +129,10 @@ dotnet run --project CryptoDashboard
 
 ## Deployment
 
-`.github/workflows/deploy.yml` publishes the app and deploys it to GitHub Pages on every push
-to `main`. In the repository settings, set **Pages → Source** to **GitHub Actions**.
+`.github/workflows/deploy.yml` publishes the app and deploys it to GitHub Pages after the **CI** workflow
+passes for a push to `main`. It also runs when started by hand, and when the hourly price update merges new data.
+In the repository settings, set **Pages → Source** to **GitHub Actions**. To make the deploy wait for CI in every case,
+require the CI check on `main` in the branch protection rules.
 
 ## Analytics
 

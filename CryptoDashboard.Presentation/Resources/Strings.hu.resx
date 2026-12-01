@@ -406,8 +406,8 @@
   <data name="Sell above RSI" xml:space="preserve">
     <value>Eladás RSI felett</value>
   </data>
-  <data name="Pre-filled with the optimal values for this coin, fitted to its full price history." xml:space="preserve">
-    <value>Az adott kriptovaluta optimális értékeivel kitöltve, a teljes árelőzményére illesztve.</value>
+  <data name="Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history." xml:space="preserve">
+    <value>A coin optimális értékeivel előtöltve, a teljes Yahoo Finance árfolyamtörténetre illesztve.</value>
   </data>
   <data name="Simulation period" xml:space="preserve">
     <value>Szimulációs időszak</value>
@@ -1045,8 +1045,8 @@
   <data name="24 h volume" xml:space="preserve">
     <value>24 órás forgalom</value>
   </data>
-  <data name="About {0} USDT" xml:space="preserve">
-    <value>Kb. {0} USDT</value>
+  <data name="About {0} {1}" xml:space="preserve">
+    <value>Kb. {0} {1}</value>
   </data>
   <data name="Updated {0} s ago" xml:space="preserve">
     <value>{0} másodperce frissítve</value>
@@ -1078,8 +1078,8 @@
   <data name="Time, UTC" xml:space="preserve">
     <value>Idő, UTC</value>
   </data>
-  <data name="Price (USDT)" xml:space="preserve">
-    <value>Ár (USDT)</value>
+  <data name="Price ({0})" xml:space="preserve">
+    <value>Ár ({0})</value>
   </data>
   <data name="US national debt" xml:space="preserve">
     <value>USA államadósság</value>
@@ -1300,8 +1300,8 @@
   <data name="Circulating supply figures" xml:space="preserve">
     <value>Forgalomban lévő mennyiség adatai</value>
   </data>
-  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values, each with its date. These figures are not live data and can be out of date." xml:space="preserve">
-    <value>A piaci kapitalizációs oldalon használt forgalomban lévő mennyiséget kézzel, közelítő értékekként adjuk meg, mindegyikhez dátummal. Ezek az adatok nem élők, és elavultak lehetnek.</value>
+  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page does not give a date for each figure. These figures are not live data and can be out of date." xml:space="preserve">
+    <value>A piaci kapitalizációs oldalon használt forgalomban lévő mennyiséget kézzel, becsült értékekként írjuk be. Az oldal nem jelöli minden értékhez a dátumot. Ezek az adatok nem élő adatok, és elavultak lehetnek.</value>
   </data>
   <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
     <value>Az előrejelzési oldal egy coin múltbeli napi záróárainak illesztett statisztikai modellt mutat. Nem ismeri a híreket, eseményeket és a piaci körülményeket. A sávja a közelmúltbeli volatilitás becslése, nem garancia a jövőbeli árra, és az oldal nem mutatja, mennyire volt pontos a modell a múltban.</value>
@@ -1467,5 +1467,14 @@
   </data>
   <data name="The last time a daily price changed. The updater checks every hour, and this time moves only when a price changes." xml:space="preserve">
     <value>A napi árak utolsó változásának ideje. A frissítő óránként ellenőriz, és ez az időpont csak akkor változik, ha változik valamelyik ár.</value>
+  </data>
+  <data name="Not fitted to this source" xml:space="preserve">
+    <value>Ehhez a forráshoz nincs illesztve</value>
+  </data>
+  <data name="The stored parameters were fitted to the Yahoo Finance history. They are not applied to {0}: choose Yahoo Finance as the daily source in Settings to see the triggers and signals." xml:space="preserve">
+    <value>A tárolt paraméterek a Yahoo Finance adatsorra lettek illesztve. A(z) {0} forrásra nem alkalmazzuk őket: a kiváltók és jelzések megtekintéséhez válassza a Yahoo Finance-t napi forrásnak a beállításokban.</value>
+  </data>
+  <data name="The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}." xml:space="preserve">
+    <value>Az optimális értékeket a Yahoo Finance adatsorra illesztettük, ezért a(z) {0} forrásnál nem töltjük ki őket.</value>
   </data>
 </root>

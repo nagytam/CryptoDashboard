@@ -102,11 +102,20 @@ else
 
             @if (_strategy != StrategyKind.BuyAndHold && OptimalDefaults.For(_symbol) is not null)
             {
-                <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mt-2">
-                    <span>@T("Pre-filled with the optimal values for this coin, fitted to its full price history.")</span>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@_optimizing"
-                            @onclick="RestoreOptimalDefaults">@T("Restore optimal values")</button>
-                </div>
+                @if (_optimalFitted)
+                {
+                    <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mt-2">
+                        <span>@T("Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history.")</span>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@_optimizing"
+                                @onclick="RestoreOptimalDefaults">@T("Restore optimal values")</button>
+                    </div>
+                }
+                else
+                {
+                    <div class="small text-muted mt-2">
+                        @F("The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}.", _dailySource)
+                    </div>
+                }
             }
 
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
@@ -447,6 +456,9 @@ else
     ];
 
     private IReadOnlyList<CoinHistory> _coins = [];
+    private string _dailySource = "";
+    // The stored optimal values were fitted on the Yahoo Finance history only; they are applied to that source alone.
+    private bool _optimalFitted;
     private string _symbol = "BTCUSDT";
     private string _coinSymbol = "";
     private StrategyKind _strategy = StrategyKind.SmaCrossover;
@@ -657,6 +669,8 @@ else
     protected override async Task OnInitializedAsync()
     {
         var settings = await UserSettings.LoadAsync();
+        _dailySource = settings.DailySource;
+        _optimalFitted = OptimalDefaults.AppliesTo(settings.DailySource);
         _coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins);
         if (_coins.Count > 0 && !_coins.Any(c => c.Symbol == _symbol))
         {
@@ -802,7 +816,7 @@ else
     /// <summary>Fills the parameter fields with the stored optimal values of the selected coin, when it has any.</summary>
     private void ApplyOptimalDefaults()
     {
-        if (OptimalDefaults.For(_symbol) is not { } defaults)
+        if (!_optimalFitted || OptimalDefaults.For(_symbol) is not { } defaults)
         {
             return;
         }
