@@ -1639,7 +1639,7 @@
   <data name="Actions" xml:space="preserve">
     <value>Aktionen</value>
   </data>
-  <data name="Live" xml:space="preserve">
+  <data name="Live price" xml:space="preserve">
     <value>Live</value>
   </data>
   <data name="Close of {0}" xml:space="preserve">
