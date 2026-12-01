@@ -926,32 +926,19 @@ else
         DateOnly.TryParse(value?.ToString(), CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : null;
 
     /// <summary>The first day of the period: the chosen From date, or the preset range counted back from the end.</summary>
-    private DateOnly? PeriodStart(CoinPrice latest)
-    {
-        if (_fromDate is { } from)
-        {
-            return from;
-        }
-
-        var end = _toDate ?? latest.Date;
-        return _range.Days is { } days ? end.AddDays(-days) : null;
-    }
+    private DateOnly? PeriodStart(CoinPrice latest) =>
+        SimulationPeriod.Start(latest.Date, _fromDate, _toDate, _range.Days);
 
     /// <summary>
     /// The candles from the start of the history up to the chosen To date. The strategies are computed on all of
     /// them, so their indicators are warmed up before the period starts; the simulator begins trading at the period's start.
     /// </summary>
     private IReadOnlyList<CoinPrice> HistoryThroughEnd(CoinHistory coin) =>
-        coin.Candles
-            .Where(c => _toDate is not { } end || c.Date <= end)
-            .ToList();
+        SimulationPeriod.ThroughEnd(coin.Candles, _toDate);
 
     /// <summary>The candles of the period, up to the chosen To date when there is one.</summary>
     private IReadOnlyList<CoinPrice> PeriodCandles(CoinHistory coin, DateOnly? from) =>
-        coin.Candles
-            .Where(c => from is not { } start || c.Date >= start)
-            .Where(c => _toDate is not { } end || c.Date <= end)
-            .ToList();
+        SimulationPeriod.Between(coin.Candles, from, _toDate);
 
     private string _strategyLabel => _strategy == StrategyKind.SmaCrossover ? T("SMA crossover") : T("RSI mean reversion");
 

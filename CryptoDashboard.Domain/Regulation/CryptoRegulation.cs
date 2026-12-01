@@ -24,9 +24,9 @@ public sealed record CountryRegulation(string Code, string Name, RegulationStatu
 
 /// <summary>
 /// A survey of the crypto rules of many countries, from one named source. <see cref="Countries"/> holds one entry
-/// per country, keyed by its ISO 3166-1 alpha-3 code.
+/// per country, keyed by its ISO 3166-1 alpha-3 code. <see cref="AsOf"/> is the date the snapshot was compiled.
 /// </summary>
-public sealed record RegulationSurvey(string SourceName, IReadOnlyList<CountryRegulation> Countries);
+public sealed record RegulationSurvey(string SourceName, DateOnly AsOf, IReadOnlyList<CountryRegulation> Countries);
 
 /// <summary>Where a regulation survey comes from. The name is the key the settings store.</summary>
 public sealed record RegulationSource(string Name, string Url);

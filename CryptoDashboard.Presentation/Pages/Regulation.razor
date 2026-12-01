@@ -1,4 +1,5 @@
 @page "/regulation"
+@using System.Globalization
 @using CryptoDashboard.Application.Regulation
 @using CryptoDashboard.Domain.Regulation
 @using CryptoDashboard.Maps
@@ -17,6 +18,10 @@
     <p class="small text-muted">
         @T("The summaries are a snapshot compiled from public sources, not legal advice. Laws change quickly, so check the official sources before relying on them.")
     </p>
+    @if (_survey is not null)
+    {
+        <p class="small text-muted" data-testid="@TestIds.RegulationAsOf">@F("Snapshot compiled {0}.", _survey.AsOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
 </header>
 
 @if (_survey is null)

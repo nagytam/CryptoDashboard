@@ -63,6 +63,8 @@ public static class TestIds
     public const string RegulationMap = "regulation-map";
     public const string RegulationLegend = "regulation-legend";
     public const string RegulationTable = "regulation-table";
+    public const string RegulationAsOf = "regulation-as-of";
+    public const string PageError = "page-error";
 
     // Economy page
     public const string EconomyHeading = "economy-heading";

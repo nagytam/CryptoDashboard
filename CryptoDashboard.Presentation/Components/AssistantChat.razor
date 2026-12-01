@@ -78,6 +78,13 @@ else
 
     private async Task OnPromptRequested(AssistViewPromptRequestedEventArgs args)
     {
+        // One question at a time: a second prompt would share the history and the Stop token with the first.
+        if (_busy)
+        {
+            args.Response = T("Still answering the previous question. Press Stop to cancel it, or wait for the answer.");
+            return;
+        }
+
         var question = args.Prompt?.Trim();
         if (string.IsNullOrEmpty(question))
         {

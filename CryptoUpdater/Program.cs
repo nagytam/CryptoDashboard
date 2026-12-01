@@ -267,6 +267,23 @@ static async Task<bool> UpdateSymbolAsync(
     // for this symbol, the run fails, and the workflow opens no pull request.
     ValidateRows(source, symbol, rows, newDates);
 
+    // Gaps: days with no candle between two stored days. Every gap is logged. A gap that this update creates in a file
+    // that already existed throws, as the other checks do, so nothing is written. Gaps already in the stored file, and
+    // all gaps of a new file, are only logged: they are facts of the source, not of this run.
+    var gapsBefore = CandleRules.MissingRanges(before.Keys).ToHashSet();
+    var gaps = CandleRules.MissingRanges(rows.Keys);
+    foreach (var (from, to) in gaps)
+    {
+        Console.Error.WriteLine($"[{source} {symbol}] gap: {(to.DayNumber - from.DayNumber + 1)} missing day(s) from {from:yyyy-MM-dd} to {to:yyyy-MM-dd}.");
+    }
+    var newGaps = gaps.Where(gap => !gapsBefore.Contains(gap)).ToList();
+    if (before.Count > 0 && newGaps.Count > 0)
+    {
+        var (from, to) = newGaps[0];
+        throw new InvalidOperationException(
+            $"{source} {symbol}: the update creates {newGaps.Count} gap(s) in the stored file, first from {from:yyyy-MM-dd} to {to:yyyy-MM-dd}. Nothing is stored.");
+    }
+
     var changed = rows.Count != before.Count
         || rows.Any(kv => !before.TryGetValue(kv.Key, out var old) || old != kv.Value);
 

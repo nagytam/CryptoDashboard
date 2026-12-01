@@ -37,6 +37,26 @@ public static class CandleRules
         return null;
     }
 
+    /// <summary>
+    /// The days with no candle between the first and the last date, as inclusive ranges. Indicators count candles by
+    /// position, so a missing day is silently read as the day before it. Duplicates are ignored.
+    /// </summary>
+    public static IReadOnlyList<(DateOnly From, DateOnly To)> MissingRanges(IEnumerable<DateOnly> dates)
+    {
+        var sorted = dates.Distinct().OrderBy(d => d).ToList();
+        var ranges = new List<(DateOnly From, DateOnly To)>();
+        for (var i = 1; i < sorted.Count; i++)
+        {
+            var gap = sorted[i].DayNumber - sorted[i - 1].DayNumber - 1;
+            if (gap > 0)
+            {
+                ranges.Add((sorted[i - 1].AddDays(1), sorted[i].AddDays(-1)));
+            }
+        }
+
+        return ranges;
+    }
+
     /// <summary>True when the close moved by more than <see cref="MaxDailyMove"/> against the previous close.</summary>
     public static bool IsLargeMove(decimal previousClose, decimal close) =>
         previousClose > 0 && Math.Abs(close / previousClose - 1m) > MaxDailyMove;
