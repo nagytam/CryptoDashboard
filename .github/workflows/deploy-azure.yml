@@ -1,7 +1,10 @@
 name: Deploy to Azure Static Web Apps
 
 on:
-  push:
+  # Deploys after the CI workflow finishes for a push to main, and only when CI passed.
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
     branches: ["main"]
   workflow_dispatch:
 
@@ -14,9 +17,13 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
+      # The commit that passed CI. Falls back to the commit of a manual run.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v6

@@ -52,6 +52,14 @@ jobs:
             exit 0
           fi
 
+          # Run the unit tests on the new data before the pull request is merged. Pushes and pull requests made with
+          # GITHUB_TOKEN do not start the CI workflow, so this is the only test run for the update. The browser
+          # scenarios are left out: they need Chromium and the Syncfusion key, and CI runs them on every push to main.
+          for project in CryptoDashboard.Domain.Tests CryptoDashboard.Application.Tests \
+                         CryptoDashboard.Infrastructure.Tests CryptoDashboard.Presentation.Tests; do
+            dotnet test "$project/$project.csproj" -c Release --nologo
+          done
+
           BRANCH="price-update-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

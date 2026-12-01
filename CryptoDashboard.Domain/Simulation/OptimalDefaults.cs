@@ -34,4 +34,11 @@ public static class OptimalDefaults
 
     /// <summary>Every coin that has stored defaults.</summary>
     public static IEnumerable<string> Symbols => ByCoin.Keys;
+
+    /// <summary>
+    /// Whether the stored defaults apply to the given daily source. They were fitted only on the Yahoo Finance history,
+    /// so for the Binance or Coinbase histories they describe other prices and must not be used as if they were fitted there.
+    /// </summary>
+    public static bool AppliesTo(string dailySource) =>
+        string.Equals(dailySource, CryptoDashboard.Domain.Prices.PriceSources.YahooFinance.Name, StringComparison.Ordinal);
 }

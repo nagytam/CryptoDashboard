@@ -51,4 +51,13 @@ public class OptimalDefaultsTests
                 defaults.RsiMeanReversion.Overbought);
         }
     }
+
+    [TestMethod]
+    public void AppliesTo_OnlyTheYahooFinanceHistory()
+    {
+        Assert.IsTrue(OptimalDefaults.AppliesTo("Yahoo Finance"));
+        Assert.IsFalse(OptimalDefaults.AppliesTo("Binance Daily"));
+        Assert.IsFalse(OptimalDefaults.AppliesTo("Coinbase Daily"));
+        Assert.IsFalse(OptimalDefaults.AppliesTo(""));
+    }
 }
