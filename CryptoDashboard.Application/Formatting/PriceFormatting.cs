@@ -6,7 +6,8 @@ namespace CryptoDashboard.Application.Formatting;
 public static class PriceFormatting
 {
     public static string Price(decimal value) =>
-        value >= 1
+        // The size is judged by the absolute value, so a loss keeps the same grouping and decimals as a gain.
+        Math.Abs(value) >= 1
             ? value.ToString("#,##0.00", CultureInfo.InvariantCulture)
             : value.ToString("0.0000##", CultureInfo.InvariantCulture);
 

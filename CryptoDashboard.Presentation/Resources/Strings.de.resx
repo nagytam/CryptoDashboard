@@ -1714,9 +1714,6 @@
   <data name="No valid holding was found, so the current holdings were kept." xml:space="preserve">
     <value>Es wurde kein gültiger Bestand gefunden, daher blieben die aktuellen Bestände erhalten.</value>
   </data>
-  <data name="Imported {0} holdings, {1} rejected." xml:space="preserve">
-    <value>{0} Bestände importiert, {1} abgelehnt.</value>
-  </data>
   <data name="Prices on {0}" xml:space="preserve">
     <value>Kurse am {0}</value>
   </data>
@@ -1860,5 +1857,74 @@
   </data>
   <data name="Below" xml:space="preserve">
     <value>Unter</value>
+  </data>
+  <data name="Show values in" xml:space="preserve">
+    <value>Werte anzeigen in</value>
+  </data>
+  <data name="Price in {0}" xml:space="preserve">
+    <value>Preis in {0}</value>
+  </data>
+  <data name="Value in {0}" xml:space="preserve">
+    <value>Wert in {0}</value>
+  </data>
+  <data name="Profit or loss in {0}" xml:space="preserve">
+    <value>Gewinn oder Verlust in {0}</value>
+  </data>
+  <data name="Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD." xml:space="preserve">
+    <value>Die Werte sind mit dem Kurs vom {1} in {0} umgerechnet. Kaufpreise bleiben in USD.</value>
+  </data>
+  <data name="1 holding" xml:space="preserve">
+    <value>1 Position</value>
+  </data>
+  <data name="{0} holdings" xml:space="preserve">
+    <value>{0} Positionen</value>
+  </data>
+  <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
+    <value>Importiert: {0}, {1} bereits vorhanden und übersprungen, {2} abgelehnt.</value>
+  </data>
+  <data name="Enter an amount of zero or more." xml:space="preserve">
+    <value>Geben Sie einen Betrag von null oder mehr ein.</value>
+  </data>
+  <data name="Currency converter" xml:space="preserve">
+    <value>Währungsrechner</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Währung</value>
+  </data>
+  <data name="Exchange rates" xml:space="preserve">
+    <value>Wechselkurse</value>
+  </data>
+  <data name="Converts an amount between currencies at the daily exchange rates of the Federal Reserve's H.10 release. Choose a past day for a historical conversion, or the latest published rate. The rates are published once a day, so the latest rate is not real-time." xml:space="preserve">
+    <value>Rechnet einen Betrag zwischen Währungen zu den täglichen Kursen der H.10-Veröffentlichung der US-Notenbank Federal Reserve um. Wählen Sie für eine historische Umrechnung einen vergangenen Tag oder den zuletzt veröffentlichten Kurs. Die Kurse werden einmal täglich veröffentlicht, der aktuellste Kurs ist daher nicht in Echtzeit.</value>
+  </data>
+  <data name="Latest rate" xml:space="preserve">
+    <value>Aktueller Kurs</value>
+  </data>
+  <data name="Historical rate" xml:space="preserve">
+    <value>Historischer Kurs</value>
+  </data>
+  <data name="Swap" xml:space="preserve">
+    <value>Tauschen</value>
+  </data>
+  <data name="Rate day" xml:space="preserve">
+    <value>Kurstag</value>
+  </data>
+  <data name="Per US dollar" xml:space="preserve">
+    <value>Pro US-Dollar</value>
+  </data>
+  <data name="Rate of {0}" xml:space="preserve">
+    <value>Kurs vom {0}</value>
+  </data>
+  <data name="1 {0} = {1} {2}" xml:space="preserve">
+    <value>1 {0} = {1} {2}</value>
+  </data>
+  <data name="No exchange rate converts {0} to {1} on {2}. The rates start on {3}." xml:space="preserve">
+    <value>Kein Kurs rechnet {0} am {2} in {1} um. Die Kurse beginnen am {3}.</value>
+  </data>
+  <data name="No exchange rates are embedded in this build." xml:space="preserve">
+    <value>In diesem Build sind keine Wechselkurse enthalten.</value>
+  </data>
+  <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
+    <value>Kurse am {0} (Einheiten jeder Währung pro US-Dollar)</value>
   </data>
 </root>

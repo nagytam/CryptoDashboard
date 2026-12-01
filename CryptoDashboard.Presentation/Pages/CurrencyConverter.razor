@@ -40,7 +40,12 @@ else
                 <div class="col-md-3">
                     <label class="form-label" for="currency-amount">@T("Amount")</label>
                     <input id="currency-amount" type="number" min="0" step="any" class="form-control"
-                           data-testid="@TestIds.CurrencyAmount" value="@_amount" @onchange="OnAmountChanged" />
+                           data-testid="@TestIds.CurrencyAmount" value="@_amountText" aria-invalid="@(_amountInvalid ? "true" : null)"
+                           aria-describedby="currency-amount-help" @oninput="OnAmountChanged" />
+                    @if (_amountInvalid)
+                    {
+                        <div id="currency-amount-help" class="form-text text-danger">@T("Enter an amount of zero or more.")</div>
+                    }
                 </div>
                 <div class="col-md-3">
                     <label class="form-label" for="currency-from">@T("From")</label>
@@ -131,6 +136,8 @@ else
     private string _earliestText = "";
     private bool _latest = true;
     private decimal _amount = 1000m;
+    private string _amountText = "1000";
+    private bool _amountInvalid;
     private string _from = CurrencyConversion.HubCurrency;
     private string _to = CurrencyConversion.HubCurrency;
     private decimal? _converted;
@@ -160,11 +167,19 @@ else
         Recalculate();
     }
 
+    // The field keeps the text as typed (so "1." is not reset to "1"). An amount that is not a number, or is negative,
+    // is flagged; the last valid amount stays in the result.
     private void OnAmountChanged(ChangeEventArgs e)
     {
-        if (decimal.TryParse(e.Value?.ToString(), NumberStyles.Number, CultureInfo.InvariantCulture, out var amount) && amount >= 0)
+        _amountText = e.Value?.ToString() ?? "";
+        if (decimal.TryParse(_amountText, NumberStyles.Number, CultureInfo.InvariantCulture, out var amount) && amount >= 0)
         {
             _amount = amount;
+            _amountInvalid = false;
+        }
+        else
+        {
+            _amountInvalid = true;
         }
         Recalculate();
     }

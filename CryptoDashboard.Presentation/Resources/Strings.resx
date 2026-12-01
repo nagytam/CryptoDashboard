@@ -1714,9 +1714,6 @@
   <data name="No valid holding was found, so the current holdings were kept." xml:space="preserve">
     <value>No valid holding was found, so the current holdings were kept.</value>
   </data>
-  <data name="Imported {0} holdings, {1} rejected." xml:space="preserve">
-    <value>Imported {0} holdings, {1} rejected.</value>
-  </data>
   <data name="Prices on {0}" xml:space="preserve">
     <value>Prices on {0}</value>
   </data>
@@ -1860,5 +1857,74 @@
   </data>
   <data name="Below" xml:space="preserve">
     <value>Below</value>
+  </data>
+  <data name="Show values in" xml:space="preserve">
+    <value>Show values in</value>
+  </data>
+  <data name="Price in {0}" xml:space="preserve">
+    <value>Price in {0}</value>
+  </data>
+  <data name="Value in {0}" xml:space="preserve">
+    <value>Value in {0}</value>
+  </data>
+  <data name="Profit or loss in {0}" xml:space="preserve">
+    <value>Profit or loss in {0}</value>
+  </data>
+  <data name="Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD." xml:space="preserve">
+    <value>Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD.</value>
+  </data>
+  <data name="1 holding" xml:space="preserve">
+    <value>1 holding</value>
+  </data>
+  <data name="{0} holdings" xml:space="preserve">
+    <value>{0} holdings</value>
+  </data>
+  <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
+    <value>Imported {0}, {1} already held and skipped, {2} rejected.</value>
+  </data>
+  <data name="Enter an amount of zero or more." xml:space="preserve">
+    <value>Enter an amount of zero or more.</value>
+  </data>
+  <data name="Currency converter" xml:space="preserve">
+    <value>Currency converter</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="Exchange rates" xml:space="preserve">
+    <value>Exchange rates</value>
+  </data>
+  <data name="Converts an amount between currencies at the daily exchange rates of the Federal Reserve's H.10 release. Choose a past day for a historical conversion, or the latest published rate. The rates are published once a day, so the latest rate is not real-time." xml:space="preserve">
+    <value>Converts an amount between currencies at the daily exchange rates of the Federal Reserve's H.10 release. Choose a past day for a historical conversion, or the latest published rate. The rates are published once a day, so the latest rate is not real-time.</value>
+  </data>
+  <data name="Latest rate" xml:space="preserve">
+    <value>Latest rate</value>
+  </data>
+  <data name="Historical rate" xml:space="preserve">
+    <value>Historical rate</value>
+  </data>
+  <data name="Swap" xml:space="preserve">
+    <value>Swap</value>
+  </data>
+  <data name="Rate day" xml:space="preserve">
+    <value>Rate day</value>
+  </data>
+  <data name="Per US dollar" xml:space="preserve">
+    <value>Per US dollar</value>
+  </data>
+  <data name="Rate of {0}" xml:space="preserve">
+    <value>Rate of {0}</value>
+  </data>
+  <data name="1 {0} = {1} {2}" xml:space="preserve">
+    <value>1 {0} = {1} {2}</value>
+  </data>
+  <data name="No exchange rate converts {0} to {1} on {2}. The rates start on {3}." xml:space="preserve">
+    <value>No exchange rate converts {0} to {1} on {2}. The rates start on {3}.</value>
+  </data>
+  <data name="No exchange rates are embedded in this build." xml:space="preserve">
+    <value>No exchange rates are embedded in this build.</value>
+  </data>
+  <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
+    <value>Rates on {0} (units of each currency per US dollar)</value>
   </data>
 </root>

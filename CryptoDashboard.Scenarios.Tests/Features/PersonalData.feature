@@ -21,8 +21,17 @@ Feature: Personal holdings, watchlist and price alerts
         <holding symbol="NOTACOIN" amount="1"/>
       </holdings>
       """
-    Then I see the text "Imported 1 holdings, 1 rejected."
+    Then I see the text "Imported 1 holding, 0 already held and skipped, 1 rejected."
     And I see the table row "ETH"
+
+  Scenario: The currency chosen on the converter is the currency the portfolio shows
+    Given I open the page "currency"
+    When I choose "EUR" in the list labelled "To"
+    And I click "Portfolio" in the main menu
+    And I choose "Bitcoin (BTC)" in the list labelled "Coin"
+    And I enter "2" in the field labelled "Amount"
+    And I click the button "Add holding"
+    Then I see the column header "Value in EUR"
 
   Scenario: A coin is put on the watchlist and a price alert is set on it
     Given I open the page "watchlist"

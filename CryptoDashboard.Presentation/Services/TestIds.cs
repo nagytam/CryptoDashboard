@@ -17,6 +17,7 @@ public static class TestIds
     public const string MarketCapHeading = "market-cap-heading";
     public const string SettingsHeading = "settings-heading";
     public const string PortfolioHeading = "portfolio-heading";
+    public const string PortfolioCurrency = "portfolio-currency";
     public const string WatchlistHeading = "watchlist-heading";
     public const string AlertNotices = "alert-notices";
 

@@ -27,6 +27,17 @@ public static class HoldingRules
     /// <summary>The longest note a holding can carry, in characters.</summary>
     public const int MaxNoteLength = 200;
 
+    /// <summary>
+    /// True when two holdings describe the same position, whatever their ids: the same coin, amount, dates, prices
+    /// and note. An import that is run twice finds every holding already held.
+    /// </summary>
+    public static bool IsSameHolding(Holding a, Holding b) =>
+        string.Equals(a.Symbol, b.Symbol, StringComparison.Ordinal)
+        && a.Amount == b.Amount
+        && a.PurchaseDate == b.PurchaseDate
+        && a.PurchasePrice == b.PurchasePrice
+        && string.Equals(a.Note ?? "", b.Note ?? "", StringComparison.Ordinal);
+
     /// <summary>Every rule the holding breaks. Empty when the holding is valid.</summary>
     public static IReadOnlyList<HoldingProblem> Check(Holding holding)
     {

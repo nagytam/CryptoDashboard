@@ -108,4 +108,16 @@ public class PortfolioTests
         Assert.AreEqual(new DateOnly(2024, 1, 1), PortfolioValuation.PriceOn(coin, new DateOnly(2024, 1, 2))!.Date);
         Assert.IsNull(PortfolioValuation.PriceOn(coin, new DateOnly(2023, 12, 31)), "before the history starts");
     }
+
+    [TestMethod]
+    public void IsSameHolding_IgnoresTheIdButNotTheFields()
+    {
+        var first = Held("BTCUSDT", 0.5m, new DateOnly(2024, 1, 2), 40000m, "Cold");
+        var copy = first with { Id = Guid.NewGuid() };
+
+        Assert.IsTrue(HoldingRules.IsSameHolding(first, copy));
+        Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { Amount = 0.6m }));
+        Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { Note = null }));
+        Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { PurchasePrice = null }));
+    }
 }
