@@ -1,0 +1,54 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+
+<fieldset>
+    <legend class="visually-hidden">@Legend</legend>
+    <div class="row" data-testid="@TestId">
+        @foreach (var source in Options)
+        {
+            var inputId = InputId(source);
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="@GroupName" id="@inputId"
+                           checked="@(Selected == source.Name)"
+                           @onchange="() => OnSelected.InvokeAsync(source.Name)" />
+                    <label class="form-check-label" for="@inputId">
+                        @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                    </label>
+                </div>
+            </div>
+        }
+    </div>
+</fieldset>
+
+@code {
+    /// <summary>The sources to choose from, one radio button each.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<DataSource> Options { get; set; } = [];
+
+    /// <summary>The name of the source that is selected.</summary>
+    [Parameter, EditorRequired] public string Selected { get; set; } = "";
+
+    /// <summary>The radio group's name, which keeps the buttons of one group together.</summary>
+    [Parameter, EditorRequired] public string GroupName { get; set; } = "";
+
+    /// <summary>The screen-reader legend that names the group.</summary>
+    [Parameter, EditorRequired] public string Legend { get; set; } = "";
+
+    [Parameter, EditorRequired] public string TestId { get; set; } = "";
+
+    [Parameter] public EventCallback<string> OnSelected { get; set; }
+
+    private static string InputId(DataSource source) =>
+        KindPrefix(source.Kind) + source.Name.Replace(' ', '-');
+
+    private static string KindPrefix(DataSourceKind kind) => kind switch
+    {
+        DataSourceKind.Daily => "daily-",
+        DataSourceKind.Realtime => "realtime-",
+        DataSourceKind.MoneySupply => "money-supply-",
+        DataSourceKind.Inflation => "inflation-",
+        DataSourceKind.Regulation => "regulation-",
+        _ => "national-debt-",
+    };
+}

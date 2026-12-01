@@ -1,0 +1,74 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Services
+
+<div class="card chart-card mb-4">
+    <div class="card-body">
+        <div class="chart-toolbar">
+            <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))">
+                @foreach (var range in Ranges)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(range == SelectedRange ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(range == SelectedRange)"
+                            @onclick="() => OnRangeSelected.InvokeAsync(range)">@range.Label</button>
+                }
+            </div>
+            <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the toolbar to reset.")</span>
+        </div>
+
+        @if (Rows.Count > 0)
+        {
+            <p class="chart-hint mt-2 mb-2">@F("Chart summary: {0} daily candles from {1} to {2}, closing at ${3} on the last day. Change over {4}: {5}. The daily history table below lists every candle.", Rows.Count, PriceFormatting.Date(DateOnly.FromDateTime(Rows[0].Date)), PriceFormatting.Date(DateOnly.FromDateTime(Rows[^1].Date)), DisplayFormat.Price(Rows[^1].Close), SelectedRange.Label, DisplayFormat.Percent(RangeChange))</p>
+        }
+        <SfChart @key="ChartKey"
+                 Height="480px"
+                 Width="100%"
+                 Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+            <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                               LabelFormat="MMM yyyy"
+                               EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+            <ChartPrimaryYAxis LabelFormat="$#,##0.00##" Title="@(T("Price (USD)"))" />
+            <ChartTooltipSettings Enable="true" />
+            <ChartZoomSettings EnableSelectionZooming="true"
+                               EnablePan="true"
+                               EnableMouseWheelZooming="true" />
+            <ChartLegendSettings Visible="false" />
+            <ChartSeriesCollection>
+                <ChartSeries DataSource="@ChartData"
+                             Type="ChartSeriesType.Candle"
+                             Name="@Name"
+                             XName="Date"
+                             Open="Open"
+                             High="High"
+                             Low="Low"
+                             Close="Close"
+                             BullFillColor="#1d7a35"
+                             BearFillColor="#c62828" />
+            </ChartSeriesCollection>
+        </SfChart>
+    </div>
+</div>
+
+@code {
+    /// <summary>The coin's name, which names the series.</summary>
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+
+    /// <summary>The selectable periods, in button order.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<CoinRangeOption> Ranges { get; set; } = [];
+
+    [Parameter, EditorRequired] public CoinRangeOption SelectedRange { get; set; } = null!;
+
+    [Parameter] public EventCallback<CoinRangeOption> OnRangeSelected { get; set; }
+
+    /// <summary>The candles of the selected period, oldest first. Used for the text summary.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<CoinHistoryRow> Rows { get; set; } = [];
+
+    [Parameter, EditorRequired] public IReadOnlyList<ChartCandle> ChartData { get; set; } = [];
+
+    [Parameter] public decimal? RangeChange { get; set; }
+
+    /// <summary>Changes with the coin and the period, so the chart is rebuilt for each.</summary>
+    [Parameter] public string ChartKey { get; set; } = "";
+}

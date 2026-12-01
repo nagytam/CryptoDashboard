@@ -41,184 +41,24 @@
 }
 else if (_tab == SettingsTab.Coins)
 {
-    <section id="panel-coins" role="tabpanel" aria-labelledby="tab-coins" class="card">
-        <div class="card-body">
-            <h2 class="h5">@T("Coins shown")</h2>
-            <p class="text-muted">
-                @T("The prices, market cap, price history, forecast and trade simulator pages list only the coins you select here. At least one coin stays selected. The default selection is BTC, ETH and SOL.")
-            </p>
-
-            @if (_available.Count == 0)
-            {
-                <div class="alert alert-warning">@T("No price history has been embedded in this build, so there are no coins to choose from.")</div>
-            }
-            else
-            {
-                <fieldset>
-                    <legend class="visually-hidden">@T("Coins shown")</legend>
-                    <div class="row" data-testid="@TestIds.SettingsCoinList">
-                        @foreach (var coin in _available)
-                        {
-                            var isSelected = _selected.Contains(coin.Symbol);
-                            var isLastSelected = isSelected && _selected.Count == 1;
-                            <div class="col-12 col-sm-6 col-lg-4">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="coin-@coin.Symbol"
-                                           checked="@isSelected" disabled="@isLastSelected"
-                                           @onchange="e => ToggleCoinAsync(coin.Symbol, (bool)(e.Value ?? false))" />
-                                    <label class="form-check-label" for="coin-@coin.Symbol">
-                                        @coin.Name <span class="text-muted">@coin.CoinSymbol</span>
-                                    </label>
-                                </div>
-                            </div>
-                        }
-                    </div>
-                </fieldset>
-
-                <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-                    <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetCoins"
-                            disabled="@_isDefault" @onclick="ResetCoinsAsync">@T("Reset to defaults")</button>
-                    <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
-                </div>
-            }
-
-            @if (_error is not null)
-            {
-                <div class="alert alert-danger mt-3" role="alert">@_error</div>
-            }
-        </div>
-    </section>
+    <SettingsCoinsPanel Available="@_available"
+                        Selected="@_selected"
+                        IsDefault="@_isDefault"
+                        Status="@_status"
+                        Error="@_error"
+                        OnToggle="@ToggleCoinAsync"
+                        OnReset="@ResetCoinsAsync" />
 }
 else if (_tab == SettingsTab.DataSources)
 {
-    <section id="panel-data-sources" role="tabpanel" aria-labelledby="tab-data-sources" class="card">
-        <div class="card-body">
-            <h2 class="h5">@T("Daily data source")</h2>
-            <p class="text-muted">
-                @T("The daily prices on the home, coin, market cap, simulator and forecast pages, and on the price history page, come from the one daily source selected here. Its daily candles are retrieved ahead of time and embedded in the app. The default is Yahoo Finance.")
-            </p>
-
-            <fieldset>
-                <legend class="visually-hidden">@T("Daily data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsDailySourceList">
-                    @foreach (var source in DailySources)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="daily-source" id="@inputId"
-                                       checked="@(_settings.DailySource == source.Name)"
-                                       @onchange="() => SelectDailySourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
-
-            <h2 class="h5 mt-4">@T("Realtime data source")</h2>
-            <p class="text-muted">
-                @T("The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance.")
-            </p>
-
-            <fieldset>
-                <legend class="visually-hidden">@T("Realtime data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsRealtimeSourceList">
-                    @foreach (var source in RealtimeOptions)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="realtime-source" id="@inputId"
-                                       checked="@(_settings.RealtimeSource == source.Name)"
-                                       @onchange="() => SelectRealtimeSourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
-
-            <h2 class="h5 mt-4">@T("US money supply data source")</h2>
-            <p class="text-muted">
-                @T("The Economy page shows the US money supply series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsMoneySupplySourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in MoneySupplyOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("US national debt data source")</h2>
-            <p class="text-muted">
-                @T("The Economy page shows the US national debt series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsNationalDebtSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in NationalDebtOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("US inflation data source")</h2>
-            <p class="text-muted">
-                @T("The Economy page shows the US inflation series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsInflationSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in InflationOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("Crypto regulation data source")</h2>
-            <p class="text-muted">
-                @T("The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey.")
-            </p>
-
-            <fieldset>
-                <legend class="visually-hidden">@T("Crypto regulation data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsRegulationSourceList">
-                    @foreach (var source in RegulationOptions)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="regulation-source" id="@inputId"
-                                       checked="@(_settings.RegulationSource == source.Name)"
-                                       @onchange="() => SelectRegulationSourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
-
-            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-                <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetSources"
-                        disabled="@_sourcesAreDefault" @onclick="ResetSourcesAsync">@T("Reset to defaults")</button>
-                <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
-            </div>
-
-            @if (_error is not null)
-            {
-                <div class="alert alert-danger mt-3" role="alert">@_error</div>
-            }
-        </div>
-    </section>
+    <SettingsDataSourcesPanel Current="@_settings"
+                              SourcesAreDefault="@_sourcesAreDefault"
+                              Status="@_status"
+                              Error="@_error"
+                              OnDailySelected="@SelectDailySourceAsync"
+                              OnRealtimeSelected="@SelectRealtimeSourceAsync"
+                              OnRegulationSelected="@SelectRegulationSourceAsync"
+                              OnReset="@ResetSourcesAsync" />
 }
 
 @code {
@@ -253,13 +93,6 @@ else if (_tab == SettingsTab.DataSources)
         DataSources,
     }
 
-    private static readonly IReadOnlyList<DataSource> DailySources = DataSources.Of(DataSourceKind.Daily);
-    private static readonly IReadOnlyList<DataSource> RealtimeOptions = DataSources.Of(DataSourceKind.Realtime);
-    private static readonly IReadOnlyList<DataSource> MoneySupplyOptions = DataSources.Of(DataSourceKind.MoneySupply);
-    private static readonly IReadOnlyList<DataSource> NationalDebtOptions = DataSources.Of(DataSourceKind.NationalDebt);
-    private static readonly IReadOnlyList<DataSource> InflationOptions = DataSources.Of(DataSourceKind.Inflation);
-    private static readonly IReadOnlyList<DataSource> RegulationOptions = DataSources.Of(DataSourceKind.Regulation);
-
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;
     private IReadOnlyList<CoinHistory> _available = [];
@@ -269,19 +102,6 @@ else if (_tab == SettingsTab.DataSources)
     private bool _sourcesAreDefault;
     private string _status = "";
     private string? _error;
-
-    private static string InputId(DataSource source) =>
-        KindPrefix(source.Kind) + source.Name.Replace(' ', '-');
-
-    private static string KindPrefix(DataSourceKind kind) => kind switch
-    {
-        DataSourceKind.Daily => "daily-",
-        DataSourceKind.Realtime => "realtime-",
-        DataSourceKind.MoneySupply => "money-supply-",
-        DataSourceKind.Inflation => "inflation-",
-        DataSourceKind.Regulation => "regulation-",
-        _ => "national-debt-",
-    };
 
     protected override async Task OnInitializedAsync()
     {
@@ -295,11 +115,11 @@ else if (_tab == SettingsTab.DataSources)
         ApplySettings(settings);
     }
 
-    private async Task ToggleCoinAsync(string symbol, bool isSelected)
+    private async Task ToggleCoinAsync((string Symbol, bool On) change)
     {
-        var symbols = isSelected
-            ? _selected.Append(symbol)
-            : _selected.Where(s => s != symbol);
+        var symbols = change.On
+            ? _selected.Append(change.Symbol)
+            : _selected.Where(s => s != change.Symbol);
         await SaveCoinsAsync(symbols);
     }
 
@@ -308,15 +128,6 @@ else if (_tab == SettingsTab.DataSources)
 
     private async Task SelectRealtimeSourceAsync(string name) =>
         await SaveAsync(_settings with { RealtimeSource = name });
-
-    private async Task SelectMoneySupplySourceAsync(string name) =>
-        await SaveAsync(_settings with { MoneySupplySource = name });
-
-    private async Task SelectNationalDebtSourceAsync(string name) =>
-        await SaveAsync(_settings with { NationalDebtSource = name });
-
-    private async Task SelectInflationSourceAsync(string name) =>
-        await SaveAsync(_settings with { InflationSource = name });
 
     private async Task SelectRegulationSourceAsync(string name) =>
         await SaveAsync(_settings with { RegulationSource = name });

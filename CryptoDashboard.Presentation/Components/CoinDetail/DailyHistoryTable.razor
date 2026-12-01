@@ -1,0 +1,44 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Services
+
+<h2 class="section-title">@T("Daily history")</h2>
+<p class="section-lead">@T("Newest first. Green changes rose against the previous day, red changes fell.")</p>
+<div class="table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">@T("Date")</th>
+                    <th scope="col" class="text-end">@T("Open")</th>
+                    <th scope="col" class="text-end">@T("High")</th>
+                    <th scope="col" class="text-end">@T("Low")</th>
+                    <th scope="col" class="text-end">@T("Close")</th>
+                    <th scope="col" class="text-end">@T("Change")</th>
+                    <th scope="col" class="text-end d-none d-md-table-cell">@T("Volume (USDT)")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Rows)
+                {
+                    <tr>
+                        <td class="fw-semibold">@PriceFormatting.Date(DateOnly.FromDateTime(row.Date))
+                            <span class="d-md-none d-block small fw-normal text-muted">@T("Volume (USDT)") @DisplayFormat.Volume(row.Volume)</span></td>
+                        <td class="text-end">$@DisplayFormat.Price(row.Open)</td>
+                        <td class="text-end">$@DisplayFormat.Price(row.High)</td>
+                        <td class="text-end">$@DisplayFormat.Price(row.Low)</td>
+                        <td class="text-end fw-semibold">$@DisplayFormat.Price(row.Close)</td>
+                        <td class="text-end fw-semibold @PriceStyle.ChangeClass(row.ChangePercent)">@DisplayFormat.Percent(row.ChangePercent)</td>
+                        <td class="text-end d-none d-md-table-cell">@DisplayFormat.Volume(row.Volume)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@code {
+    /// <summary>The rows of the current page, newest first.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<CoinHistoryRow> Rows { get; set; } = [];
+}

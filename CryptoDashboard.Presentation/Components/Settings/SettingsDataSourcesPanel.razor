@@ -1,0 +1,109 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Application.Settings
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+
+<section id="panel-data-sources" role="tabpanel" aria-labelledby="tab-data-sources" class="card">
+    <div class="card-body">
+        <h2 class="h5">@T("Daily data source")</h2>
+        <p class="text-muted">
+            @T("The daily prices on the home, coin, market cap, simulator and forecast pages, and on the price history page, come from the one daily source selected here. Its daily candles are retrieved ahead of time and embedded in the app. The default is Yahoo Finance.")
+        </p>
+
+        <DataSourceRadioGroup Options="@DailySources" Selected="@Current.DailySource" GroupName="daily-source"
+                              Legend="@T("Daily data source")" TestId="@TestIds.SettingsDailySourceList"
+                              OnSelected="@OnDailySelected" />
+
+        <h2 class="h5 mt-4">@T("Realtime data source")</h2>
+        <p class="text-muted">
+            @T("The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance.")
+        </p>
+
+        <DataSourceRadioGroup Options="@RealtimeOptions" Selected="@Current.RealtimeSource" GroupName="realtime-source"
+                              Legend="@T("Realtime data source")" TestId="@TestIds.SettingsRealtimeSourceList"
+                              OnSelected="@OnRealtimeSelected" />
+
+        <h2 class="h5 mt-4">@T("US money supply data source")</h2>
+        <p class="text-muted">
+            @T("The Economy page shows the US money supply series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
+        </p>
+        <p class="mb-0" data-testid="@TestIds.SettingsMoneySupplySourceList">
+            <span class="fw-semibold">@T("Source"):</span>
+            @foreach (var source in MoneySupplyOptions.Take(1))
+            {
+                @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            }
+        </p>
+
+        <h2 class="h5 mt-4">@T("US national debt data source")</h2>
+        <p class="text-muted">
+            @T("The Economy page shows the US national debt series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
+        </p>
+        <p class="mb-0" data-testid="@TestIds.SettingsNationalDebtSourceList">
+            <span class="fw-semibold">@T("Source"):</span>
+            @foreach (var source in NationalDebtOptions.Take(1))
+            {
+                @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            }
+        </p>
+
+        <h2 class="h5 mt-4">@T("US inflation data source")</h2>
+        <p class="text-muted">
+            @T("The Economy page shows the US inflation series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
+        </p>
+        <p class="mb-0" data-testid="@TestIds.SettingsInflationSourceList">
+            <span class="fw-semibold">@T("Source"):</span>
+            @foreach (var source in InflationOptions.Take(1))
+            {
+                @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            }
+        </p>
+
+        <h2 class="h5 mt-4">@T("Crypto regulation data source")</h2>
+        <p class="text-muted">
+            @T("The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey.")
+        </p>
+
+        <DataSourceRadioGroup Options="@RegulationOptions" Selected="@Current.RegulationSource" GroupName="regulation-source"
+                              Legend="@T("Crypto regulation data source")" TestId="@TestIds.SettingsRegulationSourceList"
+                              OnSelected="@OnRegulationSelected" />
+
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+            <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetSources"
+                    disabled="@SourcesAreDefault" @onclick="() => OnReset.InvokeAsync()">@T("Reset to defaults")</button>
+            <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@Status</span>
+        </div>
+
+        @if (Error is not null)
+        {
+            <div class="alert alert-danger mt-3" role="alert">@Error</div>
+        }
+    </div>
+</section>
+
+@code {
+    private static readonly IReadOnlyList<DataSource> DailySources = DataSources.Of(DataSourceKind.Daily);
+    private static readonly IReadOnlyList<DataSource> RealtimeOptions = DataSources.Of(DataSourceKind.Realtime);
+    private static readonly IReadOnlyList<DataSource> MoneySupplyOptions = DataSources.Of(DataSourceKind.MoneySupply);
+    private static readonly IReadOnlyList<DataSource> NationalDebtOptions = DataSources.Of(DataSourceKind.NationalDebt);
+    private static readonly IReadOnlyList<DataSource> InflationOptions = DataSources.Of(DataSourceKind.Inflation);
+    private static readonly IReadOnlyList<DataSource> RegulationOptions = DataSources.Of(DataSourceKind.Regulation);
+
+    [Parameter, EditorRequired] public AppSettings Current { get; set; } = AppSettings.Defaults;
+
+    /// <summary>True when every source is the default one, which disables the reset button.</summary>
+    [Parameter] public bool SourcesAreDefault { get; set; }
+
+    [Parameter] public string Status { get; set; } = "";
+
+    [Parameter] public string? Error { get; set; }
+
+    [Parameter] public EventCallback<string> OnDailySelected { get; set; }
+
+    [Parameter] public EventCallback<string> OnRealtimeSelected { get; set; }
+
+    [Parameter] public EventCallback<string> OnRegulationSelected { get; set; }
+
+    [Parameter] public EventCallback OnReset { get; set; }
+}

@@ -43,119 +43,24 @@ else
         </p>
     </header>
 
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
-            <div class="card stat is-accent">
-                <div class="stat-label">@T("Latest close")</div>
-                <div class="stat-value">$@DisplayFormat.Price(_latest.Close)</div>
-                <div class="stat-sub @PriceStyle.ChangeClass(_latestChange)">@DisplayFormat.Percent(_latestChange) @T("vs previous day")</div>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="card stat @(_rangeChange is null ? "" : _rangeChange >= 0 ? "is-up" : "is-down")">
-                <div class="stat-label">@F("Change over {0}", _selectedRange.Label)</div>
-                <div class="stat-value @PriceStyle.ChangeClass(_rangeChange)">@DisplayFormat.Percent(_rangeChange)</div>
-                <div class="stat-sub">@F("{0} daily candles", _windowRows.Count)</div>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="card stat">
-                <div class="stat-label">@F("High in {0}", _selectedRange.Label)</div>
-                <div class="stat-value">$@DisplayFormat.Price(_rangeHigh?.High ?? 0)</div>
-                <div class="stat-sub">@(_rangeHigh is null ? "" : PriceFormatting.Date(_rangeHigh.Date))</div>
-            </div>
-        </div>
-        <div class="col-6 col-lg-3">
-            <div class="card stat">
-                <div class="stat-label">@F("Low in {0}", _selectedRange.Label)</div>
-                <div class="stat-value">$@DisplayFormat.Price(_rangeLow?.Low ?? 0)</div>
-                <div class="stat-sub">@(_rangeLow is null ? "" : PriceFormatting.Date(_rangeLow.Date))</div>
-            </div>
-        </div>
-    </div>
+    <CoinRangeStats Latest="@_latest"
+                    LatestChange="@_latestChange"
+                    RangeChange="@_rangeChange"
+                    RangeLabel="@_selectedRange.Label"
+                    WindowCount="@_windowRows.Count"
+                    RangeHigh="@_rangeHigh"
+                    RangeLow="@_rangeLow" />
 
-    <div class="card chart-card mb-4">
-        <div class="card-body">
-            <div class="chart-toolbar">
-                <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))">
-                    @foreach (var range in Ranges)
-                    {
-                        <button type="button"
-                                class="btn btn-sm @(range == _selectedRange ? "btn-primary" : "btn-outline-primary")"
-                                aria-pressed="@(range == _selectedRange)"
-                                @onclick="() => SelectRange(range)">@range.Label</button>
-                    }
-                </div>
-                <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the toolbar to reset.")</span>
-            </div>
+    <CoinPriceChartCard Name="@_coin.Name"
+                        Ranges="@CoinRanges.All"
+                        SelectedRange="@_selectedRange"
+                        OnRangeSelected="@SelectRange"
+                        Rows="@_windowRows"
+                        ChartData="@_chartData"
+                        RangeChange="@_rangeChange"
+                        ChartKey="@($"{_coin.Symbol}-{_selectedRange.Label}")" />
 
-            @if (_windowRows.Count > 0)
-            {
-                <p class="chart-hint mt-2 mb-2">@F("Chart summary: {0} daily candles from {1} to {2}, closing at ${3} on the last day. Change over {4}: {5}. The daily history table below lists every candle.", _windowRows.Count, PriceFormatting.Date(DateOnly.FromDateTime(_windowRows[0].Date)), PriceFormatting.Date(DateOnly.FromDateTime(_windowRows[^1].Date)), DisplayFormat.Price(_windowRows[^1].Close), _selectedRange.Label, DisplayFormat.Percent(_rangeChange))</p>
-            }
-            <SfChart @key="@($"{_coin.Symbol}-{_selectedRange.Label}")"
-                     Height="480px"
-                     Width="100%"
-                     Theme="Syncfusion.Blazor.Theme.Bootstrap5">
-                <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
-                                   LabelFormat="MMM yyyy"
-                                   EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
-                <ChartPrimaryYAxis LabelFormat="$#,##0.00##" Title="@(T("Price (USD)"))" />
-                <ChartTooltipSettings Enable="true" />
-                <ChartZoomSettings EnableSelectionZooming="true"
-                                   EnablePan="true"
-                                   EnableMouseWheelZooming="true" />
-                <ChartLegendSettings Visible="false" />
-                <ChartSeriesCollection>
-                    <ChartSeries DataSource="_chartData"
-                                 Type="ChartSeriesType.Candle"
-                                 Name="@_coin.Name"
-                                 XName="Date"
-                                 Open="Open"
-                                 High="High"
-                                 Low="Low"
-                                 Close="Close"
-                                 BullFillColor="#1d7a35"
-                                 BearFillColor="#c62828" />
-                </ChartSeriesCollection>
-            </SfChart>
-        </div>
-    </div>
-
-    <h2 class="section-title">@T("Daily history")</h2>
-    <p class="section-lead">@T("Newest first. Green changes rose against the previous day, red changes fell.")</p>
-    <div class="table-card">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th scope="col">@T("Date")</th>
-                        <th scope="col" class="text-end">@T("Open")</th>
-                        <th scope="col" class="text-end">@T("High")</th>
-                        <th scope="col" class="text-end">@T("Low")</th>
-                        <th scope="col" class="text-end">@T("Close")</th>
-                        <th scope="col" class="text-end">@T("Change")</th>
-                        <th scope="col" class="text-end d-none d-md-table-cell">@T("Volume (USDT)")</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var row in _pageRows)
-                    {
-                        <tr>
-                            <td class="fw-semibold">@PriceFormatting.Date(DateOnly.FromDateTime(row.Date))
-                                <span class="d-md-none d-block small fw-normal text-muted">@T("Volume (USDT)") @DisplayFormat.Volume(row.Volume)</span></td>
-                            <td class="text-end">$@DisplayFormat.Price(row.Open)</td>
-                            <td class="text-end">$@DisplayFormat.Price(row.High)</td>
-                            <td class="text-end">$@DisplayFormat.Price(row.Low)</td>
-                            <td class="text-end fw-semibold">$@DisplayFormat.Price(row.Close)</td>
-                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(row.ChangePercent)">@DisplayFormat.Percent(row.ChangePercent)</td>
-                            <td class="text-end d-none d-md-table-cell">@DisplayFormat.Volume(row.Volume)</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
+    <DailyHistoryTable Rows="@_pageRows" />
 
     <nav class="pager" aria-label="@(T("History pages"))">
         <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page == 0)" @onclick="() => GoToPage(_page - 1)">&larr; @T("Newer")</button>
@@ -167,21 +72,6 @@ else
 @code {
     private const int PageSize = 25;
 
-    private sealed record RangeOption(string Label, int? Days);
-
-    private static readonly RangeOption[] Ranges =
-    [
-        new("1M", 30),
-        new("3M", 91),
-        new("6M", 182),
-        new("1Y", 365),
-        new("3Y", 1095),
-        new("All", null),
-    ];
-
-    /// <summary>One daily candle with its change versus the previous day.</summary>
-    private sealed record HistoryRow(DateTime Date, decimal Open, decimal High, decimal Low, decimal Close, decimal Volume, decimal? ChangePercent);
-
     [Parameter]
     public string Symbol { get; set; } = "";
 
@@ -191,10 +81,10 @@ else
     private string _pageTitle = T("Price history");
 
     // Full history in ascending date order, computed once per coin.
-    private List<HistoryRow> _allRows = [];
+    private List<CoinHistoryRow> _allRows = [];
 
-    private RangeOption _selectedRange = Ranges[3];
-    private List<HistoryRow> _windowRows = [];
+    private CoinRangeOption _selectedRange = CoinRanges.All[3];
+    private List<CoinHistoryRow> _windowRows = [];
     private PriceSource? _historySource;
     private string _dailySource = "";
     private IReadOnlyList<string> _selectedCoins = [];
@@ -206,7 +96,7 @@ else
 
     private int _page;
     private int PageCount => Math.Max(1, (int)Math.Ceiling(_windowRows.Count / (double)PageSize));
-    private List<HistoryRow> _pageRows = [];
+    private List<CoinHistoryRow> _pageRows = [];
 
     protected override async Task OnInitializedAsync()
     {
@@ -238,9 +128,9 @@ else
         ApplyRange(_selectedRange);
     }
 
-    private static List<HistoryRow> BuildRows(IReadOnlyList<CoinPrice> candles)
+    private static List<CoinHistoryRow> BuildRows(IReadOnlyList<CoinPrice> candles)
     {
-        var rows = new List<HistoryRow>(candles.Count);
+        var rows = new List<CoinHistoryRow>(candles.Count);
         for (var i = 0; i < candles.Count; i++)
         {
             var candle = candles[i];
@@ -250,14 +140,14 @@ else
                 change = (candle.Close - candles[i - 1].Close) / candles[i - 1].Close * 100m;
             }
 
-            rows.Add(new HistoryRow(
+            rows.Add(new CoinHistoryRow(
                 candle.Date.ToDateTime(TimeOnly.MinValue),
                 candle.Open, candle.High, candle.Low, candle.Close, candle.Volume, change));
         }
         return rows;
     }
 
-    private void SelectRange(RangeOption range)
+    private void SelectRange(CoinRangeOption range)
     {
         ApplyRange(range);
         _page = 0;
@@ -271,7 +161,7 @@ else
     }
 
     /// <summary>Recomputes the visible window, chart data and summary statistics for a range.</summary>
-    private void ApplyRange(RangeOption range)
+    private void ApplyRange(CoinRangeOption range)
     {
         _selectedRange = range;
         if (_allRows.Count == 0)

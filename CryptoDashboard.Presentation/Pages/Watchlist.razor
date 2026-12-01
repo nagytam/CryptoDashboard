@@ -1,7 +1,5 @@
 @page "/watchlist"
 @implements IAsyncDisposable
-@using System.Globalization
-@using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Application.Settings
 @using CryptoDashboard.Components
@@ -40,178 +38,22 @@ else
         <div class="alert alert-warning" role="status">@T("This browser did not keep the change. It stays until the page is reloaded.")</div>
     }
 
-    <section class="card mb-4" aria-labelledby="watch-heading">
-        <div class="card-body">
-            <h2 class="h5" id="watch-heading">@T("Watched coins")</h2>
-            <div class="row g-2 align-items-end mb-3">
-                <div class="col-sm-8 col-lg-5">
-                    <label class="form-label" for="watch-coin">@T("Coin")</label>
-                    <select id="watch-coin" class="form-select" @bind="_watchSymbol">
-                        <option value="">@T("Choose a coin")</option>
-                        @foreach (var coin in _coins.Where(coin => !Data.Watchlist.Contains(coin.Symbol)))
-                        {
-                            <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
-                        }
-                    </select>
-                </div>
-                <div class="col-sm-4 col-lg-3">
-                    <button type="button" class="btn btn-primary w-100" disabled="@(_watchSymbol.Length == 0)" @onclick="AddToWatchlistAsync">@T("Add to watchlist")</button>
-                </div>
-            </div>
-        </div>
-        @if (Data.Watchlist.Count == 0)
-        {
-            <p class="card-body pt-0 text-muted mb-0">@T("Nothing is watched yet.")</p>
-        }
-        else
-        {
-            <div class="table-responsive">
-                <table class="table table-sm align-middle mb-0" data-testid="watchlist-table">
-                    <caption class="visually-hidden">@T("Watched coins")</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col" class="ps-3">@T("Coin")</th>
-                            <th scope="col" class="text-end">@T("Price")</th>
-                            <th scope="col" class="text-end">@T("1 day")</th>
-                            <th scope="col" class="text-end">@T("7 days")</th>
-                            <th scope="col" class="text-end">@T("30 days")</th>
-                            <th scope="col" class="pe-3"><span class="visually-hidden">@T("Actions")</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var symbol in Data.Watchlist)
-                        {
-                            var coin = _coinsBySymbol.GetValueOrDefault(symbol);
-                            <tr>
-                                <th scope="row" class="ps-3">
-                                    @PersonalText.Ticker(symbol)
-                                    <div class="small text-muted">@(coin?.Name ?? "")</div>
-                                </th>
-                                <td class="text-end">
-                                    @if (LatestPrice(symbol) is { } price)
-                                    {
-                                        @PriceFormatting.Price(price.Price)
-                                        <div class="small text-muted">@(price.IsLive ? T("Live price") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))</div>
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted">@T("No price")</span>
-                                    }
-                                </td>
-                                <td class="text-end @PriceStyle.ChangeClass(coin?.ChangePercent(1))">@PriceFormatting.Percent(coin?.ChangePercent(1))</td>
-                                <td class="text-end @PriceStyle.ChangeClass(coin?.ChangePercent(7))">@PriceFormatting.Percent(coin?.ChangePercent(7))</td>
-                                <td class="text-end @PriceStyle.ChangeClass(coin?.ChangePercent(30))">@PriceFormatting.Percent(coin?.ChangePercent(30))</td>
-                                <td class="text-end pe-3">
-                                    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => RemoveFromWatchlistAsync(symbol)">
-                                        @T("Remove")<span class="visually-hidden"> @PersonalText.Ticker(symbol)</span>
-                                    </button>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-            <p class="card-body small text-muted mb-0">@T("Changes are measured between daily closes. The price is live while the realtime feed streams the coin.")</p>
-        }
-    </section>
+    <WatchedCoinsCard Draft="@_draft"
+                      Options="@_coins.Where(coin => !Data.Watchlist.Contains(coin.Symbol)).ToList()"
+                      Watchlist="@Data.Watchlist"
+                      CoinsBySymbol="@_coinsBySymbol"
+                      LatestPrice="@LatestPrice"
+                      OnAdd="@AddToWatchlistAsync"
+                      OnRemove="@RemoveFromWatchlistAsync" />
 
-    <section class="card mb-4" aria-labelledby="alerts-heading">
-        <div class="card-body">
-            <h2 class="h5" id="alerts-heading"><Icon Name="alert" Class="tab-icon" Size="18" />@T("Price alerts")</h2>
-            <p class="small text-muted">
-                @T("An alert fires once, when the live price first reaches the level. It then shows as fired until you re-arm it. Alerts are checked against the live price, and a notice appears at the top of every page.")
-            </p>
-            <div class="row g-2 align-items-end">
-                <div class="col-md-6 col-lg-3">
-                    <label class="form-label" for="alert-coin">@T("Coin")</label>
-                    <select id="alert-coin" class="form-select" @bind="_alertSymbol">
-                        <option value="">@T("Choose a coin")</option>
-                        @foreach (var coin in _coins)
-                        {
-                            <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
-                        }
-                    </select>
-                </div>
-                <div class="col-md-6 col-lg-2">
-                    <label class="form-label" for="alert-direction">@T("Fires when the price")</label>
-                    <select id="alert-direction" class="form-select" @bind="_alertDirection">
-                        <option value="@AlertDirection.Above">@T("Rises to or above")</option>
-                        <option value="@AlertDirection.Below">@T("Falls to or below")</option>
-                    </select>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <label class="form-label" for="alert-level">@T("Level in USD")</label>
-                    <input id="alert-level" type="number" min="0" step="any" class="form-control" @bind="_alertLevel" />
-                </div>
-                <div class="col-md-6 col-lg-2">
-                    <button type="button" class="btn btn-primary w-100" @onclick="AddAlertAsync">@T("Add alert")</button>
-                </div>
-            </div>
-            <div class="small text-muted mt-2">
-                @if (_alertSymbol.Length > 0 && LatestPrice(_alertSymbol) is { } current)
-                {
-                    @F("Current price: {0} USD", PriceFormatting.Price(current.Price))
-                }
-            </div>
-            @if (_alertError is not null)
-            {
-                <div class="alert alert-danger mt-3 mb-0 py-2" role="alert">@_alertError</div>
-            }
-        </div>
-
-        @if (Data.Alerts.Count == 0)
-        {
-            <p class="card-body pt-0 text-muted mb-0">@T("No alerts yet.")</p>
-        }
-        else
-        {
-            <div class="table-responsive">
-                <table class="table table-sm align-middle mb-0" data-testid="alerts-table">
-                    <caption class="visually-hidden">@T("Price alerts")</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col" class="ps-3">@T("Coin")</th>
-                            <th scope="col">@T("Condition")</th>
-                            <th scope="col">@T("Status")</th>
-                            <th scope="col" class="pe-3"><span class="visually-hidden">@T("Actions")</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var alert in Data.Alerts)
-                        {
-                            <tr>
-                                <th scope="row" class="ps-3">@PersonalText.Ticker(alert.Symbol)</th>
-                                <td>@PersonalText.Condition(alert)</td>
-                                <td>
-                                    @if (alert.TriggeredAtUtc is { } fired)
-                                    {
-                                        <span class="text-success fw-semibold">
-                                            @F("Fired at {0} USD on {1} UTC", PriceFormatting.Price(alert.TriggeredPrice ?? 0m), fired.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture))
-                                        </span>
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted">@T("Waiting for the price")</span>
-                                    }
-                                </td>
-                                <td class="text-end pe-3 text-nowrap">
-                                    @if (alert.TriggeredAtUtc is not null)
-                                    {
-                                        <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => RearmAsync(alert.Id)">
-                                            @T("Re-arm")<span class="visually-hidden"> @PersonalText.Ticker(alert.Symbol)</span>
-                                        </button>
-                                    }
-                                    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => DeleteAlertAsync(alert.Id)">
-                                        @T("Delete")<span class="visually-hidden"> @PersonalText.Ticker(alert.Symbol)</span>
-                                    </button>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
-    </section>
+    <PriceAlertsCard Draft="@_draft"
+                     Coins="@_coins"
+                     Alerts="@Data.Alerts"
+                     CurrentPriceOf="@CurrentPriceOf"
+                     Error="@_alertError"
+                     OnAdd="@AddAlertAsync"
+                     OnRearm="@RearmAsync"
+                     OnDelete="@DeleteAlertAsync" />
 }
 
 @code {
@@ -220,10 +62,7 @@ else
     private bool _dirty;
     private IReadOnlyList<CoinHistory> _coins = [];
     private Dictionary<string, CoinHistory> _coinsBySymbol = new(StringComparer.Ordinal);
-    private string _watchSymbol = "";
-    private string _alertSymbol = "";
-    private AlertDirection _alertDirection = AlertDirection.Above;
-    private decimal? _alertLevel;
+    private readonly WatchlistDraft _draft = new();
     private string? _alertError;
     private PeriodicTimer? _clock;
 
@@ -278,15 +117,17 @@ else
             : null;
     }
 
+    private decimal? CurrentPriceOf(string symbol) => LatestPrice(symbol)?.Price;
+
     private async Task AddToWatchlistAsync()
     {
-        if (_watchSymbol.Length == 0 || !_coinsBySymbol.ContainsKey(_watchSymbol) || Data.Watchlist.Contains(_watchSymbol))
+        if (_draft.WatchSymbol.Length == 0 || !_coinsBySymbol.ContainsKey(_draft.WatchSymbol) || Data.Watchlist.Contains(_draft.WatchSymbol))
         {
             return;
         }
 
-        _storeWarning = !await Data.SetWatchlistAsync([.. Data.Watchlist, _watchSymbol]);
-        _watchSymbol = "";
+        _storeWarning = !await Data.SetWatchlistAsync([.. Data.Watchlist, _draft.WatchSymbol]);
+        _draft.WatchSymbol = "";
     }
 
     private async Task RemoveFromWatchlistAsync(string symbol)
@@ -297,15 +138,15 @@ else
     private async Task AddAlertAsync()
     {
         _alertError = null;
-        if (!PriceAlerts.IsValid(_alertSymbol, _alertLevel ?? 0m) || !_coinsBySymbol.ContainsKey(_alertSymbol))
+        if (!PriceAlerts.IsValid(_draft.AlertSymbol, _draft.AlertLevel ?? 0m) || !_coinsBySymbol.ContainsKey(_draft.AlertSymbol))
         {
             _alertError = T("Choose a coin and a level above zero.");
             return;
         }
 
-        var alert = new PriceAlert(Guid.NewGuid(), _alertSymbol, _alertDirection, _alertLevel!.Value);
+        var alert = new PriceAlert(Guid.NewGuid(), _draft.AlertSymbol, _draft.AlertDirection, _draft.AlertLevel!.Value);
         _storeWarning = !await Data.SetAlertsAsync([.. Data.Alerts, alert]);
-        _alertLevel = null;
+        _draft.AlertLevel = null;
     }
 
     private async Task RearmAsync(Guid id)

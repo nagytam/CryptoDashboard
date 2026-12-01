@@ -1,0 +1,100 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Domain.Portfolio
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+
+<section class="card mb-4" aria-labelledby="watch-heading">
+    <div class="card-body">
+        <h2 class="h5" id="watch-heading">@T("Watched coins")</h2>
+        <div class="row g-2 align-items-end mb-3">
+            <div class="col-sm-8 col-lg-5">
+                <label class="form-label" for="watch-coin">@T("Coin")</label>
+                <select id="watch-coin" class="form-select" @bind="Draft.WatchSymbol">
+                    <option value="">@T("Choose a coin")</option>
+                    @foreach (var coin in Options)
+                    {
+                        <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-4 col-lg-3">
+                <button type="button" class="btn btn-primary w-100" disabled="@(Draft.WatchSymbol.Length == 0)" @onclick="() => OnAdd.InvokeAsync()">@T("Add to watchlist")</button>
+            </div>
+        </div>
+    </div>
+    @if (Watchlist.Count == 0)
+    {
+        <p class="card-body pt-0 text-muted mb-0">@T("Nothing is watched yet.")</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0" data-testid="watchlist-table">
+                <caption class="visually-hidden">@T("Watched coins")</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-3">@T("Coin")</th>
+                        <th scope="col" class="text-end">@T("Price")</th>
+                        <th scope="col" class="text-end">@T("1 day")</th>
+                        <th scope="col" class="text-end">@T("7 days")</th>
+                        <th scope="col" class="text-end">@T("30 days")</th>
+                        <th scope="col" class="pe-3"><span class="visually-hidden">@T("Actions")</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var symbol in Watchlist)
+                    {
+                        var coin = CoinsBySymbol.GetValueOrDefault(symbol);
+                        <tr>
+                            <th scope="row" class="ps-3">
+                                @PersonalText.Ticker(symbol)
+                                <div class="small text-muted">@(coin?.Name ?? "")</div>
+                            </th>
+                            <td class="text-end">
+                                @if (LatestPrice(symbol) is { } price)
+                                {
+                                    @PriceFormatting.Price(price.Price)
+                                    <div class="small text-muted">@(price.IsLive ? T("Live price") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))</div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">@T("No price")</span>
+                                }
+                            </td>
+                            <td class="text-end @PriceStyle.ChangeClass(coin?.ChangePercent(1))">@PriceFormatting.Percent(coin?.ChangePercent(1))</td>
+                            <td class="text-end @PriceStyle.ChangeClass(coin?.ChangePercent(7))">@PriceFormatting.Percent(coin?.ChangePercent(7))</td>
+                            <td class="text-end @PriceStyle.ChangeClass(coin?.ChangePercent(30))">@PriceFormatting.Percent(coin?.ChangePercent(30))</td>
+                            <td class="text-end pe-3">
+                                <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => OnRemove.InvokeAsync(symbol)">
+                                    @T("Remove")<span class="visually-hidden"> @PersonalText.Ticker(symbol)</span>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="card-body small text-muted mb-0">@T("Changes are measured between daily closes. The price is live while the realtime feed streams the coin.")</p>
+    }
+</section>
+
+@code {
+    /// <summary>The form values. The coin field is bound to <see cref="WatchlistDraft.WatchSymbol"/>.</summary>
+    [Parameter, EditorRequired] public WatchlistDraft Draft { get; set; } = new();
+
+    /// <summary>The coins that can still be added: those not yet watched.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<CoinHistory> Options { get; set; } = [];
+
+    [Parameter, EditorRequired] public IReadOnlyList<string> Watchlist { get; set; } = [];
+
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, CoinHistory> CoinsBySymbol { get; set; } = new Dictionary<string, CoinHistory>();
+
+    /// <summary>The live price of a coin while it streams, otherwise its latest daily close.</summary>
+    [Parameter, EditorRequired] public Func<string, HoldingPrice?> LatestPrice { get; set; } = _ => null;
+
+    [Parameter] public EventCallback OnAdd { get; set; }
+
+    [Parameter] public EventCallback<string> OnRemove { get; set; }
+}

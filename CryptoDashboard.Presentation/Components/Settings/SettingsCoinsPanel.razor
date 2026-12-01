@@ -1,0 +1,71 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+
+<section id="panel-coins" role="tabpanel" aria-labelledby="tab-coins" class="card">
+    <div class="card-body">
+        <h2 class="h5">@T("Coins shown")</h2>
+        <p class="text-muted">
+            @T("The prices, market cap, price history, forecast and trade simulator pages list only the coins you select here. At least one coin stays selected. The default selection is BTC, ETH and SOL.")
+        </p>
+
+        @if (Available.Count == 0)
+        {
+            <div class="alert alert-warning">@T("No price history has been embedded in this build, so there are no coins to choose from.")</div>
+        }
+        else
+        {
+            <fieldset>
+                <legend class="visually-hidden">@T("Coins shown")</legend>
+                <div class="row" data-testid="@TestIds.SettingsCoinList">
+                    @foreach (var coin in Available)
+                    {
+                        var isSelected = Selected.Contains(coin.Symbol);
+                        var isLastSelected = isSelected && Selected.Count == 1;
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="coin-@coin.Symbol"
+                                       checked="@isSelected" disabled="@isLastSelected"
+                                       @onchange="e => OnToggle.InvokeAsync((coin.Symbol, (bool)(e.Value ?? false)))" />
+                                <label class="form-check-label" for="coin-@coin.Symbol">
+                                    @coin.Name <span class="text-muted">@coin.CoinSymbol</span>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+                <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetCoins"
+                        disabled="@IsDefault" @onclick="() => OnReset.InvokeAsync()">@T("Reset to defaults")</button>
+                <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@Status</span>
+            </div>
+        }
+
+        @if (Error is not null)
+        {
+            <div class="alert alert-danger mt-3" role="alert">@Error</div>
+        }
+    </div>
+</section>
+
+@code {
+    /// <summary>The coins the selected daily source offers, that have price history.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<CoinHistory> Available { get; set; } = [];
+
+    [Parameter, EditorRequired] public IReadOnlySet<string> Selected { get; set; } = new HashSet<string>();
+
+    /// <summary>True when the selection is the default one, which disables the reset button.</summary>
+    [Parameter] public bool IsDefault { get; set; }
+
+    [Parameter] public string Status { get; set; } = "";
+
+    [Parameter] public string? Error { get; set; }
+
+    /// <summary>A coin was ticked or unticked: its symbol and the new state.</summary>
+    [Parameter] public EventCallback<(string Symbol, bool On)> OnToggle { get; set; }
+
+    [Parameter] public EventCallback OnReset { get; set; }
+}

@@ -1,0 +1,101 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Services
+
+<div class="card mt-4">
+    <div class="card-body">
+        <div class="stat-label">@T("Rate chart")</div>
+        <p class="chart-hint mt-1">
+            @T("Daily rates of the selected currencies against US dollars, from the Federal Reserve's H.10 release. Choose one or more currencies to chart them together. The rates are published once a day, so the chart is not real-time.")
+        </p>
+        <div class="d-flex flex-wrap gap-3 mb-3" role="group" aria-label="@T("Charted currencies")" data-testid="@TestIds.CurrencyChartCurrencies">
+            @foreach (var option in ChartOptions)
+            {
+                <div class="form-check form-check-inline mb-0">
+                    <input class="form-check-input" type="checkbox" id="chart-currency-@option" checked="@ChartCurrencies.Contains(option)"
+                           @onchange="e => OnToggle.InvokeAsync((option, e.Value is true))" />
+                    <label class="form-check-label" for="chart-currency-@option">@option</label>
+                </div>
+            }
+        </div>
+        <div class="chart-toolbar">
+            <div class="btn-group segmented" role="group" aria-label="@T("Chart range")" data-testid="@TestIds.CurrencyChartRanges">
+                @foreach (var range in CurrencyChartRanges.All)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(range == ChartRange ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(range == ChartRange)"
+                            @onclick="() => OnRangeSelected.InvokeAsync(range)">@range.Label</button>
+                }
+            </div>
+            <div class="btn-group segmented" role="group" aria-label="@T("Chart values")">
+                <button type="button" class="btn btn-sm @(Indexed ? "btn-primary" : "btn-outline-primary")"
+                        aria-pressed="@Indexed" @onclick="() => OnIndexedChanged.InvokeAsync(true)">@T("Indexed (start = 100)")</button>
+                <button type="button" class="btn btn-sm @(Indexed ? "btn-outline-primary" : "btn-primary")"
+                        aria-pressed="@(!Indexed)" @onclick="() => OnIndexedChanged.InvokeAsync(false)">@T("Per US dollar")</button>
+            </div>
+            <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
+        </div>
+        <p class="chart-hint mt-1 mb-2">
+            @T("Indexed shows each currency relative to its first rate in the range, so the lines compare how much each has moved. Per US dollar shows the units each currency buys for one dollar.")
+        </p>
+        @if (ChartCurrencies.Count == 0)
+        {
+            <div class="alert alert-info mb-0" role="status">@T("Select at least one currency to chart it.")</div>
+        }
+        else
+        {
+            <div data-testid="@TestIds.CurrencyChart">
+            <SfChart @key="ChartKey"
+                     Height="420px"
+                     Width="100%"
+                     Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                   LabelFormat="MMM yyyy"
+                                   EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                <ChartPrimaryYAxis LabelFormat="@(Indexed ? "0.0" : "#,##0.0000")"
+                                   Title="@(Indexed ? T("Index (start = 100)") : T("Units per US dollar"))" />
+                <ChartTooltipSettings Enable="true" />
+                <ChartZoomSettings EnableSelectionZooming="true"
+                                   EnablePan="true"
+                                   EnableMouseWheelZooming="true" />
+                <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
+                <ChartSeriesCollection>
+                    @foreach (var line in ChartLines)
+                    {
+                        <ChartSeries DataSource="@line.Points"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@line.Code"
+                                     XName="Date"
+                                     YName="Value"
+                                     Width="2" />
+                    }
+                </ChartSeriesCollection>
+            </SfChart>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<string> ChartOptions { get; set; } = [];
+
+    [Parameter, EditorRequired] public IReadOnlyList<string> ChartCurrencies { get; set; } = [];
+
+    [Parameter] public IReadOnlyList<CurrencyChartLine> ChartLines { get; set; } = [];
+
+    [Parameter] public CurrencyChartRange ChartRange { get; set; } = CurrencyChartRanges.All[^1];
+
+    /// <summary>True to show each line indexed to 100 at its first rate, false for units per US dollar.</summary>
+    [Parameter] public bool Indexed { get; set; } = true;
+
+    /// <summary>Changes whenever the chart's settings change, so the chart is rebuilt and its zoom starts again.</summary>
+    [Parameter] public string ChartKey { get; set; } = "";
+
+    /// <summary>A currency was ticked or unticked.</summary>
+    [Parameter] public EventCallback<(string Code, bool On)> OnToggle { get; set; }
+
+    [Parameter] public EventCallback<CurrencyChartRange> OnRangeSelected { get; set; }
+
+    [Parameter] public EventCallback<bool> OnIndexedChanged { get; set; }
+}

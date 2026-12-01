@@ -1,0 +1,123 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Services
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="btn-group mb-3" role="group" aria-label="@T("Rate day")">
+            <button type="button" class="btn btn-sm @(Latest ? "btn-primary" : "btn-outline-primary")"
+                    aria-pressed="@Latest" data-testid="@TestIds.CurrencyLatestMode" @onclick="() => OnLatestChanged.InvokeAsync(true)">
+                @T("Latest rate")
+            </button>
+            <button type="button" class="btn btn-sm @(Latest ? "btn-outline-primary" : "btn-primary")"
+                    aria-pressed="@(!Latest)" data-testid="@TestIds.CurrencyHistoricalMode" @onclick="() => OnLatestChanged.InvokeAsync(false)">
+                @T("Historical rate")
+            </button>
+        </div>
+
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label" for="currency-amount">@T("Amount")</label>
+                <input id="currency-amount" type="number" min="0" step="any" class="form-control"
+                       data-testid="@TestIds.CurrencyAmount" value="@AmountText" aria-invalid="@(AmountInvalid ? "true" : null)"
+                       aria-describedby="currency-amount-help" @oninput="e => OnAmountChanged.InvokeAsync(e)" />
+                @if (AmountInvalid)
+                {
+                    <div id="currency-amount-help" class="form-text text-danger">@T("Enter an amount of zero or more.")</div>
+                }
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="currency-from">@T("From")</label>
+                <select id="currency-from" class="form-select" data-testid="@TestIds.CurrencyFrom" value="@From" @onchange="e => OnFromChanged.InvokeAsync(e)">
+                    @foreach (var currency in Currencies)
+                    {
+                        <option value="@currency">@currency</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-auto">
+                <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.CurrencySwap" @onclick="() => OnSwap.InvokeAsync()">
+                    <Icon Name="exchange" Size="16" />@T("Swap")
+                </button>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="currency-to">@T("To")</label>
+                <select id="currency-to" class="form-select" data-testid="@TestIds.CurrencyTo" value="@To" @onchange="e => OnToChanged.InvokeAsync(e)">
+                    @foreach (var currency in Currencies)
+                    {
+                        <option value="@currency">@currency</option>
+                    }
+                </select>
+            </div>
+            @if (!Latest)
+            {
+                <div class="col-md-3">
+                    <label class="form-label" for="currency-date">@T("Rate day")</label>
+                    <input id="currency-date" type="date" class="form-control" data-testid="@TestIds.CurrencyDate"
+                           min="@EarliestText" max="@LatestText" value="@DateText" @onchange="e => OnDateChanged.InvokeAsync(e)" />
+                </div>
+            }
+        </div>
+
+        <div class="mt-4" data-testid="@TestIds.CurrencyResult">
+            @if (Converted is { } converted)
+            {
+                <div class="stat-label">@F("Rate of {0}", PriceFormatting.Date(Day))</div>
+                <div class="stat-value">@CurrencyFormat.Amount(Amount) @From = @CurrencyFormat.Amount(converted) @To</div>
+                <div class="stat-sub">@F("1 {0} = {1} {2}", From, CurrencyFormat.Amount(UnitRate ?? 0m, 4), To)</div>
+            }
+            else
+            {
+                <div class="alert alert-warning mb-0">
+                    @F("No exchange rate converts {0} to {1} on {2}. The rates start on {3}.", From, To, PriceFormatting.Date(Day), PriceFormatting.Date(EarliestDate))
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>True for the latest published rate, false for the historical rate of a chosen day.</summary>
+    [Parameter] public bool Latest { get; set; }
+
+    [Parameter] public EventCallback<bool> OnLatestChanged { get; set; }
+
+    /// <summary>The amount as typed, so a partial entry such as "1." is kept.</summary>
+    [Parameter] public string AmountText { get; set; } = "";
+
+    [Parameter] public bool AmountInvalid { get; set; }
+
+    [Parameter] public EventCallback<ChangeEventArgs> OnAmountChanged { get; set; }
+
+    [Parameter, EditorRequired] public IReadOnlyList<string> Currencies { get; set; } = [];
+
+    [Parameter] public string From { get; set; } = "";
+
+    [Parameter] public string To { get; set; } = "";
+
+    [Parameter] public EventCallback<ChangeEventArgs> OnFromChanged { get; set; }
+
+    [Parameter] public EventCallback<ChangeEventArgs> OnToChanged { get; set; }
+
+    [Parameter] public EventCallback OnSwap { get; set; }
+
+    [Parameter] public string DateText { get; set; } = "";
+
+    [Parameter] public string EarliestText { get; set; } = "";
+
+    [Parameter] public string LatestText { get; set; } = "";
+
+    [Parameter] public EventCallback<ChangeEventArgs> OnDateChanged { get; set; }
+
+    /// <summary>The converted amount, or null when no rate converts the two currencies on the day.</summary>
+    [Parameter] public decimal? Converted { get; set; }
+
+    [Parameter] public decimal Amount { get; set; }
+
+    /// <summary>How many units of the target currency one unit of the source buys.</summary>
+    [Parameter] public decimal? UnitRate { get; set; }
+
+    [Parameter] public DateOnly Day { get; set; }
+
+    [Parameter] public DateOnly EarliestDate { get; set; }
+}

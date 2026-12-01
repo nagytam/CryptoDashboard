@@ -1,0 +1,57 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card stat is-accent">
+            <div class="stat-label">@T("Latest close")</div>
+            <div class="stat-value">$@DisplayFormat.Price(Latest.Close)</div>
+            <div class="stat-sub @PriceStyle.ChangeClass(LatestChange)">@DisplayFormat.Percent(LatestChange) @T("vs previous day")</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat @(RangeChange is null ? "" : RangeChange >= 0 ? "is-up" : "is-down")">
+            <div class="stat-label">@F("Change over {0}", RangeLabel)</div>
+            <div class="stat-value @PriceStyle.ChangeClass(RangeChange)">@DisplayFormat.Percent(RangeChange)</div>
+            <div class="stat-sub">@F("{0} daily candles", WindowCount)</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat">
+            <div class="stat-label">@F("High in {0}", RangeLabel)</div>
+            <div class="stat-value">$@DisplayFormat.Price(RangeHigh?.High ?? 0)</div>
+            <div class="stat-sub">@(RangeHigh is null ? "" : PriceFormatting.Date(RangeHigh.Date))</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat">
+            <div class="stat-label">@F("Low in {0}", RangeLabel)</div>
+            <div class="stat-value">$@DisplayFormat.Price(RangeLow?.Low ?? 0)</div>
+            <div class="stat-sub">@(RangeLow is null ? "" : PriceFormatting.Date(RangeLow.Date))</div>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>The latest daily candle of the coin.</summary>
+    [Parameter, EditorRequired] public CoinPrice Latest { get; set; } = null!;
+
+    /// <summary>The change of the latest candle versus the day before, as a percentage.</summary>
+    [Parameter] public decimal? LatestChange { get; set; }
+
+    /// <summary>The change over the selected period, as a percentage.</summary>
+    [Parameter] public decimal? RangeChange { get; set; }
+
+    [Parameter, EditorRequired] public string RangeLabel { get; set; } = "";
+
+    /// <summary>How many daily candles the selected period holds.</summary>
+    [Parameter] public int WindowCount { get; set; }
+
+    /// <summary>The candle with the highest high in the period, if any.</summary>
+    [Parameter] public CoinPrice? RangeHigh { get; set; }
+
+    /// <summary>The candle with the lowest low in the period, if any.</summary>
+    [Parameter] public CoinPrice? RangeLow { get; set; }
+}

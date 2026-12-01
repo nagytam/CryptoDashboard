@@ -1,0 +1,35 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Services
+
+<div class="card">
+    <div class="card-body">
+        <div class="stat-label">@F("Rates on {0} (units of each currency per US dollar)", PriceFormatting.Date(Day))</div>
+        <div class="table-responsive mt-2">
+            <table class="table table-sm mb-0" data-testid="@TestIds.CurrencyRatesTable">
+                <thead>
+                    <tr>
+                        <th>@T("Currency")</th>
+                        <th class="text-end">@T("Per US dollar")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var (currency, perDollar) in Table)
+                    {
+                        <tr>
+                            <td>@currency</td>
+                            <td class="text-end">@(perDollar is { } value ? CurrencyFormat.Amount(value, 4) : "–")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public DateOnly Day { get; set; }
+
+    /// <summary>Each currency with its rate per US dollar on the day, or null when it has none.</summary>
+    [Parameter] public IReadOnlyList<(string Code, decimal? PerDollar)> Table { get; set; } = [];
+}
