@@ -59,6 +59,36 @@ public static class CurrencyConversion
         return dollars is null ? null : FromDollars(series, dollars.Value, to, date);
     }
 
+    /// <summary>
+    /// Every currency code the series can convert to or from, US dollars included, in alphabetical order. A currency
+    /// is listed only when a series links it to dollars, because that is the only way a conversion can reach it.
+    /// </summary>
+    public static IReadOnlyList<string> Currencies(IReadOnlyList<ExchangeRateHistory> series) =>
+        series
+            .SelectMany(s => new[] { s.Base, s.Quote })
+            .Append(HubCurrency)
+            .Distinct(StringComparer.Ordinal)
+            .OrderBy(code => code, StringComparer.Ordinal)
+            .ToList();
+
+    /// <summary>
+    /// The newest day that any series has a rate for: the day a "latest" conversion uses. Null when no series has a rate.
+    /// </summary>
+    public static DateOnly? LatestDate(IReadOnlyList<ExchangeRateHistory> series)
+    {
+        DateOnly? latest = null;
+        foreach (var s in series.Where(s => s.Points.Count > 0))
+        {
+            var newest = s.Points[^1].Date;
+            if (latest is not { } current || newest > current)
+            {
+                latest = newest;
+            }
+        }
+
+        return latest;
+    }
+
     // The amount of US dollars that the amount of the currency is worth on the date.
     private static decimal? ToDollars(IReadOnlyList<ExchangeRateHistory> series, decimal amount, string currency, DateOnly date)
     {

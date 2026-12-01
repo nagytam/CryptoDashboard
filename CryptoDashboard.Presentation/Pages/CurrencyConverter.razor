@@ -1,0 +1,217 @@
+@page "/currency"
+@using System.Globalization
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Services
+@inject IExchangeRateHistory ExchangeRates
+@inject CurrencyStore CurrencyPreference
+
+<PageTitle>@T("Currency converter") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Exchange rates")</span>
+    <h1 data-testid="@TestIds.CurrencyHeading"><Icon Name="exchange" Class="page-icon" Size="28" />@T("Currency converter")</h1>
+    <p class="page-lead">
+        @T("Converts an amount between currencies at the daily exchange rates of the Federal Reserve's H.10 release. Choose a past day for a historical conversion, or the latest published rate. The rates are published once a day, so the latest rate is not real-time.")
+    </p>
+</header>
+
+@if (_series.Count == 0)
+{
+    <div class="alert alert-warning">@T("No exchange rates are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="btn-group mb-3" role="group" aria-label="@T("Rate day")">
+                <button type="button" class="btn btn-sm @(_latest ? "btn-primary" : "btn-outline-primary")"
+                        aria-pressed="@_latest" data-testid="@TestIds.CurrencyLatestMode" @onclick="() => SetLatest(true)">
+                    @T("Latest rate")
+                </button>
+                <button type="button" class="btn btn-sm @(_latest ? "btn-outline-primary" : "btn-primary")"
+                        aria-pressed="@(!_latest)" data-testid="@TestIds.CurrencyHistoricalMode" @onclick="() => SetLatest(false)">
+                    @T("Historical rate")
+                </button>
+            </div>
+
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label" for="currency-amount">@T("Amount")</label>
+                    <input id="currency-amount" type="number" min="0" step="any" class="form-control"
+                           data-testid="@TestIds.CurrencyAmount" value="@_amount" @onchange="OnAmountChanged" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="currency-from">@T("From")</label>
+                    <select id="currency-from" class="form-select" data-testid="@TestIds.CurrencyFrom" value="@_from" @onchange="OnFromChanged">
+                        @foreach (var currency in _currencies)
+                        {
+                            <option value="@currency">@currency</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-auto">
+                    <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.CurrencySwap" @onclick="Swap">
+                        <Icon Name="exchange" Size="16" />@T("Swap")
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="currency-to">@T("To")</label>
+                    <select id="currency-to" class="form-select" data-testid="@TestIds.CurrencyTo" value="@_to" @onchange="OnToChanged">
+                        @foreach (var currency in _currencies)
+                        {
+                            <option value="@currency">@currency</option>
+                        }
+                    </select>
+                </div>
+                @if (!_latest)
+                {
+                    <div class="col-md-3">
+                        <label class="form-label" for="currency-date">@T("Rate day")</label>
+                        <input id="currency-date" type="date" class="form-control" data-testid="@TestIds.CurrencyDate"
+                               min="@_earliestText" max="@_latestText" value="@_dateText" @onchange="OnDateChanged" />
+                    </div>
+                }
+            </div>
+
+            <div class="mt-4" data-testid="@TestIds.CurrencyResult">
+                @if (_converted is { } converted)
+                {
+                    <div class="stat-label">@F("Rate of {0}", PriceFormatting.Date(_day))</div>
+                    <div class="stat-value">@Format(_amount) @_from = @Format(converted) @_to</div>
+                    <div class="stat-sub">@F("1 {0} = {1} {2}", _from, Format(_unitRate ?? 0m, 4), _to)</div>
+                }
+                else
+                {
+                    <div class="alert alert-warning mb-0">
+                        @F("No exchange rate converts {0} to {1} on {2}. The rates start on {3}.", _from, _to, PriceFormatting.Date(_day), PriceFormatting.Date(_earliestDate))
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="stat-label">@F("Rates on {0} (units of each currency per US dollar)", PriceFormatting.Date(_day))</div>
+            <div class="table-responsive mt-2">
+                <table class="table table-sm mb-0" data-testid="@TestIds.CurrencyRatesTable">
+                    <thead>
+                        <tr>
+                            <th>@T("Currency")</th>
+                            <th class="text-end">@T("Per US dollar")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var (currency, perDollar) in _table)
+                        {
+                            <tr>
+                                <td>@currency</td>
+                                <td class="text-end">@(perDollar is { } value ? Format(value, 4) : "–")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<ExchangeRateHistory> _series = [];
+    private IReadOnlyList<string> _currencies = [];
+    private IReadOnlyList<(string Code, decimal? PerDollar)> _table = [];
+    private DateOnly _latestDate;
+    private DateOnly _earliestDate;
+    private DateOnly _date;
+    private DateOnly _day;
+    private string _dateText = "";
+    private string _latestText = "";
+    private string _earliestText = "";
+    private bool _latest = true;
+    private decimal _amount = 1000m;
+    private string _from = CurrencyConversion.HubCurrency;
+    private string _to = CurrencyConversion.HubCurrency;
+    private decimal? _converted;
+    private decimal? _unitRate;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _series = ExchangeRates.Series;
+        _currencies = CurrencyConversion.Currencies(_series);
+        _latestDate = CurrencyConversion.LatestDate(_series) ?? DateOnly.FromDateTime(DateTime.UtcNow);
+        var firsts = _series.Where(s => s.Points.Count > 0).Select(s => s.Points[0].Date).ToList();
+        _earliestDate = firsts.Count == 0 ? _latestDate : firsts.Min();
+        _latestText = PriceFormatting.Date(_latestDate);
+        _earliestText = PriceFormatting.Date(_earliestDate);
+        _date = _latestDate;
+        _dateText = _latestText;
+        _from = _currencies.Contains("EUR") ? "EUR" : _currencies.FirstOrDefault(c => c != CurrencyConversion.HubCurrency) ?? CurrencyConversion.HubCurrency;
+
+        var stored = await CurrencyPreference.LoadAsync();
+        _to = stored is not null && _currencies.Contains(stored) ? stored : CurrencyConversion.HubCurrency;
+        Recalculate();
+    }
+
+    private void SetLatest(bool latest)
+    {
+        _latest = latest;
+        Recalculate();
+    }
+
+    private void OnAmountChanged(ChangeEventArgs e)
+    {
+        if (decimal.TryParse(e.Value?.ToString(), NumberStyles.Number, CultureInfo.InvariantCulture, out var amount) && amount >= 0)
+        {
+            _amount = amount;
+        }
+        Recalculate();
+    }
+
+    private void OnFromChanged(ChangeEventArgs e)
+    {
+        _from = e.Value?.ToString() ?? _from;
+        Recalculate();
+    }
+
+    private async Task OnToChanged(ChangeEventArgs e)
+    {
+        _to = e.Value?.ToString() ?? _to;
+        await CurrencyPreference.SaveAsync(_to);
+        Recalculate();
+    }
+
+    private void OnDateChanged(ChangeEventArgs e)
+    {
+        if (DateOnly.TryParseExact(e.Value?.ToString(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
+        {
+            _date = date;
+            _dateText = PriceFormatting.Date(date);
+        }
+        Recalculate();
+    }
+
+    private async Task Swap()
+    {
+        (_from, _to) = (_to, _from);
+        await CurrencyPreference.SaveAsync(_to);
+        Recalculate();
+    }
+
+    // The conversion and the table use the latest rate day, or the chosen past day. The rates of a day that has none
+    // (a weekend or a holiday) are those of the day before, as in ExchangeRateHistory.RateOn.
+    private void Recalculate()
+    {
+        _day = _latest ? _latestDate : _date;
+        _converted = CurrencyConversion.ConvertAmount(_series, _amount, _from, _to, _day);
+        _unitRate = CurrencyConversion.ConvertAmount(_series, 1m, _from, _to, _day);
+        _table = _currencies
+            .Where(code => code != CurrencyConversion.HubCurrency)
+            .Select(code => (code, CurrencyConversion.ConvertAmount(_series, 1m, CurrencyConversion.HubCurrency, code, _day)))
+            .ToList();
+    }
+
+    private static string Format(decimal value, int decimals = 2) =>
+        value.ToString("#,##0." + new string('0', decimals), CultureInfo.InvariantCulture);
+}
