@@ -1,0 +1,35 @@
+@using CryptoDashboard.Services
+@inject AnalyticsConsent Consent
+
+@if (_asked)
+{
+    <section class="alert alert-info" aria-labelledby="analytics-notice-title" data-testid="@TestIds.AnalyticsNotice">
+        <h2 id="analytics-notice-title" class="h6 mb-1">@T("Analytics")</h2>
+        <p class="mb-2">@T("This site asks before it loads Google Tag Manager, which measures visits to the site for Google Analytics. Nothing is loaded until you allow it. You can change your choice on the Disclaimer page.")</p>
+        <button type="button" class="btn btn-sm btn-primary me-2" @onclick="Allow">@T("Allow analytics")</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="Decline">@T("Decline")</button>
+    </section>
+}
+
+@code {
+    private bool _asked;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Nothing is shown until the stored choice is read, so a decided visitor never sees the question.
+        _asked = await Consent.LoadAsync() is null;
+        await Consent.ApplyAsync();
+    }
+
+    private async Task Allow()
+    {
+        _asked = false;
+        await Consent.ChooseAsync(true);
+    }
+
+    private async Task Decline()
+    {
+        _asked = false;
+        await Consent.ChooseAsync(false);
+    }
+}

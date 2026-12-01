@@ -12,6 +12,7 @@ public static class TestIds
     public const string SimulatorHeading = "simulator-heading";
     public const string CoinHeading = "coin-heading";
     public const string AiModelHeading = "ai-model-heading";
+    public const string AnalyticsNotice = "analytics-notice";
     public const string PriceHistoryHeading = "price-history-heading";
     public const string MarketCapHeading = "market-cap-heading";
     public const string SettingsHeading = "settings-heading";

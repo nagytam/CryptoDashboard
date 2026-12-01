@@ -132,7 +132,15 @@ to `main`. In the repository settings, set **Pages → Source** to **GitHub Acti
 
 ## Analytics
 
-Site traffic is measured in Google Analytics:
+Site traffic is measured in Google Analytics, through Google Tag Manager. The site asks each visitor first:
+nothing is loaded until the visitor allows analytics, and the choice can be changed on the Disclaimer page.
+The choice is stored in the browser's localStorage under `cryptodashboard.analytics` and is never sent to the server.
+
+- Loader: `CryptoDashboard/wwwroot/js/analytics.js` (loads the tag manager container only when allowed)
+- Choice and loading: `CryptoDashboard.Presentation/Services/AnalyticsConsent.cs`
+- Notice shown until a choice is made: `CryptoDashboard.Presentation/Components/AnalyticsNotice.razor`
+
+Site traffic report:
 [Intelligent Home report](https://analytics.google.com/analytics/web/#/a8537238p566144153/reports/intelligenthome)
 
 ## License

@@ -1366,4 +1366,40 @@
   <data name="A rising money stock or inflation does not by itself predict crypto prices, and this page is not a recommendation." xml:space="preserve">
     <value>Una oferta monetaria creciente o la inflación no predicen por sí solas los precios de las criptomonedas, y esta página no es una recomendación.</value>
   </data>
+  <data name="Already holding" xml:space="preserve">
+    <value>Ya invertido</value>
+  </data>
+  <data name="Not holding" xml:space="preserve">
+    <value>No invertido</value>
+  </data>
+  <data name="Only the level that would change the strategy's current position is shown. While the strategy holds a coin, the next buy reads &quot;Already holding&quot;; while it is out of the market, the next sell reads &quot;Not holding&quot;." xml:space="preserve">
+    <value>Solo se muestra el nivel que cambiaría la posición actual de la estrategia. Mientras la estrategia tiene una moneda, la siguiente compra dice «Ya invertido»; mientras está fuera del mercado, la siguiente venta dice «No invertido».</value>
+  </data>
+  <data name="Analytics" xml:space="preserve">
+    <value>Analítica</value>
+  </data>
+  <data name="This site asks before it loads Google Tag Manager, which measures visits to the site for Google Analytics. Nothing is loaded until you allow it. You can change your choice on the Disclaimer page." xml:space="preserve">
+    <value>Este sitio pregunta antes de cargar Google Tag Manager, que mide las visitas a la web para Google Analytics. No se carga nada hasta que lo permita. Puede cambiar su elección en la página de Aviso legal.</value>
+  </data>
+  <data name="Allow analytics" xml:space="preserve">
+    <value>Permitir analítica</value>
+  </data>
+  <data name="Decline" xml:space="preserve">
+    <value>Rechazar</value>
+  </data>
+  <data name="Do not allow analytics" xml:space="preserve">
+    <value>No permitir analítica</value>
+  </data>
+  <data name="CryptoDashboard loads Google Tag Manager to measure visits to the site with Google Analytics, but only if you allow it. Until you do, no analytics script is loaded. Your choice is stored in this browser only and is not sent to the server. A change to a decision you have already made takes full effect after the page is reloaded." xml:space="preserve">
+    <value>CryptoDashboard carga Google Tag Manager para medir las visitas a la web con Google Analytics, pero solo si lo permite. Hasta entonces no se carga ningún script de analítica. Su elección se guarda solo en este navegador y no se envía al servidor. Un cambio de una decisión ya tomada surte efecto por completo después de recargar la página.</value>
+  </data>
+  <data name="You have allowed analytics in this browser." xml:space="preserve">
+    <value>Ha permitido la analítica en este navegador.</value>
+  </data>
+  <data name="You have not allowed analytics in this browser." xml:space="preserve">
+    <value>No ha permitido la analítica en este navegador.</value>
+  </data>
+  <data name="You have not made a choice yet." xml:space="preserve">
+    <value>Todavía no ha elegido.</value>
+  </data>
 </root>

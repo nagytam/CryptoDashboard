@@ -40,70 +40,87 @@ public class TradingSignalsTests
     }
 
     [TestMethod]
-    public void NextBuyAndSell_IsNullForCoinWithoutDefaults()
+    public void NextLevels_IsEmptyForCoinWithoutDefaults()
     {
         var coin = new CoinHistory("FOOUSDT", "Foo", Candles.Closes(1m, 2m, 3m, 4m, 5m, 6m));
 
-        Assert.AreEqual((null, null), TradingSignals.NextBuyAndSellForOptimalDefaults(coin));
+        var levels = TradingSignals.NextLevelsForOptimalDefaults(coin);
+
+        Assert.AreEqual(new NextLevels(Holding: false, Buy: null, Sell: null), levels);
     }
 
     [TestMethod]
-    public void NextBuyAndSell_BuyIsAtOrBelowAndSellAtOrAboveTheLatestClose()
+    public void NextLevels_ShowsOnlyTheSideThatWouldChangeTheDecision()
     {
         var closes = Enumerable.Range(0, 120).Select(i => 100m + (i % 17) * 3m - (i % 5) * 2m).ToList();
         var coin = new CoinHistory("BTCUSDT", "Bitcoin", closes.Select((c, i) => Candles.Day(i, c, c)).ToList());
         var current = closes[^1];
 
-        var (buy, sell) = TradingSignals.NextBuyAndSellForOptimalDefaults(coin);
+        var levels = TradingSignals.NextLevelsForOptimalDefaults(coin);
 
-        Assert.IsNotNull(buy);
-        Assert.IsNotNull(sell);
-        Assert.AreEqual(TradeSide.Buy, buy.Side);
-        Assert.AreEqual(TradeSide.Sell, sell.Side);
-        Assert.IsTrue(buy.TriggerClose <= current, $"buy {buy.TriggerClose} above {current}");
-        Assert.IsTrue(sell.TriggerClose >= current, $"sell {sell.TriggerClose} below {current}");
+        // The holding state is the strategy's position at the latest close, so the levels follow from it.
+        var holding = new RsiMeanReversionStrategy(29, 30m, 85m).DesiredPositions(coin.Candles)[^1];
+        Assert.AreEqual(holding, levels.Holding);
+        if (holding)
+        {
+            Assert.IsNull(levels.Buy);
+            Assert.IsNotNull(levels.Sell);
+            Assert.AreEqual(TradeSide.Sell, levels.Sell.Side);
+            Assert.IsTrue(levels.Sell.TriggerClose >= current, $"sell {levels.Sell.TriggerClose} below {current}");
+        }
+        else
+        {
+            Assert.IsNull(levels.Sell);
+            Assert.IsNotNull(levels.Buy);
+            Assert.AreEqual(TradeSide.Buy, levels.Buy.Side);
+            Assert.IsTrue(levels.Buy.TriggerClose <= current, $"buy {levels.Buy.TriggerClose} above {current}");
+        }
     }
 
     [TestMethod]
-    public void NextBuyAndSell_LevelsAreTheCloseWhereRsiCrossesTheStoredThresholds()
+    public void NextLevels_LevelsAreTheCloseWhereRsiCrossesTheStoredThresholds()
     {
-        var closes = Enumerable.Range(0, 120).Select(i => 100m + (i % 17) * 3m - (i % 5) * 2m).ToList();
+        // Falling every day: the strategy buys and holds the coin, so the level to check is the sell.
+        var closes = Enumerable.Range(0, 60).Select(i => 100m - i * 0.5m).ToList();
         var coin = new CoinHistory("BTCUSDT", "Bitcoin", closes.Select((c, i) => Candles.Day(i, c, c)).ToList());
-        var (buy, sell) = TradingSignals.NextBuyAndSellForOptimalDefaults(coin);
+
+        var levels = TradingSignals.NextLevelsForOptimalDefaults(coin);
 
         // BTCUSDT's stored RSI: period 29, oversold 30, overbought 85.
         double RsiAt(decimal close) =>
             Indicators.Rsi([.. closes.Select(c => (double)c), (double)close], 29)[^1];
-        Assert.IsTrue(RsiAt(buy!.TriggerClose) < 30);
-        Assert.IsTrue(RsiAt(sell!.TriggerClose) > 85);
+        Assert.IsTrue(levels.Holding);
+        Assert.IsTrue(RsiAt(levels.Sell!.TriggerClose) > 85);
     }
 
     [TestMethod]
-    public void NextBuyAndSell_BuyIsNullWhenRsiIsAlreadyOversold()
+    public void NextLevels_IsNotHoldingAndHasNoSellWhenRsiIsAlreadyOverbought()
     {
-        // Falling every day: the RSI is 0, already below the oversold level, so no buy lies at or below the close.
-        var closes = Enumerable.Range(0, 60).Select(i => 100m - i * 0.5m).ToList();
-        var coin = new CoinHistory("BTCUSDT", "Bitcoin", closes.Select((c, i) => Candles.Day(i, c, c)).ToList());
-
-        var (buy, sell) = TradingSignals.NextBuyAndSellForOptimalDefaults(coin);
-
-        Assert.IsNull(buy);
-        Assert.IsNotNull(sell);
-        Assert.IsTrue(sell.TriggerClose >= closes[^1]);
-    }
-
-    [TestMethod]
-    public void NextBuyAndSell_SellIsNullWhenRsiIsAlreadyOverbought()
-    {
-        // Rising every day: the RSI is 100, already above the overbought level, so no sell lies at or above the close.
+        // Rising every day: the RSI is 100, the strategy never buys, so there is no sell to show. The buy lies at or below the close.
         var closes = Enumerable.Range(0, 60).Select(i => 100m + i * 0.5m).ToList();
         var coin = new CoinHistory("BTCUSDT", "Bitcoin", closes.Select((c, i) => Candles.Day(i, c, c)).ToList());
 
-        var (buy, sell) = TradingSignals.NextBuyAndSellForOptimalDefaults(coin);
+        var levels = TradingSignals.NextLevelsForOptimalDefaults(coin);
 
-        Assert.IsNull(sell);
-        Assert.IsNotNull(buy);
-        Assert.IsTrue(buy.TriggerClose <= closes[^1]);
+        Assert.IsFalse(levels.Holding);
+        Assert.IsNull(levels.Sell);
+        Assert.IsNotNull(levels.Buy);
+        Assert.IsTrue(levels.Buy.TriggerClose <= closes[^1]);
+    }
+
+    [TestMethod]
+    public void NextLevels_IsHoldingAndHasNoBuyWhenRsiIsAlreadyOversold()
+    {
+        // Falling every day: the RSI is 0, so the strategy buys on the last day and is holding the coin. No buy is shown.
+        var closes = Enumerable.Range(0, 60).Select(i => 100m - i * 0.5m).ToList();
+        var coin = new CoinHistory("BTCUSDT", "Bitcoin", closes.Select((c, i) => Candles.Day(i, c, c)).ToList());
+
+        var levels = TradingSignals.NextLevelsForOptimalDefaults(coin);
+
+        Assert.IsTrue(levels.Holding);
+        Assert.IsNull(levels.Buy);
+        Assert.IsNotNull(levels.Sell);
+        Assert.IsTrue(levels.Sell.TriggerClose >= closes[^1]);
     }
 
     [TestMethod]
