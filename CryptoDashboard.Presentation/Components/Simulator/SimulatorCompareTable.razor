@@ -1,0 +1,78 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Services
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+            <h2 class="h6 mb-0">@T("Compare strategies")</h2>
+            <span class="small text-muted">@T("Same coin, period, fee and initial buy. Plot each strategy and show its buy and sell signals independently.")</span>
+        </div>
+        <div class="table-responsive mt-2">
+            <table class="table table-sm align-middle mb-0" data-testid="@TestIds.CompareTable">
+                <caption class="visually-hidden">@T("Strategies compared over the selected period")</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Strategy")</th>
+                        <th scope="col" class="text-center">@T("On chart")</th>
+                        <th scope="col" class="text-center">@T("Buy and sell signals")</th>
+                        <th scope="col" class="text-end">@T("Final value")</th>
+                        <th scope="col" class="text-end">@T("Return")</th>
+                        <th scope="col" class="text-end">@T("Trades")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var run in Runs)
+                    {
+                        <tr>
+                            <td class="fw-semibold">
+                                <span class="strategy-swatch" style="background: @run.Color" aria-hidden="true"></span>@run.Name
+                            </td>
+                            <td class="text-center">
+                                @if (run.Kind == StrategyKind.BuyAndHold)
+                                {
+                                    <span class="small text-muted">@T("Benchmark")</span>
+                                }
+                                else
+                                {
+                                    <input class="form-check-input" type="checkbox" checked="@Visibility.IsPlotted(run.Kind)"
+                                           aria-label="@(F("Plot {0} on the chart", StrategyDisplay.ShortName(run.Kind)))"
+                                           @onchange="e => OnPlotChanged.InvokeAsync((run.Kind, e.Value is true))" />
+                                }
+                            </td>
+                            <td class="text-center">
+                                @if (run.Kind == StrategyKind.BuyAndHold)
+                                {
+                                    <span class="small text-muted">@T("n/a")</span>
+                                }
+                                else
+                                {
+                                    <input class="form-check-input" type="checkbox" checked="@Visibility.SignalsChecked(run.Kind)"
+                                           aria-label="@(F("Show {0} buy and sell signals", StrategyDisplay.ShortName(run.Kind)))"
+                                           @onchange="e => OnSignalsChanged.InvokeAsync((run.Kind, e.Value is true))" />
+                                }
+                            </td>
+                            <td class="text-end">$@DisplayFormat.Price(run.Result.FinalValue)</td>
+                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(run.Result.ReturnPercent)">@DisplayFormat.Percent(run.Result.ReturnPercent)</td>
+                            <td class="text-end">@run.Result.Trades.Count</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="small text-muted mt-2">@T("The coin's closing price is drawn on the right-hand axis. Green triangles mark buys and red triangles mark sells. Each strategy's signals are shown or hidden separately.")</div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyCollection<StrategyRun> Runs { get; set; } = [];
+
+    /// <summary>Which strategies are drawn and which signals are shown. Shared with the chart.</summary>
+    [Parameter, EditorRequired] public ChartVisibility Visibility { get; set; } = new();
+
+    /// <summary>A strategy's plot checkbox changed.</summary>
+    [Parameter] public EventCallback<(StrategyKind Kind, bool On)> OnPlotChanged { get; set; }
+
+    /// <summary>A strategy's signals checkbox changed.</summary>
+    [Parameter] public EventCallback<(StrategyKind Kind, bool On)> OnSignalsChanged { get; set; }
+}

@@ -1,0 +1,144 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Simulation
+@using CryptoDashboard.Services
+
+<div class="card mb-4">
+    <div class="card-body p-2">
+        <div class="d-flex flex-wrap align-items-end gap-2 px-2 pt-2">
+            <div>
+                <label class="form-label small mb-0" for="sim-from">@T("From")</label>
+                <input id="sim-from" type="date" class="@SimulatorFields.InputClass(Errors, "sim-from", "form-control form-control-sm")"
+                       value="@FromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+                       @onchange="e => OnFromChanged.InvokeAsync(e)" />
+                <SimulatorFieldError Errors="Errors" Id="sim-from" />
+            </div>
+            <div>
+                <label class="form-label small mb-0" for="sim-to">@T("To")</label>
+                <input id="sim-to" type="date" class="@SimulatorFields.InputClass(Errors, "sim-to", "form-control form-control-sm")"
+                       value="@ToDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
+                       @onchange="e => OnToChanged.InvokeAsync(e)" />
+                <SimulatorFieldError Errors="Errors" Id="sim-to" />
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary"
+                    disabled="@(FromDate is null && ToDate is null)"
+                    @onclick="() => OnClearDates.InvokeAsync()">@T("Clear dates")</button>
+        </div>
+        <p class="chart-hint px-2 pt-2 mb-0">@EquitySummary</p>
+        <SfChart @key="(RunId, SignalsVersion)"
+                 Height="420px"
+                 Width="100%"
+                 EnableAnimation="false"
+                 Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+            <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                               LabelFormat="MMM yyyy"
+                               EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+            <ChartPrimaryYAxis LabelFormat="$#,##0" Title="@(T("Portfolio value (USD)"))" />
+            <ChartAxes>
+                <ChartAxis Name="priceAxis"
+                           OpposedPosition="true"
+                           LabelFormat="$#,##0.##"
+                           Title="@(F("{0} price (USD)", CoinSymbol))" />
+            </ChartAxes>
+            <ChartTooltipSettings Enable="true" />
+            <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
+            <ChartSeriesCollection>
+                <ChartSeries DataSource="@PriceSeries"
+                             Type="ChartSeriesType.Line"
+                             Name="@(F("{0} price", CoinSymbol))"
+                             XName="Date"
+                             YName="Value"
+                             YAxisName="priceAxis"
+                             Fill="#e0a100"
+                             Width="2" />
+                @foreach (var run in Runs)
+                {
+                    <ChartSeries DataSource="@run.Equity"
+                                 Type="ChartSeriesType.Line"
+                                 Name="@run.Name"
+                                 XName="Date"
+                                 YName="Value"
+                                 Fill="@run.Color"
+                                 Visible="@Visibility.IsPlotted(run.Kind)" />
+                    @if (run.Kind != StrategyKind.BuyAndHold)
+                    {
+                        <ChartSeries DataSource="@run.Buys"
+                                     Type="ChartSeriesType.Scatter"
+                                     Name="@(F("{0}: buys", run.Name))"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="#1d7a35"
+                                     Visible="@Visibility.IsSignalShown(run.Kind)">
+                            <ChartMarker Visible="true" Shape="ChartShape.Triangle" Width="10" Height="10" />
+                        </ChartSeries>
+                        <ChartSeries DataSource="@run.Sells"
+                                     Type="ChartSeriesType.Scatter"
+                                     Name="@(F("{0}: sells", run.Name))"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="#c62828"
+                                     Visible="@Visibility.IsSignalShown(run.Kind)">
+                            <ChartMarker Visible="true" Shape="ChartShape.InvertedTriangle" Width="10" Height="10" />
+                        </ChartSeries>
+                    }
+                }
+            </ChartSeriesCollection>
+        </SfChart>
+    </div>
+</div>
+
+@code {
+    /// <summary>The selected strategy's result. Its period sets the summary sentence above the chart.</summary>
+    [Parameter, EditorRequired] public SimulationResult Result { get; set; } = null!;
+
+    [Parameter, EditorRequired] public IReadOnlyCollection<StrategyRun> Runs { get; set; } = [];
+
+    /// <summary>The coin's closing price over the period, drawn on the right-hand axis.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<ChartPoint> PriceSeries { get; set; } = [];
+
+    [Parameter, EditorRequired] public string CoinSymbol { get; set; } = "";
+
+    [Parameter, EditorRequired] public ChartVisibility Visibility { get; set; } = new();
+
+    [Parameter] public DateOnly? FromDate { get; set; }
+
+    [Parameter] public DateOnly? ToDate { get; set; }
+
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, string> Errors { get; set; } = new Dictionary<string, string>();
+
+    /// <summary>Changes each time the form is run, so the chart is rebuilt for the new result.</summary>
+    [Parameter] public int RunId { get; set; }
+
+    /// <summary>Changes each time a signal is shown or hidden, which rebuilds the chart (see the page).</summary>
+    [Parameter] public int SignalsVersion { get; set; }
+
+    [Parameter] public EventCallback<ChangeEventArgs> OnFromChanged { get; set; }
+
+    [Parameter] public EventCallback<ChangeEventArgs> OnToChanged { get; set; }
+
+    [Parameter] public EventCallback OnClearDates { get; set; }
+
+    /// <summary>The start, end and change of the equity line, in words, for the chart's text alternative.</summary>
+    private string EquitySummary
+    {
+        get
+        {
+            if (Result.Equity.Count == 0)
+            {
+                return T("The chart has no days to show.");
+            }
+
+            var first = Result.Equity[0];
+            var last = Result.Equity[^1];
+            return F("Chart summary: {0} days from {1} to {2}. The portfolio value went from ${3} to ${4}, a change of {5}. The simulated trades table below lists every trade.",
+                Result.Equity.Count,
+                PriceFormatting.Date(first.Date),
+                PriceFormatting.Date(last.Date),
+                DisplayFormat.Price(first.Value),
+                DisplayFormat.Price(last.Value),
+                DisplayFormat.Percent(Result.ReturnPercent));
+        }
+    }
+}
