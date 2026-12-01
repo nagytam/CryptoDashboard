@@ -21,6 +21,13 @@ public sealed record NextSignal(string Symbol, string StrategyName, TradeSide Si
     public decimal PercentFromCurrent => (TriggerClose - CurrentClose) / CurrentClose * 100m;
 }
 
+/// <summary>
+/// The next levels of one coin's RSI mean reversion strategy, given whether it holds the coin at the latest close.
+/// Only the level that would change the current position is set: the next buy while the strategy is out of the
+/// market, the next sell while it holds the coin. The other side is null, because it cannot change the decision.
+/// </summary>
+public sealed record NextLevels(bool Holding, NextSignal? Buy, NextSignal? Sell);
+
 public static class TradingSignals
 {
     /// <summary>Relative precision of a trigger price: 0.0001% of the latest close.</summary>
@@ -75,35 +82,46 @@ public static class TradingSignals
     }
 
     /// <summary>
-    /// The next buy level (at or below the latest close) and sell level (at or above it) of the coin's RSI mean
-    /// reversion strategy, using its stored optimal parameters. A buy is the close at which RSI would fall to the
-    /// oversold level, a sell the close at which it would rise to the overbought level. A level already passed
-    /// (RSI already beyond it) gives null on that side. Crossover strategies have no such level: their crossing price
-    /// always lies on the side that contradicts one of the two.
+    /// The next level that would change the decision of the coin's RSI mean reversion strategy, using its stored
+    /// optimal parameters. While the strategy is out of the market, that is the next buy: the close at which RSI
+    /// would fall to the oversold level, at or below the latest close. While it holds the coin, it is the next sell:
+    /// the close at which RSI would rise to the overbought level, at or above it. A level already passed (RSI already
+    /// beyond it) is null. Crossover strategies have no such level: their crossing price always lies on the side that
+    /// contradicts one of the two.
     /// </summary>
-    public static (NextSignal? Buy, NextSignal? Sell) NextBuyAndSellForOptimalDefaults(CoinHistory coin)
+    public static NextLevels NextLevelsForOptimalDefaults(CoinHistory coin)
     {
         ArgumentNullException.ThrowIfNull(coin);
 
         if (OptimalDefaults.For(coin.Symbol) is not { } defaults || coin.Latest is not { } latest || latest.Close <= 0m)
         {
-            return (null, null);
+            return new NextLevels(Holding: false, Buy: null, Sell: null);
         }
 
         var rsi = defaults.RsiMeanReversion;
         var strategy = new RsiMeanReversionStrategy(rsi.Period, rsi.Oversold, rsi.Overbought);
+        var holding = strategy.DesiredPositions(coin.Candles)[^1];
         var closes = coin.Candles.Select(c => (double)c.Close).ToArray();
         var current = latest.Close;
 
+        if (holding)
+        {
+            bool AboveOverbought(decimal close) => RsiAfter(closes, rsi.Period, close) > (double)rsi.Overbought;
+
+            var sellPrice = Level(AboveOverbought, current, current * SearchLimitFactor);
+            return new NextLevels(
+                Holding: true,
+                Buy: null,
+                Sell: sellPrice is { } sell ? new NextSignal(coin.Symbol, strategy.Name, TradeSide.Sell, sell, current) : null);
+        }
+
         bool BelowOversold(decimal close) => RsiAfter(closes, rsi.Period, close) < (double)rsi.Oversold;
-        bool AboveOverbought(decimal close) => RsiAfter(closes, rsi.Period, close) > (double)rsi.Overbought;
 
-        var buy = Level(BelowOversold, current, 0m);
-        var sell = Level(AboveOverbought, current, current * SearchLimitFactor);
-
-        return (
-            buy is { } buyPrice ? new NextSignal(coin.Symbol, strategy.Name, TradeSide.Buy, buyPrice, current) : null,
-            sell is { } sellPrice ? new NextSignal(coin.Symbol, strategy.Name, TradeSide.Sell, sellPrice, current) : null);
+        var buyPrice = Level(BelowOversold, current, 0m);
+        return new NextLevels(
+            Holding: false,
+            Buy: buyPrice is { } buy ? new NextSignal(coin.Symbol, strategy.Name, TradeSide.Buy, buy, current) : null,
+            Sell: null);
     }
 
     private static IEnumerable<ITradingStrategy> StrategiesWithOptimalDefaults(string symbol)

@@ -12,6 +12,7 @@ public static class DependencyInjection
         services.AddSyncfusionBlazor();
         services.AddScoped<SettingsStore>();
         services.AddScoped<LanguageStore>();
+        services.AddScoped<AnalyticsConsent>();
         return services;
     }
 }

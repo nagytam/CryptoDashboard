@@ -4,11 +4,13 @@ Previous version: the refresh on branch docs/design-review-refresh (code at 8aaf
 
 ## Summary
 
-CryptoDashboard is a static Blazor WebAssembly site with a clean layering and a useful set of price, economic and simulation pages. This update fixes ten findings and removes them from the list: D-05, D-06, D-14, D-19, U-01, U-02, U-03, U-05, U-06 and U-07. A second fix update, on branch docs/design-review-fixes, removes sixteen more: D-11, D-17, U-04, U-08, U-12, U-14, U-15, U-16, F-03, F-05, G-01, G-04, G-06, G-07, G-08 and G-09. Two findings are partly fixed and stay open with narrower text: A-01 and U-09. The committed price files no longer contain the open day or the six invalid candles. The updater now checks every candle before it writes, and a failed check stops the run, so no price pull request opens. The market cap history chart is empty until a coin has dated supply figures; the latest-day table still uses the current figures. The most important open problems are these. The Volume column is labelled USDT but mixes units across sources (D-02). Google Tag Manager loads on every page with no notice (S-02), and the deploy does not depend on a passing CI run (T-01). Browser coverage still omits most newer pages, and no accessibility checks run.
+CryptoDashboard is a static Blazor WebAssembly site with a clean layering and a useful set of price, economic and simulation pages. This update fixes ten findings and removes them from the list: D-05, D-06, D-14, D-19, U-01, U-02, U-03, U-05, U-06 and U-07. A second fix update, on branch docs/design-review-fixes, removes sixteen more: D-11, D-17, U-04, U-08, U-12, U-14, U-15, U-16, F-03, F-05, G-01, G-04, G-06, G-07, G-08 and G-09. Two findings are partly fixed and stay open with narrower text: A-01 and U-09. The committed price files no longer contain the open day or the six invalid candles. The updater now checks every candle before it writes, and a failed check stops the run, so no price pull request opens. The market cap history chart is empty until a coin has dated supply figures; the latest-day table still uses the current figures. The most important open problems are these. The Volume column is labelled USDT but mixes units across sources (D-02). The deploy does not depend on a passing CI run (T-01). Browser coverage still omits most newer pages, and no accessibility checks run.
 
-Findings by severity: high 1, medium 41, low 42, total 84.
+This update fixes two more findings. S-02, the analytics consent step, is removed from the list: Google Tag Manager now loads only after the visitor allows analytics, and the Disclaimer page explains the choice. The next-buy and next-sell trigger problem from the review of the Yahoo backfill (the triggers ignored whether the strategy already held the coin) is fixed as well: the home page shows only the level that would change the current position, and the other side reads "Already holding" or "Not holding". The trigger problem had no entry in the list above, so it has no ID here.
 
-By category: Usability 11 (0, 2, 9); Accessibility 11 (0, 5, 6); Functionality 10 (0, 3, 7); Architecture and code design 12 (0, 5, 7); Data and price history 9 (1, 6, 2); Performance 5 (0, 4, 1); Security and privacy 13 (0, 5, 8); Testing and CI 11 (0, 9, 2); Documentation 2 (0, 2, 0).
+Findings by severity: high 1, medium 40, low 42, total 83.
+
+By category: Usability 11 (0, 2, 9); Accessibility 11 (0, 5, 6); Functionality 10 (0, 3, 7); Architecture and code design 12 (0, 5, 7); Data and price history 9 (1, 6, 2); Performance 5 (0, 4, 1); Security and privacy 12 (0, 4, 8); Testing and CI 11 (0, 9, 2); Documentation 2 (0, 2, 0).
 
 ## Method and scope
 
@@ -160,8 +162,6 @@ By category: Usability 11 (0, 2, 9); Accessibility 11 (0, 5, 6); Functionality 1
 
 - **S-01** (medium, latent) The settings model can carry a bearer token that the browser sends to the model endpoint, and the configuration file is public. Evidence: CryptoDashboard/Configuration/GeminiNanoConfiguration.cs:21 (reads ApiKey); Infrastructure/Assistant/GeminiNanoSettings.cs:33 (ApiKey property); Infrastructure/Assistant/OpenAi/OpenAiChatClient.cs:34-37 (sends it as a Bearer header). The shipped appsettings.json does not set it. Suggestion: remove ApiKey from the browser build; use a server-side proxy if an authenticated endpoint is ever needed.
 
-- **S-02** (medium) Google Tag Manager loads on every page with no notice and no consent step, and the Disclaimer and Settings pages do not mention analytics. Evidence: wwwroot/index.html:15-20 (external script and dataLayer setup); Pages/Disclaimer.razor:15-50 (no mention); Pages/Settings.razor:15 (says settings are saved in this browser only); README.md:120-124 (Analytics section). Suggestion: add a consent banner or remove the tag; state what is measured in the disclaimer.
-
 - **S-03** (medium) The Syncfusion licence key is written into the published, publicly served appsettings.json (needs verification of the licence terms). Evidence: .github/workflows/deploy.yml:31-39 and ci.yml:23-31 (the key is written into wwwroot/appsettings.json, which is copied into the site; the key in the repository is empty, checked this refresh). The key value is not reproduced here. Suggestion: check the licence terms; if the key must not be public, move it to a build-time define or accept the exposure and document it in the README.
 
 - **S-04** (medium) The price update job has write permissions, creates and auto-merges a pull request, and triggers the deploy workflow. Evidence: .github/workflows/update-prices.yml:14-17 (contents, pull-requests and actions write), :60-75 (PR creation, auto-merge and workflow dispatch). Suggestion: split the job so that the bot only creates a pull request; require checks and an approval, or use a GitHub App token with narrower scope.
@@ -216,9 +216,8 @@ By category: Usability 11 (0, 2, 9); Accessibility 11 (0, 5, 6); Functionality 1
 
 ## Prioritised next steps
 1. D-02: fix the Volume unit labels per source, after checking each provider's documentation.
-2. S-02: add a consent notice or remove the analytics tag; state what is measured.
-3. T-01: make the deploy depend on a passing CI run (and check branch protection).
-4. D-09: regenerate the stored optimal parameters from the corrected data and add a test that flags a mismatch.
-5. T-12: add tests for the assistant's source selection, which reads the source chosen in Settings.
-6. D-05 follow-up: add dated supply figures for the coins that need a market cap history; until then the history chart is empty.
-7. Add browser scenarios for the simulator's input checks and stale note, the live page's reconnect and no-tick messages, and the new trade export and assistant controls; the fixes are covered by unit tests and the build only.
+2. T-01: make the deploy depend on a passing CI run (and check branch protection).
+3. D-09: regenerate the stored optimal parameters from the corrected data and add a test that flags a mismatch.
+4. T-12: add tests for the assistant's source selection, which reads the source chosen in Settings.
+5. D-05 follow-up: add dated supply figures for the coins that need a market cap history; until then the history chart is empty.
+6. Add browser scenarios for the simulator's input checks and stale note, the live page's reconnect and no-tick messages, and the new trade export and assistant controls; the fixes are covered by unit tests and the build only.

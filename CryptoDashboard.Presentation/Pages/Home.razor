@@ -106,6 +106,10 @@ else
                                         @PriceFormatting.Percent(level.PercentFromCurrent) · @level.StrategyName
                                     </div>
                                 }
+                                else if (_nextSignals[coin.Symbol].Holding)
+                                {
+                                    <span class="text-muted">@T("Already holding")</span>
+                                }
                                 else
                                 {
                                     <span class="text-muted">@T("n/a")</span>
@@ -118,6 +122,10 @@ else
                                     <div class="cell-note">
                                         @PriceFormatting.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
                                     </div>
+                                }
+                                else if (!_nextSignals[coin.Symbol].Holding)
+                                {
+                                    <span class="text-muted">@T("Not holding")</span>
                                 }
                                 else
                                 {
@@ -136,6 +144,7 @@ else
 
     <p class="chart-hint mt-2 mb-0">
         @T("Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored fitted parameters would signal. The parameters were fitted to the full price history, so these levels describe past prices and are not a forecast. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.")
+        @T("Only the level that would change the strategy's current position is shown. While the strategy holds a coin, the next buy reads \"Already holding\"; while it is out of the market, the next sell reads \"Not holding\".")
         @F("The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level.", _latestCandle)
     </p>
 
@@ -174,7 +183,7 @@ else
     private IReadOnlyList<CoinHistory> _coins = [];
     private PriceSource? _historySource;
     private IReadOnlyList<SignalRow> _signals = [];
-    private Dictionary<string, (NextSignal? Buy, NextSignal? Sell)> _nextSignals = [];
+    private Dictionary<string, NextLevels> _nextSignals = [];
     private string _latestData = T("n/a");
     private string _latestCandle = T("n/a");
     private bool _stale;
@@ -203,7 +212,7 @@ else
             ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"
             : F("daily candle of {0}", candleDate);
 
-        _nextSignals = _coins.ToDictionary(c => c.Symbol, TradingSignals.NextBuyAndSellForOptimalDefaults);
+        _nextSignals = _coins.ToDictionary(c => c.Symbol, TradingSignals.NextLevelsForOptimalDefaults);
 
         var coinsBySymbol = _coins.ToDictionary(c => c.Symbol);
         _signals = TradingSignals.LatestForOptimalDefaults(_coins)
