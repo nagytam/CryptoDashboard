@@ -16,6 +16,9 @@ public enum DataSourceKind
 
     /// <summary>The national debt series. CryptoUpdater retrieves it and it is embedded in the web app.</summary>
     NationalDebt,
+
+    /// <summary>The consumer price index series. CryptoUpdater retrieves it and it is embedded in the web app.</summary>
+    Inflation,
 }
 
 /// <summary>A named data source of one kind. The name is the key the settings store.</summary>
@@ -32,6 +35,7 @@ public static class DataSources
         .. RealtimeSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Realtime)),
         .. MoneySupplySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.MoneySupply)),
         .. NationalDebtSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.NationalDebt)),
+        .. InflationSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Inflation)),
     ];
 
     /// <summary>The sources of one kind, in declaration order.</summary>

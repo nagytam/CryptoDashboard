@@ -191,6 +191,31 @@ else if (_tab == SettingsTab.DataSources)
                 </div>
             </fieldset>
 
+            <h2 class="h5 mt-4">@T("US inflation data source")</h2>
+            <p class="text-muted">
+                @T("The Economy page shows the US inflation series from the one source selected here. Its figures are retrieved ahead of time and embedded in the app. The default is FRED.")
+            </p>
+
+            <fieldset>
+                <legend class="visually-hidden">@T("US inflation data source")</legend>
+                <div class="row" data-testid="@TestIds.SettingsInflationSourceList">
+                    @foreach (var source in InflationOptions)
+                    {
+                        var inputId = InputId(source);
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="inflation-source" id="@inputId"
+                                       checked="@(_settings.InflationSource == source.Name)"
+                                       @onchange="() => SelectInflationSourceAsync(source.Name)" />
+                                <label class="form-check-label" for="@inputId">
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
             <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
                 <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetSources"
                         disabled="@_sourcesAreDefault" @onclick="ResetSourcesAsync">@T("Reset to defaults")</button>
@@ -216,6 +241,7 @@ else if (_tab == SettingsTab.DataSources)
     private static readonly IReadOnlyList<DataSource> RealtimeOptions = DataSources.Of(DataSourceKind.Realtime);
     private static readonly IReadOnlyList<DataSource> MoneySupplyOptions = DataSources.Of(DataSourceKind.MoneySupply);
     private static readonly IReadOnlyList<DataSource> NationalDebtOptions = DataSources.Of(DataSourceKind.NationalDebt);
+    private static readonly IReadOnlyList<DataSource> InflationOptions = DataSources.Of(DataSourceKind.Inflation);
 
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;
@@ -235,6 +261,7 @@ else if (_tab == SettingsTab.DataSources)
         DataSourceKind.Daily => "daily-",
         DataSourceKind.Realtime => "realtime-",
         DataSourceKind.MoneySupply => "money-supply-",
+        DataSourceKind.Inflation => "inflation-",
         _ => "national-debt-",
     };
 
@@ -270,6 +297,9 @@ else if (_tab == SettingsTab.DataSources)
     private async Task SelectNationalDebtSourceAsync(string name) =>
         await SaveAsync(_settings with { NationalDebtSource = name });
 
+    private async Task SelectInflationSourceAsync(string name) =>
+        await SaveAsync(_settings with { InflationSource = name });
+
     private async Task ResetCoinsAsync() =>
         await SaveCoinsAsync(AppSettings.Defaults.Coins);
 
@@ -280,6 +310,7 @@ else if (_tab == SettingsTab.DataSources)
             RealtimeSource = AppSettings.Defaults.RealtimeSource,
             MoneySupplySource = AppSettings.Defaults.MoneySupplySource,
             NationalDebtSource = AppSettings.Defaults.NationalDebtSource,
+            InflationSource = AppSettings.Defaults.InflationSource,
         });
 
     /// <summary>Saves the given coins with the sources as they are now, after the usual cleaning up.</summary>
@@ -289,7 +320,8 @@ else if (_tab == SettingsTab.DataSources)
             _settings.DailySource,
             _settings.RealtimeSource,
             _settings.MoneySupplySource,
-            _settings.NationalDebtSource));
+            _settings.NationalDebtSource,
+            _settings.InflationSource));
 
     private async Task SaveAsync(AppSettings settings)
     {
@@ -315,6 +347,7 @@ else if (_tab == SettingsTab.DataSources)
         _sourcesAreDefault = settings.DailySource == AppSettings.Defaults.DailySource
             && settings.RealtimeSource == AppSettings.Defaults.RealtimeSource
             && settings.MoneySupplySource == AppSettings.Defaults.MoneySupplySource
-            && settings.NationalDebtSource == AppSettings.Defaults.NationalDebtSource;
+            && settings.NationalDebtSource == AppSettings.Defaults.NationalDebtSource
+            && settings.InflationSource == AppSettings.Defaults.InflationSource;
     }
 }
