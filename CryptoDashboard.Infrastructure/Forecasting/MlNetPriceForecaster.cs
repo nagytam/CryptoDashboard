@@ -50,6 +50,14 @@ public sealed class MlNetPriceForecaster : IPriceForecaster
     /// <summary>Log returns are multiplied by this before training, and the prediction divided by it again.</summary>
     private const double PercentScale = 100d;
 
+    /// <summary>
+    /// The largest daily return, in percent, that a step of the recursive path may take. The linear model is not
+    /// constrained to be stable when its own predictions are fed back in, so for some origins the path diverges
+    /// (daily predictions of tens of percent). Unbounded, that overflows the decimal prices. A day above this is not
+    /// a realistic forecast, so each predicted return is clamped to it.
+    /// </summary>
+    private const double MaxDailyReturn = 10d;
+
     
     public PriceForecast? Forecast(CoinHistory coin, int horizonDays)
     {
@@ -194,6 +202,7 @@ public sealed class MlNetPriceForecaster : IPriceForecaster
                 return null;
             }
 
+            predicted = Math.Clamp(predicted, -MaxDailyReturn, MaxDailyReturn);
             recent.Add(predicted);
             recent.RemoveAt(0);
             cumulativeReturn += predicted / PercentScale;
