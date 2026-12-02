@@ -307,17 +307,7 @@ else
     }
 
     /// <summary>The live price while the feed streams the coin, otherwise the latest daily close.</summary>
-    private HoldingPrice? LatestPrice(string symbol)
-    {
-        if (PriceFeed.Latest.TryGetValue(symbol, out var tick))
-        {
-            return new HoldingPrice(tick.Price, null, IsLive: true);
-        }
-
-        return _coinsBySymbol.TryGetValue(symbol, out var coin) && coin.Latest is { } latest
-            ? new HoldingPrice(latest.Close, latest.Date)
-            : null;
-    }
+    private HoldingPrice? LatestPrice(string symbol) => PortfolioValue.Price(symbol, _coinsBySymbol, PriceFeed.Latest);
 
     private async Task AddAlertAsync()
     {
@@ -328,17 +318,18 @@ else
             return;
         }
 
-        // A percentage alert is measured from the price at the moment it is set.
+        // A percentage alert is measured from the live price at the moment it is set. The watcher checks it against
+        // live ticks only, so the reference must be one too: a daily close would shift the level when a tick arrives.
         decimal? reference = null;
         if (_alertUnit == AlertUnit.Percent)
         {
-            if (LatestPrice(_alertSymbol) is not { } current)
+            if (!PriceFeed.Latest.TryGetValue(_alertSymbol, out var tick))
             {
-                _alertError = T("The price of this coin is not known yet, so a percentage alert cannot be set.");
+                _alertError = T("The live price of this coin has not arrived yet, so a percentage alert cannot be set. It is measured from a live price, which the realtime feed must stream.");
                 return;
             }
 
-            reference = current.Price;
+            reference = tick.Price;
         }
 
         var alert = new PriceAlert(Guid.NewGuid(), _alertSymbol, _alertDirection, _alertLevel.Value, Unit: _alertUnit, ReferencePrice: reference);
@@ -367,7 +358,7 @@ else
         }
     }
 
-    /// <summary>The value of the portfolio at the live prices, or the latest closes; null when no holding has a price.</summary>
+    /// <summary>The value of the portfolio at the live prices, or the latest closes, for display; null when no holding has a price.</summary>
     private decimal? CurrentPortfolioValue() =>
         PortfolioValue.Current(Data.Holdings, _coinsBySymbol, PriceFeed.Latest);
 
@@ -384,9 +375,10 @@ else
         decimal? reference = null;
         if (_portfolioUnit == AlertUnit.Percent)
         {
-            if (CurrentPortfolioValue() is not { } current)
+            // Measured from the value at live prices only, the same basis the watcher checks it on.
+            if (PortfolioValue.AllLive(Data.Holdings, PriceFeed.Latest) is not { } current)
             {
-                _portfolioError = T("The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first.");
+                _portfolioError = T("The live price of every holding has not arrived yet, so a percentage portfolio alert cannot be set. It is measured from live prices only.");
                 return;
             }
 

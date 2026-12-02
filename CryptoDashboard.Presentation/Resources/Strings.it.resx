@@ -1597,9 +1597,6 @@
   <data name="Cost" xml:space="preserve">
     <value>Costo</value>
   </data>
-  <data name="Amount times purchase price, where it is known" xml:space="preserve">
-    <value>Quantità per prezzo d'acquisto, dove noto</value>
-  </data>
   <data name="Profit or loss" xml:space="preserve">
     <value>Utile o perdita</value>
   </data>
@@ -2025,5 +2022,14 @@
   </data>
   <data name="Holding {0}: the account can be at most {1} characters." xml:space="preserve">
     <value>Posizione {0}: il conto può avere al massimo {1} caratteri.</value>
+  </data>
+  <data name="The live price of this coin has not arrived yet, so a percentage alert cannot be set. It is measured from a live price, which the realtime feed must stream." xml:space="preserve">
+    <value>Il prezzo in tempo reale di questa moneta non è ancora arrivato, quindi non si può impostare un avviso percentuale. Viene misurato da un prezzo in tempo reale, che il feed in tempo reale deve trasmettere.</value>
+  </data>
+  <data name="The live price of every holding has not arrived yet, so a percentage portfolio alert cannot be set. It is measured from live prices only." xml:space="preserve">
+    <value>Il prezzo in tempo reale di ogni posizione non è ancora arrivato, quindi non si può impostare un avviso percentuale sul portafoglio. Viene misurato solo con prezzi in tempo reale.</value>
+  </data>
+  <data name="Amount times purchase price, for {0} of {1} priced holdings" xml:space="preserve">
+    <value>Quantità per prezzo d'acquisto, per {0} di {1} posizioni con prezzo</value>
   </data>
 </root>
