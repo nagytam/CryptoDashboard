@@ -2026,4 +2026,40 @@
   <data name="Holding {0}: the account can be at most {1} characters." xml:space="preserve">
     <value>Posizione {0}: il conto può avere al massimo {1} caratteri.</value>
   </data>
+  <data name="The US Treasury yields are the constant maturity yields of 1, 5, 10 and 20 years, taken from the US Treasury through FRED. They are the risk-free benchmark: the yield an investor gets from a US government security with no credit risk. They are not a forecast." xml:space="preserve">
+    <value>I rendimenti dei titoli del Tesoro USA sono i rendimenti a scadenza costante di 1, 5, 10 e 20 anni, dal Tesoro USA tramite FRED. Sono il benchmark privo di rischio: il rendimento che un investitore ottiene da un titolo di Stato USA senza rischio di credito. Non sono previsioni.</value>
+  </data>
+  <data name="US Treasury yields (risk-free rates)" xml:space="preserve">
+    <value>Rendimenti dei titoli del Tesoro USA (tassi privi di rischio)</value>
+  </data>
+  <data name="The US Treasury yields are in percent per year and share the right-hand axis with inflation." xml:space="preserve">
+    <value>I rendimenti del Tesoro USA sono espressi in percentuale annua e condividono l'asse destro con l'inflazione.</value>
+  </data>
+  <data name="Inflation and yields (%)" xml:space="preserve">
+    <value>Inflazione e rendimenti (%)</value>
+  </data>
+  <data name="Yield (%)" xml:space="preserve">
+    <value>Rendimento (%)</value>
+  </data>
+  <data name="{0}-year Treasury yield" xml:space="preserve">
+    <value>Rendimento a {0} anni del Tesoro USA</value>
+  </data>
+  <data name="Central bank rate decisions" xml:space="preserve">
+    <value>Date delle decisioni delle banche centrali</value>
+  </data>
+  <data name="The days on which the US Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank announce their policy rate decisions. Each bank sets its dates and can change them, so check the bank's own page. The first decision of each bank is marked Next. The Federal Reserve's October 2027 meeting is a strategy meeting without a decision and is not listed." xml:space="preserve">
+    <value>I giorni in cui la Federal Reserve statunitense, la Bank of England, la Banca nazionale svizzera e la Banca centrale europea annunciano le decisioni sui tassi. Ogni banca fissa le proprie date e può modificarle, quindi verificare la pagina della banca. La prima decisione di ciascuna banca è contrassegnata come Prossima. La riunione della Federal Reserve dell'ottobre 2027 è una riunione strategica senza decisione e non è elencata.</value>
+  </data>
+  <data name="No upcoming rate decisions are listed in this build." xml:space="preserve">
+    <value>In questa versione non sono elencate decisioni sui tassi imminenti.</value>
+  </data>
+  <data name="Central bank" xml:space="preserve">
+    <value>Banca centrale</value>
+  </data>
+  <data name="US Treasury yield data source" xml:space="preserve">
+    <value>Fonte dei dati sui rendimenti del Tesoro USA</value>
+  </data>
+  <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>La pagina Economia mostra i rendimenti dei titoli del Tesoro USA del benchmark privo di rischio dalla fonte scelta qui. I valori sono recuperati in anticipo e incorporati nell'app.</value>
+  </data>
 </root>

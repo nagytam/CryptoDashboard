@@ -33,7 +33,8 @@ public sealed class SettingsStore(IJSRuntime js)
                 stored?.MoneySupplySource,
                 stored?.NationalDebtSource,
                 stored?.InflationSource,
-                stored?.RegulationSource);
+                stored?.RegulationSource,
+                stored?.RiskFreeRateSource);
         }
         catch (JsonException)
         {
@@ -57,6 +58,7 @@ public sealed class SettingsStore(IJSRuntime js)
             settings.NationalDebtSource,
             settings.InflationSource,
             settings.RegulationSource,
+            settings.RiskFreeRateSource,
             null));
         try
         {
@@ -78,7 +80,7 @@ public sealed class SettingsStore(IJSRuntime js)
     /// <c>DataSources</c> is the list used before there were separate daily and realtime sources. It is read
     /// for migration only and never written. The money supply, national debt and inflation sources are missing from
     /// settings stored before they existed, and then read as null, which falls back to their defaults. The same goes
-    /// for the regulation source.
+    /// for the regulation and the risk-free rate sources.
     /// </summary>
     private sealed record StoredSettings(
         IReadOnlyList<string>? Coins,
@@ -88,5 +90,6 @@ public sealed class SettingsStore(IJSRuntime js)
         string? NationalDebtSource,
         string? InflationSource,
         string? RegulationSource,
+        string? RiskFreeRateSource,
         [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<string>? DataSources);
 }

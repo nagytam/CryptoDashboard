@@ -89,6 +89,14 @@ folder, one file per series. FRED sets the direction of each series, and `IExcha
 direction kept (`EUR` to `USD`, `USD` to `JPY`, ...). `CurrencyConversion.ConvertAmount` converts an amount between two
 currencies on a given day, through US dollars.
 
+The run also downloads the US Treasury's constant maturity yields of 1, 5, 10 and 20 years (FRED series `DGS1`, `DGS5`,
+`DGS10` and `DGS20`, percent per year) into `USDYield1Y.txt.gz`, `USDYield5Y.txt.gz`, `USDYield10Y.txt.gz` and
+`USDYield20Y.txt.gz`. They are the risk-free benchmark and are read through `IRiskFreeRateHistory`.
+
+The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank
+are not downloaded. They are kept in `StaticRateDecisionCalendar` (`CryptoDashboard.Infrastructure/Economy`), from each
+bank's published calendar, and must be updated by hand when a bank publishes new dates.
+
 Options: `--output <dir>` (default `CryptoDashboard.Infrastructure/Data`), `--start <yyyy-MM-dd>` (first day
 for new files, default `2020-01-01`).
 

@@ -38,6 +38,7 @@ public static class TestIds
     public const string SettingsMoneySupplySourceList = "settings-money-supply-source-list";
     public const string SettingsNationalDebtSourceList = "settings-national-debt-source-list";
     public const string SettingsInflationSourceList = "settings-inflation-source-list";
+    public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
@@ -84,6 +85,8 @@ public static class TestIds
     public const string EconomyRangeButtons = "economy-range-buttons";
     public const string EconomyChart = "economy-chart";
     public const string EconomyCorrelation = "economy-correlation";
+    public const string EconomyYieldLatest = "economy-yield-latest";
+    public const string EconomyRateCalendar = "economy-rate-calendar";
 
     // Price forecast page
     public const string ForecastHeading = "forecast-heading";

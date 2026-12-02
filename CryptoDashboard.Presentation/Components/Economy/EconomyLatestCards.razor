@@ -37,6 +37,22 @@
     }
 </div>
 
+@if (YieldLatest.Count > 0)
+{
+    <div class="row g-3 mb-4">
+        @foreach (var line in YieldLatest)
+        {
+            <div class="col-6 col-lg-3">
+                <div class="card stat">
+                    <div class="stat-label">@F("{0}-year Treasury yield", line.Years)</div>
+                    <div class="stat-value" data-testid="@($"{TestIds.EconomyYieldLatest}-{line.Years}y")">@DisplayFormat.Fixed(line.Point.Yield, 2)%</div>
+                    <div class="stat-sub">@F("As of {0}", PriceFormatting.Date(line.Point.Date))</div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
 @code {
     [Parameter] public MoneySupplyPoint? MoneyLatest { get; set; }
 
@@ -46,6 +62,9 @@
 
     /// <summary>The unit of the money supply series, such as billions of USD.</summary>
     [Parameter] public string MoneyUnit { get; set; } = "";
+
+    /// <summary>The latest yield of each maturity that has one, in maturity order.</summary>
+    [Parameter] public IReadOnlyList<(int Years, RiskFreeRatePoint Point)> YieldLatest { get; set; } = [];
 
     /// <summary>The money supply series is in billions of USD; the formatter expects whole dollars.</summary>
     private static decimal ToUsd(decimal billions) => billions * 1_000_000_000m;

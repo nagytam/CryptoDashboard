@@ -1,0 +1,56 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Services
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="stat-label">@T("Central bank rate decisions")</div>
+        <p class="chart-hint mt-1">@T("The days on which the US Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank announce their policy rate decisions. Each bank sets its dates and can change them, so check the bank's own page. The first decision of each bank is marked Next. The Federal Reserve's October 2027 meeting is a strategy meeting without a decision and is not listed.")</p>
+        @if (Decisions.Count == 0)
+        {
+            <p class="chart-hint mb-0">@T("No upcoming rate decisions are listed in this build.")</p>
+        }
+        else
+        {
+            <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.EconomyRateCalendar">
+                    <caption class="visually-hidden">@T("Central bank rate decisions")</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Date")</th>
+                            <th scope="col">@T("Central bank")</th>
+                            <th scope="col"><span class="visually-hidden">@T("Status")</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var decision in Decisions)
+                        {
+                            <tr>
+                                <td>@PriceFormatting.Date(decision.Date)</td>
+                                <td>
+                                    <a href="@decision.Bank.Url" target="_blank" rel="noopener noreferrer">@decision.Bank.Name</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                                </td>
+                                <td>
+                                    @if (IsNext(decision))
+                                    {
+                                        <span class="badge bg-primary">@T("Next")</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    /// <summary>The announced decisions from today on, in date order.</summary>
+    [Parameter] public IReadOnlyList<RateDecision> Decisions { get; set; } = [];
+
+    /// <summary>The first decision of each bank in the list, which is the next one to come.</summary>
+    private bool IsNext(RateDecision decision) =>
+        Decisions.FirstOrDefault(candidate => candidate.Bank.Name == decision.Bank.Name) == decision;
+}

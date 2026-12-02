@@ -33,6 +33,14 @@
                     <label class="form-check-label" for="economy-show-inflation">@T("US inflation (year over year)")</label>
                 </div>
             }
+            @if (HasYields)
+            {
+                <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="economy-show-yields"
+                           checked="@Selection.RiskFree" @onchange="e => SelectionChanged.InvokeAsync(Selection with { RiskFree = e.Value is true })" />
+                    <label class="form-check-label" for="economy-show-yields">@T("US Treasury yields (risk-free rates)")</label>
+                </div>
+            }
             @if (HasCoins)
             {
                 <div class="form-check mb-0">
@@ -62,6 +70,10 @@
             <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
         </div>
         <p class="chart-hint mt-1 mb-0">@T("The money supply and national debt use the left-hand axis in USD trillions. Inflation is shown in percent on the right-hand axis, and the coin price in USD on its own axis. The range buttons apply to every line shown.")</p>
+        @if (Selection.RiskFree)
+        {
+            <p class="chart-hint mt-1 mb-0">@T("The US Treasury yields are in percent per year and share the right-hand axis with inflation.")</p>
+        }
         @if (ChartSummary.Length > 0)
         {
             <p class="chart-hint mt-1 mb-2">@ChartSummary</p>
@@ -75,15 +87,15 @@
                                    LabelFormat="MMM yyyy"
                                    EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
                 <ChartPrimaryYAxis LabelFormat="$#,##0.0" Title="@(T("USD trillions"))" />
-                @if (Selection.Inflation || CoinSymbol is not null)
+                @if (Selection.Inflation || Selection.RiskFree || CoinSymbol is not null)
                 {
                     <ChartAxes>
-                        @if (Selection.Inflation)
+                        @if (Selection.Inflation || Selection.RiskFree)
                         {
                             <ChartAxis Name="inflationAxis"
                                        OpposedPosition="true"
                                        LabelFormat="0.0"
-                                       Title="@(T("Inflation (%)"))" />
+                                       Title="@PercentAxisTitle" />
                         }
                         @if (CoinSymbol is not null)
                         {
@@ -130,6 +142,20 @@
                                      YAxisName="inflationAxis"
                                      Fill="#2e8b57"
                                      Width="2" />
+                    }
+                    @if (Selection.RiskFree)
+                    {
+                        @foreach (var line in Yields)
+                        {
+                            <ChartSeries DataSource="@line.Points"
+                                         Type="ChartSeriesType.Line"
+                                         Name="@F("{0}-year Treasury yield", line.Years)"
+                                         XName="Date"
+                                         YName="Value"
+                                         YAxisName="inflationAxis"
+                                         Fill="@YieldColor(line.Years)"
+                                         Width="2" />
+                        }
                     }
                     @if (CoinSymbol is not null)
                     {
@@ -179,6 +205,26 @@
     [Parameter] public IReadOnlyList<ChartPoint> Debt { get; set; } = [];
     [Parameter] public IReadOnlyList<ChartPoint> Inflation { get; set; } = [];
     [Parameter] public IReadOnlyList<ChartPoint> Price { get; set; } = [];
+
+    /// <summary>Whether the Treasury yields have data. Without data they get no checkbox.</summary>
+    [Parameter] public bool HasYields { get; set; }
+
+    /// <summary>The Treasury yield lines, one per maturity, already limited to the chart's range.</summary>
+    [Parameter] public IReadOnlyList<YieldLine> Yields { get; set; } = [];
+
+    /// <summary>The right-hand percent axis carries the inflation and the yields, so its title names the lines shown.</summary>
+    private string PercentAxisTitle => Selection.Inflation && Selection.RiskFree
+        ? T("Inflation and yields (%)")
+        : Selection.RiskFree ? T("Yield (%)") : T("Inflation (%)");
+
+    /// <summary>One colour per maturity, distinct from the colours of the other lines.</summary>
+    private static string YieldColor(int years) => years switch
+    {
+        1 => "#8e44ad",
+        5 => "#16a085",
+        10 => "#d35400",
+        _ => "#34495e",
+    };
 
     /// <summary>The latest value of each line in the range, in words, for the chart's text alternative.</summary>
     [Parameter] public string ChartSummary { get; set; } = "";
