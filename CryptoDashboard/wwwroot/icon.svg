@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f80ff"/>
+      <stop offset="1" stop-color="#0b47b0"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded tile in the app's primary blue -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Rising trend line -->
+  <path d="M86 372 L190 300 L282 332 L414 186" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Candlesticks: a loss (red) and two gains (green) -->
+  <g stroke-linecap="round">
+    <line x1="150" y1="262" x2="150" y2="368" stroke="#ffffff" stroke-width="18"/>
+    <rect x="118" y="290" width="64" height="50" rx="10" fill="#ff5d6c"/>
+
+    <line x1="256" y1="214" x2="256" y2="330" stroke="#ffffff" stroke-width="18"/>
+    <rect x="224" y="240" width="64" height="62" rx="10" fill="#3ddc84"/>
+
+    <line x1="362" y1="132" x2="362" y2="262" stroke="#ffffff" stroke-width="18"/>
+    <rect x="330" y="166" width="64" height="62" rx="10" fill="#3ddc84"/>
+  </g>
+</svg>

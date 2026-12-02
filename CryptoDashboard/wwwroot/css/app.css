@@ -194,17 +194,12 @@ code {
     flex-shrink: 0;
 }
 
+/* The app icon (icon.svg) in the header. It already has its own rounded tile, so it is only sized here. */
 .brand-mark {
-    display: inline-grid;
-    place-items: center;
+    display: block;
     width: 2rem;
     height: 2rem;
-    border-radius: 8px;
-    background: var(--cd-blue);
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
+    flex-shrink: 0;
 }
 
 /* The menu stays on the same line as the brand and the language selector. If the labels do not fit
@@ -1717,7 +1712,6 @@ h1:focus {
     text-shadow: 0 0 6px rgba(57, 255, 122, 0.25);
 }
 
-[data-theme="terminal"] .site-header,
-[data-theme="terminal"] .brand-mark {
+[data-theme="terminal"] .site-header {
     text-shadow: 0 0 6px rgba(57, 255, 122, 0.45);
 }
