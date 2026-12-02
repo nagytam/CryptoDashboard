@@ -21,10 +21,19 @@ public class TradeSimulatorTests
     [TestMethod]
     public void Fee_IsPaidOnTheTradedValue()
     {
-        // 1% of 1000 is paid on the buy: 9.9 units are bought at 100 and are worth 1197.9 at 121.
+        // 1% of 1000 is paid on the buy: 9.9 units are bought at 100. At 121 they are worth 1197.9, and selling them
+        // pays 1% again, so the value is 1185.921 (the liquidation value, not the mark at the close).
         var result = TradeSimulator.Run(Candles.Closes(100m, 121m), null, 1000m, 0.01m, new BuyAndHoldStrategy());
 
-        Assert.AreEqual(1197.9m, result.FinalValue);
+        Assert.AreEqual(1185.921m, result.FinalValue);
+    }
+
+    [TestMethod]
+    public void EquityCurve_EndsAtTheFinalValue_WhenInvested()
+    {
+        var result = TradeSimulator.Run(Candles.Closes(100m, 121m), null, 1000m, 0.01m, new BuyAndHoldStrategy());
+
+        Assert.AreEqual(result.FinalValue, result.Equity[^1].Value);
     }
 
     [TestMethod]

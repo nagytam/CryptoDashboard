@@ -132,7 +132,7 @@ public static class CurrencyConversion
 
         // A series that quotes the currency in dollars multiplies; one that quotes dollars in the currency divides.
         var quoted = series.FirstOrDefault(s => s.Base == currency && s.Quote == HubCurrency)?.RateOn(date);
-        if (quoted is not null)
+        if (quoted is > 0)
         {
             return amount * quoted.Value;
         }
@@ -151,7 +151,7 @@ public static class CurrencyConversion
 
         // A series that quotes dollars in the currency multiplies; one that quotes the currency in dollars divides.
         var quoted = series.FirstOrDefault(s => s.Base == HubCurrency && s.Quote == currency)?.RateOn(date);
-        if (quoted is not null)
+        if (quoted is > 0)
         {
             return dollars * quoted.Value;
         }

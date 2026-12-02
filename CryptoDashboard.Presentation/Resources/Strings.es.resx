@@ -1597,9 +1597,6 @@
   <data name="Cost" xml:space="preserve">
     <value>Coste</value>
   </data>
-  <data name="Amount times purchase price, where it is known" xml:space="preserve">
-    <value>Cantidad por precio de compra, donde se conoce</value>
-  </data>
   <data name="Profit or loss" xml:space="preserve">
     <value>Ganancia o pérdida</value>
   </data>
@@ -2061,5 +2058,14 @@
   </data>
   <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>La página de Economía muestra los rendimientos del Tesoro de EE. UU. del referente libre de riesgo desde la fuente seleccionada aquí. Sus cifras se obtienen con antelación y se incluyen en la aplicación.</value>
+  </data>
+  <data name="The live price of this coin has not arrived yet, so a percentage alert cannot be set. It is measured from a live price, which the realtime feed must stream." xml:space="preserve">
+    <value>El precio en vivo de esta moneda aún no ha llegado, así que no se puede crear una alerta porcentual. Se mide desde un precio en vivo, que el feed en tiempo real debe transmitir.</value>
+  </data>
+  <data name="The live price of every holding has not arrived yet, so a percentage portfolio alert cannot be set. It is measured from live prices only." xml:space="preserve">
+    <value>El precio en vivo de cada tenencia aún no ha llegado, así que no se puede crear una alerta porcentual de cartera. Se mide solo con precios en vivo.</value>
+  </data>
+  <data name="Amount times purchase price, for {0} of {1} priced holdings" xml:space="preserve">
+    <value>Cantidad por precio de compra, para {0} de {1} tenencias con precio</value>
   </data>
 </root>
