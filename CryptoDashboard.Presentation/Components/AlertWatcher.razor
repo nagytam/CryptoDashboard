@@ -21,12 +21,24 @@
             </div>
         }
     </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;" data-testid="@TestIds.AlertToasts">
+        @foreach (var notice in _notices)
+        {
+            <div class="toast show border-0 @(notice.Direction == AlertDirection.Above ? "text-bg-success" : "text-bg-danger")" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex align-items-start">
+                    <div class="toast-body">@notice.Text</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" aria-label="@T("Dismiss")" @onclick="() => Dismiss(notice.Id)"></button>
+                </div>
+            </div>
+        }
+    </div>
 }
 
 @code {
     private readonly List<AlertNotice> _notices = [];
 
-    private sealed record AlertNotice(Guid Id, string Text);
+    // The direction decides the colour of the toast: an Above alert is green, a Below alert is red.
+    private sealed record AlertNotice(Guid Id, string Text, AlertDirection Direction);
 
     protected override async Task OnInitializedAsync()
     {
@@ -90,7 +102,7 @@
                 PersonalText.Ticker(alert.Symbol),
                 PriceFormatting.Price(alert.TriggeredPrice ?? alert.Threshold),
                 PersonalText.Condition(alert));
-            _notices.Add(new AlertNotice(Guid.NewGuid(), text));
+            _notices.Add(new AlertNotice(Guid.NewGuid(), text, alert.Direction));
         }
 
         await InvokeAsync(StateHasChanged);

@@ -20,6 +20,7 @@ public static class TestIds
     public const string PortfolioCurrency = "portfolio-currency";
     public const string WatchlistHeading = "watchlist-heading";
     public const string AlertNotices = "alert-notices";
+    public const string AlertToasts = "alert-toasts";
 
     // AI model page
     public const string AiModelChecklistProgress = "ai-model-checklist-progress";
