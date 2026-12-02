@@ -11,6 +11,15 @@
     <link rel="stylesheet" href="_content/Syncfusion.Blazor.Themes/bootstrap5.css" />
     <link rel="stylesheet" href="css/app.css" />
     <link rel="icon" type="image/png" href="favicon.png" />
+    <script>
+        // The theme the visitor stored is set before anything is painted, so the page does not flash in the default look.
+        try {
+            var storedTheme = localStorage.getItem("cryptodashboard.theme");
+            if (storedTheme === "dark" || storedTheme === "terminal") {
+                document.documentElement.setAttribute("data-theme", storedTheme);
+            }
+        } catch (e) { }
+    </script>
     <script type="importmap"></script>
 </head>
 

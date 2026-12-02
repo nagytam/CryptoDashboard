@@ -1936,4 +1936,31 @@
   <data name="Loading the alerts…" xml:space="preserve">
     <value>Loading the alerts…</value>
   </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="The colours of the whole app. The theme applies to every page at once and is kept in this browser. The default is the light look the app has always had." xml:space="preserve">
+    <value>The colours of the whole app. The theme applies to every page at once and is kept in this browser. The default is the light look the app has always had.</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Terminal (green)" xml:space="preserve">
+    <value>Terminal (green)</value>
+  </data>
+  <data name="A dark background with light text." xml:space="preserve">
+    <value>A dark background with light text.</value>
+  </data>
+  <data name="A black background with green text, in a monospace font." xml:space="preserve">
+    <value>A black background with green text, in a monospace font.</value>
+  </data>
+  <data name="Light background with blue accents." xml:space="preserve">
+    <value>Light background with blue accents.</value>
+  </data>
 </root>

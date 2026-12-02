@@ -29,6 +29,9 @@
     --cd-surface: #ffffff;
     --cd-neutral-tint: #f1f2f4;
 
+    --cd-header-bg: var(--cd-ink);
+    --cd-on-header: #fff;
+
     --cd-radius: 12px;
     --cd-radius-sm: 8px;
     --cd-shadow: 0 1px 2px rgba(17, 17, 17, 0.05), 0 2px 8px rgba(17, 17, 17, 0.04);
@@ -119,8 +122,8 @@ code {
     left: 1rem;
     top: -4rem;
     z-index: 2000;
-    background: var(--cd-ink);
-    color: #fff;
+    background: var(--cd-header-bg);
+    color: var(--cd-on-header);
     padding: 0.6rem 1rem;
     border-radius: var(--cd-radius-sm);
     font-weight: 600;
@@ -129,7 +132,7 @@ code {
 
 .skip-link:focus {
     top: 1rem;
-    color: #fff;
+    color: var(--cd-on-header);
 }
 
 /* ---------- Site shell: header, main, footer ---------- */
@@ -138,8 +141,8 @@ code {
     position: sticky;
     top: 0;
     z-index: 1020;
-    background: var(--cd-ink);
-    color: #fff;
+    background: var(--cd-header-bg);
+    color: var(--cd-on-header);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
@@ -158,7 +161,7 @@ code {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    color: #fff;
+    color: var(--cd-on-header);
     font-weight: 700;
     font-size: 1.1rem;
     text-decoration: none;
@@ -166,7 +169,7 @@ code {
 }
 
 .brand:hover {
-    color: #fff;
+    color: var(--cd-on-header);
 }
 
 .brand:focus-visible {
@@ -252,12 +255,12 @@ code {
 }
 
 .site-nav-link:hover {
-    color: #fff;
+    color: var(--cd-on-header);
     background: rgba(255, 255, 255, 0.08);
 }
 
 .site-nav-link.active {
-    color: #fff;
+    color: var(--cd-on-header);
     font-weight: 600;
     border-bottom-color: var(--cd-blue-on-dark);
     border-radius: var(--cd-radius-sm) var(--cd-radius-sm) 0 0;
@@ -1466,8 +1469,8 @@ h1:focus {
 
 #blazor-error-ui {
     color-scheme: light only;
-    background: var(--cd-ink);
-    color: #fff;
+    background: var(--cd-header-bg);
+    color: var(--cd-on-header);
     bottom: 0;
     box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
     box-sizing: border-box;
@@ -1610,4 +1613,111 @@ h1:focus {
 .regulation-badge.regulation-status-restricted,
 .regulation-badge.regulation-status-nodata {
     color: #1b1b1b;
+}
+
+/* ---------- Themes ----------
+   The default theme is the set of colours above. The other two are chosen in Settings, and the stored choice is
+   written to the data-theme attribute of the html element before the first paint (see index.html). Each theme
+   redefines the colour variables, so every rule that uses them follows. They come after the defaults, so they win. */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --cd-blue: #6aa8ff;
+    --cd-blue-hover: #8dbcff;
+    --cd-blue-pressed: #a8cbff;
+    --cd-blue-tint: #1a2b47;
+    --cd-blue-on-dark: #8dbcff;
+
+    --cd-red: #ff7070;
+    --cd-red-tint: #3a1818;
+    --cd-red-border: #7a2c2c;
+
+    --cd-green: #4cd27a;
+    --cd-green-tint: #15301f;
+    --cd-green-border: #2c6a40;
+
+    --cd-ink: #f2f4f7;
+    --cd-text: #dde2ea;
+    --cd-muted: #9aa3b2;
+    --cd-line: #2d333d;
+    --cd-line-strong: #465060;
+    --cd-page: #14171c;
+    --cd-surface: #1d2129;
+    --cd-neutral-tint: #272d38;
+    --cd-header-bg: #0a0c0f;
+    --cd-on-header: #f2f4f7;
+    --cd-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+
+    --bs-emphasis-color: var(--cd-ink);
+    --bs-secondary-color: var(--cd-muted);
+    --bs-border-color: var(--cd-line);
+    --bs-primary: #6aa8ff;
+    --bs-primary-rgb: 106, 168, 255;
+    --bs-success: #4cd27a;
+    --bs-success-rgb: 76, 210, 122;
+    --bs-danger: #ff7070;
+    --bs-danger-rgb: 255, 112, 112;
+    --bs-link-color: #8dbcff;
+    --bs-link-color-rgb: 141, 188, 255;
+    --bs-link-hover-color: #a8cbff;
+    --bs-link-hover-color-rgb: 168, 203, 255;
+    --bs-table-hover-bg: var(--cd-blue-tint);
+}
+
+[data-theme="terminal"] {
+    color-scheme: dark;
+    --bs-body-font-family: ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+
+    --cd-blue: #39ff7a;
+    --cd-blue-hover: #7dffa6;
+    --cd-blue-pressed: #b5ffd0;
+    --cd-blue-tint: #0c2213;
+    --cd-blue-on-dark: #39ff7a;
+
+    --cd-red: #ff6b6b;
+    --cd-red-tint: #2a0d0d;
+    --cd-red-border: #6b2020;
+
+    --cd-green: #39ff7a;
+    --cd-green-tint: #0c2213;
+    --cd-green-border: #1d6b33;
+
+    --cd-ink: #b8ffcc;
+    --cd-text: #33e86b;
+    --cd-muted: #1fb352;
+    --cd-line: #164a24;
+    --cd-line-strong: #22773a;
+    --cd-page: #030805;
+    --cd-surface: #07120a;
+    --cd-neutral-tint: #0d1f12;
+    --cd-header-bg: #020403;
+    --cd-on-header: #39ff7a;
+    --cd-shadow: 0 0 0 1px rgba(57, 255, 122, 0.08);
+    --cd-radius: 4px;
+    --cd-radius-sm: 3px;
+
+    --bs-emphasis-color: var(--cd-ink);
+    --bs-secondary-color: var(--cd-muted);
+    --bs-border-color: var(--cd-line);
+    --bs-primary: #39ff7a;
+    --bs-primary-rgb: 57, 255, 122;
+    --bs-success: #39ff7a;
+    --bs-success-rgb: 57, 255, 122;
+    --bs-danger: #ff6b6b;
+    --bs-danger-rgb: 255, 107, 107;
+    --bs-link-color: #39ff7a;
+    --bs-link-color-rgb: 57, 255, 122;
+    --bs-link-hover-color: #7dffa6;
+    --bs-link-hover-color-rgb: 125, 255, 166;
+    --bs-table-hover-bg: var(--cd-blue-tint);
+}
+
+[data-theme="terminal"] body {
+    text-shadow: 0 0 6px rgba(57, 255, 122, 0.25);
+}
+
+[data-theme="terminal"] .site-header,
+[data-theme="terminal"] .brand-mark {
+    text-shadow: 0 0 6px rgba(57, 255, 122, 0.45);
 }
