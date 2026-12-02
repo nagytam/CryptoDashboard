@@ -13,7 +13,7 @@
         <div class="card stat">
             <div class="stat-label">@T("Cost")</div>
             <div class="stat-value" data-testid="portfolio-cost">@CostText</div>
-            <div class="stat-sub">@T("Amount times purchase price, where it is known")</div>
+            <div class="stat-sub">@F("Amount times purchase price, for {0} of {1} priced holdings", CostedCount, PricedCount)</div>
         </div>
     </div>
     <div class="col-6 col-lg-3">
@@ -51,4 +51,7 @@
     [Parameter] public int HoldingCount { get; set; }
 
     [Parameter] public int PricedCount { get; set; }
+
+    /// <summary>How many priced holdings the cost and the profit cover: those with a purchase price.</summary>
+    [Parameter] public int CostedCount { get; set; }
 }

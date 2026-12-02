@@ -1597,9 +1597,6 @@
   <data name="Cost" xml:space="preserve">
     <value>Költség</value>
   </data>
-  <data name="Amount times purchase price, where it is known" xml:space="preserve">
-    <value>Mennyiség szorozva a vételi árral, ahol ismert</value>
-  </data>
   <data name="Profit or loss" xml:space="preserve">
     <value>Nyereség vagy veszteség</value>
   </data>
@@ -2025,5 +2022,14 @@
   </data>
   <data name="Holding {0}: the account can be at most {1} characters." xml:space="preserve">
     <value>{0}. tétel: a számla neve legfeljebb {1} karakter lehet.</value>
+  </data>
+  <data name="The live price of this coin has not arrived yet, so a percentage alert cannot be set. It is measured from a live price, which the realtime feed must stream." xml:space="preserve">
+    <value>Ennek a pénznemnek az élő árfolyama még nem érkezett meg, ezért százalékos riasztás nem állítható be. Élő árfolyamból mérjük, amelyet a valós idejű adatfolyamnak kell szolgáltatnia.</value>
+  </data>
+  <data name="The live price of every holding has not arrived yet, so a percentage portfolio alert cannot be set. It is measured from live prices only." xml:space="preserve">
+    <value>Minden tétel élő árfolyama még nem érkezett meg, ezért százalékos portfólióriasztás nem állítható be. Csak élő árfolyamokból mérjük.</value>
+  </data>
+  <data name="Amount times purchase price, for {0} of {1} priced holdings" xml:space="preserve">
+    <value>Mennyiség × vételi ár, {1} árazott tételből {0}-re</value>
   </data>
 </root>

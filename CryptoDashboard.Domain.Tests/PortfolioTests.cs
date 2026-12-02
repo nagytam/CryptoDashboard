@@ -121,4 +121,25 @@ public class PortfolioTests
         Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { PurchasePrice = null }));
         Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { Account = "Savings" }));
     }
+
+    [TestMethod]
+    public void Summarise_CountsTheHoldingsThatTheCostCovers()
+    {
+        var prices = new Dictionary<string, HoldingPrice>
+        {
+            ["BTCUSDT"] = new(50000m, null, IsLive: true),
+            ["ETHUSDT"] = new(2000m, null, IsLive: true),
+        };
+        var lines = PortfolioValuation.Value(
+            [Held("BTCUSDT", 1m, price: 25000m), Held("ETHUSDT", 10m)],
+            prices,
+            null);
+
+        var summary = PortfolioValuation.Summarise(lines);
+
+        // ETH is priced and counted in the value, but has no cost: the cost covers one of the two priced holdings.
+        Assert.AreEqual(70000m, summary.Value);
+        Assert.AreEqual(2, summary.PricedCount);
+        Assert.AreEqual(1, summary.CostedCount);
+    }
 }

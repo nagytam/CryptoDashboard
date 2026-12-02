@@ -53,6 +53,7 @@ else
                            ProfitClass="@ProfitClass()"
                            PercentOfCost="@PercentOfCost()"
                            HoldingCount="@_summary.Count"
+                           CostedCount="@_summary.CostedCount"
                            PricedCount="@_summary.PricedCount" />
 
     <div class="card control-panel mb-4">
@@ -267,36 +268,27 @@ else
     private void Recalculate()
     {
         _rateDay = _asOf ?? CurrencyConversion.LatestDate(_series) ?? DateOnly.FromDateTime(DateTime.UtcNow);
+        var prices = _asOf is { } date
+            ? PriceOnDate(date)
+            : PortfolioValue.Prices(Data.Holdings, _coinsBySymbol, PriceFeed.Latest);
+
+        _lines = PortfolioValuation.Value(Data.Holdings, prices, _asOf);
+        _summary = PortfolioValuation.Summarise(_lines);
+    }
+
+    /// <summary>The close on or before the date for each held coin, for a valuation on a past day.</summary>
+    private Dictionary<string, HoldingPrice> PriceOnDate(DateOnly date)
+    {
         var prices = new Dictionary<string, HoldingPrice>(StringComparer.Ordinal);
         foreach (var symbol in Data.Holdings.Select(holding => holding.Symbol).Distinct(StringComparer.Ordinal))
         {
-            if (!_coinsBySymbol.TryGetValue(symbol, out var coin))
-            {
-                continue;
-            }
-
-            HoldingPrice? price;
-            if (_asOf is { } date)
-            {
-                price = PortfolioValuation.PriceOn(coin, date);
-            }
-            else if (PriceFeed.Latest.TryGetValue(symbol, out var tick))
-            {
-                price = new HoldingPrice(tick.Price, null, IsLive: true);
-            }
-            else
-            {
-                price = coin.Latest is { } latest ? new HoldingPrice(latest.Close, latest.Date) : null;
-            }
-
-            if (price is not null)
+            if (_coinsBySymbol.TryGetValue(symbol, out var coin) && PortfolioValuation.PriceOn(coin, date) is { } price)
             {
                 prices[symbol] = price;
             }
         }
 
-        _lines = PortfolioValuation.Value(Data.Holdings, prices, _asOf);
-        _summary = PortfolioValuation.Summarise(_lines);
+        return prices;
     }
 
     private async Task SaveAsync(HoldingDraft draft)

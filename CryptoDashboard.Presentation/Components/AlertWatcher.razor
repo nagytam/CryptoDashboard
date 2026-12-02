@@ -72,36 +72,28 @@
 
     /// <summary>
     /// Checks every armed price alert against the newest tick of its symbol, and every armed portfolio alert against
-    /// the current portfolio value. The feed raises this on the tick thread, so the work is passed on to the
+    /// the portfolio value at live prices. The feed raises this on the tick thread, so the work is passed on to the
     /// component's context when a notice is shown.
     /// </summary>
     private void OnPriceChanged()
     {
         var now = DateTime.UtcNow;
-        var alerts = Data.Alerts;
-        var current = alerts;
         var fired = new List<PriceAlert>();
-        foreach (var symbol in alerts.Where(alert => alert.TriggeredAtUtc is null).Select(alert => alert.Symbol).Distinct(StringComparer.Ordinal))
+        foreach (var symbol in Data.Alerts.Where(alert => alert.TriggeredAtUtc is null).Select(alert => alert.Symbol).Distinct(StringComparer.Ordinal))
         {
-            if (!PriceFeed.Latest.TryGetValue(symbol, out var tick))
+            if (PriceFeed.Latest.TryGetValue(symbol, out var tick))
             {
-                continue;
+                fired.AddRange(PriceAlerts.Check(Data.Alerts, symbol, tick.Price, now).Fired);
             }
-
-            var check = PriceAlerts.Check(current, symbol, tick.Price, now);
-            current = check.Alerts;
-            fired.AddRange(check.Fired);
         }
 
-        var portfolioAlerts = Data.PortfolioAlerts;
-        var currentPortfolio = portfolioAlerts;
+        // A portfolio alert is checked only when every holding is live: a value that mixes in daily closes is not
+        // the value the alert was set on, so it is not compared.
         var portfolioFired = new List<PortfolioAlert>();
-        if (portfolioAlerts.Any(alert => alert.TriggeredAtUtc is null)
-            && PortfolioValue.Current(Data.Holdings, _coins, PriceFeed.Latest) is { } value)
+        if (Data.PortfolioAlerts.Any(alert => alert.TriggeredAtUtc is null)
+            && PortfolioValue.AllLive(Data.Holdings, PriceFeed.Latest) is { } value)
         {
-            var check = PortfolioAlerts.Check(currentPortfolio, value, now);
-            currentPortfolio = check.Alerts;
-            portfolioFired.AddRange(check.Fired);
+            portfolioFired.AddRange(PortfolioAlerts.Check(Data.PortfolioAlerts, value, now).Fired);
         }
 
         if (fired.Count == 0 && portfolioFired.Count == 0)
@@ -109,18 +101,23 @@
             return;
         }
 
-        // The armed state is stored before the notice is shown, so a second tick cannot fire the same alert again.
-        _ = AnnounceAsync(current, fired, currentPortfolio, portfolioFired);
+        _ = AnnounceAsync(fired, portfolioFired);
     }
 
-    private async Task AnnounceAsync(
-        IReadOnlyList<PriceAlert> alerts,
-        IReadOnlyList<PriceAlert> fired,
-        IReadOnlyList<PortfolioAlert> portfolioAlerts,
-        IReadOnlyList<PortfolioAlert> portfolioFired)
+    private async Task AnnounceAsync(IReadOnlyList<PriceAlert> fired, IReadOnlyList<PortfolioAlert> portfolioFired)
     {
-        await Data.SetAlertsAsync(alerts);
-        await Data.SetPortfolioAlertsAsync(portfolioAlerts);
+        // The fired state is written onto the alerts as they are now, not onto the copy taken at the tick, so an alert
+        // added, edited or deleted in the meantime is kept as it is. The armed state is stored before the notice is
+        // shown, so a second tick cannot fire the same alert again.
+        var firedById = fired.ToDictionary(alert => alert.Id);
+        var portfolioFiredById = portfolioFired.ToDictionary(alert => alert.Id);
+        await Data.SetAlertsAsync(Data.Alerts
+            .Select(alert => firedById.TryGetValue(alert.Id, out var triggered) && alert.TriggeredAtUtc is null ? triggered : alert)
+            .ToList());
+        await Data.SetPortfolioAlertsAsync(Data.PortfolioAlerts
+            .Select(alert => portfolioFiredById.TryGetValue(alert.Id, out var triggered) && alert.TriggeredAtUtc is null ? triggered : alert)
+            .ToList());
+
         foreach (var alert in fired)
         {
             var text = F("Price alert: {0} is at {1} USD. Your alert: {2}.",

@@ -146,4 +146,20 @@ public class CurrencyListTests
         Assert.AreEqual(new DateOnly(2026, 11, 24), CurrencyConversion.LatestDate(Series));
         Assert.IsNull(CurrencyConversion.LatestDate([]));
     }
+
+    [TestMethod]
+    public void ConvertAmount_ZeroRate_IsNotAConversion()
+    {
+        var zero = new ExchangeRateHistory("EUR", "USD", "Euro to US dollar",
+        [
+            new ExchangeRatePoint(new DateOnly(2026, 11, 20), 0m),
+        ]);
+        var inverse = new ExchangeRateHistory("USD", "JPY", "US dollar to yen",
+        [
+            new ExchangeRatePoint(new DateOnly(2026, 11, 20), 0m),
+        ]);
+
+        Assert.IsNull(CurrencyConversion.ConvertAmount([zero], 100m, "EUR", "USD", new DateOnly(2026, 11, 20)));
+        Assert.IsNull(CurrencyConversion.ConvertAmount([inverse], 100m, "USD", "JPY", new DateOnly(2026, 11, 20)));
+    }
 }

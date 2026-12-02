@@ -13,9 +13,11 @@ public sealed record OptimizationEntry<TParameters>(TParameters Parameters, deci
 public sealed record OptimizationReport<TParameters>(int Evaluated, IReadOnlyList<OptimizationEntry<TParameters>> Top);
 
 /// <summary>
-/// Global optimizer. It evaluates every parameter set of a bounded, discretised search space (a full
+/// Grid search. It evaluates every parameter set of a bounded, discretised search space (a full
 /// multi-dimensional grid) and ranks them by final portfolio value. Ties go to the set that trades less.
-/// Because the whole grid is evaluated, the best set is the global optimum within the bounds.
+/// The best set is the best of the grid on the history it was run on. That history is also the one it is judged
+/// on, so the result is in-sample: it shows what would have worked in the past, and says nothing about a set that
+/// was not chosen on that history.
 /// </summary>
 public static class StrategyOptimizer
 {

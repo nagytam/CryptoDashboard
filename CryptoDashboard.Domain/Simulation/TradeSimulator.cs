@@ -9,7 +9,8 @@ namespace CryptoDashboard.Domain.Simulation;
 /// <item>From the next day on, the strategy decides at each close whether to hold the coin. A change of
 /// decision is executed at the next day's open: "buy all" when flat and the strategy wants the coin,
 /// "sell all" when holding and the strategy no longer wants it.</item>
-/// <item>Every trade pays the fee on the traded value. The final value is marked to market at the last close.</item>
+/// <item>Every trade pays the fee on the traded value. Every value is the liquidation value: the portfolio marked at the
+/// close, less the fee that selling the coin would pay. So an open position is not worth more than its sale.</item>
 /// </list>
 /// Indicators use the full history, so the strategy is warmed up before the window starts.
 /// </summary>
@@ -69,7 +70,7 @@ public static class TradeSimulator
                 (cash, quantity) = Sell(cash, candle.Open, feeRate, quantity, candle.Date, trades);
             }
 
-            values.Add(cash + quantity * candle.Close);
+            values.Add(cash + LiquidationValue(quantity, candle.Close, feeRate));
             equity.Add(new EquityPoint(candle.Date, values[^1]));
         }
 
@@ -85,6 +86,10 @@ public static class TradeSimulator
             trades,
             equity);
     }
+
+    /// <summary>The cash plus the coin, sold at the close: the sell fee is taken from the coin's value.</summary>
+    private static decimal LiquidationValue(decimal quantity, decimal close, decimal feeRate) =>
+        quantity * close * (1 - feeRate);
 
     private static int FirstIndexOnOrAfter(IReadOnlyList<CoinPrice> candles, DateOnly date)
     {
