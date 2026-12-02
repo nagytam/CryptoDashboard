@@ -16,6 +16,8 @@ public static class PersonalText
         HoldingProblem.SymbolMissing => T("Choose a coin."),
         HoldingProblem.AmountNotPositive => T("The amount must be more than zero."),
         HoldingProblem.PurchasePriceNegative => T("The purchase price cannot be negative."),
+        HoldingProblem.InstituteTooLong => F("The institute can be at most {0} characters.", HoldingRules.MaxLabelLength),
+        HoldingProblem.AccountTooLong => F("The account can be at most {0} characters.", HoldingRules.MaxLabelLength),
         _ => F("The note can be at most {0} characters.", HoldingRules.MaxNoteLength),
     };
 
@@ -31,11 +33,41 @@ public static class PersonalText
         ImportProblem.UnknownSymbol => F("Holding {0}: '{1}' is not a coin with price history.", issue.Position, issue.Detail),
         ImportProblem.AmountNotPositive => F("Holding {0}: the amount must be more than zero.", issue.Position),
         ImportProblem.PurchasePriceNegative => F("Holding {0}: the purchase price cannot be negative.", issue.Position),
+        ImportProblem.InstituteTooLong => F("Holding {0}: the institute can be at most {1} characters.", issue.Position, HoldingRules.MaxLabelLength),
+        ImportProblem.AccountTooLong => F("Holding {0}: the account can be at most {1} characters.", issue.Position, HoldingRules.MaxLabelLength),
         _ => F("Holding {0}: the note can be at most {1} characters.", issue.Position, HoldingRules.MaxNoteLength),
     };
 
-    /// <summary>A price alert's condition, for example "Above 100,000.00 USD".</summary>
-    public static string Condition(CryptoDashboard.Domain.Alerts.PriceAlert alert) =>
-        F("{0} {1} USD", alert.Direction == CryptoDashboard.Domain.Alerts.AlertDirection.Above ? T("Above") : T("Below"),
-            PriceFormatting.Price(alert.Threshold));
+    /// <summary>A portfolio alert's condition, for example "Above 10,000.00 USD" or "Below 5% from 9,000.00 USD".</summary>
+    public static string PortfolioCondition(CryptoDashboard.Domain.Alerts.PortfolioAlert alert)
+    {
+        var direction = alert.Direction == CryptoDashboard.Domain.Alerts.AlertDirection.Above ? T("Above") : T("Below");
+        var level = CryptoDashboard.Domain.Alerts.PortfolioAlerts.Level(alert) ?? alert.Threshold;
+        if (alert.Unit == CryptoDashboard.Domain.Alerts.AlertUnit.Percent && alert.ReferenceValue is { } reference)
+        {
+            return F("{0} {1} USD, {2}% from {3} USD", direction, PriceFormatting.Price(level),
+                alert.Threshold.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture),
+                PriceFormatting.Price(reference));
+        }
+
+        return F("{0} {1} USD", direction, PriceFormatting.Price(level));
+    }
+
+    /// <summary>
+    /// A price alert's condition, for example "Above 100,000.00 USD", or for a percentage alert
+    /// "Above 65,100.00 USD, 5% from 62,000.00 USD".
+    /// </summary>
+    public static string Condition(CryptoDashboard.Domain.Alerts.PriceAlert alert)
+    {
+        var direction = alert.Direction == CryptoDashboard.Domain.Alerts.AlertDirection.Above ? T("Above") : T("Below");
+        var level = CryptoDashboard.Domain.Alerts.PriceAlerts.Level(alert) ?? alert.Threshold;
+        if (alert.Unit == CryptoDashboard.Domain.Alerts.AlertUnit.Percent && alert.ReferencePrice is { } reference)
+        {
+            return F("{0} {1} USD, {2}% from {3} USD", direction, PriceFormatting.Price(level),
+                alert.Threshold.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture),
+                PriceFormatting.Price(reference));
+        }
+
+        return F("{0} {1} USD", direction, PriceFormatting.Price(level));
+    }
 }

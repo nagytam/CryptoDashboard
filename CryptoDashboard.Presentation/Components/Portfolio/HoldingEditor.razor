@@ -28,6 +28,14 @@
                 <label class="form-label" for="holding-price">@T("Purchase price in USD (optional)")</label>
                 <input id="holding-price" type="number" min="0" step="any" class="form-control" @bind="_purchasePrice" />
             </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-institute">@T("Institute (optional)")</label>
+                <input id="holding-institute" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" @bind="_institute" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-account">@T("Account (optional)")</label>
+                <input id="holding-account" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" @bind="_account" />
+            </div>
             <div class="col-12">
                 <label class="form-label" for="holding-note">@T("Note (optional)")</label>
                 <input id="holding-note" type="text" maxlength="@HoldingRules.MaxNoteLength" class="form-control" @bind="_note" />
@@ -63,6 +71,8 @@
     private DateOnly? _purchaseDate;
     private decimal? _purchasePrice;
     private string _note = "";
+    private string _institute = "";
+    private string _account = "";
 
     [Parameter, EditorRequired] public IReadOnlyList<CoinHistory> Coins { get; set; } = [];
 
@@ -91,6 +101,8 @@
         _purchaseDate = Editing?.PurchaseDate;
         _purchasePrice = Editing?.PurchasePrice;
         _note = Editing?.Note ?? "";
+        _institute = Editing?.Institute ?? "";
+        _account = Editing?.Account ?? "";
     }
 
     /// <summary>Moves the focus to the coin field, so a keyboard user lands on the form after choosing Edit.</summary>
@@ -102,5 +114,7 @@
         _amount,
         _purchaseDate,
         _purchasePrice,
-        _note));
+        _note,
+        _institute,
+        _account));
 }

@@ -10,11 +10,11 @@ namespace CryptoDashboard.Application.Portfolio;
 /// The XML file that carries the holdings in and out of the browser. Each holding is one element:
 /// <code>
 /// &lt;holdings version="1"&gt;
-///   &lt;holding symbol="BTCUSDT" amount="0.5" purchaseDate="2026-01-15" purchasePrice="42000.5" note="Cold storage"/&gt;
+///   &lt;holding symbol="BTCUSDT" amount="0.5" purchaseDate="2026-01-15" purchasePrice="42000.5" note="Cold storage" institute="Example Bank" account="Savings"/&gt;
 /// &lt;/holdings&gt;
 /// </code>
 /// Numbers use the invariant culture (a dot as the decimal separator) and dates are yyyy-MM-dd. Only
-/// <c>symbol</c> and <c>amount</c> are required.
+/// <c>symbol</c> and <c>amount</c> are required; <c>institute</c> and <c>account</c> are optional.
 /// </summary>
 public static class HoldingsXml
 {
@@ -47,6 +47,16 @@ public static class HoldingsXml
             if (!string.IsNullOrEmpty(holding.Note))
             {
                 element.Add(new XAttribute("note", holding.Note));
+            }
+
+            if (!string.IsNullOrEmpty(holding.Institute))
+            {
+                element.Add(new XAttribute("institute", holding.Institute));
+            }
+
+            if (!string.IsNullOrEmpty(holding.Account))
+            {
+                element.Add(new XAttribute("account", holding.Account));
             }
 
             root.Add(element);
@@ -168,7 +178,17 @@ public static class HoldingsXml
         }
 
         var note = Attribute(element, "note");
-        var holding = new Holding(Guid.NewGuid(), symbol, amount, purchaseDate, purchasePrice, string.IsNullOrEmpty(note) ? null : note);
+        var institute = Attribute(element, "institute");
+        var account = Attribute(element, "account");
+        var holding = new Holding(
+            Guid.NewGuid(),
+            symbol,
+            amount,
+            purchaseDate,
+            purchasePrice,
+            string.IsNullOrEmpty(note) ? null : note,
+            string.IsNullOrEmpty(institute) ? null : institute,
+            string.IsNullOrEmpty(account) ? null : account);
 
         var problems = HoldingRules.Check(holding);
         if (problems.Count > 0)
@@ -177,6 +197,8 @@ public static class HoldingsXml
             {
                 HoldingProblem.AmountNotPositive => amountText,
                 HoldingProblem.PurchasePriceNegative => Attribute(element, "purchasePrice") ?? "",
+                HoldingProblem.InstituteTooLong => institute ?? "",
+                HoldingProblem.AccountTooLong => account ?? "",
                 _ => symbol,
             };
             return (null, (ToImportProblem(problems[0]), detail));
@@ -190,6 +212,8 @@ public static class HoldingsXml
         HoldingProblem.SymbolMissing => ImportProblem.MissingAttribute,
         HoldingProblem.AmountNotPositive => ImportProblem.AmountNotPositive,
         HoldingProblem.PurchasePriceNegative => ImportProblem.PurchasePriceNegative,
+        HoldingProblem.InstituteTooLong => ImportProblem.InstituteTooLong,
+        HoldingProblem.AccountTooLong => ImportProblem.AccountTooLong,
         _ => ImportProblem.NoteTooLong,
     };
 
@@ -210,6 +234,8 @@ public enum ImportProblem
     AmountNotPositive,
     PurchasePriceNegative,
     NoteTooLong,
+    InstituteTooLong,
+    AccountTooLong,
 }
 
 /// <summary>One rejected part of an import. <see cref="Position"/> is 1-based among the holding elements; 0 is the file as a whole.</summary>

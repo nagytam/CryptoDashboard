@@ -15,6 +15,7 @@ public sealed class PersonalData(IJSRuntime js)
 {
     private const string HoldingsKey = "cryptodashboard.holdings";
     private const string AlertsKey = "cryptodashboard.alerts";
+    private const string PortfolioAlertsKey = "cryptodashboard.portfolio-alerts";
 
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
     {
@@ -26,6 +27,8 @@ public sealed class PersonalData(IJSRuntime js)
     public IReadOnlyList<Holding> Holdings { get; private set; } = [];
 
     public IReadOnlyList<PriceAlert> Alerts { get; private set; } = [];
+
+    public IReadOnlyList<PortfolioAlert> PortfolioAlerts { get; private set; } = [];
 
     /// <summary>Raised after any of the lists changes, whether or not the browser kept the change.</summary>
     public event Action? Changed;
@@ -43,7 +46,10 @@ public sealed class PersonalData(IJSRuntime js)
             .Where(holding => HoldingRules.Check(holding).Count == 0)
             .ToList();
         Alerts = (await ReadAsync<PriceAlert>(AlertsKey))
-            .Where(alert => PriceAlerts.IsValid(alert.Symbol, alert.Threshold))
+            .Where(PriceAlerts.IsValid)
+            .ToList();
+        PortfolioAlerts = (await ReadAsync<PortfolioAlert>(PortfolioAlertsKey))
+            .Where(CryptoDashboard.Domain.Alerts.PortfolioAlerts.IsValid)
             .ToList();
         Changed?.Invoke();
     }
@@ -54,6 +60,9 @@ public sealed class PersonalData(IJSRuntime js)
 
     public Task<bool> SetAlertsAsync(IReadOnlyList<PriceAlert> alerts) =>
         SaveAsync(AlertsKey, alerts, list => Alerts = list);
+
+    public Task<bool> SetPortfolioAlertsAsync(IReadOnlyList<PortfolioAlert> alerts) =>
+        SaveAsync(PortfolioAlertsKey, alerts, list => PortfolioAlerts = list);
 
     /// <summary>
     /// Sets the list in memory first, so the app shows the change at once, then stores it. A refused store is
