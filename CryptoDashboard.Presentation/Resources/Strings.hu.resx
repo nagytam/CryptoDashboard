@@ -2068,4 +2068,19 @@
   <data name="Amount times purchase price, for {0} of {1} priced holdings" xml:space="preserve">
     <value>Mennyiség × vételi ár, {1} árazott tételből {0}-re</value>
   </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="Markets" xml:space="preserve">
+    <value>Piacok</value>
+  </data>
+  <data name="Economy and regulation" xml:space="preserve">
+    <value>Gazdaság és szabályozás</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Eszközök</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Általános</value>
+  </data>
 </root>

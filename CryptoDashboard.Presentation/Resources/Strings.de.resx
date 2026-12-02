@@ -2068,4 +2068,19 @@
   <data name="Amount times purchase price, for {0} of {1} priced holdings" xml:space="preserve">
     <value>Menge mal Kaufpreis, für {0} von {1} bewerteten Beständen</value>
   </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="Markets" xml:space="preserve">
+    <value>Märkte</value>
+  </data>
+  <data name="Economy and regulation" xml:space="preserve">
+    <value>Wirtschaft und Regulierung</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Werkzeuge</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
 </root>
