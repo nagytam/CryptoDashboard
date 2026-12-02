@@ -29,6 +29,8 @@ public sealed class BrowserSteps(ScenarioContext scenario)
     [When("I click {string} in the main menu")]
     public async Task WhenIClickInTheMainMenu(string menuItem)
     {
+        // The menu panel is only on the page while it is open, so it is opened first.
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Menu", Exact = true }).ClickAsync();
         await Page.Locator("nav[aria-label='Main']")
             .GetByRole(AriaRole.Link, new() { Name = menuItem, Exact = true })
             .ClickAsync();

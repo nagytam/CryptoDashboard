@@ -202,45 +202,18 @@ code {
     flex-shrink: 0;
 }
 
-/* The menu stays on the same line as the brand and the language selector. If the labels do not fit
-   (for example in a long translation), the menu scrolls sideways instead of wrapping onto a second row. */
-.site-nav {
+/* The language selector and the menu button sit at the right end of the header. */
+.site-header-actions {
     display: flex;
-    flex: 0 1 auto;
-    flex-wrap: nowrap;
-    gap: 0;
-    min-width: 0;
-    margin-left: 1rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.site-nav::-webkit-scrollbar {
-    display: none;
-}
-
-.site-nav-link {
-    color: rgba(255, 255, 255, 0.82);
-    text-decoration: none;
-    font-weight: 500;
-    white-space: nowrap;
-    padding: 0.5rem 0.5rem;
-    border-radius: var(--cd-radius-sm);
-    border-bottom: 3px solid transparent;
-    min-height: 2.5rem;
-    display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
 }
 
-/* Icons are decorative; the compact header keeps only the labels so the whole menu fits on one line. */
-.site-nav-icon {
-    display: none;
-}
-
-/* The selector never wraps its own label or moves to a second row: it keeps its width, the menu gives way instead. */
+/* The selector never wraps its own label: it keeps its width. */
 .language-selector {
     flex: 0 0 auto;
-    margin-left: auto;
     white-space: nowrap;
 }
 
@@ -249,20 +222,106 @@ code {
     min-width: 6.5rem;
 }
 
-.site-nav-link:hover {
+/* ---------- Site menu: a button in the header that opens the pages, grouped by subject ---------- */
+
+/* The menu is positioned against the header (sticky), so its panel spans the full width under the bar. */
+.main-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--cd-radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--cd-on-header);
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.main-menu-toggle:hover,
+.main-menu-toggle[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.main-menu-toggle:focus-visible,
+.main-menu-link:focus-visible {
+    outline-color: var(--cd-blue-on-dark);
+}
+
+/* Clicking anywhere outside the panel closes it. */
+.main-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.main-menu-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    background: var(--cd-header-bg);
+    color: var(--cd-on-header);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.main-menu-groups {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+}
+
+.main-menu-group-title {
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.main-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.main-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: var(--cd-radius-sm);
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.main-menu-link:hover {
     color: var(--cd-on-header);
     background: rgba(255, 255, 255, 0.08);
 }
 
-.site-nav-link.active {
+/* The page that is open is marked with a bar on its left side. */
+.main-menu-link.active {
     color: var(--cd-on-header);
     font-weight: 600;
-    border-bottom-color: var(--cd-blue-on-dark);
-    border-radius: var(--cd-radius-sm) var(--cd-radius-sm) 0 0;
-}
-
-.site-nav-link:focus-visible {
-    outline-color: var(--cd-blue-on-dark);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 3px 0 0 var(--cd-blue-on-dark);
 }
 
 .site-main {
@@ -1108,19 +1167,11 @@ footer .small {
         min-width: 6rem;
     }
 
-    /* Every link stays visible and in reach: the menu wraps onto as many rows as it needs and never scrolls sideways. */
-    .site-nav {
-        order: 1;
-        flex-basis: 100%;
-        margin-left: 0;
-        width: 100%;
-        overflow: visible;
-        flex-wrap: wrap;
+    .main-menu-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .site-nav-link {
-        white-space: nowrap;
-        padding: 0.45rem 0.7rem;
+    .main-menu-link {
         min-height: 2.75rem;
     }
 
@@ -1160,10 +1211,15 @@ footer .small {
 
 /* ---------- Reduced motion ---------- */
 
-/* Very narrow phones: the version badge is dropped so the brand and the language selector fit on one row. */
+/* Very narrow phones: the version badge is dropped so the brand and the language selector fit on one row,
+   and the menu panel lists its links in one column. */
 @media (max-width: 575.98px) {
     .brand-version {
         display: none;
+    }
+
+    .main-menu-groups {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
