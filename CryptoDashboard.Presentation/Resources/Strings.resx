@@ -1720,26 +1720,8 @@
   <data name="Current prices, live where streamed" xml:space="preserve">
     <value>Current prices, live where streamed</value>
   </data>
-  <data name="Watchlist" xml:space="preserve">
-    <value>Watchlist</value>
-  </data>
-  <data name="The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
-    <value>The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed.</value>
-  </data>
-  <data name="Loading the watchlist…" xml:space="preserve">
-    <value>Loading the watchlist…</value>
-  </data>
   <data name="No price history has been embedded in this build, so there are no coins to follow." xml:space="preserve">
     <value>No price history has been embedded in this build, so there are no coins to follow.</value>
-  </data>
-  <data name="Watched coins" xml:space="preserve">
-    <value>Watched coins</value>
-  </data>
-  <data name="Add to watchlist" xml:space="preserve">
-    <value>Add to watchlist</value>
-  </data>
-  <data name="Nothing is watched yet." xml:space="preserve">
-    <value>Nothing is watched yet.</value>
   </data>
   <data name="1 day" xml:space="preserve">
     <value>1 day</value>
@@ -1749,12 +1731,6 @@
   </data>
   <data name="30 days" xml:space="preserve">
     <value>30 days</value>
-  </data>
-  <data name="Remove" xml:space="preserve">
-    <value>Remove</value>
-  </data>
-  <data name="Changes are measured between daily closes. The price is live while the realtime feed streams the coin." xml:space="preserve">
-    <value>Changes are measured between daily closes. The price is live while the realtime feed streams the coin.</value>
   </data>
   <data name="Price alerts" xml:space="preserve">
     <value>Price alerts</value>
@@ -1953,5 +1929,11 @@
   </data>
   <data name="Select at least one currency to chart it." xml:space="preserve">
     <value>Select at least one currency to chart it.</value>
+  </data>
+  <data name="Price alerts tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
+    <value>Price alerts tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed.</value>
+  </data>
+  <data name="Loading the alerts…" xml:space="preserve">
+    <value>Loading the alerts…</value>
   </data>
 </root>

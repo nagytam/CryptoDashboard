@@ -67,8 +67,8 @@ public static class RealtimeOwners
     /// <summary>The Live prices page: the coin it shows.</summary>
     public const string LivePage = "live-page";
 
-    /// <summary>The watchlist and the price alerts, which are checked on every page.</summary>
-    public const string WatchAndAlerts = "watch-and-alerts";
+    /// <summary>The price alerts, which are checked on every page.</summary>
+    public const string Alerts = "alerts";
 
     /// <summary>The portfolio page: the coins it holds, while it values them at current prices.</summary>
     public const string Portfolio = "portfolio";

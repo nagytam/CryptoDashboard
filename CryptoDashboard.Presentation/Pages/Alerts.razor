@@ -1,4 +1,4 @@
-@page "/watchlist"
+@page "/alerts"
 @implements IAsyncDisposable
 @using System.Globalization
 @using CryptoDashboard.Application.Formatting
@@ -15,19 +15,19 @@
 @inject SettingsStore UserSettings
 @inject IJSRuntime JS
 
-<PageTitle>@T("Watchlist") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@T("Price alerts") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
     <span class="eyebrow">@T("Personal, stored in this browser")</span>
-    <h1 data-testid="@TestIds.WatchlistHeading"><Icon Name="watchlist" Class="page-icon" Size="28" />@T("Watchlist")</h1>
+    <h1 data-testid="@TestIds.AlertsHeading"><Icon Name="alert" Class="page-icon" Size="28" />@T("Price alerts")</h1>
     <p class="page-lead">
-        @T("The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed.")
+        @T("Price alerts tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed.")
     </p>
 </header>
 
 @if (!_loaded)
 {
-    <p class="text-muted">@T("Loading the watchlist…")</p>
+    <p class="text-muted">@T("Loading the alerts…")</p>
 }
 else if (_coins.Count == 0)
 {
@@ -39,81 +39,6 @@ else
     {
         <div class="alert alert-warning" role="status">@T("This browser did not keep the change. It stays until the page is reloaded.")</div>
     }
-
-    <section class="card mb-4" aria-labelledby="watch-heading">
-        <div class="card-body">
-            <h2 class="h5" id="watch-heading">@T("Watched coins")</h2>
-            <div class="row g-2 align-items-end mb-3">
-                <div class="col-sm-8 col-lg-5">
-                    <label class="form-label" for="watch-coin">@T("Coin")</label>
-                    <select id="watch-coin" class="form-select" @bind="_watchSymbol">
-                        <option value="">@T("Choose a coin")</option>
-                        @foreach (var coin in _coins.Where(coin => !Data.Watchlist.Contains(coin.Symbol)))
-                        {
-                            <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
-                        }
-                    </select>
-                </div>
-                <div class="col-sm-4 col-lg-3">
-                    <button type="button" class="btn btn-primary w-100" disabled="@(_watchSymbol.Length == 0)" @onclick="AddToWatchlistAsync">@T("Add to watchlist")</button>
-                </div>
-            </div>
-        </div>
-        @if (Data.Watchlist.Count == 0)
-        {
-            <p class="card-body pt-0 text-muted mb-0">@T("Nothing is watched yet.")</p>
-        }
-        else
-        {
-            <div class="table-responsive">
-                <table class="table table-sm align-middle mb-0" data-testid="watchlist-table">
-                    <caption class="visually-hidden">@T("Watched coins")</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col" class="ps-3">@T("Coin")</th>
-                            <th scope="col" class="text-end">@T("Price")</th>
-                            <th scope="col" class="text-end">@T("1 day")</th>
-                            <th scope="col" class="text-end">@T("7 days")</th>
-                            <th scope="col" class="text-end">@T("30 days")</th>
-                            <th scope="col" class="pe-3"><span class="visually-hidden">@T("Actions")</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var symbol in Data.Watchlist)
-                        {
-                            var coin = _coinsBySymbol.GetValueOrDefault(symbol);
-                            <tr>
-                                <th scope="row" class="ps-3">
-                                    @PersonalText.Ticker(symbol)
-                                    <div class="small text-muted">@(coin?.Name ?? "")</div>
-                                </th>
-                                <td class="text-end">
-                                    @if (LatestPrice(symbol) is { } price)
-                                    {
-                                        @PriceFormatting.Price(price.Price)
-                                        <div class="small text-muted">@(price.IsLive ? T("Live price") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))</div>
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted">@T("No price")</span>
-                                    }
-                                </td>
-                                <td class="text-end @PriceStyle.ChangeClass(coin?.ChangePercent(1))">@PriceFormatting.Percent(coin?.ChangePercent(1))</td>
-                                <td class="text-end @PriceStyle.ChangeClass(coin?.ChangePercent(7))">@PriceFormatting.Percent(coin?.ChangePercent(7))</td>
-                                <td class="text-end @PriceStyle.ChangeClass(coin?.ChangePercent(30))">@PriceFormatting.Percent(coin?.ChangePercent(30))</td>
-                                <td class="text-end pe-3">
-                                    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => RemoveFromWatchlistAsync(symbol)">
-                                        @T("Remove")<span class="visually-hidden"> @PersonalText.Ticker(symbol)</span>
-                                    </button>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-            <p class="card-body small text-muted mb-0">@T("Changes are measured between daily closes. The price is live while the realtime feed streams the coin.")</p>
-        }
-    </section>
 
     <section class="card mb-4" aria-labelledby="alerts-heading">
         <div class="card-body">
@@ -220,7 +145,6 @@ else
     private bool _dirty;
     private IReadOnlyList<CoinHistory> _coins = [];
     private Dictionary<string, CoinHistory> _coinsBySymbol = new(StringComparer.Ordinal);
-    private string _watchSymbol = "";
     private string _alertSymbol = "";
     private AlertDirection _alertDirection = AlertDirection.Above;
     private decimal? _alertLevel;
@@ -276,22 +200,6 @@ else
         return _coinsBySymbol.TryGetValue(symbol, out var coin) && coin.Latest is { } latest
             ? new HoldingPrice(latest.Close, latest.Date)
             : null;
-    }
-
-    private async Task AddToWatchlistAsync()
-    {
-        if (_watchSymbol.Length == 0 || !_coinsBySymbol.ContainsKey(_watchSymbol) || Data.Watchlist.Contains(_watchSymbol))
-        {
-            return;
-        }
-
-        _storeWarning = !await Data.SetWatchlistAsync([.. Data.Watchlist, _watchSymbol]);
-        _watchSymbol = "";
-    }
-
-    private async Task RemoveFromWatchlistAsync(string symbol)
-    {
-        _storeWarning = !await Data.SetWatchlistAsync(Data.Watchlist.Where(watched => watched != symbol).ToList());
     }
 
     private async Task AddAlertAsync()

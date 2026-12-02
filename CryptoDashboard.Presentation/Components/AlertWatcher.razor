@@ -1,5 +1,5 @@
 @* Checks the price alerts against the live prices on every page, and shows a notice when one fires.
-   It keeps the realtime streams of the watchlist and the alerts open while the site is open. *@
+   It keeps the realtime streams of the alerts open while the site is open. *@
 @implements IAsyncDisposable
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
@@ -50,12 +50,12 @@
 
     private void OnDataChanged() => _ = SubscribeAsync();
 
-    /// <summary>Keeps the streams of the watchlist and the alerts open, and nothing else.</summary>
+    /// <summary>Keeps the streams of the alerts open, and nothing else.</summary>
     private async Task SubscribeAsync()
     {
         var settings = await UserSettings.LoadAsync();
-        var symbols = Data.Watchlist.Concat(Data.Alerts.Select(alert => alert.Symbol)).Distinct(StringComparer.Ordinal);
-        Subscriptions.Set(RealtimeOwners.WatchAndAlerts, symbols, [settings.RealtimeSource]);
+        var symbols = Data.Alerts.Select(alert => alert.Symbol).Distinct(StringComparer.Ordinal);
+        Subscriptions.Set(RealtimeOwners.Alerts, symbols, [settings.RealtimeSource]);
     }
 
     /// <summary>
@@ -117,7 +117,7 @@
     {
         Data.Changed -= OnDataChanged;
         PriceFeed.Changed -= OnPriceChanged;
-        Subscriptions.Clear(RealtimeOwners.WatchAndAlerts);
+        Subscriptions.Clear(RealtimeOwners.Alerts);
         await ValueTask.CompletedTask;
     }
 }
