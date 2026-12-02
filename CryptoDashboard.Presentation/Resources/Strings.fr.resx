@@ -1963,4 +1963,67 @@
   <data name="Light background with blue accents." xml:space="preserve">
     <value>Fond clair avec accents bleus.</value>
   </data>
+  <data name="Measured as" xml:space="preserve">
+    <value>Mesure</value>
+  </data>
+  <data name="USD level" xml:space="preserve">
+    <value>Niveau en USD</value>
+  </data>
+  <data name="Percent change" xml:space="preserve">
+    <value>Variation en pourcentage</value>
+  </data>
+  <data name="The price of this coin is not known yet, so a percentage alert cannot be set." xml:space="preserve">
+    <value>Le prix de cette pièce n'est pas encore connu, une alerte en pourcentage ne peut donc pas être créée.</value>
+  </data>
+  <data name="Choose a coin and a level above zero. A percentage fall must stay below 100." xml:space="preserve">
+    <value>Choisissez une pièce et un niveau supérieur à zéro. Une baisse en pourcentage doit rester inférieure à 100.</value>
+  </data>
+  <data name="{0} {1} USD, {2}% from {3} USD" xml:space="preserve">
+    <value>{0} {1} USD, {2} % par rapport à {3} USD</value>
+  </data>
+  <data name="Portfolio value alerts" xml:space="preserve">
+    <value>Alertes sur la valeur du portefeuille</value>
+  </data>
+  <data name="Fires when the portfolio value" xml:space="preserve">
+    <value>Se déclenche quand la valeur du portefeuille</value>
+  </data>
+  <data name="A portfolio alert fires once, when the total value of your holdings first reaches the level. The value uses the live prices, as the Portfolio page does." xml:space="preserve">
+    <value>Une alerte de portefeuille se déclenche une fois, quand la valeur totale de vos avoirs atteint pour la première fois le niveau. La valeur utilise les cours en direct, comme la page Portefeuille.</value>
+  </data>
+  <data name="No portfolio alerts yet." xml:space="preserve">
+    <value>Aucune alerte de portefeuille pour le moment.</value>
+  </data>
+  <data name="Current portfolio value: {0} USD" xml:space="preserve">
+    <value>Valeur actuelle du portefeuille : {0} USD</value>
+  </data>
+  <data name="Choose a level above zero." xml:space="preserve">
+    <value>Choisissez un niveau supérieur à zéro.</value>
+  </data>
+  <data name="The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first." xml:space="preserve">
+    <value>La valeur du portefeuille n'est pas encore connue, une alerte en pourcentage ne peut donc pas être créée. Ajoutez d'abord un avoir dont le cours est connu.</value>
+  </data>
+  <data name="A percentage fall must stay below 100." xml:space="preserve">
+    <value>Une baisse en pourcentage doit rester inférieure à 100.</value>
+  </data>
+  <data name="Portfolio alert: the portfolio is worth {0} USD. Your alert: {1}." xml:space="preserve">
+    <value>Alerte de portefeuille : le portefeuille vaut {0} USD. Votre alerte : {1}.</value>
+  </data>
+  <data name="Institute (optional)" xml:space="preserve">
+    <value>Établissement (facultatif)</value>
+  </data>
+  <data name="Account (optional)" xml:space="preserve">
+    <value>Compte (facultatif)</value>
+  </data>
+  <data name="The institute can be at most {0} characters." xml:space="preserve">
+    <value>L'établissement peut comporter au plus {0} caractères.</value>
+  </data>
+  <data name="The account can be at most {0} characters." xml:space="preserve">
+    <value>Le compte peut comporter au plus {0} caractères.</value>
+  </data>
+  <data name="Holding {0}: the institute can be at most {1} characters." xml:space="preserve">
+    <value>Avoir {0} : l'établissement peut comporter au plus {1} caractères.</value>
+  </data>
+  <data name="Holding {0}: the account can be at most {1} characters." xml:space="preserve">
+    <value>Avoir {0} : le compte peut comporter au plus {1} caractères.</value>
+  </data>
 </root>

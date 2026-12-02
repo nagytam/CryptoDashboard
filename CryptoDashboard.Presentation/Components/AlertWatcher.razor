@@ -4,11 +4,13 @@
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Domain.Alerts
+@using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Services
 @inject LivePriceService PriceFeed
 @inject RealtimeSubscriptions Subscriptions
 @inject PersonalData Data
 @inject SettingsStore UserSettings
+@inject IPriceHistory PriceHistory
 
 @if (_notices.Count > 0)
 {
@@ -36,6 +38,7 @@
 
 @code {
     private readonly List<AlertNotice> _notices = [];
+    private Dictionary<string, CoinHistory> _coins = new(StringComparer.Ordinal);
 
     // The direction decides the colour of the toast: an Above alert is green, a Below alert is red.
     private sealed record AlertNotice(Guid Id, string Text, AlertDirection Direction);
@@ -43,6 +46,10 @@
     protected override async Task OnInitializedAsync()
     {
         await Data.LoadAsync();
+        var settings = await UserSettings.LoadAsync();
+        _coins = PriceHistory.CoinsFrom(settings.DailySource)
+            .Where(coin => coin.Latest is not null)
+            .ToDictionary(coin => coin.Symbol, StringComparer.Ordinal);
         Data.Changed += OnDataChanged;
         PriceFeed.Changed += OnPriceChanged;
         await SubscribeAsync();
@@ -50,58 +57,84 @@
 
     private void OnDataChanged() => _ = SubscribeAsync();
 
-    /// <summary>Keeps the streams of the alerts open, and nothing else.</summary>
+    /// <summary>Keeps the streams of the alerts open, and nothing else. A portfolio alert needs every holding's price.</summary>
     private async Task SubscribeAsync()
     {
         var settings = await UserSettings.LoadAsync();
-        var symbols = Data.Alerts.Select(alert => alert.Symbol).Distinct(StringComparer.Ordinal);
-        Subscriptions.Set(RealtimeOwners.Alerts, symbols, [settings.RealtimeSource]);
+        var symbols = Data.Alerts.Select(alert => alert.Symbol);
+        if (Data.PortfolioAlerts.Count > 0)
+        {
+            symbols = symbols.Concat(Data.Holdings.Select(holding => holding.Symbol));
+        }
+
+        Subscriptions.Set(RealtimeOwners.Alerts, symbols.Distinct(StringComparer.Ordinal), [settings.RealtimeSource]);
     }
 
     /// <summary>
-    /// Checks every armed alert against the newest tick of its symbol. The feed raises this on the tick thread,
-    /// so the work is passed on to the component's context when a notice is shown.
+    /// Checks every armed price alert against the newest tick of its symbol, and every armed portfolio alert against
+    /// the current portfolio value. The feed raises this on the tick thread, so the work is passed on to the
+    /// component's context when a notice is shown.
     /// </summary>
     private void OnPriceChanged()
     {
+        var now = DateTime.UtcNow;
         var alerts = Data.Alerts;
-        if (alerts.Count == 0 || alerts.All(alert => alert.TriggeredAtUtc is not null))
-        {
-            return;
-        }
-
         var current = alerts;
         var fired = new List<PriceAlert>();
-        foreach (var symbol in alerts.Select(alert => alert.Symbol).Distinct(StringComparer.Ordinal))
+        foreach (var symbol in alerts.Where(alert => alert.TriggeredAtUtc is null).Select(alert => alert.Symbol).Distinct(StringComparer.Ordinal))
         {
             if (!PriceFeed.Latest.TryGetValue(symbol, out var tick))
             {
                 continue;
             }
 
-            var check = PriceAlerts.Check(current, symbol, tick.Price, DateTime.UtcNow);
+            var check = PriceAlerts.Check(current, symbol, tick.Price, now);
             current = check.Alerts;
             fired.AddRange(check.Fired);
         }
 
-        if (fired.Count == 0)
+        var portfolioAlerts = Data.PortfolioAlerts;
+        var currentPortfolio = portfolioAlerts;
+        var portfolioFired = new List<PortfolioAlert>();
+        if (portfolioAlerts.Any(alert => alert.TriggeredAtUtc is null)
+            && PortfolioValue.Current(Data.Holdings, _coins, PriceFeed.Latest) is { } value)
+        {
+            var check = PortfolioAlerts.Check(currentPortfolio, value, now);
+            currentPortfolio = check.Alerts;
+            portfolioFired.AddRange(check.Fired);
+        }
+
+        if (fired.Count == 0 && portfolioFired.Count == 0)
         {
             return;
         }
 
         // The armed state is stored before the notice is shown, so a second tick cannot fire the same alert again.
-        _ = AnnounceAsync(current, fired);
+        _ = AnnounceAsync(current, fired, currentPortfolio, portfolioFired);
     }
 
-    private async Task AnnounceAsync(IReadOnlyList<PriceAlert> alerts, IReadOnlyList<PriceAlert> fired)
+    private async Task AnnounceAsync(
+        IReadOnlyList<PriceAlert> alerts,
+        IReadOnlyList<PriceAlert> fired,
+        IReadOnlyList<PortfolioAlert> portfolioAlerts,
+        IReadOnlyList<PortfolioAlert> portfolioFired)
     {
         await Data.SetAlertsAsync(alerts);
+        await Data.SetPortfolioAlertsAsync(portfolioAlerts);
         foreach (var alert in fired)
         {
             var text = F("Price alert: {0} is at {1} USD. Your alert: {2}.",
                 PersonalText.Ticker(alert.Symbol),
                 PriceFormatting.Price(alert.TriggeredPrice ?? alert.Threshold),
                 PersonalText.Condition(alert));
+            _notices.Add(new AlertNotice(Guid.NewGuid(), text, alert.Direction));
+        }
+
+        foreach (var alert in portfolioFired)
+        {
+            var text = F("Portfolio alert: the portfolio is worth {0} USD. Your alert: {1}.",
+                PriceFormatting.Price(alert.TriggeredValue ?? alert.Threshold),
+                PersonalText.PortfolioCondition(alert));
             _notices.Add(new AlertNotice(Guid.NewGuid(), text, alert.Direction));
         }
 

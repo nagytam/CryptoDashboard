@@ -119,5 +119,6 @@ public class PortfolioTests
         Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { Amount = 0.6m }));
         Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { Note = null }));
         Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { PurchasePrice = null }));
+        Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { Account = "Savings" }));
     }
 }

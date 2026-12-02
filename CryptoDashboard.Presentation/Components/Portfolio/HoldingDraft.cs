@@ -12,4 +12,6 @@ public sealed record HoldingDraft(
     decimal? Amount,
     DateOnly? PurchaseDate,
     decimal? PurchasePrice,
-    string Note);
+    string Note,
+    string Institute = "",
+    string Account = "");

@@ -1963,4 +1963,67 @@
   <data name="Light background with blue accents." xml:space="preserve">
     <value>Világos háttér kék kiemelésekkel.</value>
   </data>
+  <data name="Measured as" xml:space="preserve">
+    <value>Mérték</value>
+  </data>
+  <data name="USD level" xml:space="preserve">
+    <value>Szint USD-ben</value>
+  </data>
+  <data name="Percent change" xml:space="preserve">
+    <value>Változás százalékban</value>
+  </data>
+  <data name="The price of this coin is not known yet, so a percentage alert cannot be set." xml:space="preserve">
+    <value>Ennek a coinnak még nincs ismert ára, ezért százalékos riasztás nem állítható be.</value>
+  </data>
+  <data name="Choose a coin and a level above zero. A percentage fall must stay below 100." xml:space="preserve">
+    <value>Válasszon coint, és 0-nál nagyobb szintet. A százalékos csökkenés 100 alatt maradjon.</value>
+  </data>
+  <data name="{0} {1} USD, {2}% from {3} USD" xml:space="preserve">
+    <value>{0} {1} USD, {3} USD-hoz képest {2}%</value>
+  </data>
+  <data name="Portfolio value alerts" xml:space="preserve">
+    <value>Portfolio-értékriasztások</value>
+  </data>
+  <data name="Fires when the portfolio value" xml:space="preserve">
+    <value>Akkor aktiválódik, ha a portfólió értéke</value>
+  </data>
+  <data name="A portfolio alert fires once, when the total value of your holdings first reaches the level. The value uses the live prices, as the Portfolio page does." xml:space="preserve">
+    <value>A portfoliriasztás egyszer szólal meg, amikor a birtokai összértéke először eléri a szintet. Az értéket az élő árfolyamokkal számolja, ahogy a Portfólió oldal is.</value>
+  </data>
+  <data name="No portfolio alerts yet." xml:space="preserve">
+    <value>Még nincs portfólióriasztás.</value>
+  </data>
+  <data name="Current portfolio value: {0} USD" xml:space="preserve">
+    <value>Aktuális portfólióérték: {0} USD</value>
+  </data>
+  <data name="Choose a level above zero." xml:space="preserve">
+    <value>Adjon meg 0-nál nagyobb szintet.</value>
+  </data>
+  <data name="The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first." xml:space="preserve">
+    <value>A portfólió értéke még nem ismert, ezért százalékos riasztás nem állítható be. Előbb adjon hozzá egy birtokot ismert árral.</value>
+  </data>
+  <data name="A percentage fall must stay below 100." xml:space="preserve">
+    <value>A százalékos csökkenés 100 alatt maradjon.</value>
+  </data>
+  <data name="Portfolio alert: the portfolio is worth {0} USD. Your alert: {1}." xml:space="preserve">
+    <value>Portfólióriasztás: a portfólió értéke {0} USD. Az Ön riasztása: {1}.</value>
+  </data>
+  <data name="Institute (optional)" xml:space="preserve">
+    <value>Intézmény (opcionális)</value>
+  </data>
+  <data name="Account (optional)" xml:space="preserve">
+    <value>Számla (opcionális)</value>
+  </data>
+  <data name="The institute can be at most {0} characters." xml:space="preserve">
+    <value>Az intézmény neve legfeljebb {0} karakter lehet.</value>
+  </data>
+  <data name="The account can be at most {0} characters." xml:space="preserve">
+    <value>A számla neve legfeljebb {0} karakter lehet.</value>
+  </data>
+  <data name="Holding {0}: the institute can be at most {1} characters." xml:space="preserve">
+    <value>{0}. tétel: az intézmény neve legfeljebb {1} karakter lehet.</value>
+  </data>
+  <data name="Holding {0}: the account can be at most {1} characters." xml:space="preserve">
+    <value>{0}. tétel: a számla neve legfeljebb {1} karakter lehet.</value>
+  </data>
 </root>

@@ -64,9 +64,22 @@ else
                         <option value="@AlertDirection.Below">@T("Falls to or below")</option>
                     </select>
                 </div>
-                <div class="col-md-6 col-lg-3">
-                    <label class="form-label" for="alert-level">@T("Level in USD")</label>
-                    <input id="alert-level" type="number" min="0" step="any" class="form-control" @bind="_alertLevel" />
+                <div class="col-md-6 col-lg-2">
+                    <label class="form-label" for="alert-unit">@T("Measured as")</label>
+                    <select id="alert-unit" class="form-select" @bind="_alertUnit">
+                        <option value="@AlertUnit.Usd">@T("USD level")</option>
+                        <option value="@AlertUnit.Percent">@T("Percent change")</option>
+                    </select>
+                </div>
+                <div class="col-md-6 col-lg-2">
+                    <label class="form-label" for="alert-level">@(_alertUnit == AlertUnit.Percent ? T("Percent change") : T("Level in USD"))</label>
+                    <div class="input-group">
+                        <input id="alert-level" type="number" min="0" step="any" class="form-control" @bind="_alertLevel" />
+                        @if (_alertUnit == AlertUnit.Percent)
+                        {
+                            <span class="input-group-text">%</span>
+                        }
+                    </div>
                 </div>
                 <div class="col-md-6 col-lg-2">
                     <button type="button" class="btn btn-primary w-100" @onclick="AddAlertAsync">@T("Add alert")</button>
@@ -137,6 +150,105 @@ else
             </div>
         }
     </section>
+
+    <section class="card mb-4" aria-labelledby="portfolio-alerts-heading" data-testid="@TestIds.PortfolioAlertsSection">
+        <div class="card-body">
+            <h2 class="h5" id="portfolio-alerts-heading"><Icon Name="alert" Class="tab-icon" Size="18" />@T("Portfolio value alerts")</h2>
+            <p class="small text-muted">
+                @T("A portfolio alert fires once, when the total value of your holdings first reaches the level. The value uses the live prices, as the Portfolio page does.")
+            </p>
+            <div class="row g-2 align-items-end">
+                <div class="col-md-6 col-lg-2">
+                    <label class="form-label" for="portfolio-alert-direction">@T("Fires when the portfolio value")</label>
+                    <select id="portfolio-alert-direction" class="form-select" @bind="_portfolioDirection">
+                        <option value="@AlertDirection.Above">@T("Rises to or above")</option>
+                        <option value="@AlertDirection.Below">@T("Falls to or below")</option>
+                    </select>
+                </div>
+                <div class="col-md-6 col-lg-2">
+                    <label class="form-label" for="portfolio-alert-unit">@T("Measured as")</label>
+                    <select id="portfolio-alert-unit" class="form-select" @bind="_portfolioUnit">
+                        <option value="@AlertUnit.Usd">@T("USD level")</option>
+                        <option value="@AlertUnit.Percent">@T("Percent change")</option>
+                    </select>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <label class="form-label" for="portfolio-alert-level">@(_portfolioUnit == AlertUnit.Percent ? T("Percent change") : T("Level in USD"))</label>
+                    <div class="input-group">
+                        <input id="portfolio-alert-level" type="number" min="0" step="any" class="form-control" @bind="_portfolioLevel" />
+                        @if (_portfolioUnit == AlertUnit.Percent)
+                        {
+                            <span class="input-group-text">%</span>
+                        }
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-2">
+                    <button type="button" class="btn btn-primary w-100" @onclick="AddPortfolioAlertAsync">@T("Add alert")</button>
+                </div>
+            </div>
+            <div class="small text-muted mt-2">
+                @if (CurrentPortfolioValue() is { } now)
+                {
+                    @F("Current portfolio value: {0} USD", PriceFormatting.Price(now))
+                }
+            </div>
+            @if (_portfolioError is not null)
+            {
+                <div class="alert alert-danger mt-3 mb-0 py-2" role="alert">@_portfolioError</div>
+            }
+        </div>
+
+        @if (Data.PortfolioAlerts.Count == 0)
+        {
+            <p class="card-body pt-0 text-muted mb-0">@T("No portfolio alerts yet.")</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="portfolio-alerts-table">
+                    <caption class="visually-hidden">@T("Portfolio value alerts")</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" class="ps-3">@T("Condition")</th>
+                            <th scope="col">@T("Status")</th>
+                            <th scope="col" class="pe-3"><span class="visually-hidden">@T("Actions")</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var alert in Data.PortfolioAlerts)
+                        {
+                            <tr>
+                                <th scope="row" class="ps-3">@PersonalText.PortfolioCondition(alert)</th>
+                                <td>
+                                    @if (alert.TriggeredAtUtc is { } fired)
+                                    {
+                                        <span class="text-success fw-semibold">
+                                            @F("Fired at {0} USD on {1} UTC", PriceFormatting.Price(alert.TriggeredValue ?? 0m), fired.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture))
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">@T("Waiting for the price")</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-3 text-nowrap">
+                                    @if (alert.TriggeredAtUtc is not null)
+                                    {
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => RearmPortfolioAsync(alert.Id)">
+                                            @T("Re-arm")
+                                        </button>
+                                    }
+                                    <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => DeletePortfolioAlertAsync(alert.Id)">
+                                        @T("Delete")
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
 }
 
 @code {
@@ -147,8 +259,13 @@ else
     private Dictionary<string, CoinHistory> _coinsBySymbol = new(StringComparer.Ordinal);
     private string _alertSymbol = "";
     private AlertDirection _alertDirection = AlertDirection.Above;
+    private AlertUnit _alertUnit = AlertUnit.Usd;
     private decimal? _alertLevel;
     private string? _alertError;
+    private AlertDirection _portfolioDirection = AlertDirection.Above;
+    private AlertUnit _portfolioUnit = AlertUnit.Usd;
+    private decimal? _portfolioLevel;
+    private string? _portfolioError;
     private PeriodicTimer? _clock;
 
     protected override async Task OnInitializedAsync()
@@ -205,13 +322,32 @@ else
     private async Task AddAlertAsync()
     {
         _alertError = null;
-        if (!PriceAlerts.IsValid(_alertSymbol, _alertLevel ?? 0m) || !_coinsBySymbol.ContainsKey(_alertSymbol))
+        if (_alertLevel is not > 0 || !_coinsBySymbol.ContainsKey(_alertSymbol))
         {
             _alertError = T("Choose a coin and a level above zero.");
             return;
         }
 
-        var alert = new PriceAlert(Guid.NewGuid(), _alertSymbol, _alertDirection, _alertLevel!.Value);
+        // A percentage alert is measured from the price at the moment it is set.
+        decimal? reference = null;
+        if (_alertUnit == AlertUnit.Percent)
+        {
+            if (LatestPrice(_alertSymbol) is not { } current)
+            {
+                _alertError = T("The price of this coin is not known yet, so a percentage alert cannot be set.");
+                return;
+            }
+
+            reference = current.Price;
+        }
+
+        var alert = new PriceAlert(Guid.NewGuid(), _alertSymbol, _alertDirection, _alertLevel.Value, Unit: _alertUnit, ReferencePrice: reference);
+        if (!PriceAlerts.IsValid(alert))
+        {
+            _alertError = T("Choose a coin and a level above zero. A percentage fall must stay below 100.");
+            return;
+        }
+
         _storeWarning = !await Data.SetAlertsAsync([.. Data.Alerts, alert]);
         _alertLevel = null;
     }
@@ -225,20 +361,74 @@ else
 
     private async Task DeleteAlertAsync(Guid id)
     {
-        bool confirmed;
+        if (await ConfirmDeleteAsync())
+        {
+            _storeWarning = !await Data.SetAlertsAsync(Data.Alerts.Where(alert => alert.Id != id).ToList());
+        }
+    }
+
+    /// <summary>The value of the portfolio at the live prices, or the latest closes; null when no holding has a price.</summary>
+    private decimal? CurrentPortfolioValue() =>
+        PortfolioValue.Current(Data.Holdings, _coinsBySymbol, PriceFeed.Latest);
+
+    private async Task AddPortfolioAlertAsync()
+    {
+        _portfolioError = null;
+        if (_portfolioLevel is not > 0)
+        {
+            _portfolioError = T("Choose a level above zero.");
+            return;
+        }
+
+        // A percentage alert is measured from the portfolio value at the moment it is set.
+        decimal? reference = null;
+        if (_portfolioUnit == AlertUnit.Percent)
+        {
+            if (CurrentPortfolioValue() is not { } current)
+            {
+                _portfolioError = T("The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first.");
+                return;
+            }
+
+            reference = current;
+        }
+
+        var alert = new PortfolioAlert(Guid.NewGuid(), _portfolioDirection, _portfolioLevel.Value, _portfolioUnit, reference);
+        if (!PortfolioAlerts.IsValid(alert))
+        {
+            _portfolioError = T("A percentage fall must stay below 100.");
+            return;
+        }
+
+        _storeWarning = !await Data.SetPortfolioAlertsAsync([.. Data.PortfolioAlerts, alert]);
+        _portfolioLevel = null;
+    }
+
+    private async Task RearmPortfolioAsync(Guid id)
+    {
+        _storeWarning = !await Data.SetPortfolioAlertsAsync(Data.PortfolioAlerts
+            .Select(alert => alert.Id == id ? alert with { TriggeredAtUtc = null, TriggeredValue = null } : alert)
+            .ToList());
+    }
+
+    private async Task DeletePortfolioAlertAsync(Guid id)
+    {
+        if (await ConfirmDeleteAsync())
+        {
+            _storeWarning = !await Data.SetPortfolioAlertsAsync(Data.PortfolioAlerts.Where(alert => alert.Id != id).ToList());
+        }
+    }
+
+    private async Task<bool> ConfirmDeleteAsync()
+    {
         try
         {
-            confirmed = await JS.InvokeAsync<bool>("confirm", T("Delete this alert?"));
+            return await JS.InvokeAsync<bool>("confirm", T("Delete this alert?"));
         }
         catch (JSException)
         {
             // Without a dialog nothing is deleted.
-            return;
-        }
-
-        if (confirmed)
-        {
-            _storeWarning = !await Data.SetAlertsAsync(Data.Alerts.Where(alert => alert.Id != id).ToList());
+            return false;
         }
     }
 

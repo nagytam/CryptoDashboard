@@ -314,7 +314,9 @@ else
             draft.Amount ?? 0m,
             draft.PurchaseDate,
             draft.PurchasePrice,
-            string.IsNullOrWhiteSpace(draft.Note) ? null : draft.Note.Trim());
+            string.IsNullOrWhiteSpace(draft.Note) ? null : draft.Note.Trim(),
+            string.IsNullOrWhiteSpace(draft.Institute) ? null : draft.Institute.Trim(),
+            string.IsNullOrWhiteSpace(draft.Account) ? null : draft.Account.Trim());
         _formErrors.AddRange(HoldingRules.Check(holding).Select(PersonalText.Problem));
 
         if (_formErrors.Count > 0)

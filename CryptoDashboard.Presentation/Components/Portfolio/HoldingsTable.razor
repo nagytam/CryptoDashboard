@@ -36,6 +36,12 @@
                             <th scope="row" class="ps-3">
                                 @PersonalText.Ticker(line.Holding.Symbol)
                                 <div class="small text-muted">@NameOf(line.Holding.Symbol)</div>
+                                @if (!string.IsNullOrEmpty(line.Holding.Institute) || !string.IsNullOrEmpty(line.Holding.Account))
+                                {
+                                    <div class="small text-muted" data-testid="holding-account">
+                                        @string.Join(" · ", new[] { line.Holding.Institute, line.Holding.Account }.Where(part => !string.IsNullOrEmpty(part)))
+                                    </div>
+                                }
                                 @if (!string.IsNullOrEmpty(line.Holding.Note))
                                 {
                                     <div class="small text-muted">@line.Holding.Note</div>

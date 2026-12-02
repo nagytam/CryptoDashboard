@@ -1963,4 +1963,67 @@
   <data name="Light background with blue accents." xml:space="preserve">
     <value>Light background with blue accents.</value>
   </data>
+  <data name="Measured as" xml:space="preserve">
+    <value>Measured as</value>
+  </data>
+  <data name="USD level" xml:space="preserve">
+    <value>USD level</value>
+  </data>
+  <data name="Percent change" xml:space="preserve">
+    <value>Percent change</value>
+  </data>
+  <data name="The price of this coin is not known yet, so a percentage alert cannot be set." xml:space="preserve">
+    <value>The price of this coin is not known yet, so a percentage alert cannot be set.</value>
+  </data>
+  <data name="Choose a coin and a level above zero. A percentage fall must stay below 100." xml:space="preserve">
+    <value>Choose a coin and a level above zero. A percentage fall must stay below 100.</value>
+  </data>
+  <data name="{0} {1} USD, {2}% from {3} USD" xml:space="preserve">
+    <value>{0} {1} USD, {2}% from {3} USD</value>
+  </data>
+  <data name="Portfolio value alerts" xml:space="preserve">
+    <value>Portfolio value alerts</value>
+  </data>
+  <data name="Fires when the portfolio value" xml:space="preserve">
+    <value>Fires when the portfolio value</value>
+  </data>
+  <data name="A portfolio alert fires once, when the total value of your holdings first reaches the level. The value uses the live prices, as the Portfolio page does." xml:space="preserve">
+    <value>A portfolio alert fires once, when the total value of your holdings first reaches the level. The value uses the live prices, as the Portfolio page does.</value>
+  </data>
+  <data name="No portfolio alerts yet." xml:space="preserve">
+    <value>No portfolio alerts yet.</value>
+  </data>
+  <data name="Current portfolio value: {0} USD" xml:space="preserve">
+    <value>Current portfolio value: {0} USD</value>
+  </data>
+  <data name="Choose a level above zero." xml:space="preserve">
+    <value>Choose a level above zero.</value>
+  </data>
+  <data name="The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first." xml:space="preserve">
+    <value>The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first.</value>
+  </data>
+  <data name="A percentage fall must stay below 100." xml:space="preserve">
+    <value>A percentage fall must stay below 100.</value>
+  </data>
+  <data name="Portfolio alert: the portfolio is worth {0} USD. Your alert: {1}." xml:space="preserve">
+    <value>Portfolio alert: the portfolio is worth {0} USD. Your alert: {1}.</value>
+  </data>
+  <data name="Institute (optional)" xml:space="preserve">
+    <value>Institute (optional)</value>
+  </data>
+  <data name="Account (optional)" xml:space="preserve">
+    <value>Account (optional)</value>
+  </data>
+  <data name="The institute can be at most {0} characters." xml:space="preserve">
+    <value>The institute can be at most {0} characters.</value>
+  </data>
+  <data name="The account can be at most {0} characters." xml:space="preserve">
+    <value>The account can be at most {0} characters.</value>
+  </data>
+  <data name="Holding {0}: the institute can be at most {1} characters." xml:space="preserve">
+    <value>Holding {0}: the institute can be at most {1} characters.</value>
+  </data>
+  <data name="Holding {0}: the account can be at most {1} characters." xml:space="preserve">
+    <value>Holding {0}: the account can be at most {1} characters.</value>
+  </data>
 </root>

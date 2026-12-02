@@ -35,6 +35,36 @@ public class HoldingsXmlTests
     }
 
     [TestMethod]
+    public void ExportThenImport_KeepsTheInstituteAndAccount()
+    {
+        var holdings = new[]
+        {
+            new Holding(Guid.NewGuid(), "BTCUSDT", 1m, null, null, null, "Example Bank", "Savings & \"ISA\""),
+            new Holding(Guid.NewGuid(), "ETHUSDT", 2m, null, null, null),
+        };
+
+        var result = HoldingsXml.Import(HoldingsXml.Export(holdings), Known);
+
+        Assert.AreEqual(0, result.Issues.Count);
+        Assert.AreEqual("Example Bank", result.Holdings[0].Institute);
+        Assert.AreEqual("Savings & \"ISA\"", result.Holdings[0].Account);
+        Assert.IsNull(result.Holdings[1].Institute);
+        Assert.IsNull(result.Holdings[1].Account);
+    }
+
+    [TestMethod]
+    public void Import_RejectsAnInstituteThatIsTooLong()
+    {
+        var xml = "<holdings version=\"1\"><holding symbol=\"BTCUSDT\" amount=\"1\" institute=\""
+            + new string('x', HoldingRules.MaxLabelLength + 1) + "\"/></holdings>";
+
+        var result = HoldingsXml.Import(xml, Known);
+
+        Assert.AreEqual(0, result.Holdings.Count);
+        Assert.AreEqual(ImportProblem.InstituteTooLong, result.Issues[0].Problem);
+    }
+
+    [TestMethod]
     public void Export_WritesAnXmlDeclarationAndTheInvariantDecimalPoint()
     {
         var xml = HoldingsXml.Export([new Holding(Guid.NewGuid(), "BTCUSDT", 1.5m, null, 1234.5m, null)]);

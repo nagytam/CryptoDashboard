@@ -55,8 +55,37 @@ public class PriceAlertTests
     [TestMethod]
     public void IsValid_NeedsASymbolAndAPositiveLevel()
     {
-        Assert.IsTrue(PriceAlerts.IsValid("BTCUSDT", 0.01m));
-        Assert.IsFalse(PriceAlerts.IsValid("", 1m));
-        Assert.IsFalse(PriceAlerts.IsValid("BTCUSDT", 0m));
+        Assert.IsTrue(PriceAlerts.IsValid(new PriceAlert(Guid.NewGuid(), "BTCUSDT", AlertDirection.Above, 0.01m)));
+        Assert.IsFalse(PriceAlerts.IsValid(new PriceAlert(Guid.NewGuid(), "", AlertDirection.Above, 1m)));
+        Assert.IsFalse(PriceAlerts.IsValid(new PriceAlert(Guid.NewGuid(), "BTCUSDT", AlertDirection.Above, 0m)));
+    }
+
+    [TestMethod]
+    public void Percent_AboveFiresAtTheReferenceRaisedByThePercentage()
+    {
+        var alert = new PriceAlert(Guid.NewGuid(), "BTCUSDT", AlertDirection.Above, 5m, Unit: AlertUnit.Percent, ReferencePrice: 200m);
+
+        Assert.AreEqual(210m, PriceAlerts.Level(alert));
+        Assert.IsFalse(PriceAlerts.IsMet(alert, 209.99m));
+        Assert.IsTrue(PriceAlerts.IsMet(alert, 210m));
+    }
+
+    [TestMethod]
+    public void Percent_BelowFiresAtTheReferenceLoweredByThePercentage()
+    {
+        var alert = new PriceAlert(Guid.NewGuid(), "BTCUSDT", AlertDirection.Below, 10m, Unit: AlertUnit.Percent, ReferencePrice: 200m);
+
+        Assert.AreEqual(180m, PriceAlerts.Level(alert));
+        Assert.IsFalse(PriceAlerts.IsMet(alert, 180.01m));
+        Assert.IsTrue(PriceAlerts.IsMet(alert, 180m));
+    }
+
+    [TestMethod]
+    public void Percent_NeedsAReferencePriceAndAFallOfLessThan100()
+    {
+        Assert.IsFalse(PriceAlerts.IsValid(new PriceAlert(Guid.NewGuid(), "BTCUSDT", AlertDirection.Above, 5m, Unit: AlertUnit.Percent)));
+        Assert.IsFalse(PriceAlerts.IsValid(new PriceAlert(Guid.NewGuid(), "BTCUSDT", AlertDirection.Below, 100m, Unit: AlertUnit.Percent, ReferencePrice: 200m)));
+        Assert.IsTrue(PriceAlerts.IsValid(new PriceAlert(Guid.NewGuid(), "BTCUSDT", AlertDirection.Above, 250m, Unit: AlertUnit.Percent, ReferencePrice: 200m)));
+        Assert.IsNull(PriceAlerts.Level(new PriceAlert(Guid.NewGuid(), "BTCUSDT", AlertDirection.Above, 5m, Unit: AlertUnit.Percent)));
     }
 }

@@ -21,6 +21,7 @@ public static class TestIds
     public const string AlertsHeading = "alerts-heading";
     public const string AlertNotices = "alert-notices";
     public const string AlertToasts = "alert-toasts";
+    public const string PortfolioAlertsSection = "portfolio-alerts-section";
 
     // AI model page
     public const string AiModelChecklistProgress = "ai-model-checklist-progress";
