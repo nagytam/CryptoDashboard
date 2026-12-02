@@ -183,4 +183,27 @@ public class AppSettingsTests
 
         CollectionAssert.AreEqual(new[] { "XRPUSDT", "DOGEUSDT" }, shown);
     }
+
+    [TestMethod]
+    public void DataSources_ListTheRiskFreeRateSourceAsItsOwnKind()
+    {
+        CollectionAssert.AreEqual(new[] { "US Treasury" }, DataSources.Of(DataSourceKind.RiskFreeRate).Select(s => s.Name).ToArray());
+    }
+
+    [TestMethod]
+    public void Defaults_UseTheUsTreasuryForTheRiskFreeRate()
+    {
+        Assert.AreEqual("US Treasury", AppSettings.Defaults.RiskFreeRateSource);
+    }
+
+    [TestMethod]
+    public void Normalize_KeepsTheKnownRiskFreeRateSourceAndFallsBackForAnyOtherKind()
+    {
+        Assert.AreEqual("US Treasury", AppSettings.Normalize(null, null, null, null, null, null, null, "US Treasury").RiskFreeRateSource);
+
+        // A money supply source in the risk-free slot, or an unknown name, is not a valid risk-free rate source.
+        Assert.AreEqual(AppSettings.Defaults.RiskFreeRateSource, AppSettings.Normalize(null, null, null, null, null, null, null, "FRED").RiskFreeRateSource);
+        Assert.AreEqual(AppSettings.Defaults.RiskFreeRateSource, AppSettings.Normalize(null, null, null, null, null, null, null, "Nope").RiskFreeRateSource);
+        Assert.AreEqual(AppSettings.Defaults.RiskFreeRateSource, AppSettings.Normalize(null, null, null, null, null, null).RiskFreeRateSource);
+    }
 }

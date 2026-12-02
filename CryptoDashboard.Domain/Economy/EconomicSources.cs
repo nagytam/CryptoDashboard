@@ -47,3 +47,15 @@ public static class InflationSources
 
     public static readonly IReadOnlyList<EconomicSource> All = [Fred];
 }
+
+/// <summary>The risk-free rate sources the application knows about.</summary>
+public static class RiskFreeRateSources
+{
+    /// <summary>
+    /// The US Treasury publishes the daily par yields of its securities. CryptoUpdater downloads the constant maturity
+    /// series DGS1, DGS5, DGS10 and DGS20 from FRED, which takes them from the Treasury, and they are embedded in the app.
+    /// </summary>
+    public static readonly EconomicSource UsTreasury = new("US Treasury", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates");
+
+    public static readonly IReadOnlyList<EconomicSource> All = [UsTreasury];
+}

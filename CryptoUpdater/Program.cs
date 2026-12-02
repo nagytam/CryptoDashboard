@@ -30,6 +30,14 @@ using CryptoUpdater;
 //   Date;Value
 //   2026-10-01;337.476
 //
+// The US Treasury's daily par yields at constant maturities of 1, 5, 10 and 20 years (FRED series DGS1, DGS5, DGS10 and
+// DGS20, percent per year, published by the US Treasury) are written the same way to USDYield1Y.txt.gz, USDYield5Y.txt.gz,
+// USDYield10Y.txt.gz and USDYield20Y.txt.gz. They are the risk-free benchmarks. Days without a yield (weekends and
+// holidays) are not stored:
+//
+//   Date;Value
+//   2026-11-30;4.93
+//
 // The daily US dollar exchange rates of the Federal Reserve's H.10 release (FRED series DEXUSEU, DEXJPUS, ...) are
 // written the same way to the "fx" subdirectory, one file per series, e.g. fx/DEXUSEU.txt.gz. Each series is listed in
 // exchangeRateSeries below. The value is as FRED publishes it, and the direction differs by series: DEXUSEU is US dollars
@@ -87,6 +95,12 @@ List<FredTarget> fredTargets =
     new("GFDEBTN", "USDDebt.txt.gz"),
     new("CPIAUCSL", "USDCPI.txt.gz"),
 ];
+
+// The US Treasury constant maturity yields, the risk-free benchmarks, by maturity in years.
+foreach (var years in new[] { 1, 5, 10, 20 })
+{
+    fredTargets.Add(new FredTarget($"DGS{years}", $"USDYield{years}Y.txt.gz"));
+}
 
 // FRED's daily exchange rate series (H.10). Each is stored in the "fx" subdirectory under the series id.
 string[] exchangeRateSeries = ["DEXUSEU", "DEXUSUK", "DEXUSAL", "DEXJPUS", "DEXCAUS", "DEXSZUS", "DEXCHUS", "DEXINUS", "DEXKOUS", "DEXMXUS"];

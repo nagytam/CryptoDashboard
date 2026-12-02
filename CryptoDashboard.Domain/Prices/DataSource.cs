@@ -21,6 +21,9 @@ public enum DataSourceKind
     /// <summary>The consumer price index series. CryptoUpdater retrieves it and it is embedded in the web app.</summary>
     Inflation,
 
+    /// <summary>The US Treasury yields of the risk-free benchmark. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
+    RiskFreeRate,
+
     /// <summary>The crypto regulation survey of each country. It is compiled ahead of time and embedded in the web app.</summary>
     Regulation,
 }
@@ -40,6 +43,7 @@ public static class DataSources
         .. MoneySupplySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.MoneySupply)),
         .. NationalDebtSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.NationalDebt)),
         .. InflationSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Inflation)),
+        .. RiskFreeRateSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.RiskFreeRate)),
         .. RegulationSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Regulation)),
     ];
 

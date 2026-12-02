@@ -2023,6 +2023,42 @@
   <data name="Holding {0}: the account can be at most {1} characters." xml:space="preserve">
     <value>{0}. tétel: a számla neve legfeljebb {1} karakter lehet.</value>
   </data>
+  <data name="The US Treasury yields are the constant maturity yields of 1, 5, 10 and 20 years, taken from the US Treasury through FRED. They are the risk-free benchmark: the yield an investor gets from a US government security with no credit risk. They are not a forecast." xml:space="preserve">
+    <value>Az amerikai állampapírhozamok 1, 5, 10 és 20 éves állandó lejáratú hozamok, az amerikai Pénzügyminisztériumtól, a FRED-en keresztül. Ők a kockázatmentes referenciaérték: az a hozam, amelyet egy hitelkockázat nélküli amerikai állampapír ad a befektetőnek. Nem előrejelzések.</value>
+  </data>
+  <data name="US Treasury yields (risk-free rates)" xml:space="preserve">
+    <value>Amerikai állampapírhozamok (kockázatmentes kamatok)</value>
+  </data>
+  <data name="The US Treasury yields are in percent per year and share the right-hand axis with inflation." xml:space="preserve">
+    <value>Az amerikai állampapírhozamok évi százalékban értendők, és a jobb oldali tengelyt osztják az inflációval.</value>
+  </data>
+  <data name="Inflation and yields (%)" xml:space="preserve">
+    <value>Infláció és hozamok (%)</value>
+  </data>
+  <data name="Yield (%)" xml:space="preserve">
+    <value>Hozam (%)</value>
+  </data>
+  <data name="{0}-year Treasury yield" xml:space="preserve">
+    <value>{0} éves amerikai állampapírhozam</value>
+  </data>
+  <data name="Central bank rate decisions" xml:space="preserve">
+    <value>Központi bankok kamatdöntési napjai</value>
+  </data>
+  <data name="The days on which the US Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank announce their policy rate decisions. Each bank sets its dates and can change them, so check the bank's own page. The first decision of each bank is marked Next. The Federal Reserve's October 2027 meeting is a strategy meeting without a decision and is not listed." xml:space="preserve">
+    <value>Azok a napok, amikor az amerikai Federal Reserve, a Bank of England, a Svájci Nemzeti Bank és az Európai Központi Bank közzéteszi alapkamat-döntéseit. Minden bank maga állapítja meg a napjait, és változtathatja őket, ezért nézze meg a bank oldalát. Minden bank első döntése a Következő jelölést kapja. A Federal Reserve 2027. októberi ülése stratégiai ülés döntés nélkül, ezért nem szerepel a listában.</value>
+  </data>
+  <data name="No upcoming rate decisions are listed in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincs közelgő kamatdöntés.</value>
+  </data>
+  <data name="Central bank" xml:space="preserve">
+    <value>Központi bank</value>
+  </data>
+  <data name="US Treasury yield data source" xml:space="preserve">
+    <value>Az amerikai állampapírhozamok adatforrása</value>
+  </data>
+  <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Gazdaság oldal a kockázatmentes referenciaérték amerikai állampapírhozamait mutatja a itt kiválasztott forrásból. Adatai előre le vannak töltve, és be vannak ágyazva az alkalmazásba.</value>
+  </data>
   <data name="The live price of this coin has not arrived yet, so a percentage alert cannot be set. It is measured from a live price, which the realtime feed must stream." xml:space="preserve">
     <value>Ennek a pénznemnek az élő árfolyama még nem érkezett meg, ezért százalékos riasztás nem állítható be. Élő árfolyamból mérjük, amelyet a valós idejű adatfolyamnak kell szolgáltatnia.</value>
   </data>

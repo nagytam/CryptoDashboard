@@ -1,3 +1,5 @@
+using CryptoDashboard.Charts;
+
 namespace CryptoDashboard.Components;
 
 /// <summary>A chart range: the years counted back from the latest date, or null for all the history.</summary>
@@ -15,8 +17,11 @@ public static class EconomyRanges
     ];
 }
 
-/// <summary>Which lines the economy chart shows. Each flag is set by its checkbox.</summary>
-public sealed record EconomySeriesSelection(bool Money, bool Debt, bool Inflation, bool Price);
+/// <summary>Which lines the economy chart shows. Each flag is set by its checkbox. The yields are off until they are chosen.</summary>
+public sealed record EconomySeriesSelection(bool Money, bool Debt, bool Inflation, bool Price, bool RiskFree = false);
+
+/// <summary>One US Treasury yield line of the economy chart: its maturity in years and its points in the chart's window.</summary>
+public sealed record YieldLine(int Years, List<ChartPoint> Points);
 
 /// <summary>One cell of the correlation matrix: the text shown and the inline style that tints it.</summary>
 public sealed record CorrelationCellView(string Text, string Style);

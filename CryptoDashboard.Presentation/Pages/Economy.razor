@@ -11,6 +11,8 @@
 @inject IMoneySupplyHistory MoneySupplyData
 @inject INationalDebtHistory DebtHistory
 @inject IConsumerPriceHistory ConsumerPrices
+@inject IRiskFreeRateHistory RiskFreeData
+@inject IRateDecisionCalendar RateCalendar
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
 
@@ -33,11 +35,14 @@ else
     <EconomyLatestCards MoneyLatest="@_moneyLatest"
                         DebtLatest="@_debtLatest"
                         InflationLatest="@_inflationLatest"
+                        YieldLatest="@_yieldLatest"
                         MoneyUnit="@_moneyUnit" />
 
     <EconomyChartCard HasMoney="@(_allMoney.Count > 0)"
                       HasDebt="@(_allDebt.Count > 0)"
                       HasInflation="@(_allInflation.Count > 0)"
+                      HasYields="@(_allYields.Count > 0)"
+                      Yields="@_yields"
                       HasCoins="@(_coins.Count > 0)"
                       Coins="@_coins"
                       @bind-Symbol="_symbol"
@@ -60,12 +65,15 @@ else
     }
 
     <p class="chart-hint mt-2 mb-0">
+        @T("The US Treasury yields are the constant maturity yields of 1, 5, 10 and 20 years, taken from the US Treasury through FRED. They are the risk-free benchmark: the yield an investor gets from a US government security with no credit risk. They are not a forecast.")
         @T("Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data.")
         @T("Total public debt is the debt held by the public plus the government's own intragovernmental holdings. The figures are the quarterly series GFDEBTN of the Federal Reserve Bank of St. Louis (FRED), which takes them from the US Treasury. They are a size measure only, not a forecast or a recommendation.")
         @T("Inflation is the year-over-year change of the consumer price index CPIAUCSL, published by the Bureau of Labor Statistics and taken from FRED.")
         @T("A rising money stock or inflation does not by itself predict crypto prices, and this page is not a recommendation.")
     </p>
 }
+
+<EconomyRateCalendarCard Decisions="@_upcomingDecisions" />
 
 @code {
     private MoneySupplyHistory? _moneySeries;
@@ -83,6 +91,10 @@ else
     private List<ChartPoint> _allDebt = [];
     private List<ChartPoint> _allInflation = [];
     private List<ChartPoint> _allPrice = [];
+    private List<YieldLine> _allYields = [];
+    private List<YieldLine> _yields = [];
+    private IReadOnlyList<(int Years, RiskFreeRatePoint Point)> _yieldLatest = [];
+    private IReadOnlyList<RateDecision> _upcomingDecisions = [];
     private List<ChartPoint> _money = [];
     private List<ChartPoint> _debt = [];
     private List<ChartPoint> _inflation = [];
@@ -105,7 +117,7 @@ else
 
     /// <summary>A new chart is created whenever the range or the lines shown change, so the zoom starts again.</summary>
     private string ChartKey =>
-        $"{_selectedRange.Label}-{_selection.Money}-{_selection.Debt}-{_selection.Inflation}-{_selection.Price}-{_symbol}";
+        $"{_selectedRange.Label}-{_selection.Money}-{_selection.Debt}-{_selection.Inflation}-{_selection.Price}-{_selection.RiskFree}-{_symbol}";
 
     protected override async Task OnInitializedAsync()
     {
@@ -130,11 +142,28 @@ else
         _moneyUnit = _moneySeries?.Unit ?? "";
         _debtLatest = _debtSeries?.Latest;
         _inflationLatest = inflation.Count > 0 ? inflation[^1] : null;
-        _hasData = _allMoney.Count > 0 || _allDebt.Count > 0 || _allInflation.Count > 0;
+        _hasData = _allMoney.Count > 0 || _allDebt.Count > 0 || _allInflation.Count > 0 || _allYields.Count > 0;
 
         _moneyGrowth = GrowthStatistics.YearOverYearPercent((_moneySeries?.Points ?? []).Select(point => (point.Date, point.Value)).ToList());
         _debtGrowth = GrowthStatistics.YearOverYearPercent((_debtSeries?.Points ?? []).Select(point => (point.Date, point.Value)).ToList());
         _inflationGrowth = inflation.Select(point => (point.Date, point.Value)).ToList();
+
+        // The risk-free benchmark: one yield line per maturity, and the latest yield of each for the cards.
+        var benchmarks = RiskFreeData.Benchmarks;
+        _allYields = benchmarks
+            .Where(benchmark => benchmark.Points.Count > 0)
+            .Select(benchmark => new YieldLine(
+                benchmark.Years,
+                benchmark.Points.Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Yield)).ToList()))
+            .ToList();
+        _yieldLatest = benchmarks
+            .Where(benchmark => benchmark.Latest is not null)
+            .Select(benchmark => (Years: benchmark.Years, Point: benchmark.Latest!))
+            .ToList();
+
+        // The calendar lists the decisions from today on, in date order.
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        _upcomingDecisions = RateCalendar.Decisions.Where(decision => decision.Date >= today).ToList();
 
         // Only the coins selected in Settings, as on the other pages that list coins.
         var settings = await UserSettings.LoadAsync();
@@ -181,11 +210,13 @@ else
         if (_selection.Debt) shown.Add(_allDebt);
         if (_selection.Inflation) shown.Add(_allInflation);
         if (_selection.Price) shown.Add(_allPrice);
+        if (_selection.RiskFree) shown.AddRange(_allYields.Select(line => line.Points));
 
         var nonEmpty = shown.Where(series => series.Count > 0).ToList();
         if (nonEmpty.Count == 0)
         {
             _money = _debt = _inflation = _price = [];
+            _yields = [];
             _chartSummary = "";
             return;
         }
@@ -196,6 +227,9 @@ else
         _debt = Window(_allDebt, start);
         _inflation = Window(_allInflation, start);
         _price = Window(_allPrice, start);
+        _yields = _selection.RiskFree
+            ? _allYields.Select(line => new YieldLine(line.Years, Window(line.Points, start))).ToList()
+            : [];
         _chartSummary = ChartSummary();
     }
 
@@ -217,6 +251,10 @@ else
         Add(T("US money supply"), _money, value => F("{0} trillion USD", DisplayFormat.Fixed((decimal)value)));
         Add(T("US national debt"), _debt, value => F("{0} trillion USD", DisplayFormat.Fixed((decimal)value)));
         Add(T("US inflation"), _inflation, value => F("{0}%", DisplayFormat.Fixed((decimal)value, 1)));
+        foreach (var line in _yields)
+        {
+            Add(F("{0}-year Treasury yield", line.Years), line.Points, value => F("{0}%", DisplayFormat.Fixed((decimal)value, 2)));
+        }
         if (_coin is not null)
         {
             Add(_coin.Name, _price, value => "$" + DisplayFormat.Price((decimal)value));
