@@ -18,7 +18,7 @@ public static class TestIds
     public const string SettingsHeading = "settings-heading";
     public const string PortfolioHeading = "portfolio-heading";
     public const string PortfolioCurrency = "portfolio-currency";
-    public const string WatchlistHeading = "watchlist-heading";
+    public const string AlertsHeading = "alerts-heading";
     public const string AlertNotices = "alert-notices";
     public const string AlertToasts = "alert-toasts";
 

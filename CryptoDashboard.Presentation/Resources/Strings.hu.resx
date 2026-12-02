@@ -1720,26 +1720,8 @@
   <data name="Current prices, live where streamed" xml:space="preserve">
     <value>Aktuális árfolyamok, élőben ahol érhető el</value>
   </data>
-  <data name="Watchlist" xml:space="preserve">
-    <value>Figyelőlista</value>
-  </data>
-  <data name="The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
-    <value>Az Ön által követett kriptovaluták, valamint árriasztások, amelyek jeleznek, ha egy kriptovaluta elér egy megadott szintet. A riasztások az élő árfolyamokat használják, ezért akkor is működnek, ha az oldal nyitva van egy böngészőlapon, bármely oldalon. Ha az oldal zárva van, nem futnak.</value>
-  </data>
-  <data name="Loading the watchlist…" xml:space="preserve">
-    <value>Figyelőlista betöltése…</value>
-  </data>
   <data name="No price history has been embedded in this build, so there are no coins to follow." xml:space="preserve">
     <value>Ebben a verzióban nincs beágyazott árfolyamelőzmény, ezért nincs követhető kriptovaluta.</value>
-  </data>
-  <data name="Watched coins" xml:space="preserve">
-    <value>Követett kriptovaluták</value>
-  </data>
-  <data name="Add to watchlist" xml:space="preserve">
-    <value>Hozzáadás a figyelőlistához</value>
-  </data>
-  <data name="Nothing is watched yet." xml:space="preserve">
-    <value>Még nincs követett kriptovaluta.</value>
   </data>
   <data name="1 day" xml:space="preserve">
     <value>1 nap</value>
@@ -1749,12 +1731,6 @@
   </data>
   <data name="30 days" xml:space="preserve">
     <value>30 nap</value>
-  </data>
-  <data name="Remove" xml:space="preserve">
-    <value>Eltávolítás</value>
-  </data>
-  <data name="Changes are measured between daily closes. The price is live while the realtime feed streams the coin." xml:space="preserve">
-    <value>A változások napi záróárfolyamok között számítódnak. Az ár élő, amíg a valós idejű adatfolyam közvetíti a kriptovalutát.</value>
   </data>
   <data name="Price alerts" xml:space="preserve">
     <value>Árriasztások</value>
@@ -1953,5 +1929,11 @@
   </data>
   <data name="Select at least one currency to chart it." xml:space="preserve">
     <value>Válasszon legalább egy devizát a megjelenítéshez.</value>
+  </data>
+  <data name="Price alerts tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
+    <value>Az árriasztások értesítenek, ha egy kriptovaluta eléri az Ön által megadott szintet. A riasztások az élő árakat használják, ezért akkor is működnek, ha ez az oldal nyitva van egy böngészőfülön, bármelyik oldalon. Ha az oldal zárva van, nem futnak.</value>
+  </data>
+  <data name="Loading the alerts…" xml:space="preserve">
+    <value>Riasztások betöltése…</value>
   </data>
 </root>

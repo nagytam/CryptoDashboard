@@ -1720,26 +1720,8 @@
   <data name="Current prices, live where streamed" xml:space="preserve">
     <value>Aktuelle Kurse, live wo übertragen</value>
   </data>
-  <data name="Watchlist" xml:space="preserve">
-    <value>Watchlist</value>
-  </data>
-  <data name="The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
-    <value>Die Münzen, denen Sie folgen, und Kursalarme, die Sie informieren, wenn eine Münze ein gewähltes Niveau erreicht. Die Alarme nutzen die Live-Kurse, daher melden sie sich, solange diese Seite in einem Browser-Tab geöffnet ist, auf jeder Unterseite. Ist die Seite geschlossen, laufen sie nicht.</value>
-  </data>
-  <data name="Loading the watchlist…" xml:space="preserve">
-    <value>Watchlist wird geladen…</value>
-  </data>
   <data name="No price history has been embedded in this build, so there are no coins to follow." xml:space="preserve">
     <value>In diesem Build ist keine Kursgeschichte eingebettet, daher gibt es keine Münzen zum Verfolgen.</value>
-  </data>
-  <data name="Watched coins" xml:space="preserve">
-    <value>Beobachtete Münzen</value>
-  </data>
-  <data name="Add to watchlist" xml:space="preserve">
-    <value>Zur Watchlist hinzufügen</value>
-  </data>
-  <data name="Nothing is watched yet." xml:space="preserve">
-    <value>Noch nichts auf der Watchlist.</value>
   </data>
   <data name="1 day" xml:space="preserve">
     <value>1 Tag</value>
@@ -1749,12 +1731,6 @@
   </data>
   <data name="30 days" xml:space="preserve">
     <value>30 Tage</value>
-  </data>
-  <data name="Remove" xml:space="preserve">
-    <value>Entfernen</value>
-  </data>
-  <data name="Changes are measured between daily closes. The price is live while the realtime feed streams the coin." xml:space="preserve">
-    <value>Veränderungen werden zwischen Tagesschlusskursen gemessen. Der Kurs ist live, solange der Echtzeit-Feed die Münze überträgt.</value>
   </data>
   <data name="Price alerts" xml:space="preserve">
     <value>Kursalarme</value>
@@ -1953,5 +1929,11 @@
   </data>
   <data name="Select at least one currency to chart it." xml:space="preserve">
     <value>Wählen Sie mindestens eine Währung aus, um sie darzustellen.</value>
+  </data>
+  <data name="Price alerts tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
+    <value>Kursalarme informieren Sie, wenn eine Kryptowährung ein von Ihnen gewähltes Niveau erreicht. Die Alarme nutzen die Live-Kurse, sie lösen also aus, solange diese Seite in einem Browser-Tab geöffnet ist, auf jeder Seite. Bei geschlossener Seite laufen sie nicht.</value>
+  </data>
+  <data name="Loading the alerts…" xml:space="preserve">
+    <value>Kursalarme werden geladen…</value>
   </data>
 </root>

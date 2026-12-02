@@ -4,7 +4,7 @@ using Reqnroll;
 
 namespace CryptoDashboard.Scenarios.Tests.Steps;
 
-// Steps for the holdings, watchlist and alerts: typing into fields, choosing options, uploading a file.
+// Steps for the holdings and alerts: typing into fields, choosing options, uploading a file.
 [Binding]
 public sealed class PersonalSteps(ScenarioContext scenario)
 {
