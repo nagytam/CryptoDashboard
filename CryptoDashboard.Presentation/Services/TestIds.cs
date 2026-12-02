@@ -30,6 +30,8 @@ public static class TestIds
     // Settings page
     public const string SettingsCoinsTab = "settings-coins-tab";
     public const string SettingsDataSourcesTab = "settings-data-sources-tab";
+    public const string SettingsAppearanceTab = "settings-appearance-tab";
+    public const string SettingsThemeList = "settings-theme-list";
     public const string SettingsDailySourceList = "settings-daily-source-list";
     public const string SettingsRealtimeSourceList = "settings-realtime-source-list";
     public const string SettingsMoneySupplySourceList = "settings-money-supply-source-list";
@@ -39,6 +41,7 @@ public static class TestIds
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
     public const string SettingsResetSources = "settings-reset-sources";
+    public const string SettingsResetTheme = "settings-reset-theme";
     public const string SettingsStatus = "settings-status";
 
     // Live prices page

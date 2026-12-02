@@ -6,6 +6,7 @@
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
 @inject SettingsStore UserSettings
+@inject ThemeStore ThemeStore
 
 <PageTitle>@T("Settings") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -32,6 +33,14 @@
                 aria-selected="@(_tab == SettingsTab.DataSources ? "true" : "false")"
                 data-testid="@TestIds.SettingsDataSourcesTab"
                 @onclick="() => _tab = SettingsTab.DataSources"><Icon Name="sources" Class="tab-icon" Size="16" />@T("Data sources")</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button type="button" role="tab" id="tab-appearance" aria-controls="panel-appearance" @ref="_appearanceTab"
+                tabindex="@(_tab == SettingsTab.Appearance ? "0" : "-1")"
+                class="nav-link @(_tab == SettingsTab.Appearance ? "active" : "")"
+                aria-selected="@(_tab == SettingsTab.Appearance ? "true" : "false")"
+                data-testid="@TestIds.SettingsAppearanceTab"
+                @onclick="() => _tab = SettingsTab.Appearance"><Icon Name="appearance" Class="tab-icon" Size="16" />@T("Appearance")</button>
     </li>
 </ul>
 
@@ -220,15 +229,59 @@ else if (_tab == SettingsTab.DataSources)
         </div>
     </section>
 }
+else if (_tab == SettingsTab.Appearance)
+{
+    <section id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" class="card">
+        <div class="card-body">
+            <h2 class="h5">@T("Theme")</h2>
+            <p class="text-muted">
+                @T("The colours of the whole app. The theme applies to every page at once and is kept in this browser. The default is the light look the app has always had.")
+            </p>
+
+            <fieldset>
+                <legend class="visually-hidden">@T("Theme")</legend>
+                <div class="row" data-testid="@TestIds.SettingsThemeList">
+                    @foreach (var option in ThemeOptions)
+                    {
+                        var inputId = "theme-" + Themes.CodeOf(option);
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="theme" id="@inputId"
+                                       checked="@(_theme == option)"
+                                       @onchange="() => SelectThemeAsync(option)" />
+                                <label class="form-check-label" for="@inputId">
+                                    @ThemeName(option)
+                                    <span class="d-block small text-muted">@ThemeDescription(option)</span>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+                <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetTheme"
+                        disabled="@(_theme == AppTheme.Default)" @onclick="() => SelectThemeAsync(AppTheme.Default)">@T("Reset to defaults")</button>
+                <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
+            </div>
+
+            @if (_error is not null)
+            {
+                <div class="alert alert-danger mt-3" role="alert">@_error</div>
+            }
+        </div>
+    </section>
+}
 
 @code {
     private ElementReference _coinsTab;
     private ElementReference _dataSourcesTab;
+    private ElementReference _appearanceTab;
 
     /// <summary>The arrow keys, Home and End move between the tabs, as the ARIA tab pattern asks. Focus follows the tab.</summary>
     private async Task OnTabKeyAsync(KeyboardEventArgs e)
     {
-        SettingsTab[] tabs = [SettingsTab.Coins, SettingsTab.DataSources];
+        SettingsTab[] tabs = [SettingsTab.Coins, SettingsTab.DataSources, SettingsTab.Appearance];
         var index = Array.IndexOf(tabs, _tab);
         var next = e.Key switch
         {
@@ -244,14 +297,36 @@ else if (_tab == SettingsTab.DataSources)
         }
 
         _tab = tabs[next];
-        await (_tab == SettingsTab.Coins ? _coinsTab : _dataSourcesTab).FocusAsync();
+        await (_tab switch
+        {
+            SettingsTab.Coins => _coinsTab,
+            SettingsTab.DataSources => _dataSourcesTab,
+            _ => _appearanceTab,
+        }).FocusAsync();
     }
 
     private enum SettingsTab
     {
         Coins,
         DataSources,
+        Appearance,
     }
+
+    private static readonly IReadOnlyList<AppTheme> ThemeOptions = [AppTheme.Default, AppTheme.Dark, AppTheme.Terminal];
+
+    private string ThemeName(AppTheme theme) => theme switch
+    {
+        AppTheme.Dark => T("Dark"),
+        AppTheme.Terminal => T("Terminal (green)"),
+        _ => T("Default"),
+    };
+
+    private string ThemeDescription(AppTheme theme) => theme switch
+    {
+        AppTheme.Dark => T("A dark background with light text."),
+        AppTheme.Terminal => T("A black background with green text, in a monospace font."),
+        _ => T("Light background with blue accents."),
+    };
 
     private static readonly IReadOnlyList<DataSource> DailySources = DataSources.Of(DataSourceKind.Daily);
     private static readonly IReadOnlyList<DataSource> RealtimeOptions = DataSources.Of(DataSourceKind.Realtime);
@@ -262,6 +337,7 @@ else if (_tab == SettingsTab.DataSources)
 
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;
+    private AppTheme _theme = AppTheme.Default;
     private IReadOnlyList<CoinHistory> _available = [];
     private HashSet<string> _selected = [];
     private AppSettings _settings = AppSettings.Defaults;
@@ -293,6 +369,21 @@ else if (_tab == SettingsTab.DataSources)
     {
         var settings = await UserSettings.LoadAsync();
         ApplySettings(settings);
+        _theme = await ThemeStore.LoadAsync();
+    }
+
+    private async Task SelectThemeAsync(AppTheme theme)
+    {
+        _error = null;
+        if (!await ThemeStore.SaveAsync(theme))
+        {
+            _error = T("The browser would not store the setting, so it was not saved.");
+            _status = "";
+            return;
+        }
+
+        _theme = theme;
+        _status = T("Saved in this browser.");
     }
 
     private async Task ToggleCoinAsync(string symbol, bool isSelected)
