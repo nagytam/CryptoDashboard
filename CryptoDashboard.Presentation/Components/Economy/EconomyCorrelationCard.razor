@@ -4,7 +4,7 @@
 <div class="card mb-4">
     <div class="card-body">
         <div class="stat-label">@T("Correlation matrix")</div>
-        <p class="chart-hint mt-1">@T("Correlation between the year-over-year changes of the money supply, the national debt, inflation and the selected coin's price, over the dates they share. Coin prices are the last close of each month. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range.")</p>
+        <p class="chart-hint mt-1">@T("Correlation between the year-over-year changes of the money supply, the national debt, inflation, the US Treasury yields and the selected coin's price, over the dates they share. Coin prices are the last close of each month, and the yields are the last yield of each month. Yield changes are in percentage points. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range.")</p>
         <div class="table-responsive">
             <table class="table table-sm align-middle mb-0" data-testid="@TestIds.EconomyCorrelation">
                 <thead>

@@ -32,4 +32,24 @@ public static class GrowthStatistics
 
         return result;
     }
+
+    /// <summary>
+    /// The change against the observation exactly one year earlier, in the units of the series. A yield, already a
+    /// percentage, changes by percentage points, so it is a difference rather than a percentage change.
+    /// Observations without a comparable earlier value are left out.
+    /// </summary>
+    public static IReadOnlyList<(DateOnly Date, decimal Value)> YearOverYearChange(IReadOnlyList<(DateOnly Date, decimal Value)> points)
+    {
+        var byDate = points.ToDictionary(point => point.Date, point => point.Value);
+        var result = new List<(DateOnly Date, decimal Value)>();
+        foreach (var (date, value) in points)
+        {
+            if (byDate.TryGetValue(date.AddYears(-1), out var earlier))
+            {
+                result.Add((date, value - earlier));
+            }
+        }
+
+        return result;
+    }
 }
