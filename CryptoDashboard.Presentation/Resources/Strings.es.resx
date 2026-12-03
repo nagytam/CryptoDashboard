@@ -1252,9 +1252,6 @@
   <data name="The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level." xml:space="preserve">
     <value>Los disparadores y sus porcentajes se basan en el último cierre, {0}. Cada fila indica la estrategia que da el nivel.</value>
   </data>
-  <data name="The newest daily candle of this coin is from {0}, more than {1} days ago. The prices may be out of date." xml:space="preserve">
-    <value>La vela diaria más reciente de esta moneda es del {0}, hace más de {1} días. Es posible que los precios estén desactualizados.</value>
-  </data>
   <data name="Choose a daily source in Settings to export its prices." xml:space="preserve">
     <value>Elija una fuente diaria en Ajustes para exportar sus precios.</value>
   </data>
@@ -1291,8 +1288,11 @@
   <data name="Circulating supply figures" xml:space="preserve">
     <value>Cifras de suministro circulante</value>
   </data>
-  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page does not give a date for each figure. These figures are not live data and can be out of date." xml:space="preserve">
-    <value>El suministro en circulación que usa la página de capitalización de mercado se introduce a mano como valores aproximados. La página no indica una fecha para cada cifra. Estas cifras no son datos en tiempo real y pueden estar desactualizadas.</value>
+  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page shows the date each figure was set and where it came from. These figures are not live data and can be out of date." xml:space="preserve">
+    <value>El suministro en circulación que usa la página de capitalización de mercado se introduce a mano como valores aproximados. La página muestra la fecha en que se fijó cada cifra y su origen. Estas cifras no son datos en tiempo real y pueden estar desactualizadas.</value>
+  </data>
+  <data name="The sources, licences and attribution are listed in the third-party notices." xml:space="preserve">
+    <value>Las fuentes, licencias y atribuciones figuran en los avisos de terceros.</value>
   </data>
   <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
     <value>La página de previsión muestra un modelo estadístico ajustado a los cierres diarios pasados de una moneda. No conoce las noticias, los acontecimientos ni las condiciones del mercado. Su banda es una estimación de la volatilidad reciente, no una garantía del precio futuro, y la página no muestra con qué precisión ha funcionado el modelo en el pasado.</value>
@@ -2082,5 +2082,8 @@
   </data>
   <data name="General" xml:space="preserve">
     <value>General</value>
+  </data>
+  <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
+    <value>Se mantuvieron los parámetros que editó, así que {0} no recibió sus valores óptimos. Pulse «Restaurar valores óptimos» para aplicarlos.</value>
   </data>
 </root>

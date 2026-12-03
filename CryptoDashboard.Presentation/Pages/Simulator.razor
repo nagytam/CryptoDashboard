@@ -26,6 +26,8 @@
     </p>
 </header>
 
+<FreshnessNotice Newest="@SelectedCoin?.Latest?.Date" />
+
 @if (_coins.Count == 0)
 {
     <div class="alert alert-warning">@T("No price history has been embedded in this build.")</div>
@@ -41,11 +43,16 @@ else
                            Progress="@_progress"
                            StrategyLabel="@_strategyLabel"
                            Range="@_range"
-                           OnCoinChanged="@ApplyOptimalDefaults"
+                           OnCoinChanged="@OnCoinSelected"
                            OnRangeSelected="@SelectRange"
                            OnRestoreOptimal="@RestoreOptimalDefaults"
                            OnOptimize="@AutoOptimizeAsync"
                            OnRun="@Run" />
+
+    @if (_editsKept)
+    {
+        <div class="alert alert-info" role="status" data-testid="@TestIds.SimulatorEditsKept">@F("Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them.", SelectedCoin?.Name ?? _form.Symbol)</div>
+    }
 
     @if (IsResultStale)
     {
@@ -127,6 +134,12 @@ else
     private string _dailySource = "";
     // The stored optimal values were fitted on the Yahoo Finance history only; they are applied to that source alone.
     private bool _optimalFitted;
+
+    /// <summary>The coin whose optimal values the parameter fields last received, or null before the first load.</summary>
+    private string? _fieldsFromCoin;
+
+    /// <summary>True when a coin change left the edited parameters in place, so the notice is shown.</summary>
+    private bool _editsKept;
     private readonly SimulatorForm _form = new();
     private string _coinSymbol = "";
     private RangeOption _range = SimulatorRanges.All[3];
@@ -409,6 +422,36 @@ else
     }
 
     /// <summary>Fills the parameter fields with the stored optimal values of the selected coin, when it has any.</summary>
+    /// <summary>
+    /// A coin change moves the parameter fields to the new coin's optimal values only while they still hold the
+    /// optimal values of the previous coin. Edited fields are kept, and the notice says so.
+    /// </summary>
+    private void OnCoinSelected()
+    {
+        if (!_optimalFitted || OptimalDefaults.For(_form.Symbol) is null)
+        {
+            return;
+        }
+
+        var fieldsUntouched = _fieldsFromCoin is null
+            || (OptimalDefaults.For(_fieldsFromCoin) is { } previous && FieldsHold(previous));
+
+        if (fieldsUntouched)
+        {
+            ApplyOptimalDefaults();
+        }
+        else
+        {
+            _editsKept = true;
+        }
+    }
+
+    /// <summary>Whether the parameter fields currently hold exactly the given optimal values.</summary>
+    private bool FieldsHold(StrategyDefaults defaults) =>
+        defaults == new StrategyDefaults(
+            new SmaParameters(_form.FastPeriod, _form.SlowPeriod),
+            new RsiParameters(_form.RsiPeriod, _form.Oversold, _form.Overbought));
+
     private void ApplyOptimalDefaults()
     {
         if (!_optimalFitted || OptimalDefaults.For(_form.Symbol) is not { } defaults)
@@ -421,6 +464,8 @@ else
         _form.RsiPeriod = defaults.RsiMeanReversion.Period;
         _form.Oversold = defaults.RsiMeanReversion.Oversold;
         _form.Overbought = defaults.RsiMeanReversion.Overbought;
+        _fieldsFromCoin = _form.Symbol;
+        _editsKept = false;
     }
 
     private void SelectRange(RangeOption range)

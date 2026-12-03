@@ -13,6 +13,7 @@ public static class TestIds
     public const string CoinHeading = "coin-heading";
     public const string AiModelHeading = "ai-model-heading";
     public const string AnalyticsNotice = "analytics-notice";
+    public const string FreshnessNotice = "freshness-notice";
     public const string PriceHistoryHeading = "price-history-heading";
     public const string MarketCapHeading = "market-cap-heading";
     public const string SettingsHeading = "settings-heading";
@@ -103,6 +104,7 @@ public static class TestIds
     // Simulator
     public const string CompareTable = "compare-table";
     public const string SimulatorStale = "simulator-stale";
+    public const string SimulatorEditsKept = "simulator-edits-kept";
 
     // Price history
     public const string PriceHistoryUpdated = "price-history-updated";
