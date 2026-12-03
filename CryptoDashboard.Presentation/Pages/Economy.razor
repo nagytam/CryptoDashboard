@@ -94,6 +94,7 @@ else
     private List<YieldLine> _allYields = [];
     private List<YieldLine> _yields = [];
     private IReadOnlyList<(int Years, RiskFreeRatePoint Point)> _yieldLatest = [];
+    private IReadOnlyList<(int Years, IReadOnlyList<(DateOnly Date, decimal Value)> Changes)> _yieldChanges = [];
     private IReadOnlyList<RateDecision> _upcomingDecisions = [];
     private List<ChartPoint> _money = [];
     private List<ChartPoint> _debt = [];
@@ -159,6 +160,14 @@ else
         _yieldLatest = benchmarks
             .Where(benchmark => benchmark.Latest is not null)
             .Select(benchmark => (Years: benchmark.Years, Point: benchmark.Latest!))
+            .ToList();
+        // The yields are monthly for the correlation matrix, and their changes are in percentage points.
+        _yieldChanges = benchmarks
+            .Where(benchmark => benchmark.Points.Count > 0)
+            .Select(benchmark => (
+                Years: benchmark.Years,
+                Changes: GrowthStatistics.YearOverYearChange(
+                    GrowthStatistics.LastOfMonth(benchmark.Points.Select(point => (point.Date, point.Yield))))))
             .ToList();
 
         // The calendar lists the decisions from today on, in date order.
@@ -269,8 +278,9 @@ else
         series.Where(point => point.Date >= start).ToList();
 
     /// <summary>
-    /// Fills the matrix of correlations between the year-over-year changes of the money supply, the national debt and
-    /// inflation. Each cell is the correlation over the dates both series share, with that count in brackets.
+    /// Fills the matrix of correlations between the year-over-year changes of the money supply, the national debt,
+    /// inflation, the Treasury yields and the selected coin's price. Each cell is the correlation over the dates both
+    /// series share, with that count in brackets.
     /// </summary>
     private void BuildCorrelationMatrix()
     {
@@ -282,6 +292,10 @@ else
             (T("US national debt"), _debtGrowth),
             (T("US inflation (year over year)"), _inflationGrowth),
         };
+        foreach (var (years, changes) in _yieldChanges)
+        {
+            rows.Add((F("{0}-year Treasury yield", years), changes));
+        }
         if (coin is not null)
         {
             var coinMonthly = GrowthStatistics.LastOfMonth(coin.Candles.Select(candle => (candle.Date, candle.Close)));
