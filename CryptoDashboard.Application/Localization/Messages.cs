@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Resources;
 
 namespace CryptoDashboard.Application.Localization;
 
@@ -10,12 +9,12 @@ namespace CryptoDashboard.Application.Localization;
 /// </summary>
 public static class Messages
 {
-    private static readonly ResourceManager Resources =
-        new("CryptoDashboard.Application.Resources.Messages", typeof(Messages).Assembly);
+    private static readonly EmbeddedTranslations Translations =
+        new(typeof(Messages).Assembly, "CryptoDashboard.Application.Resources.Messages");
 
     /// <summary>The translation of an English message in the current UI culture, or the message itself.</summary>
     public static string T(string message) =>
-        Resources.GetString(message, CultureInfo.CurrentUICulture) ?? message;
+        Translations.Find(message, CultureInfo.CurrentUICulture) ?? message;
 
     /// <summary>The translation of an English message with its <c>{0}</c>, <c>{1}</c>, ... placeholders filled in.</summary>
     public static string F(string message, params object?[] arguments) =>

@@ -9,9 +9,6 @@ namespace CryptoDashboard.Presentation.Tests;
 [TestClass]
 public class LocalizationTests
 {
-    private static readonly ResourceManager Resources =
-        new("CryptoDashboard.Resources.Strings", typeof(Loc).Assembly);
-
     private CultureInfo _previous = null!;
     private CultureInfo? _previousDefault;
 
@@ -78,6 +75,17 @@ public class LocalizationTests
     }
 
     [TestMethod]
+    public void Loc_TranslatesWhenTheLanguageChangesAtRunTime()
+    {
+        // The web client changes the language while it runs, after the English texts were already looked up.
+        Languages.Apply("en");
+        Assert.AreEqual("Menu", Loc.T("Menu"));
+
+        Languages.Apply("de");
+        Assert.AreEqual("Menü", Loc.T("Menu"));
+    }
+
+    [TestMethod]
     public void Loc_Format_FillsThePlaceholdersInTheCurrentLanguage()
     {
         Languages.Apply("de");
@@ -92,7 +100,7 @@ public class LocalizationTests
     {
         foreach (var language in Languages.All.Where(language => language.Code != Languages.Default))
         {
-            var translated = Resources.GetResourceSet(new CultureInfo(language.Code), createIfNotExists: true, tryParents: false);
+            var translated = TranslationsOf(language.Code);
             Assert.IsNotNull(translated, language.Code);
 
             var missing = English().Where(key => translated.GetString(key) is null).ToList();
@@ -106,7 +114,7 @@ public class LocalizationTests
         var placeholder = new Regex(@"\{\d+\}");
         foreach (var language in Languages.All.Where(language => language.Code != Languages.Default))
         {
-            var translated = Resources.GetResourceSet(new CultureInfo(language.Code), createIfNotExists: true, tryParents: false)!;
+            var translated = TranslationsOf(language.Code)!;
             foreach (var key in English())
             {
                 var expected = placeholder.Matches(key).Select(match => match.Value).OrderBy(value => value).ToArray();
@@ -116,10 +124,19 @@ public class LocalizationTests
         }
     }
 
+    /// <summary>The translations of one language as embedded in the assembly; the empty code is the English file.</summary>
+    private static ResourceSet TranslationsOf(string code)
+    {
+        var name = code.Length == 0 ? "CryptoDashboard.Resources.Strings.resources" : $"CryptoDashboard.Resources.Strings.{code}.resources";
+        using var stream = typeof(Loc).Assembly.GetManifestResourceStream(name)
+            ?? throw new InvalidOperationException($"{name} is not embedded in the assembly.");
+        return new ResourceSet(stream);
+    }
+
     /// <summary>The English texts, which are the keys of every translation.</summary>
     private static IEnumerable<string> English()
     {
-        var english = Resources.GetResourceSet(CultureInfo.InvariantCulture, createIfNotExists: true, tryParents: false)!;
+        var english = TranslationsOf("");
         foreach (System.Collections.DictionaryEntry entry in english)
         {
             yield return entry.Key.ToString()!;

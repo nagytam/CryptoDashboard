@@ -1,5 +1,6 @@
 using CryptoDashboard.Scenarios.Tests.Support;
 using Microsoft.Playwright;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Reqnroll;
 
 namespace CryptoDashboard.Scenarios.Tests.Steps;
@@ -74,6 +75,28 @@ public sealed class BrowserSteps(ScenarioContext scenario)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }).First)
             .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+    }
+
+    [When("I choose the language {string}")]
+    public async Task WhenIChooseTheLanguage(string language)
+    {
+        // A marker on the window is lost when the page reloads, so it shows whether the page was reloaded.
+        await Page.EvaluateAsync("window.languageTestMarker = 'kept'");
+        await Page.Locator("#language-select").SelectOptionAsync(new SelectOptionValue { Label = language });
+    }
+
+    [Then("I see the button {string}")]
+    public async Task ThenISeeTheButton(string name)
+    {
+        await Assertions.Expect(Page.GetByRole(AriaRole.Button, new() { Name = name, Exact = true }))
+            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+    }
+
+    [Then("the page was not reloaded")]
+    public async Task ThenThePageWasNotReloaded()
+    {
+        var marker = await Page.EvaluateAsync<string?>("window.languageTestMarker ?? null");
+        Assert.AreEqual("kept", marker, "The page was reloaded: the window marker is gone.");
     }
 
     [Then("I see the text {string}")]
