@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.JSInterop;
+using Serilog;
+using Serilog.Events;
 using Syncfusion.Licensing;
 
 // Composition root: the only place that knows every layer. It wires the adapters of the infrastructure
@@ -17,6 +19,23 @@ using Syncfusion.Licensing;
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 builder.RootComponents.Add<App>("#app");
 builder.RootComponents.Add<HeadOutlet>("head::after");
+
+// Logging: Serilog writes to the browser's developer console. The minimum level comes from "Serilog:MinimumLevel" in
+// wwwroot/appsettings.json. The level is read in code, not through Serilog.Settings.Configuration, because that
+// package loads sinks by reflection, which trimming of the WebAssembly build can break.
+var minimumLevel = Enum.TryParse<LogEventLevel>(builder.Configuration["Serilog:MinimumLevel"], true, out var configuredLevel)
+    ? configuredLevel
+    : LogEventLevel.Information;
+
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Is(minimumLevel)
+    .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
+    .WriteTo.Console()
+    .CreateLogger();
+
+// Replace the default console provider, so every ILogger<T> goes through Serilog.
+builder.Logging.ClearProviders();
+builder.Logging.AddSerilog(Log.Logger, dispose: false);
 
 // Syncfusion community license key, set in wwwroot/appsettings.json ("Syncfusion:LicenseKey").
 // Without a key the charts still render, but Syncfusion shows its license banner.
