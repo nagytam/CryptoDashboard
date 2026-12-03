@@ -7,7 +7,7 @@
     <button type="button" class="main-menu-toggle" aria-expanded="@_open.ToString().ToLowerInvariant()"
             aria-controls="main-menu-panel" @ref="_toggle" @onclick="Toggle">
         <Icon Name="@(_open ? "close" : "menu")" Size="18" />
-        <span>@T("Menu")</span>
+        <span class="main-menu-label">@T("Menu")</span>
     </button>
 
     @if (_open)

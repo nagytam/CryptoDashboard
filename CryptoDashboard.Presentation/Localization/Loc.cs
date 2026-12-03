@@ -1,5 +1,5 @@
 using System.Globalization;
-using System.Resources;
+using CryptoDashboard.Application.Localization;
 
 namespace CryptoDashboard.Localization;
 
@@ -11,12 +11,12 @@ namespace CryptoDashboard.Localization;
 /// </summary>
 public static class Loc
 {
-    private static readonly ResourceManager Resources =
-        new("CryptoDashboard.Resources.Strings", typeof(Loc).Assembly);
+    private static readonly EmbeddedTranslations Translations =
+        new(typeof(Loc).Assembly, "CryptoDashboard.Resources.Strings");
 
     /// <summary>The translation of an English text in the current UI culture, or the text itself.</summary>
     public static string T(string text) =>
-        Resources.GetString(text, CultureInfo.CurrentUICulture) ?? text;
+        Translations.Find(text, CultureInfo.CurrentUICulture) ?? text;
 
     /// <summary>The translation of an English text with its <c>{0}</c>, <c>{1}</c>, ... placeholders filled in.</summary>
     public static string F(string text, params object?[] arguments) =>
