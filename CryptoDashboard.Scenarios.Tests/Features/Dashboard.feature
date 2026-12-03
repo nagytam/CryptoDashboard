@@ -5,7 +5,7 @@ Feature: Dashboard
     Given I open the dashboard
     Then I see the page heading "Crypto prices"
     And I see the column header "Price"
-    And I see the column header "24h"
+    And I see the column header "1 day"
     And each coin on the dashboard has a chart link
 
   Scenario: The next buy and sell levels are explained as triggers, not orders
