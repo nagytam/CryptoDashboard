@@ -27,6 +27,13 @@ public sealed class BrowserSteps(ScenarioContext scenario)
         await Page.GotoAsync(new Uri(Browser.BaseAddress, route).ToString());
     }
 
+    // A page opened by its address, for when the header menu cannot be used, e.g. while a banner covers it.
+    [When("I go to the page {string}")]
+    public async Task WhenIGoToThePage(string route)
+    {
+        await Page.GotoAsync(new Uri(Browser.BaseAddress, route).ToString());
+    }
+
     [When("I click {string} in the main menu")]
     public async Task WhenIClickInTheMainMenu(string menuItem)
     {
