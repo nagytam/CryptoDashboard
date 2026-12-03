@@ -22,10 +22,7 @@
     </p>
 </header>
 
-@if (_stale)
-{
-    <div class="alert alert-warning" role="status">@F("The newest daily price is from {0}, more than {1} days ago. The prices may be out of date.", _latestCandle, DataFreshness.MaxAgeDays)</div>
-}
+<FreshnessNotice Newest="@_newest" />
 
 @if (_coins.Count == 0)
 {
@@ -225,7 +222,7 @@ else
     private Dictionary<string, NextLevels> _nextSignals = [];
     private string _latestData = T("n/a");
     private string _latestCandle = T("n/a");
-    private bool _stale;
+    private DateOnly? _newest;
     private bool _fitted;
     private string _dailySource = "";
 
@@ -247,7 +244,7 @@ else
         var newest = _coins.Select(c => c.Latest!.Date).DefaultIfEmpty().Max();
         var candleDate = newest == default ? T("n/a") : PriceFormatting.Date(newest);
         _latestCandle = candleDate;
-        _stale = newest != default && DataFreshness.IsStale(newest, DateOnly.FromDateTime(DateTime.UtcNow));
+        _newest = newest == default ? null : newest;
 
         _latestData = PriceHistory.LastUpdatedUtc is { } updated
             ? updated.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC"

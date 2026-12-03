@@ -1252,9 +1252,6 @@
   <data name="The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level." xml:space="preserve">
     <value>A jelzőszintek és százalékaik a legutóbbi záróáron alapulnak: {0}. Minden sor megnevezi a szintet adó stratégiát.</value>
   </data>
-  <data name="The newest daily candle of this coin is from {0}, more than {1} days ago. The prices may be out of date." xml:space="preserve">
-    <value>Az érme legfrissebb napi gyertyája {0}-i, {1} napnál régebbi. Az árak elavultak lehetnek.</value>
-  </data>
   <data name="Choose a daily source in Settings to export its prices." xml:space="preserve">
     <value>Válasszon napi forrást a beállításokban, hogy exportálhassa az árait.</value>
   </data>
@@ -1291,8 +1288,11 @@
   <data name="Circulating supply figures" xml:space="preserve">
     <value>Forgalomban lévő mennyiség adatai</value>
   </data>
-  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page does not give a date for each figure. These figures are not live data and can be out of date." xml:space="preserve">
-    <value>A piaci kapitalizációs oldalon használt forgalomban lévő mennyiséget kézzel, becsült értékekként írjuk be. Az oldal nem jelöli minden értékhez a dátumot. Ezek az adatok nem élő adatok, és elavultak lehetnek.</value>
+  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page shows the date each figure was set and where it came from. These figures are not live data and can be out of date." xml:space="preserve">
+    <value>A piaci kapitalizációs oldalon használt forgalomban lévő mennyiséget kézzel, becsült értékekként írjuk be. Az oldal minden értékhez megjeleníti, hogy mikor lett beírva, és honnan származik. Ezek nem élő adatok, és elavultak lehetnek.</value>
+  </data>
+  <data name="The sources, licences and attribution are listed in the third-party notices." xml:space="preserve">
+    <value>A források, licencek és a szerzőségi megjelölések a harmadik féltől származó összetevők közleményeiben találhatók.</value>
   </data>
   <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
     <value>Az előrejelzési oldal egy coin múltbeli napi záróárainak illesztett statisztikai modellt mutat. Nem ismeri a híreket, eseményeket és a piaci körülményeket. A sávja a közelmúltbeli volatilitás becslése, nem garancia a jövőbeli árra, és az oldal nem mutatja, mennyire volt pontos a modell a múltban.</value>
@@ -2082,5 +2082,8 @@
   </data>
   <data name="General" xml:space="preserve">
     <value>Általános</value>
+  </data>
+  <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
+    <value>A módosított paraméterei megmaradtak, ezért {0} nem kapta meg az optimális értékeit. Az alkalmazáshoz kattintson az „Optimális értékek visszaállítása” gombra.</value>
   </data>
 </root>

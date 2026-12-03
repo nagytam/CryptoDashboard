@@ -1,0 +1,13 @@
+@using CryptoDashboard.Services
+@using CryptoDashboard.Application.Formatting
+
+@if (Newest is { } newest && DataFreshness.IsStale(newest, DateOnly.FromDateTime(DateTime.UtcNow)))
+{
+    <div class="alert alert-warning" role="status" data-testid="@TestIds.FreshnessNotice">@F("The newest daily price is from {0}, more than {1} days ago. The prices may be out of date.", PriceFormatting.Date(newest), DataFreshness.MaxAgeDays)</div>
+}
+
+@code {
+    /// <summary>The date of the newest daily price shown on the page, or null when the page shows none.</summary>
+    [Parameter]
+    public DateOnly? Newest { get; set; }
+}

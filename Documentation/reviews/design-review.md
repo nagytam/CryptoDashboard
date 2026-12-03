@@ -20,7 +20,7 @@ the updater has no tests, and the price-update pull requests are merged on unit 
 Nothing was built, run in a browser, or tested in this review. Findings are based on reading the code and on
 read-only searches.
 
-Counts of findings by severity: **high 2** (D-01, S-01), **medium 29**, **low 28**. Total 59.
+Counts of findings by severity: **high 2** (D-01, S-01), **medium 27**, **low 28**. Total 57.
 
 By category: Usability 9, Accessibility 7, Functionality 5, Architecture and code design 7, Data and price history 5,
 Performance 4, Security and privacy 9, Testing and CI 8, Documentation 5.
@@ -37,7 +37,7 @@ and strategy code (`Simulation/*.cs`); the Application assistant ports and `Pric
 forecast and realtime adapters (in part); the updater's validation (`CandleValidator`, `CryptoUpdater/Candles`);
 the browser scenario feature files (scenario titles only) and the step file list; the test project inventory.
 
-Checked and found resolved or no longer applicable since the earlier review: the duplicate `DataFreshness` classes
+Checked and found resolved or no longer applicable since the earlier review: the stale-data warning, now one shared `Components/FreshnessNotice.razor` on every page that shows daily prices; the circulating supply dates and sources, shown in the market cap table (`Application/Prices/CirculatingSupply.cs`); the duplicate `DataFreshness` classes
 (one class remains, `CryptoDashboard.Application/Formatting/DataFreshness.cs:4`); the untracked `UpdaterRules` and
 `ChartDataTable` files (not in the tree); the forecast backtest, which the forecast page now shows
 (`Pages/ForecastPage.razor:141`); the web app manifest (`index.html:16`); the regulation snapshot date, shown on the
@@ -234,17 +234,6 @@ run history. Anything that depends on these is marked `needs verification` or `n
   move of more than 50% in a day stops the update for that coin until someone reviews the data by hand, and the only
   signal is a failed Actions run. Suggestion: report the rejected candle in the pull request body, and allow a
   reviewed override with a named list of dates, rather than halting.
-
-- **D-03** (medium). Evidence: the stale-data warning appears on `Pages/Home.razor:27` and `Pages/PriceHistoryPage.razor:28`
-  only. The coin detail page (`Pages/CoinDetail.razor`), the simulator, the forecast and the live prices show no
-  freshness. Issue: a user who lands on a coin page after the feed stopped sees no warning. Suggestion: show the same
-  freshness notice in `MainLayout` or in a shared component on each page that uses the daily prices.
-
-- **D-04** (medium). Evidence: `Pages/MarketCap.razor:174` (the circulating supply is typed in by hand, approximate values
-  with no date per figure); `CryptoDashboard.Application/Prices/CirculatingSupply.cs:27-33` (`History` is empty, so no
-  supply history is kept); the Disclaimer section "Circulating supply figures". Issue: market capitalisation shown
-  for a day can be months old, and the page gives no date per coin. Suggestion: store an "as of" date per figure and show
-  it in the table; the smallest change is a column, and the larger one is an automated source.
 
 - **D-05** (low). Evidence: `CryptoDashboard.Infrastructure/Regulation/CryptoRegulationData.cs:13-14` (`AsOf` is set by hand,
   2026-12-01) and `Pages/Regulation.razor:23` (the date is shown). Issue: the date is shown, but nothing marks the

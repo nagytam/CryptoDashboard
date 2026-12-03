@@ -21,6 +21,8 @@
     </p>
 </header>
 
+<FreshnessNotice Newest="@_coin?.Latest?.Date" />
+
 @if (_coins.Count == 0)
 {
     <div class="alert alert-warning">@T("No price history has been embedded in this build, so there is nothing to forecast.")</div>

@@ -43,6 +43,7 @@ else
         </p>
     </header>
 
+
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
             <div class="card stat is-accent">
@@ -162,8 +163,9 @@ else
         <span class="small text-muted" aria-live="polite">@F("Page {0} of {1}", _page + 1, PageCount)</span>
         <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_page >= PageCount - 1)" @onclick="() => GoToPage(_page + 1)">@T("Older") &rarr;</button>
     </nav>
-}
 
+    <FreshnessNotice Newest="@_latest?.Date" />
+}
 @code {
     private const int PageSize = 25;
 

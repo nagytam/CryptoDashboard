@@ -23,10 +23,7 @@
     </p>
 </header>
 
-@if (_stale)
-{
-    <div class="alert alert-warning" role="status">@F("The newest daily candle of this coin is from {0}, more than {1} days ago. The prices may be out of date.", _latestCandle, DataFreshness.MaxAgeDays)</div>
-}
+<FreshnessNotice Newest="@_newest" />
 
 @if (_coins.Count == 0)
 {
@@ -169,7 +166,7 @@ else
     private string _latestCandle = T("n/a");
     private string _firstCandle = T("n/a");
     private string? _exportError;
-    private bool _stale;
+    private DateOnly? _newest;
 
     /// <summary>Why the export buttons are disabled, or null when they can be used.</summary>
     private string? ExportUnavailableReason =>
@@ -216,7 +213,7 @@ else
         _rows = PriceHistoryRows.From(coin, _source);
 
         _latestCandle = _rows.Count == 0 ? T("n/a") : PriceFormatting.Date(_rows[^1].Date);
-        _stale = _rows.Count > 0 && DataFreshness.IsStale(_rows[^1].Date, DateOnly.FromDateTime(DateTime.UtcNow));
+        _newest = _rows.Count == 0 ? null : _rows[^1].Date;
         _firstCandle = _rows.Count == 0 ? T("n/a") : PriceFormatting.Date(_rows[0].Date);
 
         _gridRows = _order == OldestFirst ? _rows.ToList() : _rows.Reverse().ToList();
