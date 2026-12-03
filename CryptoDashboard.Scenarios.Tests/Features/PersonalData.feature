@@ -27,7 +27,7 @@ Feature: Personal holdings and price alerts
   Scenario: The currency chosen on the converter is the currency the portfolio shows
     Given I open the page "currency"
     When I choose "EUR" in the list labelled "To"
-    And I click "Portfolio" in the main menu
+    And I go to the page "portfolio"
     And I choose "Bitcoin (BTC)" in the list labelled "Coin"
     And I enter "2" in the field labelled "Amount"
     And I click the button "Add holding"
