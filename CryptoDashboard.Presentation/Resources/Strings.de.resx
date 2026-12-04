@@ -130,6 +130,9 @@
   <data name="A dark background with light text." xml:space="preserve">
     <value>Dunkler Hintergrund mit hellem Text.</value>
   </data>
+  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close of the day before. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Ein Stand ist in der Währung seines Index angegeben, die Stände werden nicht umgerechnet. Die Veränderung ist der Schlusskurs des letzten Tages im Vergleich zum Schlusskurs des Vortages. Die Angaben sind eine in diesem Build eingebettete Momentaufnahme, keine Live-Daten, und diese Seite ist keine Anlageberatung.</value>
+  </data>
   <data name="A percentage fall must stay below 100." xml:space="preserve">
     <value>Ein prozentualer Rückgang muss unter 100 bleiben.</value>
   </data>
@@ -337,6 +340,9 @@
   <data name="Change" xml:space="preserve">
     <value>Veränderung</value>
   </data>
+  <data name="Change on the day" xml:space="preserve">
+    <value>Veränderung am Tag</value>
+  </data>
   <data name="Change over the last year" xml:space="preserve">
     <value>Veränderung im letzten Jahr</value>
   </data>
@@ -525,6 +531,9 @@
   </data>
   <data name="Countries shown in grey have no entry in the survey. Small countries without an outline on the map are listed below." xml:space="preserve">
     <value>Grau dargestellte Länder sind in der Übersicht nicht erfasst. Kleine Länder ohne Umriss auf der Karte sind unten aufgeführt.</value>
+  </data>
+  <data name="Countries shown in grey have no index in the list. Hong Kong and Singapore are too small to be drawn on this map, and the Euro Stoxx 50 covers several countries: they are listed in the table." xml:space="preserve">
+    <value>Länder in Grau haben keinen Index in der Liste. Hongkong und Singapur sind auf dieser Karte zu klein, um dargestellt zu werden, und der Euro Stoxx 50 umfasst mehrere Länder: Sie stehen in der Tabelle.</value>
   </data>
   <data name="Country" xml:space="preserve">
     <value>Land</value>
@@ -739,6 +748,9 @@
   <data name="Error 404" xml:space="preserve">
     <value>Fehler 404</value>
   </data>
+  <data name="Euro area" xml:space="preserve">
+    <value>Eurozone</value>
+  </data>
   <data name="Every daily candle of one coin, newest or oldest first. The export downloads the full history of the selected coin, as CSV or as an Excel workbook, newest candle first." xml:space="preserve">
     <value>Jede Tageskerze einer Kryptowährung, neueste oder älteste zuerst. Der Export lädt die gesamte Historie der gewählten Kryptowährung als CSV oder als Excel-Arbeitsmappe herunter, neueste Kerze zuerst.</value>
   </data>
@@ -765,6 +777,12 @@
   </data>
   <data name="Export and import" xml:space="preserve">
     <value>Export und Import</value>
+  </data>
+  <data name="Falling by more than 1%" xml:space="preserve">
+    <value>Fallend um mehr als 1 %</value>
+  </data>
+  <data name="Falling by up to 1%" xml:space="preserve">
+    <value>Fallend um bis zu 1 %</value>
   </data>
   <data name="Falls to or below" xml:space="preserve">
     <value>Fällt auf oder unter</value>
@@ -913,6 +931,9 @@
   <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
     <value>Importiert: {0}, {1} bereits vorhanden und übersprungen, {2} abgelehnt.</value>
   </data>
+  <data name="Index" xml:space="preserve">
+    <value>Index</value>
+  </data>
   <data name="Index (start = 100)" xml:space="preserve">
     <value>Index (Start = 100)</value>
   </data>
@@ -924,6 +945,9 @@
   </data>
   <data name="Indicator" xml:space="preserve">
     <value>Indikator</value>
+  </data>
+  <data name="Indices" xml:space="preserve">
+    <value>Indizes</value>
   </data>
   <data name="Industry" xml:space="preserve">
     <value>Branche</value>
@@ -991,6 +1015,9 @@
   <data name="Latest close" xml:space="preserve">
     <value>Letzter Schlusskurs</value>
   </data>
+  <data name="Latest daily close: {0}." xml:space="preserve">
+    <value>Letzter Tagesschluss: {0}.</value>
+  </data>
   <data name="Latest daily prices, price changes and next buy and sell triggers for each coin" xml:space="preserve">
     <value>Aktuelle Tageskurse, Kursänderungen sowie nächste Kauf- und Verkaufsauslöser je Kryptowährung</value>
   </data>
@@ -1014,6 +1041,9 @@
   </data>
   <data name="Legal" xml:space="preserve">
     <value>Rechtliches</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Stand</value>
   </data>
   <data name="Level in USD" xml:space="preserve">
     <value>Niveau in USD</value>
@@ -1245,6 +1275,9 @@
   </data>
   <data name="No selected coin has a dated supply history yet, so there is no history to show. The table above still shows the current market capitalization." xml:space="preserve">
     <value>Für keine der gewählten Kryptowährungen gibt es bisher einen datierten Umlaufbestands-Verlauf, daher gibt es keinen Verlauf anzuzeigen. Die Tabelle oben zeigt weiterhin die aktuelle Marktkapitalisierung.</value>
+  </data>
+  <data name="No stock index figures are embedded in this build." xml:space="preserve">
+    <value>In diesem Build sind keine Daten zu Aktienindizes eingebettet.</value>
   </data>
   <data name="No stock market data has been embedded in this build." xml:space="preserve">
     <value>In diesem Build sind keine Aktienmarktdaten eingebettet.</value>
@@ -1558,6 +1591,12 @@
   <data name="Rises to or above" xml:space="preserve">
     <value>Steigt auf oder über</value>
   </data>
+  <data name="Rising by more than 1%" xml:space="preserve">
+    <value>Steigend um mehr als 1 %</value>
+  </data>
+  <data name="Rising by up to 1%" xml:space="preserve">
+    <value>Steigend um bis zu 1 %</value>
+  </data>
   <data name="Rolling, as reported by the exchange" xml:space="preserve">
     <value>Gleitend, laut Börse</value>
   </data>
@@ -1699,6 +1738,12 @@
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="Stock indices" xml:space="preserve">
+    <value>Aktienindizes</value>
+  </data>
+  <data name="Stock indices data source" xml:space="preserve">
+    <value>Datenquelle für Aktienindizes</value>
+  </data>
   <data name="Stock market" xml:space="preserve">
     <value>Aktienmarkt</value>
   </data>
@@ -1758,6 +1803,9 @@
   </data>
   <data name="The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey." xml:space="preserve">
     <value>Die Seite Regulierung zeigt die Krypto-Regeln jedes Landes aus der hier gewählten Quelle. Ihre Zusammenfassungen werden vorab erstellt und in die App eingebettet. Standard ist die Übersicht zur Krypto-Regulierung.</value>
+  </data>
+  <data name="The Stock indices page shows the major stock market indices of the world from the source below. Their daily prices are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>Die Seite Aktienindizes zeigt die wichtigsten Aktienindizes der Welt aus der unten genannten Quelle. Ihre Tageskurse werden vorab abgerufen und in die App eingebettet.</value>
   </data>
   <data name="The Stock market page shows the largest companies by market capitalization and their figures from the source below. Their prices and figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>Die Seite Aktienmarkt zeigt die größten Unternehmen nach Marktkapitalisierung und ihre Kennzahlen aus der unten genannten Quelle. Kurse und Kennzahlen werden vorab abgerufen und in die App eingebettet.</value>
@@ -1864,6 +1912,9 @@
   <data name="The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them." xml:space="preserve">
     <value>Die Einträge sind eine Momentaufnahme aus öffentlichen Berichten, keine Finanz- oder Rechtsberatung. Richtlinien ändern sich schnell, daher sollten Sie die eigenen Ankündigungen der Bank prüfen, bevor Sie sich darauf verlassen.</value>
   </data>
+  <data name="The figures come from Yahoo Finance and may be late, incomplete or revised." xml:space="preserve">
+    <value>Die Angaben stammen von Yahoo Finance und können verspätet, unvollständig oder überarbeitet sein.</value>
+  </data>
   <data name="The figures come from Yahoo Finance and may be late, incomplete or revised. Market capitalization is a size measure only, not a valuation or a recommendation. The analysts' recommendation is the data source's summary, not advice." xml:space="preserve">
     <value>Die Zahlen stammen von Yahoo Finance und können verspätet, unvollständig oder korrigiert sein. Die Marktkapitalisierung ist nur ein Größenmaß, keine Bewertung und keine Empfehlung. Die Empfehlung der Analysten ist die Zusammenfassung der Datenquelle, keine Anlageberatung.</value>
   </data>
@@ -1932,6 +1983,9 @@
   </data>
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>Die Live-Kurse werden von der hier gewählten einen Echtzeitquelle gestreamt. Ein Kryptowert, den die Quelle nicht führt, wird nicht gesendet. Standard ist Binance.</value>
+  </data>
+  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index on the latest day. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
+    <value>Die wichtigsten Aktienindizes der Welt auf einer Karte. Jedes Land ist nach der Veränderung seines wichtigsten Index am letzten Tag eingefärbt. Fahren Sie mit der Maus über ein Land, um seine Indizes zu sehen, oder lesen Sie die Tabelle unter der Karte.</value>
   </data>
   <data name="The model answered" xml:space="preserve">
     <value>Das Modell antwortete</value>

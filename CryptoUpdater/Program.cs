@@ -37,6 +37,13 @@ using CryptoUpdater;
 // StockUpdater). A stock market is closed on weekends and holidays, so its candles have gaps and the gaps are not checked.
 // The candle files have the same format as the coin files: Date;Open;High;Low;Close;Volume.
 //
+// The stock market indices of the world: the daily candles of the major indices (see CryptoDashboard.Domain.StockIndices.StockIndexCatalog),
+// from Yahoo Finance, one file per index in the "indices" subdirectory, e.g. indices/GSPC.txt.gz, in the same format as the coin files.
+// The levels are in each index's own currency and are not converted:
+//
+//   Date;Open;High;Low;Close;Volume
+//   2020-01-02;3244.67;3258.14;3235.53;3257.85;3459930000
+//
 // The largest holder of each coin: the account with the largest balance, from the source that covers the coin. XRP is read
 // from XRPScan (the largest account of its balance list) and ETH from the Blockscout explorer (the largest address by balance).
 // Coins without a free source that needs no key are not covered. They are written to the "holders" subdirectory as
@@ -138,6 +145,11 @@ using var quotes = new HttpClient(new HttpClientHandler { CookieContainer = new 
 };
 quotes.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; CryptoUpdater/1.0)");
 
+var stockIndexUpdater = new StockIndexUpdater(
+    Path.Combine(outputDir, "indices"),
+    new SymbolHistoryUpdater(),
+    new YahooIndexCandleSource(http));
+
 var stockUpdater = new StockUpdater(
     Path.Combine(outputDir, "stocks"),
     new YahooQuoteClient(quotes),
@@ -149,5 +161,5 @@ var holderUpdater = new LargestHolderUpdater(
     Path.Combine(outputDir, "holders", LargestHolderFile.FileName),
     [new XrpScanHolderSource(http), new BlockscoutHolderSource(http)]);
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, holderUpdater, new Pillar3aRatesUpdater(http));
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, holderUpdater, new Pillar3aRatesUpdater(http));
 return await runner.RunAsync(symbols, candleTargets, fredTargets);
