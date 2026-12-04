@@ -74,7 +74,7 @@
                                 <span class="crypto-badge @CryptoLabels.StatusClass(algorithm.Status)">@CryptoLabels.StatusLabel(algorithm.Status)</span>
                                 @if (algorithm.StatusSince is { } year)
                                 {
-                                    <span class="small text-muted ms-1">@F("status since {0}", year)</span>
+                                    <span class="small text-muted ms-1">@F("since year {0}", year)</span>
                                 }
                             </td>
                             <td><span class="crypto-badge @CryptoLabels.QuantumClass(algorithm.Quantum)">@CryptoLabels.QuantumLabel(algorithm.Quantum)</span></td>

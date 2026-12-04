@@ -2611,7 +2611,7 @@
   <data name="reconnecting" xml:space="preserve">
     <value>riconnessione</value>
   </data>
-  <data name="status since {0}" xml:space="preserve">
+  <data name="since year {0}" xml:space="preserve">
     <value>dal {0}</value>
   </data>
   <data name="status:" xml:space="preserve">
