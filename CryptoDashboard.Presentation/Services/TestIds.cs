@@ -96,6 +96,12 @@ public static class TestIds
     public const string StockMarketChartSummary = "stock-market-chart-summary";
     public const string StockMarketChart = "stock-market-chart";
     public const string StockMarketDetails = "stock-market-details";
+    public const string StockMarketCorrelationToggle = "stock-market-correlation-toggle";
+
+    // Top correlations (stock market and currency pages)
+    public const string TopCorrelations = "top-correlations";
+    public const string TopCorrelationsPositive = "top-correlations-positive";
+    public const string TopCorrelationsNegative = "top-correlations-negative";
 
     // Largest holders page
     public const string LargestHoldersHeading = "largest-holders-heading";
@@ -155,5 +161,6 @@ public static class TestIds
     public const string CurrencyChartCurrencies = "currency-chart-currencies";
     public const string CurrencyChartRanges = "currency-chart-ranges";
     public const string CurrencyChart = "currency-chart";
+    public const string CurrencyCorrelationToggle = "currency-correlation-toggle";
 
 }

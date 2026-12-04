@@ -1,0 +1,40 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Formatting
+
+@if (Pairs.Count == 0)
+{
+    <p class="small text-muted mb-0">@EmptyText</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0" data-testid="@TestId">
+            <thead>
+                <tr>
+                    <th scope="col">@T("Pair")</th>
+                    <th scope="col" class="text-end">@T("Correlation")</th>
+                    <th scope="col" class="text-end">@T("Shared dates")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pair in Pairs)
+                {
+                    <tr>
+                        <td>@pair.First / @pair.Second</td>
+                        <td class="text-end fw-semibold">@DisplayFormat.Fixed(pair.Coefficient, 2)</td>
+                        <td class="text-end">@pair.Observations</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<CorrelatedPair> Pairs { get; set; } = [];
+
+    [Parameter, EditorRequired] public string TestId { get; set; } = "";
+
+    [Parameter, EditorRequired] public string EmptyText { get; set; } = "";
+}
