@@ -1,17 +1,21 @@
 using CryptoDashboard.Application.AiModels;
+using CryptoDashboard.Application.Banks;
 using CryptoDashboard.Application.Assistant;
 using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Application.Forecasting;
 using CryptoDashboard.Application.Holders;
 using CryptoDashboard.Application.Institutions;
+using CryptoDashboard.Application.PensionFunds;
 using CryptoDashboard.Application.Pillar3a;
 using CryptoDashboard.Application.History;
 using CryptoDashboard.Application.Mortgages;
 using CryptoDashboard.Application.Prices;
 using CryptoDashboard.Application.RiskFree;
 using CryptoDashboard.Application.Regulation;
+using CryptoDashboard.Application.StockIndices;
 using CryptoDashboard.Application.Stocks;
 using CryptoDashboard.Infrastructure.AiModels.GeminiNano;
+using CryptoDashboard.Infrastructure.Banks;
 using CryptoDashboard.Infrastructure.Assistant;
 using CryptoDashboard.Infrastructure.Assistant.BrowserGeminiNano;
 using CryptoDashboard.Infrastructure.Assistant.OpenAi;
@@ -21,6 +25,7 @@ using CryptoDashboard.Infrastructure.Forecasting;
 using CryptoDashboard.Infrastructure.Holders;
 using CryptoDashboard.Infrastructure.Institutions;
 using CryptoDashboard.Infrastructure.Mortgages;
+using CryptoDashboard.Infrastructure.PensionFunds;
 using CryptoDashboard.Infrastructure.Pillar3a;
 using CryptoDashboard.Infrastructure.Prices;
 using CryptoDashboard.Infrastructure.Prices.Binance;
@@ -28,6 +33,7 @@ using CryptoDashboard.Infrastructure.Prices.Coinbase;
 using CryptoDashboard.Infrastructure.Prices.Kraken;
 using CryptoDashboard.Infrastructure.Regulation;
 using CryptoDashboard.Infrastructure.RiskFree;
+using CryptoDashboard.Infrastructure.StockIndices;
 using CryptoDashboard.Infrastructure.Stocks;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -48,6 +54,7 @@ public static class DependencyInjection
         services.AddSingleton<IExchangeRateHistory, EmbeddedExchangeRates>();
         services.AddSingleton<IRiskFreeRateHistory, EmbeddedRiskFreeRates>();
         services.AddSingleton<IStockMarket, EmbeddedStockMarket>();
+        services.AddSingleton<IStockIndices, EmbeddedStockIndices>();
         services.AddSingleton<ILargestHolders, EmbeddedLargestHolders>();
         services.AddSingleton<IInstitutionalHolders, EmbeddedInstitutionalHolders>();
         services.AddSingleton<IRateDecisionCalendar, StaticRateDecisionCalendar>();
@@ -55,6 +62,8 @@ public static class DependencyInjection
         services.AddSingleton<IRiskFreeRates, EmbeddedCountryRiskFreeRates>();
         services.AddSingleton<IPillar3aAccounts, EmbeddedPillar3aAccounts>();
         services.AddSingleton<IMortgageOfferings, EmbeddedMortgageOfferings>();
+        services.AddSingleton<IBankCryptoPolicies, EmbeddedBankCryptoPolicies>();
+        services.AddSingleton<IPensionFundRates, EmbeddedPensionFundRates>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
         services.AddSingleton<IPriceForecaster, MlNetPriceForecaster>();
 

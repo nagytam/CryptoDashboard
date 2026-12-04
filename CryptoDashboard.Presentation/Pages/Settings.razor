@@ -217,6 +217,19 @@ else if (_tab == SettingsTab.DataSources)
                 }
             </p>
 
+            <h2 class="h5 mt-4">@T("Stock indices data source")</h2>
+            <p class="text-muted">
+                @T("The Stock indices page shows the major stock market indices of the world from the source below. Their daily prices are retrieved ahead of time and embedded in the app.")
+            </p>
+
+            <p class="mb-0" data-testid="@TestIds.SettingsStockIndicesSourceList">
+                <span class="fw-semibold">@T("Source"):</span>
+                @foreach (var source in StockIndexOptions.Take(1))
+                {
+                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                }
+            </p>
+
             <h2 class="h5 mt-4">@T("Largest holders data source")</h2>
             <p class="text-muted">
                 @T("The Largest holders page shows the account with the largest balance of each coin from the sources below. Their accounts are retrieved ahead of time and embedded in the app.")
@@ -274,6 +287,56 @@ else if (_tab == SettingsTab.DataSources)
                                 <input class="form-check-input" type="radio" name="regulation-source" id="@inputId"
                                        checked="@(_settings.RegulationSource == source.Name)"
                                        @onchange="() => SelectRegulationSourceAsync(source.Name)" />
+                                <label class="form-check-label" for="@inputId">
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <h2 class="h5 mt-4">@T("Top 50 banks data source")</h2>
+            <p class="text-muted">
+                @T("The Top 50 banks page shows the largest banks and their crypto policy from the one source selected here. The list is compiled ahead of time and embedded in the app.")
+            </p>
+
+            <fieldset>
+                <legend class="visually-hidden">@T("Top 50 banks data source")</legend>
+                <div class="row" data-testid="@TestIds.SettingsBankCryptoPolicySourceList">
+                    @foreach (var source in BankCryptoPolicyOptions)
+                    {
+                        var inputId = InputId(source);
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="bank-crypto-policy-source" id="@inputId"
+                                       checked="@(_settings.BankCryptoPolicySource == source.Name)"
+                                       @onchange="() => SelectBankCryptoPolicySourceAsync(source.Name)" />
+                                <label class="form-check-label" for="@inputId">
+                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <h2 class="h5 mt-4">@T("Pension fund rates data source")</h2>
+            <p class="text-muted">
+                @T("The Pension funds page shows the BVG minimum interest rates and the average rates of the Swiss pension funds from the one source selected here. The figures are compiled ahead of time and embedded in the app.")
+            </p>
+
+            <fieldset>
+                <legend class="visually-hidden">@T("Pension fund rates data source")</legend>
+                <div class="row" data-testid="@TestIds.SettingsPensionFundRateSourceList">
+                    @foreach (var source in PensionFundRateOptions)
+                    {
+                        var inputId = InputId(source);
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="pension-fund-rate-source" id="@inputId"
+                                       checked="@(_settings.PensionFundRateSource == source.Name)"
+                                       @onchange="() => SelectPensionFundRateSourceAsync(source.Name)" />
                                 <label class="form-check-label" for="@inputId">
                                     @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
                                 </label>
@@ -403,9 +466,12 @@ else if (_tab == SettingsTab.Appearance)
     private static readonly IReadOnlyList<DataSource> RiskFreeRateOptions = DataSources.Of(DataSourceKind.RiskFreeRate);
     private static readonly IReadOnlyList<DataSource> RegulationOptions = DataSources.Of(DataSourceKind.Regulation);
     private static readonly IReadOnlyList<DataSource> StockMarketOptions = DataSources.Of(DataSourceKind.StockMarket);
+    private static readonly IReadOnlyList<DataSource> StockIndexOptions = DataSources.Of(DataSourceKind.StockIndices);
     private static readonly IReadOnlyList<DataSource> LargestHolderOptions = DataSources.Of(DataSourceKind.LargestHolders);
     private static readonly IReadOnlyList<DataSource> Pillar3aOptions = DataSources.Of(DataSourceKind.Pillar3a);
     private static readonly IReadOnlyList<DataSource> MortgageOptions = DataSources.Of(DataSourceKind.MortgageOfferings);
+    private static readonly IReadOnlyList<DataSource> BankCryptoPolicyOptions = DataSources.Of(DataSourceKind.BankCryptoPolicy);
+    private static readonly IReadOnlyList<DataSource> PensionFundRateOptions = DataSources.Of(DataSourceKind.PensionFundRates);
 
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;
@@ -428,6 +494,8 @@ else if (_tab == SettingsTab.Appearance)
         DataSourceKind.MoneySupply => "money-supply-",
         DataSourceKind.Inflation => "inflation-",
         DataSourceKind.Regulation => "regulation-",
+        DataSourceKind.BankCryptoPolicy => "bank-crypto-policy-",
+        DataSourceKind.PensionFundRates => "pension-fund-rates-",
         DataSourceKind.StockMarket => "stock-market-",
         _ => "national-debt-",
     };
@@ -485,6 +553,12 @@ else if (_tab == SettingsTab.Appearance)
     private async Task SelectRegulationSourceAsync(string name) =>
         await SaveAsync(_settings with { RegulationSource = name });
 
+    private async Task SelectBankCryptoPolicySourceAsync(string name) =>
+        await SaveAsync(_settings with { BankCryptoPolicySource = name });
+
+    private async Task SelectPensionFundRateSourceAsync(string name) =>
+        await SaveAsync(_settings with { PensionFundRateSource = name });
+
     private async Task ResetCoinsAsync() =>
         await SaveCoinsAsync(AppSettings.Defaults.Coins);
 
@@ -499,6 +573,8 @@ else if (_tab == SettingsTab.Appearance)
             RegulationSource = AppSettings.Defaults.RegulationSource,
             RiskFreeRateSource = AppSettings.Defaults.RiskFreeRateSource,
             Pillar3aSource = AppSettings.Defaults.Pillar3aSource,
+            BankCryptoPolicySource = AppSettings.Defaults.BankCryptoPolicySource,
+            PensionFundRateSource = AppSettings.Defaults.PensionFundRateSource,
         });
 
     /// <summary>Saves the given coins with the sources as they are now, after the usual cleaning up.</summary>
@@ -512,7 +588,9 @@ else if (_tab == SettingsTab.Appearance)
             _settings.InflationSource,
             _settings.RegulationSource,
             _settings.RiskFreeRateSource,
-            _settings.Pillar3aSource));
+            _settings.Pillar3aSource,
+            _settings.BankCryptoPolicySource,
+            _settings.PensionFundRateSource));
 
     private async Task SaveAsync(AppSettings settings)
     {
@@ -542,6 +620,8 @@ else if (_tab == SettingsTab.Appearance)
             && settings.InflationSource == AppSettings.Defaults.InflationSource
             && settings.RegulationSource == AppSettings.Defaults.RegulationSource
             && settings.RiskFreeRateSource == AppSettings.Defaults.RiskFreeRateSource
-            && settings.Pillar3aSource == AppSettings.Defaults.Pillar3aSource;
+            && settings.Pillar3aSource == AppSettings.Defaults.Pillar3aSource
+            && settings.BankCryptoPolicySource == AppSettings.Defaults.BankCryptoPolicySource
+            && settings.PensionFundRateSource == AppSettings.Defaults.PensionFundRateSource;
     }
 }

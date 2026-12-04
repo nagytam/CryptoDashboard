@@ -129,9 +129,23 @@ it runs **Gemini Nano inside the browser**, through Chrome's built-in Prompt API
 model once, from a button on the panel; it needs desktop Chrome with the built-in AI available.
 
 The browser client speaks the OpenAI chat shape (messages and tools in, a message with optional
-`tool_calls` out). The model calls tools that read the embedded price history: `list_coins`,
-`get_latest_price`, `get_price_change` and `get_price_range`. Gemini Nano has no native function calling,
-so the tools are described in the prompt and the tool calls are read back from its JSON reply.
+`tool_calls` out). The model can call one tool per data feed, each an `IAiTool` registered in
+`CryptoDashboard.Application/DependencyInjection.cs`:
+
+- Prices: `list_coins`, `get_latest_price`, `get_price_change`, `get_price_range`, `get_live_price`
+  (realtime ticks), `get_price_forecast`.
+- Economy: `get_consumer_prices`, `get_money_supply`, `get_national_debt`, `get_treasury_yields`,
+  `get_rate_decisions`, `get_exchange_rate`, `get_country_risk_free_rates`.
+- Stocks: `list_stocks`, `get_stock`.
+- Holders: `get_largest_holders`, `get_institutional_holders`.
+- Crypto policy: `get_crypto_regulation`, `get_bank_crypto_policies`.
+- Pillar 3a: `get_pillar3a_rates`.
+- Pension funds: `get_pension_fund_rates`.
+
+A tool that lists rows takes an optional filter and a `limit` (default 10, at most 50). Gemini Nano has no
+native function calling, so the tools are described in the prompt and the tool calls are read back from its
+JSON reply. Its prompt is small, and each tool result is cut to about 1,500 characters, so keep new tool
+descriptions short and new results short.
 
 Settings are in the `GeminiNano` section of `CryptoDashboard/wwwroot/appsettings.json`:
 
@@ -156,6 +170,19 @@ The **Forecast** page predicts the daily close of a coin for the next 7, 30 or 9
   and is registered through `IPriceForecaster`.
 
 A forecast from past closes is an estimate, not a prediction, and not financial advice.
+
+## Cryptographic algorithms
+
+The **Cryptography** page (`/cryptography`) lists the symmetric, hash, password, asymmetric and post-quantum
+algorithms with a status badge (Safe, Deprecated or Broken, with the year), and a quantum rating (quantum-safe,
+weakened or vulnerable). Each algorithm has its own page (`/cryptography/{slug}`) with the details, the
+standard, the replacement for the unsafe ones and a .NET C# example.
+
+- The catalog is `CryptoDashboard.Domain/Cryptography/CryptoAlgorithmCatalog.cs`. It is compiled into the app and
+  is a snapshot: update `AsOf` and the entries when the standards change.
+- The C# examples are in `CryptoDashboard.Presentation/Cryptography/CryptoCodeExamples.cs`. An unsafe algorithm
+  shows its replacement's example, so the page never teaches the broken call. The Ed25519 and X25519 examples
+  need the NSec.Cryptography package, since .NET has no built-in support for them.
 
 ## Local development
 

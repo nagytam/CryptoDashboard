@@ -1,0 +1,250 @@
+@page "/stock-indices"
+@using System.Globalization
+@using CryptoDashboard.Application.StockIndices
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Maps
+@using CryptoDashboard.Services
+@inject IStockIndices Indices
+
+<PageTitle>@T("Stock indices") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.StockIndicesHeading">@T("Stock indices")</h1>
+    <p class="page-lead">
+        @T("The major stock market indices of the world on a map. Each country is coloured by the change of its main index over the chosen period. Hover over a country to see its indices, or read the table below the map.")
+    </p>
+    @if (_levels.Count > 0)
+    {
+        <p class="small text-muted" data-testid="@TestIds.StockIndicesAsOf">@F("Latest daily close: {0}.", _asOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_levels.Count == 0)
+{
+    <div class="alert alert-warning">@T("No stock index figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="btn-group segmented mb-3" role="group" aria-label="@T("Chart range")" data-testid="@TestIds.StockIndicesTimeframeButtons">
+                @foreach (var timeframe in Timeframes)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(timeframe == _timeframe ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(timeframe == _timeframe)"
+                            @onclick="() => SelectTimeframe(timeframe)">@TimeframeLabel(timeframe)</button>
+                }
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 mb-3" data-testid="@TestIds.StockIndicesLegend">
+                @for (var band = 0; band < BandCount; band++)
+                {
+                    var current = band;
+                    var count = _primaryByCountry.Values.Count(level => BandOf(ChangeOf(level.Index.Code)) == current);
+                    <span class="small"><span class="sim-swatch sim-band-@band" aria-hidden="true"></span>@BandLabel(band) (@count)</span>
+                }
+                <span class="small"><span class="sim-swatch sim-band-nodata" aria-hidden="true"></span>@T("No data") (@WorldCountries.All.Count(shape => CountryBandClass(shape.Code) == "sim-band-nodata"))</span>
+            </div>
+
+            <svg class="sim-map" viewBox="0 0 1000 470" aria-hidden="true" data-testid="@TestIds.StockIndicesMap">
+                @foreach (var shape in WorldCountries.All)
+                {
+                    <path d="@shape.Path" class="country @CountryBandClass(shape.Code)" data-code="@shape.Code">
+                        <title>@Tooltip(shape)</title>
+                    </path>
+                }
+            </svg>
+
+            <p class="small text-muted mt-2 mb-0">@T("Countries shown in grey have no index in the list. Hong Kong and Singapore are too small to be drawn on this map, and the Euro Stoxx 50 covers several countries: they are listed in the table.")</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h2 class="h5">@T("Indices")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.StockIndicesTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Index")</th>
+                            <th scope="col">@T("Country")</th>
+                            <th scope="col" class="text-end">@T("Level")</th>
+                            <th scope="col" class="text-end">@F("Change over {0}", TimeframeLabel(_timeframe))</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var level in _levels)
+                        {
+                            var change = ChangeOf(level.Index.Code);
+                            <tr>
+                                <th scope="row">
+                                    <span class="sim-swatch @ChangeBandClass(change)" aria-hidden="true"></span>@level.Index.Name
+                                </th>
+                                <td>@CountryName(level.Index.CountryCode)</td>
+                                <td class="text-end">@Level(level)</td>
+                                <td class="text-end">@Change(change)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @T("A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for all. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The figures come from Yahoo Finance and may be late, incomplete or revised.")
+                <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private const int BandCount = 4;
+
+    private static readonly StockIndexTimeframe[] Timeframes = Enum.GetValues<StockIndexTimeframe>();
+
+    private IReadOnlyList<StockIndexLevel> _levels = [];
+
+    private IReadOnlyDictionary<string, IReadOnlyList<StockIndexCandle>> _history = new Dictionary<string, IReadOnlyList<StockIndexCandle>>(StringComparer.Ordinal);
+
+    // The first index of each country, in catalog order: the one the map colours the country by.
+    private Dictionary<string, StockIndexLevel> _primaryByCountry = [];
+
+    // Every index of each country, for the tooltip.
+    private Dictionary<string, List<StockIndexLevel>> _levelsByCountry = [];
+
+    // The change of each index over the selected timeframe, by index code. Null when the history does not reach back that far.
+    private Dictionary<string, decimal?> _changes = [];
+
+    private StockIndexTimeframe _timeframe = StockIndexTimeframe.Day;
+
+    private DateOnly _asOf;
+
+    protected override void OnInitialized()
+    {
+        _levels = Indices.Latest;
+        _history = Indices.History;
+        _primaryByCountry = new Dictionary<string, StockIndexLevel>(StringComparer.Ordinal);
+        _levelsByCountry = new Dictionary<string, List<StockIndexLevel>>(StringComparer.Ordinal);
+        foreach (var level in _levels.Where(level => level.Index.CountryCode is not null))
+        {
+            var code = level.Index.CountryCode!;
+            _primaryByCountry.TryAdd(code, level);
+            if (!_levelsByCountry.TryGetValue(code, out var list))
+            {
+                _levelsByCountry[code] = list = [];
+            }
+
+            list.Add(level);
+        }
+
+        _asOf = _levels.Count > 0 ? _levels.Max(level => level.Date) : default;
+        RecomputeChanges();
+    }
+
+    private void SelectTimeframe(StockIndexTimeframe timeframe)
+    {
+        _timeframe = timeframe;
+        RecomputeChanges();
+    }
+
+    private void RecomputeChanges()
+    {
+        _changes = _levels.ToDictionary(
+            level => level.Index.Code,
+            level => StockIndexChange.ChangePercent(CandlesOf(level.Index.Code), _timeframe),
+            StringComparer.Ordinal);
+    }
+
+    private IReadOnlyList<StockIndexCandle> CandlesOf(string code) =>
+        _history.TryGetValue(code, out var candles) ? candles : [];
+
+    private decimal? ChangeOf(string code) => _changes.TryGetValue(code, out var change) ? change : null;
+
+    /// <summary>The change in percent that separates the colour bands. The bands widen with the timeframe, so a year is not all one colour.</summary>
+    private static int Threshold(StockIndexTimeframe timeframe) => timeframe switch
+    {
+        StockIndexTimeframe.Day => 1,
+        StockIndexTimeframe.Week => 2,
+        StockIndexTimeframe.Month => 4,
+        StockIndexTimeframe.Quarter => 7,
+        StockIndexTimeframe.Year => 15,
+        StockIndexTimeframe.FiveYears => 40,
+        _ => 50,
+    };
+
+    /// <summary>The colour band of a change: 0 is a fall beyond the threshold, 1 a smaller fall, 2 a smaller rise, 3 a rise beyond the threshold.</summary>
+    private int BandOf(decimal? change)
+    {
+        if (change is not { } value)
+        {
+            return -1;
+        }
+
+        var threshold = Threshold(_timeframe);
+        return value < -threshold ? 0 : value < 0m ? 1 : value < threshold ? 2 : 3;
+    }
+
+    private string BandLabel(int band)
+    {
+        var threshold = Threshold(_timeframe);
+        return band switch
+        {
+            0 => F("Falling by more than {0}%", threshold),
+            1 => F("Falling by up to {0}%", threshold),
+            2 => F("Rising by up to {0}%", threshold),
+            _ => F("Rising by more than {0}%", threshold),
+        };
+    }
+
+    private static string TimeframeLabel(StockIndexTimeframe timeframe) => timeframe switch
+    {
+        StockIndexTimeframe.Day => T("1 day"),
+        StockIndexTimeframe.Week => T("1 week"),
+        StockIndexTimeframe.Month => T("1 month"),
+        StockIndexTimeframe.Quarter => T("3 months"),
+        StockIndexTimeframe.Year => T("1 year"),
+        StockIndexTimeframe.FiveYears => T("5 years"),
+        _ => T("All"),
+    };
+
+    private string CountryBandClass(string code) => ChangeBandClass(_primaryByCountry.TryGetValue(code, out var level) ? ChangeOf(level.Index.Code) : null);
+
+    private string ChangeBandClass(decimal? change)
+    {
+        var band = BandOf(change);
+        return band < 0 ? "sim-band-nodata" : $"sim-band-{band}";
+    }
+
+    private string Tooltip(WorldCountryShape shape)
+    {
+        if (!_levelsByCountry.TryGetValue(shape.Code, out var levels))
+        {
+            return $"{shape.Name}: {T("No data")}";
+        }
+
+        var indices = string.Join("; ", levels.Select(level => $"{level.Index.Name} {Level(level)} ({Change(ChangeOf(level.Index.Code))})"));
+        return $"{shape.Name}: {indices}";
+    }
+
+    private string CountryName(string? countryCode)
+    {
+        if (countryCode is null)
+        {
+            return T("Euro area");
+        }
+
+        return WorldCountries.All.FirstOrDefault(shape => shape.Code == countryCode)?.Name ?? countryCode;
+    }
+
+    private static string Level(StockIndexLevel level) =>
+        level.Close.ToString("#,##0.00", CultureInfo.CurrentCulture) + " " + level.Index.Currency;
+
+    private static string Change(decimal? changePercent) =>
+        changePercent is { } change
+            ? change.ToString("+0.00;-0.00;0.00", CultureInfo.CurrentCulture) + "%"
+            : "–";
+}

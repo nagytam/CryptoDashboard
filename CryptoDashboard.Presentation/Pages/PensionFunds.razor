@@ -1,0 +1,183 @@
+@page "/pension-funds"
+@using System.Globalization
+@using CryptoDashboard.Application.PensionFunds
+@using CryptoDashboard.Domain.PensionFunds
+@using CryptoDashboard.Services
+@inject IPensionFundRates Rates
+@inject SettingsStore UserSettings
+@inject TimeProvider Time
+
+<PageTitle>@T("Pension funds") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Rates")</span>
+    <h1 data-testid="@TestIds.PensionFundsHeading">@T("Pension funds")</h1>
+    <p class="page-lead">
+        @T("The interest rates Swiss pension funds pay on the retirement assets of the occupational pension (BVG). The legal minimum rate is set by the Federal Council each year. The average rates from the pension fund studies show what the funds actually credited.")
+    </p>
+    @if (_list is not null)
+    {
+        <p class="small text-muted" data-testid="@TestIds.PensionFundsAsOf">@F("Rates compiled on {0}.", _list.AsOf.ToString("d MMMM yyyy", CultureInfo.CurrentCulture))</p>
+    }
+</header>
+
+@if (_list is null)
+{
+    <div class="alert alert-warning">@T("No pension fund rates are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4" data-testid="@TestIds.PensionFundsStats">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@F("BVG minimum rate in {0}", _currentYear)</div>
+                <div class="h4 mb-0">@(_inForce is null ? T("No data") : Percent(_inForce.RatePercent))</div>
+                <div class="small text-muted">@T("Set by the Federal Council")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@F("BVG minimum rate in {0}", _currentYear + 1)</div>
+                <div class="h4 mb-0">@(_next is null ? T("No data") : Percent(_next.RatePercent))</div>
+                <div class="small text-muted">@T("Set by the Federal Council")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@(_latestAverage is null ? T("Average rate credited by the funds") : F("Average rate credited in {0}", _latestAverage.Year))</div>
+                <div class="h4 mb-0">@(_latestAverage is null ? T("No data") : Percent(_latestAverage.RatePercent))</div>
+                <div class="small text-muted">@(_latestAverage?.Study ?? string.Empty)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@T("Highest BVG minimum since 1985")</div>
+                <div class="h4 mb-0">@(_highest is null ? T("No data") : Percent(_highest.RatePercent))</div>
+                <div class="small text-muted">@(_highest is null ? string.Empty : F("In {0}", _highest.Year))</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("BVG minimum rate by year")</h2>
+            <div class="table-responsive" style="max-height: 36rem; overflow-y: auto;">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.PensionFundsBvgTable">
+                    <thead class="sticky-top">
+                        <tr>
+                            <th scope="col">@T("Year")</th>
+                            <th scope="col" style="width: 60%;">@T("BVG minimum rate")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var rate in _bvgNewestFirst)
+                        {
+                            <tr>
+                                <th scope="row" class="fw-normal">@rate.Year</th>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="text-nowrap" style="min-width: 4.5rem;">@Percent(rate.RatePercent)</span>
+                                        <div class="progress flex-grow-1" style="height: .5rem;" aria-hidden="true">
+                                            <div class="progress-bar" style="width: @Width(rate.RatePercent)%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4" data-testid="@TestIds.PensionFundsAverageTable">
+        <div class="card-body">
+            <h2 class="h5">@T("Average rate credited by the funds")</h2>
+            @if (_list.Averages.Count == 0)
+            {
+                <p class="text-muted mb-0">@T("No average rate is compiled.")</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">@T("Year")</th>
+                                <th scope="col">@T("Study")</th>
+                                <th scope="col">@T("Average rate")</th>
+                                <th scope="col">@T("Basis")</th>
+                                <th scope="col">@T("Funds")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var average in _list.Averages)
+                            {
+                                <tr>
+                                    <td>@average.Year</td>
+                                    <th scope="row" class="fw-normal">@average.Study</th>
+                                    <td class="text-nowrap">@Percent(average.RatePercent)</td>
+                                    <td>@T(average.Basis)</td>
+                                    <td>@(average.FundCount?.ToString("N0", CultureInfo.CurrentCulture) ?? T("Not stated"))</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            <p class="small text-muted mt-2 mb-0">
+                @T("The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2025 were not found, so they are not shown.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The figures are a snapshot, not live data, and this page is not financial or legal advice. Your own pension fund's annual statement shows the rate it credits to your retirement assets.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private PensionFundRateList? _list;
+    private IReadOnlyList<BvgMinimumRate> _bvgNewestFirst = [];
+    private BvgMinimumRate? _inForce;
+    private BvgMinimumRate? _next;
+    private BvgMinimumRate? _highest;
+    private PensionFundAverageRate? _latestAverage;
+    private int _currentYear;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        _list = Rates.For(settings.PensionFundRateSource);
+        _currentYear = Time.GetUtcNow().Year;
+
+        if (_list is null)
+        {
+            return;
+        }
+
+        _bvgNewestFirst = _list.BvgMinimum.OrderByDescending(rate => rate.Year).ToList();
+        _inForce = _list.BvgMinimum.LastOrDefault(rate => rate.Year <= _currentYear);
+        _next = _list.BvgMinimum.FirstOrDefault(rate => rate.Year == _currentYear + 1);
+        _highest = _list.BvgMinimum
+            .OrderByDescending(rate => rate.RatePercent)
+            .ThenBy(rate => rate.Year)
+            .FirstOrDefault();
+        _latestAverage = _list.Averages
+            .OrderByDescending(average => average.Year)
+            .FirstOrDefault();
+    }
+
+    private static string Percent(decimal ratePercent) =>
+        ratePercent.ToString("0.00", CultureInfo.CurrentCulture) + "%";
+
+    private decimal Width(decimal ratePercent) =>
+        _highest is { RatePercent: > 0m } ? Math.Round(ratePercent / _highest.RatePercent * 100m, 1) : 0m;
+}

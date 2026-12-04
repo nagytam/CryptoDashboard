@@ -81,8 +81,9 @@ public sealed class AssistantService(
     private string BuildSystemPrompt()
     {
         var text = new StringBuilder()
-            .AppendLine("You answer questions about cryptocurrency daily prices in USD.")
-            .AppendLine("Use the tools for every price, date, percentage or comparison. Do not guess or recall prices from memory.")
+            .AppendLine("You answer questions about the data of this dashboard: cryptocurrency prices in USD, live prices, price forecasts, " +
+                        "the economy, exchange rates, stocks, large holders, crypto regulation, banks and Säule 3a rates.")
+            .AppendLine("Use the tools for every price, date, figure, percentage or comparison. Do not guess or recall figures from memory.")
             .AppendLine("When a tool result has the numbers, quote them exactly, with their dates.")
             .AppendLine("If the tools do not cover the question, say so plainly.")
             .Append("Today is ").Append(PriceFormatting.Date(DateOnly.FromDateTime(time.GetUtcNow().UtcDateTime))).Append(". ");

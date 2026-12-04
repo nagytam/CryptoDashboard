@@ -1,8 +1,11 @@
+using CryptoDashboard.Domain.Banks;
 using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Holders;
 using CryptoDashboard.Domain.Mortgages;
+using CryptoDashboard.Domain.PensionFunds;
 using CryptoDashboard.Domain.Pillar3a;
 using CryptoDashboard.Domain.Regulation;
+using CryptoDashboard.Domain.StockIndices;
 using CryptoDashboard.Domain.Stocks;
 
 namespace CryptoDashboard.Domain.Prices;
@@ -36,11 +39,20 @@ public enum DataSourceKind
 
     /// <summary>The account with the largest balance of each coin. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
     LargestHolders,
+
+    /// <summary>The daily candles of the major stock market indices. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
+    StockIndices,
+
     /// <summary>The Säule 3a account rates of the Swiss providers. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
     Pillar3a,
 
     /// <summary>The mortgage interest rates of the Swiss providers. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
     MortgageOfferings,
+    /// <summary>The largest banks and their crypto policy. It is compiled ahead of time and embedded in the web app.</summary>
+    BankCryptoPolicy,
+
+    /// <summary>The BVG minimum interest rates and the average rates of the pension funds. It is compiled ahead of time and embedded in the web app.</summary>
+    PensionFundRates,
 }
 
 /// <summary>A named data source of one kind. The name is the key the settings store.</summary>
@@ -64,6 +76,9 @@ public static class DataSources
         .. LargestHolderSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.LargestHolders)),
         .. Pillar3aSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Pillar3a)),
         .. MortgageSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.MortgageOfferings)),
+        .. BankCryptoPolicySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.BankCryptoPolicy)),
+        .. StockIndexSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.StockIndices)),
+        .. PensionFundRateSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.PensionFundRates)),
     ];
 
     /// <summary>The sources of one kind, in declaration order.</summary>

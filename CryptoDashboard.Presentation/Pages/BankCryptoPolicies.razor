@@ -1,0 +1,127 @@
+@page "/bank-crypto-policies"
+@using System.Globalization
+@using CryptoDashboard.Application.Banks
+@using CryptoDashboard.Domain.Banks
+@using CryptoDashboard.Services
+@inject IBankCryptoPolicies Policies
+@inject SettingsStore UserSettings
+
+<PageTitle>@T("Top 50 banks") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Compliance")</span>
+    <h1 data-testid="@TestIds.BankCryptoPolicyHeading">@T("Top 50 banks and their crypto policy")</h1>
+    <p class="page-lead">
+        @T("The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings.")
+    </p>
+    <p class="small text-muted">
+        @T("The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them.")
+    </p>
+    @if (_list is not null)
+    {
+        <p class="small text-muted" data-testid="@TestIds.BankCryptoPolicyAsOf">@F("Snapshot compiled {0}.", _list.AsOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_list is null)
+{
+    <div class="alert alert-warning">@T("No list of the top banks is embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3" data-testid="@TestIds.BankCryptoPolicyLegend">
+                <div class="btn-group segmented" role="group" aria-label="@T("Show banks with this crypto policy")">
+                    <button type="button" class="btn btn-sm @(_filter is null ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(_filter is null)" @onclick="() => SetFilter(null)">@T("All banks") (@_list.Banks.Count)</button>
+                    @foreach (var stance in Stances)
+                    {
+                        var count = _list.Banks.Count(b => b.Stance == stance);
+                        <button type="button" class="btn btn-sm @(_filter == stance ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(_filter == stance)" @onclick="() => SetFilter(stance)">
+                            <span class="bank-stance-swatch @StanceClass(stance)" aria-hidden="true"></span>@StanceLabel(stance) (@count)
+                        </button>
+                    }
+                </div>
+            </div>
+            <p class="small text-muted mb-0">
+                @T("Active: offers crypto trading or custody to clients. Limited: only part of an offer, such as funds, advice or a planned service. Exploring: pilots or stablecoin projects, no client service yet. Restricted: the rules of the country or the bank's policy bar or limit crypto. Not verified: no reliable source was found.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive" style="max-height: 40rem; overflow-y: auto;">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.BankCryptoPolicyTable">
+                    <thead class="sticky-top">
+                        <tr>
+                            <th scope="col">@T("Rank")</th>
+                            <th scope="col">@T("Bank")</th>
+                            <th scope="col">@T("Country")</th>
+                            <th scope="col" class="text-end">@T("Total assets (US$ bn)")</th>
+                            <th scope="col">@T("Crypto policy")</th>
+                            <th scope="col">@T("Summary")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var bank in VisibleBanks)
+                        {
+                            <tr>
+                                <td>@bank.Rank</td>
+                                <th scope="row">@bank.Name</th>
+                                <td>@bank.Country</td>
+                                <td class="text-end">@bank.TotalAssetsUsdBn.ToString("N1", CultureInfo.CurrentCulture)</td>
+                                <td><span class="bank-stance-badge @StanceClass(bank.Stance)">@StanceLabel(bank.Stance)</span></td>
+                                <td>@bank.Summary</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @T("Ranking by total assets as reported: S&P Global Market Intelligence, April 2026.") <a href="@BankCryptoPolicySources.TopBanks.Url" target="_blank" rel="noopener noreferrer">@BankCryptoPolicySources.TopBanks.Name</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private static readonly BankCryptoStance[] Stances = Enum.GetValues<BankCryptoStance>();
+
+    private BankCryptoPolicyList? _list;
+    private BankCryptoStance? _filter;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        _list = Policies.For(settings.BankCryptoPolicySource);
+    }
+
+    /// <summary>The banks the table shows: all of them, or only the chosen stance.</summary>
+    private IEnumerable<BankCryptoPolicy> VisibleBanks =>
+        _list is null ? []
+        : _filter is { } stance ? _list.Banks.Where(b => b.Stance == stance)
+        : _list.Banks;
+
+    private void SetFilter(BankCryptoStance? stance) => _filter = stance;
+
+    private static string StanceClass(BankCryptoStance stance) => stance switch
+    {
+        BankCryptoStance.Active => "bank-stance-active",
+        BankCryptoStance.Limited => "bank-stance-limited",
+        BankCryptoStance.Exploring => "bank-stance-exploring",
+        BankCryptoStance.Restricted => "bank-stance-restricted",
+        _ => "bank-stance-notverified",
+    };
+
+    private static string StanceLabel(BankCryptoStance stance) => stance switch
+    {
+        BankCryptoStance.Active => T("Active"),
+        BankCryptoStance.Limited => T("Limited"),
+        BankCryptoStance.Exploring => T("Exploring"),
+        BankCryptoStance.Restricted => T("Restricted"),
+        _ => T("Not verified"),
+    };
+}
