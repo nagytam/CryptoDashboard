@@ -2269,4 +2269,31 @@
   <data name="Sources" xml:space="preserve">
     <value>Források</value>
   </data>
+  <data name="Institutional holders" xml:space="preserve">
+    <value>Intézményi tulajdonosok</value>
+  </data>
+  <data name="The companies and ETFs that hold the most of each coin, with the figure each one reports." xml:space="preserve">
+    <value>A cégek és ETF-ek, amelyek az egyes kriptovalutákból a legtöbbet birtokolják, a saját jelentésükben közölt adatokkal.</value>
+  </data>
+  <data name="Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete." xml:space="preserve">
+    <value>Minden szám a sorban megnevezett jelentésből származik, a feltüntetett dátummal. A listát kézzel karbantartjuk, nem élő adat. Csak elsődleges forrásból származó, dátummal ellátott adatok szerepelnek, ezért a lista nem teljes.</value>
+  </data>
+  <data name="No institutional holder data has been embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek beágyazva intézményi tulajdonosok adatai.</value>
+  </data>
+  <data name="Holder" xml:space="preserve">
+    <value>Tulajdonos</value>
+  </data>
+  <data name="As of" xml:space="preserve">
+    <value>Dátum</value>
+  </data>
+  <data name="ETF" xml:space="preserve">
+    <value>ETF</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Jelentés</value>
+  </data>
+  <data name="A company's holding is its own treasury; an ETF's holding is the coins held for its investors. The two are not the same measure, and neither is a recommendation." xml:space="preserve">
+    <value>Egy cég birtoka a saját kincstára; egy ETF birtoka a befektetői számára tartott kriptovaluta. A kettő nem ugyanaz a mérték, és egyik sem ajánlás.</value>
+  </data>
 </root>

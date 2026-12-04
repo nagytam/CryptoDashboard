@@ -103,6 +103,11 @@ public static class TestIds
     public const string LargestHoldersCount = "largest-holders-count";
     public const string LargestHoldersTable = "largest-holders-table";
 
+    // Institutional holders page
+    public const string InstitutionalHoldersHeading = "institutional-holders-heading";
+    public const string InstitutionalHoldersEmpty = "institutional-holders-empty";
+    public const string InstitutionalHoldersTable = "institutional-holders-table";
+
     // Economy page
     public const string EconomyHeading = "economy-heading";
     public const string EconomyMoneyLatest = "economy-money-latest";

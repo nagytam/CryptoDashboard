@@ -2269,4 +2269,31 @@
   <data name="Sources" xml:space="preserve">
     <value>Quellen</value>
   </data>
+  <data name="Institutional holders" xml:space="preserve">
+    <value>Institutionelle Inhaber</value>
+  </data>
+  <data name="The companies and ETFs that hold the most of each coin, with the figure each one reports." xml:space="preserve">
+    <value>Die Unternehmen und ETFs, die von jeder Münze am meisten halten, mit der Zahl, die jeder meldet.</value>
+  </data>
+  <data name="Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete." xml:space="preserve">
+    <value>Jede Zahl stammt aus dem in ihrer Zeile genannten Bericht, mit dem angegebenen Stichtag. Die Liste wird von Hand gepflegt und ist nicht live. Aufgeführt werden nur Zahlen mit Datum aus einer Primärquelle, daher ist die Liste nicht vollständig.</value>
+  </data>
+  <data name="No institutional holder data has been embedded in this build." xml:space="preserve">
+    <value>In diesem Build sind keine Daten zu institutionellen Inhabern eingebettet.</value>
+  </data>
+  <data name="Holder" xml:space="preserve">
+    <value>Inhaber</value>
+  </data>
+  <data name="As of" xml:space="preserve">
+    <value>Stand</value>
+  </data>
+  <data name="ETF" xml:space="preserve">
+    <value>ETF</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Bericht</value>
+  </data>
+  <data name="A company's holding is its own treasury; an ETF's holding is the coins held for its investors. The two are not the same measure, and neither is a recommendation." xml:space="preserve">
+    <value>Der Bestand eines Unternehmens ist sein eigener Schatz; der Bestand eines ETF sind die für seine Anleger gehaltenen Münzen. Beide sind nicht dieselbe Größe, und keine ist eine Empfehlung.</value>
+  </data>
 </root>

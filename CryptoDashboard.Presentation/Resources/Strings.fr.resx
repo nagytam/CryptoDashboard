@@ -2269,4 +2269,31 @@
   <data name="Sources" xml:space="preserve">
     <value>Sources</value>
   </data>
+  <data name="Institutional holders" xml:space="preserve">
+    <value>Détenteurs institutionnels</value>
+  </data>
+  <data name="The companies and ETFs that hold the most of each coin, with the figure each one reports." xml:space="preserve">
+    <value>Les entreprises et ETF qui détiennent le plus de chaque crypto, avec le chiffre que chacun publie.</value>
+  </data>
+  <data name="Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete." xml:space="preserve">
+    <value>Chaque chiffre provient du rapport indiqué dans sa ligne, à la date affichée. La liste est tenue à la main et n'est pas en temps réel. Seuls les chiffres datés issus d'une source primaire sont listés, la liste n'est donc pas complète.</value>
+  </data>
+  <data name="No institutional holder data has been embedded in this build." xml:space="preserve">
+    <value>Aucune donnée sur les détenteurs institutionnels n'est intégrée à cette version.</value>
+  </data>
+  <data name="Holder" xml:space="preserve">
+    <value>Détenteur</value>
+  </data>
+  <data name="As of" xml:space="preserve">
+    <value>Au</value>
+  </data>
+  <data name="ETF" xml:space="preserve">
+    <value>ETF</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Rapport</value>
+  </data>
+  <data name="A company's holding is its own treasury; an ETF's holding is the coins held for its investors. The two are not the same measure, and neither is a recommendation." xml:space="preserve">
+    <value>La détention d'une entreprise est sa propre trésorerie ; celle d'un ETF correspond aux cryptos détenues pour ses investisseurs. Ce ne sont pas la même mesure, et aucune n'est une recommandation.</value>
+  </data>
 </root>
