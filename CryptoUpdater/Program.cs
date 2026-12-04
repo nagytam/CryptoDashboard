@@ -37,9 +37,10 @@ using CryptoUpdater;
 // StockUpdater). A stock market is closed on weekends and holidays, so its candles have gaps and the gaps are not checked.
 // The candle files have the same format as the coin files: Date;Open;High;Low;Close;Volume.
 //
-// The commodity futures (gold, silver and crude oil, see CryptoDashboard.Domain.Commodities.CommodityCatalog): the daily candles
-// of the front-month Yahoo Finance futures contracts (GC=F, SI=F, CL=F), one file per commodity in the "commodities" subdirectory,
-// e.g. commodities/GOLD.txt.gz, in the same format as the coin files. The contract rolls at expiry, so the series can jump there.
+// The commodity futures (the most common commodities, see CryptoDashboard.Domain.Commodities.CommodityCatalog): the daily candles
+// of the front-month Yahoo Finance futures contracts (CL=F, BZ=F, NG=F, GC=F, SI=F, HG=F, PL=F, PA=F, ZC=F, ZW=F), one file per
+// commodity in the "commodities" subdirectory, e.g. commodities/GOLD.txt.gz, in the same format as the coin files. The contract
+// rolls at expiry, so the series can jump there.
 //
 // The Bitcoin network figures from blockchain.info, written to network/BitcoinNetwork.txt.gz, one row per day. The whole history
 // is downloaded on every run. Each column is a blockchain.info chart: hash rate (TH/s), difficulty, the number of transactions,
@@ -180,7 +181,7 @@ var holderUpdater = new LargestHolderUpdater(
     Path.Combine(outputDir, "holders", LargestHolderFile.FileName),
     [new XrpScanHolderSource(http), new BlockscoutHolderSource(http)]);
 
-// The commodity futures (gold, silver, oil): one candle file per series, in the "commodities" subdirectory.
+// The commodity futures: one candle file per series, in the "commodities" subdirectory.
 var commodityUpdater = new CommodityUpdater(
     Path.Combine(outputDir, "commodities"),
     new SymbolHistoryUpdater(),

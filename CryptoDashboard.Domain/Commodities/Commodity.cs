@@ -10,9 +10,16 @@ public static class CommodityCatalog
 {
     public static readonly IReadOnlyList<Commodity> All =
     [
+        new("OIL", "CL=F", "Crude oil (WTI)", "barrel", "USD"),
+        new("BRENT", "BZ=F", "Brent crude oil", "barrel", "USD"),
+        new("NATGAS", "NG=F", "Natural gas", "MMBtu", "USD"),
         new("GOLD", "GC=F", "Gold", "troy ounce", "USD"),
         new("SILVER", "SI=F", "Silver", "troy ounce", "USD"),
-        new("OIL", "CL=F", "Crude oil (WTI)", "barrel", "USD"),
+        new("COPPER", "HG=F", "Copper", "pound", "USD"),
+        new("PLATINUM", "PL=F", "Platinum", "troy ounce", "USD"),
+        new("PALLADIUM", "PA=F", "Palladium", "troy ounce", "USD"),
+        new("CORN", "ZC=F", "Corn", "bushel", "USD cents"),
+        new("WHEAT", "ZW=F", "Wheat", "bushel", "USD cents"),
     ];
 
     public static Commodity Get(string code) =>

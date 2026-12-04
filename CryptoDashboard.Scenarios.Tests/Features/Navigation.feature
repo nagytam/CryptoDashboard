@@ -18,6 +18,7 @@ Feature: Navigation
       | Settings    | Settings           |
       | Disclaimer  | Disclaimer         |
       | Prices      | Crypto prices      |
+      | Commodities | Commodities        |
       | Gold        | Gold               |
       | Bitcoin network | Bitcoin network |
       | Block explorer | Block explorer |
@@ -45,6 +46,7 @@ Feature: Navigation
       | crypto-markets | Crypto and stock markets |
       | halving        | Bitcoin halving    |
       | staking        | Staking yields and Treasury yields |
+      | commodities    | Commodities        |
       | gold           | Gold               |
       | silver         | Silver             |
       | oil            | Crude oil (WTI)    |

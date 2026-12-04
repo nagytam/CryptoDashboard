@@ -1,0 +1,139 @@
+@page "/commodities"
+@using System.Globalization
+@using CryptoDashboard.Application.Commodities
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Commodities
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject ICommodityPrices Prices
+
+<PageTitle>@T("Commodities") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Commodities")</span>
+    <h1>@T("Commodities")</h1>
+    <p class="page-lead">
+        @F("The {0} most common commodities: energy, precious and industrial metals, and grains. Each price is the daily close of its front-month futures contract.", _commodities.Count)
+    </p>
+    <p class="small text-muted">
+        @T("The prices are not live: they are retrieved ahead of time from Yahoo Finance and embedded in the app.")
+    </p>
+</header>
+
+<div class="table-card mb-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <caption class="visually-hidden">@T("The most common commodities. Select a commodity to show its chart and figures.")</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@T("Commodity")</th>
+                    <th scope="col" class="text-end">@T("Latest close")</th>
+                    <th scope="col" class="text-end">@T("1 month")</th>
+                    <th scope="col" class="text-end">@T("1 year")</th>
+                    <th scope="col" class="text-end">@T("5 years")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var commodity in _commodities)
+                {
+                    var candles = CandlesOf(commodity);
+                    var isSelected = commodity.Code == _selected.Code;
+                    <tr class="@(isSelected ? "table-active" : "")">
+                        <td>
+                            <button type="button" class="btn btn-link coin-link p-0 text-start" aria-pressed="@(isSelected ? "true" : "false")"
+                                    @onclick="() => Select(commodity)">@commodity.Name</button>
+                            <span class="coin-symbol">@commodity.Unit</span>
+                        </td>
+                        <td class="text-end">
+                            @(candles.Count == 0 ? T("n/a") : Price(candles[^1].Close) + " " + commodity.Currency)
+                        </td>
+                        <td class="text-end fw-semibold @PriceStyle.ChangeClass(Change(candles, StockIndexTimeframe.Month))">@Percent(Change(candles, StockIndexTimeframe.Month))</td>
+                        <td class="text-end fw-semibold @PriceStyle.ChangeClass(Change(candles, StockIndexTimeframe.Year))">@Percent(Change(candles, StockIndexTimeframe.Year))</td>
+                        <td class="text-end fw-semibold @PriceStyle.ChangeClass(Change(candles, StockIndexTimeframe.FiveYears))">@Percent(Change(candles, StockIndexTimeframe.FiveYears))</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5 mb-3">@_selected.Name</h2>
+        @if (_selectedCandles.Count == 0)
+        {
+            <div class="alert alert-warning">@T("No figures for this commodity are embedded in this build.")</div>
+        }
+        else
+        {
+            <div class="btn-group segmented mb-3" role="group" aria-label="@T("Chart range")">
+                @foreach (var timeframe in Ranges)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(timeframe == _range ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(timeframe == _range)"
+                            @onclick="() => _range = timeframe">@TimeframeLabel(timeframe)</button>
+                }
+            </div>
+            <SeriesLineChart Points="_chartPoints" AriaLabel="@F("{0} closes over the chosen range", _selected.Name)" />
+            <p class="small text-muted mt-2 mb-0">
+                @F("The daily close of the {0} futures contract, in {1} per {2}. Weekends and holidays have no close.", _selected.Name, _selected.Currency, _selected.Unit)
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The futures contract is the front month, and it changes at each expiry, so the line can jump where one contract ends and the next begins.")
+            </p>
+        }
+        <p class="small text-muted mt-2 mb-0">
+            @T("The figures come from Yahoo Finance and may be late, incomplete or revised.")
+            <a href="https://finance.yahoo.com/quote/@Uri.EscapeDataString(_selected.YahooSymbol)" target="_blank" rel="noopener noreferrer">Yahoo Finance</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            @T("This page is a snapshot embedded in the app, not live data, and is not investment advice.")
+        </p>
+    </div>
+</div>
+
+@code {
+    private static readonly StockIndexTimeframe[] Ranges = [StockIndexTimeframe.Month, StockIndexTimeframe.Year, StockIndexTimeframe.FiveYears, StockIndexTimeframe.All];
+
+    private IReadOnlyList<Commodity> _commodities = CommodityCatalog.All;
+    private Commodity _selected = CommodityCatalog.All[0];
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    private IReadOnlyList<StockIndexCandle> _selectedCandles => CandlesOf(_selected);
+
+    private IReadOnlyList<SeriesPoint> _chartPoints => _selectedCandles.Count == 0 ? [] : _selectedCandles
+        .Where(candle => candle.Date >= Start(_selectedCandles[^1].Date, _range))
+        .Select(candle => new SeriesPoint(candle.Date, candle.Close))
+        .ToList();
+
+    private IReadOnlyList<StockIndexCandle> CandlesOf(Commodity commodity) =>
+        Prices.History.TryGetValue(commodity.Code, out var candles) ? candles : [];
+
+    private static decimal? Change(IReadOnlyList<StockIndexCandle> candles, StockIndexTimeframe timeframe) =>
+        candles.Count == 0 ? null : StockIndexChange.ChangePercent(candles, timeframe);
+
+    private void Select(Commodity commodity)
+    {
+        _selected = commodity;
+    }
+
+    private static DateOnly Start(DateOnly latest, StockIndexTimeframe range) => range switch
+    {
+        StockIndexTimeframe.Month => latest.AddMonths(-1),
+        StockIndexTimeframe.Year => latest.AddYears(-1),
+        StockIndexTimeframe.FiveYears => latest.AddYears(-5),
+        _ => DateOnly.MinValue,
+    };
+
+    private static string TimeframeLabel(StockIndexTimeframe timeframe) => timeframe switch
+    {
+        StockIndexTimeframe.Month => T("1 month"),
+        StockIndexTimeframe.Year => T("1 year"),
+        StockIndexTimeframe.FiveYears => T("5 years"),
+        _ => T("All"),
+    };
+
+    private static string Price(decimal value) => DisplayFormat.Price(value);
+
+    private static string Percent(decimal? percent) => DisplayFormat.Percent(percent);
+}

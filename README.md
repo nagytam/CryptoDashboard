@@ -95,10 +95,11 @@ The run also downloads the US Treasury's constant maturity yields of 1, 5, 10 an
 `DGS10` and `DGS20`, percent per year) into `USDYield1Y.txt.gz`, `USDYield5Y.txt.gz`, `USDYield10Y.txt.gz` and
 `USDYield20Y.txt.gz`. They are the risk-free benchmark and are read through `IRiskFreeRateHistory`.
 
-The run also keeps the **commodity futures** up to date, from Yahoo Finance: gold (`GC=F`), silver (`SI=F`) and crude oil
-(WTI, `CL=F`). Each is the front-month contract, so the series rolls at each expiry and is not a spot price. One file per
-commodity is written to `commodities/<CODE>.txt.gz` (`GOLD`, `SILVER`, `OIL`) and read through `ICommodityPrices`. The Gold,
-Silver and Oil pages show them.
+The run also keeps the **commodity futures** up to date, from Yahoo Finance: the 10 most common commodities, crude oil (WTI,
+`CL=F`), Brent crude (`BZ=F`), natural gas (`NG=F`), gold (`GC=F`), silver (`SI=F`), copper (`HG=F`), platinum (`PL=F`),
+palladium (`PA=F`), corn (`ZC=F`) and wheat (`ZW=F`). Each is the front-month contract, so the series rolls at each expiry and
+is not a spot price. One file per commodity is written to `commodities/<CODE>.txt.gz` (`OIL`, `BRENT`, `NATGAS`, `GOLD`, ...)
+and read through `ICommodityPrices`. The Commodities page shows all of them, and the Gold, Silver and Oil pages show those three.
 
 The run also downloads the **Bitcoin network** figures from blockchain.info (hash rate, difficulty, transactions, fees in USD
 and unique addresses), one row per day in `network/BitcoinNetwork.txt.gz`, read through `IBitcoinNetwork`. The whole history
