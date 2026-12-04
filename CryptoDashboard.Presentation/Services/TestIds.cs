@@ -41,6 +41,7 @@ public static class TestIds
     public const string SettingsInflationSourceList = "settings-inflation-source-list";
     public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
+    public const string SettingsStockMarketSourceList = "settings-stock-market-source-list";
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
     public const string SettingsResetSources = "settings-reset-sources";
@@ -83,6 +84,17 @@ public static class TestIds
     public const string RiskFreeTable = "risk-free-table";
     public const string RiskFreeAsOf = "risk-free-as-of";
     public const string PageError = "page-error";
+
+    // Stock market page
+    public const string StockMarketHeading = "stock-market-heading";
+    public const string StockMarketEmpty = "stock-market-empty";
+    public const string StockMarketTotal = "stock-market-total";
+    public const string StockMarketTable = "stock-market-table";
+    public const string StockMarketChartCard = "stock-market-chart-card";
+    public const string StockMarketRangeButtons = "stock-market-range-buttons";
+    public const string StockMarketChartSummary = "stock-market-chart-summary";
+    public const string StockMarketChart = "stock-market-chart";
+    public const string StockMarketDetails = "stock-market-details";
 
     // Economy page
     public const string EconomyHeading = "economy-heading";

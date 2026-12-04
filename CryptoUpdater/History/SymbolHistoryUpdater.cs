@@ -47,7 +47,11 @@ internal sealed class SymbolHistoryUpdater
         }
 
         CandleValidator.Validate(source.Name, symbol, rows, newDates);
-        CandleGapChecker.Check(source.Name, symbol, before.Keys, rows.Keys);
+        // A gap is only a fault where the source has every day. A stock market is closed on weekends and holidays.
+        if (source.TradesEveryDay)
+        {
+            CandleGapChecker.Check(source.Name, symbol, before.Keys, rows.Keys);
+        }
 
         var changed = rows.Count != before.Count
             || rows.Any(kv => !before.TryGetValue(kv.Key, out var old) || old != kv.Value);

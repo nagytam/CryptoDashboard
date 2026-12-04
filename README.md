@@ -26,6 +26,8 @@ inside it, never the ones outside it.
   Yahoo Finance to `BTCUSDT.txt.gz`, ..., Binance Daily (public market data API) to `binance/BTCUSDT.txt.gz`, ...
   and Coinbase Daily (Coinbase Exchange market data API, USD pairs) to `coinbase/BTCUSDT.txt.gz`, ...
   Re-running it fetches the last stored day again, together with any newer days, and it logs every stored day whose values changed.
+  It also keeps the stock market up to date: the 20 largest companies by market capitalization of a fixed list of large
+  US-listed companies, from Yahoo Finance (see *Stock market* below).
 - `CryptoDashboard.Server/` – serves the published client, for local runs and the scenario tests.
 
 Unit tests sit next to each layer (`CryptoDashboard.*.Tests/`), and `CryptoDashboard.Scenarios.Tests/` holds
@@ -92,6 +94,15 @@ currencies on a given day, through US dollars.
 The run also downloads the US Treasury's constant maturity yields of 1, 5, 10 and 20 years (FRED series `DGS1`, `DGS5`,
 `DGS10` and `DGS20`, percent per year) into `USDYield1Y.txt.gz`, `USDYield5Y.txt.gz`, `USDYield10Y.txt.gz` and
 `USDYield20Y.txt.gz`. They are the risk-free benchmark and are read through `IRiskFreeRateHistory`.
+
+The run also keeps the **stock market** up to date, from Yahoo Finance. The candidate companies are listed in
+`CryptoUpdater/Stocks/StockUniverse.cs`, and every run quotes them and ranks them by market capitalization. The 20 largest are kept,
+with their valuation and financial figures, in `stocks/StockFundamentals.txt.gz`, and each has its daily candles in
+`stocks/<SYMBOL>.txt.gz` (for example `stocks/AAPL.txt.gz`). The candles are updated on every run. The company list is only
+taken again once a new trading session has closed, so it changes at most once a day. A candidate that Yahoo cannot quote is
+logged and left out of the ranking; fewer than 20 quoted companies is a failure. The stock market page reads these files
+through `IStockMarket`, and the Settings page shows Yahoo Finance as its source. A stock market is closed on weekends and
+holidays, so its candles have gaps, and the gap check that the coin files use does not apply to them.
 
 The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank
 are not downloaded. They are kept in `StaticRateDecisionCalendar` (`CryptoDashboard.Infrastructure/Economy`), from each

@@ -15,6 +15,7 @@
     <Project Path="CryptoDashboard.Application.Tests/CryptoDashboard.Application.Tests.csproj" />
     <Project Path="CryptoDashboard.Infrastructure.Tests/CryptoDashboard.Infrastructure.Tests.csproj" />
     <Project Path="CryptoDashboard.Presentation.Tests/CryptoDashboard.Presentation.Tests.csproj" />
+    <Project Path="CryptoUpdater.Tests/CryptoUpdater.Tests.csproj" />
     <Project Path="CryptoDashboard.Scenarios.Tests/CryptoDashboard.Scenarios.Tests.csproj" />
   </Folder>
 </Solution>

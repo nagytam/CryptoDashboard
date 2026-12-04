@@ -13,4 +13,9 @@
     <ProjectReference Include="../CryptoDashboard.Domain/CryptoDashboard.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The updater's pure parts are tested in CryptoUpdater.Tests. -->
+    <InternalsVisibleTo Include="CryptoUpdater.Tests" />
+  </ItemGroup>
+
 </Project>
