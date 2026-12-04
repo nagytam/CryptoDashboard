@@ -187,6 +187,9 @@
   <data name="Add holding" xml:space="preserve">
     <value>Add holding</value>
   </data>
+  <data name="After inflation" xml:space="preserve">
+    <value>After inflation</value>
+  </data>
   <data name="All banks" xml:space="preserve">
     <value>All banks</value>
   </data>
@@ -262,6 +265,24 @@
   <data name="Average error, no change" xml:space="preserve">
     <value>Average error, no change</value>
   </data>
+  <data name="Average rate" xml:space="preserve">
+    <value>Average rate</value>
+  </data>
+  <data name="Average rate credited by the funds" xml:space="preserve">
+    <value>Average rate credited by the funds</value>
+  </data>
+  <data name="Average rate credited in {0}" xml:space="preserve">
+    <value>Average rate credited in {0}</value>
+  </data>
+  <data name="BVG minimum rate" xml:space="preserve">
+    <value>BVG minimum rate</value>
+  </data>
+  <data name="BVG minimum rate by year" xml:space="preserve">
+    <value>BVG minimum rate by year</value>
+  </data>
+  <data name="BVG minimum rate in {0}" xml:space="preserve">
+    <value>BVG minimum rate in {0}</value>
+  </data>
   <data name="Back to prices" xml:space="preserve">
     <value>Back to prices</value>
   </data>
@@ -282,6 +303,9 @@
   </data>
   <data name="Bank" xml:space="preserve">
     <value>Bank</value>
+  </data>
+  <data name="Basis" xml:space="preserve">
+    <value>Basis</value>
   </data>
   <data name="Below" xml:space="preserve">
     <value>Below</value>
@@ -850,6 +874,9 @@
   <data name="From {0} to {1}" xml:space="preserve">
     <value>From {0} to {1}</value>
   </data>
+  <data name="Funds" xml:space="preserve">
+    <value>Funds</value>
+  </data>
   <data name="General" xml:space="preserve">
     <value>General</value>
   </data>
@@ -876,6 +903,9 @@
   </data>
   <data name="High {0}" xml:space="preserve">
     <value>High {0}</value>
+  </data>
+  <data name="Highest BVG minimum since 1985" xml:space="preserve">
+    <value>Highest BVG minimum since 1985</value>
   </data>
   <data name="Historical rate" xml:space="preserve">
     <value>Historical rate</value>
@@ -930,6 +960,9 @@
   </data>
   <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
     <value>Imported {0}, {1} already held and skipped, {2} rejected.</value>
+  </data>
+  <data name="In {0}" xml:space="preserve">
+    <value>In {0}</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Index</value>
@@ -1198,6 +1231,9 @@
   <data name="No alerts yet." xml:space="preserve">
     <value>No alerts yet.</value>
   </data>
+  <data name="No average rate is compiled." xml:space="preserve">
+    <value>No average rate is compiled.</value>
+  </data>
   <data name="No crypto regulation survey is embedded in this build." xml:space="preserve">
     <value>No crypto regulation survey is embedded in this build.</value>
   </data>
@@ -1242,6 +1278,9 @@
   </data>
   <data name="No pair moves together." xml:space="preserve">
     <value>No pair moves together.</value>
+  </data>
+  <data name="No pension fund rates are embedded in this build." xml:space="preserve">
+    <value>No pension fund rates are embedded in this build.</value>
   </data>
   <data name="No portfolio alerts yet." xml:space="preserve">
     <value>No portfolio alerts yet.</value>
@@ -1315,6 +1354,9 @@
   <data name="Not holding" xml:space="preserve">
     <value>Not holding</value>
   </data>
+  <data name="Not stated" xml:space="preserve">
+    <value>Not stated</value>
+  </data>
   <data name="Not streaming" xml:space="preserve">
     <value>Not streaming</value>
   </data>
@@ -1380,6 +1422,12 @@
   </data>
   <data name="Past accuracy" xml:space="preserve">
     <value>Past accuracy</value>
+  </data>
+  <data name="Pension fund rates data source" xml:space="preserve">
+    <value>Pension fund rates data source</value>
+  </data>
+  <data name="Pension funds" xml:space="preserve">
+    <value>Pension funds</value>
   </data>
   <data name="Per US dollar" xml:space="preserve">
     <value>Per US dollar</value>
@@ -1525,6 +1573,9 @@
   <data name="Rate of {0}" xml:space="preserve">
     <value>Rate of {0}</value>
   </data>
+  <data name="Rates compiled on {0}." xml:space="preserve">
+    <value>Rates compiled on {0}.</value>
+  </data>
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Rates on {0} (units of each currency per US dollar)</value>
   </data>
@@ -1651,6 +1702,9 @@
   <data name="Sell trigger:" xml:space="preserve">
     <value>Sell trigger:</value>
   </data>
+  <data name="Set by the Federal Council" xml:space="preserve">
+    <value>Set by the Federal Council</value>
+  </data>
   <data name="Setting categories" xml:space="preserve">
     <value>Setting categories</value>
   </data>
@@ -1771,6 +1825,9 @@
   <data name="Strongest positive correlations" xml:space="preserve">
     <value>Strongest positive correlations</value>
   </data>
+  <data name="Study" xml:space="preserve">
+    <value>Study</value>
+  </data>
   <data name="Summary" xml:space="preserve">
     <value>Summary</value>
   </data>
@@ -1782,6 +1839,9 @@
   </data>
   <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
     <value>The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings.</value>
+  </data>
+  <data name="The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts." xml:space="preserve">
+    <value>The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts.</value>
   </data>
   <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app.</value>
@@ -1800,6 +1860,9 @@
   </data>
   <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
     <value>The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines.</value>
+  </data>
+  <data name="The Pension funds page shows the BVG minimum interest rates and the average rates of the Swiss pension funds from the one source selected here. The figures are compiled ahead of time and embedded in the app." xml:space="preserve">
+    <value>The Pension funds page shows the BVG minimum interest rates and the average rates of the Swiss pension funds from the one source selected here. The figures are compiled ahead of time and embedded in the app.</value>
   </data>
   <data name="The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey." xml:space="preserve">
     <value>The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey.</value>
@@ -1854,6 +1917,9 @@
   </data>
   <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
     <value>The assistant is configured to use an HTTP endpoint</value>
+  </data>
+  <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2025 were not found, so they are not shown." xml:space="preserve">
+    <value>The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2025 were not found, so they are not shown.</value>
   </data>
   <data name="The baseline keeps the latest close for every day" xml:space="preserve">
     <value>The baseline keeps the latest close for every day</value>
@@ -1912,6 +1978,9 @@
   <data name="The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them." xml:space="preserve">
     <value>The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them.</value>
   </data>
+  <data name="The figures are a snapshot, not live data, and this page is not financial or legal advice. Your own pension fund&#x27;s annual statement shows the rate it credits to your retirement assets." xml:space="preserve">
+    <value>The figures are a snapshot, not live data, and this page is not financial or legal advice. Your own pension fund's annual statement shows the rate it credits to your retirement assets.</value>
+  </data>
   <data name="The figures come from Yahoo Finance and may be late, incomplete or revised." xml:space="preserve">
     <value>The figures come from Yahoo Finance and may be late, incomplete or revised.</value>
   </data>
@@ -1950,6 +2019,9 @@
   </data>
   <data name="The institute can be at most {0} characters." xml:space="preserve">
     <value>The institute can be at most {0} characters.</value>
+  </data>
+  <data name="The interest rates Swiss pension funds pay on the retirement assets of the occupational pension (BVG). The legal minimum rate is set by the Federal Council each year. The average rates from the pension fund studies show what the funds actually credited." xml:space="preserve">
+    <value>The interest rates Swiss pension funds pay on the retirement assets of the occupational pension (BVG). The legal minimum rate is set by the Federal Council each year. The average rates from the pension fund studies show what the funds actually credited.</value>
   </data>
   <data name="The known strategies have no buy or sell signals in the embedded history." xml:space="preserve">
     <value>The known strategies have no buy or sell signals in the embedded history.</value>
@@ -2280,6 +2352,9 @@
   </data>
   <data name="World map of crypto regulation by country" xml:space="preserve">
     <value>World map of crypto regulation by country</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Year</value>
   </data>
   <data name="Yield (%)" xml:space="preserve">
     <value>Yield (%)</value>

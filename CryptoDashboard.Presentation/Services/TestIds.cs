@@ -43,6 +43,7 @@ public static class TestIds
     public const string SettingsPillar3aSourceList = "settings-pillar-3a-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
     public const string SettingsBankCryptoPolicySourceList = "settings-bank-crypto-policy-source-list";
+    public const string SettingsPensionFundRateSourceList = "settings-pension-fund-rate-source-list";
     public const string SettingsStockMarketSourceList = "settings-stock-market-source-list";
     public const string SettingsStockIndicesSourceList = "settings-stock-indices-source-list";
     public const string SettingsLargestHoldersSourceList = "settings-largest-holders-source-list";
@@ -99,6 +100,12 @@ public static class TestIds
     public const string Pillar3aStats = "pillar-3a-stats";
     public const string Pillar3aTable = "pillar-3a-table";
     public const string Pillar3aRelatedRates = "pillar-3a-related-rates";
+
+    public const string PensionFundsHeading = "pension-funds-heading";
+    public const string PensionFundsAsOf = "pension-funds-as-of";
+    public const string PensionFundsStats = "pension-funds-stats";
+    public const string PensionFundsBvgTable = "pension-funds-bvg-table";
+    public const string PensionFundsAverageTable = "pension-funds-average-table";
 
     // Stock indices page
     public const string StockIndicesHeading = "stock-indices-heading";

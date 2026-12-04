@@ -4,6 +4,7 @@ using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Application.Forecasting;
 using CryptoDashboard.Application.Holders;
 using CryptoDashboard.Application.Institutions;
+using CryptoDashboard.Application.PensionFunds;
 using CryptoDashboard.Application.Pillar3a;
 using CryptoDashboard.Application.Prices;
 using CryptoDashboard.Application.Regulation;
@@ -51,6 +52,8 @@ public static class DependencyInjection
         services.AddSingleton<IAiTool>(sp => new GetCryptoRegulationTool(sp.GetRequiredService<ICryptoRegulationSurvey>()));
         services.AddSingleton<IAiTool>(sp => new GetBankCryptoPoliciesTool(sp.GetRequiredService<IBankCryptoPolicies>()));
         services.AddSingleton<IAiTool>(sp => new GetPillar3aRatesTool(sp.GetRequiredService<IPillar3aAccounts>()));
+        services.AddSingleton<IAiTool>(sp => new GetPensionFundRatesTool(
+            sp.GetRequiredService<IPensionFundRates>(), sp.GetRequiredService<TimeProvider>()));
 
         services.AddSingleton<AssistantService>(sp => new AssistantService(
             sp.GetRequiredService<IChatCompletionClient>(),

@@ -1,6 +1,7 @@
 using CryptoDashboard.Domain.Banks;
 using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Holders;
+using CryptoDashboard.Domain.PensionFunds;
 using CryptoDashboard.Domain.Pillar3a;
 using CryptoDashboard.Domain.Regulation;
 using CryptoDashboard.Domain.StockIndices;
@@ -46,6 +47,9 @@ public enum DataSourceKind
 
     /// <summary>The largest banks and their crypto policy. It is compiled ahead of time and embedded in the web app.</summary>
     BankCryptoPolicy,
+
+    /// <summary>The BVG minimum interest rates and the average rates of the pension funds. It is compiled ahead of time and embedded in the web app.</summary>
+    PensionFundRates,
 }
 
 /// <summary>A named data source of one kind. The name is the key the settings store.</summary>
@@ -70,6 +74,7 @@ public static class DataSources
         .. Pillar3aSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Pillar3a)),
         .. BankCryptoPolicySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.BankCryptoPolicy)),
         .. StockIndexSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.StockIndices)),
+        .. PensionFundRateSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.PensionFundRates)),
     ];
 
     /// <summary>The sources of one kind, in declaration order.</summary>
