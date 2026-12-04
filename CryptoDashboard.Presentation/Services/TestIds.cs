@@ -42,6 +42,7 @@ public static class TestIds
     public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
     public const string SettingsStockMarketSourceList = "settings-stock-market-source-list";
+    public const string SettingsLargestHoldersSourceList = "settings-largest-holders-source-list";
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
     public const string SettingsResetSources = "settings-reset-sources";
@@ -95,6 +96,12 @@ public static class TestIds
     public const string StockMarketChartSummary = "stock-market-chart-summary";
     public const string StockMarketChart = "stock-market-chart";
     public const string StockMarketDetails = "stock-market-details";
+
+    // Largest holders page
+    public const string LargestHoldersHeading = "largest-holders-heading";
+    public const string LargestHoldersEmpty = "largest-holders-empty";
+    public const string LargestHoldersCount = "largest-holders-count";
+    public const string LargestHoldersTable = "largest-holders-table";
 
     // Economy page
     public const string EconomyHeading = "economy-heading";

@@ -27,6 +27,8 @@
     <EmbeddedResource Include="Data\fx\*.txt.gz" LogicalName="fx/%(Filename)%(Extension)" />
     <!-- Stock market files from Yahoo Finance, in the "stocks" folder: the company list and one candle file per company. -->
     <EmbeddedResource Include="Data\stocks\*.txt.gz" LogicalName="stocks/%(Filename)%(Extension)" />
+    <!-- The largest holder of each coin, from XRPScan and Blockscout, in the "holders" folder. -->
+    <EmbeddedResource Include="Data\holders\*.txt.gz" LogicalName="holders/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\updated.txt" LogicalName="updated.txt" />
   </ItemGroup>
 
