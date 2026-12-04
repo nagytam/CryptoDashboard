@@ -1,6 +1,7 @@
 using CryptoDashboard.Domain.Banks;
 using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Holders;
+using CryptoDashboard.Domain.Network;
 using CryptoDashboard.Domain.Mortgages;
 using CryptoDashboard.Domain.PensionFunds;
 using CryptoDashboard.Domain.Pillar3a;
@@ -53,6 +54,9 @@ public enum DataSourceKind
 
     /// <summary>The BVG minimum interest rates and the average rates of the pension funds. It is compiled ahead of time and embedded in the web app.</summary>
     PensionFundRates,
+
+    /// <summary>A live stream of new Bitcoin blocks from a block explorer. The block explorer page streams it; it is not a price source.</summary>
+    LiveBlocks,
 }
 
 /// <summary>A named data source of one kind. The name is the key the settings store.</summary>
@@ -79,6 +83,7 @@ public static class DataSources
         .. BankCryptoPolicySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.BankCryptoPolicy)),
         .. StockIndexSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.StockIndices)),
         .. PensionFundRateSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.PensionFundRates)),
+        .. BlockStreamSources.All,
     ];
 
     /// <summary>The sources of one kind, in declaration order.</summary>
