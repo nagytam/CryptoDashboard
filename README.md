@@ -95,6 +95,20 @@ The run also downloads the US Treasury's constant maturity yields of 1, 5, 10 an
 `DGS10` and `DGS20`, percent per year) into `USDYield1Y.txt.gz`, `USDYield5Y.txt.gz`, `USDYield10Y.txt.gz` and
 `USDYield20Y.txt.gz`. They are the risk-free benchmark and are read through `IRiskFreeRateHistory`.
 
+The run also keeps the **commodity futures** up to date, from Yahoo Finance: gold (`GC=F`), silver (`SI=F`) and crude oil
+(WTI, `CL=F`). Each is the front-month contract, so the series rolls at each expiry and is not a spot price. One file per
+commodity is written to `commodities/<CODE>.txt.gz` (`GOLD`, `SILVER`, `OIL`) and read through `ICommodityPrices`. The Gold,
+Silver and Oil pages show them.
+
+The run also downloads the **Bitcoin network** figures from blockchain.info (hash rate, difficulty, transactions, fees in USD
+and unique addresses), one row per day in `network/BitcoinNetwork.txt.gz`, read through `IBitcoinNetwork`. The whole history
+is downloaded on every run, and the page for it is the Bitcoin network page.
+
+Some large one-day moves are real: the first listing days of a coin, and the rallies and crashes of 2017, 2018, 2021 and
+2024. The validator stops a run on any daily move above 50% so that a bad print is not stored. A move is listed in
+`CandleValidator.ConfirmedLargeMoves` only after it has been checked by hand: the new level holds in the days after it, or
+another venue shows the same close. Add a day there only after that check.
+
 The run also keeps the **stock market** up to date, from Yahoo Finance. The candidate companies are listed in
 `CryptoUpdater/Stocks/StockUniverse.cs`, and every run quotes them and ranks them by market capitalization. The 20 largest are kept,
 with their valuation and financial figures, in `stocks/StockFundamentals.txt.gz`, and each has its daily candles in

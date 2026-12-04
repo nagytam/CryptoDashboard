@@ -1,0 +1,82 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Localization
+
+@if (_line.Length > 0)
+{
+    <svg class="series-chart" viewBox="0 0 800 300" role="img" aria-label="@AriaLabel" preserveAspectRatio="none">
+        <polyline points="@_line" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="series-chart-scale small text-muted d-flex justify-content-between mt-1">
+        <span>@_firstLabel</span>
+        <span>@_lowLabel – @_highLabel</span>
+        <span>@_lastLabel</span>
+    </div>
+}
+
+@code {
+    private const int MaxPoints = 1000;
+
+    /// <summary>The points, oldest first. Points that cannot be drawn (zero or negative on a log scale) are skipped.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<SeriesPoint> Points { get; set; } = [];
+
+    /// <summary>Draws the values on a log10 scale, for series that span several orders of magnitude.</summary>
+    [Parameter]
+    public bool Logarithmic { get; set; }
+
+    /// <summary>The text read by screen readers for the chart.</summary>
+    [Parameter]
+    public string AriaLabel { get; set; } = string.Empty;
+
+    /// <summary>Formats the values in the scale labels. Defaults to the price format.</summary>
+    [Parameter]
+    public Func<decimal, string>? Format { get; set; }
+
+    private string _line = string.Empty;
+    private string _firstLabel = string.Empty;
+    private string _lastLabel = string.Empty;
+    private string _lowLabel = string.Empty;
+    private string _highLabel = string.Empty;
+
+    protected override void OnParametersSet()
+    {
+        var drawable = Points.Where(point => !Logarithmic || point.Value > 0m).ToList();
+        if (drawable.Count < 2)
+        {
+            _line = string.Empty;
+            return;
+        }
+
+        // Thin out long series: one point in every stride keeps the first and last points of the range.
+        var stride = Math.Max(1, drawable.Count / MaxPoints);
+        var sampled = drawable.Where((_, index) => index % stride == 0 || index == drawable.Count - 1).ToList();
+
+        var min = sampled.Min(point => Transform(point.Value));
+        var max = sampled.Max(point => Transform(point.Value));
+        var first = sampled[0].Date.DayNumber;
+        var last = sampled[^1].Date.DayNumber;
+        var span = Math.Max(1, last - first);
+        var height = max - min <= 0 ? 1d : max - min;
+
+        var points = sampled.Select(point =>
+        {
+            var x = (point.Date.DayNumber - first) * 800d / span;
+            var y = 300d - (Transform(point.Value) - min) / height * 290d - 5d;
+            return string.Create(CultureInfo.InvariantCulture, $"{x:0.#},{y:0.#}");
+        });
+
+        _line = string.Join(' ', points);
+        var format = Format ?? DisplayFormat.Price;
+        _firstLabel = sampled[0].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        _lastLabel = sampled[^1].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        _lowLabel = format(Inverse(min));
+        _highLabel = format(Inverse(max));
+    }
+
+    private double Transform(decimal value) => Logarithmic ? Math.Log10((double)value) : (double)value;
+
+    private decimal Inverse(double transformed) => Logarithmic
+        ? (decimal)Math.Pow(10d, transformed)
+        : (decimal)transformed;
+}

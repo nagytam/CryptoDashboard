@@ -1,0 +1,181 @@
+@page "/bitcoin-network"
+@using System.Globalization
+@using CryptoDashboard.Application.BitcoinNetwork
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Network
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IBitcoinNetwork Network
+
+<PageTitle>@T("Bitcoin network") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.BitcoinNetworkHeading">@T("Bitcoin network")</h1>
+    <p class="page-lead">
+        @T("The health of the Bitcoin network, day by day: the computing power that secures it, how hard mining is, how many transactions and addresses it sees, and the fees paid. Choose a metric to chart it.")
+    </p>
+    @if (_days.Count > 0)
+    {
+        <p class="small text-muted">@F("Latest day: {0}.", _days[^1].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_days.Count == 0)
+{
+    <div class="alert alert-warning">@T("No Bitcoin network figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        @foreach (var metric in Enum.GetValues<BitcoinNetworkMetric>())
+        {
+            var latest = LatestValue(metric);
+            <div class="col-6 col-lg-4 col-xl">
+                <div class="card h-100"><div class="card-body">
+                    <div class="stat-label">@Label(metric)</div>
+                    <div class="stat-value">@(latest is { } value ? Format(metric, value) : "–")</div>
+                </div></div>
+            </div>
+        }
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Metric")">
+                    @foreach (var metric in Enum.GetValues<BitcoinNetworkMetric>())
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(metric == _metric ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(metric == _metric)"
+                                @onclick="() => _metric = metric">@Label(metric)</button>
+                    }
+                </div>
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in Ranges)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@RangeLabel(range)</button>
+                    }
+                </div>
+            </div>
+
+            <SeriesLineChart Points="_points" Logarithmic="IsLogarithmic(_metric)" Format="v => Format(_metric, v)" AriaLabel="@F("{0} over the chosen range", Label(_metric))" />
+            <p class="small text-muted mt-2 mb-0">
+                @(IsLogarithmic(_metric)
+                    ? T("This chart is on a logarithmic scale, because the hash rate and the difficulty have grown by many times over the years.")
+                    : T("Days without a figure from the source are left out of the chart."))
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("The latest 30 days")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.BitcoinNetworkTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Day")</th>
+                            <th scope="col" class="text-end">@Label(BitcoinNetworkMetric.HashRate)</th>
+                            <th scope="col" class="text-end">@Label(BitcoinNetworkMetric.Difficulty)</th>
+                            <th scope="col" class="text-end">@Label(BitcoinNetworkMetric.Transactions)</th>
+                            <th scope="col" class="text-end">@Label(BitcoinNetworkMetric.Fees)</th>
+                            <th scope="col" class="text-end">@Label(BitcoinNetworkMetric.UniqueAddresses)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var day in _days.TakeLast(30).Reverse())
+                        {
+                            <tr>
+                                <th scope="row">@day.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</th>
+                                <td class="text-end">@Cell(BitcoinNetworkMetric.HashRate, day)</td>
+                                <td class="text-end">@Cell(BitcoinNetworkMetric.Difficulty, day)</td>
+                                <td class="text-end">@Cell(BitcoinNetworkMetric.Transactions, day)</td>
+                                <td class="text-end">@Cell(BitcoinNetworkMetric.Fees, day)</td>
+                                <td class="text-end">@Cell(BitcoinNetworkMetric.UniqueAddresses, day)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The figures are a snapshot embedded in this app, not live data, and this page is not investment advice. Hash rate is the estimate the network reports, in exahashes per second. Fees are the total paid in the day, in US dollars.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The figures come from blockchain.info and may be late, incomplete or revised.")
+                <a href="https://www.blockchain.com/explorer/charts" target="_blank" rel="noopener noreferrer">blockchain.info</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private static readonly StockIndexTimeframe[] Ranges = [StockIndexTimeframe.Month, StockIndexTimeframe.Year, StockIndexTimeframe.FiveYears, StockIndexTimeframe.All];
+
+    private IReadOnlyList<BitcoinNetworkDay> _days = [];
+
+    private BitcoinNetworkMetric _metric = BitcoinNetworkMetric.HashRate;
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized() => _days = Network.History;
+
+    private IReadOnlyList<SeriesPoint> _points => _days.Count == 0 ? [] : _days
+        .Where(day => day.Date >= Start(_days[^1].Date, _range))
+        .Select(day => BitcoinNetworkMetrics.ValueOf(day, _metric) is { } value ? new SeriesPoint(day.Date, value) : null)
+        .OfType<SeriesPoint>()
+        .ToList();
+
+    private decimal? LatestValue(BitcoinNetworkMetric metric) =>
+        _days.Select(day => BitcoinNetworkMetrics.ValueOf(day, metric)).LastOrDefault(value => value is not null);
+
+    private static bool IsLogarithmic(BitcoinNetworkMetric metric) =>
+        metric is BitcoinNetworkMetric.HashRate or BitcoinNetworkMetric.Difficulty;
+
+    private static DateOnly Start(DateOnly latest, StockIndexTimeframe range) => range switch
+    {
+        StockIndexTimeframe.Month => latest.AddMonths(-1),
+        StockIndexTimeframe.Year => latest.AddYears(-1),
+        StockIndexTimeframe.FiveYears => latest.AddYears(-5),
+        _ => DateOnly.MinValue,
+    };
+
+    private static string RangeLabel(StockIndexTimeframe range) => range switch
+    {
+        StockIndexTimeframe.Month => T("1 month"),
+        StockIndexTimeframe.Year => T("1 year"),
+        StockIndexTimeframe.FiveYears => T("5 years"),
+        _ => T("All"),
+    };
+
+    private static string Label(BitcoinNetworkMetric metric) => metric switch
+    {
+        BitcoinNetworkMetric.HashRate => T("Hash rate"),
+        BitcoinNetworkMetric.Difficulty => T("Difficulty"),
+        BitcoinNetworkMetric.Transactions => T("Transactions"),
+        BitcoinNetworkMetric.Fees => T("Fees (USD)"),
+        _ => T("Active addresses"),
+    };
+
+    private string Cell(BitcoinNetworkMetric metric, BitcoinNetworkDay day) =>
+        BitcoinNetworkMetrics.ValueOf(day, metric) is { } value ? Format(metric, value) : "–";
+
+    /// <summary>A value in the unit the page shows it in: exahashes per second, trillions, or a count or amount.</summary>
+    private static string Format(BitcoinNetworkMetric metric, decimal value) => metric switch
+    {
+        BitcoinNetworkMetric.HashRate => (value / 1_000_000m).ToString("#,##0.0", CultureInfo.CurrentCulture) + " EH/s",
+        BitcoinNetworkMetric.Difficulty => (value / 1_000_000_000_000m).ToString("#,##0.00", CultureInfo.CurrentCulture) + " T",
+        BitcoinNetworkMetric.Fees => value.ToString("#,##0", CultureInfo.CurrentCulture) + " USD",
+        _ => value.ToString("#,##0", CultureInfo.CurrentCulture),
+    };
+}

@@ -1,0 +1,146 @@
+@page "/crypto-tax"
+@using System.Globalization
+@using CryptoDashboard.Domain.Tax
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Maps
+@using CryptoDashboard.Services
+
+<PageTitle>@T("Crypto tax") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Economy and regulation")</span>
+    <h1 data-testid="@TestIds.CryptoTaxHeading">@T("Crypto tax")</h1>
+    <p class="page-lead">
+        @T("How the tax rules of each country treat a private investor's crypto gains, on a world map. Click a country to read its summary, or choose one from the list below the map.")
+    </p>
+    <div class="alert alert-warning small mt-3 mb-0">
+        @T("These summaries are a first draft. They have not yet been checked line by line against the official sources linked, and they are not tax advice. Check the official source, and a tax adviser, before you act.")
+    </div>
+</header>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex flex-wrap gap-3 mb-3 small">
+            @foreach (var treatment in Enum.GetValues<CryptoTaxTreatment>())
+            {
+                <span><span class="sim-swatch @TreatmentClass(treatment)" aria-hidden="true"></span>@TreatmentLabel(treatment) (@_rules.Count(rule => rule.Treatment == treatment))</span>
+            }
+            <span><span class="sim-swatch tax-band-none" aria-hidden="true"></span>@T("No summary yet") (@WorldCountries.All.Count(shape => !_byCode.ContainsKey(shape.Code)))</span>
+        </div>
+
+        <svg class="sim-map tax-map" viewBox="0 0 1000 470" role="group" aria-label="@T("World map of crypto tax treatment")" data-testid="@TestIds.CryptoTaxMap">
+            @foreach (var shape in WorldCountries.All)
+            {
+                var code = shape.Code;
+                var rule = _byCode.GetValueOrDefault(code);
+                <path d="@shape.Path"
+                      class="@PathClass(code, rule)"
+                      data-code="@(code)"
+                      @onclick="() => Select(code)">
+                    <title>@Tooltip(shape, rule)</title>
+                </path>
+            }
+        </svg>
+        <p class="small text-muted mt-2 mb-0">@T("Countries shown in grey do not have a summary yet.")</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <label for="tax-country" class="form-label fw-semibold">@T("Country")</label>
+        <select id="tax-country" class="form-select mb-3" style="max-width: 24rem" @onchange="OnCountryChosen">
+            <option value="" selected="@(_selected is null)">@T("Choose a country")</option>
+            @foreach (var rule in _rules)
+            {
+                <option value="@rule.CountryCode" selected="@(rule.CountryCode == _selected)">@rule.CountryName</option>
+            }
+        </select>
+
+        @if (_byCode.TryGetValue(_selected ?? string.Empty, out var chosen))
+        {
+            <h2 class="h5" data-testid="@TestIds.CryptoTaxDetail">@chosen.CountryName</h2>
+            <p class="mb-3"><span class="sim-swatch @TreatmentClass(chosen.Treatment)" aria-hidden="true"></span><span class="fw-semibold">@TreatmentLabel(chosen.Treatment)</span></p>
+            <dl class="row mb-0">
+                <dt class="col-sm-3">@T("Gains from selling or swapping")</dt>
+                <dd class="col-sm-9">@chosen.Gains</dd>
+                <dt class="col-sm-3">@T("Holding period")</dt>
+                <dd class="col-sm-9">@chosen.Holding</dd>
+                <dt class="col-sm-3">@T("Staking and mining")</dt>
+                <dd class="col-sm-9">@chosen.IncomeFromRewards</dd>
+                <dt class="col-sm-3">@T("Wealth tax")</dt>
+                <dd class="col-sm-9">@chosen.WealthTax</dd>
+                <dt class="col-sm-3">@T("Official source")</dt>
+                <dd class="col-sm-9">
+                    <a href="@chosen.SourceUrl" target="_blank" rel="noopener noreferrer">@chosen.SourceName</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                </dd>
+            </dl>
+        }
+        else
+        {
+            <p class="text-muted mb-0">@T("Choose a country on the map or in the list to read its summary.")</p>
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h2 class="h5">@T("All countries")</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0" data-testid="@TestIds.CryptoTaxTable">
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Country")</th>
+                        <th scope="col">@T("Treatment")</th>
+                        <th scope="col">@T("Official source")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var rule in _rules)
+                    {
+                        <tr class="@(rule.CountryCode == _selected ? "table-active" : "")">
+                            <th scope="row"><button type="button" class="btn btn-link p-0 text-start" @onclick="() => Select(rule.CountryCode)">@rule.CountryName</button></th>
+                            <td><span class="sim-swatch @TreatmentClass(rule.Treatment)" aria-hidden="true"></span>@TreatmentLabel(rule.Treatment)</td>
+                            <td><a href="@rule.SourceUrl" target="_blank" rel="noopener noreferrer">@rule.SourceName</a><span class="visually-hidden">@T("(opens in a new tab)")</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="small text-muted mt-2 mb-0">@T("Rates, thresholds and exemptions change. The official source is the reference, and this page is not investment or tax advice.")</p>
+    </div>
+</div>
+
+@code {
+    private readonly IReadOnlyList<CryptoTaxRule> _rules = CryptoTaxCatalog.All.OrderBy(rule => rule.CountryName, StringComparer.Ordinal).ToList();
+
+    private readonly Dictionary<string, CryptoTaxRule> _byCode = CryptoTaxCatalog.All.ToDictionary(rule => rule.CountryCode, StringComparer.Ordinal);
+
+    private string? _selected;
+
+    private void Select(string code) => _selected = _selected == code ? null : code;
+
+    private void OnCountryChosen(ChangeEventArgs e) =>
+        _selected = e.Value is string code && code.Length > 0 ? code : null;
+
+    private static string TreatmentClass(CryptoTaxTreatment treatment) => treatment switch
+    {
+        CryptoTaxTreatment.Taxed => "tax-band-taxed",
+        CryptoTaxTreatment.Conditional => "tax-band-conditional",
+        CryptoTaxTreatment.Exempt => "tax-band-exempt",
+        _ => "tax-band-unclear",
+    };
+
+    private static string TreatmentLabel(CryptoTaxTreatment treatment) => treatment switch
+    {
+        CryptoTaxTreatment.Taxed => T("Gains taxed"),
+        CryptoTaxTreatment.Conditional => T("Taxed in some cases"),
+        CryptoTaxTreatment.Exempt => T("Gains exempt for private investors"),
+        _ => T("Rules unsettled"),
+    };
+
+    private string PathClass(string code, CryptoTaxRule? rule) =>
+        "country " + (rule is null ? "tax-band-none" : TreatmentClass(rule.Treatment)) + (code == _selected ? " selected" : string.Empty);
+
+    private static string Tooltip(WorldCountryShape shape, CryptoTaxRule? rule) =>
+        rule is null ? $"{shape.Name}: {T("No summary yet")}" : $"{shape.Name}: {TreatmentLabel(rule.Treatment)}";
+}

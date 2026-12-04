@@ -62,7 +62,7 @@ public class EmbeddedPriceHistoryTests
         var history = new EmbeddedPriceHistory();
 
         CollectionAssert.AreEqual(
-            new[] { "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT" },
+            new[] { "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "BCHUSDT", "DOTUSDT", "TRXUSDT", "LTCUSDT" },
             history.Coins.Select(coin => coin.Symbol).ToArray());
         Assert.AreEqual("Bitcoin", history.Coins[0].Name);
         foreach (var coin in history.Coins)
@@ -78,7 +78,7 @@ public class EmbeddedPriceHistoryTests
 
         var binance = history.CoinsFrom(PriceSources.BinanceDaily.Name);
         CollectionAssert.AreEqual(
-            new[] { "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT" },
+            new[] { "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "BCHUSDT", "DOTUSDT", "TRXUSDT", "LTCUSDT" },
             binance.Select(coin => coin.Symbol).ToArray());
         foreach (var coin in binance)
         {
@@ -98,7 +98,7 @@ public class EmbeddedPriceHistoryTests
 
         var coinbase = history.CoinsFrom(PriceSources.CoinbaseDaily.Name);
         CollectionAssert.AreEqual(
-            new[] { "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT" },
+            new[] { "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "BCHUSDT", "DOTUSDT", "LTCUSDT" },
             coinbase.Select(coin => coin.Symbol).ToArray());
         foreach (var coin in coinbase)
         {

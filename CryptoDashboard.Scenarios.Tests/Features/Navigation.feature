@@ -18,6 +18,9 @@ Feature: Navigation
       | Settings    | Settings           |
       | Disclaimer  | Disclaimer         |
       | Prices      | Crypto prices      |
+      | Gold        | Gold               |
+      | Bitcoin network | Bitcoin network |
+      | Crypto tax  | Crypto tax         |
 
   Scenario Outline: A page opens directly at its address
     Given I open the page "<route>"
@@ -41,6 +44,11 @@ Feature: Navigation
       | crypto-markets | Crypto and stock markets |
       | halving        | Bitcoin halving    |
       | staking        | Staking yields and Treasury yields |
+      | gold           | Gold               |
+      | silver         | Silver             |
+      | oil            | Crude oil (WTI)    |
+      | bitcoin-network | Bitcoin network   |
+      | crypto-tax     | Crypto tax         |
 
   Scenario: An unknown address explains that the page was not found
     Given I open the page "no-such-page"

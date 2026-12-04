@@ -251,4 +251,12 @@ public static class TestIds
     public const string StakingTenYear = "staking-ten-year";
     public const string StakingTable = "staking-table";
     public const string StakingOutdated = "staking-outdated";
+
+    public const string CommodityHeading = "commodity-heading";
+    public const string BitcoinNetworkHeading = "bitcoin-network-heading";
+    public const string BitcoinNetworkTable = "bitcoin-network-table";
+    public const string CryptoTaxHeading = "crypto-tax-heading";
+    public const string CryptoTaxMap = "crypto-tax-map";
+    public const string CryptoTaxDetail = "crypto-tax-detail";
+    public const string CryptoTaxTable = "crypto-tax-table";
 }
