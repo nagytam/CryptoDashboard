@@ -3109,4 +3109,58 @@
   <data name="pp" xml:space="preserve">
     <value>pp</value>
   </data>
+  <data name="Consensus" xml:space="preserve">
+    <value>Consenso</value>
+  </data>
+  <data name="Blockchain" xml:space="preserve">
+    <value>Blockchain</value>
+  </data>
+  <data name="Proof of work and proof of stake" xml:space="preserve">
+    <value>Proof of work e proof of stake</value>
+  </data>
+  <data name="A blockchain has no central authority, so its nodes must agree on the next block without trusting one another. Proof of work and proof of stake are the two main ways to reach that agreement. Each is described below, with the coins that use it." xml:space="preserve">
+    <value>Una blockchain non ha un'autorità centrale, quindi i suoi nodi devono concordare il blocco successivo senza fidarsi l'uno dell'altro. Proof of work e proof of stake sono i due modi principali per raggiungere questo accordo. Ciascuno è descritto qui sotto, con le criptovalute che lo usano.</value>
+  </data>
+  <data name="Proof of work (PoW)" xml:space="preserve">
+    <value>Proof of work (PoW)</value>
+  </data>
+  <data name="Miners compete to find a number that makes the hash of a new block fall below a target. Finding it takes many attempts and so costs computing power and electricity, but anyone can check the answer with a single hash. The first miner to succeed adds the block and receives new coins and the transaction fees. Changing an old block would mean redoing its work and the work of every block after it, so the chain with the most work is the one that is trusted." xml:space="preserve">
+    <value>I miner gareggiano per trovare un numero che porta l'hash di un nuovo blocco sotto un valore obiettivo. Trovarlo richiede molti tentativi, quindi potenza di calcolo ed elettricità, ma chiunque può verificare la risposta con un solo hash. Il primo miner che ci riesce aggiunge il blocco e riceve nuove monete e le commissioni delle transazioni. Modificare un blocco vecchio significherebbe rifare il suo lavoro e quello di tutti i blocchi successivi, per questo si considera affidabile la catena con più lavoro.</value>
+  </data>
+  <data name="Strengths" xml:space="preserve">
+    <value>Punti di forza</value>
+  </data>
+  <data name="Security rests on real computing power, which is costly to fake. The rules are simple and have run for many years on the largest networks." xml:space="preserve">
+    <value>La sicurezza si basa su potenza di calcolo reale, costosa da falsificare. Le regole sono semplici e funzionano da molti anni sulle reti più grandi.</value>
+  </data>
+  <data name="Trade-offs" xml:space="preserve">
+    <value>Compromessi</value>
+  </data>
+  <data name="The network uses a lot of energy and needs specialised hardware. Mining pools can gather much of the computing power in a few hands." xml:space="preserve">
+    <value>La rete consuma molta energia e richiede hardware specializzato. I pool di mining possono concentrare gran parte della potenza di calcolo in poche mani.</value>
+  </data>
+  <data name="Ticker" xml:space="preserve">
+    <value>Simbolo</value>
+  </data>
+  <data name="Variant" xml:space="preserve">
+    <value>Variante</value>
+  </data>
+  <data name="Proof of stake (PoS)" xml:space="preserve">
+    <value>Proof of stake (PoS)</value>
+  </data>
+  <data name="Validators lock up coins as a stake. The protocol picks the validator for each block in proportion to its stake, often at random, and that validator checks the transactions and signs the block. A validator that signs two conflicting blocks or approves invalid ones loses part of its stake, which is called slashing. Confirming a block needs little computing power, so the network uses far less energy." xml:space="preserve">
+    <value>I validatori bloccano delle monete come garanzia (stake). Il protocollo sceglie il validatore di ogni blocco in proporzione allo stake, spesso a caso; quel validatore controlla le transazioni e firma il blocco. Un validatore che firma due blocchi in conflitto o approva blocchi non validi perde una parte del suo stake, il cosiddetto slashing. Confermare un blocco richiede poca potenza di calcolo, quindi la rete usa molta meno energia.</value>
+  </data>
+  <data name="Energy use is a small fraction of proof of work. An attacker needs to hold a large share of the staked coins, and misbehaviour can be punished directly." xml:space="preserve">
+    <value>Il consumo energetico è una frazione di quello del proof of work. Un attaccante deve controllare una quota grande delle monete in stake, e i comportamenti scorretti vengono puniti direttamente.</value>
+  </data>
+  <data name="Rewards follow the stake, so large holders gain more. The security depends on the penalty rules and on the coins being widely distributed." xml:space="preserve">
+    <value>Le ricompense seguono lo stake, quindi i grandi detentori guadagnano di più. La sicurezza dipende dalle regole di penalità e da una distribuzione ampia delle monete.</value>
+  </data>
+  <data name="The coins are the main networks of each mechanism and the variant names their core protocol, not a full description. Tron is delegated: its token holders vote for a small set of block producers. The networks change as they upgrade, so check their documentation for the current rules." xml:space="preserve">
+    <value>Le monete sono le reti principali di ciascun meccanismo, e la variante indica il protocollo centrale, non una descrizione completa. Tron è delegato: i detentori di token votano un piccolo gruppo di produttori di blocchi. Le reti cambiano con i loro aggiornamenti, quindi consulta la loro documentazione per le regole attuali.</value>
+  </data>
+  <data name="See the cryptography page for the signature and hash algorithms that these coins use." xml:space="preserve">
+    <value>Vai alla pagina crittografia per gli algoritmi di firma e hash usati da queste monete.</value>
+  </data>
 </root>

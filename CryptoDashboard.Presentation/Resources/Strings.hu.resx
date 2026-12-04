@@ -3109,4 +3109,58 @@
   <data name="pp" xml:space="preserve">
     <value>%-pont</value>
   </data>
+  <data name="Consensus" xml:space="preserve">
+    <value>Konszenzus</value>
+  </data>
+  <data name="Blockchain" xml:space="preserve">
+    <value>Blockchain</value>
+  </data>
+  <data name="Proof of work and proof of stake" xml:space="preserve">
+    <value>Munkabizonyíték és tétbizonyíték</value>
+  </data>
+  <data name="A blockchain has no central authority, so its nodes must agree on the next block without trusting one another. Proof of work and proof of stake are the two main ways to reach that agreement. Each is described below, with the coins that use it." xml:space="preserve">
+    <value>A blokkláncnak nincs központi hatósága, ezért csomópontjainak egymásban való bizalom nélkül kell megegyezniük a következő blokkról. A munkabizonyíték és a tétbizonyíték a két fő módszer erre. Mindkettőt lent ismertetjük, a használó kriptovaluták megnevezésével.</value>
+  </data>
+  <data name="Proof of work (PoW)" xml:space="preserve">
+    <value>Munkabizonyíték (PoW)</value>
+  </data>
+  <data name="Miners compete to find a number that makes the hash of a new block fall below a target. Finding it takes many attempts and so costs computing power and electricity, but anyone can check the answer with a single hash. The first miner to succeed adds the block and receives new coins and the transaction fees. Changing an old block would mean redoing its work and the work of every block after it, so the chain with the most work is the one that is trusted." xml:space="preserve">
+    <value>A bányászok versenyeznek azért, hogy megtaláljanak egy olyan számot, amelytől egy új blokk hash-e a célérték alá kerül. Ehhez sok próbálkozás kell, ezért számítási teljesítmény és áram kell hozzá, de a választ bárki ellenőrizheti egyetlen hash-sel. Az első sikeres bányász hozzáadja a blokkot, és új érmét, valamint a tranzakciós díjakat kapja. Egy régi blokk megváltoztatásához annak és az utána következő összes blokknak a munkáját újra kellene végezni, ezért a legtöbb munkát tartalmazó láncban bíznak.</value>
+  </data>
+  <data name="Strengths" xml:space="preserve">
+    <value>Erősségek</value>
+  </data>
+  <data name="Security rests on real computing power, which is costly to fake. The rules are simple and have run for many years on the largest networks." xml:space="preserve">
+    <value>A biztonság valódi számítási teljesítményen alapul, amelyet nehéz hamisítani. A szabályok egyszerűek, és évek óta működnek a legnagyobb hálózatokon.</value>
+  </data>
+  <data name="Trade-offs" xml:space="preserve">
+    <value>Kompromisszumok</value>
+  </data>
+  <data name="The network uses a lot of energy and needs specialised hardware. Mining pools can gather much of the computing power in a few hands." xml:space="preserve">
+    <value>A hálózat sok energiát fogyaszt, és speciális hardvert igényel. A bányászkészletek a számítási teljesítmény nagy részét kevés kézben összpontosíthatják.</value>
+  </data>
+  <data name="Ticker" xml:space="preserve">
+    <value>Jelölés</value>
+  </data>
+  <data name="Variant" xml:space="preserve">
+    <value>Változat</value>
+  </data>
+  <data name="Proof of stake (PoS)" xml:space="preserve">
+    <value>Tétbizonyíték (PoS)</value>
+  </data>
+  <data name="Validators lock up coins as a stake. The protocol picks the validator for each block in proportion to its stake, often at random, and that validator checks the transactions and signs the block. A validator that signs two conflicting blocks or approves invalid ones loses part of its stake, which is called slashing. Confirming a block needs little computing power, so the network uses far less energy." xml:space="preserve">
+    <value>A validátorok érmeket zárnak le letétként (stake). A protokoll minden blokkhoz a letét arányában választ validátort, gyakran véletlenszerűen; ez a validátor ellenőrzi a tranzakciókat és aláírja a blokkot. Az a validátor, amely két egymásnak ellentmondó blokkot ír alá, vagy érvénytelen blokkokat hagy jóvá, letétének egy részét elveszíti, ezt slashingnek nevezik. Egy blokk megerősítéséhez kevés számítási teljesítmény kell, ezért a hálózat jóval kevesebb energiát használ.</value>
+  </data>
+  <data name="Energy use is a small fraction of proof of work. An attacker needs to hold a large share of the staked coins, and misbehaviour can be punished directly." xml:space="preserve">
+    <value>Az energiafogyasztása a munkabizonyíték töredéke. A támadónak a letétbe helyezett érmék nagy részét kellene birtokolnia, a rossz magatartást pedig közvetlenül büntetik.</value>
+  </data>
+  <data name="Rewards follow the stake, so large holders gain more. The security depends on the penalty rules and on the coins being widely distributed." xml:space="preserve">
+    <value>A jutalmak a letét arányát követik, ezért a nagy birtokosok többet nyernek. A biztonság a büntetési szabályoktól és az érmék széles körű elosztásától függ.</value>
+  </data>
+  <data name="The coins are the main networks of each mechanism and the variant names their core protocol, not a full description. Tron is delegated: its token holders vote for a small set of block producers. The networks change as they upgrade, so check their documentation for the current rules." xml:space="preserve">
+    <value>Az érmék az egyes mechanizmusok főbb hálózatai, a változat pedig a fő protokollt nevezi meg, nem a teljes leírást. A Tron delegált: tokentulajdonosai a blokkkészítők egy kis csoportjára szavaznak. A hálózatok frissítéseikkel változnak, ezért az aktuális szabályokért nézd meg dokumentációjukat.</value>
+  </data>
+  <data name="See the cryptography page for the signature and hash algorithms that these coins use." xml:space="preserve">
+    <value>Az érmék által használt aláírási és hash-algoritmusokért nézd meg a kriptográfia oldalt.</value>
+  </data>
 </root>
