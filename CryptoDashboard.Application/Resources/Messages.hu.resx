@@ -58,119 +58,86 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="The model returned an empty answer." xml:space="preserve">
-    <value>A modell üres választ adott.</value>
-  </data>
-  <data name="The assistant stopped after {0} rounds of tool calls without an answer. Try a narrower question." xml:space="preserve">
-    <value>Az asszisztens {0} eszközhívási kör után válasz nélkül leállt. Próbáljon szűkebb kérdést feltenni.</value>
-  </data>
-  <data name="Browser reported: {0}" xml:space="preserve">
-    <value>A böngésző a következőt jelezte: {0}</value>
-  </data>
-  <data name="Use desktop Chrome" xml:space="preserve">
-    <value>Használjon asztali Chrome-ot</value>
-  </data>
-  <data name="The built-in model is available only in desktop Chrome. Check the version at chrome://version and update it under Chrome&#x27;s menu, Help, About Google Chrome." xml:space="preserve">
-    <value>A beépített modell csak asztali Chrome-ban érhető el. Ellenőrizze a verziót a chrome://version oldalon, és frissítse a Chrome menüjének Súgó, Google Chrome névjegye pontjában.</value>
-  </data>
-  <data name="Open the dashboard in a secure context" xml:space="preserve">
-    <value>Nyissa meg az irányítópultot biztonságos környezetben</value>
-  </data>
-  <data name="Use HTTPS or http://localhost. Chrome gives the Prompt API only in a secure context." xml:space="preserve">
-    <value>Használjon HTTPS-t vagy a http://localhost címet. A Chrome a Prompt API-t csak biztonságos környezetben adja.</value>
-  </data>
-  <data name="Enable the Prompt API flag" xml:space="preserve">
-    <value>Engedélyezze a Prompt API jelzőt</value>
-  </data>
-  <data name="Open chrome://flags/#prompt-api-for-gemini-nano and set it to Enabled. If the model stays unavailable, also try chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement). Relaunch Chrome after changing a flag. Flag names change between versions, so search the flags page if one is missing." xml:space="preserve">
-    <value>Nyissa meg a chrome://flags/#prompt-api-for-gemini-nano oldalt, és állítsa Enabled értékre. Ha a modell továbbra sem elérhető, próbálja ki a chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement) beállítást is. Jelzőmódosítás után indítsa újra a Chrome-ot. A jelzők nevei verziónként változnak, ezért ha egy hiányzik, keresse meg a jelzők oldalán.</value>
-  </data>
-  <data name="Meet the hardware and disk requirements" xml:space="preserve">
-    <value>Teljesítse a hardver- és lemezterület-követelményeket</value>
-  </data>
-  <data name="Chrome needs several gigabytes of free space on the profile&#x27;s drive (about 22 GB per Chrome&#x27;s documentation), and either a GPU with more than 4 GB of video memory or a CPU with at least 4 cores and 16 GB of RAM. Chrome reports the model as unavailable on devices that cannot run it." xml:space="preserve">
-    <value>A Chrome-nak több gigabájt szabad hely kell a profil meghajtóján (a Chrome dokumentációja szerint körülbelül 22 GB), valamint vagy legalább 4 GB videomemóriával rendelkező GPU, vagy legalább 4 maggal és 16 GB RAM-mal rendelkező CPU. A Chrome azokon az eszközökön, amelyek nem tudják futtatni a modellt, nem elérhetőként jelzi azt.</value>
-  </data>
-  <data name="Download the model" xml:space="preserve">
-    <value>Töltse le a modellt</value>
-  </data>
-  <data name="Open chrome://components, find Optimization Guide On Device Model and choose Check for update, then press Download Gemini Nano on this page. Chrome needs that click to start the download. The step completes when the model is available." xml:space="preserve">
-    <value>Nyissa meg a chrome://components oldalt, keresse meg az Optimization Guide On Device Model elemet, válassza a Frissítések keresése lehetőséget, majd ezen az oldalon nyomja meg a Gemini Nano letöltése gombot. A Chrome ehhez a kattintáshoz köti a letöltés indítását. A lépés akkor teljesül, ha a modell elérhető.</value>
-  </data>
-  <data name="Gemini Nano, in this browser" xml:space="preserve">
-    <value>Gemini Nano, ebben a böngészőben</value>
-  </data>
-  <data name="Ready. The assistant answers with this model." xml:space="preserve">
-    <value>Kész. Az asszisztens ezzel a modellel válaszol.</value>
-  </data>
-  <data name="Supported on this device, but not downloaded yet." xml:space="preserve">
-    <value>Ezen az eszközön támogatott, de még nincs letöltve.</value>
-  </data>
-  <data name="Chrome is downloading the model. Check again later." xml:space="preserve">
-    <value>A Chrome letölti a modellt. Később ellenőrizze újra.</value>
-  </data>
-  <data name="This page is not a secure context. Open it over HTTPS or as http://localhost." xml:space="preserve">
-    <value>Ez az oldal nem biztonságos környezet. Nyissa meg HTTPS-en vagy a http://localhost címen.</value>
-  </data>
-  <data name="This browser has no Prompt API. Use desktop Chrome." xml:space="preserve">
-    <value>Ez a böngésző nem rendelkezik Prompt API-val. Használjon asztali Chrome-ot.</value>
-  </data>
-  <data name="Chrome reports the model as unavailable on this device. Follow the checklist." xml:space="preserve">
-    <value>A Chrome szerint a modell ezen az eszközön nem elérhető. Kövesse az ellenőrzőlistát.</value>
+  <data name="(mobile)" xml:space="preserve">
+    <value>(mobil)</value>
   </data>
   <data name="Browser" xml:space="preserve">
     <value>Böngésző</value>
   </data>
-  <data name="Not Chrome" xml:space="preserve">
-    <value>Nem Chrome</value>
-  </data>
-  <data name="Chrome {0}" xml:space="preserve">
-    <value>Chrome {0}</value>
-  </data>
-  <data name="Platform" xml:space="preserve">
-    <value>Platform</value>
-  </data>
-  <data name="(mobile)" xml:space="preserve">
-    <value>(mobil)</value>
-  </data>
-  <data name="Secure context" xml:space="preserve">
-    <value>Biztonságos környezet</value>
-  </data>
-  <data name="Prompt API" xml:space="preserve">
-    <value>Prompt API</value>
-  </data>
-  <data name="Model state reported by Chrome" xml:space="preserve">
-    <value>A Chrome által jelentett modellállapot</value>
-  </data>
-  <data name="n/a" xml:space="preserve">
-    <value>n/a</value>
-  </data>
-  <data name="WebGPU" xml:space="preserve">
-    <value>WebGPU</value>
+  <data name="Browser reported: {0}" xml:space="preserve">
+    <value>A böngésző a következőt jelezte: {0}</value>
   </data>
   <data name="CPU threads" xml:space="preserve">
     <value>CPU-szálak</value>
   </data>
-  <data name="unknown" xml:space="preserve">
-    <value>ismeretlen</value>
+  <data name="Chrome is downloading the model. Check again later." xml:space="preserve">
+    <value>A Chrome letölti a modellt. Később ellenőrizze újra.</value>
+  </data>
+  <data name="Chrome needs several gigabytes of free space on the profile&#x27;s drive (about 22 GB per Chrome&#x27;s documentation), and either a GPU with more than 4 GB of video memory or a CPU with at least 4 cores and 16 GB of RAM. Chrome reports the model as unavailable on devices that cannot run it." xml:space="preserve">
+    <value>A Chrome-nak több gigabájt szabad hely kell a profil meghajtóján (a Chrome dokumentációja szerint körülbelül 22 GB), valamint vagy legalább 4 GB videomemóriával rendelkező GPU, vagy legalább 4 maggal és 16 GB RAM-mal rendelkező CPU. A Chrome azokon az eszközökön, amelyek nem tudják futtatni a modellt, nem elérhetőként jelzi azt.</value>
+  </data>
+  <data name="Chrome reports the model as unavailable on this device. Follow the checklist." xml:space="preserve">
+    <value>A Chrome szerint a modell ezen az eszközön nem elérhető. Kövesse az ellenőrzőlistát.</value>
+  </data>
+  <data name="Chrome {0}" xml:space="preserve">
+    <value>Chrome {0}</value>
+  </data>
+  <data name="Could not load the Gemini Nano bridge: {0}" xml:space="preserve">
+    <value>A Gemini Nano híd nem tölthető be: {0}</value>
   </data>
   <data name="Device memory" xml:space="preserve">
     <value>Eszközmemória</value>
   </data>
-  <data name="{0} GB (rounded by the browser)" xml:space="preserve">
-    <value>{0} GB (a böngésző kerekítette)</value>
+  <data name="Download the model" xml:space="preserve">
+    <value>Töltse le a modellt</value>
   </data>
-  <data name="yes" xml:space="preserve">
-    <value>igen</value>
+  <data name="Enable the Prompt API flag" xml:space="preserve">
+    <value>Engedélyezze a Prompt API jelzőt</value>
   </data>
-  <data name="no" xml:space="preserve">
-    <value>nem</value>
+  <data name="Gemini Nano, in this browser" xml:space="preserve">
+    <value>Gemini Nano, ebben a böngészőben</value>
+  </data>
+  <data name="Meet the hardware and disk requirements" xml:space="preserve">
+    <value>Teljesítse a hardver- és lemezterület-követelményeket</value>
+  </data>
+  <data name="Model state reported by Chrome" xml:space="preserve">
+    <value>A Chrome által jelentett modellállapot</value>
+  </data>
+  <data name="Not Chrome" xml:space="preserve">
+    <value>Nem Chrome</value>
+  </data>
+  <data name="Open chrome://components, find Optimization Guide On Device Model and choose Check for update, then press Download Gemini Nano on this page. Chrome needs that click to start the download. The step completes when the model is available." xml:space="preserve">
+    <value>Nyissa meg a chrome://components oldalt, keresse meg az Optimization Guide On Device Model elemet, válassza a Frissítések keresése lehetőséget, majd ezen az oldalon nyomja meg a Gemini Nano letöltése gombot. A Chrome ehhez a kattintáshoz köti a letöltés indítását. A lépés akkor teljesül, ha a modell elérhető.</value>
+  </data>
+  <data name="Open chrome://flags/#prompt-api-for-gemini-nano and set it to Enabled. If the model stays unavailable, also try chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement). Relaunch Chrome after changing a flag. Flag names change between versions, so search the flags page if one is missing." xml:space="preserve">
+    <value>Nyissa meg a chrome://flags/#prompt-api-for-gemini-nano oldalt, és állítsa Enabled értékre. Ha a modell továbbra sem elérhető, próbálja ki a chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement) beállítást is. Jelzőmódosítás után indítsa újra a Chrome-ot. A jelzők nevei verziónként változnak, ezért ha egy hiányzik, keresse meg a jelzők oldalán.</value>
+  </data>
+  <data name="Open the dashboard in a secure context" xml:space="preserve">
+    <value>Nyissa meg az irányítópultot biztonságos környezetben</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Platform</value>
+  </data>
+  <data name="Prompt API" xml:space="preserve">
+    <value>Prompt API</value>
+  </data>
+  <data name="Ready. The assistant answers with this model." xml:space="preserve">
+    <value>Kész. Az asszisztens ezzel a modellel válaszol.</value>
   </data>
   <data name="Sampling defaults" xml:space="preserve">
     <value>Mintavételezési alapértelmezések</value>
   </data>
-  <data name="topK {0} (max {1}), temperature {2} (max {3})" xml:space="preserve">
-    <value>topK {0} (max. {1}), hőmérséklet {2} (max. {3})</value>
+  <data name="Secure context" xml:space="preserve">
+    <value>Biztonságos környezet</value>
+  </data>
+  <data name="Supported on this device, but not downloaded yet." xml:space="preserve">
+    <value>Ezen az eszközön támogatott, de még nincs letöltve.</value>
+  </data>
+  <data name="The assistant stopped after {0} rounds of tool calls without an answer. Try a narrower question." xml:space="preserve">
+    <value>Az asszisztens {0} eszközhívási kör után válasz nélkül leállt. Próbáljon szűkebb kérdést feltenni.</value>
+  </data>
+  <data name="The built-in model is available only in desktop Chrome. Check the version at chrome://version and update it under Chrome&#x27;s menu, Help, About Google Chrome." xml:space="preserve">
+    <value>A beépített modell csak asztali Chrome-ban érhető el. Ellenőrizze a verziót a chrome://version oldalon, és frissítse a Chrome menüjének Súgó, Google Chrome névjegye pontjában.</value>
   </data>
   <data name="The model endpoint answered {0}: {1}" xml:space="preserve">
     <value>A modell végpontja {0} állapottal válaszolt: {1}</value>
@@ -178,7 +145,40 @@
   <data name="The model endpoint returned no choices." xml:space="preserve">
     <value>A modell végpontja nem adott vissza válaszlehetőséget.</value>
   </data>
-  <data name="Could not load the Gemini Nano bridge: {0}" xml:space="preserve">
-    <value>A Gemini Nano híd nem tölthető be: {0}</value>
+  <data name="The model returned an empty answer." xml:space="preserve">
+    <value>A modell üres választ adott.</value>
+  </data>
+  <data name="This browser has no Prompt API. Use desktop Chrome." xml:space="preserve">
+    <value>Ez a böngésző nem rendelkezik Prompt API-val. Használjon asztali Chrome-ot.</value>
+  </data>
+  <data name="This page is not a secure context. Open it over HTTPS or as http://localhost." xml:space="preserve">
+    <value>Ez az oldal nem biztonságos környezet. Nyissa meg HTTPS-en vagy a http://localhost címen.</value>
+  </data>
+  <data name="Use HTTPS or http://localhost. Chrome gives the Prompt API only in a secure context." xml:space="preserve">
+    <value>Használjon HTTPS-t vagy a http://localhost címet. A Chrome a Prompt API-t csak biztonságos környezetben adja.</value>
+  </data>
+  <data name="Use desktop Chrome" xml:space="preserve">
+    <value>Használjon asztali Chrome-ot</value>
+  </data>
+  <data name="WebGPU" xml:space="preserve">
+    <value>WebGPU</value>
+  </data>
+  <data name="n/a" xml:space="preserve">
+    <value>n/a</value>
+  </data>
+  <data name="no" xml:space="preserve">
+    <value>nem</value>
+  </data>
+  <data name="topK {0} (max {1}), temperature {2} (max {3})" xml:space="preserve">
+    <value>topK {0} (max. {1}), hőmérséklet {2} (max. {3})</value>
+  </data>
+  <data name="unknown" xml:space="preserve">
+    <value>ismeretlen</value>
+  </data>
+  <data name="yes" xml:space="preserve">
+    <value>igen</value>
+  </data>
+  <data name="{0} GB (rounded by the browser)" xml:space="preserve">
+    <value>{0} GB (a böngésző kerekítette)</value>
   </data>
 </root>
