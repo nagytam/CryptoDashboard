@@ -113,6 +113,15 @@ public static class TestIds
     public const string Pillar3aTable = "pillar-3a-table";
     public const string Pillar3aRelatedRates = "pillar-3a-related-rates";
 
+    // Payment costs page
+    public const string PaymentCostsHeading = "payment-costs-heading";
+    public const string PaymentCostsAsOf = "payment-costs-as-of";
+    public const string PaymentCostsCalculator = "payment-costs-calculator";
+    public const string PaymentCostsResult = "payment-costs-result";
+    public const string PaymentCostsPerPayment = "payment-costs-per-payment";
+    public const string PaymentCostsPerYear = "payment-costs-per-year";
+    public const string PaymentCostsEffective = "payment-costs-effective";
+    public const string PaymentCostsComparisonTable = "payment-costs-comparison-table";
     // Mortgage rates page
     public const string MortgageHeading = "mortgage-rates-heading";
     public const string MortgageAsOf = "mortgage-rates-as-of";
