@@ -19,7 +19,7 @@ else
         <span class="eyebrow">@CryptoLabels.CategoryLabel(algorithm.Category)</span>
         <h1 data-testid="@TestIds.CryptoDetailHeading">@algorithm.Name</h1>
         <p class="d-flex flex-wrap align-items-center gap-2 mb-2">
-            <span class="crypto-badge @CryptoLabels.StatusClass(algorithm.Status)" data-testid="@TestIds.CryptoDetailStatus">@CryptoLabels.StatusLabel(algorithm.Status)@(algorithm.StatusSince is { } year ? " " + F("since {0}", year) : "")</span>
+            <span class="crypto-badge @CryptoLabels.StatusClass(algorithm.Status)" data-testid="@TestIds.CryptoDetailStatus">@CryptoLabels.StatusLabel(algorithm.Status)@(algorithm.StatusSince is { } year ? " " + F("since year {0}", year) : "")</span>
             <span class="crypto-badge @CryptoLabels.QuantumClass(algorithm.Quantum)">@CryptoLabels.QuantumLabel(algorithm.Quantum)</span>
         </p>
         <p class="page-lead">@algorithm.Summary</p>
