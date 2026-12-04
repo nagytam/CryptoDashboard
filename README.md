@@ -209,6 +209,12 @@ next block, its strengths and trade-offs, and the coins that run it with their c
 Ouroboros). The coins are in `CryptoDashboard.Domain/Cryptography/ConsensusCoinCatalog.cs`; the texts are in the page
 itself and translated like the rest of the UI.
 
+## Block explorers
+
+Each coin page (`/coin/...`) links to the block explorer of its chain: mempool.space for BTC, Blockscout for ETH and
+XRPScan for XRP. The Bitcoin coin page also links to the live **Block explorer** page (`/block-explorer`). The explorers
+are listed in `CryptoDashboard.Domain/Explorers/BlockExplorer.cs`.
+
 ## Local development
 
 ```bash
