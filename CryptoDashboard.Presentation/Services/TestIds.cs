@@ -253,7 +253,6 @@ public static class TestIds
     public const string StakingTable = "staking-table";
     public const string StakingOutdated = "staking-outdated";
 
-    public const string CommodityHeading = "commodity-heading";
     public const string BitcoinNetworkHeading = "bitcoin-network-heading";
     public const string BitcoinNetworkTable = "bitcoin-network-table";
     public const string BlockExplorerHeading = "block-explorer-heading";
