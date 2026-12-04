@@ -2887,4 +2887,22 @@
   <data name="Blue dot: the year the algorithm was introduced. Green line: the years it was still considered safe. Diamond: the year it was declared broken (red) or deprecated (amber); the line then continues in that colour up to today." xml:space="preserve">
     <value>Blauer Punkt: das Jahr, in dem der Algorithmus eingeführt wurde. Grüne Linie: die Jahre, in denen er noch als sicher galt. Raute: das Jahr, in dem er als gebrochen (rot) oder als veraltet (gelb) erklärt wurde; die Linie läuft danach in dieser Farbe bis heute weiter.</value>
   </data>
+  <data name="Coins and the algorithms they rely on" xml:space="preserve">
+    <value>Kryptowährungen und die Algorithmen, auf die sie sich stützen</value>
+  </data>
+  <data name="Which coins rely on which algorithm. If an algorithm is broken, the coins in its row are the ones affected. Each coin lists its main primitives from this catalog, not every detail of its protocol." xml:space="preserve">
+    <value>Welche Kryptowährungen auf welchen Algorithmus setzen. Wird ein Algorithmus gebrochen, sind die Kryptowährungen in seiner Zeile betroffen. Jede Kryptowährung nennt ihre wichtigsten Verfahren aus diesem Katalog, nicht jedes Detail ihres Protokolls.</value>
+  </data>
+  <data name="Coins that rely on it" xml:space="preserve">
+    <value>Kryptowährungen, die darauf setzen</value>
+  </data>
+  <data name="Signatures" xml:space="preserve">
+    <value>Signaturen</value>
+  </data>
+  <data name="Hashing" xml:space="preserve">
+    <value>Hashing</value>
+  </data>
+  <data name="Bitcoin, Bitcoin Cash, Ethereum, Tron and Ripple sign with ECDSA on the secp256k1 curve, and Ethereum, Tron and Monero hash with Keccak-256. They are listed under the closest catalog entries, ECDSA (P-256) and SHA3-256, from the same families: the secp256k1 curve and Keccak-256 are not separate entries." xml:space="preserve">
+    <value>Bitcoin, Bitcoin Cash, Ethereum, Tron und Ripple signieren mit ECDSA auf der Kurve secp256k1, und Ethereum, Tron und Monero hashen mit Keccak-256. Sie sind unter den nächstliegenden Katalogeinträgen ECDSA (P-256) und SHA3-256 aufgeführt, aus denselben Familien: die Kurve secp256k1 und Keccak-256 sind keine eigenen Einträge.</value>
+  </data>
 </root>

@@ -34,6 +34,12 @@ public static class CryptoLabels
         _ => T("Vulnerable to quantum"),
     };
 
+    public static string RoleLabel(CryptoCoinRole role) => role switch
+    {
+        CryptoCoinRole.Signatures => T("Signatures"),
+        _ => T("Hashing"),
+    };
+
     public static string CategoryLabel(CryptoCategory category) => category switch
     {
         CryptoCategory.SymmetricEncryption => T("Symmetric encryption"),

@@ -50,4 +50,14 @@ public class CryptoAlgorithmsTests
         Languages.Apply("en");
         Assert.AreEqual("Broken", CryptoLabels.StatusLabel(CryptoStatus.Broken));
     }
+
+    [TestMethod]
+    public void CoinRoles_TranslateIntoTheCurrentUiCulture()
+    {
+        Languages.Apply("de");
+        Assert.AreEqual("Signaturen", CryptoLabels.RoleLabel(CryptoCoinRole.Signatures));
+
+        Languages.Apply("en");
+        Assert.AreEqual("Hashing", CryptoLabels.RoleLabel(CryptoCoinRole.Hashing));
+    }
 }
