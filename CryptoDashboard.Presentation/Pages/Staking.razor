@@ -1,0 +1,107 @@
+@page "/staking"
+@using CryptoDashboard.Components
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Staking
+@using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Services
+@inject IRiskFreeRateHistory RiskFree
+
+<PageTitle>@T("Staking yields and Treasury yields") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Public finance")</span>
+    <h1 data-testid="@TestIds.StakingHeading"><Icon Name="lock" Class="page-icon" Size="28" />@T("Staking yields and Treasury yields")</h1>
+    <p class="page-lead">
+        @T("The yield a holder can earn by staking a coin, compared with the yield of US Treasury securities, which carry no credit risk. Staking yields are paid in the coin, not in dollars, and they carry risks that a Treasury does not.")
+    </p>
+</header>
+
+<div class="row g-3 mb-4">
+    <div class="col-6">
+        <div class="card stat">
+            <div class="stat-label">@T("1-year Treasury yield")</div>
+            <div class="stat-value" data-testid="@TestIds.StakingOneYear">@(_oneYear is null ? T("n/a") : DisplayFormat.Fixed(_oneYear.Yield) + "%")</div>
+            <div class="stat-sub">@(_oneYear is null ? "" : F("On {0}", PriceFormatting.Date(_oneYear.Date)))</div>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="card stat">
+            <div class="stat-label">@T("10-year Treasury yield")</div>
+            <div class="stat-value" data-testid="@TestIds.StakingTenYear">@(_tenYear is null ? T("n/a") : DisplayFormat.Fixed(_tenYear.Yield) + "%")</div>
+            <div class="stat-sub">@(_tenYear is null ? "" : F("On {0}", PriceFormatting.Date(_tenYear.Date)))</div>
+        </div>
+    </div>
+</div>
+
+<div class="table-card mb-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" data-testid="@TestIds.StakingTable">
+            <caption class="visually-hidden">@T("Staking yields compared with the US Treasury yields, in percentage points")</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@T("Coin")</th>
+                    <th scope="col" class="text-end">@T("Staking yield a year")</th>
+                    <th scope="col" class="text-end d-none d-md-table-cell">@T("Against 1-year Treasury")</th>
+                    <th scope="col" class="text-end d-none d-md-table-cell">@T("Against 10-year Treasury")</th>
+                    <th scope="col">@T("Source")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in _rows)
+                {
+                    <tr>
+                        <td><span class="fw-semibold">@row.Yield.Coin</span> <span class="coin-symbol">@row.Yield.Ticker</span></td>
+                        <td class="text-end">
+                            <div class="fw-semibold">@DisplayFormat.Fixed(row.Yield.YieldPercent)%</div>
+                            <div class="small text-muted">@T("As of") @PriceFormatting.Date(row.Yield.AsOf)</div>
+                            @if (row.Outdated)
+                            {
+                                <div class="small text-warning-emphasis" data-testid="@TestIds.StakingOutdated">@F("Older than {0} days, check it before use", StakingYields.MaxAgeDays)</div>
+                            }
+                        </td>
+                        <td class="text-end d-none d-md-table-cell">@(row.VsOneYear is { } one ? SignedPoints(one) : T("n/a"))</td>
+                        <td class="text-end d-none d-md-table-cell">@(row.VsTenYear is { } ten ? SignedPoints(ten) : T("n/a"))</td>
+                        <td class="small">
+                            <div>@row.Yield.Source</div>
+                            <div class="text-muted">@row.Yield.Note</div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<p class="chart-hint mt-2 mb-0">
+    @T("The staking yield is the protocol reward before validator commission and fees, so the figures of the coins are on the same basis. Net of a validator's commission, or of an exchange's or a liquid-staking provider's fee, the yield is lower.")
+    @T("Staking locks the coins for a time, can lose part of the stake if the validator misbehaves, and pays in a coin whose price can fall. A Treasury yield is in dollars and is not exposed to these risks. A staking yield above a Treasury yield is compensation for those risks, not a gain.")
+    @T("The figures are hand-maintained snapshots compiled from the sources named above. They are not live data, and they can differ from the figures of other trackers, which use other methods. This page is not a recommendation to stake or to hold any coin.")
+</p>
+
+@code {
+    private sealed record StakingRow(StakingYield Yield, bool Outdated, decimal? VsOneYear, decimal? VsTenYear);
+
+    private RiskFreeRatePoint? _oneYear;
+    private RiskFreeRatePoint? _tenYear;
+    private IReadOnlyList<StakingRow> _rows = [];
+
+    protected override void OnInitialized()
+    {
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        _oneYear = RiskFree.Benchmarks.FirstOrDefault(benchmark => benchmark.Years == 1)?.Latest;
+        _tenYear = RiskFree.Benchmarks.FirstOrDefault(benchmark => benchmark.Years == 10)?.Latest;
+
+        _rows = StakingYields.All
+            .Select(yield => new StakingRow(
+                yield,
+                StakingYields.IsOutdated(yield, today),
+                _oneYear is null ? null : StakingYields.DifferenceToTreasury(yield, _oneYear.Yield),
+                _tenYear is null ? null : StakingYields.DifferenceToTreasury(yield, _tenYear.Yield)))
+            .ToList();
+    }
+
+    /// <summary>A difference in percentage points ("pp"), with its sign.</summary>
+    private static string SignedPoints(decimal points) =>
+        (points >= 0 ? "+" : "") + DisplayFormat.Fixed(points) + " " + T("pp");
+}

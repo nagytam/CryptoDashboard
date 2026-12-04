@@ -221,4 +221,29 @@ public static class TestIds
     public const string CurrencyChart = "currency-chart";
     public const string CurrencyCorrelationToggle = "currency-correlation-toggle";
 
+    public const string ExchangeSpreadHeading = "exchange-spread-heading";
+    public const string ExchangeSpreadEmpty = "exchange-spread-empty";
+    public const string ExchangeSpreadTable = "exchange-spread-table";
+    public const string ExchangeSpreadRangeButtons = "exchange-spread-range-buttons";
+    public const string ExchangeSpreadChart = "exchange-spread-chart";
+    public const string RealReturnsHeading = "real-returns-heading";
+    public const string RealReturnsEmpty = "real-returns-empty";
+    public const string RealReturnsTable = "real-returns-table";
+    public const string RealReturnsChart = "real-returns-chart";
+    public const string CryptoMarketsHeading = "crypto-markets-heading";
+    public const string CryptoMarketsEmpty = "crypto-markets-empty";
+    public const string CryptoMarketsRangeButtons = "crypto-markets-range-buttons";
+    public const string CryptoMarketsMatrix = "crypto-markets-matrix";
+    public const string HalvingHeading = "halving-heading";
+    public const string HalvingReward = "halving-reward";
+    public const string HalvingNextDate = "halving-next-date";
+    public const string HalvingIssued = "halving-issued";
+    public const string HalvingAnnual = "halving-annual";
+    public const string HalvingTable = "halving-table";
+    public const string HalvingTotal = "halving-total";
+    public const string StakingHeading = "staking-heading";
+    public const string StakingOneYear = "staking-one-year";
+    public const string StakingTenYear = "staking-ten-year";
+    public const string StakingTable = "staking-table";
+    public const string StakingOutdated = "staking-outdated";
 }

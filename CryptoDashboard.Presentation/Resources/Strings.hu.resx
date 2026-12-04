@@ -2908,4 +2908,205 @@
   <data name="Bitcoin, Bitcoin Cash, Ethereum, Tron and Ripple sign with ECDSA on the secp256k1 curve, and Ethereum, Tron and Monero hash with Keccak-256. They are listed under the closest catalog entries, ECDSA (P-256) and SHA3-256, from the same families: the secp256k1 curve and Keccak-256 are not separate entries." xml:space="preserve">
     <value>A Bitcoin, a Bitcoin Cash, az Ethereum, a Tron és a Ripple ECDSA-val írnak alá a secp256k1 görbén, az Ethereum, a Tron és a Monero pedig Keccak-256-tal hashel. A katalógus legközelebbi, azonos családba tartozó bejegyzései alatt szerepelnek: az ECDSA (P-256) és a SHA3-256. A secp256k1 görbe és a Keccak-256 nem külön bejegyzés.</value>
   </data>
+  <data name="Exchange price spread" xml:space="preserve">
+    <value>Árkülönbség a tőzsdék között</value>
+  </data>
+  <data name="The daily difference between the close of the same coin on Binance, in USDT, and on Coinbase, in USD. It is shown in percent of the Coinbase close: a positive spread means the coin closed dearer on Binance." xml:space="preserve">
+    <value>A ugyanazon kriptovaluta napi záróárának különbsége a Binance-en (USDT-ben) és a Coinbase-en (USD-ben). A Coinbase záróárának százalékában mutatjuk: a pozitív különbség azt jelenti, hogy a Binance-en drágábban zárt.</value>
+  </data>
+  <data name="No coin selected in Settings has daily prices on both Binance and Coinbase." xml:space="preserve">
+    <value>A beállításokban kiválasztott kriptovalutáknak nincs napi árfolyamuk sem a Binance-en, sem a Coinbase-en.</value>
+  </data>
+  <data name="Latest closes on Binance and Coinbase, and the spread of each coin" xml:space="preserve">
+    <value>Az utolsó záróárak a Binance-en és a Coinbase-en, valamint minden kriptovaluta különbsége</value>
+  </data>
+  <data name="Binance close (USDT)" xml:space="preserve">
+    <value>Binance záróár (USDT)</value>
+  </data>
+  <data name="Coinbase close (USD)" xml:space="preserve">
+    <value>Coinbase záróár (USD)</value>
+  </data>
+  <data name="Spread on the latest common day" xml:space="preserve">
+    <value>Különbség a legutolsó közös napon</value>
+  </data>
+  <data name="Average size of the spread, {0}" xml:space="preserve">
+    <value>A különbség átlagos nagysága, {0}</value>
+  </data>
+  <data name="Daily spread, in percent of the Coinbase close" xml:space="preserve">
+    <value>Napi különbség a Coinbase záróárának százalékában</value>
+  </data>
+  <data name="Spread, % of the Coinbase close" xml:space="preserve">
+    <value>Különbség, a Coinbase záróárának %-a</value>
+  </data>
+  <data name="Only the days that both exchanges have a close for are compared, so the spread of a coin starts on the first common day. The two prices are in different currencies: the spread therefore also contains the USDT to USD rate, which is not 1 to 1 in every period." xml:space="preserve">
+    <value>Csak azok a napok kerülnek összehasonlításra, amelyekre mindkét tőzsdén van záróár, ezért egy kriptovaluta különbsége az első közös napon kezdődik. A két ár különböző pénznemben van: a különbség tehát a USDT–USD árfolyamot is tartalmazza, amely nem minden időszakban 1:1.</value>
+  </data>
+  <data name="The spread does not include trading fees, withdrawal fees or the time it takes to move coins between the exchanges, so it is not a price that anyone could have traded at. The figures are the embedded daily history, not live data, and this page is not a trading signal." xml:space="preserve">
+    <value>A különbség nem tartalmazza a kereskedési díjakat, a kivonási díjakat, és azt az időt sem, ami a kriptovaluták tőzsdék közötti átutalásához kell, ezért nem olyan ár, amelyen bárki kereskedhetett volna. A számok a beépített napi előzmények, nem élő adatok, és ez az oldal nem kereskedési jelzés.</value>
+  </data>
+  <data name="Returns after inflation" xml:space="preserve">
+    <value>Hozamok infláció után</value>
+  </data>
+  <data name="The change of each coin's price in dollars, and the same change after removing US consumer price inflation over the same months. A coin can gain in dollars and still lose buying power." xml:space="preserve">
+    <value>Az egyes kriptovalutaárak változása dollárban, és ugyanez az azonos hónapokra vonatkozóan az amerikai fogyasztói árinfláció levonása után. Egy kriptovaluta dollárban nyerhet, és mégis veszíthet vásárlóerőből.</value>
+  </data>
+  <data name="No selected coin has monthly prices that can be set against the consumer price index." xml:space="preserve">
+    <value>A kiválasztott kriptovalutáknak nincs olyan havi ára, amelyet a fogyasztói árindexhez lehetne viszonyítani.</value>
+  </data>
+  <data name="Change of each coin in dollars and after inflation, over 1, 3 and 5 years" xml:space="preserve">
+    <value>Minden kriptovaluta változása dollárban és infláció után, 1, 3 és 5 év alatt</value>
+  </data>
+  <data name="In dollars" xml:space="preserve">
+    <value>Dollárban</value>
+  </data>
+  <data name="Inflation" xml:space="preserve">
+    <value>Infláció</value>
+  </data>
+  <data name="Price after inflation, in dollars of the latest month" xml:space="preserve">
+    <value>Ár infláció után, a legutolsó hónap dollárjában</value>
+  </data>
+  <data name="Each month's last close divided by that month's consumer price index, multiplied by the index of the latest month. A line that rises here gained buying power; a line that falls lost it." xml:space="preserve">
+    <value>Minden hónap utolsó záróára osztva az adott hónap fogyasztói árindexével, szorozva a legutolsó hónap indexével. Ahol a vonal emelkedik, ott vásárlóerőt nyert; ahol esik, ott vesztett.</value>
+  </data>
+  <data name="Dollars of the latest month" xml:space="preserve">
+    <value>Dollár a legutolsó hónap értékén</value>
+  </data>
+  <data name="Returns compare the last close of each month with the last close of the same month one, three or five years earlier. The inflation is the change of the US consumer price index (CPIAUCSL) over the same months, published by the Bureau of Labor Statistics and taken from FRED. The index of a month is published with a delay, so the latest months may not be in the table yet." xml:space="preserve">
+    <value>A hozamok minden hónap utolsó záróárát ugyanannak a hónapnak az utolsó záróárával hasonlítják össze egy, három vagy öt évvel korábban. Az infláció az amerikai fogyasztói árindex (CPIAUCSL) változása ugyanezen hónapok alatt, amelyet a Bureau of Labor Statistics tesz közzé, és a FRED-től származik. Egy hónap indexe késéssel jelenik meg, így a legutóbbi hónapok még nem szerepelhetnek a táblázatban.</value>
+  </data>
+  <data name="The after-inflation return is (1 + change in dollars) / (1 + inflation) - 1. The figures are the embedded daily history, not live data, and they describe the past. They are not a forecast or a recommendation." xml:space="preserve">
+    <value>Az inflációval korrigált hozam: (1 + dollárban mért változás) / (1 + infláció) - 1. A számok a beépített napi előzmények, nem élő adatok, és a múltat írják le. Nem előrejelzések és nem ajánlások.</value>
+  </data>
+  <data name="Crypto and stock markets" xml:space="preserve">
+    <value>Kriptovaluták és részvénypiacok</value>
+  </data>
+  <data name="How much the monthly moves of each coin have followed the big US stock indices and the 10-year US Treasury yield. Correlation is measured over the months both series share." xml:space="preserve">
+    <value>Mennyire követték az egyes kriptovaluták havi mozgásai a nagy amerikai részvényindexeket és az amerikai 10 éves állampapír hozamát. A korrelációt a két sorozat közös hónapjain mérjük.</value>
+  </data>
+  <data name="No selected coin has monthly prices that can be compared with the stock indices." xml:space="preserve">
+    <value>A kiválasztott kriptovalutáknak nincs olyan havi ára, amely összehasonlítható lenne a részvényindexekkel.</value>
+  </data>
+  <data name="Correlation window" xml:space="preserve">
+    <value>Korreláció időszaka</value>
+  </data>
+  <data name="Correlation of monthly changes" xml:space="preserve">
+    <value>A havi változások korrelációja</value>
+  </data>
+  <data name="Each cell is the correlation between the monthly changes of a coin and of an index, or of the 10-year Treasury yield (in percentage points). 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the months both series share." xml:space="preserve">
+    <value>Minden cella egy kriptovaluta és egy index, vagy a 10 éves állampapír hozama (százalékpontban) havi változásának korrelációja. Az 1 azt jelenti, hogy a kettő együtt mozog, a -1 azt, hogy ellentétesen, a 0 közeli értékek pedig kevés lineáris kapcsolatot. A zárójelben lévő szám a két sorozat közös hónapjait mutatja.</value>
+  </data>
+  <data name="A correlation over fewer than 12 shared months is unreliable, because one more month can change it a lot. Correlation does not show cause, and it is not a forecast." xml:space="preserve">
+    <value>Kevesebb mint 12 közös hónapon számolt korreláció nem megbízható, mert egyetlen további hónap is jelentősen megváltoztathatja. A korreláció nem mutat okot, és nem előrejelzés.</value>
+  </data>
+  <data name="The window ends with the month of {0}." xml:space="preserve">
+    <value>Az időszak a(z) {0} hónappal ér véget.</value>
+  </data>
+  <data name="The indices are the US stock indices of the embedded history, and the yield is the 10-year US Treasury constant maturity yield, taken from the US Treasury through FRED. Each coin uses its last close of each month, from the daily source chosen in Settings. The embedded figures are not live data." xml:space="preserve">
+    <value>Az indexek a beépített előzmények amerikai részvényindexei, a hozam pedig az amerikai Kincstár 10 éves állandó lejáratú hozama, amelyet a FRED-en keresztül vettünk át. Minden kriptovaluta az egyes hónapok utolsó záróárát használja a beállításokban választott napi forrásból. A beépített számok nem élő adatok.</value>
+  </data>
+  <data name="This page shows how the series have moved together in the past. It is not a forecast, and it is not advice on holding crypto or any other asset." xml:space="preserve">
+    <value>Ez az oldal azt mutatja, hogyan mozogtak együtt a sorozatok a múltban. Nem előrejelzés, és nem tanács kriptovaluták vagy más eszközök tartására.</value>
+  </data>
+  <data name="10-year Treasury yield" xml:space="preserve">
+    <value>10 éves amerikai állampapír hozama</value>
+  </data>
+  <data name="1-year Treasury yield" xml:space="preserve">
+    <value>1 éves amerikai állampapír hozama</value>
+  </data>
+  <data name="Bitcoin halving" xml:space="preserve">
+    <value>Bitcoin-felezés (halving)</value>
+  </data>
+  <data name="Every 210,000 blocks, about four years, the reward for mining a block is cut in half. This page shows the reward now, the next halving and how many bitcoins are left to be issued." xml:space="preserve">
+    <value>Minden 210 000 blokknál, nagyjából négyévente, a blokkbányászati jutalom felére csökken. Ez az oldal megmutatja a jelenlegi jutalmat, a következő felezést, és azt, hogy hány bitcoin van még hátra a kibocsátásból.</value>
+  </data>
+  <data name="Block reward now" xml:space="preserve">
+    <value>Jelenlegi blokkjutalom</value>
+  </data>
+  <data name="Estimated block {0}" xml:space="preserve">
+    <value>Becsült blokk: {0}</value>
+  </data>
+  <data name="Next halving" xml:space="preserve">
+    <value>Következő felezés</value>
+  </data>
+  <data name="Block {0}, {1} blocks away" xml:space="preserve">
+    <value>{0}. blokk, {1} blokk múlva</value>
+  </data>
+  <data name="Bitcoin issued so far" xml:space="preserve">
+    <value>Eddig kibocsátott bitcoinok</value>
+  </data>
+  <data name="{0} of the 21 million limit" xml:space="preserve">
+    <value>a 21 millió határ {0}-a</value>
+  </data>
+  <data name="New bitcoin per year" xml:space="preserve">
+    <value>Új bitcoin évente</value>
+  </data>
+  <data name="About {0} of the bitcoin issued so far" xml:space="preserve">
+    <value>A eddig kibocsátott bitcoinok körülbelül {0}-a</value>
+  </data>
+  <data name="The next halvings, with their estimated date and block reward" xml:space="preserve">
+    <value>A következő felezések becsült dátummal és blokkjutalommal</value>
+  </data>
+  <data name="Halving" xml:space="preserve">
+    <value>Felezés</value>
+  </data>
+  <data name="Estimated date" xml:space="preserve">
+    <value>Becsült dátum</value>
+  </data>
+  <data name="Block" xml:space="preserve">
+    <value>Blokk</value>
+  </data>
+  <data name="Reward after it" xml:space="preserve">
+    <value>Jutalom utána</value>
+  </data>
+  <data name="Issued by then" xml:space="preserve">
+    <value>Addig kibocsátva</value>
+  </data>
+  <data name="Total supply" xml:space="preserve">
+    <value>Teljes kínálat</value>
+  </data>
+  <data name="The protocol will issue {0} BTC in total. Because the reward is rounded down to whole satoshis (0.00000001 BTC), that is just under 21 million." xml:space="preserve">
+    <value>A protokoll összesen {0} BTC-t bocsát ki. Mivel a jutalmat egész szatosihoz (0,00000001 BTC) kerekítik lefelé, ez éppen 21 millió alatt van.</value>
+  </data>
+  <data name="The reward, the halving heights and the total supply follow from the protocol and are exact. The dates and the current block height are estimates: they assume one block every 10 minutes from block 840,000, which was mined on 20 April 2024. The real chain can be ahead or behind that estimate, so the dates can be off by days or weeks." xml:space="preserve">
+    <value>A jutalom, a felezések magassága és a teljes kínálat a protokollból következik, és pontos. A dátumok és az aktuális blokkmagasság becslések: azzal számolnak, hogy 10 percenként készül egy blokk, a 840 000-es blokktól kezdve, amelyet 2024. április 20-án bányásztak. A valódi lánc megelőzheti vagy lemaradhat ettől a becsléstől, ezért a dátumok napokkal vagy hetekkel eltérhetnek.</value>
+  </data>
+  <data name="The annual issuance is the reward times 144 blocks a day, for 365 days. Miners also earn fees, which are not included. This page describes the supply schedule, not the price of bitcoin, and it is not a forecast or a recommendation." xml:space="preserve">
+    <value>Az éves kibocsátás a jutalom szorozva a napi 144 blokkal, 365 napon át. A bányászok díjakat is kapnak, ezek nincsenek benne. Ez az oldal a kínálati ütemezést írja le, nem a bitcoin árát, és nem előrejelzés vagy ajánlás.</value>
+  </data>
+  <data name="Staking yields and Treasury yields" xml:space="preserve">
+    <value>Staking-hozamok és állampapír-hozamok</value>
+  </data>
+  <data name="The yield a holder can earn by staking a coin, compared with the yield of US Treasury securities, which carry no credit risk. Staking yields are paid in the coin, not in dollars, and they carry risks that a Treasury does not." xml:space="preserve">
+    <value>Az a hozam, amelyet a tartó egy kriptovaluta stakingelésével szerezhet, összehasonlítva az amerikai állampapírok hozamával, amelyeknek nincs hitelkockázata. A staking-hozamot a kriptovalutában fizetik, nem dollárban, és olyan kockázatai vannak, amelyek az állampapíroknak nincsenek.</value>
+  </data>
+  <data name="On {0}" xml:space="preserve">
+    <value>Dátum: {0}</value>
+  </data>
+  <data name="Staking yields compared with the US Treasury yields, in percentage points" xml:space="preserve">
+    <value>A staking-hozamok az amerikai állampapír-hozamokhoz képest, százalékpontban</value>
+  </data>
+  <data name="Staking yield a year" xml:space="preserve">
+    <value>Éves staking-hozam</value>
+  </data>
+  <data name="Against 1-year Treasury" xml:space="preserve">
+    <value>Az 1 éves állampapírhoz képest</value>
+  </data>
+  <data name="Against 10-year Treasury" xml:space="preserve">
+    <value>A 10 éves állampapírhoz képest</value>
+  </data>
+  <data name="Older than {0} days, check it before use" xml:space="preserve">
+    <value>{0} napnál régebbi, használat előtt ellenőrizze</value>
+  </data>
+  <data name="The staking yield is the protocol reward before validator commission and fees, so the figures of the coins are on the same basis. Net of a validator's commission, or of an exchange's or a liquid-staking provider's fee, the yield is lower." xml:space="preserve">
+    <value>A staking-hozam a protokoll jutalma a validátor jutaléka és díjai előtt, így a kriptovalaták adatai ugyanazon az alapon állnak. A validátor jutalékának, vagy egy tőzsde vagy likvid staking szolgáltató díjának levonása után a hozam alacsonyabb.</value>
+  </data>
+  <data name="Staking locks the coins for a time, can lose part of the stake if the validator misbehaves, and pays in a coin whose price can fall. A Treasury yield is in dollars and is not exposed to these risks. A staking yield above a Treasury yield is compensation for those risks, not a gain." xml:space="preserve">
+    <value>A staking egy ideig zárolja a coinokat, a tét egy részét elveszítheti, ha a validátor nem megfelelően működik, és olyan kriptovalutában fizet, amelynek az ára eshet. Az állampapír hozama dollárban van, és nem érintik ezek a kockázatok. A staking-hozam állampapír-hozam feletti része ezen kockázatok ellentételezése, nem nyereség.</value>
+  </data>
+  <data name="The figures are hand-maintained snapshots compiled from the sources named above. They are not live data, and they can differ from the figures of other trackers, which use other methods. This page is not a recommendation to stake or to hold any coin." xml:space="preserve">
+    <value>A számok kézzel karbantartott pillanatképek, amelyeket a fent megnevezett forrásokból állítottunk össze. Nem élő adatok, és eltérhetnek más követőoldalak számaitól, amelyek más módszert használnak. Ez az oldal nem ajánlás kriptovaluta stakingelésére vagy tartására.</value>
+  </data>
+  <data name="pp" xml:space="preserve">
+    <value>%-pont</value>
+  </data>
 </root>

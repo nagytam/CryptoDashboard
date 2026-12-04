@@ -1,0 +1,166 @@
+@page "/real-returns"
+@using CryptoDashboard.Components
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Services
+@inject IPriceHistory PriceHistory
+@inject IConsumerPriceHistory ConsumerPrices
+@inject SettingsStore UserSettings
+
+<PageTitle>@T("Returns after inflation") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Public finance")</span>
+    <h1 data-testid="@TestIds.RealReturnsHeading"><Icon Name="debt" Class="page-icon" Size="28" />@T("Returns after inflation")</h1>
+    <p class="page-lead">
+        @T("The change of each coin's price in dollars, and the same change after removing US consumer price inflation over the same months. A coin can gain in dollars and still lose buying power.")
+    </p>
+</header>
+
+@if (_rows.Count == 0)
+{
+    <div class="alert alert-warning" data-testid="@TestIds.RealReturnsEmpty">@T("No selected coin has monthly prices that can be set against the consumer price index.")</div>
+}
+else
+{
+    <FreshnessNotice Newest="@_newest" />
+
+    <div class="table-card mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" data-testid="@TestIds.RealReturnsTable">
+                <caption class="visually-hidden">@T("Change of each coin in dollars and after inflation, over 1, 3 and 5 years")</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Coin")</th>
+                        @foreach (var period in Periods)
+                        {
+                            <th scope="col" class="text-end">@PeriodLabel(period)</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in _rows)
+                    {
+                        <tr>
+                            <td><span class="fw-semibold">@row.Name</span> <span class="coin-symbol">@row.CoinSymbol</span></td>
+                            @foreach (var result in row.Results)
+                            {
+                                <td class="text-end">
+                                    @if (result is null)
+                                    {
+                                        <span class="text-muted">@T("n/a")</span>
+                                    }
+                                    else
+                                    {
+                                        <div class="fw-semibold @PriceStyle.ChangeClass(result.Real)">@T("After inflation") @DisplayFormat.Percent(result.Real)</div>
+                                        <div class="small text-muted">@T("In dollars") @DisplayFormat.Percent(result.Nominal) · @T("Inflation") @DisplayFormat.Percent(result.Inflation)</div>
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card chart-card mb-4">
+        <div class="card-body">
+            <div class="stat-label">@T("Price after inflation, in dollars of the latest month")</div>
+            <p class="chart-hint mb-2">@T("Each month's last close divided by that month's consumer price index, multiplied by the index of the latest month. A line that rises here gained buying power; a line that falls lost it.")</p>
+            <div data-testid="@TestIds.RealReturnsChart">
+            <SfChart Height="420px"
+                     Width="100%"
+                     Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                   LabelFormat="MMM yyyy"
+                                   EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                <ChartPrimaryYAxis LabelFormat="$#,##0" Title="@(T("Dollars of the latest month"))" />
+                <ChartTooltipSettings Enable="true" />
+                <ChartZoomSettings EnableSelectionZooming="true"
+                                   EnablePan="true"
+                                   EnableMouseWheelZooming="true" />
+                <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
+                <ChartSeriesCollection>
+                    @for (var i = 0; i < _lines.Count; i++)
+                    {
+                        var line = _lines[i];
+                        <ChartSeries DataSource="@line.Points"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@line.Name"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="@SeriesPalette[i % SeriesPalette.Length]"
+                                     Width="2" />
+                    }
+                </ChartSeriesCollection>
+            </SfChart>
+            </div>
+        </div>
+    </div>
+
+    <p class="chart-hint mt-2 mb-0">
+        @T("Returns compare the last close of each month with the last close of the same month one, three or five years earlier. The inflation is the change of the US consumer price index (CPIAUCSL) over the same months, published by the Bureau of Labor Statistics and taken from FRED. The index of a month is published with a delay, so the latest months may not be in the table yet.")
+        @T("The after-inflation return is (1 + change in dollars) / (1 + inflation) - 1. The figures are the embedded daily history, not live data, and they describe the past. They are not a forecast or a recommendation.")
+    </p>
+}
+
+@code {
+    /// <summary>The years of the return columns, shortest first.</summary>
+    private static readonly int[] Periods = [1, 3, 5];
+
+    private static readonly string[] SeriesPalette =
+    [
+        "#1565d8", "#b26a00", "#6a1b9a", "#00838f",
+        "#c62828", "#4e5d6c", "#ad1457", "#1d7a35",
+    ];
+
+    /// <summary>The heading of a return column: "1 year", or the number of years for the longer periods.</summary>
+    private static string PeriodLabel(int years) => years == 1 ? T("1 year") : F("{0} years", years);
+
+    private sealed record CoinReturns(string Name, string CoinSymbol, IReadOnlyList<RealReturn?> Results);
+
+    private sealed record PriceLine(string Name, List<ChartPoint> Points);
+
+    private IReadOnlyList<CoinReturns> _rows = [];
+    private List<PriceLine> _lines = [];
+    private DateOnly? _newest;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var cpi = ConsumerPrices.UsCpi?.Points ?? [];
+        var settings = await UserSettings.LoadAsync();
+        var coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins);
+
+        var monthly = coins
+            .Select(coin => (Coin: coin, Months: RealReturnStatistics.Completed(RealReturnStatistics.Monthly(coin.Candles, cpi), today)))
+            .Where(item => item.Months.Count > 0)
+            .ToList();
+
+        _rows = monthly
+            .Select(item => new CoinReturns(
+                item.Coin.Name,
+                item.Coin.CoinSymbol,
+                Periods.Select(years => RealReturnStatistics.OverYears(item.Months, years)).ToList()))
+            .ToList();
+
+        _lines = monthly
+            .Select(item => new PriceLine(
+                item.Coin.Name,
+                RealReturnStatistics.RealPrice(item.Months)
+                    .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.Value))
+                    .ToList()))
+            .ToList();
+
+        var newest = coins
+            .Where(coin => coin.Latest is not null)
+            .Select(coin => coin.Latest!.Date)
+            .DefaultIfEmpty()
+            .Max();
+        _newest = newest == default ? null : newest;
+    }
+}

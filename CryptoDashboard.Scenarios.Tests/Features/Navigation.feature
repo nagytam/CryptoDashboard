@@ -36,6 +36,11 @@ Feature: Navigation
       | settings       | Settings           |
       | disclaimer     | Disclaimer         |
       | alerts         | Price alerts       |
+      | exchange-spread | Exchange price spread |
+      | real-returns   | Returns after inflation |
+      | crypto-markets | Crypto and stock markets |
+      | halving        | Bitcoin halving    |
+      | staking        | Staking yields and Treasury yields |
 
   Scenario: An unknown address explains that the page was not found
     Given I open the page "no-such-page"

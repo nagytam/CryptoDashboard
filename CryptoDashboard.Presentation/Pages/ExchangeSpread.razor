@@ -1,0 +1,184 @@
+@page "/exchange-spread"
+@using CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+@inject IPriceHistory PriceHistory
+@inject SettingsStore UserSettings
+
+<PageTitle>@T("Exchange price spread") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.ExchangeSpreadHeading"><Icon Name="exchange" Class="page-icon" Size="28" />@T("Exchange price spread")</h1>
+    <p class="page-lead">
+        @T("The daily difference between the close of the same coin on Binance, in USDT, and on Coinbase, in USD. It is shown in percent of the Coinbase close: a positive spread means the coin closed dearer on Binance.")
+    </p>
+</header>
+
+@if (_coins.Count == 0)
+{
+    <div class="alert alert-warning" data-testid="@TestIds.ExchangeSpreadEmpty">@T("No coin selected in Settings has daily prices on both Binance and Coinbase.")</div>
+}
+else
+{
+    <FreshnessNotice Newest="@_newest" />
+
+    <div class="table-card mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" data-testid="@TestIds.ExchangeSpreadTable">
+                <caption class="visually-hidden">@T("Latest closes on Binance and Coinbase, and the spread of each coin")</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Coin")</th>
+                        <th scope="col" class="text-end">@T("Binance close (USDT)")</th>
+                        <th scope="col" class="text-end">@T("Coinbase close (USD)")</th>
+                        <th scope="col" class="text-end">@T("Spread on the latest common day")</th>
+                        <th scope="col" class="text-end">@F("Average size of the spread, {0}", _range.Label)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var coin in _coins)
+                    {
+                        <tr>
+                            <td><span class="fw-semibold">@coin.Name</span> <span class="coin-symbol">@coin.CoinSymbol</span></td>
+                            <td class="text-end">$@DisplayFormat.Price(coin.FirstLatest)</td>
+                            <td class="text-end">$@DisplayFormat.Price(coin.SecondLatest)</td>
+                            <td class="text-end">@(coin.Points.Count > 0 ? DisplayFormat.Percent(coin.Points[^1].SpreadPercent) : T("n/a"))</td>
+                            <td class="text-end">@(MeanOf(coin) is { } mean ? DisplayFormat.Fixed(mean) + "%" : T("n/a"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card chart-card mb-4">
+        <div class="card-body">
+            <div class="stat-label">@T("Daily spread, in percent of the Coinbase close")</div>
+            <div class="chart-toolbar">
+                <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))" data-testid="@TestIds.ExchangeSpreadRangeButtons">
+                    @foreach (var range in Ranges)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => SelectRange(range)">@range.Label</button>
+                    }
+                </div>
+                <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
+            </div>
+            <div data-testid="@TestIds.ExchangeSpreadChart">
+            <SfChart @key="_range.Label"
+                     Height="420px"
+                     Width="100%"
+                     Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                   LabelFormat="MMM yyyy"
+                                   EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                <ChartPrimaryYAxis LabelFormat="0.0" Title="@(T("Spread, % of the Coinbase close"))" />
+                <ChartTooltipSettings Enable="true" />
+                <ChartZoomSettings EnableSelectionZooming="true"
+                                   EnablePan="true"
+                                   EnableMouseWheelZooming="true" />
+                <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
+                <ChartSeriesCollection>
+                    @for (var i = 0; i < _lines.Count; i++)
+                    {
+                        var line = _lines[i];
+                        <ChartSeries DataSource="@line.Points"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@line.Name"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="@SeriesPalette[i % SeriesPalette.Length]"
+                                     Width="2" />
+                    }
+                </ChartSeriesCollection>
+            </SfChart>
+            </div>
+        </div>
+    </div>
+
+    <p class="chart-hint mt-2 mb-0">
+        @T("Only the days that both exchanges have a close for are compared, so the spread of a coin starts on the first common day. The two prices are in different currencies: the spread therefore also contains the USDT to USD rate, which is not 1 to 1 in every period.")
+        @T("The spread does not include trading fees, withdrawal fees or the time it takes to move coins between the exchanges, so it is not a price that anyone could have traded at. The figures are the embedded daily history, not live data, and this page is not a trading signal.")
+    </p>
+}
+
+@code {
+    private sealed record CoinSpread(string Name, string CoinSymbol, decimal FirstLatest, decimal SecondLatest, IReadOnlyList<SpreadPoint> Points);
+
+    private sealed record SpreadLine(string Name, List<ChartPoint> Points);
+
+    private sealed record ChartRange(string Label, int? Days);
+
+    private static readonly ChartRange[] Ranges =
+    [
+        new("1M", 30),
+        new("1Y", 365),
+        new("All", null),
+    ];
+
+    private static readonly string[] SeriesPalette =
+    [
+        "#1565d8", "#b26a00", "#6a1b9a", "#00838f",
+        "#c62828", "#4e5d6c", "#ad1457", "#1d7a35",
+    ];
+
+    private IReadOnlyList<CoinSpread> _coins = [];
+    private List<SpreadLine> _lines = [];
+    private ChartRange _range = Ranges[1];
+    private DateOnly? _newest;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        var binance = DisplayedCoins.Selected(PriceHistory.CoinsFrom(PriceSources.BinanceDaily.Name), settings.Coins);
+        var coinbase = PriceHistory.CoinsFrom(PriceSources.CoinbaseDaily.Name);
+
+        _coins = binance
+            .Select(first => (First: first, Second: coinbase.FirstOrDefault(coin => coin.Symbol == first.Symbol)))
+            .Where(pair => pair.Second is not null && pair.First.Latest is not null && pair.Second.Latest is not null)
+            .Select(pair => new CoinSpread(
+                pair.First.Name,
+                pair.First.CoinSymbol,
+                pair.First.Latest!.Close,
+                pair.Second!.Latest!.Close,
+                ExchangeSpreadStatistics.Between(pair.First.Candles, pair.Second.Candles)))
+            .Where(coin => coin.Points.Count > 0)
+            .ToList();
+
+        var newest = _coins
+            .Where(coin => coin.Points.Count > 0)
+            .Select(coin => coin.Points[^1].Date)
+            .DefaultIfEmpty()
+            .Max();
+        _newest = newest == default ? null : newest;
+
+        ApplyRange();
+    }
+
+    private void SelectRange(ChartRange range)
+    {
+        _range = range;
+        ApplyRange();
+    }
+
+    /// <summary>Rebuilds the chart lines for the days in the range, counted back from each coin's latest common day.</summary>
+    private void ApplyRange()
+    {
+        _lines = _coins
+            .Select(coin => new SpreadLine(
+                coin.Name,
+                ExchangeSpreadStatistics.Window(coin.Points, _range.Days)
+                    .Select(point => new ChartPoint(point.Date.ToDateTime(TimeOnly.MinValue), (double)point.SpreadPercent))
+                    .ToList()))
+            .ToList();
+    }
+
+    /// <summary>The average size of the spread of a coin over the range shown, or null when it has no days in it.</summary>
+    private decimal? MeanOf(CoinSpread coin) => ExchangeSpreadStatistics.MeanAbsolutePercent(ExchangeSpreadStatistics.Window(coin.Points, _range.Days));
+}
