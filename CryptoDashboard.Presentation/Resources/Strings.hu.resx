@@ -70,6 +70,9 @@
   <data name=", the daily price source selected in Settings, and are stored in the application as price history files. The data is provided without any guarantee of accuracy, completeness or timeliness. It can be delayed, incomplete or wrong. Use of the data is subject to the terms of use of the selected source. This site is not affiliated with or endorsed by that source." xml:space="preserve">
     <value>, a beállításokban kiválasztott napi árforrásból, és az alkalmazásban árelőzmény-fájlokban tárolódnak. Az adatokat a pontosságra, teljességre vagy időszerűségre vonatkozó garancia nélkül bocsátjuk rendelkezésre. Késhetnek, hiányosak vagy hibásak lehetnek. Az adatok használatára a kiválasztott forrás használati feltételei vonatkoznak. Ez az oldal nem áll kapcsolatban ezzel a forrással, és nem is támogatja.</value>
   </data>
+  <data name=".NET C# example" xml:space="preserve">
+    <value>.NET C# példa</value>
+  </data>
   <data name="1 day" xml:space="preserve">
     <value>1 nap</value>
   </data>
@@ -78,6 +81,15 @@
   </data>
   <data name="1 holding" xml:space="preserve">
     <value>1 tétel</value>
+  </data>
+  <data name="1 month" xml:space="preserve">
+    <value>1 hónap</value>
+  </data>
+  <data name="1 week" xml:space="preserve">
+    <value>1 hét</value>
+  </data>
+  <data name="1 year" xml:space="preserve">
+    <value>1 év</value>
   </data>
   <data name="1 {0} = {1} {2}" xml:space="preserve">
     <value>1 {0} = {1} {2}</value>
@@ -94,11 +106,17 @@
   <data name="24h" xml:space="preserve">
     <value>24 ó</value>
   </data>
+  <data name="3 months" xml:space="preserve">
+    <value>3 hónap</value>
+  </data>
   <data name="30 days" xml:space="preserve">
     <value>30 nap</value>
   </data>
   <data name="30d" xml:space="preserve">
     <value>30 n</value>
+  </data>
+  <data name="5 years" xml:space="preserve">
+    <value>5 év</value>
   </data>
   <data name="52-week high" xml:space="preserve">
     <value>52 hetes csúcs</value>
@@ -130,8 +148,8 @@
   <data name="A dark background with light text." xml:space="preserve">
     <value>Sötét háttér világos szöveggel.</value>
   </data>
-  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close of the day before. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
-    <value>Az index szintje az index saját pénznemében van megadva, nincs átváltva. A változás a legutóbbi nap záróára az előző nap záróárához képest. Az adatok ebben a verzióban beágyazott pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács.</value>
+  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for All. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>A szint az index pénznemében van, a szinteket nem váltjuk át. A változás az utolsó nap záróárának és a kiválasztott időszak elején lévő záróárnak a különbsége: 1 napnál az előző nap, Összesnél az előzmények első napja. A számok ebbe a verzióba beépített pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács.</value>
   </data>
   <data name="A percentage fall must stay below 100." xml:space="preserve">
     <value>A százalékos csökkenés 100 alatt maradjon.</value>
@@ -147,6 +165,9 @@
   </data>
   <data name="AI model" xml:space="preserve">
     <value>MI-modell</value>
+  </data>
+  <data name="About this algorithm" xml:space="preserve">
+    <value>Az algoritmusról</value>
   </data>
   <data name="About {0} {1}" xml:space="preserve">
     <value>Kb. {0} {1}</value>
@@ -189,6 +210,15 @@
   </data>
   <data name="After inflation" xml:space="preserve">
     <value>Infláció után</value>
+  </data>
+  <data name="Algorithm" xml:space="preserve">
+    <value>Algoritmus</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Összes</value>
+  </data>
+  <data name="All algorithms" xml:space="preserve">
+    <value>Összes algoritmus</value>
   </data>
   <data name="All banks" xml:space="preserve">
     <value>Összes bank</value>
@@ -256,6 +286,9 @@
   <data name="Assistant" xml:space="preserve">
     <value>Asszisztens</value>
   </data>
+  <data name="Asymmetric" xml:space="preserve">
+    <value>Aszimmetrikus</value>
+  </data>
   <data name="Auto optimizer" xml:space="preserve">
     <value>Automatikus optimalizáló</value>
   </data>
@@ -288,6 +321,9 @@
   </data>
   <data name="Back to the dashboard" xml:space="preserve">
     <value>Vissza az irányítópultra</value>
+  </data>
+  <data name="Back to the overview" xml:space="preserve">
+    <value>Vissza az áttekintéshez</value>
   </data>
   <data name="Back to the prices" xml:space="preserve">
     <value>Vissza az árakhoz</value>
@@ -322,6 +358,9 @@
   <data name="Breadcrumb" xml:space="preserve">
     <value>Morzsamenü</value>
   </data>
+  <data name="Broken" xml:space="preserve">
+    <value>Feltört</value>
+  </data>
   <data name="Buy" xml:space="preserve">
     <value>Vétel</value>
   </data>
@@ -355,6 +394,9 @@
   <data name="Cancel" xml:space="preserve">
     <value>Mégse</value>
   </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategória</value>
+  </data>
   <data name="Central bank" xml:space="preserve">
     <value>Központi bank</value>
   </data>
@@ -363,9 +405,6 @@
   </data>
   <data name="Change" xml:space="preserve">
     <value>Változás</value>
-  </data>
-  <data name="Change on the day" xml:space="preserve">
-    <value>Napi változás</value>
   </data>
   <data name="Change over the last year" xml:space="preserve">
     <value>Változás az elmúlt évben</value>
@@ -580,6 +619,12 @@
   <data name="CryptoDashboard loads Google Tag Manager to measure visits to the site with Google Analytics, but only if you allow it. Until you do, no analytics script is loaded. Your choice is stored in this browser only and is not sent to the server. A change to a decision you have already made takes full effect after the page is reloaded." xml:space="preserve">
     <value>A CryptoDashboard a Google Tag Managert a Google Analyticsszel mért oldallátogatások méréséhez tölti be, de csak akkor, ha engedélyezi. Addig nem töltődik be elemzőszkript. A választása csak ebben a böngészőben tárolódik, és nem kerül a szerverre. Egy már meghozott döntés módosítása az oldal újratöltése után lép teljesen életbe.</value>
   </data>
+  <data name="Cryptographic algorithms" xml:space="preserve">
+    <value>Kriptográfiai algoritmusok</value>
+  </data>
+  <data name="Cryptography" xml:space="preserve">
+    <value>Kriptográfia</value>
+  </data>
   <data name="Currency" xml:space="preserve">
     <value>Pénznem</value>
   </data>
@@ -663,6 +708,9 @@
   </data>
   <data name="Delete this holding?" xml:space="preserve">
     <value>Törli ezt a pozíciót?</value>
+  </data>
+  <data name="Deprecated" xml:space="preserve">
+    <value>Elavult</value>
   </data>
   <data name="Details" xml:space="preserve">
     <value>Részletek</value>
@@ -802,11 +850,11 @@
   <data name="Export and import" xml:space="preserve">
     <value>Exportálás és importálás</value>
   </data>
-  <data name="Falling by more than 1%" xml:space="preserve">
-    <value>1%-nál nagyobb esés</value>
+  <data name="Falling by more than {0}%" xml:space="preserve">
+    <value>{0}%-nál nagyobb esés</value>
   </data>
-  <data name="Falling by up to 1%" xml:space="preserve">
-    <value>1%-ig terjedő esés</value>
+  <data name="Falling by up to {0}%" xml:space="preserve">
+    <value>{0}%-ig terjedő esés</value>
   </data>
   <data name="Falls to or below" xml:space="preserve">
     <value>Eléri vagy alá csökken</value>
@@ -888,6 +936,9 @@
   </data>
   <data name="Gross margin" xml:space="preserve">
     <value>Bruttó árrés</value>
+  </data>
+  <data name="Hash" xml:space="preserve">
+    <value>Kivonat</value>
   </data>
   <data name="Hide top correlations" xml:space="preserve">
     <value>Legfontosabb korrelációk elrejtése</value>
@@ -1231,6 +1282,9 @@
   <data name="No alerts yet." xml:space="preserve">
     <value>Még nincs riasztás.</value>
   </data>
+  <data name="No algorithm with this name is in the overview." xml:space="preserve">
+    <value>Ezzel a névvel nincs algoritmus az áttekintésben.</value>
+  </data>
   <data name="No average rate is compiled." xml:space="preserve">
     <value>Nincs összegyűjtött átlagos kamat.</value>
   </data>
@@ -1420,6 +1474,9 @@
   <data name="Parameters" xml:space="preserve">
     <value>Paraméterek</value>
   </data>
+  <data name="Password hashing" xml:space="preserve">
+    <value>Jelszókivonatolás</value>
+  </data>
   <data name="Past accuracy" xml:space="preserve">
     <value>Korábbi pontosság</value>
   </data>
@@ -1458,6 +1515,9 @@
   </data>
   <data name="Position in the 24 h range" xml:space="preserve">
     <value>Helyzet a 24 órás sávban</value>
+  </data>
+  <data name="Post-quantum" xml:space="preserve">
+    <value>Posztkvantum</value>
   </data>
   <data name="Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history." xml:space="preserve">
     <value>A coin optimális értékeivel előtöltve, a teljes Yahoo Finance árfolyamtörténetre illesztve.</value>
@@ -1543,6 +1603,15 @@
   <data name="Quantity" xml:space="preserve">
     <value>Mennyiség</value>
   </data>
+  <data name="Quantum" xml:space="preserve">
+    <value>Kvantum</value>
+  </data>
+  <data name="Quantum safety" xml:space="preserve">
+    <value>Kvantumbiztonság</value>
+  </data>
+  <data name="Quantum-safe" xml:space="preserve">
+    <value>Kvantumálló</value>
+  </data>
   <data name="Quarter starting {0}" xml:space="preserve">
     <value>Negyedév kezdete: {0}</value>
   </data>
@@ -1600,6 +1669,9 @@
   <data name="Reconnect" xml:space="preserve">
     <value>Újracsatlakozás</value>
   </data>
+  <data name="Reference" xml:space="preserve">
+    <value>Forrás</value>
+  </data>
   <data name="Regulated" xml:space="preserve">
     <value>Szabályozott</value>
   </data>
@@ -1611,6 +1683,9 @@
   </data>
   <data name="Replace the current holdings instead of adding to them" xml:space="preserve">
     <value>A jelenlegi pozíciók cseréje a hozzáadás helyett</value>
+  </data>
+  <data name="Replacement" xml:space="preserve">
+    <value>Helyettesítő</value>
   </data>
   <data name="Report" xml:space="preserve">
     <value>Jelentés</value>
@@ -1642,11 +1717,11 @@
   <data name="Rises to or above" xml:space="preserve">
     <value>Eléri vagy meghaladja</value>
   </data>
-  <data name="Rising by more than 1%" xml:space="preserve">
-    <value>1%-nál nagyobb emelkedés</value>
+  <data name="Rising by more than {0}%" xml:space="preserve">
+    <value>{0}%-nál nagyobb emelkedés</value>
   </data>
-  <data name="Rising by up to 1%" xml:space="preserve">
-    <value>1%-ig terjedő emelkedés</value>
+  <data name="Rising by up to {0}%" xml:space="preserve">
+    <value>{0}%-ig terjedő emelkedés</value>
   </data>
   <data name="Rolling, as reported by the exchange" xml:space="preserve">
     <value>Gördülő, a tőzsde szerint</value>
@@ -1666,6 +1741,12 @@
   <data name="SMA crossover ({0}/{1})" xml:space="preserve">
     <value>SMA-keresztezés ({0}/{1})</value>
   </data>
+  <data name="Safe" xml:space="preserve">
+    <value>Biztonságos</value>
+  </data>
+  <data name="Safe: no practical attack is known. Deprecated: withdrawn or disallowed by a standards body, but not practically broken. Broken: a practical attack exists, from the year shown. Quantum-safe: at least 128 bits of security remain against known quantum attacks. Weakened by quantum: a quantum attack roughly halves the strength, so a larger size is needed. Vulnerable to quantum: a known quantum algorithm breaks it." xml:space="preserve">
+    <value>Biztonságos: nem ismert gyakorlati támadás. Elavult: szabványügyi szerv visszavonta vagy tiltotta, de a gyakorlatban nincs feltörve. Feltört: van gyakorlati támadás, a megadott évtől. Kvantumálló: legalább 128 bit biztonság marad az ismert kvantumtámadásokkal szemben. Kvantum által gyengített: egy kvantumtámadás nagyjából felezi az erősséget, ezért nagyobb méret kell. Kvantum-sebezhető: egy ismert kvantumalgoritmus feltöri.</value>
+  </data>
   <data name="Same coin, period, fee and initial buy. Plot each strategy and show its buy and sell signals independently." xml:space="preserve">
     <value>Ugyanaz a kriptovaluta, időszak, díj és kezdeti vétel. Minden stratégia külön ábrázolható, és külön-külön megjeleníthetők a vételi és eladási jelzései.</value>
   </data>
@@ -1680,6 +1761,9 @@
   </data>
   <data name="Sector" xml:space="preserve">
     <value>Ágazat</value>
+  </data>
+  <data name="Security" xml:space="preserve">
+    <value>Biztonság</value>
   </data>
   <data name="Select at least one currency to chart it." xml:space="preserve">
     <value>Válasszon legalább egy devizát a megjelenítéshez.</value>
@@ -1731,6 +1815,9 @@
   </data>
   <data name="Shares outstanding" xml:space="preserve">
     <value>Forgalomban lévő részvények</value>
+  </data>
+  <data name="Show algorithms in this category" xml:space="preserve">
+    <value>Ebbe a kategóriába tartozó algoritmusok megjelenítése</value>
   </data>
   <data name="Show banks with this crypto policy" xml:space="preserve">
     <value>A banki kriptoszabályzattal rendelkező bankok megjelenítése</value>
@@ -1789,6 +1876,9 @@
   <data name="Stale" xml:space="preserve">
     <value>Elavult</value>
   </data>
+  <data name="Standard" xml:space="preserve">
+    <value>Szabvány</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Állapot</value>
   </data>
@@ -1834,6 +1924,9 @@
   <data name="Swap" xml:space="preserve">
     <value>Csere</value>
   </data>
+  <data name="Symmetric encryption" xml:space="preserve">
+    <value>Szimmetrikus titkosítás</value>
+  </data>
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminál (zöld)</value>
   </data>
@@ -1860,6 +1953,9 @@
   </data>
   <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
     <value>Az M2 pénzmennyiség a bal oldali tengelyen, billió USD-ben, a kriptovaluta árfolyama a jobb oldali tengelyen, USD-ben látszik. Az időszak-gombok mindkét vonalra vonatkoznak.</value>
+  </data>
+  <data name="The NSA's advisory of 2 December 2026 urges the owners, operators and vendors of national security systems to speed up their move to quantum-resistant algorithms. Under its CNSA 2.0 suite, new acquisitions are to support these algorithms from 2027, and national security systems are expected to be quantum-resistant by 2035. A large quantum computer would break the public-key algorithms in use today, so data that must stay secret for years should move to ML-KEM and ML-DSA now." xml:space="preserve">
+    <value>A NSA 2026. december 2-i figyelmeztetése arra kéri a nemzetbiztonsági rendszerek tulajdonosait, üzemeltetőit és gyártóit, hogy gyorsítsák a kvantumálló algoritmusokra való átállást. A CNSA 2.0 csomag szerint az új beszerzéseknek 2027-től kell támogatniuk ezeket az algoritmusokat, a nemzetbiztonsági rendszereknek pedig 2035-re kvantumállóknak kell lenniük. Egy nagy kvantumszámítógép feltörné a mai nyilvános kulcsú algoritmusokat, ezért az évekig titkos adatokat most érdemes ML-KEM és ML-DSA alapúra átállítani.</value>
   </data>
   <data name="The Pension funds page shows the BVG minimum interest rates and the average rates of the Swiss pension funds from the one source selected here. The figures are compiled ahead of time and embedded in the app." xml:space="preserve">
     <value>A Nyugdíjpénztárak oldal a BVG minimális kamatait és a svájci nyugdíjpénztárak átlagos kamatait mutatja az itt kiválasztott egyetlen forrásból. Az adatok előre összeállítottak és az alkalmazásba vannak építve.</value>
@@ -1896,6 +1992,9 @@
   </data>
   <data name="The accounts are retrieved ahead of time and are not live. A large balance is often an exchange, a custodian or a protocol contract, not one person, and a label is the source's name for the account, not a verified owner. Only coins with a free source that needs no key are listed." xml:space="preserve">
     <value>A számlákat előre töltjük le, nem élő adatok. A nagy egyenleg gyakran tőzsde, letéti kezelő vagy protokoll-szerződés, nem egy személy. A címke a forrás neve a számlára, nem ellenőrzött tulajdonos. Csak olyan kriptovaluták szerepelnek, amelyekhez van ingyenes, kulcs nélküli forrás.</value>
+  </data>
+  <data name="The algorithms behind encryption, hashing, passwords and signatures: which are safe today, which are deprecated or broken, and which resist quantum computers. Each algorithm has its own page with details and a .NET C# example." xml:space="preserve">
+    <value>A titkosítás, a kivonatolás, a jelszavak és az aláírások mögött álló algoritmusok: melyek biztonságosak ma, melyek elavultak vagy feltörtek, és melyek állnak ellen a kvantumszámítógépeknek. Minden algoritmusnak saját oldala van részletekkel és .NET C# példával.</value>
   </data>
   <data name="The amount must be more than zero." xml:space="preserve">
     <value>A mennyiségnek nullánál nagyobbnak kell lennie.</value>
@@ -2056,8 +2155,8 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>Az élő árak az itt kiválasztott egyetlen valós idejű forrásból folyamatosan érkeznek. Azt a kriptovalutát, amelyet a forrás nem jelöl, nem küldik el. Az alapértelmezett forrás a Binance.</value>
   </data>
-  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index on the latest day. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
-    <value>A világ fontosabb tőzsdeindexei térképen. Minden országot a fő indexe legutóbbi napi változása szerint színezünk. Vigye az egeret egy ország fölé az indexei megtekintéséhez, vagy olvassa a térkép alatti táblázatot.</value>
+  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index over the chosen period. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
+    <value>A világ főbb tőzsdeindexei térképen. Minden ország színe a fő indexének változását mutatja a kiválasztott időszakban. Vigye az egérmutatót egy ország fölé, hogy lássa az indexeit, vagy olvassa el a térkép alatti táblázatot.</value>
   </data>
   <data name="The model answered" xml:space="preserve">
     <value>A modell ezt válaszolta</value>
@@ -2131,6 +2230,9 @@
   <data name="The sources, licences and attribution are listed in the third-party notices." xml:space="preserve">
     <value>A források, licencek és a szerzőségi megjelölések a harmadik féltől származó összetevők közleményeiben találhatók.</value>
   </data>
+  <data name="The statuses are a snapshot compiled from the standards and analyses named on each page. They are not security advice: check the current guidance of NIST or your own security team before relying on them." xml:space="preserve">
+    <value>Az állapotok a minden oldalon megnevezett szabványokból és elemzésekből összeállított pillanatfelvételek. Nem biztonsági tanácsok: döntés előtt ellenőrizze a NIST vagy a saját biztonsági csapata aktuális ajánlásait.</value>
+  </data>
   <data name="The stored parameters were fitted to the Yahoo Finance history. They are not applied to {0}: choose Yahoo Finance as the daily source in Settings to see the triggers and signals." xml:space="preserve">
     <value>A tárolt paraméterek a Yahoo Finance adatsorra lettek illesztve. A(z) {0} forrásra nem alkalmazzuk őket: a kiváltók és jelzések megtekintéséhez válassza a Yahoo Finance-t napi forrásnak a beállításokban.</value>
   </data>
@@ -2163,6 +2265,9 @@
   </data>
   <data name="Third-party notices and licenses" xml:space="preserve">
     <value>Harmadik féltől származó közlemények és licencek</value>
+  </data>
+  <data name="This algorithm should not be used for new data, so the example shows its replacement." xml:space="preserve">
+    <value>Ez az algoritmus új adatokhoz nem használható, ezért a példa a helyettesítőjét mutatja.</value>
   </data>
   <data name="This browser did not keep the change. It stays until the page is reloaded." xml:space="preserve">
     <value>Ez a böngésző nem tárolta a módosítást. Az oldal újratöltéséig marad érvényben.</value>
@@ -2308,6 +2413,9 @@
   <data name="Updated {0} s ago" xml:space="preserve">
     <value>{0} másodperce frissítve</value>
   </data>
+  <data name="Use instead" xml:space="preserve">
+    <value>Helyette használja</value>
+  </data>
   <data name="Valuation" xml:space="preserve">
     <value>Értékelés</value>
   </data>
@@ -2329,6 +2437,9 @@
   <data name="Volume (USDT)" xml:space="preserve">
     <value>Forgalom (USDT)</value>
   </data>
+  <data name="Vulnerable to quantum" xml:space="preserve">
+    <value>Kvantum-sebezhető</value>
+  </data>
   <data name="Waiting for the first tick" xml:space="preserve">
     <value>Az első árfrissítésre várunk</value>
   </data>
@@ -2340,6 +2451,12 @@
   </data>
   <data name="Want to test a strategy? Try the &lt;a href=&quot;simulator&quot;&gt;trade simulator&lt;/a&gt;." xml:space="preserve">
     <value>Szeretne stratégiát tesztelni? Próbálja ki a &lt;a href="simulator"&gt;kereskedési szimulátort&lt;/a&gt;.</value>
+  </data>
+  <data name="Weakened by quantum" xml:space="preserve">
+    <value>Kvantum által gyengített</value>
+  </data>
+  <data name="Why the move to quantum-safe cryptography is urgent" xml:space="preserve">
+    <value>Miért sürgős az átállás a kvantumbiztos kriptográfiára</value>
   </data>
   <data name="Why, and how to enable it" xml:space="preserve">
     <value>Miért, és hogyan engedélyezhető</value>
@@ -2418,6 +2535,9 @@
   </data>
   <data name="reconnecting" xml:space="preserve">
     <value>újracsatlakozás</value>
+  </data>
+  <data name="since {0}" xml:space="preserve">
+    <value>{0} óta</value>
   </data>
   <data name="status:" xml:space="preserve">
     <value>állapot:</value>

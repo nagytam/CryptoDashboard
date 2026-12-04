@@ -86,6 +86,15 @@ public static class TestIds
     public const string BankCryptoPolicyLegend = "bank-crypto-policy-legend";
     public const string BankCryptoPolicyTable = "bank-crypto-policy-table";
 
+    // Cryptographic algorithms pages
+    public const string CryptoHeading = "crypto-heading";
+    public const string CryptoAsOf = "crypto-as-of";
+    public const string CryptoLegend = "crypto-legend";
+    public const string CryptoTable = "crypto-table";
+    public const string CryptoDetailHeading = "crypto-detail-heading";
+    public const string CryptoDetailStatus = "crypto-detail-status";
+    public const string CryptoExample = "crypto-example";
+
     // Risk-free rate page
     public const string RiskFreeHeading = "risk-free-heading";
     public const string RiskFreeMap = "risk-free-map";
@@ -113,6 +122,7 @@ public static class TestIds
     public const string StockIndicesLegend = "stock-indices-legend";
     public const string StockIndicesTable = "stock-indices-table";
     public const string StockIndicesAsOf = "stock-indices-as-of";
+    public const string StockIndicesTimeframeButtons = "stock-indices-timeframe-buttons";
 
     // Stock market page
     public const string StockMarketHeading = "stock-market-heading";

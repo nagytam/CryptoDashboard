@@ -166,6 +166,19 @@ The **Forecast** page predicts the daily close of a coin for the next 7, 30 or 9
 
 A forecast from past closes is an estimate, not a prediction, and not financial advice.
 
+## Cryptographic algorithms
+
+The **Cryptography** page (`/cryptography`) lists the symmetric, hash, password, asymmetric and post-quantum
+algorithms with a status badge (Safe, Deprecated or Broken, with the year), and a quantum rating (quantum-safe,
+weakened or vulnerable). Each algorithm has its own page (`/cryptography/{slug}`) with the details, the
+standard, the replacement for the unsafe ones and a .NET C# example.
+
+- The catalog is `CryptoDashboard.Domain/Cryptography/CryptoAlgorithmCatalog.cs`. It is compiled into the app and
+  is a snapshot: update `AsOf` and the entries when the standards change.
+- The C# examples are in `CryptoDashboard.Presentation/Cryptography/CryptoCodeExamples.cs`. An unsafe algorithm
+  shows its replacement's example, so the page never teaches the broken call. The Ed25519 and X25519 examples
+  need the NSec.Cryptography package, since .NET has no built-in support for them.
+
 ## Local development
 
 ```bash

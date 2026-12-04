@@ -70,6 +70,9 @@
   <data name=", the daily price source selected in Settings, and are stored in the application as price history files. The data is provided without any guarantee of accuracy, completeness or timeliness. It can be delayed, incomplete or wrong. Use of the data is subject to the terms of use of the selected source. This site is not affiliated with or endorsed by that source." xml:space="preserve">
     <value>, la fuente de precios diarios seleccionada en Ajustes, y se almacenan en la aplicación como archivos de historial de precios. Los datos se ofrecen sin ninguna garantía de exactitud, integridad o actualidad. Pueden estar retrasados, incompletos o ser erróneos. El uso de los datos está sujeto a las condiciones de uso de la fuente seleccionada. Este sitio no está afiliado ni respaldado por esa fuente.</value>
   </data>
+  <data name=".NET C# example" xml:space="preserve">
+    <value>Ejemplo de .NET C#</value>
+  </data>
   <data name="1 day" xml:space="preserve">
     <value>1 día</value>
   </data>
@@ -78,6 +81,15 @@
   </data>
   <data name="1 holding" xml:space="preserve">
     <value>1 posición</value>
+  </data>
+  <data name="1 month" xml:space="preserve">
+    <value>1 mes</value>
+  </data>
+  <data name="1 week" xml:space="preserve">
+    <value>1 semana</value>
+  </data>
+  <data name="1 year" xml:space="preserve">
+    <value>1 año</value>
   </data>
   <data name="1 {0} = {1} {2}" xml:space="preserve">
     <value>1 {0} = {1} {2}</value>
@@ -94,11 +106,17 @@
   <data name="24h" xml:space="preserve">
     <value>24 h</value>
   </data>
+  <data name="3 months" xml:space="preserve">
+    <value>3 meses</value>
+  </data>
   <data name="30 days" xml:space="preserve">
     <value>30 días</value>
   </data>
   <data name="30d" xml:space="preserve">
     <value>30 d</value>
+  </data>
+  <data name="5 years" xml:space="preserve">
+    <value>5 años</value>
   </data>
   <data name="52-week high" xml:space="preserve">
     <value>Máximo de 52 semanas</value>
@@ -130,8 +148,8 @@
   <data name="A dark background with light text." xml:space="preserve">
     <value>Fondo oscuro con texto claro.</value>
   </data>
-  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close of the day before. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
-    <value>Un nivel se expresa en la moneda de su índice y no se convierte. La variación es el cierre del último día frente al cierre del día anterior. Las cifras son una instantánea incluida en esta versión, no datos en vivo, y esta página no es asesoramiento de inversión.</value>
+  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for All. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Un nivel está en la moneda de su índice, y los niveles no se convierten. El cambio es el cierre del último día frente al cierre al inicio del periodo elegido: el día anterior para 1 día, y el primer día del historial para Todo. Las cifras son una instantánea incluida en esta versión, no datos en tiempo real, y esta página no es asesoramiento de inversión.</value>
   </data>
   <data name="A percentage fall must stay below 100." xml:space="preserve">
     <value>Una caída porcentual debe quedar por debajo de 100.</value>
@@ -147,6 +165,9 @@
   </data>
   <data name="AI model" xml:space="preserve">
     <value>Modelo de IA</value>
+  </data>
+  <data name="About this algorithm" xml:space="preserve">
+    <value>Acerca de este algoritmo</value>
   </data>
   <data name="About {0} {1}" xml:space="preserve">
     <value>Aprox. {0} {1}</value>
@@ -189,6 +210,15 @@
   </data>
   <data name="After inflation" xml:space="preserve">
     <value>Después de inflación</value>
+  </data>
+  <data name="Algorithm" xml:space="preserve">
+    <value>Algoritmo</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Todo</value>
+  </data>
+  <data name="All algorithms" xml:space="preserve">
+    <value>Todos los algoritmos</value>
   </data>
   <data name="All banks" xml:space="preserve">
     <value>Todos los bancos</value>
@@ -256,6 +286,9 @@
   <data name="Assistant" xml:space="preserve">
     <value>Asistente</value>
   </data>
+  <data name="Asymmetric" xml:space="preserve">
+    <value>Asimétrico</value>
+  </data>
   <data name="Auto optimizer" xml:space="preserve">
     <value>Optimizador automático</value>
   </data>
@@ -288,6 +321,9 @@
   </data>
   <data name="Back to the dashboard" xml:space="preserve">
     <value>Volver al panel</value>
+  </data>
+  <data name="Back to the overview" xml:space="preserve">
+    <value>Volver al resumen</value>
   </data>
   <data name="Back to the prices" xml:space="preserve">
     <value>Volver a los precios</value>
@@ -322,6 +358,9 @@
   <data name="Breadcrumb" xml:space="preserve">
     <value>Ruta de navegación</value>
   </data>
+  <data name="Broken" xml:space="preserve">
+    <value>Roto</value>
+  </data>
   <data name="Buy" xml:space="preserve">
     <value>Compra</value>
   </data>
@@ -355,6 +394,9 @@
   <data name="Cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
+  <data name="Category" xml:space="preserve">
+    <value>Categoría</value>
+  </data>
   <data name="Central bank" xml:space="preserve">
     <value>Banco central</value>
   </data>
@@ -363,9 +405,6 @@
   </data>
   <data name="Change" xml:space="preserve">
     <value>Variación</value>
-  </data>
-  <data name="Change on the day" xml:space="preserve">
-    <value>Variación del día</value>
   </data>
   <data name="Change over the last year" xml:space="preserve">
     <value>Variación en el último año</value>
@@ -580,6 +619,12 @@
   <data name="CryptoDashboard loads Google Tag Manager to measure visits to the site with Google Analytics, but only if you allow it. Until you do, no analytics script is loaded. Your choice is stored in this browser only and is not sent to the server. A change to a decision you have already made takes full effect after the page is reloaded." xml:space="preserve">
     <value>CryptoDashboard carga Google Tag Manager para medir las visitas a la web con Google Analytics, pero solo si lo permite. Hasta entonces no se carga ningún script de analítica. Su elección se guarda solo en este navegador y no se envía al servidor. Un cambio de una decisión ya tomada surte efecto por completo después de recargar la página.</value>
   </data>
+  <data name="Cryptographic algorithms" xml:space="preserve">
+    <value>Algoritmos criptográficos</value>
+  </data>
+  <data name="Cryptography" xml:space="preserve">
+    <value>Criptografía</value>
+  </data>
   <data name="Currency" xml:space="preserve">
     <value>Divisa</value>
   </data>
@@ -663,6 +708,9 @@
   </data>
   <data name="Delete this holding?" xml:space="preserve">
     <value>¿Eliminar esta posición?</value>
+  </data>
+  <data name="Deprecated" xml:space="preserve">
+    <value>Obsoleto</value>
   </data>
   <data name="Details" xml:space="preserve">
     <value>Detalles</value>
@@ -802,11 +850,11 @@
   <data name="Export and import" xml:space="preserve">
     <value>Exportar e importar</value>
   </data>
-  <data name="Falling by more than 1%" xml:space="preserve">
-    <value>A la baja más de un 1 %</value>
+  <data name="Falling by more than {0}%" xml:space="preserve">
+    <value>A la baja más de un {0}%</value>
   </data>
-  <data name="Falling by up to 1%" xml:space="preserve">
-    <value>A la baja hasta un 1 %</value>
+  <data name="Falling by up to {0}%" xml:space="preserve">
+    <value>A la baja hasta un {0}%</value>
   </data>
   <data name="Falls to or below" xml:space="preserve">
     <value>Baja a o por debajo de</value>
@@ -888,6 +936,9 @@
   </data>
   <data name="Gross margin" xml:space="preserve">
     <value>Margen bruto</value>
+  </data>
+  <data name="Hash" xml:space="preserve">
+    <value>Hash</value>
   </data>
   <data name="Hide top correlations" xml:space="preserve">
     <value>Ocultar las principales correlaciones</value>
@@ -1231,6 +1282,9 @@
   <data name="No alerts yet." xml:space="preserve">
     <value>Todavía no hay alertas.</value>
   </data>
+  <data name="No algorithm with this name is in the overview." xml:space="preserve">
+    <value>Ningún algoritmo con este nombre está en el resumen.</value>
+  </data>
   <data name="No average rate is compiled." xml:space="preserve">
     <value>No hay ningún tipo medio recopilado.</value>
   </data>
@@ -1420,6 +1474,9 @@
   <data name="Parameters" xml:space="preserve">
     <value>Parámetros</value>
   </data>
+  <data name="Password hashing" xml:space="preserve">
+    <value>Hash de contraseñas</value>
+  </data>
   <data name="Past accuracy" xml:space="preserve">
     <value>Precisión pasada</value>
   </data>
@@ -1458,6 +1515,9 @@
   </data>
   <data name="Position in the 24 h range" xml:space="preserve">
     <value>Posición en el rango de 24 h</value>
+  </data>
+  <data name="Post-quantum" xml:space="preserve">
+    <value>Postcuántica</value>
   </data>
   <data name="Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history." xml:space="preserve">
     <value>Rellenado con los valores óptimos de esta moneda, ajustados a todo su historial de precios de Yahoo Finance.</value>
@@ -1543,6 +1603,15 @@
   <data name="Quantity" xml:space="preserve">
     <value>Cantidad</value>
   </data>
+  <data name="Quantum" xml:space="preserve">
+    <value>Cuántica</value>
+  </data>
+  <data name="Quantum safety" xml:space="preserve">
+    <value>Seguridad cuántica</value>
+  </data>
+  <data name="Quantum-safe" xml:space="preserve">
+    <value>Resistente a lo cuántico</value>
+  </data>
   <data name="Quarter starting {0}" xml:space="preserve">
     <value>Trimestre que empieza el {0}</value>
   </data>
@@ -1600,6 +1669,9 @@
   <data name="Reconnect" xml:space="preserve">
     <value>Reconectar</value>
   </data>
+  <data name="Reference" xml:space="preserve">
+    <value>Referencia</value>
+  </data>
   <data name="Regulated" xml:space="preserve">
     <value>Regulado</value>
   </data>
@@ -1611,6 +1683,9 @@
   </data>
   <data name="Replace the current holdings instead of adding to them" xml:space="preserve">
     <value>Reemplazar las posiciones actuales en lugar de añadirlas</value>
+  </data>
+  <data name="Replacement" xml:space="preserve">
+    <value>Sustituto</value>
   </data>
   <data name="Report" xml:space="preserve">
     <value>Informe</value>
@@ -1642,11 +1717,11 @@
   <data name="Rises to or above" xml:space="preserve">
     <value>Sube a o por encima de</value>
   </data>
-  <data name="Rising by more than 1%" xml:space="preserve">
-    <value>Al alza más de un 1 %</value>
+  <data name="Rising by more than {0}%" xml:space="preserve">
+    <value>Al alza más de un {0}%</value>
   </data>
-  <data name="Rising by up to 1%" xml:space="preserve">
-    <value>Al alza hasta un 1 %</value>
+  <data name="Rising by up to {0}%" xml:space="preserve">
+    <value>Al alza hasta un {0}%</value>
   </data>
   <data name="Rolling, as reported by the exchange" xml:space="preserve">
     <value>Móvil, según el exchange</value>
@@ -1666,6 +1741,12 @@
   <data name="SMA crossover ({0}/{1})" xml:space="preserve">
     <value>Cruce de SMA ({0}/{1})</value>
   </data>
+  <data name="Safe" xml:space="preserve">
+    <value>Seguro</value>
+  </data>
+  <data name="Safe: no practical attack is known. Deprecated: withdrawn or disallowed by a standards body, but not practically broken. Broken: a practical attack exists, from the year shown. Quantum-safe: at least 128 bits of security remain against known quantum attacks. Weakened by quantum: a quantum attack roughly halves the strength, so a larger size is needed. Vulnerable to quantum: a known quantum algorithm breaks it." xml:space="preserve">
+    <value>Seguro: no se conoce ningún ataque práctico. Obsoleto: retirado o prohibido por un organismo de estándares, pero no roto en la práctica. Roto: existe un ataque práctico, desde el año indicado. Resistente a lo cuántico: quedan al menos 128 bits de seguridad frente a los ataques cuánticos conocidos. Debilitado por lo cuántico: un ataque cuántico reduce a la mitad aproximadamente su fuerza, así que hace falta un tamaño mayor. Vulnerable a lo cuántico: un algoritmo cuántico conocido lo rompe.</value>
+  </data>
   <data name="Same coin, period, fee and initial buy. Plot each strategy and show its buy and sell signals independently." xml:space="preserve">
     <value>Misma criptomoneda, periodo, comisión y compra inicial. Muestra cada estrategia y sus señales de compra y venta por separado.</value>
   </data>
@@ -1680,6 +1761,9 @@
   </data>
   <data name="Sector" xml:space="preserve">
     <value>Sector</value>
+  </data>
+  <data name="Security" xml:space="preserve">
+    <value>Seguridad</value>
   </data>
   <data name="Select at least one currency to chart it." xml:space="preserve">
     <value>Elija al menos una divisa para mostrarla.</value>
@@ -1731,6 +1815,9 @@
   </data>
   <data name="Shares outstanding" xml:space="preserve">
     <value>Acciones en circulación</value>
+  </data>
+  <data name="Show algorithms in this category" xml:space="preserve">
+    <value>Mostrar los algoritmos de esta categoría</value>
   </data>
   <data name="Show banks with this crypto policy" xml:space="preserve">
     <value>Mostrar los bancos con esta política de criptoactivos</value>
@@ -1789,6 +1876,9 @@
   <data name="Stale" xml:space="preserve">
     <value>Desactualizado</value>
   </data>
+  <data name="Standard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
   <data name="Status" xml:space="preserve">
     <value>Estado</value>
   </data>
@@ -1834,6 +1924,9 @@
   <data name="Swap" xml:space="preserve">
     <value>Intercambiar</value>
   </data>
+  <data name="Symmetric encryption" xml:space="preserve">
+    <value>Cifrado simétrico</value>
+  </data>
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminal (verde)</value>
   </data>
@@ -1860,6 +1953,9 @@
   </data>
   <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
     <value>La oferta monetaria M2 usa el eje izquierdo en billones de USD y el precio de la moneda el eje derecho en USD. Los botones de rango se aplican a ambas líneas.</value>
+  </data>
+  <data name="The NSA's advisory of 2 December 2026 urges the owners, operators and vendors of national security systems to speed up their move to quantum-resistant algorithms. Under its CNSA 2.0 suite, new acquisitions are to support these algorithms from 2027, and national security systems are expected to be quantum-resistant by 2035. A large quantum computer would break the public-key algorithms in use today, so data that must stay secret for years should move to ML-KEM and ML-DSA now." xml:space="preserve">
+    <value>El aviso de la NSA del 2 de diciembre de 2026 insta a los propietarios, operadores y proveedores de los sistemas de seguridad nacional a acelerar su paso a algoritmos resistentes a la computación cuántica. Según su paquete CNSA 2.0, las nuevas adquisiciones deben admitir estos algoritmos a partir de 2027, y los sistemas de seguridad nacional deben ser resistentes a lo cuántico para 2035. Un gran ordenador cuántico rompería los algoritmos de clave pública que se usan hoy, así que los datos que deben permanecer secretos durante años deberían pasar ya a ML-KEM y ML-DSA.</value>
   </data>
   <data name="The Pension funds page shows the BVG minimum interest rates and the average rates of the Swiss pension funds from the one source selected here. The figures are compiled ahead of time and embedded in the app." xml:space="preserve">
     <value>La página Fondos de pensiones muestra los tipos de interés mínimos BVG y los tipos medios de los fondos de pensiones suizos desde la única fuente elegida aquí. Las cifras se recopilan de antemano y se integran en la aplicación.</value>
@@ -1896,6 +1992,9 @@
   </data>
   <data name="The accounts are retrieved ahead of time and are not live. A large balance is often an exchange, a custodian or a protocol contract, not one person, and a label is the source's name for the account, not a verified owner. Only coins with a free source that needs no key are listed." xml:space="preserve">
     <value>Las cuentas se obtienen de antemano y no son en tiempo real. Un saldo grande suele ser un exchange, un custodio o un contrato de protocolo, no una persona, y una etiqueta es el nombre que la fuente da a la cuenta, no un propietario verificado. Solo se listan las monedas con una fuente gratuita que no requiere clave.</value>
+  </data>
+  <data name="The algorithms behind encryption, hashing, passwords and signatures: which are safe today, which are deprecated or broken, and which resist quantum computers. Each algorithm has its own page with details and a .NET C# example." xml:space="preserve">
+    <value>Los algoritmos que sustentan el cifrado, el hash, las contraseñas y las firmas: cuáles son seguros hoy, cuáles están obsoletos o rotos y cuáles resisten a los ordenadores cuánticos. Cada algoritmo tiene su propia página con detalles y un ejemplo de .NET C#.</value>
   </data>
   <data name="The amount must be more than zero." xml:space="preserve">
     <value>La cantidad debe ser mayor que cero.</value>
@@ -2056,8 +2155,8 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>Los precios en directo se transmiten desde la única fuente en tiempo real seleccionada aquí. Una criptomoneda que la fuente no lista no se envía. El valor predeterminado es Binance.</value>
   </data>
-  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index on the latest day. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
-    <value>Los principales índices bursátiles del mundo en un mapa. Cada país se colorea según la variación de su índice principal en el último día. Pase el cursor sobre un país para ver sus índices, o lea la tabla debajo del mapa.</value>
+  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index over the chosen period. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
+    <value>Los principales índices bursátiles del mundo en un mapa. Cada país se colorea según la variación de su índice principal en el periodo elegido. Pase el ratón sobre un país para ver sus índices, o lea la tabla debajo del mapa.</value>
   </data>
   <data name="The model answered" xml:space="preserve">
     <value>El modelo respondió</value>
@@ -2131,6 +2230,9 @@
   <data name="The sources, licences and attribution are listed in the third-party notices." xml:space="preserve">
     <value>Las fuentes, licencias y atribuciones figuran en los avisos de terceros.</value>
   </data>
+  <data name="The statuses are a snapshot compiled from the standards and analyses named on each page. They are not security advice: check the current guidance of NIST or your own security team before relying on them." xml:space="preserve">
+    <value>Los estados son una instantánea basada en los estándares y análisis citados en cada página. No son asesoramiento de seguridad: consulta las recomendaciones vigentes del NIST o de tu equipo de seguridad antes de confiar en ellos.</value>
+  </data>
   <data name="The stored parameters were fitted to the Yahoo Finance history. They are not applied to {0}: choose Yahoo Finance as the daily source in Settings to see the triggers and signals." xml:space="preserve">
     <value>Los parámetros guardados se ajustaron al historial de Yahoo Finance. No se aplican a {0}: elija Yahoo Finance como fuente diaria en Ajustes para ver los disparadores y las señales.</value>
   </data>
@@ -2163,6 +2265,9 @@
   </data>
   <data name="Third-party notices and licenses" xml:space="preserve">
     <value>Avisos y licencias de terceros</value>
+  </data>
+  <data name="This algorithm should not be used for new data, so the example shows its replacement." xml:space="preserve">
+    <value>Este algoritmo no debe usarse para datos nuevos, así que el ejemplo muestra su sustituto.</value>
   </data>
   <data name="This browser did not keep the change. It stays until the page is reloaded." xml:space="preserve">
     <value>Este navegador no ha guardado el cambio. Se mantiene hasta que se recargue la página.</value>
@@ -2308,6 +2413,9 @@
   <data name="Updated {0} s ago" xml:space="preserve">
     <value>Actualizado hace {0} s</value>
   </data>
+  <data name="Use instead" xml:space="preserve">
+    <value>Usar en su lugar</value>
+  </data>
   <data name="Valuation" xml:space="preserve">
     <value>Valoración</value>
   </data>
@@ -2329,6 +2437,9 @@
   <data name="Volume (USDT)" xml:space="preserve">
     <value>Volumen (USDT)</value>
   </data>
+  <data name="Vulnerable to quantum" xml:space="preserve">
+    <value>Vulnerable a lo cuántico</value>
+  </data>
   <data name="Waiting for the first tick" xml:space="preserve">
     <value>Esperando el primer precio</value>
   </data>
@@ -2340,6 +2451,12 @@
   </data>
   <data name="Want to test a strategy? Try the &lt;a href=&quot;simulator&quot;&gt;trade simulator&lt;/a&gt;." xml:space="preserve">
     <value>¿Quieres probar una estrategia? Prueba el &lt;a href="simulator"&gt;simulador de operaciones&lt;/a&gt;.</value>
+  </data>
+  <data name="Weakened by quantum" xml:space="preserve">
+    <value>Debilitado por lo cuántico</value>
+  </data>
+  <data name="Why the move to quantum-safe cryptography is urgent" xml:space="preserve">
+    <value>Por qué la migración a la criptografía resistente a lo cuántico es urgente</value>
   </data>
   <data name="Why, and how to enable it" xml:space="preserve">
     <value>Por qué y cómo activarlo</value>
@@ -2418,6 +2535,9 @@
   </data>
   <data name="reconnecting" xml:space="preserve">
     <value>reconectando</value>
+  </data>
+  <data name="since {0}" xml:space="preserve">
+    <value>desde {0}</value>
   </data>
   <data name="status:" xml:space="preserve">
     <value>estado:</value>
