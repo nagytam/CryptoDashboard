@@ -89,13 +89,29 @@ public class PaymentCostCalculatorTests
     }
 
     [TestMethod]
-    public void PaymentOptions_Catalog_ListsTheFourOptionsWithNonNegativeFees()
+    public void PaymentOptions_Catalog_ListsTheTwelveOptionsWithNonNegativeFees()
     {
-        Assert.AreEqual(4, PaymentOptions.All.Count);
+        Assert.AreEqual(12, PaymentOptions.All.Count);
         foreach (var option in PaymentOptions.All)
         {
             Assert.IsTrue(option.Typical.FixedChf >= 0m && option.Typical.PercentOfAmount >= 0m, option.Name);
             Assert.IsTrue(option.Typical.ForeignPercent >= 0m && option.Typical.AnnualChf >= 0m, option.Name);
         }
+    }
+
+    [TestMethod]
+    public void PaymentOptions_UbsMastercardExcellence_CostsTheListedYearlyPrice()
+    {
+        var cost = PaymentCostCalculator.Calculate(PaymentOptions.UbsMastercardExcellence.Typical, 1000m, 1, foreign: true);
+
+        Assert.AreEqual(2017.5m, cost.PerYearChf);
+    }
+
+    [TestMethod]
+    public void PaymentOptions_UbsPlatinum_CostsTheListedYearlyFeeWithoutPayments()
+    {
+        var cost = PaymentCostCalculator.Calculate(PaymentOptions.UbsPlatinum.Typical, 1000m, 0, foreign: true);
+
+        Assert.AreEqual(500m, cost.PerYearChf);
     }
 }
