@@ -2071,8 +2071,8 @@
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminal (green)</value>
   </data>
-  <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
-    <value>The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings.</value>
+  <data name="The {0} largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
+    <value>The {0} largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings.</value>
   </data>
   <data name="The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts." xml:space="preserve">
     <value>The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts.</value>
@@ -2473,11 +2473,14 @@
   <data name="Tools" xml:space="preserve">
     <value>Tools</value>
   </data>
+  <data name="Top {0} banks" xml:space="preserve">
+    <value>Top {0} banks</value>
+  </data>
   <data name="Top 50 banks" xml:space="preserve">
     <value>Top 50 banks</value>
   </data>
-  <data name="Top 50 banks and their crypto policy" xml:space="preserve">
-    <value>Top 50 banks and their crypto policy</value>
+  <data name="Top {0} banks and their crypto policy" xml:space="preserve">
+    <value>Top {0} banks and their crypto policy</value>
   </data>
   <data name="Top 50 banks data source" xml:space="preserve">
     <value>Top 50 banks data source</value>

@@ -6,13 +6,13 @@
 @inject IBankCryptoPolicies Policies
 @inject SettingsStore UserSettings
 
-<PageTitle>@T("Top 50 banks") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+<PageTitle>@F("Top {0} banks", RankedCount) · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
 <header class="page-header">
     <span class="eyebrow">@T("Compliance")</span>
-    <h1 data-testid="@TestIds.BankCryptoPolicyHeading">@T("Top 50 banks and their crypto policy")</h1>
+    <h1 data-testid="@TestIds.BankCryptoPolicyHeading">@F("Top {0} banks and their crypto policy", RankedCount)</h1>
     <p class="page-lead">
-        @T("The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings.")
+        @F("The {0} largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings.", RankedCount)
     </p>
     <p class="small text-muted">
         @T("The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them.")
@@ -104,6 +104,9 @@ else
     private BankCryptoPolicyList? _list;
     private BankCryptoStance? _filter;
     private string? _country;
+
+    /// <summary>The number of banks with a rank: the top banks the page is about.</summary>
+    private int RankedCount => _list?.Banks.Count(b => b.Rank is not null) ?? 0;
 
     protected override async Task OnInitializedAsync()
     {
