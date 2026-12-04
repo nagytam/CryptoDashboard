@@ -2,6 +2,7 @@
 @using CryptoDashboard.Components
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Application.Settings
+@using CryptoDashboard.Domain.Network
 @using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
@@ -151,6 +152,19 @@ else if (_tab == SettingsTab.DataSources)
                     }
                 </div>
             </fieldset>
+
+            <h2 class="h5 mt-4">@T("Live Bitcoin block data source")</h2>
+            <p class="text-muted">
+                @T("The Block explorer page streams the newest Bitcoin blocks from the source below. It is not used for prices, and it has no setting to choose.")
+            </p>
+
+            <p class="mb-0" data-testid="@TestIds.SettingsBlockSourceList">
+                <span class="fw-semibold">@T("Source"):</span>
+                @foreach (var source in BlockStreamSources.All.Take(1))
+                {
+                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                }
+            </p>
 
             <h2 class="h5 mt-4">@T("US money supply data source")</h2>
             <p class="text-muted">

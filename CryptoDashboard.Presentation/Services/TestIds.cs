@@ -37,6 +37,7 @@ public static class TestIds
     public const string SettingsDailySourceList = "settings-daily-source-list";
     public const string SettingsRealtimeSourceList = "settings-realtime-source-list";
     public const string SettingsMoneySupplySourceList = "settings-money-supply-source-list";
+    public const string SettingsBlockSourceList = "settings-block-source-list";
     public const string SettingsNationalDebtSourceList = "settings-national-debt-source-list";
     public const string SettingsInflationSourceList = "settings-inflation-source-list";
     public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
@@ -255,6 +256,11 @@ public static class TestIds
     public const string CommodityHeading = "commodity-heading";
     public const string BitcoinNetworkHeading = "bitcoin-network-heading";
     public const string BitcoinNetworkTable = "bitcoin-network-table";
+    public const string BlockExplorerHeading = "block-explorer-heading";
+    public const string BlockExplorerSource = "block-explorer-source";
+    public const string BlockExplorerState = "block-explorer-state";
+    public const string BlockExplorerWaiting = "block-explorer-waiting";
+    public const string BlockExplorerTable = "block-explorer-table";
     public const string CryptoTaxHeading = "crypto-tax-heading";
     public const string CryptoTaxMap = "crypto-tax-map";
     public const string CryptoTaxDetail = "crypto-tax-detail";

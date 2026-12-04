@@ -18,6 +18,7 @@ using CryptoDashboard.Application.StockIndices;
 using CryptoDashboard.Application.Stocks;
 using CryptoDashboard.Infrastructure.AiModels.GeminiNano;
 using CryptoDashboard.Infrastructure.BitcoinNetwork;
+using CryptoDashboard.Infrastructure.BitcoinNetwork.Mempool;
 using CryptoDashboard.Infrastructure.Commodities;
 using CryptoDashboard.Infrastructure.Banks;
 using CryptoDashboard.Infrastructure.Assistant;
@@ -61,6 +62,7 @@ public static class DependencyInjection
         services.AddSingleton<IStockIndices, EmbeddedStockIndices>();
         services.AddSingleton<ICommodityPrices, EmbeddedCommodityPrices>();
         services.AddSingleton<IBitcoinNetwork, EmbeddedBitcoinNetwork>();
+        services.AddSingleton<IBitcoinBlockFeed, MempoolBlockFeed>();
         services.AddSingleton<ILargestHolders, EmbeddedLargestHolders>();
         services.AddSingleton<IInstitutionalHolders, EmbeddedInstitutionalHolders>();
         services.AddSingleton<IRateDecisionCalendar, StaticRateDecisionCalendar>();

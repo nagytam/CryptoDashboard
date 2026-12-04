@@ -1,0 +1,203 @@
+@page "/block-explorer"
+@using System.Globalization
+@using CryptoDashboard.Application.BitcoinNetwork
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Network
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@implements IAsyncDisposable
+@inject IBitcoinBlockFeed BlockFeed
+
+<PageTitle>@T("Block explorer") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.BlockExplorerHeading">@T("Block explorer")</h1>
+    <p class="page-lead">
+        @T("The newest blocks of the Bitcoin blockchain as the block explorer announces them. A new block is found about every ten minutes. The page keeps the blocks it receives while it is open, and nothing is stored.")
+    </p>
+</header>
+
+<section class="card mb-4" aria-labelledby="block-source-heading">
+    <div class="card-body">
+        <h2 class="h5" id="block-source-heading">@T("Live data source")</h2>
+        <ul class="list-unstyled mb-0 live-sources" data-testid="@TestIds.BlockExplorerSource">
+            <li class="d-flex justify-content-between align-items-center gap-2 py-1">
+                <a href="@BlockStreamSources.MempoolSpace.Url" target="_blank" rel="noopener noreferrer">@BlockStreamSources.MempoolSpace.Name</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                <span class="live-source-state live-source-state-@_stateKind" data-testid="@TestIds.BlockExplorerState">
+                    <span class="live-dot" aria-hidden="true"></span>@_stateText
+                </span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+@if (_blocks.Count == 0)
+{
+    <div class="alert alert-light" data-testid="@TestIds.BlockExplorerWaiting">
+        @T("No block has arrived yet. A new block is found about every ten minutes, so the first one can take a while.")
+    </div>
+}
+else
+{
+    var latest = _blocks[0];
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-4 col-xl">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Latest block height")</div>
+                <div class="stat-value">@latest.Height.ToString("N0", CultureInfo.CurrentCulture)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-4 col-xl">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Found at")</div>
+                <div class="stat-value">@FormatTime(latest.Time)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-4 col-xl">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Transactions")</div>
+                <div class="stat-value">@latest.TransactionCount.ToString("N0", CultureInfo.CurrentCulture)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-4 col-xl">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Size")</div>
+                <div class="stat-value">@FormatSize(latest.SizeBytes)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-4 col-xl">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Mined by")</div>
+                <div class="stat-value">@(latest.PoolName ?? "–")</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@F("Blocks received this visit ({0})", _blocks.Count)</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle" data-testid="@TestIds.BlockExplorerTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Height")</th>
+                            <th scope="col">@T("Found at")</th>
+                            <th scope="col">@T("Mined by")</th>
+                            <th scope="col" class="text-end">@T("Transactions")</th>
+                            <th scope="col" class="text-end">@T("Size")</th>
+                            <th scope="col" class="text-end">@T("Fees (BTC)")</th>
+                            <th scope="col">@T("Hash")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var block in _blocks)
+                        {
+                            <tr>
+                                <td>@block.Height.ToString("N0", CultureInfo.CurrentCulture)</td>
+                                <td>@FormatTime(block.Time)</td>
+                                <td>@(block.PoolName ?? "–")</td>
+                                <td class="text-end">@block.TransactionCount.ToString("N0", CultureInfo.CurrentCulture)</td>
+                                <td class="text-end">@FormatSize(block.SizeBytes)</td>
+                                <td class="text-end">@(block.TotalFeesSats is { } sats ? (sats / 100_000_000m).ToString("N4", CultureInfo.CurrentCulture) : "–")</td>
+                                <td class="font-monospace small text-break" title="@block.Hash">@Shorten(block.Hash)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    /// <summary>How many blocks the page keeps for this visit. The oldest is dropped when a new one arrives.</summary>
+    private const int MaxBlocks = 50;
+
+    private readonly List<BitcoinBlock> _blocks = [];
+    private readonly CancellationTokenSource _cancellation = new();
+    private Task _streaming = Task.CompletedTask;
+    private string _stateKind = "connecting";
+    private string _stateText = "";
+
+    protected override void OnInitialized()
+    {
+        _stateText = T("Connecting");
+        BlockFeed.Connected += OnConnected;
+        BlockFeed.Reconnecting += OnReconnecting;
+        _streaming = StreamAsync(_cancellation.Token);
+    }
+
+    private async Task StreamAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            await foreach (var block in BlockFeed.StreamAsync(cancellationToken))
+            {
+                // The explorer may send a block again after a reconnect; the page shows each block once.
+                if (_blocks.Any(known => known.Hash == block.Hash))
+                {
+                    continue;
+                }
+
+                _blocks.Insert(0, block);
+                if (_blocks.Count > MaxBlocks)
+                {
+                    _blocks.RemoveAt(_blocks.Count - 1);
+                }
+
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // The page was left.
+        }
+    }
+
+    private void OnConnected()
+    {
+        SetState("live", T("Connected"));
+    }
+
+    private void OnReconnecting()
+    {
+        SetState("connecting", T("Reconnecting"));
+    }
+
+    private void SetState(string kind, string text)
+    {
+        _stateKind = kind;
+        _stateText = text;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private static string FormatTime(DateTimeOffset time) =>
+        time.UtcDateTime.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) + " UTC";
+
+    private static string FormatSize(long bytes) =>
+        bytes >= 1_000_000
+            ? (bytes / 1_000_000m).ToString("N2", CultureInfo.CurrentCulture) + " MB"
+            : (bytes / 1_000m).ToString("N1", CultureInfo.CurrentCulture) + " kB";
+
+    private static string Shorten(string hash) =>
+        hash.Length <= 20 ? hash : hash[..10] + "…" + hash[^8..];
+
+    public async ValueTask DisposeAsync()
+    {
+        BlockFeed.Connected -= OnConnected;
+        BlockFeed.Reconnecting -= OnReconnecting;
+        await _cancellation.CancelAsync();
+
+        try
+        {
+            await _streaming;
+        }
+        catch (OperationCanceledException)
+        {
+            // Cancelled on purpose.
+        }
+
+        _cancellation.Dispose();
+    }
+}

@@ -20,6 +20,7 @@ Feature: Navigation
       | Prices      | Crypto prices      |
       | Gold        | Gold               |
       | Bitcoin network | Bitcoin network |
+      | Block explorer | Block explorer |
       | Crypto tax  | Crypto tax         |
 
   Scenario Outline: A page opens directly at its address
@@ -48,6 +49,7 @@ Feature: Navigation
       | silver         | Silver             |
       | oil            | Crude oil (WTI)    |
       | bitcoin-network | Bitcoin network   |
+      | block-explorer | Block explorer     |
       | crypto-tax     | Crypto tax         |
 
   Scenario: An unknown address explains that the page was not found

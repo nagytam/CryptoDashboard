@@ -1,8 +1,8 @@
 using System.Net.WebSockets;
 using System.Runtime.CompilerServices;
-using System.Text;
 using CryptoDashboard.Application.Prices;
 using CryptoDashboard.Domain.Prices;
+using CryptoDashboard.Infrastructure.WebSockets;
 
 namespace CryptoDashboard.Infrastructure.Prices.WebSockets;
 
@@ -45,7 +45,7 @@ public abstract class WebSocketRealtimeFeed : IRealtimePriceFeed
 
         while (!cancellationToken.IsCancellationRequested)
         {
-            var socket = await ConnectAsync(uri, cancellationToken);
+            var socket = await WebSocketText.ConnectAsync(uri, cancellationToken);
             if (socket is null || !await TrySubscribeAsync(socket, symbols, cancellationToken))
             {
                 socket?.Dispose();
@@ -61,7 +61,7 @@ public abstract class WebSocketRealtimeFeed : IRealtimePriceFeed
             {
                 while (true)
                 {
-                    var message = await ReceiveAsync(socket, cancellationToken);
+                    var message = await WebSocketText.ReceiveAsync(socket, cancellationToken);
                     if (message is null)
                     {
                         break; // Closed or failed: reconnect.
@@ -93,7 +93,7 @@ public abstract class WebSocketRealtimeFeed : IRealtimePriceFeed
 
     /// <summary>Sends `text` as one WebSocket text frame.</summary>
     protected static Task SendTextAsync(ClientWebSocket socket, string text, CancellationToken cancellationToken) =>
-        socket.SendAsync(Encoding.UTF8.GetBytes(text), WebSocketMessageType.Text, endOfMessage: true, cancellationToken);
+        WebSocketText.SendAsync(socket, text, cancellationToken);
 
     private async Task<bool> TrySubscribeAsync(ClientWebSocket socket, IReadOnlyList<string> symbols, CancellationToken cancellationToken)
     {
@@ -108,47 +108,4 @@ public abstract class WebSocketRealtimeFeed : IRealtimePriceFeed
         }
     }
 
-    private static async Task<ClientWebSocket?> ConnectAsync(Uri uri, CancellationToken cancellationToken)
-    {
-        var socket = new ClientWebSocket();
-        try
-        {
-            await socket.ConnectAsync(uri, cancellationToken);
-            return socket;
-        }
-        catch (Exception exception) when (exception is WebSocketException or IOException or HttpRequestException)
-        {
-            socket.Dispose();
-            return null;
-        }
-    }
-
-    /// <summary>Reads one complete text message. Returns null when the socket closes or fails.</summary>
-    private static async Task<string?> ReceiveAsync(ClientWebSocket socket, CancellationToken cancellationToken)
-    {
-        var buffer = new byte[8 * 1024];
-        using var message = new MemoryStream();
-
-        try
-        {
-            while (true)
-            {
-                var result = await socket.ReceiveAsync(buffer, cancellationToken);
-                if (result.MessageType == WebSocketMessageType.Close)
-                {
-                    return null;
-                }
-
-                message.Write(buffer, 0, result.Count);
-                if (result.EndOfMessage)
-                {
-                    return Encoding.UTF8.GetString(message.GetBuffer(), 0, (int)message.Length);
-                }
-            }
-        }
-        catch (Exception exception) when (exception is WebSocketException or IOException)
-        {
-            return null;
-        }
-    }
 }

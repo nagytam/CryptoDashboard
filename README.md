@@ -16,7 +16,7 @@ inside it, never the ones outside it.
   It depends only on the Domain.
 - `CryptoDashboard.Infrastructure/` – the adapters for the ports: the embedded price history
   (`Data/*.txt.gz` and `Data/binance/*.txt.gz`), the ML.NET price forecaster, the OpenAI-compatible HTTP client, and the browser bridge
-  to Gemini Nano. It depends on the Application.
+  to Gemini Nano, and the mempool.space WebSocket that streams new Bitcoin blocks for the Block explorer page. It depends on the Application.
 - `CryptoDashboard.Presentation/` – the Blazor UI as a Razor Class Library: pages, layout,
   components, charts and the static assets they use. It depends only on the Application.
 - `CryptoDashboard/` – the Blazor WebAssembly host and the composition root (`Program.cs`), which
