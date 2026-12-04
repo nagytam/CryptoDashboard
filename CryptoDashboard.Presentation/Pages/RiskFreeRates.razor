@@ -1,0 +1,138 @@
+@page "/risk-free-rates"
+@using System.Globalization
+@using CryptoDashboard.Application.RiskFree
+@using CryptoDashboard.Domain.RiskFree
+@using CryptoDashboard.Maps
+@using CryptoDashboard.Services
+@inject IRiskFreeRates RiskFree
+
+<PageTitle>@T("Risk-free rate") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Rates")</span>
+    <h1 data-testid="@TestIds.RiskFreeHeading">@T("Risk-free rate")</h1>
+    <p class="page-lead">
+        @T("The yield of each country's 10-year government bond, on a world map. Darker countries pay more. Hover over a country to see its rate, or read the table below the map.")
+    </p>
+    @if (_rates.Count > 0)
+    {
+        <p class="small text-muted" data-testid="@TestIds.RiskFreeAsOf">@F("Latest monthly observation: {0}.", _asOf.ToString("yyyy-MM", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_rates.Count == 0)
+{
+    <div class="alert alert-warning">@T("No risk-free rate figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-3 mb-3" data-testid="@TestIds.RiskFreeLegend">
+                @for (var band = 0; band < BandCount; band++)
+                {
+                    var count = _rates.Count(r => BandOf(r.YieldPercent) == band);
+                    <span class="small"><span class="rfr-swatch rfr-band-@band" aria-hidden="true"></span>@BandLabel(band) (@count)</span>
+                }
+                <span class="small"><span class="rfr-swatch rfr-band-nodata" aria-hidden="true"></span>@T("No data") (@WorldCountries.All.Count(shape => !_byCode.ContainsKey(shape.Code)))</span>
+            </div>
+
+            <svg class="rfr-map" viewBox="0 0 1000 470" aria-hidden="true" data-testid="@TestIds.RiskFreeMap">
+                @foreach (var shape in WorldCountries.All)
+                {
+                    <path d="@shape.Path" class="country @BandClass(shape.Code)" data-code="@shape.Code">
+                        <title>@Tooltip(shape)</title>
+                    </path>
+                }
+            </svg>
+
+            <p class="small text-muted mt-2 mb-0">@T("Countries shown in grey have no recent figure. Countries without an outline on the map are listed in the table.")</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h2 class="h5">@T("Countries")</h2>
+            <div class="table-responsive" style="max-height: 32rem; overflow-y: auto;">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.RiskFreeTable">
+                    <thead class="sticky-top">
+                        <tr>
+                            <th scope="col">@T("Country")</th>
+                            <th scope="col" class="text-end">@T("10-year yield")</th>
+                            <th scope="col" class="text-end">@T("Observation")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var country in _byYield)
+                        {
+                            <tr>
+                                <th scope="row">
+                                    <span class="rfr-swatch @BandClass(country.Code)" aria-hidden="true"></span>@country.Name
+                                </th>
+                                <td class="text-end">@Percent(country.YieldPercent)</td>
+                                <td class="text-end">@country.Date.ToString("yyyy-MM", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The yield is the 10-year government bond yield, a common long-term proxy for the risk-free rate. It is not a forecast, and the rates of other maturities can differ.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The figures are the OECD long-term government bond yield series, published by the Federal Reserve Bank of St. Louis (FRED). They are a snapshot embedded in this build, not live data, and this page is not investment advice.")
+                <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener noreferrer">FRED</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private const int BandCount = 5;
+
+    private IReadOnlyList<CountryRiskFreeRate> _rates = [];
+    private Dictionary<string, CountryRiskFreeRate> _byCode = [];
+    private IReadOnlyList<CountryRiskFreeRate> _byYield = [];
+    private DateOnly _asOf;
+
+    protected override void OnInitialized()
+    {
+        _rates = RiskFree.Latest;
+        _byCode = _rates.ToDictionary(r => r.Code, StringComparer.Ordinal);
+        _byYield = _rates
+            .OrderByDescending(r => r.YieldPercent)
+            .ThenBy(r => r.Name, StringComparer.CurrentCulture)
+            .ToList();
+        _asOf = _rates.Count > 0 ? _rates.Max(r => r.Date) : default;
+    }
+
+    /// <summary>The colour band of a yield: 0 is under 2 %, then 2 % steps up to 8 % and over, which is band 4.</summary>
+    private static int BandOf(decimal yieldPercent) => yieldPercent switch
+    {
+        < 2m => 0,
+        < 4m => 1,
+        < 6m => 2,
+        < 8m => 3,
+        _ => 4,
+    };
+
+    private static string BandLabel(int band) => band switch
+    {
+        0 => T("Under 2%"),
+        1 => T("2% to 4%"),
+        2 => T("4% to 6%"),
+        3 => T("6% to 8%"),
+        _ => T("8% and over"),
+    };
+
+    private string BandClass(string code) =>
+        _byCode.TryGetValue(code, out var rate) ? $"rfr-band-{BandOf(rate.YieldPercent)}" : "rfr-band-nodata";
+
+    private string Tooltip(WorldCountryShape shape) =>
+        _byCode.TryGetValue(shape.Code, out var rate)
+            ? $"{rate.Name}: {Percent(rate.YieldPercent)} ({rate.Date.ToString("yyyy-MM", CultureInfo.InvariantCulture)})"
+            : $"{shape.Name}: {T("No data")}";
+
+    private static string Percent(decimal yieldPercent) =>
+        yieldPercent.ToString("0.00", CultureInfo.CurrentCulture) + "%";
+}

@@ -4,6 +4,7 @@ using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Application.Forecasting;
 using CryptoDashboard.Application.History;
 using CryptoDashboard.Application.Prices;
+using CryptoDashboard.Application.RiskFree;
 using CryptoDashboard.Application.Regulation;
 using CryptoDashboard.Infrastructure.AiModels.GeminiNano;
 using CryptoDashboard.Infrastructure.Assistant;
@@ -17,6 +18,7 @@ using CryptoDashboard.Infrastructure.Prices.Binance;
 using CryptoDashboard.Infrastructure.Prices.Coinbase;
 using CryptoDashboard.Infrastructure.Prices.Kraken;
 using CryptoDashboard.Infrastructure.Regulation;
+using CryptoDashboard.Infrastructure.RiskFree;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CryptoDashboard.Infrastructure;
@@ -35,6 +37,7 @@ public static class DependencyInjection
         services.AddSingleton<IConsumerPriceHistory, EmbeddedConsumerPrices>();
         services.AddSingleton<IExchangeRateHistory, EmbeddedExchangeRates>();
         services.AddSingleton<ICryptoRegulationSurvey, EmbeddedCryptoRegulationSurvey>();
+        services.AddSingleton<IRiskFreeRates, EmbeddedRiskFreeRates>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
         services.AddSingleton<IPriceForecaster, MlNetPriceForecaster>();
 
