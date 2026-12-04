@@ -1,0 +1,103 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Economy
+@using CryptoDashboard.Services
+
+@if (Decisions.Count > 0)
+{
+    <div class="rate-timeline mb-3" style="overflow-x: auto;">
+        <svg viewBox="0 0 @N(Width) @N(Height)"
+             style="display: block; width: 100%; min-width: 640px; height: auto;"
+             aria-hidden="true" focusable="false">
+            @* The month grid, with a label under each month and the year on January. *@
+            @foreach (var month in _months)
+            {
+                <line x1="@N(X(month))" y1="@N(TopY - 6)" x2="@N(X(month))" y2="@N(AxisY)" style="stroke: var(--cd-line);" />
+                <svg:text x="@N(X(month) + 3)" y="@N(AxisY + 16)" font-size="11" style="fill: var(--cd-muted);">@MonthLabel(month, month == _start)</svg:text>
+            }
+            <line x1="@N(LabelWidth)" y1="@N(AxisY)" x2="@N(Width - RightPadding)" y2="@N(AxisY)" style="stroke: var(--cd-line-strong);" />
+
+            @* One lane per central bank, named at the left. *@
+            @for (var lane = 0; lane < _lanes.Count; lane++)
+            {
+                var y = LaneY(lane);
+                <line x1="@N(LabelWidth)" y1="@N(y)" x2="@N(Width - RightPadding)" y2="@N(y)" style="stroke: var(--cd-line);" />
+                <svg:text x="0" y="@N(y)" dominant-baseline="middle" font-size="12" style="fill: var(--cd-text);">@_lanes[lane].Name</svg:text>
+            }
+
+            @if (_today >= _start && _today < _end)
+            {
+                <line x1="@N(X(_today))" y1="@N(TopY - 6)" x2="@N(X(_today))" y2="@N(AxisY)" stroke-dasharray="4 3" style="stroke: var(--cd-ink);" />
+                <svg:text x="@N(X(_today) + 4)" y="@N(TopY - 8)" font-size="11" style="fill: var(--cd-ink);">@T("today")</svg:text>
+            }
+
+            @* One marker per decision. The next decision of each bank is drawn larger. *@
+            @foreach (var decision in Decisions)
+            {
+                <circle cx="@N(X(decision.Date))"
+                        cy="@N(LaneY(_lanes.IndexOf(decision.Bank)))"
+                        r="@(IsNext(decision) ? 8 : 6)"
+                        style="fill: var(--cd-blue); stroke: var(--cd-surface); stroke-width: 2;">
+                    <title>@decision.Bank.Name · @PriceFormatting.Date(decision.Date)</title>
+                </circle>
+            }
+        </svg>
+    </div>
+}
+
+@code {
+    private const double Width = 900;
+    private const double LabelWidth = 170;
+    private const double RightPadding = 16;
+    private const double TopY = 26;
+    private const double LaneHeight = 40;
+
+    /// <summary>The announced decisions from today on, in date order.</summary>
+    [Parameter] public IReadOnlyList<RateDecision> Decisions { get; set; } = [];
+
+    private List<CentralBank> _lanes = [];
+    private List<DateOnly> _months = [];
+    private DateOnly _today;
+    private DateOnly _start;
+    private DateOnly _end;
+
+    private double AxisY => TopY + _lanes.Count * LaneHeight;
+    private double Height => AxisY + 28;
+
+    protected override void OnParametersSet()
+    {
+        _lanes = CentralBanks.All.Where(bank => Decisions.Any(decision => decision.Bank == bank)).ToList();
+        _months = [];
+        if (Decisions.Count == 0)
+        {
+            return;
+        }
+
+        // The axis runs from the start of the current month to the end of the month of the last decision.
+        _today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var earliest = Decisions.Min(decision => decision.Date) < _today ? Decisions.Min(decision => decision.Date) : _today;
+        var last = Decisions.Max(decision => decision.Date);
+        _start = new DateOnly(earliest.Year, earliest.Month, 1);
+        _end = new DateOnly(last.Year, last.Month, 1).AddMonths(1);
+        for (var month = _start; month < _end; month = month.AddMonths(1))
+        {
+            _months.Add(month);
+        }
+    }
+
+    private double X(DateOnly date) =>
+        LabelWidth + (date.DayNumber - _start.DayNumber) / (double)(_end.DayNumber - _start.DayNumber) * (Width - LabelWidth - RightPadding);
+
+    private static double LaneY(int lane) => TopY + lane * LaneHeight + LaneHeight / 2;
+
+    /// <summary>The first decision of each bank in the list, which is the next one to come.</summary>
+    private bool IsNext(RateDecision decision) =>
+        Decisions.FirstOrDefault(candidate => candidate.Bank == decision.Bank) == decision;
+
+    /// <summary>The month name in the UI language, with the year on January and on the first month of the axis.</summary>
+    private static string MonthLabel(DateOnly month, bool withYear) =>
+        month.ToDateTime(TimeOnly.MinValue).ToString(withYear || month.Month == 1 ? "MMM yyyy" : "MMM", CultureInfo.CurrentUICulture);
+
+    private static string N(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+}
