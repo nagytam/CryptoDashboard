@@ -2086,4 +2086,64 @@
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them.</value>
   </data>
+  <data name="10-year yield" xml:space="preserve">
+    <value>10-year yield</value>
+  </data>
+  <data name="2% to 4%" xml:space="preserve">
+    <value>2% to 4%</value>
+  </data>
+  <data name="4% to 6%" xml:space="preserve">
+    <value>4% to 6%</value>
+  </data>
+  <data name="6% to 8%" xml:space="preserve">
+    <value>6% to 8%</value>
+  </data>
+  <data name="8% and over" xml:space="preserve">
+    <value>8% and over</value>
+  </data>
+  <data name="Under 2%" xml:space="preserve">
+    <value>Under 2%</value>
+  </data>
+  <data name="Countries shown in grey have no recent figure. Countries without an outline on the map are listed in the table." xml:space="preserve">
+    <value>Countries shown in grey have no recent figure. Countries without an outline on the map are listed in the table.</value>
+  </data>
+  <data name="Latest monthly observation: {0}." xml:space="preserve">
+    <value>Latest monthly observation: {0}.</value>
+  </data>
+  <data name="No risk-free rate figures are embedded in this build." xml:space="preserve">
+    <value>No risk-free rate figures are embedded in this build.</value>
+  </data>
+  <data name="Observation" xml:space="preserve">
+    <value>Observation</value>
+  </data>
+  <data name="Rates" xml:space="preserve">
+    <value>Rates</value>
+  </data>
+  <data name="Risk-free rate" xml:space="preserve">
+    <value>Risk-free rate</value>
+  </data>
+  <data name="Snapshot compiled {0}." xml:space="preserve">
+    <value>Snapshot compiled {0}.</value>
+  </data>
+  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
+    <value>Still answering the previous question. Press Stop to cancel it, or wait for the answer.</value>
+  </data>
+  <data name="This page could not be shown. The other pages still work." xml:space="preserve">
+    <value>This page could not be shown. The other pages still work.</value>
+  </data>
+  <data name="Try again" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="The yield is the 10-year government bond yield, a common long-term proxy for the risk-free rate. It is not a forecast, and the rates of other maturities can differ." xml:space="preserve">
+    <value>The yield is the 10-year government bond yield, a common long-term proxy for the risk-free rate. It is not a forecast, and the rates of other maturities can differ.</value>
+  </data>
+  <data name="The figures are the OECD long-term government bond yield series, published by the Federal Reserve Bank of St. Louis (FRED). They are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>The figures are the OECD long-term government bond yield series, published by the Federal Reserve Bank of St. Louis (FRED). They are a snapshot embedded in this build, not live data, and this page is not investment advice.</value>
+  </data>
+  <data name="The yield of each country's 10-year government bond, on a world map. Darker countries pay more. Hover over a country to see its rate, or read the table below the map." xml:space="preserve">
+    <value>The yield of each country's 10-year government bond, on a world map. Darker countries pay more. Hover over a country to see its rate, or read the table below the map.</value>
+  </data>
+  <data name="The US Treasury yields of the risk-free benchmark come from the US Treasury through FRED. The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank come from each bank's published calendar, are kept in the app and are not updated automatically. Check them against the bank's own page before relying on them." xml:space="preserve">
+    <value>The US Treasury yields of the risk-free benchmark come from the US Treasury through FRED. The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank come from each bank's published calendar, are kept in the app and are not updated automatically. Check them against the bank's own page before relying on them.</value>
+  </data>
 </root>
