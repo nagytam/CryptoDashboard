@@ -37,6 +37,17 @@ using CryptoUpdater;
 // StockUpdater). A stock market is closed on weekends and holidays, so its candles have gaps and the gaps are not checked.
 // The candle files have the same format as the coin files: Date;Open;High;Low;Close;Volume.
 //
+// The commodity futures (gold, silver and crude oil, see CryptoDashboard.Domain.Commodities.CommodityCatalog): the daily candles
+// of the front-month Yahoo Finance futures contracts (GC=F, SI=F, CL=F), one file per commodity in the "commodities" subdirectory,
+// e.g. commodities/GOLD.txt.gz, in the same format as the coin files. The contract rolls at expiry, so the series can jump there.
+//
+// The Bitcoin network figures from blockchain.info, written to network/BitcoinNetwork.txt.gz, one row per day. The whole history
+// is downloaded on every run. Each column is a blockchain.info chart: hash rate (TH/s), difficulty, the number of transactions,
+// the fees in USD and the number of unique addresses. A day a chart does not have is an empty cell:
+//
+//   Date;HashRateThs;Difficulty;Transactions;FeesUsd;UniqueAddresses
+//   2026-12-03;973675386.6;145088938867953.84;515720;200969.45;607903
+//
 // The stock market indices of the world: the daily candles of the major indices (see CryptoDashboard.Domain.StockIndices.StockIndexCatalog),
 // from Yahoo Finance, one file per index in the "indices" subdirectory, e.g. indices/GSPC.txt.gz, in the same format as the coin files.
 // The levels are in each index's own currency and are not converted:
@@ -113,8 +124,9 @@ http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; CryptoUp
 using var fred = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
 fred.DefaultRequestHeaders.UserAgent.ParseAdd("CryptoUpdater/1.0 (+https://github.com)");
 
-// Local symbol (used for file names). Yahoo maps it to a ticker, Binance uses it as is, Coinbase maps it to a product.
-string[] symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT"];
+// Local symbol (used for file names). Yahoo maps it to a ticker, Binance uses it as is, Coinbase maps it to a product
+// (Coinbase does not list TRX, so TRXUSDT is skipped there; see ICandleSource.Lists).
+string[] symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "BCHUSDT", "DOTUSDT", "TRXUSDT", "LTCUSDT"];
 
 var outputDir = options.OutputDirectory;
 List<CandleTarget> candleTargets =
@@ -168,5 +180,14 @@ var holderUpdater = new LargestHolderUpdater(
     Path.Combine(outputDir, "holders", LargestHolderFile.FileName),
     [new XrpScanHolderSource(http), new BlockscoutHolderSource(http)]);
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http));
+// The commodity futures (gold, silver, oil): one candle file per series, in the "commodities" subdirectory.
+var commodityUpdater = new CommodityUpdater(
+    Path.Combine(outputDir, "commodities"),
+    new SymbolHistoryUpdater(),
+    new YahooCommodityCandleSource(http));
+
+// The Bitcoin network figures from blockchain.info, in network/BitcoinNetwork.txt.gz.
+var networkUpdater = new BitcoinNetworkUpdater(http);
+
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, commodityUpdater, networkUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http));
 return await runner.RunAsync(symbols, candleTargets, fredTargets);

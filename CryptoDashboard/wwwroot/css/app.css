@@ -1956,6 +1956,29 @@ h1:focus {
     vertical-align: -0.05rem;
 }
 
+/* ---------- Crypto tax map and series charts ----------
+   Each country is coloured by how its tax rules treat a private investor's crypto gains. */
+
+.tax-band-taxed { --sim-color: #b42318; }
+.tax-band-conditional { --sim-color: #f79009; }
+.tax-band-exempt { --sim-color: #1e8e4e; }
+.tax-band-unclear { --sim-color: #98a2b3; }
+.tax-band-none { --sim-color: #d5dbe3; }
+
+.tax-map .country { cursor: pointer; }
+.tax-map .country.selected {
+    stroke: var(--cd-ink);
+    stroke-width: 1.6;
+}
+
+.series-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 800 / 300;
+    color: #0d6efd;
+}
+
 /* ---------- Themes ----------
    The default theme is the set of colours above. The other two are chosen in Settings, and the stored choice is
    written to the data-theme attribute of the html element before the first paint (see index.html). Each theme

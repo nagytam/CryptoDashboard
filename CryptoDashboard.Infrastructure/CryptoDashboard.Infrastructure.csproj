@@ -37,6 +37,8 @@
     <EmbeddedResource Include="Data\mortgages\*.txt.gz" LogicalName="mortgages/%(Filename)%(Extension)" />
     <!-- The daily candles of the major stock market indices from Yahoo Finance, in the "indices" folder, one file per index. -->
     <EmbeddedResource Include="Data\indices\*.txt.gz" LogicalName="indices/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Data\commodities\*.txt.gz" LogicalName="commodities/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Data\network\*.txt.gz" LogicalName="network/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

@@ -20,6 +20,10 @@ public sealed class EmbeddedPriceHistory : IPriceHistory
         ("XRPUSDT", "XRP"),
         ("ADAUSDT", "Cardano"),
         ("DOGEUSDT", "Dogecoin"),
+        ("BCHUSDT", "Bitcoin Cash"),
+        ("DOTUSDT", "Polkadot"),
+        ("TRXUSDT", "TRON"),
+        ("LTCUSDT", "Litecoin"),
     ];
 
     /// <summary>The embedded resource prefix of each daily source's files.</summary>

@@ -19,6 +19,8 @@ internal sealed class UpdateRunner(
     FredSeriesUpdater fredUpdater,
     StockUpdater stockUpdater,
     StockIndexUpdater indexUpdater,
+    CommodityUpdater commodityUpdater,
+    BitcoinNetworkUpdater networkUpdater,
     LargestHolderUpdater holderUpdater,
     Pillar3aRatesUpdater pillar3aUpdater,
     MortgageOfferingsUpdater mortgageUpdater)
@@ -26,6 +28,7 @@ internal sealed class UpdateRunner(
     private const string UpdatedFileName = "updated.txt";
     private const string Pillar3aDirectoryName = "pillar3a";
     private const string MortgagesDirectoryName = "mortgages";
+    private const string NetworkFileName = "network/BitcoinNetwork.txt.gz";
 
     // The sources are polite: a short pause after each symbol.
     private const int DelayBetweenSymbolsMilliseconds = 500;
@@ -55,6 +58,11 @@ internal sealed class UpdateRunner(
         {
             foreach (var symbol in symbols)
             {
+                if (!target.Source.Lists(symbol))
+                {
+                    continue;
+                }
+
                 try
                 {
                     anyChanged |= await symbolUpdater.UpdateAsync(target.Source, symbol, target.Directory, startDate, today);
@@ -91,6 +99,30 @@ internal sealed class UpdateRunner(
         {
             failures++;
             Console.Error.WriteLine($"[indices] failed: {ex.Message}");
+        }
+
+        // The commodities: one candle file per futures series. A failed series is counted, and it keeps its stored file.
+        try
+        {
+            var (changed, commodityFailures) = await commodityUpdater.UpdateAsync(startDate, today);
+            anyChanged |= changed;
+            failures += commodityFailures;
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[commodities] failed: {ex.Message}");
+        }
+
+        // The Bitcoin network figures. A failure leaves the stored file as it was.
+        try
+        {
+            anyChanged |= await networkUpdater.UpdateAsync(Path.Combine(outputDirectory, NetworkFileName), today);
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[network] failed: {ex.Message}");
         }
 
         // The largest holder of each coin. A failed source is counted, and the coin keeps its stored row.

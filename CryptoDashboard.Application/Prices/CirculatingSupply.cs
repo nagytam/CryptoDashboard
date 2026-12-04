@@ -36,6 +36,10 @@ public static class CirculatingSupply
         ["XRPUSDT"] = new(60_000_000_000m, Entered, HandMaintained),
         ["ADAUSDT"] = new(37_000_000_000m, Entered, HandMaintained),
         ["DOGEUSDT"] = new(151_000_000_000m, Entered, HandMaintained),
+        ["BCHUSDT"] = new(19_900_000m, Entered, HandMaintained),
+        ["DOTUSDT"] = new(1_500_000_000m, Entered, HandMaintained),
+        ["TRXUSDT"] = new(95_000_000_000m, Entered, HandMaintained),
+        ["LTCUSDT"] = new(77_000_000m, Entered, HandMaintained),
     };
 
     /// <summary>The supply in coins per coin, without the dates and sources.</summary>

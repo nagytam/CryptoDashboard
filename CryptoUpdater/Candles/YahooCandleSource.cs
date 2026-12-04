@@ -18,6 +18,10 @@ internal sealed class YahooCandleSource(HttpClient http) : ICandleSource
         ["XRPUSDT"] = new DateOnly(2017, 11, 9),
         ["ADAUSDT"] = new DateOnly(2017, 11, 9),
         ["DOGEUSDT"] = new DateOnly(2017, 11, 9),
+        ["BCHUSDT"] = new DateOnly(2017, 11, 9),
+        ["DOTUSDT"] = new DateOnly(2020, 8, 20),
+        ["TRXUSDT"] = new DateOnly(2017, 11, 9),
+        ["LTCUSDT"] = new DateOnly(2014, 9, 17),
     };
 
     public string Name => "Yahoo";

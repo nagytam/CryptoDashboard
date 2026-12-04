@@ -22,6 +22,11 @@ internal sealed class CoinbaseCandleSource(HttpClient http) : ICandleSource
 
     public DateOnly? EarliestDay(string symbol) => null;
 
+    // Coinbase has no USD market for these symbols (checked when they were added): TRX-USD returns NotFound.
+    private static readonly HashSet<string> UnlistedSymbols = new(StringComparer.Ordinal) { "TRXUSDT" };
+
+    public bool Lists(string symbol) => !UnlistedSymbols.Contains(symbol);
+
     public Task<List<(DateOnly Date, string Line)>> FetchAsync(string symbol, DateOnly from, DateOnly to) =>
         FetchDailyCandlesAsync(http, Product(symbol), from, to);
 

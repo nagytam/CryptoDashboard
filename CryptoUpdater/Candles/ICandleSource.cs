@@ -16,6 +16,12 @@ internal interface ICandleSource
     DateOnly? EarliestDay(string symbol);
 
     /// <summary>
+    /// Whether the source lists the symbol at all. A symbol it does not list is skipped rather than counted as a failure,
+    /// so a coin that one exchange does not quote does not fail the run.
+    /// </summary>
+    bool Lists(string symbol) => true;
+
+    /// <summary>
     /// Returns the candles from "from" to "to", both inclusive. Each one is the day and its history line
     /// ("Date;Open;High;Low;Close;Volume").
     /// </summary>
