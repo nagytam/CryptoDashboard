@@ -75,6 +75,13 @@ public static class TestIds
     public const string RegulationLegend = "regulation-legend";
     public const string RegulationTable = "regulation-table";
     public const string RegulationAsOf = "regulation-as-of";
+
+    // Risk-free rate page
+    public const string RiskFreeHeading = "risk-free-heading";
+    public const string RiskFreeMap = "risk-free-map";
+    public const string RiskFreeLegend = "risk-free-legend";
+    public const string RiskFreeTable = "risk-free-table";
+    public const string RiskFreeAsOf = "risk-free-as-of";
     public const string PageError = "page-error";
 
     // Economy page

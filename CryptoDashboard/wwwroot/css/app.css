@@ -1731,6 +1731,42 @@ h1:focus {
     color: #1b1b1b;
 }
 
+/* Risk-free rate map: five colour bands from pale (low yield) to dark (high yield), shared by the map, the legend and the table. */
+.rfr-band-0 { --rfr-color: #fde9c4; }
+.rfr-band-1 { --rfr-color: #f9c57a; }
+.rfr-band-2 { --rfr-color: #f08a3e; }
+.rfr-band-3 { --rfr-color: #c9482b; }
+.rfr-band-4 { --rfr-color: #7f1d1d; }
+.rfr-band-nodata { --rfr-color: #d5dbe3; }
+
+.rfr-map {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.rfr-map .country {
+    fill: var(--rfr-color);
+    stroke: var(--cd-page);
+    stroke-width: 0.6;
+    transition: stroke-width 0.15s ease;
+}
+
+.rfr-map .country:hover {
+    stroke: var(--cd-ink);
+    stroke-width: 1.4;
+}
+
+.rfr-swatch {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border-radius: 2px;
+    background: var(--rfr-color);
+    vertical-align: -0.05rem;
+}
+
 /* ---------- Themes ----------
    The default theme is the set of colours above. The other two are chosen in Settings, and the stored choice is
    written to the data-theme attribute of the html element before the first paint (see index.html). Each theme
