@@ -93,6 +93,7 @@ public static class TestIds
     public const string CryptoAsOf = "crypto-as-of";
     public const string CryptoLegend = "crypto-legend";
     public const string CryptoTable = "crypto-table";
+    public const string CryptoTimeline = "crypto-timeline";
     public const string CryptoDetailHeading = "crypto-detail-heading";
     public const string CryptoDetailStatus = "crypto-detail-status";
     public const string CryptoExample = "crypto-example";

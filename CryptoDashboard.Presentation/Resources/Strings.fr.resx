@@ -2722,4 +2722,22 @@
   <data name="{0}: {1} on {2}" xml:space="preserve">
     <value>{0} : {1} le {2}</value>
   </data>
+  <data name="Timeline of cryptographic algorithms" xml:space="preserve">
+    <value>Chronologie des algorithmes cryptographiques</value>
+  </data>
+  <data name="Introduced {0}" xml:space="preserve">
+    <value>Introduit en {0}</value>
+  </data>
+  <data name="Declared broken {0}" xml:space="preserve">
+    <value>Déclaré cassé en {0}</value>
+  </data>
+  <data name="Deprecated {0}" xml:space="preserve">
+    <value>Obsolète depuis {0}</value>
+  </data>
+  <data name="Timeline: when each algorithm was introduced and declared broken" xml:space="preserve">
+    <value>Chronologie : quand chaque algorithme a été introduit et déclaré cassé</value>
+  </data>
+  <data name="Blue dot: the year the algorithm was introduced. Green line: the years it was still considered safe. Diamond: the year it was declared broken (red) or deprecated (amber); the line then continues in that colour up to today." xml:space="preserve">
+    <value>Point bleu : l'année d'introduction de l'algorithme. Ligne verte : les années pendant lesquelles il était encore considéré comme sûr. Losange : l'année où il a été déclaré cassé (rouge) ou obsolète (orange) ; la ligne continue ensuite dans cette couleur jusqu'à aujourd'hui.</value>
+  </data>
 </root>

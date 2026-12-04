@@ -2722,4 +2722,22 @@
   <data name="{0}: {1} on {2}" xml:space="preserve">
     <value>{0}: {1}, {2}</value>
   </data>
+  <data name="Timeline of cryptographic algorithms" xml:space="preserve">
+    <value>A kriptográfiai algoritmusok idővonala</value>
+  </data>
+  <data name="Introduced {0}" xml:space="preserve">
+    <value>Bevezetve: {0}</value>
+  </data>
+  <data name="Declared broken {0}" xml:space="preserve">
+    <value>Feltörtnek nyilvánítva: {0}</value>
+  </data>
+  <data name="Deprecated {0}" xml:space="preserve">
+    <value>Elavultnak nyilvánítva: {0}</value>
+  </data>
+  <data name="Timeline: when each algorithm was introduced and declared broken" xml:space="preserve">
+    <value>Idővonal: mikor vezettek be az egyes algoritmusokat, és mikor nyilvánították őket feltörtnek</value>
+  </data>
+  <data name="Blue dot: the year the algorithm was introduced. Green line: the years it was still considered safe. Diamond: the year it was declared broken (red) or deprecated (amber); the line then continues in that colour up to today." xml:space="preserve">
+    <value>Kék pont: az algoritmus bevezetésének éve. Zöld vonal: azok az évek, amikor még biztonságosnak számított. Rombusz: az év, amikor feltörtnek (piros) vagy elavultnak (borostyán) nyilvánították; a vonal ettől a színtől folytatódik a mai napig.</value>
+  </data>
 </root>

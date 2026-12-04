@@ -57,8 +57,12 @@ public sealed record CryptoAlgorithm
 
     public required CryptoCategory Category { get; init; }
 
+    /// <summary>The year the algorithm was introduced: published as a standard, or proposed in its first paper.</summary>
+    public required int IntroducedYear { get; init; }
+
     public required CryptoStatus Status { get; init; }
 
+    /// <summary>The year the algorithm was declared broken or deprecated, or null when it is still safe.</summary>
     public int? StatusSince { get; init; }
 
     /// <summary>Why the status is what it is, in one or two sentences.</summary>

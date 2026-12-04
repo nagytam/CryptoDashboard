@@ -69,6 +69,19 @@ public class CryptoAlgorithmTests
     }
 
     [TestMethod]
+    public void Catalog_IntroductionYearsAreInRangeAndBeforeTheStatusYear()
+    {
+        foreach (var algorithm in CryptoAlgorithmCatalog.All)
+        {
+            Assert.IsTrue(algorithm.IntroducedYear is >= 1970 and <= 2026, algorithm.Slug);
+            if (algorithm.StatusSince is { } year)
+            {
+                Assert.IsTrue(algorithm.IntroducedYear <= year, algorithm.Slug);
+            }
+        }
+    }
+
+    [TestMethod]
     public void Catalog_FindReturnsTheAlgorithmOrNull()
     {
         Assert.AreEqual("AES-256-GCM", CryptoAlgorithmCatalog.Find("aes-256-gcm")?.Name);
