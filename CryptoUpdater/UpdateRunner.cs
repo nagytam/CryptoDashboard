@@ -9,7 +9,7 @@ internal sealed record CandleTarget(ICandleSource Source, string Directory);
 internal sealed record FredTarget(string SeriesId, string FileName);
 
 /// <summary>
-/// Runs one update: every coin from each candle source, the stock market, then every FRED series. A failure in one item is logged and the
+/// Runs one update: every coin from each candle source, the stock market, the largest holders, then every FRED series. A failure in one item is logged and the
 /// run goes on with the next one. When any stored data changed, the UTC time of the run is written to updated.txt.
 /// </summary>
 internal sealed class UpdateRunner(
@@ -17,7 +17,8 @@ internal sealed class UpdateRunner(
     DateOnly startDate,
     SymbolHistoryUpdater symbolUpdater,
     FredSeriesUpdater fredUpdater,
-    StockUpdater stockUpdater)
+    StockUpdater stockUpdater,
+    LargestHolderUpdater holderUpdater)
 {
     private const string UpdatedFileName = "updated.txt";
 
@@ -70,6 +71,19 @@ internal sealed class UpdateRunner(
         {
             failures++;
             Console.Error.WriteLine($"[stocks] failed: {ex.Message}");
+        }
+
+        // The largest holder of each coin. A failed source is counted, and the coin keeps its stored row.
+        try
+        {
+            var (changed, holderFailures) = await holderUpdater.UpdateAsync(today);
+            anyChanged |= changed;
+            failures += holderFailures;
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[holders] failed: {ex.Message}");
         }
 
         foreach (var target in fredTargets)

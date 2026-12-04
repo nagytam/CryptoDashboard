@@ -2221,4 +2221,52 @@
   <data name="The prices, market capitalizations and financial figures of the stock market page come from Yahoo Finance, which takes them from the stock exchanges. They are published with a delay, can be incomplete or revised, and are not live data. The list of companies is ranked by market capitalization once per trading session and is limited to the candidate companies CryptoUpdater tracks. The page does not recommend buying or selling any stock." xml:space="preserve">
     <value>A Tőzsde oldal árfolyamai, piaci kapitalizációi és pénzügyi adatai a Yahoo Finance-től származnak, amely a tőzsdéktől kapja azokat. Késéssel jelennek meg, hiányosak vagy módosulhatnak, és nem élő adatok. A vállalatok listáját kereskedési naponként egyszer rendezi újra a piaci kapitalizáció, és a CryptoUpdater által figyelt jelölt vállalatokra korlátozódik. Az oldal nem ajánl részvény vételét vagy eladását.</value>
   </data>
+  <data name="Largest holders" xml:space="preserve">
+    <value>Legnagyobb tulajdonosok</value>
+  </data>
+  <data name="Holders" xml:space="preserve">
+    <value>Tulajdonosok</value>
+  </data>
+  <data name="The account with the largest balance of each coin, from the source named in its row." xml:space="preserve">
+    <value>Minden kriptovaluta legnagyobb egyenlegű számlája, a sorban megnevezett forrásból.</value>
+  </data>
+  <data name="The accounts are retrieved ahead of time and are not live. A large balance is often an exchange, a custodian or a protocol contract, not one person, and a label is the source's name for the account, not a verified owner. Only coins with a free source that needs no key are listed." xml:space="preserve">
+    <value>A számlákat előre töltjük le, nem élő adatok. A nagy egyenleg gyakran tőzsde, letéti kezelő vagy protokoll-szerződés, nem egy személy. A címke a forrás neve a számlára, nem ellenőrzött tulajdonos. Csak olyan kriptovaluták szerepelnek, amelyekhez van ingyenes, kulcs nélküli forrás.</value>
+  </data>
+  <data name="No largest holder data has been embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek beágyazva a legnagyobb tulajdonosok adatai.</value>
+  </data>
+  <data name="With a largest holder" xml:space="preserve">
+    <value>Legnagyobb tulajdonossal</value>
+  </data>
+  <data name="The day the accounts were read" xml:space="preserve">
+    <value>Az a nap, amikor a számlákat beolvastuk</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Számla</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>Egyenleg</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Típus</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Szerződés</value>
+  </data>
+  <data name="The figures come from the sources named in the table and may be late, incomplete or revised. The balances are not a measure of ownership, and the accounts are not a recommendation." xml:space="preserve">
+    <value>Az adatok a táblázatban megnevezett forrásokból származnak, lehetnek késettek, hiányosak vagy módosultak. Az egyenlegek nem a tulajdonlást mérik, és a számlák nem ajánlások.</value>
+  </data>
+  <data name="Largest holders data source" xml:space="preserve">
+    <value>A legnagyobb tulajdonosok adatforrása</value>
+  </data>
+  <data name="The Largest holders page shows the account with the largest balance of each coin from the sources below. Their accounts are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Legnagyobb tulajdonosok oldal minden kriptovalutához az alábbi forrásokból mutatja a legnagyobb egyenlegű számlát. Ezeket a számlákat előre letöltjük, és beépítjük az alkalmazásba.</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Források</value>
+  </data>
 </root>

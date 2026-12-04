@@ -2221,4 +2221,52 @@
   <data name="The prices, market capitalizations and financial figures of the stock market page come from Yahoo Finance, which takes them from the stock exchanges. They are published with a delay, can be incomplete or revised, and are not live data. The list of companies is ranked by market capitalization once per trading session and is limited to the candidate companies CryptoUpdater tracks. The page does not recommend buying or selling any stock." xml:space="preserve">
     <value>Die Kurse, Marktkapitalisierungen und Finanzkennzahlen der Aktienmarktseite stammen von Yahoo Finance, das sie von den Börsen bezieht. Sie werden mit Verzögerung veröffentlicht, können unvollständig oder korrigiert sein und sind keine Echtzeitdaten. Die Liste der Unternehmen wird einmal pro Handelstag nach Marktkapitalisierung neu gereiht und ist auf die Kandidatenliste beschränkt, die CryptoUpdater verfolgt. Die Seite empfiehlt weder den Kauf noch den Verkauf einer Aktie.</value>
   </data>
+  <data name="Largest holders" xml:space="preserve">
+    <value>Größte Inhaber</value>
+  </data>
+  <data name="Holders" xml:space="preserve">
+    <value>Inhaber</value>
+  </data>
+  <data name="The account with the largest balance of each coin, from the source named in its row." xml:space="preserve">
+    <value>Das Konto mit dem größten Guthaben jeder Münze, aus der in der Zeile genannten Quelle.</value>
+  </data>
+  <data name="The accounts are retrieved ahead of time and are not live. A large balance is often an exchange, a custodian or a protocol contract, not one person, and a label is the source's name for the account, not a verified owner. Only coins with a free source that needs no key are listed." xml:space="preserve">
+    <value>Die Konten werden vorab abgerufen und sind nicht live. Ein großer Saldo ist oft eine Börse, ein Verwahrer oder ein Protokollvertrag, nicht eine Person. Ein Name ist der Name, den die Quelle dem Konto gibt, kein geprüfter Eigentümer. Aufgeführt werden nur Münzen mit einer kostenlosen Quelle ohne Schlüssel.</value>
+  </data>
+  <data name="No largest holder data has been embedded in this build." xml:space="preserve">
+    <value>In diesem Build sind keine Daten zu den größten Inhabern eingebettet.</value>
+  </data>
+  <data name="With a largest holder" xml:space="preserve">
+    <value>Mit größtem Inhaber</value>
+  </data>
+  <data name="The day the accounts were read" xml:space="preserve">
+    <value>Der Tag, an dem die Konten gelesen wurden</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Konto</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>Guthaben</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Vertrag</value>
+  </data>
+  <data name="The figures come from the sources named in the table and may be late, incomplete or revised. The balances are not a measure of ownership, and the accounts are not a recommendation." xml:space="preserve">
+    <value>Die Werte stammen aus den in der Tabelle genannten Quellen und können veraltet, unvollständig oder überarbeitet sein. Die Guthaben sind kein Maß für Eigentum, und die Konten sind keine Empfehlung.</value>
+  </data>
+  <data name="Largest holders data source" xml:space="preserve">
+    <value>Datenquelle der größten Inhaber</value>
+  </data>
+  <data name="The Largest holders page shows the account with the largest balance of each coin from the sources below. Their accounts are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>Die Seite Größte Inhaber zeigt für jede Münze das Konto mit dem größten Guthaben aus den unten genannten Quellen. Diese Konten werden vorab abgerufen und in die App eingebettet.</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Quellen</value>
+  </data>
 </root>

@@ -217,6 +217,21 @@ else if (_tab == SettingsTab.DataSources)
                 }
             </p>
 
+            <h2 class="h5 mt-4">@T("Largest holders data source")</h2>
+            <p class="text-muted">
+                @T("The Largest holders page shows the account with the largest balance of each coin from the sources below. Their accounts are retrieved ahead of time and embedded in the app.")
+            </p>
+
+            <div class="mb-0" data-testid="@TestIds.SettingsLargestHoldersSourceList">
+                <span class="fw-semibold">@T("Sources"):</span>
+                <ul class="list-unstyled mb-0">
+                    @foreach (var source in LargestHolderOptions)
+                    {
+                        <li>@source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span></li>
+                    }
+                </ul>
+            </div>
+
             <h2 class="h5 mt-4">@T("Crypto regulation data source")</h2>
             <p class="text-muted">
                 @T("The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey.")
@@ -362,6 +377,7 @@ else if (_tab == SettingsTab.Appearance)
     private static readonly IReadOnlyList<DataSource> RiskFreeRateOptions = DataSources.Of(DataSourceKind.RiskFreeRate);
     private static readonly IReadOnlyList<DataSource> RegulationOptions = DataSources.Of(DataSourceKind.Regulation);
     private static readonly IReadOnlyList<DataSource> StockMarketOptions = DataSources.Of(DataSourceKind.StockMarket);
+    private static readonly IReadOnlyList<DataSource> LargestHolderOptions = DataSources.Of(DataSourceKind.LargestHolders);
 
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;

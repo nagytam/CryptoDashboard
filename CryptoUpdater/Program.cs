@@ -37,6 +37,14 @@ using CryptoUpdater;
 // StockUpdater). A stock market is closed on weekends and holidays, so its candles have gaps and the gaps are not checked.
 // The candle files have the same format as the coin files: Date;Open;High;Low;Close;Volume.
 //
+// The largest holder of each coin: the account with the largest balance, from the source that covers the coin. XRP is read
+// from XRPScan (the largest account of its balance list) and ETH from the Blockscout explorer (the largest address by balance).
+// Coins without a free source that needs no key are not covered. They are written to the "holders" subdirectory as
+// LargestHolders.txt.gz, one row per coin, and the rows are dated by the run's UTC day:
+//
+//   Symbol;Source;Address;Balance;Label;Contract;AsOf
+//   XRP;XRPScan;rDdXiA3M4mYTQ4cFpWkVXfc2UaAXCFWeCK;215496013;Ripple;false;2026-12-04
+//
 // The US Treasury's daily par yields at constant maturities of 1, 5, 10 and 20 years (FRED series DGS1, DGS5, DGS10 and
 // DGS20, percent per year, published by the US Treasury) are written the same way to USDYield1Y.txt.gz, USDYield5Y.txt.gz,
 // USDYield10Y.txt.gz and USDYield20Y.txt.gz. They are the risk-free benchmarks. Days without a yield (weekends and
@@ -68,8 +76,8 @@ using CryptoUpdater;
 //
 // The code is split by responsibility: UpdaterOptions (arguments), UpdateRunner (the run and its failure handling),
 // Candles/ (one ICandleSource per provider), History/ (reading, checking and writing a coin's history file),
-// Fred/ (the FRED series), Stocks/ (the stock market: the company list, its quotes and its candles) and GzipFile (the
-// compressed files).
+// Fred/ (the FRED series), Stocks/ (the stock market: the company list, its quotes and its candles), Holders/ (the largest
+// holder of each coin, one IHolderSource per coin) and GzipFile (the compressed files).
 
 if (!UpdaterOptions.TryParse(args, out var options, out var error))
 {
@@ -130,5 +138,10 @@ var stockUpdater = new StockUpdater(
     new YahooStockCandleSource(http),
     new SymbolHistoryUpdater());
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater);
+// The largest holder of each coin, from the source that covers it (see the holder source classes).
+var holderUpdater = new LargestHolderUpdater(
+    Path.Combine(outputDir, "holders", LargestHolderFile.FileName),
+    [new XrpScanHolderSource(http), new BlockscoutHolderSource(http)]);
+
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, holderUpdater);
 return await runner.RunAsync(symbols, candleTargets, fredTargets);
