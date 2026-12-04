@@ -42,16 +42,30 @@ public class EmbeddedPensionFundRatesTests
     }
 
     [TestMethod]
-    public void Averages_ListTheStudiesOfTheLatestYear()
+    public void Averages_ListTheStudiesNewestFirst()
     {
         var list = new EmbeddedPensionFundRates().For(PensionFundRateSources.SwissPensionFunds.Name)!;
 
-        Assert.AreEqual(2, list.Averages.Count);
-        Assert.AreEqual(2025, list.Averages[0].Year);
+        Assert.AreEqual(5, list.Averages.Count);
+        CollectionAssert.AreEqual(
+            new[] { 2025, 2025, 2024, 2023, 2022 },
+            list.Averages.Select(average => average.Year).ToArray());
         Assert.AreEqual("Swisscanto Pensionskassenstudie", list.Averages[0].Study);
         Assert.AreEqual(4.6m, list.Averages[0].RatePercent);
         Assert.AreEqual(528, list.Averages[0].FundCount);
         Assert.IsNull(list.Averages[1].FundCount);
+    }
+
+    [TestMethod]
+    public void Averages_Swisscanto2022To2024MatchTheStudies()
+    {
+        var averages = new EmbeddedPensionFundRates().For(PensionFundRateSources.SwissPensionFunds.Name)!.Averages
+            .Where(average => average.Study == "Swisscanto Pensionskassenstudie" && average.Year < 2025)
+            .ToDictionary(average => average.Year, average => average.RatePercent);
+
+        Assert.AreEqual(4.3m, averages[2024]);
+        Assert.AreEqual(2.44m, averages[2023]);
+        Assert.AreEqual(1.9m, averages[2022]);
     }
 
     [TestMethod]
