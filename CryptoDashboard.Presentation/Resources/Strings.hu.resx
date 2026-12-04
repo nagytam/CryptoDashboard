@@ -2800,6 +2800,54 @@
   <data name="Credit card" xml:space="preserve">
     <value>Hitelkártya</value>
   </data>
+  <data name="UBS Mastercard Excellence" xml:space="preserve">
+    <value>UBS Mastercard Excellence</value>
+  </data>
+  <data name="The Mastercard Excellence card charges a 1.75 percent processing surcharge on foreign-currency purchases and on Swiss-franc purchases abroad, and CHF 2000 per year. Turnover bonuses that halve or waive the yearly price are not included." xml:space="preserve">
+    <value>A Mastercard Excellence kártya 1,75 százalékos feldolgozási díjat számol fel a devizás vásárlásoknál és a külföldi svájci frankos vásárlásoknál, valamint évi 2000 CHF-et. A forgalmi bónuszokat, amelyek felezik vagy elengedik az éves díjat, nem vettük figyelembe.</value>
+  </data>
+  <data name="UBS Classic credit card" xml:space="preserve">
+    <value>UBS Classic hitelkártya</value>
+  </data>
+  <data name="UBS Gold credit card" xml:space="preserve">
+    <value>UBS Gold hitelkártya</value>
+  </data>
+  <data name="UBS Platinum credit card" xml:space="preserve">
+    <value>UBS Platinum hitelkártya</value>
+  </data>
+  <data name="UBS key4 standard" xml:space="preserve">
+    <value>UBS key4 standard</value>
+  </data>
+  <data name="UBS key4 premium" xml:space="preserve">
+    <value>UBS key4 premium</value>
+  </data>
+  <data name="Without a UBS Banking package, the Visa or Mastercard Classic/Standard card costs CHF 100 a year, CHF 50 in the first year. Foreign-currency payments carry a 1.75 percent processing fee on top of the card organization rate, and Swiss-franc payments abroad a 1.75 percent surcharge. Cash withdrawals cost 4 percent, at least CHF 10. A UBS Banking package changes the price." xml:space="preserve">
+    <value>UBS Banking csomag nélkül a Visa vagy Mastercard Classic/Standard kártya évi 100 CHF-be kerül, az első évben 50 CHF. A devizás fizetések a kártyatársaság árfolyamán felül 1,75 százalékos feldolgozási díjat vonnak maguk után, a külföldi svájci frankos fizetések pedig 1,75 százalékos felárat. A készpénzfelvétel 4 százalékba kerül, de legalább 10 CHF. Az UBS Banking csomag megváltoztatja az árat.</value>
+  </data>
+  <data name="Without a UBS Banking package, the Visa or Mastercard Gold card costs CHF 200 a year, CHF 100 in the first year. The surcharges are the same as for the Classic card: 1.75 percent on foreign-currency payments and on Swiss-franc payments abroad. Cash withdrawals cost 4 percent, at least CHF 10. A UBS Banking package changes the price." xml:space="preserve">
+    <value>UBS Banking csomag nélkül a Visa vagy Mastercard Gold kártya évi 200 CHF, az első évben 100 CHF. A felárak megegyeznek a Classic kártyáéval: 1,75 százalék a devizás fizetéseknél és a külföldi svájci frankos fizetéseknél. A készpénzfelvétel 4 százalékba kerül, de legalább 10 CHF. Az UBS Banking csomag megváltoztatja az árat.</value>
+  </data>
+  <data name="Without a UBS Banking package, the Visa or Mastercard Platinum card costs CHF 500 a year, CHF 250 in the first year. The surcharges are the same as for the Classic card: 1.75 percent on foreign-currency payments and on Swiss-franc payments abroad. Cash withdrawals cost 4 percent, at least CHF 10. A UBS Banking package changes the price." xml:space="preserve">
+    <value>UBS Banking csomag nélkül a Visa vagy Mastercard Platinum kártya évi 500 CHF, az első évben 250 CHF. A felárak megegyeznek a Classic kártyáéval: 1,75 százalék a devizás fizetéseknél és a külföldi svájci frankos fizetéseknél. A készpénzfelvétel 4 százalékba kerül, de legalább 10 CHF. Az UBS Banking csomag megváltoztatja az árat.</value>
+  </data>
+  <data name="Without a UBS Banking package, the key4 standard card costs CHF 200 a year, CHF 100 in the first year. Foreign-currency payments use the Mastercard exchange rate plus 0.5 percent, and Swiss-franc payments abroad carry no extra surcharge. Cash withdrawals cost 4 percent, at least CHF 10." xml:space="preserve">
+    <value>UBS Banking csomag nélkül a key4 standard kártya évi 200 CHF, az első évben 100 CHF. A devizás fizetések a Mastercard-árfolyam plusz 0,5 százalékon történnek, a külföldi svájci frankos fizetésekre pedig nincs további felár. A készpénzfelvétel 4 százalékba kerül, de legalább 10 CHF.</value>
+  </data>
+  <data name="Without a UBS Banking package, the key4 premium card costs CHF 300 a year, CHF 150 in the first year. The surcharges are the same as for the key4 standard card. Cash withdrawals cost 4 percent, at least CHF 10." xml:space="preserve">
+    <value>UBS Banking csomag nélkül a key4 premium kártya évi 300 CHF, az első évben 150 CHF. A felárak megegyeznek a key4 standard kártyáéval. A készpénzfelvétel 4 százalékba kerül, de legalább 10 CHF.</value>
+  </data>
+  <data name="Migros Bank Visa Free" xml:space="preserve">
+    <value>Migros Bank Visa Free</value>
+  </data>
+  <data name="Migros Bank Gold" xml:space="preserve">
+    <value>Migros Bank Gold</value>
+  </data>
+  <data name="The Migros Bank Visa Free card has no annual fee for the main or additional cards, and no surcharge on purchases abroad or in foreign currency. Cash withdrawals cost extra." xml:space="preserve">
+    <value>A Migros Bank Visa Free kártyának nincs éves díja sem a főkártyára, sem a pótkártyákra, és nincs felára a külföldi vagy devizás vásárlásoknál. A készpénzfelvétel külön díjas.</value>
+  </data>
+  <data name="The Migros Bank Gold card costs CHF 200 a year for the main card and CHF 50 for each additional card. Purchases abroad and in foreign currency cost 1.75 percent. Premium clients who give up the bonus programme pay no annual fee." xml:space="preserve">
+    <value>A Migros Bank Gold kártya évi 200 CHF-be kerül a főkártyára, és 50 CHF-be minden pótkártyára. A külföldi és a devizás vásárlások 1,75 százalékba kerülnek. A prémium ügyfelek, akik lemondanak a bónuszprogramról, nem fizetnek éves díjat.</value>
+  </data>
   <data name="TWINT" xml:space="preserve">
     <value>TWINT</value>
   </data>

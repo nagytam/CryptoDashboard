@@ -38,5 +38,43 @@ public static class PaymentOptions
 
     public static readonly PaymentOption InternationalTransfer = new("International transfer", new PaymentFees(2m, 0m, 0m, 0m));
 
-    public static readonly IReadOnlyList<PaymentOption> All = [CreditCard, TwintPayment, SepaTransfer, InternationalTransfer];
+    /// <summary>
+    /// UBS Visa and Mastercard Classic/Standard without a UBS Banking package: CHF 100 a year (CHF 50 in the first year),
+    /// a 1.75 percent processing fee on foreign-currency payments, and the same surcharge on Swiss-franc payments abroad.
+    /// </summary>
+    public static readonly PaymentOption UbsClassic = new("UBS Classic credit card", new PaymentFees(0m, 0m, 1.75m, 100m));
+
+    /// <summary>UBS Visa and Mastercard Gold without a UBS Banking package: CHF 200 a year (CHF 100 in the first year).</summary>
+    public static readonly PaymentOption UbsGold = new("UBS Gold credit card", new PaymentFees(0m, 0m, 1.75m, 200m));
+
+    /// <summary>UBS Visa and Mastercard Platinum without a UBS Banking package: CHF 500 a year (CHF 250 in the first year).</summary>
+    public static readonly PaymentOption UbsPlatinum = new("UBS Platinum credit card", new PaymentFees(0m, 0m, 1.75m, 500m));
+
+    /// <summary>
+    /// The UBS key4 standard card without a UBS Banking package: CHF 200 a year (CHF 100 in the first year), and the
+    /// Mastercard exchange rate plus 0.5 percent. The brochure charges no extra fee on Swiss-franc payments abroad; the
+    /// calculator applies the 0.5 percent to them too, a small overstatement.
+    /// </summary>
+    public static readonly PaymentOption UbsKey4Standard = new("UBS key4 standard", new PaymentFees(0m, 0m, 0.5m, 200m));
+
+    /// <summary>The UBS key4 premium card without a UBS Banking package: CHF 300 a year (CHF 150 in the first year).</summary>
+    public static readonly PaymentOption UbsKey4Premium = new("UBS key4 premium", new PaymentFees(0m, 0m, 0.5m, 300m));
+
+    /// <summary>The UBS Mastercard Excellence card: a 1.75 percent processing surcharge and a price of CHF 2000 per year.</summary>
+    public static readonly PaymentOption UbsMastercardExcellence = new("UBS Mastercard Excellence", new PaymentFees(0m, 0m, 1.75m, 2000m));
+
+    /// <summary>
+    /// The Migros Bank Visa Free card: no annual fee for the main or additional cards, and no surcharge on purchases abroad or in
+    /// foreign currencies. Cash withdrawals are not part of the calculator.
+    /// </summary>
+    public static readonly PaymentOption MigrosVisaFree = new("Migros Bank Visa Free", PaymentFees.Free);
+
+    /// <summary>
+    /// The Migros Bank Gold card: CHF 200 a year (waived for premium clients who give up the bonus programme), and a 1.75 percent
+    /// fee on purchases abroad and in foreign currencies.
+    /// </summary>
+    public static readonly PaymentOption MigrosGold = new("Migros Bank Gold", new PaymentFees(0m, 0m, 1.75m, 200m));
+
+    public static readonly IReadOnlyList<PaymentOption> All =
+        [CreditCard, UbsClassic, UbsGold, UbsPlatinum, UbsKey4Standard, UbsKey4Premium, UbsMastercardExcellence, MigrosVisaFree, MigrosGold, TwintPayment, SepaTransfer, InternationalTransfer];
 }

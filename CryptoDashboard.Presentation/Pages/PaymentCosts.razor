@@ -152,6 +152,11 @@
     <div class="card-body">
         <h2 class="h5">@T("Sources")</h2>
         <ul class="small mb-2">
+            <li><a href="https://www.ubs.com/ch/en/services/accounts-and-cards/cards-and-twint/creditcards/additional-fees.html" target="_blank" rel="noopener noreferrer">ubs.com (credit card fees)</a></li>
+            <li><a href="https://www.ubs.com/content/dam/assets/rc/services/accounts-and-cards/static/fact-sheets/services-prices-en.pdf" target="_blank" rel="noopener noreferrer">ubs.com (price brochure, card fees on page 13)</a></li>
+            <li><a href="https://www.ubs.com/ch/en/services/accounts-and-cards/cards/key4.html" target="_blank" rel="noopener noreferrer">ubs.com (key4)</a></li>
+            <li><a href="https://www.ubs.com/ch/en/services/accounts-and-cards/cards/mastercard-excellence/prices.html" target="_blank" rel="noopener noreferrer">ubs.com (Mastercard Excellence)</a></li>
+            <li><a href="https://www.migrosbank.ch/dam/jcr:f49f70eb-c052-49ff-92fc-a06630032018/preise_fuer_dienstleistungen_de.pdf" target="_blank" rel="noopener noreferrer">migrosbank.ch (price list)</a></li>
             <li><a href="https://www.twint.ch/en/business-customers/twint-fees/" target="_blank" rel="noopener noreferrer">twint.ch</a></li>
             <li><a href="https://www.moneyland.ch/de/kreditkarten-fremdwaehrungsgebuehren" target="_blank" rel="noopener noreferrer">moneyland.ch</a></li>
             <li><a href="https://www.postfinance.ch/de/privat/zahlen-sparen/zahlungen-ausland/auslandzahlung.html" target="_blank" rel="noopener noreferrer">postfinance.ch</a></li>
@@ -207,6 +212,46 @@
         if (option == PaymentOptions.CreditCard)
         {
             return "The card issuer charges an annual fee on some cards, and a foreign currency fee on purchases abroad or in a foreign currency. The usual foreign currency fee is 2 percent here; the fees found range from 0 to 3 percent. Cash withdrawals usually cost extra, and unpaid balances carry interest.";
+        }
+
+        if (option == PaymentOptions.UbsClassic)
+        {
+            return "Without a UBS Banking package, the Visa or Mastercard Classic/Standard card costs CHF 100 a year, CHF 50 in the first year. Foreign-currency payments carry a 1.75 percent processing fee on top of the card organization rate, and Swiss-franc payments abroad a 1.75 percent surcharge. Cash withdrawals cost 4 percent, at least CHF 10. A UBS Banking package changes the price.";
+        }
+
+        if (option == PaymentOptions.UbsGold)
+        {
+            return "Without a UBS Banking package, the Visa or Mastercard Gold card costs CHF 200 a year, CHF 100 in the first year. The surcharges are the same as for the Classic card: 1.75 percent on foreign-currency payments and on Swiss-franc payments abroad. Cash withdrawals cost 4 percent, at least CHF 10. A UBS Banking package changes the price.";
+        }
+
+        if (option == PaymentOptions.UbsPlatinum)
+        {
+            return "Without a UBS Banking package, the Visa or Mastercard Platinum card costs CHF 500 a year, CHF 250 in the first year. The surcharges are the same as for the Classic card: 1.75 percent on foreign-currency payments and on Swiss-franc payments abroad. Cash withdrawals cost 4 percent, at least CHF 10. A UBS Banking package changes the price.";
+        }
+
+        if (option == PaymentOptions.UbsKey4Standard)
+        {
+            return "Without a UBS Banking package, the key4 standard card costs CHF 200 a year, CHF 100 in the first year. Foreign-currency payments use the Mastercard exchange rate plus 0.5 percent, and Swiss-franc payments abroad carry no extra surcharge. Cash withdrawals cost 4 percent, at least CHF 10.";
+        }
+
+        if (option == PaymentOptions.UbsKey4Premium)
+        {
+            return "Without a UBS Banking package, the key4 premium card costs CHF 300 a year, CHF 150 in the first year. The surcharges are the same as for the key4 standard card. Cash withdrawals cost 4 percent, at least CHF 10.";
+        }
+
+        if (option == PaymentOptions.UbsMastercardExcellence)
+        {
+            return "The Mastercard Excellence card charges a 1.75 percent processing surcharge on foreign-currency purchases and on Swiss-franc purchases abroad, and CHF 2000 per year. Turnover bonuses that halve or waive the yearly price are not included.";
+        }
+
+        if (option == PaymentOptions.MigrosVisaFree)
+        {
+            return "The Migros Bank Visa Free card has no annual fee for the main or additional cards, and no surcharge on purchases abroad or in foreign currency. Cash withdrawals cost extra.";
+        }
+
+        if (option == PaymentOptions.MigrosGold)
+        {
+            return "The Migros Bank Gold card costs CHF 200 a year for the main card and CHF 50 for each additional card. Purchases abroad and in foreign currency cost 1.75 percent. Premium clients who give up the bonus programme pay no annual fee.";
         }
 
         if (option == PaymentOptions.TwintPayment)
