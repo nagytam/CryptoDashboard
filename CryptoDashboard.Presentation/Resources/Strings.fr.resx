@@ -2080,8 +2080,8 @@
   <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
     <value>L'assistant est configuré pour utiliser un point de terminaison HTTP</value>
   </data>
-  <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2025 were not found, so they are not shown." xml:space="preserve">
-    <value>Les moyennes proviennent des études sur les caisses de pension. Ces études utilisent des échantillons et des bases différents : elles ne sont donc pas directement comparables entre elles ni au taux minimal. Les moyennes antérieures à 2025 n'ont pas été trouvées et ne sont pas affichées.</value>
+  <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2022 are not listed." xml:space="preserve">
+    <value>Les moyennes proviennent des études sur les caisses de pension. Ces études utilisent des échantillons et des bases différents : elles ne sont donc pas directement comparables entre elles ni au taux minimal. Les moyennes antérieures à 2022 n'ont pas été trouvées et ne sont pas affichées.</value>
   </data>
   <data name="The baseline keeps the latest close for every day" xml:space="preserve">
     <value>La référence garde le dernier cours de clôture pour chaque jour</value>

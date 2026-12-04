@@ -7,7 +7,8 @@ namespace CryptoDashboard.Infrastructure.PensionFunds;
 /// Insurance's key figures for occupational pensions ("Wichtige Masszahlen im Bereich der beruflichen Vorsorge"), one
 /// rate per year from 1985, where 2027 is the rate the Federal Council has set for that year. The average rates are the
 /// 2025 figures of the Swisscanto pension fund study (published through Zürcher Kantonalbank) and of the Complementa
-/// pension fund study, as reported in 2026. Averages before 2025 were not found in the sources, so they are not listed.
+/// pension fund study, as reported in 2026, and the Swisscanto study's figures for 2022, 2023 and 2024 from the 2023,
+/// 2024 and 2025 editions of that study. Averages before 2022 are not listed.
 /// </summary>
 internal static class PensionFundRateData
 {
@@ -34,6 +35,9 @@ internal static class PensionFundRateData
     [
         new(2025, "Swisscanto Pensionskassenstudie", 4.6m, "After inflation", 528),
         new(2025, "Complementa Pensionskassenstudie", 4.3m, "Not stated", null),
+        new(2024, "Swisscanto Pensionskassenstudie", 4.3m, "Not stated", null),
+        new(2023, "Swisscanto Pensionskassenstudie", 2.44m, "Not stated", null),
+        new(2022, "Swisscanto Pensionskassenstudie", 1.9m, "Not stated", null),
     ];
 
     private static IEnumerable<BvgMinimumRate> Years(int first, int last, decimal ratePercent) =>

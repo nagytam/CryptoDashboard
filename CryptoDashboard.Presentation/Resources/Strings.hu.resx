@@ -2080,8 +2080,8 @@
   <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
     <value>Az asszisztens HTTP-végpontot használ</value>
   </data>
-  <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2025 were not found, so they are not shown." xml:space="preserve">
-    <value>Az átlagok a nyugdíjpénztári tanulmányokból származnak. A tanulmányok eltérő mintát és alapot használnak, ezért egymással és a minimális kamattal nem közvetlenül összehasonlíthatók. A 2025 előtti átlagokat nem találtuk, ezért nem jelennek meg.</value>
+  <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2022 are not listed." xml:space="preserve">
+    <value>Az átlagok a nyugdíjpénztári tanulmányokból származnak. A tanulmányok eltérő mintát és alapot használnak, ezért egymással és a minimális kamattal nem közvetlenül összehasonlíthatók. A 2022 előtti átlagokat nem találtuk, ezért nem jelennek meg.</value>
   </data>
   <data name="The baseline keeps the latest close for every day" xml:space="preserve">
     <value>Az alap minden napra az utolsó záróárat tartja</value>
