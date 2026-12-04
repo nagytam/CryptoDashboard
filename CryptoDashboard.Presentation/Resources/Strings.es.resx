@@ -2887,4 +2887,22 @@
   <data name="Blue dot: the year the algorithm was introduced. Green line: the years it was still considered safe. Diamond: the year it was declared broken (red) or deprecated (amber); the line then continues in that colour up to today." xml:space="preserve">
     <value>Punto azul: el año en que se introdujo el algoritmo. Línea verde: los años en que aún se consideraba seguro. Rombo: el año en que se declaró roto (rojo) u obsoleto (ámbar); la línea continúa en ese color hasta hoy.</value>
   </data>
+  <data name="Coins and the algorithms they rely on" xml:space="preserve">
+    <value>Criptomonedas y los algoritmos en los que se basan</value>
+  </data>
+  <data name="Which coins rely on which algorithm. If an algorithm is broken, the coins in its row are the ones affected. Each coin lists its main primitives from this catalog, not every detail of its protocol." xml:space="preserve">
+    <value>Qué criptomonedas dependen de qué algoritmo. Si un algoritmo se rompe, las criptomonedas de su fila son las afectadas. Cada criptomoneda enumera sus primitivas principales de este catálogo, no cada detalle de su protocolo.</value>
+  </data>
+  <data name="Coins that rely on it" xml:space="preserve">
+    <value>Criptomonedas que lo usan</value>
+  </data>
+  <data name="Signatures" xml:space="preserve">
+    <value>Firmas</value>
+  </data>
+  <data name="Hashing" xml:space="preserve">
+    <value>Hashing</value>
+  </data>
+  <data name="Bitcoin, Bitcoin Cash, Ethereum, Tron and Ripple sign with ECDSA on the secp256k1 curve, and Ethereum, Tron and Monero hash with Keccak-256. They are listed under the closest catalog entries, ECDSA (P-256) and SHA3-256, from the same families: the secp256k1 curve and Keccak-256 are not separate entries." xml:space="preserve">
+    <value>Bitcoin, Bitcoin Cash, Ethereum, Tron y Ripple firman con ECDSA sobre la curva secp256k1, y Ethereum, Tron y Monero calculan hashes con Keccak-256. Aparecen bajo las entradas más cercanas del catálogo, ECDSA (P-256) y SHA3-256, de las mismas familias: la curva secp256k1 y Keccak-256 no son entradas separadas.</value>
+  </data>
 </root>

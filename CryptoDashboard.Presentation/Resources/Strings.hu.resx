@@ -2887,4 +2887,22 @@
   <data name="Blue dot: the year the algorithm was introduced. Green line: the years it was still considered safe. Diamond: the year it was declared broken (red) or deprecated (amber); the line then continues in that colour up to today." xml:space="preserve">
     <value>Kék pont: az algoritmus bevezetésének éve. Zöld vonal: azok az évek, amikor még biztonságosnak számított. Rombusz: az év, amikor feltörtnek (piros) vagy elavultnak (borostyán) nyilvánították; a vonal ettől a színtől folytatódik a mai napig.</value>
   </data>
+  <data name="Coins and the algorithms they rely on" xml:space="preserve">
+    <value>A kriptovaluták és az algoritmusok, amelyekre támaszkodnak</value>
+  </data>
+  <data name="Which coins rely on which algorithm. If an algorithm is broken, the coins in its row are the ones affected. Each coin lists its main primitives from this catalog, not every detail of its protocol." xml:space="preserve">
+    <value>Melyik kriptovaluta melyik algoritmusra támaszkodik. Ha egy algoritmus feltörésre kerül, a sorában szereplő kriptovaluták érintettek. Minden kriptovaluta a katalógus fő primitíveit sorolja fel, nem a protokoll minden részletét.</value>
+  </data>
+  <data name="Coins that rely on it" xml:space="preserve">
+    <value>Ezt használó kriptovaluták</value>
+  </data>
+  <data name="Signatures" xml:space="preserve">
+    <value>Aláírás</value>
+  </data>
+  <data name="Hashing" xml:space="preserve">
+    <value>Hashelés</value>
+  </data>
+  <data name="Bitcoin, Bitcoin Cash, Ethereum, Tron and Ripple sign with ECDSA on the secp256k1 curve, and Ethereum, Tron and Monero hash with Keccak-256. They are listed under the closest catalog entries, ECDSA (P-256) and SHA3-256, from the same families: the secp256k1 curve and Keccak-256 are not separate entries." xml:space="preserve">
+    <value>A Bitcoin, a Bitcoin Cash, az Ethereum, a Tron és a Ripple ECDSA-val írnak alá a secp256k1 görbén, az Ethereum, a Tron és a Monero pedig Keccak-256-tal hashel. A katalógus legközelebbi, azonos családba tartozó bejegyzései alatt szerepelnek: az ECDSA (P-256) és a SHA3-256. A secp256k1 görbe és a Keccak-256 nem külön bejegyzés.</value>
+  </data>
 </root>

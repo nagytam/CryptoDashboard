@@ -183,6 +183,9 @@ standard, the replacement for the unsafe ones and a .NET C# example.
 - The C# examples are in `CryptoDashboard.Presentation/Cryptography/CryptoCodeExamples.cs`. An unsafe algorithm
   shows its replacement's example, so the page never teaches the broken call. The Ed25519 and X25519 examples
   need the NSec.Cryptography package, since .NET has no built-in support for them.
+- The coins and the algorithms they rely on are in `CryptoDashboard.Domain/Cryptography/CryptoCoinCatalog.cs`. The
+  page lists, for each algorithm, the coins that would be affected if it were broken. Each coin links to catalog
+  entries only, so a coin that uses a variant without its own entry is listed under the closest one.
 
 ## Local development
 

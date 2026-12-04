@@ -61,6 +61,46 @@
     </div>
 </div>
 
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5">@T("Coins and the algorithms they rely on")</h2>
+        <p class="small text-muted mb-3">
+            @T("Which coins rely on which algorithm. If an algorithm is broken, the coins in its row are the ones affected. Each coin lists its main primitives from this catalog, not every detail of its protocol.")
+        </p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0" data-testid="@TestIds.CryptoCoinTable">
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Algorithm")</th>
+                        <th scope="col">@T("Status")</th>
+                        <th scope="col">@T("Coins that rely on it")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in CoinUsage)
+                    {
+                        <tr>
+                            <th scope="row"><a href="cryptography/@row.Algorithm.Slug">@row.Algorithm.Name</a></th>
+                            <td><span class="crypto-badge @CryptoLabels.StatusClass(row.Algorithm.Status)">@CryptoLabels.StatusLabel(row.Algorithm.Status)</span></td>
+                            <td>
+                                <ul class="list-unstyled mb-0">
+                                    @foreach (var (coin, role) in row.Coins)
+                                    {
+                                        <li>@coin.Name (@coin.Ticker) <span class="small text-muted">· @CryptoLabels.RoleLabel(role)</span></li>
+                                    }
+                                </ul>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="small text-muted mt-3 mb-0">
+            @T("Bitcoin, Bitcoin Cash, Ethereum, Tron and Ripple sign with ECDSA on the secp256k1 curve, and Ethereum, Tron and Monero hash with Keccak-256. They are listed under the closest catalog entries, ECDSA (P-256) and SHA3-256, from the same families: the secp256k1 curve and Keccak-256 are not separate entries.")
+        </p>
+    </div>
+</div>
+
 <div class="card">
     <div class="card-body">
         <div class="table-responsive" style="max-height: 40rem; overflow-y: auto;">
@@ -112,6 +152,14 @@
     private static readonly CryptoCategory[] Categories = Enum.GetValues<CryptoCategory>();
 
     private CryptoCategory? _category;
+
+    /// <summary>The algorithms that at least one coin relies on, in catalog order, with those coins.</summary>
+    private static readonly IReadOnlyList<AlgorithmUsage> CoinUsage = CryptoAlgorithmCatalog.All
+        .Select(algorithm => new AlgorithmUsage(algorithm, CryptoCoinCatalog.UsersOf(algorithm.Slug)))
+        .Where(row => row.Coins.Count > 0)
+        .ToList();
+
+    private sealed record AlgorithmUsage(CryptoAlgorithm Algorithm, IReadOnlyList<(CryptoCoin Coin, CryptoCoinRole Role)> Coins);
 
     /// <summary>The algorithms the table shows: all of them, or only the chosen category.</summary>
     private IEnumerable<CryptoAlgorithm> VisibleAlgorithms =>
