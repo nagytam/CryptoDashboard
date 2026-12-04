@@ -1,5 +1,6 @@
 @page "/cryptography"
 @using System.Globalization
+@using CryptoDashboard.Components
 @using CryptoDashboard.Domain.Cryptography
 @using CryptoDashboard.Presentation.Cryptography
 @using CryptoDashboard.Services
@@ -47,6 +48,16 @@
         <p class="small text-muted mb-0" data-testid="@TestIds.CryptoLegend">
             @T("Safe: no practical attack is known. Deprecated: withdrawn or disallowed by a standards body, but not practically broken. Broken: a practical attack exists, from the year shown. Quantum-safe: at least 128 bits of security remain against known quantum attacks. Weakened by quantum: a quantum attack roughly halves the strength, so a larger size is needed. Vulnerable to quantum: a known quantum algorithm breaks it.")
         </p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5">@T("Timeline: when each algorithm was introduced and declared broken")</h2>
+        <p class="small text-muted mb-3">
+            @T("Blue dot: the year the algorithm was introduced. Green line: the years it was still considered safe. Diamond: the year it was declared broken (red) or deprecated (amber); the line then continues in that colour up to today.")
+        </p>
+        <CryptoAlgorithmTimeline Algorithms="VisibleAlgorithms.ToList()" />
     </div>
 </div>
 

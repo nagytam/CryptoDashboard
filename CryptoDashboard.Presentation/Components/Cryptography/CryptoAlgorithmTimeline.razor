@@ -1,0 +1,114 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Domain.Cryptography
+@using CryptoDashboard.Presentation.Cryptography
+@using CryptoDashboard.Services
+
+@if (Algorithms.Count > 0)
+{
+    <div class="crypto-timeline mb-3" style="overflow-x: auto;" data-testid="@TestIds.CryptoTimeline">
+        <svg viewBox="0 0 @N(Width) @N(Height)" role="img" aria-label="@T("Timeline of cryptographic algorithms")"
+             style="display: block; width: 100%; min-width: 720px; height: auto;" focusable="false">
+            @* The year grid, with a label every five years. *@
+            @foreach (var year in _ticks)
+            {
+                <line x1="@N(X(year))" y1="@N(TopY - 6)" x2="@N(X(year))" y2="@N(AxisY)" style="stroke: var(--cd-line);" />
+                <svg:text x="@N(X(year) + 3)" y="@N(AxisY + 16)" font-size="11" style="fill: var(--cd-muted);">@year.ToString(CultureInfo.InvariantCulture)</svg:text>
+            }
+            <line x1="@N(LabelWidth)" y1="@N(AxisY)" x2="@N(Width - RightPadding)" y2="@N(AxisY)" style="stroke: var(--cd-line-strong);" />
+
+            <line x1="@N(X(_today))" y1="@N(TopY - 6)" x2="@N(X(_today))" y2="@N(AxisY)" stroke-dasharray="4 3" style="stroke: var(--cd-ink);" />
+            <svg:text x="@N(X(_today) - 4)" y="@N(TopY - 8)" font-size="11" text-anchor="end" style="fill: var(--cd-ink);">@T("today")</svg:text>
+
+            @* One lane per algorithm, in the order of the table. *@
+            @for (var lane = 0; lane < Algorithms.Count; lane++)
+            {
+                var algorithm = Algorithms[lane];
+                var y = LaneY(lane);
+                var introduced = (double)algorithm.IntroducedYear;
+                var since = algorithm.StatusSince;
+                var introducedTitle = F("Introduced {0}", algorithm.IntroducedYear);
+                <line x1="@N(LabelWidth)" y1="@N(y + LaneHeight / 2)" x2="@N(Width - RightPadding)" y2="@N(y + LaneHeight / 2)" style="stroke: var(--cd-line);" />
+                <svg:text x="0" y="@N(y)" dominant-baseline="middle" font-size="12" style="fill: var(--cd-text);">@algorithm.Name</svg:text>
+
+                @* Green while the algorithm was still considered safe, then the colour of its declared status. *@
+                <g class="crypto-status-safe">
+                    <line x1="@N(X(introduced))" y1="@N(y)" x2="@N(X(since ?? _today))" y2="@N(y)" stroke-width="3" stroke-linecap="round" style="stroke: var(--status-color);" />
+                </g>
+                @if (since is { } declaredYear)
+                {
+                    var declaredTitle = algorithm.Status == CryptoStatus.Broken
+                        ? F("Declared broken {0}", declaredYear)
+                        : F("Deprecated {0}", declaredYear);
+                    <g class="@CryptoLabels.StatusClass(algorithm.Status)">
+                        <line x1="@N(X(declaredYear))" y1="@N(y)" x2="@N(X(_today))" y2="@N(y)" stroke-width="3" stroke-linecap="round" style="stroke: var(--status-color);" />
+                        <polygon points="@Diamond(X(declaredYear), y)" style="fill: var(--status-color); stroke: var(--cd-surface); stroke-width: 1.5;">
+                            <title>@algorithm.Name · @declaredTitle</title>
+                        </polygon>
+                        <svg:text x="@N(X(declaredYear))" y="@N(y - 8)" font-size="10" text-anchor="middle" style="fill: var(--status-color);">@declaredYear.ToString(CultureInfo.InvariantCulture)</svg:text>
+                    </g>
+                }
+
+                <circle cx="@N(X(introduced))" cy="@N(y)" r="4.5" style="fill: var(--cd-blue); stroke: var(--cd-surface); stroke-width: 1.5;">
+                    <title>@algorithm.Name · @introducedTitle</title>
+                </circle>
+                <svg:text x="@N(X(introduced))" y="@N(y - 8)" font-size="10" text-anchor="middle" style="fill: var(--cd-muted);">@algorithm.IntroducedYear.ToString(CultureInfo.InvariantCulture)</svg:text>
+            }
+        </svg>
+    </div>
+}
+
+@code {
+    private const double Width = 900;
+    private const double LabelWidth = 170;
+    private const double RightPadding = 16;
+    private const double TopY = 30;
+    private const double LaneHeight = 26;
+    private const int TickEvery = 5;
+
+    /// <summary>The algorithms to draw, one lane each, in the order of the table.</summary>
+    [Parameter] public IReadOnlyList<CryptoAlgorithm> Algorithms { get; set; } = [];
+
+    private List<int> _ticks = [];
+    private double _start;
+    private double _end;
+    private double _today;
+
+    private double AxisY => TopY + Algorithms.Count * LaneHeight;
+    private double Height => AxisY + 28;
+
+    protected override void OnParametersSet()
+    {
+        _ticks = [];
+        if (Algorithms.Count == 0)
+        {
+            return;
+        }
+
+        // The axis runs from the last five-year mark before the oldest introduction to the year after today.
+        _today = DecimalYear(CryptoAlgorithmCatalog.AsOf);
+        var oldest = Algorithms.Min(algorithm => algorithm.IntroducedYear);
+        var first = oldest / TickEvery * TickEvery;
+        _start = first;
+        _end = Math.Ceiling(_today) + 1;
+        for (var year = first; year <= _end; year += TickEvery)
+        {
+            _ticks.Add(year);
+        }
+    }
+
+    private double X(double year) =>
+        LabelWidth + (year - _start) / (_end - _start) * (Width - LabelWidth - RightPadding);
+
+    private static double LaneY(int lane) => TopY + lane * LaneHeight + LaneHeight / 2;
+
+    /// <summary>A diamond centred on the point, for the year an algorithm was declared broken or deprecated.</summary>
+    private static string Diamond(double x, double y) =>
+        $"{N(x)},{N(y - 6)} {N(x + 6)},{N(y)} {N(x)},{N(y + 6)} {N(x - 6)},{N(y)}";
+
+    /// <summary>The year with the fraction of the year that has passed, so a date falls between two years.</summary>
+    private static double DecimalYear(DateOnly date) =>
+        date.Year + (date.DayOfYear - 1) / (double)(DateTime.IsLeapYear(date.Year) ? 366 : 365);
+
+    private static string N(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+}

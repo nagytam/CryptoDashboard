@@ -17,6 +17,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "aes-256-gcm",
             Name = "AES-256-GCM",
+            IntroducedYear = 2001,
             Category = SymmetricEncryption,
             Status = CryptoStatus.Safe,
             StatusNote = "No practical attack is known. AES is the standard symmetric cipher, and GCM adds authentication.",
@@ -31,6 +32,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "chacha20-poly1305",
             Name = "ChaCha20-Poly1305",
+            IntroducedYear = 2008,
             Category = SymmetricEncryption,
             Status = CryptoStatus.Safe,
             StatusNote = "No practical attack is known. It is the usual alternative to AES-GCM where AES hardware support is missing.",
@@ -45,6 +47,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "triple-des",
             Name = "Triple DES (3DES)",
+            IntroducedYear = 1998,
             Category = SymmetricEncryption,
             Status = CryptoStatus.Deprecated,
             StatusSince = 2017,
@@ -61,6 +64,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "des",
             Name = "DES",
+            IntroducedYear = 1977,
             Category = SymmetricEncryption,
             Status = CryptoStatus.Broken,
             StatusSince = 1998,
@@ -76,6 +80,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "rc4",
             Name = "RC4",
+            IntroducedYear = 1987,
             Category = SymmetricEncryption,
             Status = CryptoStatus.Broken,
             StatusSince = 2015,
@@ -92,6 +97,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "sha-256",
             Name = "SHA-256",
+            IntroducedYear = 2001,
             Category = Hash,
             Status = CryptoStatus.Safe,
             StatusNote = "No practical collision or preimage attack is known.",
@@ -105,6 +111,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "sha3-256",
             Name = "SHA3-256",
+            IntroducedYear = 2015,
             Category = Hash,
             Status = CryptoStatus.Safe,
             StatusNote = "No practical attack is known. It uses a different design (Keccak) from SHA-2, as a backup.",
@@ -119,6 +126,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "sha-1",
             Name = "SHA-1",
+            IntroducedYear = 1995,
             Category = Hash,
             Status = CryptoStatus.Broken,
             StatusSince = 2017,
@@ -135,6 +143,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "md5",
             Name = "MD5",
+            IntroducedYear = 1992,
             Category = Hash,
             Status = CryptoStatus.Broken,
             StatusSince = 2004,
@@ -151,6 +160,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "argon2id",
             Name = "Argon2id",
+            IntroducedYear = 2015,
             Category = PasswordHashing,
             Status = CryptoStatus.Safe,
             StatusNote = "The winner of the Password Hashing Competition in 2015, and the recommended choice for new systems.",
@@ -165,6 +175,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "pbkdf2",
             Name = "PBKDF2",
+            IntroducedYear = 2000,
             Category = PasswordHashing,
             Status = CryptoStatus.Safe,
             StatusNote = "No practical attack is known. It is the standard choice where Argon2id is not available.",
@@ -179,6 +190,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "rsa",
             Name = "RSA (2048 bit or more)",
+            IntroducedYear = 1977,
             Category = Asymmetric,
             Status = CryptoStatus.Safe,
             StatusNote = "No practical attack is known against keys of 2048 bits or more. NIST recommends 3072 bits beyond 2030.",
@@ -193,6 +205,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "dsa",
             Name = "DSA",
+            IntroducedYear = 1991,
             Category = Asymmetric,
             Status = CryptoStatus.Deprecated,
             StatusSince = 2023,
@@ -209,6 +222,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "ecdsa-p256",
             Name = "ECDSA (P-256)",
+            IntroducedYear = 1998,
             Category = Asymmetric,
             Status = CryptoStatus.Safe,
             StatusNote = "No practical attack is known against a correct implementation of the NIST P-256 curve.",
@@ -222,6 +236,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "ed25519",
             Name = "Ed25519",
+            IntroducedYear = 2011,
             Category = Asymmetric,
             Status = CryptoStatus.Safe,
             StatusNote = "No practical attack is known. Its signatures are deterministic, so a random nonce cannot go wrong.",
@@ -236,6 +251,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "ecdh-x25519",
             Name = "ECDH (X25519)",
+            IntroducedYear = 2006,
             Category = Asymmetric,
             Status = CryptoStatus.Safe,
             StatusNote = "No practical attack is known. It is the key agreement behind TLS 1.3 and many messaging apps.",
@@ -250,6 +266,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "ml-kem",
             Name = "ML-KEM (FIPS 203)",
+            IntroducedYear = 2024,
             Category = PostQuantum,
             Status = CryptoStatus.Safe,
             StatusNote = "Standardised by NIST in August 2024. It is the post-quantum key establishment standard, built on CRYSTALS-Kyber.",
@@ -264,6 +281,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "ml-dsa",
             Name = "ML-DSA (FIPS 204)",
+            IntroducedYear = 2024,
             Category = PostQuantum,
             Status = CryptoStatus.Safe,
             StatusNote = "Standardised by NIST in August 2024, built on CRYSTALS-Dilithium.",
@@ -278,6 +296,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "slh-dsa",
             Name = "SLH-DSA (FIPS 205)",
+            IntroducedYear = 2024,
             Category = PostQuantum,
             Status = CryptoStatus.Safe,
             StatusNote = "Standardised by NIST in August 2024, built on CRYSTALS-SPHINCS+.",
@@ -292,6 +311,7 @@ public static class CryptoAlgorithmCatalog
         {
             Slug = "sike",
             Name = "SIKE",
+            IntroducedYear = 2011,
             Category = PostQuantum,
             Status = CryptoStatus.Broken,
             StatusSince = 2022,
