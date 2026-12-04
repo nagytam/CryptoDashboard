@@ -4,16 +4,20 @@ using static CryptoDashboard.Domain.Banks.BankCryptoStance;
 namespace CryptoDashboard.Infrastructure.Banks;
 
 /// <summary>
-/// The top 50 banks by total assets and their crypto policy, compiled into the assembly. The ranking and the total
+/// The top 100 banks by total assets and their crypto policy, compiled into the assembly. The ranking and the total
 /// assets (US$ billion, April 2026) are S&amp;P Global Market Intelligence's ranking as reported, from Wikipedia's
-/// "List of largest banks". The policies come from public reporting and the banks' own announcements, found
-/// in December 2026. Where no reliable source was found, the entry says so as <see cref="NotVerified"/>. The
+/// "List of largest banks". OTP Bank, the largest Hungarian bank, is outside the top 100 and has no rank. Ranks 1 to 50 have their policies from public reporting and the banks' own
+/// announcements, found in December 2026. Ranks 51 to 100 were added from the ranking alone: their policies are
+/// marked <see cref="NotVerified"/> until they are researched. Where no reliable source was found, the entry says so as <see cref="NotVerified"/>. The
 /// policies change quickly: each entry is a snapshot and is not financial or legal advice.
 /// </summary>
 internal static class BankCryptoPolicyData
 {
     /// <summary>The date this snapshot was compiled into the application. Update it whenever the entries change.</summary>
     public static readonly DateOnly AsOf = new(2026, 12, 4);
+
+    private const string NotResearched =
+        "Crypto policy not yet researched for this bank. It was added to the list from the ranking alone.";
 
     private const string ChinaRule =
         "Mainland rules bar banks from crypto trading, clearing and settlement, and the 2026 notice keeps that ban. Stablecoin issuance is banned too.";
@@ -107,5 +111,59 @@ internal static class BankCryptoPolicyData
         new(49, "Ping An Bank", "CHN", "China", 847.22m, Restricted, ChinaRule),
         new(50, "CIBC", "CAN", "Canada", 834.98m, Limited,
             "CIBC Mellon is reported to have launched institutional digital asset custody in November 2026, with BNY as subcustodian. Retail crypto trading was not found."),
+        new(51, "CaixaBank", "ESP", "Spain", 779.66m, NotVerified, NotResearched),
+        new(52, "DZ Bank", "DEU", "Germany", 776.59m, NotVerified, NotResearched),
+        new(53, "Nordea", "FIN", "Finland", 768.29m, NotVerified, NotResearched),
+        new(54, "Rabobank", "NLD", "Netherlands", 750.13m, NotVerified, NotResearched),
+        new(55, "Westpac", "AUS", "Australia", 744.33m, NotVerified, NotResearched),
+        new(56, "National Australia Bank", "AUS", "Australia", 733.56m, NotVerified, NotResearched),
+        new(57, "DBS Group", "SGP", "Singapore", 697.77m, NotVerified, NotResearched),
+        new(58, "Commerzbank", "DEU", "Germany", 692.84m, NotVerified, NotResearched),
+        new(59, "U.S. Bancorp", "USA", "United States", 692.35m, NotVerified, NotResearched),
+        new(60, "Bank of Jiangsu", "CHN", "China", 692.14m, Restricted, ChinaRule),
+        new(61, "Bank of Beijing", "CHN", "China", 687.19m, Restricted, ChinaRule),
+        new(62, "Huaxia Bank", "CHN", "China", 677.34m, Restricted, ChinaRule),
+        new(63, "Capital One", "USA", "United States", 669.01m, NotVerified, NotResearched),
+        new(64, "PNC Financial Services", "USA", "United States", 600.13m, NotVerified, NotResearched),
+        new(65, "Danske Bank", "DNK", "Denmark", 590.16m, NotVerified, NotResearched),
+        new(66, "KB Financial Group", "KOR", "South Korea", 562.76m, NotVerified, NotResearched),
+        new(67, "Itaú Unibanco", "BRA", "Brazil", 562.14m, NotVerified, NotResearched),
+        new(68, "Truist Financial", "USA", "United States", 547.54m, NotVerified, NotResearched),
+        new(69, "Shinhan Financial Group", "KOR", "South Korea", 544.51m, NotVerified, NotResearched),
+        new(70, "Norinchukin Bank", "JPN", "Japan", 541.55m, NotVerified, NotResearched),
+        new(71, "Oversea-Chinese Banking Corporation", "SGP", "Singapore", 525.32m, NotVerified, NotResearched),
+        new(72, "Sumitomo Mitsui Trust Holdings", "JPN", "Japan", 522.00m, NotVerified, NotResearched),
+        new(73, "Bank of Ningbo", "CHN", "China", 519.79m, Restricted, ChinaRule),
+        new(74, "Erste Group", "AUT", "Austria", 518.50m, NotVerified, NotResearched),
+        new(75, "China Guangfa Bank", "CHN", "China", 515.24m, Restricted, ChinaRule),
+        new(76, "HDFC Bank", "IND", "India", 514.82m, NotVerified, NotResearched),
+        new(77, "ABN AMRO", "NLD", "Netherlands", 510.65m, NotVerified, NotResearched),
+        new(78, "Nationwide Building Society", "GBR", "United Kingdom", 507.39m, NotVerified, NotResearched),
+        new(79, "China Zheshang Bank", "CHN", "China", 497.70m, Restricted, ChinaRule),
+        new(80, "Resona Holdings", "JPN", "Japan", 494.80m, NotVerified, NotResearched),
+        new(81, "Charles Schwab", "USA", "United States", 491.00m, NotVerified, NotResearched),
+        new(82, "Bank of Shanghai", "CHN", "China", 473.06m, Restricted, ChinaRule),
+        new(83, "BNY", "USA", "United States", 472.30m, NotVerified, NotResearched),
+        new(84, "KBC Group", "BEL", "Belgium", 471.89m, NotVerified, NotResearched),
+        new(85, "Hana Financial Group", "KOR", "South Korea", 467.32m, NotVerified, NotResearched),
+        new(86, "VTB Bank", "RUS", "Russia", 466.33m, Restricted, "Russian rules limit crypto purchases to qualified investors and licensed platforms. Policy not otherwise researched for this list."),
+        new(87, "Banco do Brasil", "BRA", "Brazil", 445.10m, NotVerified, NotResearched),
+        new(88, "United Overseas Bank", "SGP", "Singapore", 444.76m, NotVerified, NotResearched),
+        new(89, "National Bank of Canada", "CAN", "Canada", 444.67m, NotVerified, NotResearched),
+        new(90, "Bank of Nanjing", "CHN", "China", 432.12m, Restricted, ChinaRule),
+        new(91, "Banco Bradesco", "BRA", "Brazil", 418.80m, NotVerified, NotResearched),
+        new(92, "NongHyup Bank", "KOR", "South Korea", 417.56m, NotVerified, NotResearched),
+        new(93, "Woori Financial Group", "KOR", "South Korea", 416.56m, NotVerified, NotResearched),
+        new(94, "Landesbank Baden-Württemberg", "DEU", "Germany", 407.77m, NotVerified, NotResearched),
+        new(95, "Raiffeisen Group", "CHE", "Switzerland", 407.32m, NotVerified, NotResearched),
+        new(96, "Caixa Econômica Federal", "BRA", "Brazil", 403.70m, NotVerified, NotResearched),
+        new(97, "SEB Group", "SWE", "Sweden", 398.24m, NotVerified, NotResearched),
+        new(98, "Nomura Holdings", "JPN", "Japan", 395.02m, NotVerified, NotResearched),
+        new(99, "First Abu Dhabi Bank", "ARE", "United Arab Emirates", 382.19m, NotVerified, NotResearched),
+        new(100, "QNB Group", "QAT", "Qatar", 381.61m, NotVerified, NotResearched),
+        // Outside the top 100, so no rank. Assets are the group's EUR 118 billion (Q4 2025) at US$1.09 per euro,
+        // the late November 2026 rate.
+        new(null, "OTP Bank", "HUN", "Hungary", 128.60m, Restricted,
+            "Reported in a December 2025 customer notice, via secondary sources: no OTP group member trades or holds crypto, and the bank may refuse transactions outside its business policy. Clients reach crypto through outside exchanges. The notice itself was not checked."),
     ];
 }

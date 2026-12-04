@@ -80,7 +80,7 @@ else
                         @foreach (var bank in VisibleBanks)
                         {
                             <tr>
-                                <td>@bank.Rank</td>
+                                <td>@(bank.Rank?.ToString(CultureInfo.InvariantCulture) ?? "—")</td>
                                 <th scope="row">@bank.Name</th>
                                 <td>@bank.Country</td>
                                 <td class="text-end">@bank.TotalAssetsUsdBn.ToString("N1", CultureInfo.CurrentCulture)</td>
