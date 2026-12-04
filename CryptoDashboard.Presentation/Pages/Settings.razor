@@ -232,6 +232,19 @@ else if (_tab == SettingsTab.DataSources)
                 </ul>
             </div>
 
+            <h2 class="h5 mt-4">@T("Säule 3a account data source")</h2>
+            <p class="text-muted">
+                @T("The Säule 3a accounts page shows the account rates of the Swiss providers from the source below. They are retrieved ahead of time and embedded in the app, and CryptoUpdater refreshes them with the other data.")
+            </p>
+
+            <p class="mb-0" data-testid="@TestIds.SettingsPillar3aSourceList">
+                <span class="fw-semibold">@T("Source"):</span>
+                @foreach (var source in Pillar3aOptions.Take(1))
+                {
+                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                }
+            </p>
+
             <h2 class="h5 mt-4">@T("Crypto regulation data source")</h2>
             <p class="text-muted">
                 @T("The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey.")
@@ -378,6 +391,7 @@ else if (_tab == SettingsTab.Appearance)
     private static readonly IReadOnlyList<DataSource> RegulationOptions = DataSources.Of(DataSourceKind.Regulation);
     private static readonly IReadOnlyList<DataSource> StockMarketOptions = DataSources.Of(DataSourceKind.StockMarket);
     private static readonly IReadOnlyList<DataSource> LargestHolderOptions = DataSources.Of(DataSourceKind.LargestHolders);
+    private static readonly IReadOnlyList<DataSource> Pillar3aOptions = DataSources.Of(DataSourceKind.Pillar3a);
 
     private SettingsTab _tab = SettingsTab.Coins;
     private bool _loaded;
@@ -470,6 +484,7 @@ else if (_tab == SettingsTab.Appearance)
             InflationSource = AppSettings.Defaults.InflationSource,
             RegulationSource = AppSettings.Defaults.RegulationSource,
             RiskFreeRateSource = AppSettings.Defaults.RiskFreeRateSource,
+            Pillar3aSource = AppSettings.Defaults.Pillar3aSource,
         });
 
     /// <summary>Saves the given coins with the sources as they are now, after the usual cleaning up.</summary>
@@ -482,7 +497,8 @@ else if (_tab == SettingsTab.Appearance)
             _settings.NationalDebtSource,
             _settings.InflationSource,
             _settings.RegulationSource,
-            _settings.RiskFreeRateSource));
+            _settings.RiskFreeRateSource,
+            _settings.Pillar3aSource));
 
     private async Task SaveAsync(AppSettings settings)
     {
@@ -511,6 +527,7 @@ else if (_tab == SettingsTab.Appearance)
             && settings.NationalDebtSource == AppSettings.Defaults.NationalDebtSource
             && settings.InflationSource == AppSettings.Defaults.InflationSource
             && settings.RegulationSource == AppSettings.Defaults.RegulationSource
-            && settings.RiskFreeRateSource == AppSettings.Defaults.RiskFreeRateSource;
+            && settings.RiskFreeRateSource == AppSettings.Defaults.RiskFreeRateSource
+            && settings.Pillar3aSource == AppSettings.Defaults.Pillar3aSource;
     }
 }

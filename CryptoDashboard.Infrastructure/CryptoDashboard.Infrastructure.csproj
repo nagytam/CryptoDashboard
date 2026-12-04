@@ -32,6 +32,7 @@
     <!-- The institutional holdings of each coin, maintained by hand (see InstitutionalHolders.txt). -->
     <EmbeddedResource Include="Data\institutions\InstitutionalHolders.txt" LogicalName="institutions/InstitutionalHolders.txt" />
     <EmbeddedResource Include="Data\updated.txt" LogicalName="updated.txt" />
+    <EmbeddedResource Include="Data\pillar3a\*.txt.gz" LogicalName="pillar3a/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
