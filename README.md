@@ -110,6 +110,11 @@ XRP comes from XRPScan's balance list and ETH from the Blockscout explorer's add
 Coins without such a free source (for example BTC, SOL, ADA and DOGE) are not listed. A source that fails keeps the row stored
 before, and the Largest holders page reads the file through `ILargestHolders`. The Settings page shows both sources.
 
+The run also keeps the **mortgage rates** of the Swiss providers up to date, from VermögensZentrum's mortgage comparison.
+Each row of `mortgages/MortgageOfferings.txt.gz` is one provider, with its fixed rate for each term from 1 to 15 years (an
+empty cell when it offers no such term), its variable rate and the day of the rates. The Mortgage rates page reads the file
+through `IMortgageOfferings`, and the Settings page shows VermögensZentrum as its source.
+
 The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank
 are not downloaded. They are kept in `StaticRateDecisionCalendar` (`CryptoDashboard.Infrastructure/Economy`), from each
 bank's published calendar, and must be updated by hand when a bank publishes new dates.
@@ -135,6 +140,7 @@ The browser client speaks the OpenAI chat shape (messages and tools in, a messag
 - Holders: `get_largest_holders`, `get_institutional_holders`.
 - Crypto policy: `get_crypto_regulation`, `get_bank_crypto_policies`.
 - Pillar 3a: `get_pillar3a_rates`.
+- Pension funds: `get_pension_fund_rates`.
 
 A tool that lists rows takes an optional filter and a `limit` (default 10, at most 50). Gemini Nano has no
 native function calling, so the tools are described in the prompt and the tool calls are read back from its
@@ -164,6 +170,19 @@ The **Forecast** page predicts the daily close of a coin for the next 7, 30 or 9
   and is registered through `IPriceForecaster`.
 
 A forecast from past closes is an estimate, not a prediction, and not financial advice.
+
+## Cryptographic algorithms
+
+The **Cryptography** page (`/cryptography`) lists the symmetric, hash, password, asymmetric and post-quantum
+algorithms with a status badge (Safe, Deprecated or Broken, with the year), and a quantum rating (quantum-safe,
+weakened or vulnerable). Each algorithm has its own page (`/cryptography/{slug}`) with the details, the
+standard, the replacement for the unsafe ones and a .NET C# example.
+
+- The catalog is `CryptoDashboard.Domain/Cryptography/CryptoAlgorithmCatalog.cs`. It is compiled into the app and
+  is a snapshot: update `AsOf` and the entries when the standards change.
+- The C# examples are in `CryptoDashboard.Presentation/Cryptography/CryptoCodeExamples.cs`. An unsafe algorithm
+  shows its replacement's example, so the page never teaches the broken call. The Ed25519 and X25519 examples
+  need the NSec.Cryptography package, since .NET has no built-in support for them.
 
 ## Local development
 

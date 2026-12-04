@@ -41,8 +41,10 @@ public static class TestIds
     public const string SettingsInflationSourceList = "settings-inflation-source-list";
     public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
     public const string SettingsPillar3aSourceList = "settings-pillar-3a-source-list";
+    public const string SettingsMortgageSourceList = "settings-mortgage-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
     public const string SettingsBankCryptoPolicySourceList = "settings-bank-crypto-policy-source-list";
+    public const string SettingsPensionFundRateSourceList = "settings-pension-fund-rate-source-list";
     public const string SettingsStockMarketSourceList = "settings-stock-market-source-list";
     public const string SettingsStockIndicesSourceList = "settings-stock-indices-source-list";
     public const string SettingsLargestHoldersSourceList = "settings-largest-holders-source-list";
@@ -83,7 +85,18 @@ public static class TestIds
     public const string BankCryptoPolicyHeading = "bank-crypto-policy-heading";
     public const string BankCryptoPolicyAsOf = "bank-crypto-policy-as-of";
     public const string BankCryptoPolicyLegend = "bank-crypto-policy-legend";
+    public const string BankCryptoPolicyCountrySelect = "bank-crypto-policy-country-select";
     public const string BankCryptoPolicyTable = "bank-crypto-policy-table";
+
+    // Cryptographic algorithms pages
+    public const string CryptoHeading = "crypto-heading";
+    public const string CryptoAsOf = "crypto-as-of";
+    public const string CryptoLegend = "crypto-legend";
+    public const string CryptoTable = "crypto-table";
+    public const string CryptoTimeline = "crypto-timeline";
+    public const string CryptoDetailHeading = "crypto-detail-heading";
+    public const string CryptoDetailStatus = "crypto-detail-status";
+    public const string CryptoExample = "crypto-example";
 
     // Risk-free rate page
     public const string RiskFreeHeading = "risk-free-heading";
@@ -109,6 +122,18 @@ public static class TestIds
     public const string PaymentCostsPerYear = "payment-costs-per-year";
     public const string PaymentCostsEffective = "payment-costs-effective";
     public const string PaymentCostsComparisonTable = "payment-costs-comparison-table";
+    // Mortgage rates page
+    public const string MortgageHeading = "mortgage-rates-heading";
+    public const string MortgageAsOf = "mortgage-rates-as-of";
+    public const string MortgageTermSelect = "mortgage-rates-term";
+    public const string MortgageStats = "mortgage-rates-stats";
+    public const string MortgageTable = "mortgage-rates-table";
+    public const string MortgageRelatedRates = "mortgage-rates-related-rates";
+    public const string PensionFundsHeading = "pension-funds-heading";
+    public const string PensionFundsAsOf = "pension-funds-as-of";
+    public const string PensionFundsStats = "pension-funds-stats";
+    public const string PensionFundsBvgTable = "pension-funds-bvg-table";
+    public const string PensionFundsAverageTable = "pension-funds-average-table";
 
     // Stock indices page
     public const string StockIndicesHeading = "stock-indices-heading";
@@ -116,6 +141,7 @@ public static class TestIds
     public const string StockIndicesLegend = "stock-indices-legend";
     public const string StockIndicesTable = "stock-indices-table";
     public const string StockIndicesAsOf = "stock-indices-as-of";
+    public const string StockIndicesTimeframeButtons = "stock-indices-timeframe-buttons";
 
     // Stock market page
     public const string StockMarketHeading = "stock-market-heading";

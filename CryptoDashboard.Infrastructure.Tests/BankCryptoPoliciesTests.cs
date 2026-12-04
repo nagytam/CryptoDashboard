@@ -11,12 +11,22 @@ public class EmbeddedBankCryptoPoliciesTests
         ?? throw new InvalidOperationException("The top banks list is not embedded.");
 
     [TestMethod]
-    public void TheListHoldsTheTop50BanksInRankOrder()
+    public void TheListHoldsTheTop100BanksInRankOrder()
     {
         var banks = List.Banks;
 
-        Assert.AreEqual(50, banks.Count);
-        CollectionAssert.AreEqual(Enumerable.Range(1, 50).ToArray(), banks.Select(b => b.Rank).ToArray());
+        Assert.AreEqual(101, banks.Count);
+        CollectionAssert.AreEqual(Enumerable.Range(1, 100).ToArray(), banks.Take(100).Select(b => b.Rank).ToArray());
+    }
+
+    [TestMethod]
+    public void OtpIsTheOnlyBankOutsideTheTop100AndHasNoRank()
+    {
+        var unranked = List.Banks.Where(b => b.Rank is null).ToArray();
+
+        Assert.AreEqual(1, unranked.Length);
+        Assert.AreEqual("OTP Bank", unranked[0].Name);
+        Assert.AreEqual("HUN", unranked[0].Code);
     }
 
     [TestMethod]

@@ -44,6 +44,17 @@ else
                         </button>
                     }
                 </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label class="form-label mb-0 fw-semibold" for="bank-country">@T("Country")</label>
+                    <select id="bank-country" class="form-select form-select-sm w-auto" data-testid="@TestIds.BankCryptoPolicyCountrySelect"
+                            value="@(_country ?? string.Empty)" @onchange="OnCountryChanged">
+                        <option value="">@T("All countries")</option>
+                        @foreach (var (countryCode, countryName) in Countries)
+                        {
+                            <option value="@countryCode">@countryName</option>
+                        }
+                    </select>
+                </div>
             </div>
             <p class="small text-muted mb-0">
                 @T("Active: offers crypto trading or custody to clients. Limited: only part of an offer, such as funds, advice or a planned service. Exploring: pilots or stablecoin projects, no client service yet. Restricted: the rules of the country or the bank's policy bar or limit crypto. Not verified: no reliable source was found.")
@@ -69,7 +80,7 @@ else
                         @foreach (var bank in VisibleBanks)
                         {
                             <tr>
-                                <td>@bank.Rank</td>
+                                <td>@(bank.Rank?.ToString(CultureInfo.InvariantCulture) ?? "—")</td>
                                 <th scope="row">@bank.Name</th>
                                 <td>@bank.Country</td>
                                 <td class="text-end">@bank.TotalAssetsUsdBn.ToString("N1", CultureInfo.CurrentCulture)</td>
@@ -92,6 +103,7 @@ else
 
     private BankCryptoPolicyList? _list;
     private BankCryptoStance? _filter;
+    private string? _country;
 
     protected override async Task OnInitializedAsync()
     {
@@ -99,13 +111,19 @@ else
         _list = Policies.For(settings.BankCryptoPolicySource);
     }
 
-    /// <summary>The banks the table shows: all of them, or only the chosen stance.</summary>
+    /// <summary>The banks the table shows: those matching the chosen stance and home country.</summary>
     private IEnumerable<BankCryptoPolicy> VisibleBanks =>
         _list is null ? []
-        : _filter is { } stance ? _list.Banks.Where(b => b.Stance == stance)
-        : _list.Banks;
+        : BankCryptoPolicyFilter.Apply(_list.Banks, _filter, _country);
+
+    /// <summary>The home countries to offer in the country filter.</summary>
+    private IReadOnlyList<(string Code, string Country)> Countries =>
+        _list is null ? [] : BankCryptoPolicyFilter.Countries(_list.Banks);
 
     private void SetFilter(BankCryptoStance? stance) => _filter = stance;
+
+    private void OnCountryChanged(ChangeEventArgs e) =>
+        _country = e.Value?.ToString() is { Length: > 0 } code ? code : null;
 
     private static string StanceClass(BankCryptoStance stance) => stance switch
     {

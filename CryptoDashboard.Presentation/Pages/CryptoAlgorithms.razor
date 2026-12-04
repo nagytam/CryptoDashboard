@@ -1,0 +1,123 @@
+@page "/cryptography"
+@using System.Globalization
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Cryptography
+@using CryptoDashboard.Presentation.Cryptography
+@using CryptoDashboard.Services
+
+<PageTitle>@T("Cryptography") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Security")</span>
+    <h1 data-testid="@TestIds.CryptoHeading">@T("Cryptographic algorithms")</h1>
+    <p class="page-lead">
+        @T("The algorithms behind encryption, hashing, passwords and signatures: which are safe today, which are deprecated or broken, and which resist quantum computers. Each algorithm has its own page with details and a .NET C# example.")
+    </p>
+    <p class="small text-muted">
+        @T("The statuses are a snapshot compiled from the standards and analyses named on each page. They are not security advice: check the current guidance of NIST or your own security team before relying on them.")
+    </p>
+    <p class="small text-muted" data-testid="@TestIds.CryptoAsOf">@F("Snapshot compiled {0}.", CryptoAlgorithmCatalog.AsOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+</header>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5">@T("Why the move to quantum-safe cryptography is urgent")</h2>
+        <p class="mb-2">
+            @T("The NSA's advisory of 2 December 2026 urges the owners, operators and vendors of national security systems to speed up their move to quantum-resistant algorithms. Under its CNSA 2.0 suite, new acquisitions are to support these algorithms from 2027, and national security systems are expected to be quantum-resistant by 2035. A large quantum computer would break the public-key algorithms in use today, so data that must stay secret for years should move to ML-KEM and ML-DSA now.")
+        </p>
+        <p class="small text-muted mb-0">
+            <a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/" target="_blank" rel="noopener noreferrer">NSA: quantum-resistant algorithm requirements</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+        </p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+            <div class="btn-group segmented" role="group" aria-label="@T("Show algorithms in this category")">
+                <button type="button" class="btn btn-sm @(_category is null ? "btn-primary" : "btn-outline-primary")"
+                        aria-pressed="@(_category is null)" @onclick="() => SetCategory(null)">@T("All algorithms") (@CryptoAlgorithmCatalog.All.Count)</button>
+                @foreach (var category in Categories)
+                {
+                    var count = CryptoAlgorithmCatalog.All.Count(algorithm => algorithm.Category == category);
+                    <button type="button" class="btn btn-sm @(_category == category ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(_category == category)" @onclick="() => SetCategory(category)">@CryptoLabels.CategoryLabel(category) (@count)</button>
+                }
+            </div>
+        </div>
+        <p class="small text-muted mb-0" data-testid="@TestIds.CryptoLegend">
+            @T("Safe: no practical attack is known. Deprecated: withdrawn or disallowed by a standards body, but not practically broken. Broken: a practical attack exists, from the year shown. Quantum-safe: at least 128 bits of security remain against known quantum attacks. Weakened by quantum: a quantum attack roughly halves the strength, so a larger size is needed. Vulnerable to quantum: a known quantum algorithm breaks it.")
+        </p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5">@T("Timeline: when each algorithm was introduced and declared broken")</h2>
+        <p class="small text-muted mb-3">
+            @T("Blue dot: the year the algorithm was introduced. Green line: the years it was still considered safe. Diamond: the year it was declared broken (red) or deprecated (amber); the line then continues in that colour up to today.")
+        </p>
+        <CryptoAlgorithmTimeline Algorithms="VisibleAlgorithms.ToList()" />
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive" style="max-height: 40rem; overflow-y: auto;">
+            <table class="table table-sm align-middle mb-0" data-testid="@TestIds.CryptoTable">
+                <thead class="sticky-top">
+                    <tr>
+                        <th scope="col">@T("Algorithm")</th>
+                        <th scope="col">@T("Category")</th>
+                        <th scope="col">@T("Status")</th>
+                        <th scope="col">@T("Quantum")</th>
+                        <th scope="col">@T("Replacement")</th>
+                        <th scope="col">@T("Summary")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var algorithm in VisibleAlgorithms)
+                    {
+                        <tr>
+                            <th scope="row"><a href="cryptography/@algorithm.Slug">@algorithm.Name</a></th>
+                            <td>@CryptoLabels.CategoryLabel(algorithm.Category)</td>
+                            <td>
+                                <span class="crypto-badge @CryptoLabels.StatusClass(algorithm.Status)">@CryptoLabels.StatusLabel(algorithm.Status)</span>
+                                @if (algorithm.StatusSince is { } year)
+                                {
+                                    <span class="small text-muted ms-1">@F("since year {0}", year)</span>
+                                }
+                            </td>
+                            <td><span class="crypto-badge @CryptoLabels.QuantumClass(algorithm.Quantum)">@CryptoLabels.QuantumLabel(algorithm.Quantum)</span></td>
+                            <td>
+                                @if (algorithm.ReplacementSlug is { } replacement && CryptoAlgorithmCatalog.Find(replacement) is { } target)
+                                {
+                                    <a href="cryptography/@target.Slug">@target.Name</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                            <td>@algorithm.Summary</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    private static readonly CryptoCategory[] Categories = Enum.GetValues<CryptoCategory>();
+
+    private CryptoCategory? _category;
+
+    /// <summary>The algorithms the table shows: all of them, or only the chosen category.</summary>
+    private IEnumerable<CryptoAlgorithm> VisibleAlgorithms =>
+        _category is { } category
+            ? CryptoAlgorithmCatalog.All.Where(algorithm => algorithm.Category == category)
+            : CryptoAlgorithmCatalog.All;
+
+    private void SetCategory(CryptoCategory? category) => _category = category;
+}

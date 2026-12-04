@@ -1,0 +1,89 @@
+@page "/cryptography/{Slug}"
+@using CryptoDashboard.Domain.Cryptography
+@using CryptoDashboard.Presentation.Cryptography
+@using CryptoDashboard.Services
+
+<PageTitle>@(_algorithm is null ? T("Cryptography") : _algorithm.Name) · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<p class="small mb-3"><a href="cryptography">← @T("Back to the overview")</a></p>
+
+@if (_algorithm is null)
+{
+    <div class="alert alert-warning">@T("No algorithm with this name is in the overview.")</div>
+}
+else
+{
+    var algorithm = _algorithm;
+
+    <header class="page-header">
+        <span class="eyebrow">@CryptoLabels.CategoryLabel(algorithm.Category)</span>
+        <h1 data-testid="@TestIds.CryptoDetailHeading">@algorithm.Name</h1>
+        <p class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="crypto-badge @CryptoLabels.StatusClass(algorithm.Status)" data-testid="@TestIds.CryptoDetailStatus">@CryptoLabels.StatusLabel(algorithm.Status)@(algorithm.StatusSince is { } year ? " " + F("since year {0}", year) : "")</span>
+            <span class="crypto-badge @CryptoLabels.QuantumClass(algorithm.Quantum)">@CryptoLabels.QuantumLabel(algorithm.Quantum)</span>
+        </p>
+        <p class="page-lead">@algorithm.Summary</p>
+    </header>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("About this algorithm")</h2>
+            <p class="mb-0">@algorithm.Details</p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("Status")</h2>
+            <p class="mb-2">@algorithm.StatusNote</p>
+            <h2 class="h5 mt-3">@T("Quantum safety")</h2>
+            <p class="mb-0">@algorithm.QuantumNote</p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p class="mb-2"><strong>@T("Standard"):</strong> @algorithm.Standard</p>
+            @if (algorithm.ReferenceUrl is { } url)
+            {
+                <p class="mb-2"><strong>@T("Reference"):</strong>
+                    <a href="@url" target="_blank" rel="noopener noreferrer">@url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                </p>
+            }
+            @if (_replacement is { } replacement)
+            {
+                <p class="mb-0"><strong>@T("Use instead"):</strong> <a href="cryptography/@replacement.Slug">@replacement.Name</a></p>
+            }
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T(".NET C# example")</h2>
+            @if (algorithm.Status != CryptoStatus.Safe)
+            {
+                <p class="small text-muted">@T("This algorithm should not be used for new data, so the example shows its replacement.")</p>
+            }
+            @if (_example is { } sample)
+            {
+                <pre class="crypto-code mb-0" data-testid="@TestIds.CryptoExample"><code>@sample</code></pre>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    /// <summary>The slug of the algorithm, from the address of the page.</summary>
+    [Parameter] public string Slug { get; set; } = "";
+
+    private CryptoAlgorithm? _algorithm;
+    private CryptoAlgorithm? _replacement;
+    private string? _example;
+
+    protected override void OnParametersSet()
+    {
+        _algorithm = CryptoAlgorithmCatalog.Find(Slug);
+        _replacement = _algorithm?.ReplacementSlug is { } slug ? CryptoAlgorithmCatalog.Find(slug) : null;
+        _example = _algorithm is null ? null : CryptoCodeExamples.For(_algorithm.Slug);
+    }
+}
