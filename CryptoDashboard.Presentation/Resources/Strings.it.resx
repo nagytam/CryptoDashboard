@@ -1987,8 +1987,8 @@
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminale (verde)</value>
   </data>
-  <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
-    <value>Le 50 banche più grandi del mondo per totale attivo e ciò che ciascuna offre in criptoattività: trading, custodia, fondi, stablecoin, oppure nulla perché il paese o la politica interna lo vietano. L'elenco si sceglie nelle Impostazioni.</value>
+  <data name="The {0} largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
+    <value>Le {0} banche più grandi del mondo per totale attivo e ciò che ciascuna offre in criptoattività: trading, custodia, fondi, stablecoin, oppure nulla perché il paese o la politica interna lo vietano. L'elenco si sceglie nelle Impostazioni.</value>
   </data>
   <data name="The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts." xml:space="preserve">
     <value>Il tasso minimo LPP è l'importo minimo che una cassa pensione deve accreditare sugli averi di vecchiaia obbligatori. Le casse possono accreditare di più. Il tasso dell'anno successivo è fissato dal Consiglio federale prima dell'inizio di quell'anno.</value>
@@ -2371,11 +2371,14 @@
   <data name="Tools" xml:space="preserve">
     <value>Strumenti</value>
   </data>
+  <data name="Top {0} banks" xml:space="preserve">
+    <value>Top {0} banche</value>
+  </data>
   <data name="Top 50 banks" xml:space="preserve">
     <value>Top 50 banche</value>
   </data>
-  <data name="Top 50 banks and their crypto policy" xml:space="preserve">
-    <value>Le prime 50 banche e la loro politica sulle cripto</value>
+  <data name="Top {0} banks and their crypto policy" xml:space="preserve">
+    <value>Le prime {0} banche e la loro politica sulle cripto</value>
   </data>
   <data name="Top 50 banks data source" xml:space="preserve">
     <value>Fonte dati delle prime 50 banche</value>

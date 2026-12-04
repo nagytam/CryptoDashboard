@@ -1987,8 +1987,8 @@
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminal (grün)</value>
   </data>
-  <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
-    <value>Die 50 größten Banken der Welt nach Bilanzsumme und was jede davon mit Kryptowerten anbietet: Handel, Verwahrung, Fonds, Stablecoins oder nichts, weil das Land oder die eigene Richtlinie es begrenzt. Die Liste wird in den Einstellungen gewählt.</value>
+  <data name="The {0} largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
+    <value>Die {0} größten Banken der Welt nach Bilanzsumme und was jede davon mit Kryptowerten anbietet: Handel, Verwahrung, Fonds, Stablecoins oder nichts, weil das Land oder die eigene Richtlinie es begrenzt. Die Liste wird in den Einstellungen gewählt.</value>
   </data>
   <data name="The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts." xml:space="preserve">
     <value>Der BVG-Mindestzinssatz ist der Mindestbetrag, den eine Pensionskasse auf die obligatorischen Altersguthaben gutschreiben muss. Die Kassen können mehr gutschreiben. Der Satz für das nächste Jahr wird vom Bundesrat festgelegt, bevor dieses Jahr beginnt.</value>
@@ -2371,11 +2371,14 @@
   <data name="Tools" xml:space="preserve">
     <value>Werkzeuge</value>
   </data>
+  <data name="Top {0} banks" xml:space="preserve">
+    <value>Top {0} Banken</value>
+  </data>
   <data name="Top 50 banks" xml:space="preserve">
     <value>Top 50 Banken</value>
   </data>
-  <data name="Top 50 banks and their crypto policy" xml:space="preserve">
-    <value>Die Top 50 Banken und ihre Krypto-Richtlinie</value>
+  <data name="Top {0} banks and their crypto policy" xml:space="preserve">
+    <value>Die Top {0} Banken und ihre Krypto-Richtlinie</value>
   </data>
   <data name="Top 50 banks data source" xml:space="preserve">
     <value>Datenquelle Top 50 Banken</value>

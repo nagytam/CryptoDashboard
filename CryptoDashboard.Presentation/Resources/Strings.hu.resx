@@ -1987,8 +1987,8 @@
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminál (zöld)</value>
   </data>
-  <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
-    <value>A világ 50 legnagyobb bankja összes eszközük szerint, és hogy mit kínál mindegyik a kriptoeszközökben: kereskedés, őrzés, alapok, stabilcoinok, vagy semmit, mert az ország vagy a saját szabályzata korlátozza. A listát a Beállításokban lehet kiválasztani.</value>
+  <data name="The {0} largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
+    <value>A világ {0} legnagyobb bankja összes eszközük szerint, és hogy mit kínál mindegyik a kriptoeszközökben: kereskedés, őrzés, alapok, stabilcoinok, vagy semmit, mert az ország vagy a saját szabályzata korlátozza. A listát a Beállításokban lehet kiválasztani.</value>
   </data>
   <data name="The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts." xml:space="preserve">
     <value>A BVG minimális kamat az a legkisebb összeg, amelyet a nyugdíjpénztárnak a kötelező nyugdíjmegtakarítás után jóvá kell írnia. A pénztárak ennél többet is jóváírhatnak. A következő év kamatát a Szövetségi Tanács az adott év kezdete előtt állapítja meg.</value>
@@ -2371,11 +2371,14 @@
   <data name="Tools" xml:space="preserve">
     <value>Eszközök</value>
   </data>
+  <data name="Top {0} banks" xml:space="preserve">
+    <value>Top {0} bank</value>
+  </data>
   <data name="Top 50 banks" xml:space="preserve">
     <value>Top 50 bank</value>
   </data>
-  <data name="Top 50 banks and their crypto policy" xml:space="preserve">
-    <value>A 50 legnagyobb bank és kriptoszabályzatuk</value>
+  <data name="Top {0} banks and their crypto policy" xml:space="preserve">
+    <value>A {0} legnagyobb bank és kriptoszabályzatuk</value>
   </data>
   <data name="Top 50 banks data source" xml:space="preserve">
     <value>A 50 legnagyobb bank adatforrása</value>

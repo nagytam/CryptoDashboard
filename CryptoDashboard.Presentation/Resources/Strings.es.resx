@@ -1987,8 +1987,8 @@
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminal (verde)</value>
   </data>
-  <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
-    <value>Los 50 bancos más grandes del mundo por activos totales y lo que ofrece cada uno en criptoactivos: negociación, custodia, fondos, stablecoins, o nada porque su país o su propia política lo limita. La lista se elige en Ajustes.</value>
+  <data name="The {0} largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
+    <value>Los {0} bancos más grandes del mundo por activos totales y lo que ofrece cada uno en criptoactivos: negociación, custodia, fondos, stablecoins, o nada porque su país o su propia política lo limita. La lista se elige en Ajustes.</value>
   </data>
   <data name="The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts." xml:space="preserve">
     <value>El tipo mínimo BVG es lo mínimo que un fondo de pensiones debe abonar sobre los ahorros de jubilación obligatorios. Los fondos pueden abonar más. El tipo del año siguiente lo fija el Consejo Federal antes de que empiece ese año.</value>
@@ -2371,11 +2371,14 @@
   <data name="Tools" xml:space="preserve">
     <value>Herramientas</value>
   </data>
+  <data name="Top {0} banks" xml:space="preserve">
+    <value>Top {0} bancos</value>
+  </data>
   <data name="Top 50 banks" xml:space="preserve">
     <value>Top 50 bancos</value>
   </data>
-  <data name="Top 50 banks and their crypto policy" xml:space="preserve">
-    <value>Los 50 mayores bancos y su política de criptoactivos</value>
+  <data name="Top {0} banks and their crypto policy" xml:space="preserve">
+    <value>Los {0} mayores bancos y su política de criptoactivos</value>
   </data>
   <data name="Top 50 banks data source" xml:space="preserve">
     <value>Fuente de datos de los 50 mayores bancos</value>
