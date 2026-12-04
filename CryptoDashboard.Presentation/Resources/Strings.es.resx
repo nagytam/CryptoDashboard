@@ -2908,4 +2908,205 @@
   <data name="Bitcoin, Bitcoin Cash, Ethereum, Tron and Ripple sign with ECDSA on the secp256k1 curve, and Ethereum, Tron and Monero hash with Keccak-256. They are listed under the closest catalog entries, ECDSA (P-256) and SHA3-256, from the same families: the secp256k1 curve and Keccak-256 are not separate entries." xml:space="preserve">
     <value>Bitcoin, Bitcoin Cash, Ethereum, Tron y Ripple firman con ECDSA sobre la curva secp256k1, y Ethereum, Tron y Monero calculan hashes con Keccak-256. Aparecen bajo las entradas más cercanas del catálogo, ECDSA (P-256) y SHA3-256, de las mismas familias: la curva secp256k1 y Keccak-256 no son entradas separadas.</value>
   </data>
+  <data name="Exchange price spread" xml:space="preserve">
+    <value>Diferencia de precio entre exchanges</value>
+  </data>
+  <data name="The daily difference between the close of the same coin on Binance, in USDT, and on Coinbase, in USD. It is shown in percent of the Coinbase close: a positive spread means the coin closed dearer on Binance." xml:space="preserve">
+    <value>La diferencia diaria entre el cierre de la misma criptomoneda en Binance, en USDT, y en Coinbase, en USD. Se muestra en porcentaje del cierre de Coinbase: un diferencial positivo significa que la moneda cerró más cara en Binance.</value>
+  </data>
+  <data name="No coin selected in Settings has daily prices on both Binance and Coinbase." xml:space="preserve">
+    <value>Ninguna moneda seleccionada en Ajustes tiene precios diarios en Binance y en Coinbase.</value>
+  </data>
+  <data name="Latest closes on Binance and Coinbase, and the spread of each coin" xml:space="preserve">
+    <value>Últimos cierres en Binance y Coinbase, y el diferencial de cada moneda</value>
+  </data>
+  <data name="Binance close (USDT)" xml:space="preserve">
+    <value>Cierre en Binance (USDT)</value>
+  </data>
+  <data name="Coinbase close (USD)" xml:space="preserve">
+    <value>Cierre en Coinbase (USD)</value>
+  </data>
+  <data name="Spread on the latest common day" xml:space="preserve">
+    <value>Diferencial en el último día común</value>
+  </data>
+  <data name="Average size of the spread, {0}" xml:space="preserve">
+    <value>Tamaño medio del diferencial, {0}</value>
+  </data>
+  <data name="Daily spread, in percent of the Coinbase close" xml:space="preserve">
+    <value>Diferencial diario, en porcentaje del cierre de Coinbase</value>
+  </data>
+  <data name="Spread, % of the Coinbase close" xml:space="preserve">
+    <value>Diferencial, % del cierre de Coinbase</value>
+  </data>
+  <data name="Only the days that both exchanges have a close for are compared, so the spread of a coin starts on the first common day. The two prices are in different currencies: the spread therefore also contains the USDT to USD rate, which is not 1 to 1 in every period." xml:space="preserve">
+    <value>Solo se comparan los días para los que ambos exchanges tienen cierre, así que el diferencial de una moneda empieza en el primer día común. Los dos precios están en monedas distintas: el diferencial incluye, por tanto, el tipo USDT-USD, que no es 1 a 1 en todos los periodos.</value>
+  </data>
+  <data name="The spread does not include trading fees, withdrawal fees or the time it takes to move coins between the exchanges, so it is not a price that anyone could have traded at. The figures are the embedded daily history, not live data, and this page is not a trading signal." xml:space="preserve">
+    <value>El diferencial no incluye comisiones de trading, de retiro ni el tiempo que se tarda en mover monedas entre exchanges, así que no es un precio al que alguien hubiera podido operar. Las cifras son el histórico diario incluido en la aplicación, no datos en vivo, y esta página no es una señal de trading.</value>
+  </data>
+  <data name="Returns after inflation" xml:space="preserve">
+    <value>Rentabilidad tras la inflación</value>
+  </data>
+  <data name="The change of each coin's price in dollars, and the same change after removing US consumer price inflation over the same months. A coin can gain in dollars and still lose buying power." xml:space="preserve">
+    <value>El cambio del precio de cada moneda en dólares y ese mismo cambio después de descontar la inflación de precios al consumo de EE. UU. en los mismos meses. Una moneda puede subir en dólares y aun así perder poder adquisitivo.</value>
+  </data>
+  <data name="No selected coin has monthly prices that can be set against the consumer price index." xml:space="preserve">
+    <value>Ninguna moneda seleccionada tiene precios mensuales que se puedan comparar con el índice de precios al consumo.</value>
+  </data>
+  <data name="Change of each coin in dollars and after inflation, over 1, 3 and 5 years" xml:space="preserve">
+    <value>Cambio de cada moneda en dólares y tras la inflación, en 1, 3 y 5 años</value>
+  </data>
+  <data name="In dollars" xml:space="preserve">
+    <value>En dólares</value>
+  </data>
+  <data name="Inflation" xml:space="preserve">
+    <value>Inflación</value>
+  </data>
+  <data name="Price after inflation, in dollars of the latest month" xml:space="preserve">
+    <value>Precio tras la inflación, en dólares del último mes</value>
+  </data>
+  <data name="Each month's last close divided by that month's consumer price index, multiplied by the index of the latest month. A line that rises here gained buying power; a line that falls lost it." xml:space="preserve">
+    <value>El último cierre de cada mes dividido entre el índice de precios al consumo de ese mes y multiplicado por el índice del último mes. Una línea que sube ha ganado poder adquisitivo; una que baja lo ha perdido.</value>
+  </data>
+  <data name="Dollars of the latest month" xml:space="preserve">
+    <value>Dólares del último mes</value>
+  </data>
+  <data name="Returns compare the last close of each month with the last close of the same month one, three or five years earlier. The inflation is the change of the US consumer price index (CPIAUCSL) over the same months, published by the Bureau of Labor Statistics and taken from FRED. The index of a month is published with a delay, so the latest months may not be in the table yet." xml:space="preserve">
+    <value>Las rentabilidades comparan el último cierre de cada mes con el último cierre del mismo mes uno, tres o cinco años antes. La inflación es la variación del índice de precios al consumo de EE. UU. (CPIAUCSL) en los mismos meses, publicado por la Oficina de Estadísticas Laborales y tomado de FRED. El índice de un mes se publica con retraso, así que los meses más recientes pueden no aparecer aún en la tabla.</value>
+  </data>
+  <data name="The after-inflation return is (1 + change in dollars) / (1 + inflation) - 1. The figures are the embedded daily history, not live data, and they describe the past. They are not a forecast or a recommendation." xml:space="preserve">
+    <value>La rentabilidad tras la inflación es (1 + variación en dólares) / (1 + inflación) - 1. Las cifras son el histórico diario incluido, no datos en vivo, y describen el pasado. No son una previsión ni una recomendación.</value>
+  </data>
+  <data name="Crypto and stock markets" xml:space="preserve">
+    <value>Criptomonedas y mercados bursátiles</value>
+  </data>
+  <data name="How much the monthly moves of each coin have followed the big US stock indices and the 10-year US Treasury yield. Correlation is measured over the months both series share." xml:space="preserve">
+    <value>Hasta qué punto los movimientos mensuales de cada moneda han seguido a los grandes índices bursátiles de EE. UU. y al rendimiento del bono del Tesoro a 10 años. La correlación se mide en los meses que comparten ambas series.</value>
+  </data>
+  <data name="No selected coin has monthly prices that can be compared with the stock indices." xml:space="preserve">
+    <value>Ninguna moneda seleccionada tiene precios mensuales comparables con los índices bursátiles.</value>
+  </data>
+  <data name="Correlation window" xml:space="preserve">
+    <value>Periodo de la correlación</value>
+  </data>
+  <data name="Correlation of monthly changes" xml:space="preserve">
+    <value>Correlación de las variaciones mensuales</value>
+  </data>
+  <data name="Each cell is the correlation between the monthly changes of a coin and of an index, or of the 10-year Treasury yield (in percentage points). 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the months both series share." xml:space="preserve">
+    <value>Cada celda es la correlación entre las variaciones mensuales de una moneda y de un índice, o del rendimiento del bono a 10 años (en puntos porcentuales). 1 significa que ambas se mueven juntas, -1 que se mueven en sentido opuesto, y valores cercanos a 0 indican poca relación lineal. El número entre paréntesis cuenta los meses que comparten ambas series.</value>
+  </data>
+  <data name="A correlation over fewer than 12 shared months is unreliable, because one more month can change it a lot. Correlation does not show cause, and it is not a forecast." xml:space="preserve">
+    <value>Una correlación sobre menos de 12 meses compartidos no es fiable, porque un mes más puede cambiarla mucho. La correlación no muestra causa y no es una previsión.</value>
+  </data>
+  <data name="The window ends with the month of {0}." xml:space="preserve">
+    <value>El periodo termina con el mes de {0}.</value>
+  </data>
+  <data name="The indices are the US stock indices of the embedded history, and the yield is the 10-year US Treasury constant maturity yield, taken from the US Treasury through FRED. Each coin uses its last close of each month, from the daily source chosen in Settings. The embedded figures are not live data." xml:space="preserve">
+    <value>Los índices son los índices bursátiles de EE. UU. del histórico incluido, y el rendimiento es el de vencimiento constante a 10 años del Tesoro de EE. UU., tomado del Tesoro a través de FRED. Cada moneda usa su último cierre de cada mes, de la fuente diaria elegida en Ajustes. Las cifras incluidas no son datos en vivo.</value>
+  </data>
+  <data name="This page shows how the series have moved together in the past. It is not a forecast, and it is not advice on holding crypto or any other asset." xml:space="preserve">
+    <value>Esta página muestra cómo se han movido juntas las series en el pasado. No es una previsión ni un consejo para mantener criptomonedas u otros activos.</value>
+  </data>
+  <data name="10-year Treasury yield" xml:space="preserve">
+    <value>Rendimiento del bono del Tesoro a 10 años</value>
+  </data>
+  <data name="1-year Treasury yield" xml:space="preserve">
+    <value>Rendimiento del bono del Tesoro a 1 año</value>
+  </data>
+  <data name="Bitcoin halving" xml:space="preserve">
+    <value>Halving de Bitcoin</value>
+  </data>
+  <data name="Every 210,000 blocks, about four years, the reward for mining a block is cut in half. This page shows the reward now, the next halving and how many bitcoins are left to be issued." xml:space="preserve">
+    <value>Cada 210.000 bloques, unos cuatro años, la recompensa por minar un bloque se reduce a la mitad. Esta página muestra la recompensa actual, el próximo halving y cuántos bitcoins quedan por emitir.</value>
+  </data>
+  <data name="Block reward now" xml:space="preserve">
+    <value>Recompensa actual por bloque</value>
+  </data>
+  <data name="Estimated block {0}" xml:space="preserve">
+    <value>Bloque estimado {0}</value>
+  </data>
+  <data name="Next halving" xml:space="preserve">
+    <value>Próximo halving</value>
+  </data>
+  <data name="Block {0}, {1} blocks away" xml:space="preserve">
+    <value>Bloque {0}, a {1} bloques</value>
+  </data>
+  <data name="Bitcoin issued so far" xml:space="preserve">
+    <value>Bitcoins emitidos hasta ahora</value>
+  </data>
+  <data name="{0} of the 21 million limit" xml:space="preserve">
+    <value>{0} del límite de 21 millones</value>
+  </data>
+  <data name="New bitcoin per year" xml:space="preserve">
+    <value>Bitcoins nuevos al año</value>
+  </data>
+  <data name="About {0} of the bitcoin issued so far" xml:space="preserve">
+    <value>Unos {0} de los bitcoins emitidos hasta ahora</value>
+  </data>
+  <data name="The next halvings, with their estimated date and block reward" xml:space="preserve">
+    <value>Los próximos halvings, con su fecha estimada y la recompensa por bloque</value>
+  </data>
+  <data name="Halving" xml:space="preserve">
+    <value>Halving</value>
+  </data>
+  <data name="Estimated date" xml:space="preserve">
+    <value>Fecha estimada</value>
+  </data>
+  <data name="Block" xml:space="preserve">
+    <value>Bloque</value>
+  </data>
+  <data name="Reward after it" xml:space="preserve">
+    <value>Recompensa después</value>
+  </data>
+  <data name="Issued by then" xml:space="preserve">
+    <value>Emitido hasta entonces</value>
+  </data>
+  <data name="Total supply" xml:space="preserve">
+    <value>Oferta total</value>
+  </data>
+  <data name="The protocol will issue {0} BTC in total. Because the reward is rounded down to whole satoshis (0.00000001 BTC), that is just under 21 million." xml:space="preserve">
+    <value>El protocolo emitirá {0} BTC en total. Como la recompensa se redondea a satoshis enteros (0,00000001 BTC), la cifra queda justo por debajo de 21 millones.</value>
+  </data>
+  <data name="The reward, the halving heights and the total supply follow from the protocol and are exact. The dates and the current block height are estimates: they assume one block every 10 minutes from block 840,000, which was mined on 20 April 2024. The real chain can be ahead or behind that estimate, so the dates can be off by days or weeks." xml:space="preserve">
+    <value>La recompensa, las alturas de los halvings y la oferta total se derivan del protocolo y son exactas. Las fechas y la altura de bloque actual son estimaciones: suponen un bloque cada 10 minutos desde el bloque 840.000, minado el 20 de abril de 2024. La cadena real puede ir por delante o por detrás de esa estimación, así que las fechas pueden desviarse días o semanas.</value>
+  </data>
+  <data name="The annual issuance is the reward times 144 blocks a day, for 365 days. Miners also earn fees, which are not included. This page describes the supply schedule, not the price of bitcoin, and it is not a forecast or a recommendation." xml:space="preserve">
+    <value>La emisión anual es la recompensa por 144 bloques al día, durante 365 días. Los mineros también ganan comisiones, que no se incluyen. Esta página describe el calendario de oferta, no el precio del bitcoin, y no es una previsión ni una recomendación.</value>
+  </data>
+  <data name="Staking yields and Treasury yields" xml:space="preserve">
+    <value>Rendimientos de staking y del Tesoro</value>
+  </data>
+  <data name="The yield a holder can earn by staking a coin, compared with the yield of US Treasury securities, which carry no credit risk. Staking yields are paid in the coin, not in dollars, and they carry risks that a Treasury does not." xml:space="preserve">
+    <value>El rendimiento que un tenedor puede obtener haciendo staking de una moneda, comparado con el de los bonos del Tesoro de EE. UU., que no tienen riesgo de crédito. Los rendimientos del staking se pagan en la moneda, no en dólares, y tienen riesgos que un bono del Tesoro no tiene.</value>
+  </data>
+  <data name="On {0}" xml:space="preserve">
+    <value>Al {0}</value>
+  </data>
+  <data name="Staking yields compared with the US Treasury yields, in percentage points" xml:space="preserve">
+    <value>Rendimientos de staking comparados con los del Tesoro de EE. UU., en puntos porcentuales</value>
+  </data>
+  <data name="Staking yield a year" xml:space="preserve">
+    <value>Rendimiento anual del staking</value>
+  </data>
+  <data name="Against 1-year Treasury" xml:space="preserve">
+    <value>Frente al bono a 1 año</value>
+  </data>
+  <data name="Against 10-year Treasury" xml:space="preserve">
+    <value>Frente al bono a 10 años</value>
+  </data>
+  <data name="Older than {0} days, check it before use" xml:space="preserve">
+    <value>Tiene más de {0} días; compruébelo antes de usarlo</value>
+  </data>
+  <data name="The staking yield is the protocol reward before validator commission and fees, so the figures of the coins are on the same basis. Net of a validator's commission, or of an exchange's or a liquid-staking provider's fee, the yield is lower." xml:space="preserve">
+    <value>El rendimiento del staking es la recompensa del protocolo antes de las comisiones del validador y otras tasas, de modo que las cifras de las monedas se basan en lo mismo. Descontando la comisión de un validador, o la de un exchange o de un proveedor de liquid staking, el rendimiento es menor.</value>
+  </data>
+  <data name="Staking locks the coins for a time, can lose part of the stake if the validator misbehaves, and pays in a coin whose price can fall. A Treasury yield is in dollars and is not exposed to these risks. A staking yield above a Treasury yield is compensation for those risks, not a gain." xml:space="preserve">
+    <value>El staking bloquea las monedas durante un tiempo, puede perder parte de lo apostado si el validador se comporta mal, y paga en una moneda cuyo precio puede caer. El rendimiento de un bono del Tesoro es en dólares y no está expuesto a estos riesgos. Un rendimiento de staking superior al del Tesoro es una compensación por esos riesgos, no una ganancia.</value>
+  </data>
+  <data name="The figures are hand-maintained snapshots compiled from the sources named above. They are not live data, and they can differ from the figures of other trackers, which use other methods. This page is not a recommendation to stake or to hold any coin." xml:space="preserve">
+    <value>Las cifras son instantáneas mantenidas a mano, tomadas de las fuentes citadas arriba. No son datos en vivo y pueden diferir de las de otros rastreadores, que usan otros métodos. Esta página no es una recomendación para hacer staking ni para mantener ninguna moneda.</value>
+  </data>
+  <data name="pp" xml:space="preserve">
+    <value>pp</value>
+  </data>
 </root>

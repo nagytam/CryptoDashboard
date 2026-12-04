@@ -1,0 +1,112 @@
+@page "/halving"
+@using CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Mining
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+
+<PageTitle>@T("Bitcoin halving") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.HalvingHeading"><Icon Name="coins" Class="page-icon" Size="28" />@T("Bitcoin halving")</h1>
+    <p class="page-lead">
+        @T("Every 210,000 blocks, about four years, the reward for mining a block is cut in half. This page shows the reward now, the next halving and how many bitcoins are left to be issued.")
+    </p>
+</header>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card stat is-accent">
+            <div class="stat-label">@T("Block reward now")</div>
+            <div class="stat-value" data-testid="@TestIds.HalvingReward">@Btc(_snapshot.Subsidy) BTC</div>
+            <div class="stat-sub">@F("Estimated block {0}", PriceFormatting.Quantity(_snapshot.EstimatedHeight))</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat">
+            <div class="stat-label">@T("Next halving")</div>
+            <div class="stat-value" data-testid="@TestIds.HalvingNextDate">@PriceFormatting.Date(_snapshot.NextHalving.EstimatedDate)</div>
+            <div class="stat-sub">@F("Block {0}, {1} blocks away", PriceFormatting.Quantity(_snapshot.NextHalving.Height), PriceFormatting.Quantity(_snapshot.BlocksToNextHalving))</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat">
+            <div class="stat-label">@T("Bitcoin issued so far")</div>
+            <div class="stat-value" data-testid="@TestIds.HalvingIssued">@Btc(_snapshot.IssuedSupply, 2) BTC</div>
+            <div class="stat-sub">@F("{0} of the 21 million limit", DisplayFormat.Percent(Share(_snapshot.IssuedSupply)).Replace("+", ""))</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat">
+            <div class="stat-label">@T("New bitcoin per year")</div>
+            <div class="stat-value" data-testid="@TestIds.HalvingAnnual">@Btc(_snapshot.AnnualIssuance, 2) BTC</div>
+            <div class="stat-sub">@F("About {0} of the bitcoin issued so far", DisplayFormat.Percent(Rate(_snapshot)).Replace("+", ""))</div>
+        </div>
+    </div>
+</div>
+
+<div class="table-card mb-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" data-testid="@TestIds.HalvingTable">
+            <caption class="visually-hidden">@T("The next halvings, with their estimated date and block reward")</caption>
+            <thead>
+                <tr>
+                    <th scope="col">@T("Halving")</th>
+                    <th scope="col">@T("Estimated date")</th>
+                    <th scope="col" class="text-end">@T("Block")</th>
+                    <th scope="col" class="text-end">@T("Reward after it")</th>
+                    <th scope="col" class="text-end">@T("Issued by then")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var halving in _upcoming)
+                {
+                    <tr>
+                        <td>@halving.Number</td>
+                        <td>@PriceFormatting.Date(halving.EstimatedDate)</td>
+                        <td class="text-end">@PriceFormatting.Quantity(halving.Height)</td>
+                        <td class="text-end">@Btc(halving.SubsidyAfter) BTC</td>
+                        <td class="text-end">@DisplayFormat.Percent(Share(halving.IssuedAtHalving)).Replace("+", "")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="stat-label">@T("Total supply")</div>
+        <p class="mt-1 mb-0" data-testid="@TestIds.HalvingTotal">
+            @F("The protocol will issue {0} BTC in total. Because the reward is rounded down to whole satoshis (0.00000001 BTC), that is just under 21 million.", Btc(BitcoinIssuance.TotalSupply))
+        </p>
+    </div>
+</div>
+
+<p class="chart-hint mt-2 mb-0">
+    @T("The reward, the halving heights and the total supply follow from the protocol and are exact. The dates and the current block height are estimates: they assume one block every 10 minutes from block 840,000, which was mined on 20 April 2024. The real chain can be ahead or behind that estimate, so the dates can be off by days or weeks.")
+    @T("The annual issuance is the reward times 144 blocks a day, for 365 days. Miners also earn fees, which are not included. This page describes the supply schedule, not the price of bitcoin, and it is not a forecast or a recommendation.")
+</p>
+
+@code {
+    private IssuanceSnapshot _snapshot = null!;
+    private IReadOnlyList<Halving> _upcoming = [];
+
+    protected override void OnInitialized()
+    {
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        _snapshot = BitcoinIssuance.SnapshotOn(today);
+        _upcoming = BitcoinIssuance.Upcoming(today, 6);
+    }
+
+    /// <summary>A satoshi amount as bitcoin: eight decimals as the protocol counts them, or fewer for the large totals.</summary>
+    private static string Btc(long satoshis, int decimals = 8) =>
+        DisplayFormat.Fixed(satoshis / (decimal)BitcoinIssuance.SatoshisPerBitcoin, decimals);
+
+    /// <summary>The share of the total supply, in percent, as a number.</summary>
+    private static decimal Share(long satoshis) => satoshis * 100m / BitcoinIssuance.TotalSupply;
+
+    /// <summary>The year's new coins as a percentage of the coins issued so far.</summary>
+    private static decimal Rate(IssuanceSnapshot snapshot) => snapshot.AnnualIssuance * 100m / snapshot.IssuedSupply;
+}

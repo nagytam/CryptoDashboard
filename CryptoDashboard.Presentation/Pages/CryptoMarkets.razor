@@ -1,0 +1,211 @@
+@page "/crypto-markets"
+@using CryptoDashboard.Components
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Markets
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Application.StockIndices
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Services
+@inject IPriceHistory PriceHistory
+@inject IStockIndices StockIndices
+@inject IRiskFreeRateHistory RiskFree
+@inject SettingsStore UserSettings
+
+<PageTitle>@T("Crypto and stock markets") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.CryptoMarketsHeading"><Icon Name="stock" Class="page-icon" Size="28" />@T("Crypto and stock markets")</h1>
+    <p class="page-lead">
+        @T("How much the monthly moves of each coin have followed the big US stock indices and the 10-year US Treasury yield. Correlation is measured over the months both series share.")
+    </p>
+</header>
+
+@if (_rows.Count == 0)
+{
+    <div class="alert alert-warning" data-testid="@TestIds.CryptoMarketsEmpty">@T("No selected coin has monthly prices that can be compared with the stock indices.")</div>
+}
+else
+{
+    <FreshnessNotice Newest="@_newest" />
+
+    <div class="btn-group segmented mb-3" role="group" aria-label="@(T("Correlation window"))" data-testid="@TestIds.CryptoMarketsRangeButtons">
+        @foreach (var window in Windows)
+        {
+            <button type="button"
+                    class="btn btn-sm @(window == _window ? "btn-primary" : "btn-outline-primary")"
+                    aria-pressed="@(window == _window)"
+                    @onclick="() => SelectWindow(window)">@window.Label</button>
+        }
+    </div>
+
+    <div class="card mb-4" data-testid="@TestIds.CryptoMarketsMatrix">
+        <div class="card-body">
+            <div class="stat-label">@T("Correlation of monthly changes")</div>
+            <p class="chart-hint mt-1">
+                @T("Each cell is the correlation between the monthly changes of a coin and of an index, or of the 10-year Treasury yield (in percentage points). 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the months both series share.")
+            </p>
+            <p class="chart-hint mb-3">
+                @T("A correlation over fewer than 12 shared months is unreliable, because one more month can change it a lot. Correlation does not show cause, and it is not a forecast.")
+            </p>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="visually-hidden">@T("Coin")</span></th>
+                            @foreach (var name in _columnNames)
+                            {
+                                <th scope="col">@name</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var row = 0; row < _rows.Count; row++)
+                        {
+                            <tr>
+                                <th scope="row">@_rows[row].Name <span class="coin-symbol">@_rows[row].CoinSymbol</span></th>
+                                @foreach (var cell in _grid[row])
+                                {
+                                    <td style="@cell.Style">@cell.Text</td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (_lastMonth is not null)
+            {
+                <p class="chart-hint mt-2 mb-0">@F("The window ends with the month of {0}.", PriceFormatting.Date(_lastMonth.Value))</p>
+            }
+        </div>
+    </div>
+
+    <p class="chart-hint mt-2 mb-0">
+        @T("The indices are the US stock indices of the embedded history, and the yield is the 10-year US Treasury constant maturity yield, taken from the US Treasury through FRED. Each coin uses its last close of each month, from the daily source chosen in Settings. The embedded figures are not live data.")
+        @T("This page shows how the series have moved together in the past. It is not a forecast, and it is not advice on holding crypto or any other asset.")
+    </p>
+}
+
+@code {
+    private sealed record WindowOption(string Label, int? Years);
+
+    private static readonly WindowOption[] Windows =
+    [
+        new("1Y", 1),
+        new("3Y", 3),
+        new("5Y", 5),
+        new("All", null),
+    ];
+
+    /// <summary>A coin, or an index, or the yield, as a series of monthly changes.</summary>
+    private sealed record Series(string Name, string CoinSymbol, IReadOnlyList<(DateOnly Date, decimal Value)> Changes);
+
+    /// <summary>One row of the matrix: a coin, and its correlation with each column.</summary>
+    private sealed record Row(string Name, string CoinSymbol, IReadOnlyList<(DateOnly Date, decimal Value)> Changes);
+
+    private List<Series> _columns = [];
+    private IReadOnlyList<Row> _rows = [];
+    private IReadOnlyList<string> _columnNames = [];
+    private IReadOnlyList<IReadOnlyList<CorrelationCellView>> _grid = [];
+    private WindowOption _window = Windows[1];
+    private DateOnly? _lastMonth;
+    private DateOnly? _newest;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // The month the day falls in is still open, so its monthly change is left out (see CompletedMonths).
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var settings = await UserSettings.LoadAsync();
+        var coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins);
+
+        // The US indices of the catalog, then the 10-year Treasury yield.
+        _columns = StockIndexCatalog.All
+            .Where(index => index.CountryCode == "USA" && StockIndices.History.ContainsKey(index.Code))
+            .Select(index => new Series(
+                index.Name,
+                "",
+                MarketCorrelations.MonthlyPercentChanges(StockIndices.History[index.Code].Select(candle => (candle.Date, candle.Close)).ToList())))
+            .ToList();
+
+        var tenYear = RiskFree.Benchmarks.FirstOrDefault(benchmark => benchmark.Years == 10);
+        if (tenYear is not null)
+        {
+            _columns.Add(new Series(
+                T("10-year Treasury yield"),
+                "",
+                MarketCorrelations.MonthlyDifferences(tenYear.Points.Select(point => (point.Date, point.Yield)).ToList())));
+        }
+
+        _rows = coins
+            .Select(coin => new Row(
+                coin.Name,
+                coin.CoinSymbol,
+                MarketCorrelations.MonthlyPercentChanges(coin.Candles.Select(candle => (candle.Date, candle.Close)).ToList())))
+            .Select(row => row with { Changes = MarketCorrelations.CompletedMonths(row.Changes, today) })
+            .Where(row => row.Changes.Count > 0)
+            .ToList();
+
+        _columns = _columns
+            .Select(column => column with { Changes = MarketCorrelations.CompletedMonths(column.Changes, today) })
+            .Where(column => column.Changes.Count > 0)
+            .ToList();
+        _columnNames = _columns.Select(column => column.Name).ToList();
+
+        var newest = coins
+            .Where(coin => coin.Latest is not null)
+            .Select(coin => coin.Latest!.Date)
+            .DefaultIfEmpty()
+            .Max();
+        _newest = newest == default ? null : newest;
+
+        BuildGrid();
+    }
+
+    private void SelectWindow(WindowOption window)
+    {
+        _window = window;
+        BuildGrid();
+    }
+
+    /// <summary>
+    /// Fills the matrix over the window: the years counted back from the latest month that every series has, so each
+    /// correlation covers the same period.
+    /// </summary>
+    private void BuildGrid()
+    {
+        if (_rows.Count == 0 || _columns.Count == 0)
+        {
+            _grid = [];
+            return;
+        }
+
+        var allSeries = _rows.Select(row => row.Changes).Concat(_columns.Select(column => column.Changes)).ToList();
+        var commonEnd = allSeries.Min(series => series[^1].Date);
+        DateOnly? start = _window.Years is { } years ? commonEnd.AddYears(-years) : null;
+        _lastMonth = commonEnd;
+
+        _grid = _rows
+            .Select(row => (IReadOnlyList<CorrelationCellView>)_columns
+                .Select(column => CorrelationCell(CorrelationStatistics.Between(
+                    MarketCorrelations.Since(row.Changes, start),
+                    MarketCorrelations.Since(column.Changes, start))))
+                .ToList())
+            .ToList();
+    }
+
+    private static CorrelationCellView CorrelationCell(Correlation correlation) =>
+        correlation.Coefficient is { } coefficient
+            ? new CorrelationCellView(
+                $"{coefficient.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)} ({correlation.Observations})",
+                ShadeStyle(coefficient))
+            : new CorrelationCellView("–", "");
+
+    /// <summary>A blue tint for positive and a red tint for negative correlation, stronger the further from zero.</summary>
+    private static string ShadeStyle(decimal coefficient)
+    {
+        var rgb = coefficient >= 0 ? "21, 101, 216" : "192, 57, 43";
+        var alpha = (double)Math.Abs(coefficient) * 0.5;
+        return $"background-color: rgba({rgb}, {alpha.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)});";
+    }
+}
