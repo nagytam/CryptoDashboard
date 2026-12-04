@@ -85,6 +85,7 @@ public static class TestIds
     public const string BankCryptoPolicyHeading = "bank-crypto-policy-heading";
     public const string BankCryptoPolicyAsOf = "bank-crypto-policy-as-of";
     public const string BankCryptoPolicyLegend = "bank-crypto-policy-legend";
+    public const string BankCryptoPolicyCountrySelect = "bank-crypto-policy-country-select";
     public const string BankCryptoPolicyTable = "bank-crypto-policy-table";
 
     // Cryptographic algorithms pages
