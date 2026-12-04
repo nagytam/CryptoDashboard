@@ -19,7 +19,6 @@ Feature: Navigation
       | Disclaimer  | Disclaimer         |
       | Prices      | Crypto prices      |
       | Commodities | Commodities        |
-      | Gold        | Gold               |
       | Bitcoin network | Bitcoin network |
       | Block explorer | Block explorer |
       | Crypto tax  | Crypto tax         |
@@ -47,9 +46,6 @@ Feature: Navigation
       | halving        | Bitcoin halving    |
       | staking        | Staking yields and Treasury yields |
       | commodities    | Commodities        |
-      | gold           | Gold               |
-      | silver         | Silver             |
-      | oil            | Crude oil (WTI)    |
       | bitcoin-network | Bitcoin network   |
       | block-explorer | Block explorer     |
       | crypto-tax     | Crypto tax         |

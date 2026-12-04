@@ -99,7 +99,7 @@ The run also keeps the **commodity futures** up to date, from Yahoo Finance: the
 `CL=F`), Brent crude (`BZ=F`), natural gas (`NG=F`), gold (`GC=F`), silver (`SI=F`), copper (`HG=F`), platinum (`PL=F`),
 palladium (`PA=F`), corn (`ZC=F`) and wheat (`ZW=F`). Each is the front-month contract, so the series rolls at each expiry and
 is not a spot price. One file per commodity is written to `commodities/<CODE>.txt.gz` (`OIL`, `BRENT`, `NATGAS`, `GOLD`, ...)
-and read through `ICommodityPrices`. The Commodities page shows all of them, and the Gold, Silver and Oil pages show those three.
+and read through `ICommodityPrices`. The Commodities page shows all of them.
 
 The run also downloads the **Bitcoin network** figures from blockchain.info (hash rate, difficulty, transactions, fees in USD
 and unique addresses), one row per day in `network/BitcoinNetwork.txt.gz`, read through `IBitcoinNetwork`. The whole history
