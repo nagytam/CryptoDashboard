@@ -1,0 +1,312 @@
+using static CryptoDashboard.Domain.Cryptography.CryptoCategory;
+
+namespace CryptoDashboard.Domain.Cryptography;
+
+/// <summary>
+/// The cryptographic algorithms of the overview, with their status today and their quantum rating. The statuses are
+/// a snapshot compiled from the standards and the analyses named in each entry, so check them before relying on them.
+/// </summary>
+public static class CryptoAlgorithmCatalog
+{
+    /// <summary>The date the statuses were compiled. Update it whenever an entry changes.</summary>
+    public static readonly DateOnly AsOf = new(2026, 12, 4);
+
+    public static readonly IReadOnlyList<CryptoAlgorithm> All =
+    [
+        new()
+        {
+            Slug = "aes-256-gcm",
+            Name = "AES-256-GCM",
+            Category = SymmetricEncryption,
+            Status = CryptoStatus.Safe,
+            StatusNote = "No practical attack is known. AES is the standard symmetric cipher, and GCM adds authentication.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "Grover's algorithm halves the key strength to about 128 bits, which is still considered secure.",
+            Summary = "The standard cipher with built-in authentication, the default for data at rest and in transit.",
+            Details = "AES is a block cipher with 128-bit blocks and 128, 192 or 256-bit keys. GCM mode encrypts and authenticates, so tampered data is rejected. A nonce must never repeat with the same key, because reuse breaks GCM's authentication.",
+            Standard = "NIST FIPS 197, NIST SP 800-38D",
+            ReferenceUrl = "https://csrc.nist.gov/pubs/fips/197/final",
+        },
+        new()
+        {
+            Slug = "chacha20-poly1305",
+            Name = "ChaCha20-Poly1305",
+            Category = SymmetricEncryption,
+            Status = CryptoStatus.Safe,
+            StatusNote = "No practical attack is known. It is the usual alternative to AES-GCM where AES hardware support is missing.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "A 256-bit key keeps about 128 bits of security against Grover's algorithm.",
+            Summary = "A fast authenticated stream cipher that runs well in software, used in TLS and on mobile devices.",
+            Details = "ChaCha20 is a stream cipher and Poly1305 a message authentication code. It is fast in software and avoids table lookups that leak timing. As with GCM, a nonce must never repeat with the same key.",
+            Standard = "RFC 8439",
+            ReferenceUrl = "https://www.rfc-editor.org/rfc/rfc8439",
+        },
+        new()
+        {
+            Slug = "triple-des",
+            Name = "Triple DES (3DES)",
+            Category = SymmetricEncryption,
+            Status = CryptoStatus.Deprecated,
+            StatusSince = 2017,
+            StatusNote = "NIST deprecated it in 2017 and disallowed encryption with it after 2023. Its 64-bit block size lets long sessions be attacked (Sweet32).",
+            Quantum = QuantumSafety.Weakened,
+            QuantumNote = "Its effective strength is about 112 bits, and Grover's algorithm reduces that further.",
+            Summary = "Three rounds of DES. Still in old systems, but withdrawn by NIST for new encryption.",
+            Details = "Triple DES applies the 56-bit DES cipher three times with up to three keys. The 64-bit block size means that after about 32 GB of data under one key, block collisions leak information. Replace it with AES-256-GCM.",
+            Standard = "NIST SP 800-67 Rev. 2",
+            ReferenceUrl = "https://sweet32.info",
+            ReplacementSlug = "aes-256-gcm",
+        },
+        new()
+        {
+            Slug = "des",
+            Name = "DES",
+            Category = SymmetricEncryption,
+            Status = CryptoStatus.Broken,
+            StatusSince = 1998,
+            StatusNote = "A 56-bit key was brute-forced in 1998 by the EFF's DES cracker. NIST withdrew the standard in 2005.",
+            Quantum = QuantumSafety.Weakened,
+            QuantumNote = "A 56-bit key leaves very little strength, and Grover's algorithm halves it again.",
+            Summary = "The original Data Encryption Standard. Its key is too short to resist a brute-force search.",
+            Details = "DES uses a 56-bit key and a 64-bit block. Any system that still uses it should move to AES-256-GCM, and old encrypted data should be decrypted and re-encrypted.",
+            Standard = "NIST FIPS 46-3 (withdrawn)",
+            ReplacementSlug = "aes-256-gcm",
+        },
+        new()
+        {
+            Slug = "rc4",
+            Name = "RC4",
+            Category = SymmetricEncryption,
+            Status = CryptoStatus.Broken,
+            StatusSince = 2015,
+            StatusNote = "Biases in its output were known from 2001. RFC 7465 prohibited it in TLS in 2015, after practical attacks on TLS sessions.",
+            Quantum = QuantumSafety.Weakened,
+            QuantumNote = "Its usual 128-bit keys lose about half their strength to Grover's algorithm.",
+            Summary = "A stream cipher that leaks information in its first output bytes. Prohibited in TLS since 2015.",
+            Details = "RC4 was widely used in TLS and WEP. Its key-scheduling and output biases allow plaintext recovery from many encrypted connections. Replace it with ChaCha20-Poly1305 or AES-GCM.",
+            Standard = "RFC 7465 (prohibits RC4 in TLS)",
+            ReferenceUrl = "https://www.rfc-editor.org/rfc/rfc7465",
+            ReplacementSlug = "chacha20-poly1305",
+        },
+        new()
+        {
+            Slug = "sha-256",
+            Name = "SHA-256",
+            Category = Hash,
+            Status = CryptoStatus.Safe,
+            StatusNote = "No practical collision or preimage attack is known.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "Grover's algorithm gives a preimage search of about 128 bits, which is still considered secure.",
+            Summary = "The SHA-2 hash with a 256-bit digest. The usual choice for integrity checks, signatures and HMAC.",
+            Details = "SHA-256 is part of the SHA-2 family. It produces a 32-byte digest for any input. For keyed integrity use HMAC-SHA-256, and for passwords use a password hashing function instead.",
+            Standard = "NIST FIPS 180-4",
+        },
+        new()
+        {
+            Slug = "sha3-256",
+            Name = "SHA3-256",
+            Category = Hash,
+            Status = CryptoStatus.Safe,
+            StatusNote = "No practical attack is known. It uses a different design (Keccak) from SHA-2, as a backup.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "Grover's algorithm gives about 128 bits of preimage resistance.",
+            Summary = "The SHA-3 hash with a 256-bit digest, based on the Keccak design rather than SHA-2.",
+            Details = "SHA-3 was standardised in 2015 as a different construction from SHA-2, so a weakness in one family would not automatically affect the other. It is widely supported but slower than SHA-256 on hardware with SHA extensions.",
+            Standard = "NIST FIPS 202",
+            ReferenceUrl = "https://csrc.nist.gov/pubs/fips/202/final",
+        },
+        new()
+        {
+            Slug = "sha-1",
+            Name = "SHA-1",
+            Category = Hash,
+            Status = CryptoStatus.Broken,
+            StatusSince = 2017,
+            StatusNote = "Google and CWI published a practical collision in 2017 (SHAttered). NIST disallowed SHA-1 for digital signatures from 2013.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "The quantum rating does not matter here, because the hash is already broken by a classical collision attack.",
+            Summary = "A 160-bit hash with practical collisions. Do not use it for signatures, certificates or integrity.",
+            Details = "Two different documents can be made to produce the same SHA-1 digest. Replace it with SHA-256 everywhere it is used for integrity or signatures.",
+            Standard = "NIST SP 800-131A Rev. 2",
+            ReferenceUrl = "https://shattered.io",
+            ReplacementSlug = "sha-256",
+        },
+        new()
+        {
+            Slug = "md5",
+            Name = "MD5",
+            Category = Hash,
+            Status = CryptoStatus.Broken,
+            StatusSince = 2004,
+            StatusNote = "Collisions were published in 2004. In 2008 researchers forged a certificate authority certificate with an MD5 collision.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "The quantum rating does not matter here, because the hash is already broken by a classical collision attack.",
+            Summary = "A 128-bit hash that is trivially forgeable. It may only serve as a non-security checksum.",
+            Details = "MD5 digests can be forged for chosen inputs. Use SHA-256 for checksums of downloads and for any security purpose. MD5 is only acceptable where it is not a security boundary, such as cache keys.",
+            Standard = "RFC 1321",
+            ReferenceUrl = "https://www.rfc-editor.org/rfc/rfc1321",
+            ReplacementSlug = "sha-256",
+        },
+        new()
+        {
+            Slug = "argon2id",
+            Name = "Argon2id",
+            Category = PasswordHashing,
+            Status = CryptoStatus.Safe,
+            StatusNote = "The winner of the Password Hashing Competition in 2015, and the recommended choice for new systems.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "Password hashing relies on hash-based memory cost, not on a secret that Grover's algorithm can speed up in a useful way.",
+            Summary = "The recommended password hash. Its memory cost makes GPU and ASIC guessing expensive.",
+            Details = "Argon2id mixes data-independent and data-dependent memory access, which resists both GPU cracking and side-channel attacks. Tune the memory, iteration and parallelism settings to the server. OWASP suggests at least 19 MiB of memory, 2 iterations and parallelism 1 as a minimum.",
+            Standard = "RFC 9106",
+            ReferenceUrl = "https://www.rfc-editor.org/rfc/rfc9106",
+        },
+        new()
+        {
+            Slug = "pbkdf2",
+            Name = "PBKDF2",
+            Category = PasswordHashing,
+            Status = CryptoStatus.Safe,
+            StatusNote = "No practical attack is known. It is the standard choice where Argon2id is not available.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "Password hashing relies on the iteration count, not on a secret that Grover's algorithm can speed up in a useful way.",
+            Summary = "A widely supported password key derivation function. Use a high iteration count.",
+            Details = "PBKDF2 repeats HMAC many times with a random salt. It resists GPU and ASIC cracking less well than memory-hard functions. OWASP recommends PBKDF2-HMAC-SHA256 with at least 600,000 iterations.",
+            Standard = "RFC 8018 (PKCS #5 v2.1)",
+            ReferenceUrl = "https://www.rfc-editor.org/rfc/rfc8018",
+        },
+        new()
+        {
+            Slug = "rsa",
+            Name = "RSA (2048 bit or more)",
+            Category = Asymmetric,
+            Status = CryptoStatus.Safe,
+            StatusNote = "No practical attack is known against keys of 2048 bits or more. NIST recommends 3072 bits beyond 2030.",
+            Quantum = QuantumSafety.Vulnerable,
+            QuantumNote = "Shor's algorithm factors RSA keys on a large fault-tolerant quantum computer, so RSA must be replaced over time.",
+            Summary = "The long-established public-key algorithm for signatures and key transport.",
+            Details = "RSA security rests on the difficulty of factoring large numbers. Use OAEP for encryption and PSS for signatures. Keys below 2048 bits are no longer accepted. For data that must stay confidential for decades, plan a move to post-quantum algorithms.",
+            Standard = "RFC 8017 (PKCS #1)",
+            ReferenceUrl = "https://www.rfc-editor.org/rfc/rfc8017",
+        },
+        new()
+        {
+            Slug = "dsa",
+            Name = "DSA",
+            Category = Asymmetric,
+            Status = CryptoStatus.Deprecated,
+            StatusSince = 2023,
+            StatusNote = "FIPS 186-5 (2023) no longer approves DSA for generating signatures. It may only verify older signatures.",
+            Quantum = QuantumSafety.Vulnerable,
+            QuantumNote = "Shor's algorithm breaks discrete-logarithm schemes such as DSA.",
+            Summary = "The Digital Signature Algorithm. Withdrawn for new signatures, and easy to misuse through its nonce.",
+            Details = "DSA needs a fresh random nonce for every signature, and a repeated or biased nonce reveals the private key. Use ECDSA with P-256 or Ed25519 for new signatures.",
+            Standard = "NIST FIPS 186-5",
+            ReferenceUrl = "https://csrc.nist.gov/pubs/fips/186/5/final",
+            ReplacementSlug = "ecdsa-p256",
+        },
+        new()
+        {
+            Slug = "ecdsa-p256",
+            Name = "ECDSA (P-256)",
+            Category = Asymmetric,
+            Status = CryptoStatus.Safe,
+            StatusNote = "No practical attack is known against a correct implementation of the NIST P-256 curve.",
+            Quantum = QuantumSafety.Vulnerable,
+            QuantumNote = "Shor's algorithm solves the elliptic-curve discrete logarithm, so ECDSA must be replaced over time.",
+            Summary = "Elliptic-curve signatures with 256-bit keys. Small and fast, used in TLS, JWT (ES256) and code signing.",
+            Details = "The NIST P-256 curve gives about 128 bits of security. Each signature needs a fresh nonce. A repeated nonce reveals the private key, as happened to the PlayStation 3 signing key in 2010.",
+            Standard = "NIST FIPS 186-5, SEC 2",
+        },
+        new()
+        {
+            Slug = "ed25519",
+            Name = "Ed25519",
+            Category = Asymmetric,
+            Status = CryptoStatus.Safe,
+            StatusNote = "No practical attack is known. Its signatures are deterministic, so a random nonce cannot go wrong.",
+            Quantum = QuantumSafety.Vulnerable,
+            QuantumNote = "Shor's algorithm solves the elliptic-curve discrete logarithm, so Ed25519 must be replaced over time.",
+            Summary = "EdDSA signatures on Curve25519. Deterministic, fast and hard to misuse.",
+            Details = "Ed25519 is defined in RFC 8032. Signatures are deterministic, so no random number is needed for each one. It is used in SSH, TLS 1.3 and many signing tools.",
+            Standard = "RFC 8032",
+            ReferenceUrl = "https://www.rfc-editor.org/rfc/rfc8032",
+        },
+        new()
+        {
+            Slug = "ecdh-x25519",
+            Name = "ECDH (X25519)",
+            Category = Asymmetric,
+            Status = CryptoStatus.Safe,
+            StatusNote = "No practical attack is known. It is the key agreement behind TLS 1.3 and many messaging apps.",
+            Quantum = QuantumSafety.Vulnerable,
+            QuantumNote = "Shor's algorithm solves the elliptic-curve discrete logarithm, so the key agreement must be replaced over time.",
+            Summary = "Elliptic-curve Diffie-Hellman on Curve25519, for agreeing a shared secret over an open channel.",
+            Details = "X25519 is defined in RFC 7748. Never use the raw shared secret as a key. Pass it through a key derivation function such as HKDF first.",
+            Standard = "RFC 7748",
+            ReferenceUrl = "https://www.rfc-editor.org/rfc/rfc7748",
+        },
+        new()
+        {
+            Slug = "ml-kem",
+            Name = "ML-KEM (FIPS 203)",
+            Category = PostQuantum,
+            Status = CryptoStatus.Safe,
+            StatusNote = "Standardised by NIST in August 2024. It is the post-quantum key establishment standard, built on CRYSTALS-Kyber.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "Designed to resist quantum attacks. Lattice problems have no known efficient quantum algorithm.",
+            Summary = "NIST's standard for post-quantum key establishment, based on lattice problems.",
+            Details = "ML-KEM comes in three parameter sets: ML-KEM-512, ML-KEM-768 and ML-KEM-1024. ML-KEM-768 is the common choice, and TLS deployments combine it with X25519 in a hybrid key exchange, so the connection stays secure if either one is broken.",
+            Standard = "NIST FIPS 203",
+            ReferenceUrl = "https://csrc.nist.gov/pubs/fips/203/final",
+        },
+        new()
+        {
+            Slug = "ml-dsa",
+            Name = "ML-DSA (FIPS 204)",
+            Category = PostQuantum,
+            Status = CryptoStatus.Safe,
+            StatusNote = "Standardised by NIST in August 2024, built on CRYSTALS-Dilithium.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "Designed to resist quantum attacks, based on lattice problems.",
+            Summary = "NIST's post-quantum signature standard, the general replacement for RSA and ECDSA signatures.",
+            Details = "ML-DSA comes in three parameter sets: ML-DSA-44, ML-DSA-65 and ML-DSA-87. Its signatures and public keys are several kilobytes, much larger than ECDSA, so check protocol size limits before adopting it.",
+            Standard = "NIST FIPS 204",
+            ReferenceUrl = "https://csrc.nist.gov/pubs/fips/204/final",
+        },
+        new()
+        {
+            Slug = "slh-dsa",
+            Name = "SLH-DSA (FIPS 205)",
+            Category = PostQuantum,
+            Status = CryptoStatus.Safe,
+            StatusNote = "Standardised by NIST in August 2024, built on CRYSTALS-SPHINCS+.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "Its security rests only on the hash function, which is the most conservative assumption against quantum attacks.",
+            Summary = "A hash-based post-quantum signature standard. Very conservative, but its signatures are large and slow.",
+            Details = "SLH-DSA is stateless and relies only on the security of the underlying hash functions. Its signatures are much larger than ML-DSA's, so it suits roots of trust and firmware signing rather than high-volume protocols.",
+            Standard = "NIST FIPS 205",
+            ReferenceUrl = "https://csrc.nist.gov/pubs/fips/205/final",
+        },
+        new()
+        {
+            Slug = "sike",
+            Name = "SIKE",
+            Category = PostQuantum,
+            Status = CryptoStatus.Broken,
+            StatusSince = 2022,
+            StatusNote = "A candidate in NIST's post-quantum process. A classical attack recovered its secret key in 2022 (Castryck and Decru), within about an hour on one computer for the smallest parameters.",
+            Quantum = QuantumSafety.Safe,
+            QuantumNote = "It was designed to resist quantum attacks, but the classical attack breaks it regardless, so the quantum rating does not help.",
+            Summary = "A supersingular isogeny key exchange candidate that was broken in 2022.",
+            Details = "SIKE was a round-4 candidate, not a standard. Its broken status shows that new schemes need long public scrutiny. Use ML-KEM for post-quantum key establishment.",
+            Standard = "NIST PQC round 4 candidate (broken)",
+            ReferenceUrl = "https://eprint.iacr.org/2022/975",
+            ReplacementSlug = "ml-kem",
+        },
+    ];
+
+    /// <summary>The algorithm with the slug, or null when there is none.</summary>
+    public static CryptoAlgorithm? Find(string slug) =>
+        All.FirstOrDefault(algorithm => string.Equals(algorithm.Slug, slug, StringComparison.Ordinal));
+}

@@ -1764,6 +1764,40 @@ h1:focus {
     vertical-align: -0.05rem;
 }
 
+/* Cryptographic algorithms: one colour per status and per quantum rating, shared by the badges and the legend. */
+.crypto-status-safe { --status-color: #1d7a35; }
+.crypto-status-deprecated { --status-color: #e8a317; }
+.crypto-status-broken { --status-color: #c0392b; }
+.crypto-quantum-safe { --status-color: #3b78c9; }
+.crypto-quantum-weakened { --status-color: #e8a317; }
+.crypto-quantum-vulnerable { --status-color: #c0392b; }
+
+.crypto-badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--status-color);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.crypto-badge.crypto-status-deprecated,
+.crypto-badge.crypto-quantum-weakened {
+    color: #1b1b1b;
+}
+
+.crypto-code {
+    margin: 0;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: #1e2430;
+    color: #e6edf3;
+    font-size: 0.85rem;
+    overflow-x: auto;
+}
+
 /* Risk-free rate map: five colour bands from pale (low yield) to dark (high yield), shared by the map, the legend and the table. */
 .rfr-band-0 { --rfr-color: #fde9c4; }
 .rfr-band-1 { --rfr-color: #f9c57a; }
