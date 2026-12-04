@@ -3,6 +3,7 @@ using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Holders;
 using CryptoDashboard.Domain.Pillar3a;
 using CryptoDashboard.Domain.Regulation;
+using CryptoDashboard.Domain.StockIndices;
 using CryptoDashboard.Domain.Stocks;
 
 namespace CryptoDashboard.Domain.Prices;
@@ -36,6 +37,10 @@ public enum DataSourceKind
 
     /// <summary>The account with the largest balance of each coin. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
     LargestHolders,
+
+    /// <summary>The daily candles of the major stock market indices. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
+    StockIndices,
+
     /// <summary>The Säule 3a account rates of the Swiss providers. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
     Pillar3a,
 
@@ -64,6 +69,7 @@ public static class DataSources
         .. LargestHolderSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.LargestHolders)),
         .. Pillar3aSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Pillar3a)),
         .. BankCryptoPolicySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.BankCryptoPolicy)),
+        .. StockIndexSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.StockIndices)),
     ];
 
     /// <summary>The sources of one kind, in declaration order.</summary>

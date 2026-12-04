@@ -1800,6 +1800,43 @@ h1:focus {
     vertical-align: -0.05rem;
 }
 
+/* ---------- Stock indices map ----------
+   Each country is coloured by the day change of its main index: a fall of more than 1 % (band 0) to a rise of more than 1 % (band 3). */
+
+.sim-band-0 { --sim-color: #b42318; }
+.sim-band-1 { --sim-color: #f4a6a0; }
+.sim-band-2 { --sim-color: #a7e3b8; }
+.sim-band-3 { --sim-color: #1e8e4e; }
+.sim-band-nodata { --sim-color: #d5dbe3; }
+
+.sim-map {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sim-map .country {
+    fill: var(--sim-color);
+    stroke: var(--cd-page);
+    stroke-width: 0.6;
+    transition: stroke-width 0.15s ease;
+}
+
+.sim-map .country:hover {
+    stroke: var(--cd-ink);
+    stroke-width: 1.4;
+}
+
+.sim-swatch {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border-radius: 2px;
+    background: var(--sim-color);
+    vertical-align: -0.05rem;
+}
+
 /* ---------- Themes ----------
    The default theme is the set of colours above. The other two are chosen in Settings, and the stored choice is
    written to the data-theme attribute of the html element before the first paint (see index.html). Each theme
