@@ -2611,7 +2611,7 @@
   <data name="reconnecting" xml:space="preserve">
     <value>újracsatlakozás</value>
   </data>
-  <data name="since {0}" xml:space="preserve">
+  <data name="status since {0}" xml:space="preserve">
     <value>{0} óta</value>
   </data>
   <data name="status:" xml:space="preserve">
