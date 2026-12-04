@@ -32,8 +32,10 @@ public sealed record HoldingLine(
 /// <summary>
 /// The totals of a valuation. <see cref="Value"/> adds the priced holdings. <see cref="Cost"/> and <see cref="ProfitLoss"/>
 /// cover only the priced holdings that have a purchase price, and are null when there are none.
+/// <see cref="CostedCount"/> is how many holdings those two totals cover, so a reader can tell that they do not
+/// reconcile with <see cref="Value"/> when it is below <see cref="PricedCount"/>.
 /// </summary>
-public sealed record PortfolioSummary(decimal Value, decimal? Cost, decimal? ProfitLoss, int PricedCount, int Count);
+public sealed record PortfolioSummary(decimal Value, decimal? Cost, decimal? ProfitLoss, int PricedCount, int Count, int CostedCount = 0);
 
 public static class PortfolioValuation
 {
@@ -79,7 +81,8 @@ public static class PortfolioValuation
             withCost.Count == 0 ? null : withCost.Sum(line => line.Cost!.Value),
             withCost.Count == 0 ? null : withCost.Sum(line => line.ProfitLoss!.Value),
             priced.Count,
-            lines.Count);
+            lines.Count,
+            withCost.Count);
     }
 
     /// <summary>

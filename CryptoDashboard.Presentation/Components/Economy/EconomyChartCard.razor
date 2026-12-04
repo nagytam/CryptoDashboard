@@ -1,0 +1,234 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+
+<div class="card chart-card mb-4">
+    <div class="card-body">
+        <div class="stat-label">@T("Economic series over time")</div>
+        <div class="chart-overlays d-flex flex-wrap align-items-center gap-3 mt-2 mb-2" data-testid="@TestIds.EconomyOverlays">
+            <span class="stat-label mb-0">@T("Show on the chart")</span>
+            @if (HasMoney)
+            {
+                <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="economy-show-money"
+                           checked="@Selection.Money" @onchange="e => SelectionChanged.InvokeAsync(Selection with { Money = e.Value is true })" />
+                    <label class="form-check-label" for="economy-show-money">@T("US money supply")</label>
+                </div>
+            }
+            @if (HasDebt)
+            {
+                <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="economy-show-debt"
+                           checked="@Selection.Debt" @onchange="e => SelectionChanged.InvokeAsync(Selection with { Debt = e.Value is true })" />
+                    <label class="form-check-label" for="economy-show-debt">@T("US national debt")</label>
+                </div>
+            }
+            @if (HasInflation)
+            {
+                <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="economy-show-inflation"
+                           checked="@Selection.Inflation" @onchange="e => SelectionChanged.InvokeAsync(Selection with { Inflation = e.Value is true })" />
+                    <label class="form-check-label" for="economy-show-inflation">@T("US inflation (year over year)")</label>
+                </div>
+            }
+            @if (HasYields)
+            {
+                <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="economy-show-yields"
+                           checked="@Selection.RiskFree" @onchange="e => SelectionChanged.InvokeAsync(Selection with { RiskFree = e.Value is true })" />
+                    <label class="form-check-label" for="economy-show-yields">@T("US Treasury yields (risk-free rates)")</label>
+                </div>
+            }
+            @if (HasCoins)
+            {
+                <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="economy-show-price"
+                           checked="@Selection.Price" @onchange="e => SelectionChanged.InvokeAsync(Selection with { Price = e.Value is true })" />
+                    <label class="form-check-label" for="economy-show-price">@T("Coin price")</label>
+                </div>
+                <select id="economy-coin" class="form-select form-select-sm w-auto" aria-label="@T("Coin")"
+                        disabled="@(!Selection.Price)" value="@Symbol" @onchange="SymbolSelected">
+                    @foreach (var coin in Coins)
+                    {
+                        <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
+                    }
+                </select>
+            }
+        </div>
+        <div class="chart-toolbar">
+            <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))" data-testid="@TestIds.EconomyRangeButtons">
+                @foreach (var range in EconomyRanges.All)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(range == SelectedRange ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(range == SelectedRange)"
+                            @onclick="() => OnRangeSelected.InvokeAsync(range)">@range.Label</button>
+                }
+            </div>
+            <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
+        </div>
+        <p class="chart-hint mt-1 mb-0">@T("The money supply and national debt use the left-hand axis in USD trillions. Inflation is shown in percent on the right-hand axis, and the coin price in USD on its own axis. The range buttons apply to every line shown.")</p>
+        @if (Selection.RiskFree)
+        {
+            <p class="chart-hint mt-1 mb-0">@T("The US Treasury yields are in percent per year and share the right-hand axis with inflation.")</p>
+        }
+        @if (ChartSummary.Length > 0)
+        {
+            <p class="chart-hint mt-1 mb-2">@ChartSummary</p>
+        }
+        <div data-testid="@TestIds.EconomyChart">
+            <SfChart @key="ChartKey"
+                     Height="420px"
+                     Width="100%"
+                     Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                   LabelFormat="MMM yyyy"
+                                   EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                <ChartPrimaryYAxis LabelFormat="$#,##0.0" Title="@(T("USD trillions"))" />
+                @if (Selection.Inflation || Selection.RiskFree || CoinSymbol is not null)
+                {
+                    <ChartAxes>
+                        @if (Selection.Inflation || Selection.RiskFree)
+                        {
+                            <ChartAxis Name="inflationAxis"
+                                       OpposedPosition="true"
+                                       LabelFormat="0.0"
+                                       Title="@PercentAxisTitle" />
+                        }
+                        @if (CoinSymbol is not null)
+                        {
+                            <ChartAxis Name="priceAxis"
+                                       OpposedPosition="true"
+                                       LabelFormat="$#,##0.##"
+                                       Title="@(F("{0} price (USD)", CoinSymbol))" />
+                        }
+                    </ChartAxes>
+                }
+                <ChartTooltipSettings Enable="true" />
+                <ChartZoomSettings EnableSelectionZooming="true"
+                                   EnablePan="true"
+                                   EnableMouseWheelZooming="true" />
+                <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
+                <ChartSeriesCollection>
+                    @if (Selection.Money)
+                    {
+                        <ChartSeries DataSource="@Money"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@(T("M2 money stock"))"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="#1565d8"
+                                     Width="2" />
+                    }
+                    @if (Selection.Debt)
+                    {
+                        <ChartSeries DataSource="@Debt"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@(T("Total public debt"))"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="#c0392b"
+                                     Width="2" />
+                    }
+                    @if (Selection.Inflation)
+                    {
+                        <ChartSeries DataSource="@Inflation"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@(T("Inflation, year over year"))"
+                                     XName="Date"
+                                     YName="Value"
+                                     YAxisName="inflationAxis"
+                                     Fill="#2e8b57"
+                                     Width="2" />
+                    }
+                    @if (Selection.RiskFree)
+                    {
+                        @foreach (var line in Yields)
+                        {
+                            <ChartSeries DataSource="@line.Points"
+                                         Type="ChartSeriesType.Line"
+                                         Name="@F("{0}-year Treasury yield", line.Years)"
+                                         XName="Date"
+                                         YName="Value"
+                                         YAxisName="inflationAxis"
+                                         Fill="@YieldColor(line.Years)"
+                                         Width="2" />
+                        }
+                    }
+                    @if (CoinSymbol is not null)
+                    {
+                        <ChartSeries DataSource="@Price"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@F("{0} price", CoinSymbol)"
+                                     XName="Date"
+                                     YName="Value"
+                                     YAxisName="priceAxis"
+                                     Fill="#e0a100"
+                                     Width="2" />
+                    }
+                </ChartSeriesCollection>
+            </SfChart>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>Whether each series has data. A series without data gets no checkbox.</summary>
+    [Parameter] public bool HasMoney { get; set; }
+    [Parameter] public bool HasDebt { get; set; }
+    [Parameter] public bool HasInflation { get; set; }
+    [Parameter] public bool HasCoins { get; set; }
+
+    [Parameter] public IReadOnlyList<CoinHistory> Coins { get; set; } = [];
+
+    /// <summary>The selected coin.</summary>
+    [Parameter] public string Symbol { get; set; } = "";
+
+    [Parameter] public EventCallback<string> SymbolChanged { get; set; }
+
+    private Task SymbolSelected(ChangeEventArgs e) => SymbolChanged.InvokeAsync(e.Value?.ToString() ?? "");
+
+    [Parameter] public EconomySeriesSelection Selection { get; set; } = new(true, true, true, true);
+
+    [Parameter] public EventCallback<EconomySeriesSelection> SelectionChanged { get; set; }
+
+    [Parameter] public EconomyRangeOption SelectedRange { get; set; } = EconomyRanges.All[^1];
+
+    [Parameter] public EventCallback<EconomyRangeOption> OnRangeSelected { get; set; }
+
+    /// <summary>The coin's symbol when its price line is drawn; null when it is not.</summary>
+    [Parameter] public string? CoinSymbol { get; set; }
+
+    [Parameter] public IReadOnlyList<ChartPoint> Money { get; set; } = [];
+    [Parameter] public IReadOnlyList<ChartPoint> Debt { get; set; } = [];
+    [Parameter] public IReadOnlyList<ChartPoint> Inflation { get; set; } = [];
+    [Parameter] public IReadOnlyList<ChartPoint> Price { get; set; } = [];
+
+    /// <summary>Whether the Treasury yields have data. Without data they get no checkbox.</summary>
+    [Parameter] public bool HasYields { get; set; }
+
+    /// <summary>The Treasury yield lines, one per maturity, already limited to the chart's range.</summary>
+    [Parameter] public IReadOnlyList<YieldLine> Yields { get; set; } = [];
+
+    /// <summary>The right-hand percent axis carries the inflation and the yields, so its title names the lines shown.</summary>
+    private string PercentAxisTitle => Selection.Inflation && Selection.RiskFree
+        ? T("Inflation and yields (%)")
+        : Selection.RiskFree ? T("Yield (%)") : T("Inflation (%)");
+
+    /// <summary>One colour per maturity, distinct from the colours of the other lines.</summary>
+    private static string YieldColor(int years) => years switch
+    {
+        1 => "#8e44ad",
+        5 => "#16a085",
+        10 => "#d35400",
+        _ => "#34495e",
+    };
+
+    /// <summary>The latest value of each line in the range, in words, for the chart's text alternative.</summary>
+    [Parameter] public string ChartSummary { get; set; } = "";
+
+    /// <summary>A new chart is created whenever the range or the lines shown change, so the zoom starts again.</summary>
+    [Parameter] public string ChartKey { get; set; } = "";
+}

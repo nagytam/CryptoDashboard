@@ -1,0 +1,41 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Services
+@using static CryptoDashboard.Components.LiveFormat
+
+<section class="card h-100" aria-labelledby="live-ticks-heading">
+    <div class="card-body pb-0">
+        <h2 class="h5" id="live-ticks-heading">@T("Recent ticks")</h2>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0" data-testid="@TestIds.LivePriceTicks">
+            <caption class="visually-hidden">@T("Recent ticks")</caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="ps-3">@T("Time")</th>
+                    <th scope="col" class="text-end">@T("Price")</th>
+                    <th scope="col" class="text-end">@T("Change")</th>
+                    <th scope="col" class="pe-3">@T("Source")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Rows)
+                {
+                    <tr>
+                        <td class="ps-3 cell-note">@row.Time</td>
+                        <td class="text-end fw-semibold">@row.Price</td>
+                        <td class="text-end @row.ColorClass">
+                            <Icon Name="@row.Icon" Size="14" />
+                            <span>@row.Change</span>
+                        </td>
+                        <td class="pe-3 small text-muted">@row.Source</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@code {
+    /// <summary>The newest ticks, newest first, already formatted for the table.</summary>
+    [Parameter] public IReadOnlyList<TickRow> Rows { get; set; } = [];
+}

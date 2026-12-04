@@ -1,5 +1,5 @@
-Feature: Personal holdings, watchlist and price alerts
-  The holdings, the watchlist and the alerts are kept in this browser. They are never sent to the server.
+Feature: Personal holdings and price alerts
+  The holdings and the alerts are kept in this browser. They are never sent to the server.
 
   Scenario: A holding is added and valued at the price on a past date
     Given I open the page "portfolio"
@@ -27,18 +27,15 @@ Feature: Personal holdings, watchlist and price alerts
   Scenario: The currency chosen on the converter is the currency the portfolio shows
     Given I open the page "currency"
     When I choose "EUR" in the list labelled "To"
-    And I click "Portfolio" in the main menu
+    And I go to the page "portfolio"
     And I choose "Bitcoin (BTC)" in the list labelled "Coin"
     And I enter "2" in the field labelled "Amount"
     And I click the button "Add holding"
     Then I see the column header "Value in EUR"
 
-  Scenario: A coin is put on the watchlist and a price alert is set on it
-    Given I open the page "watchlist"
-    Then I see the page heading "Watchlist"
-    When I choose "Ethereum (ETH)" in the list with id "watch-coin"
-    And I click the button "Add to watchlist"
-    Then I see the table row "ETH"
+  Scenario: A price alert is set on a coin
+    Given I open the page "alerts"
+    Then I see the page heading "Price alerts"
     When I choose "Ethereum (ETH)" in the list with id "alert-coin"
     And I enter "1000000" in the field with id "alert-level"
     And I click the button "Add alert"

@@ -1,0 +1,64 @@
+@namespace CryptoDashboard.Components
+
+<section class="card h-100" aria-labelledby="import-heading">
+    <div class="card-body">
+        <h2 class="h5" id="import-heading">@T("Export and import")</h2>
+        <p class="small text-muted">
+            @T("The file is an XML document with one holding element per holding. Only the coin and the amount are required.")
+        </p>
+        <button type="button" class="btn btn-outline-primary mb-3" disabled="@(!HasHoldings)" @onclick="() => OnExport.InvokeAsync()">@T("Export XML")</button>
+        @if (ExportError is not null)
+        {
+            <div class="alert alert-danger py-2" role="alert">@ExportError</div>
+        }
+
+        <div class="mb-2">
+            <label class="form-label" for="holdings-file">@T("Import an XML file")</label>
+            <InputFile id="holdings-file" class="form-control" accept=".xml,text/xml,application/xml" OnChange="@OnImport" />
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="import-replace" @bind="ReplaceOnImport" />
+            <label class="form-check-label" for="import-replace">@T("Replace the current holdings instead of adding to them")</label>
+        </div>
+
+        @if (ImportError is not null)
+        {
+            <div class="alert alert-danger mt-3 mb-0 py-2" role="alert">@ImportError</div>
+        }
+        @if (ImportSummary is not null)
+        {
+            <div class="alert alert-info mt-3 mb-2 py-2" role="status">@ImportSummary</div>
+        }
+        @if (ImportIssues.Count > 0)
+        {
+            <ul class="small mb-0 ps-3">
+                @foreach (var issue in ImportIssues)
+                {
+                    <li>@issue</li>
+                }
+            </ul>
+        }
+    </div>
+</section>
+
+@code {
+    /// <summary>False when there are no holdings to export.</summary>
+    [Parameter] public bool HasHoldings { get; set; }
+
+    [Parameter] public string? ExportError { get; set; }
+
+    [Parameter] public string? ImportError { get; set; }
+
+    [Parameter] public string? ImportSummary { get; set; }
+
+    [Parameter] public IReadOnlyList<string> ImportIssues { get; set; } = [];
+
+    /// <summary>Whether an import replaces the holdings instead of adding to them. Two-way bound by the page.</summary>
+    [Parameter] public bool ReplaceOnImport { get; set; }
+
+    [Parameter] public EventCallback<bool> ReplaceOnImportChanged { get; set; }
+
+    [Parameter] public EventCallback OnExport { get; set; }
+
+    [Parameter] public EventCallback<InputFileChangeEventArgs> OnImport { get; set; }
+}

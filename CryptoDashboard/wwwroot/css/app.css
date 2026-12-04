@@ -29,6 +29,9 @@
     --cd-surface: #ffffff;
     --cd-neutral-tint: #f1f2f4;
 
+    --cd-header-bg: var(--cd-ink);
+    --cd-on-header: #fff;
+
     --cd-radius: 12px;
     --cd-radius-sm: 8px;
     --cd-shadow: 0 1px 2px rgba(17, 17, 17, 0.05), 0 2px 8px rgba(17, 17, 17, 0.04);
@@ -119,8 +122,8 @@ code {
     left: 1rem;
     top: -4rem;
     z-index: 2000;
-    background: var(--cd-ink);
-    color: #fff;
+    background: var(--cd-header-bg);
+    color: var(--cd-on-header);
     padding: 0.6rem 1rem;
     border-radius: var(--cd-radius-sm);
     font-weight: 600;
@@ -129,7 +132,7 @@ code {
 
 .skip-link:focus {
     top: 1rem;
-    color: #fff;
+    color: var(--cd-on-header);
 }
 
 /* ---------- Site shell: header, main, footer ---------- */
@@ -138,8 +141,8 @@ code {
     position: sticky;
     top: 0;
     z-index: 1020;
-    background: var(--cd-ink);
-    color: #fff;
+    background: var(--cd-header-bg);
+    color: var(--cd-on-header);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
@@ -158,7 +161,7 @@ code {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    color: #fff;
+    color: var(--cd-on-header);
     font-weight: 700;
     font-size: 1.1rem;
     text-decoration: none;
@@ -166,7 +169,7 @@ code {
 }
 
 .brand:hover {
-    color: #fff;
+    color: var(--cd-on-header);
 }
 
 .brand:focus-visible {
@@ -191,80 +194,176 @@ code {
     flex-shrink: 0;
 }
 
+/* The app icon (icon.svg) in the header. It already has its own rounded tile, so it is only sized here. */
 .brand-mark {
-    display: inline-grid;
-    place-items: center;
+    display: block;
     width: 2rem;
     height: 2rem;
-    border-radius: 8px;
-    background: var(--cd-blue);
-    color: #fff;
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
+    flex-shrink: 0;
 }
 
-/* The menu stays on the same line as the brand and the language selector. If the labels do not fit
-   (for example in a long translation), the menu scrolls sideways instead of wrapping onto a second row. */
-.site-nav {
+/* The language selector and the menu button sit at the right end of the header. */
+.site-header-actions {
     display: flex;
-    flex: 0 1 auto;
-    flex-wrap: nowrap;
-    gap: 0;
-    min-width: 0;
-    margin-left: 1rem;
-    overflow-x: auto;
-    scrollbar-width: none;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
 }
 
-.site-nav::-webkit-scrollbar {
-    display: none;
-}
-
-.site-nav-link {
-    color: rgba(255, 255, 255, 0.82);
-    text-decoration: none;
-    font-weight: 500;
+/* The selector never wraps its own label: it keeps its width. It uses the same translucent look as the
+   menu button beside it, instead of a bright white box on the dark header. */
+.language-selector {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
     white-space: nowrap;
-    padding: 0.5rem 0.5rem;
-    border-radius: var(--cd-radius-sm);
-    border-bottom: 3px solid transparent;
+}
+
+.language-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.6rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.site-header .language-select {
+    width: auto;
+    min-width: 7.5rem;
     min-height: 2.5rem;
+    padding-left: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--cd-radius-sm);
+    background-color: rgba(255, 255, 255, 0.08);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    color: var(--cd-on-header);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.site-header .language-select:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.site-header .language-select:focus {
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: none;
+}
+
+.site-header .language-select:focus-visible {
+    outline: 2px solid var(--cd-blue-on-dark);
+    outline-offset: 2px;
+}
+
+/* The options list is a native popup: it needs its own colours, or it inherits the white text on white. */
+.site-header .language-select option {
+    background-color: var(--cd-header-bg);
+    color: var(--cd-on-header);
+}
+
+/* ---------- Site menu: a button in the header that opens the pages, grouped by subject ---------- */
+
+/* The menu is positioned against the header (sticky), so its panel spans the full width under the bar. */
+.main-menu-toggle {
     display: inline-flex;
     align-items: center;
-}
-
-/* Icons are decorative; the compact header keeps only the labels so the whole menu fits on one line. */
-.site-nav-icon {
-    display: none;
-}
-
-/* The selector never wraps its own label or moves to a second row: it keeps its width, the menu gives way instead. */
-.language-selector {
-    flex: 0 0 auto;
-    margin-left: auto;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--cd-radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--cd-on-header);
+    font-weight: 600;
+    font-size: 0.95rem;
     white-space: nowrap;
+    cursor: pointer;
 }
 
-.language-select {
-    width: auto;
-    min-width: 6.5rem;
+.main-menu-toggle:hover,
+.main-menu-toggle[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.16);
 }
 
-.site-nav-link:hover {
-    color: #fff;
+.main-menu-toggle:focus-visible,
+.main-menu-link:focus-visible {
+    outline-color: var(--cd-blue-on-dark);
+}
+
+/* Clicking anywhere outside the panel closes it. */
+.main-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.main-menu-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    background: var(--cd-header-bg);
+    color: var(--cd-on-header);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+.main-menu-groups {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+}
+
+.main-menu-group-title {
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.main-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.main-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: var(--cd-radius-sm);
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.main-menu-link:hover {
+    color: var(--cd-on-header);
     background: rgba(255, 255, 255, 0.08);
 }
 
-.site-nav-link.active {
-    color: #fff;
+/* The page that is open is marked with a bar on its left side. */
+.main-menu-link.active {
+    color: var(--cd-on-header);
     font-weight: 600;
-    border-bottom-color: var(--cd-blue-on-dark);
-    border-radius: var(--cd-radius-sm) var(--cd-radius-sm) 0 0;
-}
-
-.site-nav-link:focus-visible {
-    outline-color: var(--cd-blue-on-dark);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 3px 0 0 var(--cd-blue-on-dark);
 }
 
 .site-main {
@@ -1068,32 +1167,22 @@ footer .small {
     color: #8a5a00 !important;
 }
 
-.language-selector .language-warning,
-.language-selector .language-note {
+.language-selector .language-warning {
     color: #ffc107;
-}
-
-.language-selector .language-note {
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 0.75rem;
 }
 
 /* ---------- Mobile ---------- */
 
 @media (max-width: 767.98px) {
+    /* Small screens: the brand, the language and the menu stay on one row, so the sticky header keeps its
+       height. A long brand name is cut short with an ellipsis rather than pushing the controls onto a second row. */
     .site-header-inner {
         padding: 0.6rem 1rem;
-        flex-wrap: wrap;
-    }
-
-    /* Small screens: brand and language share the first row, the menu scrolls on the second.
-       A long brand name is cut short with an ellipsis rather than pushing the language selector down. */
-    .language-selector {
-        order: 0;
     }
 
     .brand {
         min-width: 0;
+        font-size: 1rem;
     }
 
     .brand-name {
@@ -1106,23 +1195,24 @@ footer .small {
         flex-shrink: 0;
     }
 
-    .language-select {
-        min-width: 6rem;
+    .site-header-actions {
+        gap: 0.4rem;
     }
 
-    /* Every link stays visible and in reach: the menu wraps onto as many rows as it needs and never scrolls sideways. */
-    .site-nav {
-        order: 1;
-        flex-basis: 100%;
-        margin-left: 0;
-        width: 100%;
-        overflow: visible;
-        flex-wrap: wrap;
+    .site-header .language-select {
+        min-width: 6.25rem;
+        min-height: 2.75rem;
     }
 
-    .site-nav-link {
-        white-space: nowrap;
-        padding: 0.45rem 0.7rem;
+    .main-menu-toggle {
+        min-height: 2.75rem;
+    }
+
+    .main-menu-groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-menu-link {
         min-height: 2.75rem;
     }
 
@@ -1162,10 +1252,39 @@ footer .small {
 
 /* ---------- Reduced motion ---------- */
 
-/* Very narrow phones: the version badge is dropped so the brand and the language selector fit on one row. */
+/* Very narrow phones: the version badge and the language icon are dropped, and the menu shows only its icon
+   (the word "Menu" stays for screen readers), so the brand, the language and the menu fit on one row.
+   The menu panel lists its links in one column. */
 @media (max-width: 575.98px) {
-    .brand-version {
+    .brand-version,
+    .language-icon {
         display: none;
+    }
+
+    .site-header .language-select {
+        padding-left: 0.6rem;
+    }
+
+    .main-menu-toggle {
+        padding: 0.4rem;
+        min-width: 2.75rem;
+        justify-content: center;
+    }
+
+    .main-menu-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .main-menu-groups {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -1466,8 +1585,8 @@ h1:focus {
 
 #blazor-error-ui {
     color-scheme: light only;
-    background: var(--cd-ink);
-    color: #fff;
+    background: var(--cd-header-bg);
+    color: var(--cd-on-header);
     bottom: 0;
     box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
     box-sizing: border-box;
@@ -1646,4 +1765,110 @@ h1:focus {
     border-radius: 2px;
     background: var(--rfr-color);
     vertical-align: -0.05rem;
+}
+
+/* ---------- Themes ----------
+   The default theme is the set of colours above. The other two are chosen in Settings, and the stored choice is
+   written to the data-theme attribute of the html element before the first paint (see index.html). Each theme
+   redefines the colour variables, so every rule that uses them follows. They come after the defaults, so they win. */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --cd-blue: #6aa8ff;
+    --cd-blue-hover: #8dbcff;
+    --cd-blue-pressed: #a8cbff;
+    --cd-blue-tint: #1a2b47;
+    --cd-blue-on-dark: #8dbcff;
+
+    --cd-red: #ff7070;
+    --cd-red-tint: #3a1818;
+    --cd-red-border: #7a2c2c;
+
+    --cd-green: #4cd27a;
+    --cd-green-tint: #15301f;
+    --cd-green-border: #2c6a40;
+
+    --cd-ink: #f2f4f7;
+    --cd-text: #dde2ea;
+    --cd-muted: #9aa3b2;
+    --cd-line: #2d333d;
+    --cd-line-strong: #465060;
+    --cd-page: #14171c;
+    --cd-surface: #1d2129;
+    --cd-neutral-tint: #272d38;
+    --cd-header-bg: #0a0c0f;
+    --cd-on-header: #f2f4f7;
+    --cd-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+
+    --bs-emphasis-color: var(--cd-ink);
+    --bs-secondary-color: var(--cd-muted);
+    --bs-border-color: var(--cd-line);
+    --bs-primary: #6aa8ff;
+    --bs-primary-rgb: 106, 168, 255;
+    --bs-success: #4cd27a;
+    --bs-success-rgb: 76, 210, 122;
+    --bs-danger: #ff7070;
+    --bs-danger-rgb: 255, 112, 112;
+    --bs-link-color: #8dbcff;
+    --bs-link-color-rgb: 141, 188, 255;
+    --bs-link-hover-color: #a8cbff;
+    --bs-link-hover-color-rgb: 168, 203, 255;
+    --bs-table-hover-bg: var(--cd-blue-tint);
+}
+
+[data-theme="terminal"] {
+    color-scheme: dark;
+    --bs-body-font-family: ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+
+    --cd-blue: #39ff7a;
+    --cd-blue-hover: #7dffa6;
+    --cd-blue-pressed: #b5ffd0;
+    --cd-blue-tint: #0c2213;
+    --cd-blue-on-dark: #39ff7a;
+
+    --cd-red: #ff6b6b;
+    --cd-red-tint: #2a0d0d;
+    --cd-red-border: #6b2020;
+
+    --cd-green: #39ff7a;
+    --cd-green-tint: #0c2213;
+    --cd-green-border: #1d6b33;
+
+    --cd-ink: #b8ffcc;
+    --cd-text: #33e86b;
+    --cd-muted: #1fb352;
+    --cd-line: #164a24;
+    --cd-line-strong: #22773a;
+    --cd-page: #030805;
+    --cd-surface: #07120a;
+    --cd-neutral-tint: #0d1f12;
+    --cd-header-bg: #020403;
+    --cd-on-header: #39ff7a;
+    --cd-shadow: 0 0 0 1px rgba(57, 255, 122, 0.08);
+    --cd-radius: 4px;
+    --cd-radius-sm: 3px;
+
+    --bs-emphasis-color: var(--cd-ink);
+    --bs-secondary-color: var(--cd-muted);
+    --bs-border-color: var(--cd-line);
+    --bs-primary: #39ff7a;
+    --bs-primary-rgb: 57, 255, 122;
+    --bs-success: #39ff7a;
+    --bs-success-rgb: 57, 255, 122;
+    --bs-danger: #ff6b6b;
+    --bs-danger-rgb: 255, 107, 107;
+    --bs-link-color: #39ff7a;
+    --bs-link-color-rgb: 57, 255, 122;
+    --bs-link-hover-color: #7dffa6;
+    --bs-link-hover-color-rgb: 125, 255, 166;
+    --bs-table-hover-bg: var(--cd-blue-tint);
+}
+
+[data-theme="terminal"] body {
+    text-shadow: 0 0 6px rgba(57, 255, 122, 0.25);
+}
+
+[data-theme="terminal"] .site-header {
+    text-shadow: 0 0 6px rgba(57, 255, 122, 0.45);
 }

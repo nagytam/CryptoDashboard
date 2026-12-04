@@ -7,15 +7,15 @@ using Microsoft.JSInterop;
 namespace CryptoDashboard.Services;
 
 /// <summary>
-/// The holdings, the watchlist and the price alerts of this visitor. They are kept in this browser's localStorage,
+/// The holdings and the price alerts of this visitor. They are kept in this browser's localStorage,
 /// one JSON document per list, and never sent to the server. The lists are held in memory once loaded, so every
 /// part of the app reads the same copy; each change raises <see cref="Changed"/>.
 /// </summary>
 public sealed class PersonalData(IJSRuntime js)
 {
     private const string HoldingsKey = "cryptodashboard.holdings";
-    private const string WatchlistKey = "cryptodashboard.watchlist";
     private const string AlertsKey = "cryptodashboard.alerts";
+    private const string PortfolioAlertsKey = "cryptodashboard.portfolio-alerts";
 
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
     {
@@ -26,15 +26,14 @@ public sealed class PersonalData(IJSRuntime js)
 
     public IReadOnlyList<Holding> Holdings { get; private set; } = [];
 
-    /// <summary>The symbols on the watchlist, in the order they were added.</summary>
-    public IReadOnlyList<string> Watchlist { get; private set; } = [];
-
     public IReadOnlyList<PriceAlert> Alerts { get; private set; } = [];
+
+    public IReadOnlyList<PortfolioAlert> PortfolioAlerts { get; private set; } = [];
 
     /// <summary>Raised after any of the lists changes, whether or not the browser kept the change.</summary>
     public event Action? Changed;
 
-    /// <summary>Reads the three lists once. Later calls do nothing. Entries that fail validation are dropped.</summary>
+    /// <summary>Reads the two lists once. Later calls do nothing. Entries that fail validation are dropped.</summary>
     public async Task LoadAsync()
     {
         if (_loaded)
@@ -46,12 +45,11 @@ public sealed class PersonalData(IJSRuntime js)
         Holdings = (await ReadAsync<Holding>(HoldingsKey))
             .Where(holding => HoldingRules.Check(holding).Count == 0)
             .ToList();
-        Watchlist = (await ReadAsync<string>(WatchlistKey))
-            .Where(symbol => !string.IsNullOrWhiteSpace(symbol))
-            .Distinct(StringComparer.Ordinal)
-            .ToList();
         Alerts = (await ReadAsync<PriceAlert>(AlertsKey))
-            .Where(alert => PriceAlerts.IsValid(alert.Symbol, alert.Threshold))
+            .Where(PriceAlerts.IsValid)
+            .ToList();
+        PortfolioAlerts = (await ReadAsync<PortfolioAlert>(PortfolioAlertsKey))
+            .Where(CryptoDashboard.Domain.Alerts.PortfolioAlerts.IsValid)
             .ToList();
         Changed?.Invoke();
     }
@@ -60,11 +58,11 @@ public sealed class PersonalData(IJSRuntime js)
     public Task<bool> SetHoldingsAsync(IReadOnlyList<Holding> holdings) =>
         SaveAsync(HoldingsKey, holdings, list => Holdings = list);
 
-    public Task<bool> SetWatchlistAsync(IReadOnlyList<string> symbols) =>
-        SaveAsync(WatchlistKey, symbols, list => Watchlist = list);
-
     public Task<bool> SetAlertsAsync(IReadOnlyList<PriceAlert> alerts) =>
         SaveAsync(AlertsKey, alerts, list => Alerts = list);
+
+    public Task<bool> SetPortfolioAlertsAsync(IReadOnlyList<PortfolioAlert> alerts) =>
+        SaveAsync(PortfolioAlertsKey, alerts, list => PortfolioAlerts = list);
 
     /// <summary>
     /// Sets the list in memory first, so the app shows the change at once, then stores it. A refused store is

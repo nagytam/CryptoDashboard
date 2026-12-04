@@ -33,6 +33,7 @@ Feature: Navigation
       | ai-model       | AI model           |
       | settings       | Settings           |
       | disclaimer     | Disclaimer         |
+      | alerts         | Price alerts       |
 
   Scenario: An unknown address explains that the page was not found
     Given I open the page "no-such-page"

@@ -1,11 +1,11 @@
 @using System.Globalization
 @using CryptoDashboard.Localization
 @using CryptoDashboard.Services
-@inject LanguageStore Store
-@inject NavigationManager Navigation
+@inject LanguageState Language
 
 <div class="language-selector">
     <label class="visually-hidden" for="language-select">@T("Language")</label>
+    <Icon Name="globe" Class="language-icon" Size="16" />
     <select id="language-select" class="form-select form-select-sm language-select" value="@_current"
             @onchange="OnLanguageChangedAsync">
         @foreach (var language in Languages.All)
@@ -13,7 +13,6 @@
             <option value="@language.Code">@language.Name</option>
         }
     </select>
-    <span class="language-note">@T("Reloads the page")</span>
     @if (_saveFailed)
     {
         <span class="small language-warning" role="status">@T("The browser would not store the language, so it was not saved.")</span>
@@ -28,8 +27,8 @@
         _current = Languages.Normalize(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
 
     /// <summary>
-    /// Stores the chosen language and reloads the page, so that every text, including the ones rendered
-    /// once at startup, is shown in it. The page keeps its address, and the saved settings stay as they are.
+    /// Applies the chosen language at once. The app is drawn again, so this selector is replaced too,
+    /// and it starts again with the new language selected.
     /// </summary>
     private async Task OnLanguageChangedAsync(ChangeEventArgs e)
     {
@@ -39,12 +38,9 @@
             return;
         }
 
-        if (!await Store.SaveAsync(code))
+        if (!await Language.ChangeAsync(code))
         {
             _saveFailed = true;
-            return;
         }
-
-        Navigation.NavigateTo(Navigation.Uri, forceLoad: true);
     }
 }

@@ -1,6 +1,7 @@
 using CryptoDashboard.Application.Forecasting;
 using CryptoDashboard.Domain.Prices;
 using CryptoDashboard.Infrastructure.Forecasting;
+using CryptoDashboard.Infrastructure.Prices;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace CryptoDashboard.Infrastructure.Tests;
@@ -137,6 +138,25 @@ public class MlNetPriceForecasterTests
         var coin = Coin(Enumerable.Range(0, 120).Select(i => 10m + i).ToArray());
 
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => new MlNetPriceForecaster().Forecast(coin, horizonDays));
+    }
+
+    [TestMethod]
+    public void Forecast_AndBacktest_OfEveryEmbeddedCoin_AtTheLongestHorizon_StayFinite()
+    {
+        // The recursive path can diverge for some origins of the real history. It must not overflow the prices.
+        var forecaster = new MlNetPriceForecaster();
+        var coins = new EmbeddedPriceHistory().Coins;
+        Assert.IsTrue(coins.Count > 0);
+
+        foreach (var coin in coins)
+        {
+            var forecast = forecaster.Forecast(coin, ForecastRules.MaxHorizonDays);
+            Assert.IsNotNull(forecast, coin.Symbol);
+            Assert.AreEqual(ForecastRules.MaxHorizonDays, forecast.Points.Count);
+
+            var backtest = forecaster.Backtest(coin, ForecastRules.MaxHorizonDays);
+            Assert.IsNotNull(backtest, coin.Symbol);
+        }
     }
 
     /// <summary>A coin whose candles run on consecutive days from <see cref="FirstDay"/>, with the given closes.</summary>

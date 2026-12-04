@@ -13,8 +13,9 @@ public static class DisplayFormat
     /// <summary>The number notation of the current UI language.</summary>
     private static NumberFormatInfo Numbers => CultureInfo.CurrentUICulture.NumberFormat;
 
+    /// <summary>A price. The size is judged by the absolute value, so a loss keeps the same grouping and decimals as a gain.</summary>
     public static string Price(decimal value) =>
-        value >= 1
+        Math.Abs(value) >= 1
             ? value.ToString("#,##0.00", Numbers)
             : value.ToString("0.0000##", Numbers);
 

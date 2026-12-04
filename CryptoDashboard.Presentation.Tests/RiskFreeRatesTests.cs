@@ -8,7 +8,7 @@ namespace CryptoDashboard.Presentation.Tests;
 [TestClass]
 public class RiskFreeRatesTests
 {
-    private static IReadOnlyList<CountryRiskFreeRate> Rates => new EmbeddedRiskFreeRates().Latest;
+    private static IReadOnlyList<CountryRiskFreeRate> Rates => new EmbeddedCountryRiskFreeRates().Latest;
 
     [TestMethod]
     public void Rates_HaveOneEntryPerCountryCode()

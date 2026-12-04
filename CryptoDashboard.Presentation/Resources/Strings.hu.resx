@@ -346,8 +346,8 @@
   <data name="Indicator" xml:space="preserve">
     <value>Mutató</value>
   </data>
-  <data name="Correlation between the year-over-year changes of the money supply, the national debt, inflation and the selected coin's price, over the dates they share. Coin prices are the last close of each month. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
-    <value>A pénzmennyiség, az államadósság, az infláció és a kiválasztott érme árfolyamának éves változásainak korrelációja a közös időpontokon. Az árfolyam az egyes hónapok utolsó záróára. Az 1 azt jelenti, hogy együtt mozognak, a -1 azt, hogy ellentétesen, a 0 közeli értékek pedig kevés lineáris kapcsolatot jeleznek. A zárójelben a közös időpontok száma látszik. A korreláció nem mutat okot, és nem előrejelzés. A teljes beágyazott történet szerepel, nem a diagram tartománya.</value>
+  <data name="Correlation between the year-over-year changes of the money supply, the national debt, inflation, the US Treasury yields and the selected coin's price, over the dates they share. Coin prices are the last close of each month, and the yields are the last yield of each month. Yield changes are in percentage points. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
+    <value>Korreláció a pénzmennyiség, az állami adósság, az infláció, az amerikai állampapír-hozamok és a kiválasztott kriptovaluta árfolyamának egy évvel korábbihoz képesti változásai között, a közös dátumokon. A kriptovaluták árfolyama minden hónap utolsó záróára, a hozamok pedig minden hónap utolsó értékére vonatkoznak. A hozamváltozások százalékpontban értendők. Az 1 azt jelenti, hogy a két mutató együtt mozog, a -1 ellentétes irányú mozgást, a 0 közeli értékek pedig csekély lineáris kapcsolatot. A zárójelben lévő szám a közös dátumok számát mutatja. A korreláció nem mutat okot, és nem előrejelzés. A beépített teljes történet kerül felhasználásra, nem a diagram tartománya.</value>
   </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>A böngésző nem tudta menteni a beállítást, ezért nem lett mentve.</value>
@@ -1252,9 +1252,6 @@
   <data name="The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level." xml:space="preserve">
     <value>A jelzőszintek és százalékaik a legutóbbi záróáron alapulnak: {0}. Minden sor megnevezi a szintet adó stratégiát.</value>
   </data>
-  <data name="The newest daily candle of this coin is from {0}, more than {1} days ago. The prices may be out of date." xml:space="preserve">
-    <value>Az érme legfrissebb napi gyertyája {0}-i, {1} napnál régebbi. Az árak elavultak lehetnek.</value>
-  </data>
   <data name="Choose a daily source in Settings to export its prices." xml:space="preserve">
     <value>Válasszon napi forrást a beállításokban, hogy exportálhassa az árait.</value>
   </data>
@@ -1291,8 +1288,11 @@
   <data name="Circulating supply figures" xml:space="preserve">
     <value>Forgalomban lévő mennyiség adatai</value>
   </data>
-  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page does not give a date for each figure. These figures are not live data and can be out of date." xml:space="preserve">
-    <value>A piaci kapitalizációs oldalon használt forgalomban lévő mennyiséget kézzel, becsült értékekként írjuk be. Az oldal nem jelöli minden értékhez a dátumot. Ezek az adatok nem élő adatok, és elavultak lehetnek.</value>
+  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page shows the date each figure was set and where it came from. These figures are not live data and can be out of date." xml:space="preserve">
+    <value>A piaci kapitalizációs oldalon használt forgalomban lévő mennyiséget kézzel, becsült értékekként írjuk be. Az oldal minden értékhez megjeleníti, hogy mikor lett beírva, és honnan származik. Ezek nem élő adatok, és elavultak lehetnek.</value>
+  </data>
+  <data name="The sources, licences and attribution are listed in the third-party notices." xml:space="preserve">
+    <value>A források, licencek és a szerzőségi megjelölések a harmadik féltől származó összetevők közleményeiben találhatók.</value>
   </data>
   <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
     <value>Az előrejelzési oldal egy coin múltbeli napi záróárainak illesztett statisztikai modellt mutat. Nem ismeri a híreket, eseményeket és a piaci körülményeket. A sávja a közelmúltbeli volatilitás becslése, nem garancia a jövőbeli árra, és az oldal nem mutatja, mennyire volt pontos a modell a múltban.</value>
@@ -1597,9 +1597,6 @@
   <data name="Cost" xml:space="preserve">
     <value>Költség</value>
   </data>
-  <data name="Amount times purchase price, where it is known" xml:space="preserve">
-    <value>Mennyiség szorozva a vételi árral, ahol ismert</value>
-  </data>
   <data name="Profit or loss" xml:space="preserve">
     <value>Nyereség vagy veszteség</value>
   </data>
@@ -1720,26 +1717,8 @@
   <data name="Current prices, live where streamed" xml:space="preserve">
     <value>Aktuális árfolyamok, élőben ahol érhető el</value>
   </data>
-  <data name="Watchlist" xml:space="preserve">
-    <value>Figyelőlista</value>
-  </data>
-  <data name="The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
-    <value>Az Ön által követett kriptovaluták, valamint árriasztások, amelyek jeleznek, ha egy kriptovaluta elér egy megadott szintet. A riasztások az élő árfolyamokat használják, ezért akkor is működnek, ha az oldal nyitva van egy böngészőlapon, bármely oldalon. Ha az oldal zárva van, nem futnak.</value>
-  </data>
-  <data name="Loading the watchlist…" xml:space="preserve">
-    <value>Figyelőlista betöltése…</value>
-  </data>
   <data name="No price history has been embedded in this build, so there are no coins to follow." xml:space="preserve">
     <value>Ebben a verzióban nincs beágyazott árfolyamelőzmény, ezért nincs követhető kriptovaluta.</value>
-  </data>
-  <data name="Watched coins" xml:space="preserve">
-    <value>Követett kriptovaluták</value>
-  </data>
-  <data name="Add to watchlist" xml:space="preserve">
-    <value>Hozzáadás a figyelőlistához</value>
-  </data>
-  <data name="Nothing is watched yet." xml:space="preserve">
-    <value>Még nincs követett kriptovaluta.</value>
   </data>
   <data name="1 day" xml:space="preserve">
     <value>1 nap</value>
@@ -1749,12 +1728,6 @@
   </data>
   <data name="30 days" xml:space="preserve">
     <value>30 nap</value>
-  </data>
-  <data name="Remove" xml:space="preserve">
-    <value>Eltávolítás</value>
-  </data>
-  <data name="Changes are measured between daily closes. The price is live while the realtime feed streams the coin." xml:space="preserve">
-    <value>A változások napi záróárfolyamok között számítódnak. Az ár élő, amíg a valós idejű adatfolyam közvetíti a kriptovalutát.</value>
   </data>
   <data name="Price alerts" xml:space="preserve">
     <value>Árriasztások</value>
@@ -1953,5 +1926,164 @@
   </data>
   <data name="Select at least one currency to chart it." xml:space="preserve">
     <value>Válasszon legalább egy devizát a megjelenítéshez.</value>
+  </data>
+  <data name="Price alerts tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
+    <value>Az árriasztások értesítenek, ha egy kriptovaluta eléri az Ön által megadott szintet. A riasztások az élő árakat használják, ezért akkor is működnek, ha ez az oldal nyitva van egy böngészőfülön, bármelyik oldalon. Ha az oldal zárva van, nem futnak.</value>
+  </data>
+  <data name="Loading the alerts…" xml:space="preserve">
+    <value>Riasztások betöltése…</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Megjelenés</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="The colours of the whole app. The theme applies to every page at once and is kept in this browser. The default is the light look the app has always had." xml:space="preserve">
+    <value>Az alkalmazás színei. A téma egyszerre érvényes minden oldalon, és ebben a böngészőben tárolódik. Az alapértelmezett a világos megjelenés, amely mindig is ilyen volt.</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Alapértelmezett</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Sötét</value>
+  </data>
+  <data name="Terminal (green)" xml:space="preserve">
+    <value>Terminál (zöld)</value>
+  </data>
+  <data name="A dark background with light text." xml:space="preserve">
+    <value>Sötét háttér világos szöveggel.</value>
+  </data>
+  <data name="A black background with green text, in a monospace font." xml:space="preserve">
+    <value>Fekete háttér zöld szöveggel, fix szélességű betűtípusban.</value>
+  </data>
+  <data name="Light background with blue accents." xml:space="preserve">
+    <value>Világos háttér kék kiemelésekkel.</value>
+  </data>
+  <data name="Measured as" xml:space="preserve">
+    <value>Mérték</value>
+  </data>
+  <data name="USD level" xml:space="preserve">
+    <value>Szint USD-ben</value>
+  </data>
+  <data name="Percent change" xml:space="preserve">
+    <value>Változás százalékban</value>
+  </data>
+  <data name="The price of this coin is not known yet, so a percentage alert cannot be set." xml:space="preserve">
+    <value>Ennek a coinnak még nincs ismert ára, ezért százalékos riasztás nem állítható be.</value>
+  </data>
+  <data name="Choose a coin and a level above zero. A percentage fall must stay below 100." xml:space="preserve">
+    <value>Válasszon coint, és 0-nál nagyobb szintet. A százalékos csökkenés 100 alatt maradjon.</value>
+  </data>
+  <data name="{0} {1} USD, {2}% from {3} USD" xml:space="preserve">
+    <value>{0} {1} USD, {3} USD-hoz képest {2}%</value>
+  </data>
+  <data name="Portfolio value alerts" xml:space="preserve">
+    <value>Portfolio-értékriasztások</value>
+  </data>
+  <data name="Fires when the portfolio value" xml:space="preserve">
+    <value>Akkor aktiválódik, ha a portfólió értéke</value>
+  </data>
+  <data name="A portfolio alert fires once, when the total value of your holdings first reaches the level. The value uses the live prices, as the Portfolio page does." xml:space="preserve">
+    <value>A portfoliriasztás egyszer szólal meg, amikor a birtokai összértéke először eléri a szintet. Az értéket az élő árfolyamokkal számolja, ahogy a Portfólió oldal is.</value>
+  </data>
+  <data name="No portfolio alerts yet." xml:space="preserve">
+    <value>Még nincs portfólióriasztás.</value>
+  </data>
+  <data name="Current portfolio value: {0} USD" xml:space="preserve">
+    <value>Aktuális portfólióérték: {0} USD</value>
+  </data>
+  <data name="Choose a level above zero." xml:space="preserve">
+    <value>Adjon meg 0-nál nagyobb szintet.</value>
+  </data>
+  <data name="The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first." xml:space="preserve">
+    <value>A portfólió értéke még nem ismert, ezért százalékos riasztás nem állítható be. Előbb adjon hozzá egy birtokot ismert árral.</value>
+  </data>
+  <data name="A percentage fall must stay below 100." xml:space="preserve">
+    <value>A százalékos csökkenés 100 alatt maradjon.</value>
+  </data>
+  <data name="Portfolio alert: the portfolio is worth {0} USD. Your alert: {1}." xml:space="preserve">
+    <value>Portfólióriasztás: a portfólió értéke {0} USD. Az Ön riasztása: {1}.</value>
+  </data>
+  <data name="Institute (optional)" xml:space="preserve">
+    <value>Intézmény (opcionális)</value>
+  </data>
+  <data name="Account (optional)" xml:space="preserve">
+    <value>Számla (opcionális)</value>
+  </data>
+  <data name="The institute can be at most {0} characters." xml:space="preserve">
+    <value>Az intézmény neve legfeljebb {0} karakter lehet.</value>
+  </data>
+  <data name="The account can be at most {0} characters." xml:space="preserve">
+    <value>A számla neve legfeljebb {0} karakter lehet.</value>
+  </data>
+  <data name="Holding {0}: the institute can be at most {1} characters." xml:space="preserve">
+    <value>{0}. tétel: az intézmény neve legfeljebb {1} karakter lehet.</value>
+  </data>
+  <data name="Holding {0}: the account can be at most {1} characters." xml:space="preserve">
+    <value>{0}. tétel: a számla neve legfeljebb {1} karakter lehet.</value>
+  </data>
+  <data name="The US Treasury yields are the constant maturity yields of 1, 5, 10 and 20 years, taken from the US Treasury through FRED. They are the risk-free benchmark: the yield an investor gets from a US government security with no credit risk. They are not a forecast." xml:space="preserve">
+    <value>Az amerikai állampapírhozamok 1, 5, 10 és 20 éves állandó lejáratú hozamok, az amerikai Pénzügyminisztériumtól, a FRED-en keresztül. Ők a kockázatmentes referenciaérték: az a hozam, amelyet egy hitelkockázat nélküli amerikai állampapír ad a befektetőnek. Nem előrejelzések.</value>
+  </data>
+  <data name="US Treasury yields (risk-free rates)" xml:space="preserve">
+    <value>Amerikai állampapírhozamok (kockázatmentes kamatok)</value>
+  </data>
+  <data name="The US Treasury yields are in percent per year and share the right-hand axis with inflation." xml:space="preserve">
+    <value>Az amerikai állampapírhozamok évi százalékban értendők, és a jobb oldali tengelyt osztják az inflációval.</value>
+  </data>
+  <data name="Inflation and yields (%)" xml:space="preserve">
+    <value>Infláció és hozamok (%)</value>
+  </data>
+  <data name="Yield (%)" xml:space="preserve">
+    <value>Hozam (%)</value>
+  </data>
+  <data name="{0}-year Treasury yield" xml:space="preserve">
+    <value>{0} éves amerikai állampapírhozam</value>
+  </data>
+  <data name="Central bank rate decisions" xml:space="preserve">
+    <value>Központi bankok kamatdöntési napjai</value>
+  </data>
+  <data name="The days on which the US Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank announce their policy rate decisions. Each bank sets its dates and can change them, so check the bank's own page. The first decision of each bank is marked Next. The Federal Reserve's October 2027 meeting is a strategy meeting without a decision and is not listed." xml:space="preserve">
+    <value>Azok a napok, amikor az amerikai Federal Reserve, a Bank of England, a Svájci Nemzeti Bank és az Európai Központi Bank közzéteszi alapkamat-döntéseit. Minden bank maga állapítja meg a napjait, és változtathatja őket, ezért nézze meg a bank oldalát. Minden bank első döntése a Következő jelölést kapja. A Federal Reserve 2027. októberi ülése stratégiai ülés döntés nélkül, ezért nem szerepel a listában.</value>
+  </data>
+  <data name="No upcoming rate decisions are listed in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincs közelgő kamatdöntés.</value>
+  </data>
+  <data name="Central bank" xml:space="preserve">
+    <value>Központi bank</value>
+  </data>
+  <data name="US Treasury yield data source" xml:space="preserve">
+    <value>Az amerikai állampapírhozamok adatforrása</value>
+  </data>
+  <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Gazdaság oldal a kockázatmentes referenciaérték amerikai állampapírhozamait mutatja a itt kiválasztott forrásból. Adatai előre le vannak töltve, és be vannak ágyazva az alkalmazásba.</value>
+  </data>
+  <data name="The live price of this coin has not arrived yet, so a percentage alert cannot be set. It is measured from a live price, which the realtime feed must stream." xml:space="preserve">
+    <value>Ennek a pénznemnek az élő árfolyama még nem érkezett meg, ezért százalékos riasztás nem állítható be. Élő árfolyamból mérjük, amelyet a valós idejű adatfolyamnak kell szolgáltatnia.</value>
+  </data>
+  <data name="The live price of every holding has not arrived yet, so a percentage portfolio alert cannot be set. It is measured from live prices only." xml:space="preserve">
+    <value>Minden tétel élő árfolyama még nem érkezett meg, ezért százalékos portfólióriasztás nem állítható be. Csak élő árfolyamokból mérjük.</value>
+  </data>
+  <data name="Amount times purchase price, for {0} of {1} priced holdings" xml:space="preserve">
+    <value>Mennyiség × vételi ár, {1} árazott tételből {0}-re</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="Markets" xml:space="preserve">
+    <value>Piacok</value>
+  </data>
+  <data name="Economy and regulation" xml:space="preserve">
+    <value>Gazdaság és szabályozás</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Eszközök</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Általános</value>
+  </data>
+  <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
+    <value>A módosított paraméterei megmaradtak, ezért {0} nem kapta meg az optimális értékeit. Az alkalmazáshoz kattintson az „Optimális értékek visszaállítása” gombra.</value>
   </data>
 </root>

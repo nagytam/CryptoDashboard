@@ -1,5 +1,6 @@
 using CryptoDashboard.Scenarios.Tests.Support;
 using Microsoft.Playwright;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Reqnroll;
 
 namespace CryptoDashboard.Scenarios.Tests.Steps;
@@ -26,9 +27,18 @@ public sealed class BrowserSteps(ScenarioContext scenario)
         await Page.GotoAsync(new Uri(Browser.BaseAddress, route).ToString());
     }
 
+    // A page opened by its address, for when the header menu cannot be used, e.g. while a banner covers it.
+    [When("I go to the page {string}")]
+    public async Task WhenIGoToThePage(string route)
+    {
+        await Page.GotoAsync(new Uri(Browser.BaseAddress, route).ToString());
+    }
+
     [When("I click {string} in the main menu")]
     public async Task WhenIClickInTheMainMenu(string menuItem)
     {
+        // The menu panel is only on the page while it is open, so it is opened first.
+        await Page.GetByRole(AriaRole.Button, new() { Name = "Menu", Exact = true }).ClickAsync();
         await Page.Locator("nav[aria-label='Main']")
             .GetByRole(AriaRole.Link, new() { Name = menuItem, Exact = true })
             .ClickAsync();
@@ -72,6 +82,28 @@ public sealed class BrowserSteps(ScenarioContext scenario)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }).First)
             .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+    }
+
+    [When("I choose the language {string}")]
+    public async Task WhenIChooseTheLanguage(string language)
+    {
+        // A marker on the window is lost when the page reloads, so it shows whether the page was reloaded.
+        await Page.EvaluateAsync("window.languageTestMarker = 'kept'");
+        await Page.Locator("#language-select").SelectOptionAsync(new SelectOptionValue { Label = language });
+    }
+
+    [Then("I see the button {string}")]
+    public async Task ThenISeeTheButton(string name)
+    {
+        await Assertions.Expect(Page.GetByRole(AriaRole.Button, new() { Name = name, Exact = true }))
+            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+    }
+
+    [Then("the page was not reloaded")]
+    public async Task ThenThePageWasNotReloaded()
+    {
+        var marker = await Page.EvaluateAsync<string?>("window.languageTestMarker ?? null");
+        Assert.AreEqual("kept", marker, "The page was reloaded: the window marker is gone.");
     }
 
     [Then("I see the text {string}")]

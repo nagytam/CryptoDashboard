@@ -14,7 +14,7 @@ public class RealtimeSubscriptionsTests
         var subscriptions = new RealtimeSubscriptions(service);
 
         subscriptions.Set(RealtimeOwners.LivePage, ["BTCUSDT"], ["Binance"]);
-        subscriptions.Set(RealtimeOwners.WatchAndAlerts, ["ETHUSDT", "BTCUSDT"], ["Binance"]);
+        subscriptions.Set(RealtimeOwners.Alerts, ["ETHUSDT", "BTCUSDT"], ["Binance"]);
 
         CollectionAssert.AreEqual(new[] { "BTCUSDT", "ETHUSDT" }, feed.Requests.Last().ToArray());
 
@@ -24,7 +24,7 @@ public class RealtimeSubscriptionsTests
             "the coin still needed by the alerts keeps streaming");
         Assert.AreNotEqual(LiveFeedState.Stopped, service.State, "the stream is still open for the alerts");
 
-        subscriptions.Clear(RealtimeOwners.WatchAndAlerts);
+        subscriptions.Clear(RealtimeOwners.Alerts);
         Assert.AreEqual(LiveFeedState.Stopped, service.State, "no owner needs a stream, so it stops");
     }
 

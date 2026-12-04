@@ -1,0 +1,92 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Services
+@using static CryptoDashboard.Components.LiveFormat
+
+<section class="card live-chart-card mb-3" aria-labelledby="live-chart-heading">
+    <div class="card-body">
+        <div class="chart-toolbar">
+            <div>
+                <h2 class="h5 mb-0" id="live-chart-heading">@T("Live chart")</h2>
+                <div class="chart-hint">@F("The last {0} ticks, newest on the right.", HistoryLength)</div>
+            </div>
+            @if (HistoryCount >= 2)
+            {
+                <div class="small text-muted live-chart-scale">
+                    <span>@F("High {0}", ChartMax)</span> · <span>@F("Low {0}", ChartMin)</span>
+                </div>
+            }
+        </div>
+
+        @if (HistoryCount < 2)
+        {
+            <p class="text-muted mb-0">@T("Need at least two ticks to draw the chart.")</p>
+        }
+        else
+        {
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <span class="chart-hint">@T("Drag or scroll to zoom and pan on both the time and the price axis. Reset returns to the full window.")</span>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-testid="@TestIds.LivePriceChartReset"
+                        @onclick="() => OnReset.InvokeAsync()">@T("Reset zoom")</button>
+            </div>
+            <div data-testid="@TestIds.LivePriceChart">
+                <SfChart @key="@($"{Symbol}-{ChartKey}")"
+                         Height="320px"
+                         Width="100%"
+                         EnableAnimation="false"
+                         Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                    <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                       LabelFormat="HH:mm:ss"
+                                       Title="@T("Time, UTC")"
+                                       EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                    <ChartPrimaryYAxis LabelFormat="@PriceLabelFormat" Title="@F("Price ({0})", Quote)" />
+                    <ChartTooltipSettings Enable="true" />
+                    <ChartZoomSettings EnableSelectionZooming="true"
+                                       EnablePan="true"
+                                       EnableMouseWheelZooming="true" />
+                    <ChartLegendSettings Visible="false" />
+                    <ChartSeriesCollection>
+                        <ChartSeries DataSource="@Points"
+                                     Type="ChartSeriesType.Line"
+                                     Name="@CoinSymbol"
+                                     XName="Date"
+                                     YName="Value"
+                                     Fill="@TrendColor(WindowTrend)"
+                                     Width="2" />
+                    </ChartSeriesCollection>
+                </SfChart>
+            </div>
+        }
+        <p class="small text-muted mt-3 mb-0">@T("Green means the price rose since the previous tick, red means it fell.")</p>
+    </div>
+</section>
+
+@code {
+    /// <summary>The number of ticks the feed keeps for the chart.</summary>
+    [Parameter] public int HistoryLength { get; set; }
+
+    [Parameter] public int HistoryCount { get; set; }
+
+    /// <summary>The selected coin. Its chart is rebuilt when the coin changes.</summary>
+    [Parameter, EditorRequired] public string Symbol { get; set; } = "";
+
+    /// <summary>Bumped by the reset button, which rebuilds the chart and so drops the zoom and pan.</summary>
+    [Parameter] public int ChartKey { get; set; }
+
+    [Parameter] public IReadOnlyList<ChartPoint> Points { get; set; } = [];
+
+    [Parameter, EditorRequired] public string ChartMin { get; set; } = "";
+
+    [Parameter, EditorRequired] public string ChartMax { get; set; } = "";
+
+    [Parameter, EditorRequired] public string PriceLabelFormat { get; set; } = "";
+
+    [Parameter, EditorRequired] public string Quote { get; set; } = "";
+
+    [Parameter, EditorRequired] public string CoinSymbol { get; set; } = "";
+
+    /// <summary>The sign of the change over the live window, which picks the line colour.</summary>
+    [Parameter] public int WindowTrend { get; set; }
+
+    [Parameter] public EventCallback OnReset { get; set; }
+}

@@ -10,4 +10,10 @@
     <ProjectReference Include="..\CryptoDashboard.Domain\CryptoDashboard.Domain.csproj" />
   </ItemGroup>
 
+  <!-- The translations are embedded in this assembly, not built as satellite assemblies, so a language the visitor
+       chooses later can be read (see EmbeddedTranslations). -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\*.resx" WithCulture="false" />
+  </ItemGroup>
+
 </Project>

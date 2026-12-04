@@ -26,133 +26,33 @@
     </p>
 </header>
 
+<FreshnessNotice Newest="@SelectedCoin?.Latest?.Date" />
+
 @if (_coins.Count == 0)
 {
     <div class="alert alert-warning">@T("No price history has been embedded in this build.")</div>
 }
 else
 {
-    <div class="card control-panel mb-4">
-        <div>
-            <div class="row g-3">
-                <div class="col-md-6 col-lg-3">
-                    <label class="form-label" for="sim-coin">@T("Coin")</label>
-                    <select id="sim-coin" class="form-select" @bind="_symbol" @bind:after="ApplyOptimalDefaults">
-                        @foreach (var coin in _coins)
-                        {
-                            <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
-                        }
-                    </select>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <label class="form-label" for="sim-strategy">@T("Strategy")</label>
-                    <select id="sim-strategy" class="form-select" @bind="_strategy">
-                        <option value="@StrategyKind.BuyAndHold">@T("Buy and hold")</option>
-                        <option value="@StrategyKind.SmaCrossover">@T("SMA crossover (trend following)")</option>
-                        <option value="@StrategyKind.RsiMeanReversion">@T("RSI mean reversion")</option>
-                    </select>
-                </div>
-                <div class="col-6 col-lg-3">
-                    <label class="form-label" for="sim-investment">@T("Initial buy (USD)")</label>
-                    <input id="sim-investment" type="number" min="1" step="any" class="@InputClass("sim-investment", "form-control")" @bind="_investment" />
-                    @FieldError("sim-investment")
-                </div>
-                <div class="col-6 col-lg-3">
-                    <label class="form-label" for="sim-fee">@T("Fee per trade (%)")</label>
-                    <input id="sim-fee" type="number" min="0" max="99" step="0.01" class="@InputClass("sim-fee", "form-control")" @bind="_feePercent" />
-                    @FieldError("sim-fee")
-                </div>
-            </div>
+    <SimulatorControlPanel Coins="@_coins"
+                           Form="@_form"
+                           Errors="@FieldErrors"
+                           OptimalFitted="@_optimalFitted"
+                           DailySource="@_dailySource"
+                           Optimizing="@_optimizing"
+                           Progress="@_progress"
+                           StrategyLabel="@_strategyLabel"
+                           Range="@_range"
+                           OnCoinChanged="@OnCoinSelected"
+                           OnRangeSelected="@SelectRange"
+                           OnRestoreOptimal="@RestoreOptimalDefaults"
+                           OnOptimize="@AutoOptimizeAsync"
+                           OnRun="@Run" />
 
-            @if (_strategy == StrategyKind.SmaCrossover)
-            {
-                <div class="row g-3 mt-0">
-                    <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-fast">@T("Fast average (days)")</label>
-                        <input id="sim-fast" type="number" min="1" step="1" class="@InputClass("sim-fast", "form-control")" @bind="_fastPeriod" />
-                        @FieldError("sim-fast")
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-slow">@T("Slow average (days)")</label>
-                        <input id="sim-slow" type="number" min="2" step="1" class="@InputClass("sim-slow", "form-control")" @bind="_slowPeriod" />
-                        @FieldError("sim-slow")
-                    </div>
-                </div>
-            }
-            else if (_strategy == StrategyKind.RsiMeanReversion)
-            {
-                <div class="row g-3 mt-0">
-                    <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-rsi-period">@T("RSI period (days)")</label>
-                        <input id="sim-rsi-period" type="number" min="2" step="1" class="@InputClass("sim-rsi-period", "form-control")" @bind="_rsiPeriod" />
-                        @FieldError("sim-rsi-period")
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-oversold">@T("Buy below RSI")</label>
-                        <input id="sim-oversold" type="number" min="1" max="99" step="1" class="@InputClass("sim-oversold", "form-control")" @bind="_oversold" />
-                        @FieldError("sim-oversold")
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <label class="form-label" for="sim-overbought">@T("Sell above RSI")</label>
-                        <input id="sim-overbought" type="number" min="1" max="99" step="1" class="@InputClass("sim-overbought", "form-control")" @bind="_overbought" />
-                        @FieldError("sim-overbought")
-                    </div>
-                </div>
-            }
-
-            @if (_strategy != StrategyKind.BuyAndHold && OptimalDefaults.For(_symbol) is not null)
-            {
-                @if (_optimalFitted)
-                {
-                    <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mt-2">
-                        <span>@T("Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history.")</span>
-                        <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@_optimizing"
-                                @onclick="RestoreOptimalDefaults">@T("Restore optimal values")</button>
-                    </div>
-                }
-                else
-                {
-                    <div class="small text-muted mt-2">
-                        @F("The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}.", _dailySource)
-                    </div>
-                }
-            }
-
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
-                <div class="btn-group" role="group" aria-label="@(T("Simulation period"))">
-                    @foreach (var range in Ranges)
-                    {
-                        <button type="button"
-                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
-                                aria-pressed="@(range == _range)"
-                                @onclick="() => SelectRange(range)">@range.Label</button>
-                    }
-                </div>
-                <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-outline-primary" disabled="@(_optimizing || FieldErrors.Count > 0)"
-                            @onclick="AutoOptimizeAsync">@T("Optimise parameters")</button>
-                    <button type="button" class="btn btn-primary" disabled="@(_optimizing || FieldErrors.Count > 0)" @onclick="Run">@T("Run simulation")</button>
-                </div>
-            </div>
-
-            <p class="small text-muted mt-2 mb-0">
-                @T("Optimise parameters searches the parameter grid of the selected strategy over the selected coin and period, fills in the best values and runs the simulation.")
-            </p>
-
-            @if (_optimizing)
-            {
-                <div class="mt-3">
-                    <div class="d-flex justify-content-between small text-muted">
-                        <span>@F("Optimizing {0} parameters…", _strategyLabel)</span>
-                        <span>@((int)(_progress * 100))%</span>
-                    </div>
-                    <div class="progress" role="progressbar" aria-label="@(T("Optimizer progress"))" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@((int)(_progress * 100))">
-                        <div class="progress-bar" style="width: @((int)(_progress * 100))%"></div>
-                    </div>
-                </div>
-            }
-        </div>
-    </div>
+    @if (_editsKept)
+    {
+        <div class="alert alert-info" role="status" data-testid="@TestIds.SimulatorEditsKept">@F("Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them.", SelectedCoin?.Name ?? _form.Symbol)</div>
+    }
 
     @if (IsResultStale)
     {
@@ -170,140 +70,15 @@ else
     {
         @if (_optimizationRows is { Count: > 0 } optimizationRows)
         {
-            <div class="card mb-3">
-                <div class="card-body">
-                    <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
-                        <h2 class="h6 mb-0">@T("Auto optimizer")</h2>
-                        <span class="small text-muted">@F("Searched {0} parameter sets over the selected period. Best first.", _optimizedCount)</span>
-                    </div>
-                    <div class="table-responsive mt-2">
-                        <table class="table table-sm mb-2">
-                            <caption class="visually-hidden">@T("Optimiser results, best first")</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">#</th>
-                                    <th scope="col">@T("Parameters")</th>
-                                    <th scope="col" class="text-end">@T("Final value")</th>
-                                    <th scope="col" class="text-end">@T("Return")</th>
-                                    <th scope="col" class="text-end">@T("Trades")</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @for (var rank = 0; rank < optimizationRows.Count; rank++)
-                                {
-                                    var row = optimizationRows[rank];
-                                    <tr class="@(rank == 0 ? "table-success" : "")">
-                                        <td>@(rank + 1)</td>
-                                        <td>@row.Parameters</td>
-                                        <td class="text-end">$@DisplayFormat.Price(row.FinalValue)</td>
-                                        <td class="text-end @PriceStyle.ChangeClass(row.ReturnPercent)">@DisplayFormat.Percent(row.ReturnPercent)</td>
-                                        <td class="text-end">@row.TradeCount</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="small text-muted">
-                        @T("The best row is applied and simulated above. It was fitted to this same history, so it shows what would have worked in the past, not what will work next.")
-                    </div>
-                </div>
-            </div>
+            <SimulatorOptimizerResults Rows="@optimizationRows" SearchedCount="@_optimizedCount" />
         }
 
-        <div class="row g-3 mb-3">
-            <div class="col-6 col-lg-3">
-                <div class="card stat is-accent">
-                    <div class="stat-label">@T("Final value")</div>
-                    <div class="stat-value">$@DisplayFormat.Price(result.FinalValue)</div>
-                    <div class="small text-muted">@F("from {0}", "$" + DisplayFormat.Price(result.InitialInvestment))</div>
-                </div>
-            </div>
-            <div class="col-6 col-lg-3">
-                <div class="card stat is-accent">
-                    <div class="stat-label">@T("Total return")</div>
-                    <div class="stat-value @PriceStyle.ChangeClass(result.ReturnPercent)">@DisplayFormat.Percent(result.ReturnPercent)</div>
-                    <div class="small text-muted">@T("Buy and hold:") @DisplayFormat.Percent(benchmark.ReturnPercent)</div>
-                </div>
-            </div>
-            <div class="col-6 col-lg-3">
-                <div class="card stat is-accent">
-                    <div class="stat-label">@T("Versus buy and hold")</div>
-                    <div class="stat-value @PriceStyle.ChangeClass(result.FinalValue - benchmark.FinalValue)">
-                        @((result.FinalValue >= benchmark.FinalValue ? "+" : "-"))$@DisplayFormat.Price(Math.Abs(result.FinalValue - benchmark.FinalValue))
-                    </div>
-                    <div class="small text-muted">@T("Buy and hold final value:") $@DisplayFormat.Price(benchmark.FinalValue)</div>
-                </div>
-            </div>
-            <div class="col-6 col-lg-3">
-                <div class="card stat is-accent">
-                    <div class="stat-label">@T("Max drawdown")</div>
-                    <div class="stat-value">@DisplayFormat.Percent(result.MaxDrawdownPercent)</div>
-                    <div class="stat-sub">@F("{0} trades", result.Trades.Count) · @_strategyName</div>
-                </div>
-            </div>
-        </div>
+        <SimulatorSummaryCards Result="@result" Benchmark="@benchmark" StrategyName="@_strategyName" />
 
-        <div class="card mb-4">
-            <div class="card-body">
-                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
-                    <h2 class="h6 mb-0">@T("Compare strategies")</h2>
-                    <span class="small text-muted">@T("Same coin, period, fee and initial buy. Plot each strategy and show its buy and sell signals independently.")</span>
-                </div>
-                <div class="table-responsive mt-2">
-                    <table class="table table-sm align-middle mb-0" data-testid="@TestIds.CompareTable">
-                        <caption class="visually-hidden">@T("Strategies compared over the selected period")</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">@T("Strategy")</th>
-                                <th scope="col" class="text-center">@T("On chart")</th>
-                                <th scope="col" class="text-center">@T("Buy and sell signals")</th>
-                                <th scope="col" class="text-end">@T("Final value")</th>
-                                <th scope="col" class="text-end">@T("Return")</th>
-                                <th scope="col" class="text-end">@T("Trades")</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var run in _runs.Values)
-                            {
-                                <tr>
-                                    <td class="fw-semibold">
-                                        <span class="strategy-swatch" style="background: @run.Color" aria-hidden="true"></span>@run.Name
-                                    </td>
-                                    <td class="text-center">
-                                        @if (run.Kind == StrategyKind.BuyAndHold)
-                                        {
-                                            <span class="small text-muted">@T("Benchmark")</span>
-                                        }
-                                        else
-                                        {
-                                            <input class="form-check-input" type="checkbox" checked="@IsPlotted(run.Kind)"
-                                                   aria-label="@(F("Plot {0} on the chart", ShortName(run.Kind)))"
-                                                   @onchange="e => SetPlotted(run.Kind, e.Value is true)" />
-                                        }
-                                    </td>
-                                    <td class="text-center">
-                                        @if (run.Kind == StrategyKind.BuyAndHold)
-                                        {
-                                            <span class="small text-muted">@T("n/a")</span>
-                                        }
-                                        else
-                                        {
-                                            <input class="form-check-input" type="checkbox" checked="@_showSignals.GetValueOrDefault(run.Kind)"
-                                                   aria-label="@(F("Show {0} buy and sell signals", ShortName(run.Kind)))"
-                                                   @onchange="e => SetSignals(run.Kind, e.Value is true)" />
-                                        }
-                                    </td>
-                                    <td class="text-end">$@DisplayFormat.Price(run.Result.FinalValue)</td>
-                                    <td class="text-end fw-semibold @PriceStyle.ChangeClass(run.Result.ReturnPercent)">@DisplayFormat.Percent(run.Result.ReturnPercent)</td>
-                                    <td class="text-end">@run.Result.Trades.Count</td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-                <div class="small text-muted mt-2">@T("The coin's closing price is drawn on the right-hand axis. Green triangles mark buys and red triangles mark sells. Each strategy's signals are shown or hidden separately.")</div>
-            </div>
-        </div>
+        <SimulatorCompareTable Runs="@_runs.Values"
+                               Visibility="@_visibility"
+                               OnPlotChanged="@OnPlotChanged"
+                               OnSignalsChanged="@OnSignalsChanged" />
 
         @foreach (var metrics in new[] { SimulationMetrics.For(result) })
         {
@@ -332,217 +107,48 @@ else
         </div>
         }
 
-        <div class="card mb-4">
-            <div class="card-body p-2">
-                <div class="d-flex flex-wrap align-items-end gap-2 px-2 pt-2">
-                    <div>
-                        <label class="form-label small mb-0" for="sim-from">@T("From")</label>
-                        <input id="sim-from" type="date" class="@InputClass("sim-from", "form-control form-control-sm")"
-                               value="@_fromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
-                               @onchange="OnFromChanged" />
-                        @FieldError("sim-from")
-                    </div>
-                    <div>
-                        <label class="form-label small mb-0" for="sim-to">@T("To")</label>
-                        <input id="sim-to" type="date" class="@InputClass("sim-to", "form-control form-control-sm")"
-                               value="@_toDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
-                               @onchange="OnToChanged" />
-                        @FieldError("sim-to")
-                    </div>
-                    <button type="button" class="btn btn-sm btn-outline-secondary"
-                            disabled="@(_fromDate is null && _toDate is null)"
-                            @onclick="ClearCustomDates">@T("Clear dates")</button>
-                </div>
-                <p class="chart-hint px-2 pt-2 mb-0">@EquitySummary(result)</p>
-                <SfChart @key="(_runId, _signalsVersion)"
-                         Height="420px"
-                         Width="100%"
-                         EnableAnimation="false"
-                         Theme="Syncfusion.Blazor.Theme.Bootstrap5">
-                    <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
-                                       LabelFormat="MMM yyyy"
-                                       EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
-                    <ChartPrimaryYAxis LabelFormat="$#,##0" Title="@(T("Portfolio value (USD)"))" />
-                    <ChartAxes>
-                        <ChartAxis Name="priceAxis"
-                                   OpposedPosition="true"
-                                   LabelFormat="$#,##0.##"
-                                   Title="@(F("{0} price (USD)", _coinSymbol))" />
-                    </ChartAxes>
-                    <ChartTooltipSettings Enable="true" />
-                    <ChartLegendSettings Visible="true" Position="LegendPosition.Top" />
-                    <ChartSeriesCollection>
-                        <ChartSeries DataSource="@_priceSeries"
-                                     Type="ChartSeriesType.Line"
-                                     Name="@(F("{0} price", _coinSymbol))"
-                                     XName="Date"
-                                     YName="Value"
-                                     YAxisName="priceAxis"
-                                     Fill="#e0a100"
-                                     Width="2" />
-                        @foreach (var run in _runs.Values)
-                        {
-                            <ChartSeries DataSource="@run.Equity"
-                                         Type="ChartSeriesType.Line"
-                                         Name="@run.Name"
-                                         XName="Date"
-                                         YName="Value"
-                                         Fill="@run.Color"
-                                         Visible="@IsPlotted(run.Kind)" />
-                            @if (run.Kind != StrategyKind.BuyAndHold)
-                            {
-                                <ChartSeries DataSource="@run.Buys"
-                                             Type="ChartSeriesType.Scatter"
-                                             Name="@(F("{0}: buys", run.Name))"
-                                             XName="Date"
-                                             YName="Value"
-                                             Fill="#1d7a35"
-                                             Visible="@IsSignalShown(run.Kind)">
-                                    <ChartMarker Visible="true" Shape="ChartShape.Triangle" Width="10" Height="10" />
-                                </ChartSeries>
-                                <ChartSeries DataSource="@run.Sells"
-                                             Type="ChartSeriesType.Scatter"
-                                             Name="@(F("{0}: sells", run.Name))"
-                                             XName="Date"
-                                             YName="Value"
-                                             Fill="#c62828"
-                                             Visible="@IsSignalShown(run.Kind)">
-                                    <ChartMarker Visible="true" Shape="ChartShape.InvertedTriangle" Width="10" Height="10" />
-                                </ChartSeries>
-                            }
-                        }
-                    </ChartSeriesCollection>
-                </SfChart>
-            </div>
-        </div>
+        <SimulatorChartCard Result="@result"
+                            Runs="@_runs.Values"
+                            PriceSeries="@_priceSeries"
+                            CoinSymbol="@_coinSymbol"
+                            Visibility="@_visibility"
+                            FromDate="@_fromDate"
+                            ToDate="@_toDate"
+                            Errors="@FieldErrors"
+                            RunId="@_runId"
+                            SignalsVersion="@_signalsVersion"
+                            OnFromChanged="@OnFromChanged"
+                            OnToChanged="@OnToChanged"
+                            OnClearDates="@ClearCustomDates" />
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <h2 class="h5 mb-0">@T("Simulated trades")</h2>
-            <button type="button" class="btn btn-sm btn-outline-primary" disabled="@(result.Trades.Count == 0)" @onclick="ExportTradesAsync">@T("Export CSV")</button>
-        </div>
-        @if (_exportError is not null)
-        {
-            <div class="alert alert-danger mt-2 mb-0 py-2" role="alert">@_exportError</div>
-        }
-        @if (result.Trades.Count == 0)
-        {
-            <p class="text-muted">@T("The strategy did not trade in this period.")</p>
-        }
-        else
-        {
-            <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
-                <table class="table table-sm table-hover align-middle">
-                    <caption class="visually-hidden">@T("Simulated trades")</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">@T("Date")</th>
-                            <th scope="col">@T("Action")</th>
-                            <th scope="col" class="text-end">@T("Price")</th>
-                            <th scope="col" class="text-end">@T("Quantity")</th>
-                            <th scope="col" class="text-end">@T("Amount (USD)")</th>
-                            <th scope="col" class="text-end">@T("Fee (USD)")</th>
-                            <th scope="col" class="text-end">@T("Portfolio after (USD)")</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var trade in result.Trades)
-                        {
-                            <tr>
-                                <td>@PriceFormatting.Date(trade.Date)</td>
-                                <td><span class="badge @(trade.Side == TradeSide.Buy ? "bg-success" : "bg-danger")">@(trade.Side == TradeSide.Buy ? T("Buy all") : T("Sell all"))</span></td>
-                                <td class="text-end">$@DisplayFormat.Price(trade.Price)</td>
-                                <td class="text-end">@DisplayFormat.Quantity(trade.Quantity) @_coinSymbol</td>
-                                <td class="text-end">$@DisplayFormat.Price(trade.Amount)</td>
-                                <td class="text-end">$@DisplayFormat.Price(trade.Fee)</td>
-                                <td class="text-end">$@DisplayFormat.Price(trade.PortfolioValue)</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
+        <SimulatorTradesTable Result="@result"
+                              CoinSymbol="@_coinSymbol"
+                              ExportError="@_exportError"
+                              OnExport="@ExportTradesAsync" />
     }
 }
 
 
 @code {
-    private enum StrategyKind
-    {
-        BuyAndHold,
-        SmaCrossover,
-        RsiMeanReversion,
-    }
-
-    private sealed record RangeOption(string Label, int? Days);
-
-    private static readonly RangeOption[] Ranges =
-    [
-        new("1M", 30),
-        new("3M", 91),
-        new("6M", 182),
-        new("1Y", 365),
-        new("3Y", 1095),
-        new("All", null),
-    ];
-
     private IReadOnlyList<CoinHistory> _coins = [];
     private string _dailySource = "";
     // The stored optimal values were fitted on the Yahoo Finance history only; they are applied to that source alone.
     private bool _optimalFitted;
-    private string _symbol = "BTCUSDT";
+
+    /// <summary>The coin whose optimal values the parameter fields last received, or null before the first load.</summary>
+    private string? _fieldsFromCoin;
+
+    /// <summary>True when a coin change left the edited parameters in place, so the notice is shown.</summary>
+    private bool _editsKept;
+    private readonly SimulatorForm _form = new();
     private string _coinSymbol = "";
-    private StrategyKind _strategy = StrategyKind.SmaCrossover;
-    private decimal _investment = 1000m;
-    private decimal _feePercent = 0.1m;
-    private RangeOption _range = Ranges[3];
+    private RangeOption _range = SimulatorRanges.All[3];
     private DateOnly? _fromDate;
     private DateOnly? _toDate;
 
-    private int _fastPeriod = 20;
-    private int _slowPeriod = 50;
-    private int _rsiPeriod = 14;
-    private decimal _oversold = 30m;
-    private decimal _overbought = 70m;
-
-    private sealed record OptimizationRow(string Parameters, decimal FinalValue, decimal ReturnPercent, int TradeCount);
-
-    /// <summary>One strategy run over the selected period, with the points the chart plots for it.</summary>
-    private sealed record StrategyRun(StrategyKind Kind, string Name, string Color, SimulationResult Result)
-    {
-        public IReadOnlyList<ChartPoint> Equity { get; } = Result.Equity.Select(ChartPoint.From).ToList();
-        public IReadOnlyList<ChartPoint> Buys { get; } = Signals(Result, TradeSide.Buy);
-        public IReadOnlyList<ChartPoint> Sells { get; } = Signals(Result, TradeSide.Sell);
-
-        // A signal is drawn on the portfolio line at the value the portfolio had right after the trade.
-        private static List<ChartPoint> Signals(SimulationResult result, TradeSide side) =>
-            result.Trades.Where(t => t.Side == side)
-                .Select(t => new ChartPoint(t.Date.ToDateTime(TimeOnly.MinValue), (double)t.PortfolioValue))
-                .ToList();
-    }
-
-    /// <summary>The strategies of the comparison, in table order. Buy and hold is always the benchmark line.</summary>
-    private static readonly StrategyKind[] CompareOrder =
-    [
-        StrategyKind.SmaCrossover,
-        StrategyKind.RsiMeanReversion,
-        StrategyKind.BuyAndHold,
-    ];
-
-    private static readonly Dictionary<StrategyKind, string> StrategyColors = new()
-    {
-        [StrategyKind.SmaCrossover] = "#1565d8",
-        [StrategyKind.RsiMeanReversion] = "#0e7c86",
-        [StrategyKind.BuyAndHold] = "#111111",
-    };
-
     private readonly Dictionary<StrategyKind, StrategyRun> _runs = [];
     private IReadOnlyList<ChartPoint> _priceSeries = [];
-    private readonly Dictionary<StrategyKind, bool> _plotted = new()
-    {
-        [StrategyKind.SmaCrossover] = true,
-        [StrategyKind.RsiMeanReversion] = true,
-    };
-    private readonly Dictionary<StrategyKind, bool> _showSignals = [];
+    private readonly ChartVisibility _visibility = new();
 
     private SimulationResult? _result;
     private string? _exportError;
@@ -559,52 +165,16 @@ else
     private List<OptimizationRow>? _optimizationRows;
     private int _optimizedCount;
 
-    /// <summary>The form values a result was calculated with. The result is stale when the form no longer matches.</summary>
-    private sealed record RunInputs(
-        string Symbol,
-        StrategyKind Strategy,
-        decimal Investment,
-        decimal FeePercent,
-        int FastPeriod,
-        int SlowPeriod,
-        int RsiPeriod,
-        decimal Oversold,
-        decimal Overbought,
-        RangeOption Range,
-        DateOnly? From,
-        DateOnly? To);
-
     private RunInputs? _runInputs;
 
     /// <summary>The date fields whose text is not a date. Their last valid date is kept until a valid one is typed.</summary>
     private readonly HashSet<string> _unreadableDates = [];
 
-    private CoinHistory? SelectedCoin => _coins.FirstOrDefault(c => c.Symbol == _symbol);
+    private CoinHistory? SelectedCoin => _coins.FirstOrDefault(c => c.Symbol == _form.Symbol);
 
-    private RunInputs CurrentInputs() => new(
-        _symbol, _strategy, _investment, _feePercent, _fastPeriod, _slowPeriod, _rsiPeriod, _oversold, _overbought,
-        _range, _fromDate, _toDate);
+    private RunInputs CurrentInputs() => _form.Snapshot(_range, _fromDate, _toDate);
 
     /// <summary>True when a result is shown but the form has changed since it was calculated.</summary>
-    /// <summary>The start, end and change of the equity line, in words, for the chart's text alternative.</summary>
-    private string EquitySummary(SimulationResult result)
-    {
-        if (result.Equity.Count == 0)
-        {
-            return T("The chart has no days to show.");
-        }
-
-        var first = result.Equity[0];
-        var last = result.Equity[^1];
-        return F("Chart summary: {0} days from {1} to {2}. The portfolio value went from ${3} to ${4}, a change of {5}. The simulated trades table below lists every trade.",
-            result.Equity.Count,
-            PriceFormatting.Date(first.Date),
-            PriceFormatting.Date(last.Date),
-            DisplayFormat.Price(first.Value),
-            DisplayFormat.Price(last.Value),
-            DisplayFormat.Percent(result.ReturnPercent));
-    }
-
     private bool IsResultStale => _result is not null && _runInputs != CurrentInputs();
 
     /// <summary>The problem with each input, keyed by the input's id. Empty when the simulation can run.</summary>
@@ -614,49 +184,49 @@ else
         {
             var errors = new Dictionary<string, string>();
 
-            if (_investment <= 0)
+            if (_form.Investment <= 0)
             {
                 errors["sim-investment"] = T("Enter an amount above zero.");
             }
 
-            if (_feePercent < 0 || _feePercent > 99)
+            if (_form.FeePercent < 0 || _form.FeePercent > 99)
             {
                 errors["sim-fee"] = T("Enter a fee from 0 to 99.");
             }
 
-            if (_strategy == StrategyKind.SmaCrossover)
+            if (_form.Strategy == StrategyKind.SmaCrossover)
             {
-                if (_fastPeriod < 1)
+                if (_form.FastPeriod < 1)
                 {
                     errors["sim-fast"] = T("Enter at least 1 day.");
                 }
 
-                if (_slowPeriod < 2)
+                if (_form.SlowPeriod < 2)
                 {
                     errors["sim-slow"] = T("Enter at least 2 days.");
                 }
-                else if (_fastPeriod >= 1 && _fastPeriod >= _slowPeriod)
+                else if (_form.FastPeriod >= 1 && _form.FastPeriod >= _form.SlowPeriod)
                 {
                     errors["sim-slow"] = T("The slow average must be longer than the fast average.");
                 }
             }
-            else if (_strategy == StrategyKind.RsiMeanReversion)
+            else if (_form.Strategy == StrategyKind.RsiMeanReversion)
             {
-                if (_rsiPeriod < 2)
+                if (_form.RsiPeriod < 2)
                 {
                     errors["sim-rsi-period"] = T("Enter at least 2 days.");
                 }
 
-                if (_oversold < 1 || _oversold > 99)
+                if (_form.Oversold < 1 || _form.Oversold > 99)
                 {
                     errors["sim-oversold"] = T("Enter a value from 1 to 99.");
                 }
 
-                if (_overbought < 1 || _overbought > 99)
+                if (_form.Overbought < 1 || _form.Overbought > 99)
                 {
                     errors["sim-overbought"] = T("Enter a value from 1 to 99.");
                 }
-                else if (!errors.ContainsKey("sim-oversold") && _oversold >= _overbought)
+                else if (!errors.ContainsKey("sim-oversold") && _form.Oversold >= _form.Overbought)
                 {
                     errors["sim-overbought"] = T("Sell above RSI must be higher than buy below RSI.");
                 }
@@ -702,18 +272,7 @@ else
         }
     }
 
-    private string InputClass(string id, string baseClass) => FieldErrors.ContainsKey(id) ? $"{baseClass} is-invalid" : baseClass;
-
-    private RenderFragment FieldError(string id) => builder =>
-    {
-        if (FieldErrors.TryGetValue(id, out var message))
-        {
-            builder.OpenElement(0, "div");
-            builder.AddAttribute(1, "class", "invalid-feedback d-block");
-            builder.AddContent(2, message);
-            builder.CloseElement();
-        }
-    };
+    private string _strategyLabel => _form.Strategy == StrategyKind.SmaCrossover ? T("SMA crossover") : T("RSI mean reversion");
 
     protected override async Task OnInitializedAsync()
     {
@@ -721,9 +280,9 @@ else
         _dailySource = settings.DailySource;
         _optimalFitted = OptimalDefaults.AppliesTo(settings.DailySource);
         _coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins);
-        if (_coins.Count > 0 && !_coins.Any(c => c.Symbol == _symbol))
+        if (_coins.Count > 0 && !_coins.Any(c => c.Symbol == _form.Symbol))
         {
-            _symbol = _coins[0].Symbol;
+            _form.Symbol = _coins[0].Symbol;
         }
 
         ApplyLink();
@@ -743,60 +302,60 @@ else
 
         if (query.TryGetValue("coin", out var coin) && _coins.Any(c => c.Symbol == coin))
         {
-            _symbol = coin;
+            _form.Symbol = coin;
         }
 
         ApplyOptimalDefaults();
 
         if (query.TryGetValue("strategy", out var strategy))
         {
-            _strategy = strategy switch
+            _form.Strategy = strategy switch
             {
                 "sma" => StrategyKind.SmaCrossover,
                 "rsi" => StrategyKind.RsiMeanReversion,
                 "buyhold" => StrategyKind.BuyAndHold,
-                _ => _strategy,
+                _ => _form.Strategy,
             };
         }
 
-        if (query.TryGetValue("range", out var label) && Ranges.FirstOrDefault(r => r.Label == label) is { } range)
+        if (query.TryGetValue("range", out var label) && SimulatorRanges.All.FirstOrDefault(r => r.Label == label) is { } range)
         {
             _range = range;
         }
 
         if (SimulatorLink.Decimal(query, "investment") is { } investment && investment > 0)
         {
-            _investment = investment;
+            _form.Investment = investment;
         }
 
         if (SimulatorLink.Decimal(query, "fee") is { } fee && fee >= 0 && fee < 100)
         {
-            _feePercent = fee;
+            _form.FeePercent = fee;
         }
 
         if (SimulatorLink.Int(query, "fast") is { } fast && fast >= 1)
         {
-            _fastPeriod = fast;
+            _form.FastPeriod = fast;
         }
 
         if (SimulatorLink.Int(query, "slow") is { } slow && slow >= 2)
         {
-            _slowPeriod = slow;
+            _form.SlowPeriod = slow;
         }
 
         if (SimulatorLink.Int(query, "rsi") is { } rsi && rsi >= 2)
         {
-            _rsiPeriod = rsi;
+            _form.RsiPeriod = rsi;
         }
 
         if (SimulatorLink.Decimal(query, "oversold") is { } oversold && oversold >= 1 && oversold <= 99)
         {
-            _oversold = oversold;
+            _form.Oversold = oversold;
         }
 
         if (SimulatorLink.Decimal(query, "overbought") is { } overbought && overbought >= 1 && overbought <= 99)
         {
-            _overbought = overbought;
+            _form.Overbought = overbought;
         }
     }
 
@@ -805,21 +364,21 @@ else
     {
         var query = SimulatorLink.BuildQuery(
         [
-            new("coin", _symbol),
-            new("strategy", _strategy switch
+            new("coin", _form.Symbol),
+            new("strategy", _form.Strategy switch
             {
                 StrategyKind.SmaCrossover => "sma",
                 StrategyKind.RsiMeanReversion => "rsi",
                 _ => "buyhold",
             }),
             new("range", _range.Label),
-            new("investment", SimulatorLink.Format(_investment)),
-            new("fee", SimulatorLink.Format(_feePercent)),
-            new("fast", _fastPeriod.ToString(CultureInfo.InvariantCulture)),
-            new("slow", _slowPeriod.ToString(CultureInfo.InvariantCulture)),
-            new("rsi", _rsiPeriod.ToString(CultureInfo.InvariantCulture)),
-            new("oversold", SimulatorLink.Format(_oversold)),
-            new("overbought", SimulatorLink.Format(_overbought)),
+            new("investment", SimulatorLink.Format(_form.Investment)),
+            new("fee", SimulatorLink.Format(_form.FeePercent)),
+            new("fast", _form.FastPeriod.ToString(CultureInfo.InvariantCulture)),
+            new("slow", _form.SlowPeriod.ToString(CultureInfo.InvariantCulture)),
+            new("rsi", _form.RsiPeriod.ToString(CultureInfo.InvariantCulture)),
+            new("oversold", SimulatorLink.Format(_form.Oversold)),
+            new("overbought", SimulatorLink.Format(_form.Overbought)),
         ]);
 
         var target = new Uri(Navigation.Uri).GetLeftPart(UriPartial.Path) + query;
@@ -863,18 +422,50 @@ else
     }
 
     /// <summary>Fills the parameter fields with the stored optimal values of the selected coin, when it has any.</summary>
-    private void ApplyOptimalDefaults()
+    /// <summary>
+    /// A coin change moves the parameter fields to the new coin's optimal values only while they still hold the
+    /// optimal values of the previous coin. Edited fields are kept, and the notice says so.
+    /// </summary>
+    private void OnCoinSelected()
     {
-        if (!_optimalFitted || OptimalDefaults.For(_symbol) is not { } defaults)
+        if (!_optimalFitted || OptimalDefaults.For(_form.Symbol) is null)
         {
             return;
         }
 
-        _fastPeriod = defaults.SmaCrossover.FastPeriod;
-        _slowPeriod = defaults.SmaCrossover.SlowPeriod;
-        _rsiPeriod = defaults.RsiMeanReversion.Period;
-        _oversold = defaults.RsiMeanReversion.Oversold;
-        _overbought = defaults.RsiMeanReversion.Overbought;
+        var fieldsUntouched = _fieldsFromCoin is null
+            || (OptimalDefaults.For(_fieldsFromCoin) is { } previous && FieldsHold(previous));
+
+        if (fieldsUntouched)
+        {
+            ApplyOptimalDefaults();
+        }
+        else
+        {
+            _editsKept = true;
+        }
+    }
+
+    /// <summary>Whether the parameter fields currently hold exactly the given optimal values.</summary>
+    private bool FieldsHold(StrategyDefaults defaults) =>
+        defaults == new StrategyDefaults(
+            new SmaParameters(_form.FastPeriod, _form.SlowPeriod),
+            new RsiParameters(_form.RsiPeriod, _form.Oversold, _form.Overbought));
+
+    private void ApplyOptimalDefaults()
+    {
+        if (!_optimalFitted || OptimalDefaults.For(_form.Symbol) is not { } defaults)
+        {
+            return;
+        }
+
+        _form.FastPeriod = defaults.SmaCrossover.FastPeriod;
+        _form.SlowPeriod = defaults.SmaCrossover.SlowPeriod;
+        _form.RsiPeriod = defaults.RsiMeanReversion.Period;
+        _form.Oversold = defaults.RsiMeanReversion.Oversold;
+        _form.Overbought = defaults.RsiMeanReversion.Overbought;
+        _fieldsFromCoin = _form.Symbol;
+        _editsKept = false;
     }
 
     private void SelectRange(RangeOption range)
@@ -940,40 +531,13 @@ else
     private IReadOnlyList<CoinPrice> PeriodCandles(CoinHistory coin, DateOnly? from) =>
         SimulationPeriod.Between(coin.Candles, from, _toDate);
 
-    private string _strategyLabel => _strategy == StrategyKind.SmaCrossover ? T("SMA crossover") : T("RSI mean reversion");
-
-    /// <summary>The strategy's name without its parameters, for labels that must not change with the settings.</summary>
-    private static string ShortName(StrategyKind kind) => kind switch
-    {
-        StrategyKind.SmaCrossover => T("SMA crossover"),
-        StrategyKind.RsiMeanReversion => T("RSI mean reversion"),
-        _ => T("Buy and hold"),
-    };
-
-    /// <summary>The strategy's name with its parameters, in the current language.</summary>
-    private static string DisplayName(ITradingStrategy strategy) => strategy switch
-    {
-        BuyAndHoldStrategy => T("Buy and hold"),
-        SmaCrossoverStrategy sma => F("SMA crossover ({0}/{1})", sma.FastPeriod, sma.SlowPeriod),
-        RsiMeanReversionStrategy rsi => F(
-            "RSI mean reversion ({0}, {1}/{2})",
-            rsi.Period,
-            rsi.Oversold.ToString("0", CultureInfo.InvariantCulture),
-            rsi.Overbought.ToString("0", CultureInfo.InvariantCulture)),
-        _ => strategy.Name,
-    };
-
-    private bool IsPlotted(StrategyKind kind) => kind == StrategyKind.BuyAndHold || _plotted.GetValueOrDefault(kind);
-
-    private bool IsSignalShown(StrategyKind kind) => IsPlotted(kind) && _showSignals.GetValueOrDefault(kind);
-
-    private void SetPlotted(StrategyKind kind, bool plotted) => _plotted[kind] = plotted;
+    private void OnPlotChanged((StrategyKind Kind, bool On) change) => _visibility.SetPlotted(change.Kind, change.On);
 
     // Changing a signal toggles series visibility. The chart is re-created for each change (see @key on SfChart), since
     // Syncfusion's in-place update of a live chart can throw in its own script when the series change during rendering.
-    private void SetSignals(StrategyKind kind, bool shown)
+    private void OnSignalsChanged((StrategyKind Kind, bool On) change)
     {
-        _showSignals[kind] = shown;
+        _visibility.SetSignals(change.Kind, change.On);
         _signalsVersion++;
     }
 
@@ -993,7 +557,7 @@ else
         _error = null;
         _optimizationRows = null;
 
-        var coin = _coins.FirstOrDefault(c => c.Symbol == _symbol);
+        var coin = _coins.FirstOrDefault(c => c.Symbol == _form.Symbol);
         if (coin?.Latest is not { } latest)
         {
             _error = T("No price history is available for this coin.");
@@ -1004,13 +568,13 @@ else
         {
             var from = PeriodStart(latest);
             var candles = HistoryThroughEnd(coin);
-            var fee = _feePercent / 100m;
+            var fee = _form.FeePercent / 100m;
             _coinSymbol = coin.CoinSymbol;
-            foreach (var kind in CompareOrder)
+            foreach (var kind in StrategyDisplay.CompareOrder)
             {
                 var strategy = CreateStrategy(kind);
-                var result = TradeSimulator.Run(candles, from, _investment, fee, strategy);
-                _runs[kind] = new StrategyRun(kind, DisplayName(strategy), StrategyColors[kind], result);
+                var result = TradeSimulator.Run(candles, from, _form.Investment, fee, strategy);
+                _runs[kind] = new StrategyRun(kind, StrategyDisplay.DisplayName(strategy), StrategyDisplay.Colors[kind], result);
             }
 
             // The coin's closing price over the same period as the portfolio lines, drawn on the right-hand axis.
@@ -1019,8 +583,8 @@ else
                 .ToList();
 
             _benchmark = _runs[StrategyKind.BuyAndHold].Result;
-            _result = _runs[_strategy].Result;
-            _strategyName = _runs[_strategy].Name;
+            _result = _runs[_form.Strategy].Result;
+            _strategyName = _runs[_form.Strategy].Name;
             _runInputs = CurrentInputs();
             if (_linkReady)
             {
@@ -1050,13 +614,13 @@ else
         _error = null;
         _optimizationRows = null;
 
-        if (_strategy == StrategyKind.BuyAndHold)
+        if (_form.Strategy == StrategyKind.BuyAndHold)
         {
             _error = T("Buy and hold has no parameters to optimize. Choose a strategy with parameters.");
             return;
         }
 
-        var coin = _coins.FirstOrDefault(c => c.Symbol == _symbol);
+        var coin = _coins.FirstOrDefault(c => c.Symbol == _form.Symbol);
         if (coin?.Latest is not { } latest)
         {
             _error = T("No price history is available for this coin.");
@@ -1070,18 +634,18 @@ else
         {
             var from = PeriodStart(latest);
             var candles = HistoryThroughEnd(coin);
-            var fee = _feePercent / 100m;
+            var fee = _form.FeePercent / 100m;
             void OnProgress(double p)
             {
                 _progress = p;
                 StateHasChanged();
             }
 
-            if (_strategy == StrategyKind.SmaCrossover)
+            if (_form.Strategy == StrategyKind.SmaCrossover)
             {
-                var report = await StrategyOptimizer.OptimizeSmaAsync(candles, from, _investment, fee, OnProgress);
-                _fastPeriod = report.Top[0].Parameters.FastPeriod;
-                _slowPeriod = report.Top[0].Parameters.SlowPeriod;
+                var report = await StrategyOptimizer.OptimizeSmaAsync(candles, from, _form.Investment, fee, OnProgress);
+                _form.FastPeriod = report.Top[0].Parameters.FastPeriod;
+                _form.SlowPeriod = report.Top[0].Parameters.SlowPeriod;
                 _optimizedCount = report.Evaluated;
                 _optimizationRows = report.Top.Select(e => new OptimizationRow(
                     F("Fast {0} / slow {1} days", e.Parameters.FastPeriod, e.Parameters.SlowPeriod),
@@ -1089,10 +653,10 @@ else
             }
             else
             {
-                var report = await StrategyOptimizer.OptimizeRsiAsync(candles, from, _investment, fee, OnProgress);
-                _rsiPeriod = report.Top[0].Parameters.Period;
-                _oversold = report.Top[0].Parameters.Oversold;
-                _overbought = report.Top[0].Parameters.Overbought;
+                var report = await StrategyOptimizer.OptimizeRsiAsync(candles, from, _form.Investment, fee, OnProgress);
+                _form.RsiPeriod = report.Top[0].Parameters.Period;
+                _form.Oversold = report.Top[0].Parameters.Oversold;
+                _form.Overbought = report.Top[0].Parameters.Overbought;
                 _optimizedCount = report.Evaluated;
                 _optimizationRows = report.Top.Select(e => new OptimizationRow(
                     F(
@@ -1119,8 +683,8 @@ else
 
     private ITradingStrategy CreateStrategy(StrategyKind kind) => kind switch
     {
-        StrategyKind.SmaCrossover => new SmaCrossoverStrategy(_fastPeriod, _slowPeriod),
-        StrategyKind.RsiMeanReversion => new RsiMeanReversionStrategy(_rsiPeriod, _oversold, _overbought),
+        StrategyKind.SmaCrossover => new SmaCrossoverStrategy(_form.FastPeriod, _form.SlowPeriod),
+        StrategyKind.RsiMeanReversion => new RsiMeanReversionStrategy(_form.RsiPeriod, _form.Oversold, _form.Overbought),
         _ => new BuyAndHoldStrategy(),
     };
 }

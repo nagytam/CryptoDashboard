@@ -1,0 +1,108 @@
+@* The site menu: one button in the header that opens a panel with the pages, grouped by subject.
+   The panel is only in the page while it is open, so the links are not read or tabbed to while it is closed. *@
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<div class="main-menu" @onkeydown="OnKeyDown">
+    <button type="button" class="main-menu-toggle" aria-expanded="@_open.ToString().ToLowerInvariant()"
+            aria-controls="main-menu-panel" @ref="_toggle" @onclick="Toggle">
+        <Icon Name="@(_open ? "close" : "menu")" Size="18" />
+        <span class="main-menu-label">@T("Menu")</span>
+    </button>
+
+    @if (_open)
+    {
+        <div class="main-menu-backdrop" @onclick="Close"></div>
+        <nav id="main-menu-panel" class="main-menu-panel" aria-label="@T("Main")">
+            <div class="main-menu-groups">
+                @foreach (var group in Groups())
+                {
+                    <section class="main-menu-group" aria-labelledby="@group.Id">
+                        <h2 id="@group.Id" class="main-menu-group-title">@T(group.Title)</h2>
+                        <ul class="main-menu-list">
+                            @foreach (var item in group.Items)
+                            {
+                                <li>
+                                    <NavLink href="@item.Href" Match="@(item.Href.Length == 0 ? NavLinkMatch.All : NavLinkMatch.Prefix)"
+                                             class="main-menu-link" @onclick="Close">
+                                        <Icon Name="@item.Icon" Class="site-nav-icon" Size="18" />
+                                        <span>@T(item.Label)</span>
+                                    </NavLink>
+                                </li>
+                            }
+                        </ul>
+                    </section>
+                }
+            </div>
+        </nav>
+    }
+</div>
+
+@code {
+    private sealed record MenuItem(string Href, string Label, string Icon);
+
+    private sealed record MenuGroup(string Id, string Title, MenuItem[] Items);
+
+    private bool _open;
+    private ElementReference _toggle;
+
+    // The pages, grouped by subject. A new page is added here and to the translations.
+    private MenuGroup[] Groups() =>
+    [
+        new("menu-markets", "Markets",
+        [
+            new("", "Prices", "prices"),
+            new("live-prices", "Live prices", "live"),
+            new("history", "History", "history"),
+            new("market-cap", "Market cap", "market"),
+        ]),
+        new("menu-economy", "Economy and regulation",
+        [
+            new("economy", "Economy", "coins"),
+            new("regulation", "Regulation", "globe"),
+            new("risk-free-rates", "Risk-free rate", "debt"),
+            new("currency", "Currency", "exchange"),
+        ]),
+        new("menu-tools", "Tools",
+        [
+            new("portfolio", "Portfolio", "portfolio"),
+            new("alerts", "Price alerts", "alert"),
+            new("simulator", "Simulator", "simulator"),
+            new("forecast", "Forecast", "forecast"),
+            new("ai-model", "AI model", "ai"),
+        ]),
+        new("menu-general", "General",
+        [
+            new("settings", "Settings", "settings"),
+            new("disclaimer", "Disclaimer", "disclaimer"),
+        ]),
+    ];
+
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    private void Toggle() => _open = !_open;
+
+    private void Close() => _open = false;
+
+    // A page change closes the panel, also when the address changes without a click on the menu.
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        if (_open)
+        {
+            _open = false;
+            InvokeAsync(StateHasChanged);
+        }
+    }
+
+    // Escape closes the panel and returns the focus to its button, so keyboard users are not left in the page.
+    private async Task OnKeyDown(KeyboardEventArgs e)
+    {
+        if (_open && e.Key == "Escape")
+        {
+            _open = false;
+            await _toggle.FocusAsync();
+        }
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}

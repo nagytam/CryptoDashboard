@@ -1,0 +1,120 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Domain.Portfolio
+@using CryptoDashboard.Domain.Prices
+
+<section class="card h-100" aria-labelledby="holding-form-heading">
+    <div class="card-body">
+        <h2 class="h5" id="holding-form-heading">@(Editing is null ? T("Add a holding") : T("Edit the holding"))</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="holding-coin">@T("Coin")</label>
+                <select id="holding-coin" class="form-select" @ref="_coinSelect" @bind="_symbol">
+                    <option value="">@T("Choose a coin")</option>
+                    @foreach (var coin in Coins)
+                    {
+                        <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-amount">@T("Amount")</label>
+                <input id="holding-amount" type="number" min="0" step="any" class="form-control" @bind="_amount" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-date">@T("Purchase date (optional)")</label>
+                <input id="holding-date" type="date" class="form-control" max="@MaxDate" @bind="_purchaseDate" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-price">@T("Purchase price in USD (optional)")</label>
+                <input id="holding-price" type="number" min="0" step="any" class="form-control" @bind="_purchasePrice" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-institute">@T("Institute (optional)")</label>
+                <input id="holding-institute" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" @bind="_institute" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-account">@T("Account (optional)")</label>
+                <input id="holding-account" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" @bind="_account" />
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="holding-note">@T("Note (optional)")</label>
+                <input id="holding-note" type="text" maxlength="@HoldingRules.MaxNoteLength" class="form-control" @bind="_note" />
+            </div>
+        </div>
+        @if (Errors.Count > 0)
+        {
+            <ul class="alert alert-danger mt-3 mb-0 py-2 list-unstyled" role="alert">
+                @foreach (var error in Errors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        }
+        <div class="d-flex gap-2 mt-3">
+            <button type="button" class="btn btn-primary" @onclick="Save">@(Editing is null ? T("Add holding") : T("Save changes"))</button>
+            @if (Editing is not null)
+            {
+                <button type="button" class="btn btn-outline-secondary" @onclick="() => OnCancel.InvokeAsync()">@T("Cancel")</button>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private ElementReference _coinSelect;
+
+    // The holding whose values are in the fields. The fields are reloaded only when a different holding is chosen,
+    // so the values typed into the form survive the page re-rendering.
+    private Guid? _loadedId;
+    private string _symbol = "";
+    private decimal? _amount;
+    private DateOnly? _purchaseDate;
+    private decimal? _purchasePrice;
+    private string _note = "";
+    private string _institute = "";
+    private string _account = "";
+
+    [Parameter, EditorRequired] public IReadOnlyList<CoinHistory> Coins { get; set; } = [];
+
+    /// <summary>The holding being edited, or null to add a new one. Going from a holding to null clears the form.</summary>
+    [Parameter] public Holding? Editing { get; set; }
+
+    [Parameter, EditorRequired] public string MaxDate { get; set; } = "";
+
+    /// <summary>The problems with the last save attempt, in words.</summary>
+    [Parameter] public IReadOnlyList<string> Errors { get; set; } = [];
+
+    [Parameter] public EventCallback<HoldingDraft> OnSave { get; set; }
+
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        if (Editing?.Id == _loadedId)
+        {
+            return;
+        }
+
+        _loadedId = Editing?.Id;
+        _symbol = Editing?.Symbol ?? "";
+        _amount = Editing?.Amount;
+        _purchaseDate = Editing?.PurchaseDate;
+        _purchasePrice = Editing?.PurchasePrice;
+        _note = Editing?.Note ?? "";
+        _institute = Editing?.Institute ?? "";
+        _account = Editing?.Account ?? "";
+    }
+
+    /// <summary>Moves the focus to the coin field, so a keyboard user lands on the form after choosing Edit.</summary>
+    public ValueTask FocusAsync() => _coinSelect.FocusAsync();
+
+    private Task Save() => OnSave.InvokeAsync(new HoldingDraft(
+        Editing?.Id,
+        _symbol,
+        _amount,
+        _purchaseDate,
+        _purchasePrice,
+        _note,
+        _institute,
+        _account));
+}

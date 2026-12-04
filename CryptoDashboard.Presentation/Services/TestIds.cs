@@ -13,13 +13,16 @@ public static class TestIds
     public const string CoinHeading = "coin-heading";
     public const string AiModelHeading = "ai-model-heading";
     public const string AnalyticsNotice = "analytics-notice";
+    public const string FreshnessNotice = "freshness-notice";
     public const string PriceHistoryHeading = "price-history-heading";
     public const string MarketCapHeading = "market-cap-heading";
     public const string SettingsHeading = "settings-heading";
     public const string PortfolioHeading = "portfolio-heading";
     public const string PortfolioCurrency = "portfolio-currency";
-    public const string WatchlistHeading = "watchlist-heading";
+    public const string AlertsHeading = "alerts-heading";
     public const string AlertNotices = "alert-notices";
+    public const string AlertToasts = "alert-toasts";
+    public const string PortfolioAlertsSection = "portfolio-alerts-section";
 
     // AI model page
     public const string AiModelChecklistProgress = "ai-model-checklist-progress";
@@ -29,15 +32,19 @@ public static class TestIds
     // Settings page
     public const string SettingsCoinsTab = "settings-coins-tab";
     public const string SettingsDataSourcesTab = "settings-data-sources-tab";
+    public const string SettingsAppearanceTab = "settings-appearance-tab";
+    public const string SettingsThemeList = "settings-theme-list";
     public const string SettingsDailySourceList = "settings-daily-source-list";
     public const string SettingsRealtimeSourceList = "settings-realtime-source-list";
     public const string SettingsMoneySupplySourceList = "settings-money-supply-source-list";
     public const string SettingsNationalDebtSourceList = "settings-national-debt-source-list";
     public const string SettingsInflationSourceList = "settings-inflation-source-list";
+    public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
     public const string SettingsResetSources = "settings-reset-sources";
+    public const string SettingsResetTheme = "settings-reset-theme";
     public const string SettingsStatus = "settings-status";
 
     // Live prices page
@@ -86,6 +93,8 @@ public static class TestIds
     public const string EconomyRangeButtons = "economy-range-buttons";
     public const string EconomyChart = "economy-chart";
     public const string EconomyCorrelation = "economy-correlation";
+    public const string EconomyYieldLatest = "economy-yield-latest";
+    public const string EconomyRateCalendar = "economy-rate-calendar";
 
     // Price forecast page
     public const string ForecastHeading = "forecast-heading";
@@ -102,6 +111,7 @@ public static class TestIds
     // Simulator
     public const string CompareTable = "compare-table";
     public const string SimulatorStale = "simulator-stale";
+    public const string SimulatorEditsKept = "simulator-edits-kept";
 
     // Price history
     public const string PriceHistoryUpdated = "price-history-updated";

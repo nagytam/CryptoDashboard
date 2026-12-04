@@ -96,6 +96,34 @@ Yahoo Finance's terms of use apply to that data. See the disclaimer page of the
 site for details.
 
 
+6. Natural Earth country outlines (map data, not software)
+---------------------------------------------------------
+Data:      Country outlines (110m scale) used by the regulation map. The
+           generated file is CryptoDashboard.Presentation/Maps/WorldCountries.cs.
+           The outlines were taken from the Natural Earth data, obtained through
+           the world-atlas package, and then projected and simplified.
+License:   Natural Earth states that its map data is in the public domain.
+           Attribution is not required; a credit such as "Made with Natural
+           Earth" is suggested.
+Source:    https://www.naturalearthdata.com/
+Terms:     https://www.naturalearthdata.com/about/terms-of-use/
+           The world-atlas package has its own license, which covers its
+           packaging only; check its license file for the terms it states.
+
+7. Crypto regulation survey (data, not software)
+------------------------------------------------
+Data:      The summaries of each country's crypto rules in
+           CryptoDashboard.Infrastructure/Regulation/CryptoRegulationData.cs.
+           They were compiled from public sources, with the Law Library of
+           Congress survey "Regulation of Cryptocurrency Around the World" as
+           the reference. Each summary is a snapshot and is not legal advice.
+Author:    Law Library of Congress (Global Legal Research Directorate)
+Source:    https://wwws.loc.gov/law/help/cryptocurrency/intro.php
+Rights:    The copyright status of the report was not verified when this
+           notice was written. Check the report's front matter and the
+           Library's website before redistributing the text, and update this
+           entry with the terms found there.
+
 ================================================================================
 MIT LICENSE TEXT
 ================================================================================

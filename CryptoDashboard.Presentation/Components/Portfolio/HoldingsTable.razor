@@ -1,0 +1,119 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Portfolio
+@using CryptoDashboard.Domain.Portfolio
+@using CryptoDashboard.Services
+
+<section class="card mb-4" aria-labelledby="holdings-heading">
+    <div class="card-body pb-0">
+        <h2 class="h5" id="holdings-heading">@T("Holdings")</h2>
+    </div>
+    @if (!HasHoldings)
+    {
+        <p class="card-body text-muted mb-0">@T("No holdings yet. Add one below, or import an XML file.")</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0" data-testid="portfolio-table">
+                <caption class="visually-hidden">@T("Holdings")</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-3">@T("Coin")</th>
+                        <th scope="col" class="text-end">@T("Amount")</th>
+                        <th scope="col" class="text-end">@F("Price in {0}", Currency)</th>
+                        <th scope="col" class="text-end">@F("Value in {0}", Currency)</th>
+                        <th scope="col">@T("Bought")</th>
+                        <th scope="col" class="text-end">@F("Profit or loss in {0}", Currency)</th>
+                        <th scope="col" class="pe-3"><span class="visually-hidden">@T("Actions")</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in Lines)
+                    {
+                        <tr>
+                            <th scope="row" class="ps-3">
+                                @PersonalText.Ticker(line.Holding.Symbol)
+                                <div class="small text-muted">@NameOf(line.Holding.Symbol)</div>
+                                @if (!string.IsNullOrEmpty(line.Holding.Institute) || !string.IsNullOrEmpty(line.Holding.Account))
+                                {
+                                    <div class="small text-muted" data-testid="holding-account">
+                                        @string.Join(" · ", new[] { line.Holding.Institute, line.Holding.Account }.Where(part => !string.IsNullOrEmpty(part)))
+                                    </div>
+                                }
+                                @if (!string.IsNullOrEmpty(line.Holding.Note))
+                                {
+                                    <div class="small text-muted">@line.Holding.Note</div>
+                                }
+                            </th>
+                            <td class="text-end">@PriceFormatting.Quantity(line.Holding.Amount)</td>
+                            <td class="text-end">
+                                @if (line.Status == HoldingStatus.Priced && line.Price is { } price)
+                                {
+                                    @Amount(price.Price)
+                                    <div class="small text-muted">
+                                        @(price.IsLive ? T("Live price") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">@(line.Status == HoldingStatus.NotBoughtYet ? T("Not bought yet") : T("No price"))</span>
+                                }
+                            </td>
+                            <td class="text-end">@Amount(line.Value)</td>
+                            <td>
+                                @if (line.Holding.PurchaseDate is { } bought)
+                                {
+                                    @PriceFormatting.Date(bought)
+                                }
+                                else
+                                {
+                                    <span class="text-muted">@T("n/a")</span>
+                                }
+                                @if (line.Holding.PurchasePrice is { } purchase)
+                                {
+                                    <div class="small text-muted">@F("at {0} USD", PriceFormatting.Price(purchase))</div>
+                                }
+                            </td>
+                            <td class="text-end @PriceStyle.ChangeClass(line.ProfitLoss)">
+                                @SignedAmount(line.ProfitLoss)
+                            </td>
+                            <td class="text-end pe-3 text-nowrap">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => OnEdit.InvokeAsync(line.Holding)">
+                                    @T("Edit")<span class="visually-hidden"> @PersonalText.Ticker(line.Holding.Symbol)</span>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => OnDelete.InvokeAsync(line.Holding.Id)">
+                                    @T("Delete")<span class="visually-hidden"> @PersonalText.Ticker(line.Holding.Symbol)</span>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<HoldingLine> Lines { get; set; } = [];
+
+    /// <summary>False when the portfolio has no holdings, which shows a hint instead of the table.</summary>
+    [Parameter] public bool HasHoldings { get; set; }
+
+    /// <summary>The display currency code, used in the column headings.</summary>
+    [Parameter, EditorRequired] public string Currency { get; set; } = "";
+
+    /// <summary>Formats an amount in the display currency for a table cell.</summary>
+    [Parameter, EditorRequired] public Func<decimal?, string> Amount { get; set; } = _ => "";
+
+    /// <summary>Formats a profit or loss in the display currency, with a sign, for a table cell.</summary>
+    [Parameter, EditorRequired] public Func<decimal?, string> SignedAmount { get; set; } = _ => "";
+
+    /// <summary>The coin's name for a symbol.</summary>
+    [Parameter, EditorRequired] public Func<string, string> NameOf { get; set; } = symbol => symbol;
+
+    [Parameter] public EventCallback<Holding> OnEdit { get; set; }
+
+    [Parameter] public EventCallback<Guid> OnDelete { get; set; }
+}

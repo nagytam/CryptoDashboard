@@ -346,8 +346,8 @@
   <data name="Indicator" xml:space="preserve">
     <value>Indicatore</value>
   </data>
-  <data name="Correlation between the year-over-year changes of the money supply, the national debt, inflation and the selected coin's price, over the dates they share. Coin prices are the last close of each month. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
-    <value>Correlazione tra le variazioni annue della massa monetaria, del debito pubblico, dell'inflazione e del prezzo della moneta selezionata, nelle date in comune. I prezzi sono l'ultima chiusura di ogni mese. 1 significa che si muovono insieme, -1 che si muovono in direzioni opposte, e valori vicini a 0 indicano poca relazione lineare. Il numero tra parentesi conta le date in comune. La correlazione non mostra cause e non è una previsione. Si usa tutta la storia incorporata, non l'intervallo del grafico.</value>
+  <data name="Correlation between the year-over-year changes of the money supply, the national debt, inflation, the US Treasury yields and the selected coin's price, over the dates they share. Coin prices are the last close of each month, and the yields are the last yield of each month. Yield changes are in percentage points. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. The number in brackets counts the shared dates. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
+    <value>Correlazione tra le variazioni annue della massa monetaria, del debito pubblico nazionale, dell'inflazione, dei rendimenti del Tesoro statunitense e del prezzo della moneta selezionata, sulle date in comune. I prezzi delle monete sono l'ultima chiusura di ogni mese, e i rendimenti l'ultimo valore di ogni mese. Le variazioni dei rendimenti sono in punti percentuali. 1 significa che le due si muovono insieme, -1 che si muovono in direzioni opposte, e valori vicini a 0 indicano poca relazione lineare. Il numero tra parentesi conta le date in comune. La correlazione non mostra cause e non è una previsione. Viene usata tutta la storia incorporata, non l'intervallo del grafico.</value>
   </data>
   <data name="The browser would not store the setting, so it was not saved." xml:space="preserve">
     <value>Il browser non ha potuto salvare l'impostazione, quindi non è stata salvata.</value>
@@ -1252,9 +1252,6 @@
   <data name="The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level." xml:space="preserve">
     <value>I trigger e le relative percentuali si basano sull'ultima chiusura, {0}. Ogni riga indica la strategia che fornisce il livello.</value>
   </data>
-  <data name="The newest daily candle of this coin is from {0}, more than {1} days ago. The prices may be out of date." xml:space="preserve">
-    <value>La candela giornaliera più recente di questa moneta è del {0}, più di {1} giorni fa. I prezzi potrebbero non essere aggiornati.</value>
-  </data>
   <data name="Choose a daily source in Settings to export its prices." xml:space="preserve">
     <value>Scegli una fonte giornaliera nelle impostazioni per esportarne i prezzi.</value>
   </data>
@@ -1291,8 +1288,11 @@
   <data name="Circulating supply figures" xml:space="preserve">
     <value>Dati sull'offerta in circolazione</value>
   </data>
-  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page does not give a date for each figure. These figures are not live data and can be out of date." xml:space="preserve">
-    <value>L'offerta in circolazione usata per la pagina di capitalizzazione di mercato è inserita a mano come valori approssimativi. La pagina non indica una data per ogni cifra. Queste cifre non sono dati in tempo reale e possono essere superate.</value>
+  <data name="The circulating supply used for the market capitalisation page is typed in by hand as approximate values. The page shows the date each figure was set and where it came from. These figures are not live data and can be out of date." xml:space="preserve">
+    <value>L'offerta in circolazione usata per la pagina di capitalizzazione di mercato è inserita a mano come valori approssimativi. La pagina indica la data di inserimento di ogni valore e la sua fonte. Questi valori non sono dati in tempo reale e possono non essere aggiornati.</value>
+  </data>
+  <data name="The sources, licences and attribution are listed in the third-party notices." xml:space="preserve">
+    <value>Fonti, licenze e attribuzioni sono elencate nelle note sulle licenze di terze parti.</value>
   </data>
   <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
     <value>La pagina delle previsioni mostra un modello statistico adattato alle chiusure giornaliere passate di una moneta. Non conosce notizie, eventi o condizioni di mercato. La sua fascia è una stima della volatilità recente, non una garanzia del prezzo futuro, e la pagina non mostra quanto il modello sia stato accurato in passato.</value>
@@ -1597,9 +1597,6 @@
   <data name="Cost" xml:space="preserve">
     <value>Costo</value>
   </data>
-  <data name="Amount times purchase price, where it is known" xml:space="preserve">
-    <value>Quantità per prezzo d'acquisto, dove noto</value>
-  </data>
   <data name="Profit or loss" xml:space="preserve">
     <value>Utile o perdita</value>
   </data>
@@ -1720,26 +1717,8 @@
   <data name="Current prices, live where streamed" xml:space="preserve">
     <value>Prezzi attuali, in tempo reale dove trasmessi</value>
   </data>
-  <data name="Watchlist" xml:space="preserve">
-    <value>Lista di controllo</value>
-  </data>
-  <data name="The coins you follow, and price alerts that tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
-    <value>Le monete che segui e gli avvisi di prezzo che ti segnalano quando una moneta raggiunge un livello scelto. Gli avvisi usano i prezzi in tempo reale, quindi scattano mentre questo sito è aperto in una scheda del browser, su qualsiasi pagina. Non funzionano quando il sito è chiuso.</value>
-  </data>
-  <data name="Loading the watchlist…" xml:space="preserve">
-    <value>Caricamento della lista di controllo…</value>
-  </data>
   <data name="No price history has been embedded in this build, so there are no coins to follow." xml:space="preserve">
     <value>In questa build non è incluso alcuno storico dei prezzi, quindi non ci sono monete da seguire.</value>
-  </data>
-  <data name="Watched coins" xml:space="preserve">
-    <value>Monete seguite</value>
-  </data>
-  <data name="Add to watchlist" xml:space="preserve">
-    <value>Aggiungi alla lista</value>
-  </data>
-  <data name="Nothing is watched yet." xml:space="preserve">
-    <value>Nessuna moneta seguita per ora.</value>
   </data>
   <data name="1 day" xml:space="preserve">
     <value>1 giorno</value>
@@ -1749,12 +1728,6 @@
   </data>
   <data name="30 days" xml:space="preserve">
     <value>30 giorni</value>
-  </data>
-  <data name="Remove" xml:space="preserve">
-    <value>Rimuovi</value>
-  </data>
-  <data name="Changes are measured between daily closes. The price is live while the realtime feed streams the coin." xml:space="preserve">
-    <value>Le variazioni sono misurate tra le chiusure giornaliere. Il prezzo è in tempo reale finché il flusso in tempo reale trasmette la moneta.</value>
   </data>
   <data name="Price alerts" xml:space="preserve">
     <value>Avvisi di prezzo</value>
@@ -1953,5 +1926,164 @@
   </data>
   <data name="Select at least one currency to chart it." xml:space="preserve">
     <value>Scegli almeno una valuta da mostrare.</value>
+  </data>
+  <data name="Price alerts tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed." xml:space="preserve">
+    <value>Gli avvisi di prezzo ti segnalano quando una criptovaluta raggiunge un livello da te scelto. Gli avvisi usano i prezzi in tempo reale, quindi scattano mentre questo sito è aperto in una scheda del browser, su qualsiasi pagina. Non funzionano quando il sito è chiuso.</value>
+  </data>
+  <data name="Loading the alerts…" xml:space="preserve">
+    <value>Caricamento degli avvisi…</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="The colours of the whole app. The theme applies to every page at once and is kept in this browser. The default is the light look the app has always had." xml:space="preserve">
+    <value>I colori di tutta l’app. Il tema vale per tutte le pagine insieme ed è conservato in questo browser. Il predefinito è l’aspetto chiaro che l’app ha sempre avuto.</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Predefinito</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Scuro</value>
+  </data>
+  <data name="Terminal (green)" xml:space="preserve">
+    <value>Terminale (verde)</value>
+  </data>
+  <data name="A dark background with light text." xml:space="preserve">
+    <value>Sfondo scuro con testo chiaro.</value>
+  </data>
+  <data name="A black background with green text, in a monospace font." xml:space="preserve">
+    <value>Sfondo nero con testo verde in un carattere a spaziatura fissa.</value>
+  </data>
+  <data name="Light background with blue accents." xml:space="preserve">
+    <value>Sfondo chiaro con accenti blu.</value>
+  </data>
+  <data name="Measured as" xml:space="preserve">
+    <value>Misura</value>
+  </data>
+  <data name="USD level" xml:space="preserve">
+    <value>Livello in USD</value>
+  </data>
+  <data name="Percent change" xml:space="preserve">
+    <value>Variazione percentuale</value>
+  </data>
+  <data name="The price of this coin is not known yet, so a percentage alert cannot be set." xml:space="preserve">
+    <value>Il prezzo di questa moneta non è ancora noto, quindi non si può impostare un avviso percentuale.</value>
+  </data>
+  <data name="Choose a coin and a level above zero. A percentage fall must stay below 100." xml:space="preserve">
+    <value>Scegli una moneta e un livello maggiore di zero. Un calo percentuale deve restare sotto 100.</value>
+  </data>
+  <data name="{0} {1} USD, {2}% from {3} USD" xml:space="preserve">
+    <value>{0} {1} USD, {2} % rispetto a {3} USD</value>
+  </data>
+  <data name="Portfolio value alerts" xml:space="preserve">
+    <value>Avvisi sul valore del portafoglio</value>
+  </data>
+  <data name="Fires when the portfolio value" xml:space="preserve">
+    <value>Si attiva quando il valore del portafoglio</value>
+  </data>
+  <data name="A portfolio alert fires once, when the total value of your holdings first reaches the level. The value uses the live prices, as the Portfolio page does." xml:space="preserve">
+    <value>Un avviso sul portafoglio scatta una volta, quando il valore totale delle tue posizioni raggiunge per la prima volta il livello. Il valore usa i prezzi in tempo reale, come la pagina Portafoglio.</value>
+  </data>
+  <data name="No portfolio alerts yet." xml:space="preserve">
+    <value>Nessun avviso sul portafoglio.</value>
+  </data>
+  <data name="Current portfolio value: {0} USD" xml:space="preserve">
+    <value>Valore attuale del portafoglio: {0} USD</value>
+  </data>
+  <data name="Choose a level above zero." xml:space="preserve">
+    <value>Scegli un livello maggiore di zero.</value>
+  </data>
+  <data name="The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first." xml:space="preserve">
+    <value>Il valore del portafoglio non è ancora noto, quindi non si può impostare un avviso percentuale. Aggiungi prima una posizione con un prezzo noto.</value>
+  </data>
+  <data name="A percentage fall must stay below 100." xml:space="preserve">
+    <value>Un calo percentuale deve restare sotto 100.</value>
+  </data>
+  <data name="Portfolio alert: the portfolio is worth {0} USD. Your alert: {1}." xml:space="preserve">
+    <value>Avviso sul portafoglio: il portafoglio vale {0} USD. Il tuo avviso: {1}.</value>
+  </data>
+  <data name="Institute (optional)" xml:space="preserve">
+    <value>Istituto (facoltativo)</value>
+  </data>
+  <data name="Account (optional)" xml:space="preserve">
+    <value>Conto (facoltativo)</value>
+  </data>
+  <data name="The institute can be at most {0} characters." xml:space="preserve">
+    <value>L'istituto può avere al massimo {0} caratteri.</value>
+  </data>
+  <data name="The account can be at most {0} characters." xml:space="preserve">
+    <value>Il conto può avere al massimo {0} caratteri.</value>
+  </data>
+  <data name="Holding {0}: the institute can be at most {1} characters." xml:space="preserve">
+    <value>Posizione {0}: l'istituto può avere al massimo {1} caratteri.</value>
+  </data>
+  <data name="Holding {0}: the account can be at most {1} characters." xml:space="preserve">
+    <value>Posizione {0}: il conto può avere al massimo {1} caratteri.</value>
+  </data>
+  <data name="The US Treasury yields are the constant maturity yields of 1, 5, 10 and 20 years, taken from the US Treasury through FRED. They are the risk-free benchmark: the yield an investor gets from a US government security with no credit risk. They are not a forecast." xml:space="preserve">
+    <value>I rendimenti dei titoli del Tesoro USA sono i rendimenti a scadenza costante di 1, 5, 10 e 20 anni, dal Tesoro USA tramite FRED. Sono il benchmark privo di rischio: il rendimento che un investitore ottiene da un titolo di Stato USA senza rischio di credito. Non sono previsioni.</value>
+  </data>
+  <data name="US Treasury yields (risk-free rates)" xml:space="preserve">
+    <value>Rendimenti dei titoli del Tesoro USA (tassi privi di rischio)</value>
+  </data>
+  <data name="The US Treasury yields are in percent per year and share the right-hand axis with inflation." xml:space="preserve">
+    <value>I rendimenti del Tesoro USA sono espressi in percentuale annua e condividono l'asse destro con l'inflazione.</value>
+  </data>
+  <data name="Inflation and yields (%)" xml:space="preserve">
+    <value>Inflazione e rendimenti (%)</value>
+  </data>
+  <data name="Yield (%)" xml:space="preserve">
+    <value>Rendimento (%)</value>
+  </data>
+  <data name="{0}-year Treasury yield" xml:space="preserve">
+    <value>Rendimento a {0} anni del Tesoro USA</value>
+  </data>
+  <data name="Central bank rate decisions" xml:space="preserve">
+    <value>Date delle decisioni delle banche centrali</value>
+  </data>
+  <data name="The days on which the US Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank announce their policy rate decisions. Each bank sets its dates and can change them, so check the bank's own page. The first decision of each bank is marked Next. The Federal Reserve's October 2027 meeting is a strategy meeting without a decision and is not listed." xml:space="preserve">
+    <value>I giorni in cui la Federal Reserve statunitense, la Bank of England, la Banca nazionale svizzera e la Banca centrale europea annunciano le decisioni sui tassi. Ogni banca fissa le proprie date e può modificarle, quindi verificare la pagina della banca. La prima decisione di ciascuna banca è contrassegnata come Prossima. La riunione della Federal Reserve dell'ottobre 2027 è una riunione strategica senza decisione e non è elencata.</value>
+  </data>
+  <data name="No upcoming rate decisions are listed in this build." xml:space="preserve">
+    <value>In questa versione non sono elencate decisioni sui tassi imminenti.</value>
+  </data>
+  <data name="Central bank" xml:space="preserve">
+    <value>Banca centrale</value>
+  </data>
+  <data name="US Treasury yield data source" xml:space="preserve">
+    <value>Fonte dei dati sui rendimenti del Tesoro USA</value>
+  </data>
+  <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>La pagina Economia mostra i rendimenti dei titoli del Tesoro USA del benchmark privo di rischio dalla fonte scelta qui. I valori sono recuperati in anticipo e incorporati nell'app.</value>
+  </data>
+  <data name="The live price of this coin has not arrived yet, so a percentage alert cannot be set. It is measured from a live price, which the realtime feed must stream." xml:space="preserve">
+    <value>Il prezzo in tempo reale di questa moneta non è ancora arrivato, quindi non si può impostare un avviso percentuale. Viene misurato da un prezzo in tempo reale, che il feed in tempo reale deve trasmettere.</value>
+  </data>
+  <data name="The live price of every holding has not arrived yet, so a percentage portfolio alert cannot be set. It is measured from live prices only." xml:space="preserve">
+    <value>Il prezzo in tempo reale di ogni posizione non è ancora arrivato, quindi non si può impostare un avviso percentuale sul portafoglio. Viene misurato solo con prezzi in tempo reale.</value>
+  </data>
+  <data name="Amount times purchase price, for {0} of {1} priced holdings" xml:space="preserve">
+    <value>Quantità per prezzo d'acquisto, per {0} di {1} posizioni con prezzo</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Markets" xml:space="preserve">
+    <value>Mercati</value>
+  </data>
+  <data name="Economy and regulation" xml:space="preserve">
+    <value>Economia e regolamentazione</value>
+  </data>
+  <data name="Tools" xml:space="preserve">
+    <value>Strumenti</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Generale</value>
+  </data>
+  <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
+    <value>I parametri modificati sono stati mantenuti, quindi {0} non ha ricevuto i suoi valori ottimali. Premi «Ripristina valori ottimali» per applicarli.</value>
   </data>
 </root>

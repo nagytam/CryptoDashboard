@@ -4,7 +4,7 @@ using Reqnroll;
 
 namespace CryptoDashboard.Scenarios.Tests.Steps;
 
-// Steps for the holdings, watchlist and alerts: typing into fields, choosing options, uploading a file.
+// Steps for the holdings and alerts: typing into fields, choosing options, uploading a file.
 [Binding]
 public sealed class PersonalSteps(ScenarioContext scenario)
 {
@@ -50,15 +50,12 @@ public sealed class PersonalSteps(ScenarioContext scenario)
     [When("I import the holdings file:")]
     public async Task WhenIImportTheHoldingsFile(string xml)
     {
-        var path = Path.Combine(Path.GetTempPath(), $"holdings-{Guid.NewGuid():N}.xml");
-        await File.WriteAllTextAsync(path, xml);
-        try
+        // The file is sent as an in-memory payload, so no temporary file can be removed before the browser reads it.
+        await Page.Locator("#holdings-file").SetInputFilesAsync(new FilePayload
         {
-            await Page.Locator("#holdings-file").SetInputFilesAsync(path);
-        }
-        finally
-        {
-            File.Delete(path);
-        }
+            Name = "holdings.xml",
+            MimeType = "application/xml",
+            Buffer = System.Text.Encoding.UTF8.GetBytes(xml),
+        });
     }
 }

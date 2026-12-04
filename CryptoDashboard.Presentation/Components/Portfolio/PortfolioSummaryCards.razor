@@ -1,0 +1,57 @@
+@namespace CryptoDashboard.Components
+
+@* The four headline figures of the portfolio. The page formats the amounts; this component only lays them out. *@
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card stat is-accent">
+            <div class="stat-label">@T("Total value")</div>
+            <div class="stat-value" data-testid="portfolio-total">@TotalText</div>
+            <div class="stat-sub">@ValuationLabel</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat">
+            <div class="stat-label">@T("Cost")</div>
+            <div class="stat-value" data-testid="portfolio-cost">@CostText</div>
+            <div class="stat-sub">@F("Amount times purchase price, for {0} of {1} priced holdings", CostedCount, PricedCount)</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat @ProfitClass">
+            <div class="stat-label">@T("Profit or loss")</div>
+            <div class="stat-value" data-testid="portfolio-profit">@ProfitText</div>
+            <div class="stat-sub">@PercentOfCost</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat">
+            <div class="stat-label">@T("Holdings")</div>
+            <div class="stat-value">@HoldingCount</div>
+            <div class="stat-sub">@F("{0} of {1} with a price", PricedCount, HoldingCount)</div>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>The total value in the display currency, with its code, or n/a.</summary>
+    [Parameter, EditorRequired] public string TotalText { get; set; } = "";
+
+    /// <summary>What the total is valued at: the current prices or a past date.</summary>
+    [Parameter, EditorRequired] public string ValuationLabel { get; set; } = "";
+
+    [Parameter, EditorRequired] public string CostText { get; set; } = "";
+
+    [Parameter, EditorRequired] public string ProfitText { get; set; } = "";
+
+    /// <summary>The stat card's colour class: green for a profit, red for a loss, none when unknown.</summary>
+    [Parameter] public string ProfitClass { get; set; } = "";
+
+    [Parameter, EditorRequired] public string PercentOfCost { get; set; } = "";
+
+    [Parameter] public int HoldingCount { get; set; }
+
+    [Parameter] public int PricedCount { get; set; }
+
+    /// <summary>How many priced holdings the cost and the profit cover: those with a purchase price.</summary>
+    [Parameter] public int CostedCount { get; set; }
+}
