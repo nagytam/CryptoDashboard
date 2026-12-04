@@ -187,6 +187,13 @@ standard, the replacement for the unsafe ones and a .NET C# example.
   page lists, for each algorithm, the coins that would be affected if it were broken. Each coin links to catalog
   entries only, so a coin that uses a variant without its own entry is listed under the closest one.
 
+## Consensus mechanisms
+
+The **Consensus** page (`/consensus`) describes proof of work (PoW) and proof of stake (PoS): how each one agrees on the
+next block, its strengths and trade-offs, and the coins that run it with their concrete variant (for example Scrypt or
+Ouroboros). The coins are in `CryptoDashboard.Domain/Cryptography/ConsensusCoinCatalog.cs`; the texts are in the page
+itself and translated like the rest of the UI.
+
 ## Local development
 
 ```bash

@@ -99,6 +99,11 @@ public static class TestIds
     public const string CryptoDetailStatus = "crypto-detail-status";
     public const string CryptoExample = "crypto-example";
 
+    // Consensus mechanisms page
+    public const string ConsensusHeading = "consensus-heading";
+    public const string ConsensusPowTable = "consensus-pow-table";
+    public const string ConsensusPosTable = "consensus-pos-table";
+
     // Risk-free rate page
     public const string RiskFreeHeading = "risk-free-heading";
     public const string RiskFreeMap = "risk-free-map";
