@@ -3163,4 +3163,10 @@
   <data name="See the cryptography page for the signature and hash algorithms that these coins use." xml:space="preserve">
     <value>See the cryptography page for the signature and hash algorithms that these coins use.</value>
   </data>
+  <data name="Block explorer:" xml:space="preserve">
+    <value>Block explorer:</value>
+  </data>
+  <data name="Latest Bitcoin blocks" xml:space="preserve">
+    <value>Latest Bitcoin blocks</value>
+  </data>
 </root>

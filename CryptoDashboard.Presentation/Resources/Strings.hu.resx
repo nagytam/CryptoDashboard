@@ -3163,4 +3163,10 @@
   <data name="See the cryptography page for the signature and hash algorithms that these coins use." xml:space="preserve">
     <value>Az érmék által használt aláírási és hash-algoritmusokért nézd meg a kriptográfia oldalt.</value>
   </data>
+  <data name="Block explorer:" xml:space="preserve">
+    <value>Blokk-böngésző:</value>
+  </data>
+  <data name="Latest Bitcoin blocks" xml:space="preserve">
+    <value>Legfrissebb Bitcoin-blokkok</value>
+  </data>
 </root>

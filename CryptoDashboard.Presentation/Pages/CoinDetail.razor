@@ -2,6 +2,7 @@
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Explorers
 @using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Components
 @using CryptoDashboard.Services
@@ -41,6 +42,16 @@ else
             @T("Daily prices in USD from") <DataSourceCredit Source="_historySource" />.
             @T("Latest candle:") <strong>@PriceFormatting.Date(_latest.Date)</strong>.
         </p>
+        @if (BlockExplorers.ForCoin(_coin.CoinSymbol) is { } explorer)
+        {
+            <p class="small text-muted mb-0" data-testid="@TestIds.CoinExplorerLink">
+                @T("Block explorer:") <a href="@explorer.Url" target="_blank" rel="noopener noreferrer">@explorer.Name</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                @if (explorer.Coin == "BTC")
+                {
+                    <span>· <a href="/block-explorer">@T("Latest Bitcoin blocks")</a></span>
+                }
+            </p>
+        }
     </header>
 
 
