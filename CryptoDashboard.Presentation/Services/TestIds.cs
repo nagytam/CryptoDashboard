@@ -42,6 +42,7 @@ public static class TestIds
     public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
     public const string SettingsPillar3aSourceList = "settings-pillar-3a-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
+    public const string SettingsBankCryptoPolicySourceList = "settings-bank-crypto-policy-source-list";
     public const string SettingsStockMarketSourceList = "settings-stock-market-source-list";
     public const string SettingsLargestHoldersSourceList = "settings-largest-holders-source-list";
     public const string SettingsCoinList = "settings-coin-list";
@@ -78,6 +79,10 @@ public static class TestIds
     public const string RegulationLegend = "regulation-legend";
     public const string RegulationTable = "regulation-table";
     public const string RegulationAsOf = "regulation-as-of";
+    public const string BankCryptoPolicyHeading = "bank-crypto-policy-heading";
+    public const string BankCryptoPolicyAsOf = "bank-crypto-policy-as-of";
+    public const string BankCryptoPolicyLegend = "bank-crypto-policy-legend";
+    public const string BankCryptoPolicyTable = "bank-crypto-policy-table";
 
     // Risk-free rate page
     public const string RiskFreeHeading = "risk-free-heading";

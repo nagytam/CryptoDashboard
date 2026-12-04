@@ -169,6 +169,12 @@
   <data name="Activation steps" xml:space="preserve">
     <value>Passaggi di attivazione</value>
   </data>
+  <data name="Active" xml:space="preserve">
+    <value>Attiva</value>
+  </data>
+  <data name="Active: offers crypto trading or custody to clients. Limited: only part of an offer, such as funds, advice or a planned service. Exploring: pilots or stablecoin projects, no client service yet. Restricted: the rules of the country or the bank's policy bar or limit crypto. Not verified: no reliable source was found." xml:space="preserve">
+    <value>Attiva: offre ai clienti trading o custodia di cripto. Parziale: solo una parte di un'offerta, come fondi, consulenza o un servizio previsto. In studio: progetti pilota o stablecoin, senza servizi per i clienti per ora. Limitato: le norme del paese o la politica della banca vietano o limitano le cripto. Non verificata: non è stata trovata una fonte affidabile.</value>
+  </data>
   <data name="Add a holding" xml:space="preserve">
     <value>Aggiungi una posizione</value>
   </data>
@@ -177,6 +183,9 @@
   </data>
   <data name="Add holding" xml:space="preserve">
     <value>Aggiungi posizione</value>
+  </data>
+  <data name="All banks" xml:space="preserve">
+    <value>Tutte le banche</value>
   </data>
   <data name="All countries" xml:space="preserve">
     <value>Tutti i paesi</value>
@@ -267,6 +276,9 @@
   </data>
   <data name="Balance" xml:space="preserve">
     <value>Saldo</value>
+  </data>
+  <data name="Bank" xml:space="preserve">
+    <value>Banca</value>
   </data>
   <data name="Below" xml:space="preserve">
     <value>Sotto</value>
@@ -517,6 +529,9 @@
   <data name="Country" xml:space="preserve">
     <value>Paese</value>
   </data>
+  <data name="Crypto policy" xml:space="preserve">
+    <value>Politica sulle cripto</value>
+  </data>
   <data name="Crypto prices" xml:space="preserve">
     <value>Prezzi delle criptovalute</value>
   </data>
@@ -735,6 +750,9 @@
   </data>
   <data name="Expected close in {0} days" xml:space="preserve">
     <value>Chiusura attesa tra {0} giorni</value>
+  </data>
+  <data name="Exploring" xml:space="preserve">
+    <value>In studio</value>
   </data>
   <data name="Export CSV" xml:space="preserve">
     <value>Esporta CSV</value>
@@ -1006,6 +1024,9 @@
   <data name="Light background with blue accents." xml:space="preserve">
     <value>Sfondo chiaro con accenti blu.</value>
   </data>
+  <data name="Limited" xml:space="preserve">
+    <value>Parziale</value>
+  </data>
   <data name="Live chart" xml:space="preserve">
     <value>Grafico in tempo reale</value>
   </data>
@@ -1174,6 +1195,9 @@
   <data name="No largest holder data has been embedded in this build." xml:space="preserve">
     <value>In questa build non sono incorporati dati sui maggiori detentori.</value>
   </data>
+  <data name="No list of the top banks is embedded in this build." xml:space="preserve">
+    <value>In questa versione non è incorporato alcun elenco delle prime banche.</value>
+  </data>
   <data name="No market capitalization can be computed from the embedded price history." xml:space="preserve">
     <value>Dallo storico dei prezzi incluso non è possibile calcolare la capitalizzazione di mercato.</value>
   </data>
@@ -1260,6 +1284,9 @@
   </data>
   <data name="Not streaming" xml:space="preserve">
     <value>Nessun flusso</value>
+  </data>
+  <data name="Not verified" xml:space="preserve">
+    <value>Non verificata</value>
   </data>
   <data name="Note (optional)" xml:space="preserve">
     <value>Nota (facoltativa)</value>
@@ -1450,6 +1477,12 @@
   <data name="RSI {0} days, buy below {1}, sell above {2}" xml:space="preserve">
     <value>RSI {0} giorni, acquisto sotto {1}, vendita sopra {2}</value>
   </data>
+  <data name="Rank" xml:space="preserve">
+    <value>Posizione</value>
+  </data>
+  <data name="Ranking by total assets as reported: S&amp;P Global Market Intelligence, April 2026." xml:space="preserve">
+    <value>Classifica per totale attivo come riportato: S&amp;P Global Market Intelligence, aprile 2026.</value>
+  </data>
   <data name="Rate chart" xml:space="preserve">
     <value>Grafico dei tassi di cambio</value>
   </data>
@@ -1606,6 +1639,9 @@
   <data name="Shares outstanding" xml:space="preserve">
     <value>Azioni in circolazione</value>
   </data>
+  <data name="Show banks with this crypto policy" xml:space="preserve">
+    <value>Mostra le banche con questa politica sulle cripto</value>
+  </data>
   <data name="Show countries with this status" xml:space="preserve">
     <value>Mostra i paesi con questo stato</value>
   </data>
@@ -1644,6 +1680,9 @@
   </data>
   <data name="Slow average (days)" xml:space="preserve">
     <value>Media lenta (giorni)</value>
+  </data>
+  <data name="Snapshot compiled {0}." xml:space="preserve">
+    <value>Istantanea compilata il {0}.</value>
   </data>
   <data name="Sorry, the content you are looking for does not exist." xml:space="preserve">
     <value>Spiacenti, il contenuto che stai cercando non esiste.</value>
@@ -1696,6 +1735,9 @@
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminale (verde)</value>
   </data>
+  <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
+    <value>Le 50 banche più grandi del mondo per totale attivo e ciò che ciascuna offre in criptoattività: trading, custodia, fondi, stablecoin, oppure nulla perché il paese o la politica interna lo vietano. L'elenco si sceglie nelle Impostazioni.</value>
+  </data>
   <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>La pagina Economia mostra i rendimenti dei titoli del Tesoro USA del benchmark privo di rischio dalla fonte scelta qui. I valori sono recuperati in anticipo e incorporati nell'app.</value>
   </data>
@@ -1722,6 +1764,9 @@
   </data>
   <data name="The To date is before the From date." xml:space="preserve">
     <value>La data di fine è precedente alla data di inizio.</value>
+  </data>
+  <data name="The Top 50 banks page shows the largest banks and their crypto policy from the one source selected here. The list is compiled ahead of time and embedded in the app." xml:space="preserve">
+    <value>La pagina delle prime 50 banche mostra le banche più grandi e la loro politica sulle cripto, dalla fonte scelta qui. L'elenco è compilato in anticipo e incorporato nell'app.</value>
   </data>
   <data name="The US M2 money stock: cash, checking and savings deposits, small time deposits and retail money market funds." xml:space="preserve">
     <value>Lo stock di moneta M2 degli Stati Uniti: contanti, depositi in conto corrente e di risparmio, piccoli depositi a termine e fondi comuni monetari al dettaglio.</value>
@@ -1815,6 +1860,9 @@
   </data>
   <data name="The element '{0}' is not a holding and was skipped." xml:space="preserve">
     <value>L'elemento '{0}' non è una posizione ed è stato saltato.</value>
+  </data>
+  <data name="The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them." xml:space="preserve">
+    <value>Le voci sono un'istantanea compilata da fonti pubbliche, non consulenza finanziaria o legale. Le politiche cambiano rapidamente, quindi verificate gli annunci della banca prima di farvi affidamento.</value>
   </data>
   <data name="The figures come from Yahoo Finance and may be late, incomplete or revised. Market capitalization is a size measure only, not a valuation or a recommendation. The analysts' recommendation is the data source's summary, not advice." xml:space="preserve">
     <value>I dati provengono da Yahoo Finance e possono essere in ritardo, incompleti o rivisti. La capitalizzazione di mercato è solo una misura di dimensione, non una valutazione né una raccomandazione. La raccomandazione degli analisti è la sintesi della fonte dei dati, non un consiglio.</value>
@@ -2020,8 +2068,20 @@
   <data name="Tools" xml:space="preserve">
     <value>Strumenti</value>
   </data>
+  <data name="Top 50 banks" xml:space="preserve">
+    <value>Top 50 banche</value>
+  </data>
+  <data name="Top 50 banks and their crypto policy" xml:space="preserve">
+    <value>Le prime 50 banche e la loro politica sulle cripto</value>
+  </data>
+  <data name="Top 50 banks data source" xml:space="preserve">
+    <value>Fonte dati delle prime 50 banche</value>
+  </data>
   <data name="Top correlations" xml:space="preserve">
     <value>Principali correlazioni</value>
+  </data>
+  <data name="Total assets (US$ bn)" xml:space="preserve">
+    <value>Totale attivo (mld US$)</value>
   </data>
   <data name="Total cash" xml:space="preserve">
     <value>Liquidità totale</value>
