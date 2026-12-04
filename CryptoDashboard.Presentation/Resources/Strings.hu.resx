@@ -169,6 +169,12 @@
   <data name="Activation steps" xml:space="preserve">
     <value>Aktiválási lépések</value>
   </data>
+  <data name="Active" xml:space="preserve">
+    <value>Aktív</value>
+  </data>
+  <data name="Active: offers crypto trading or custody to clients. Limited: only part of an offer, such as funds, advice or a planned service. Exploring: pilots or stablecoin projects, no client service yet. Restricted: the rules of the country or the bank's policy bar or limit crypto. Not verified: no reliable source was found." xml:space="preserve">
+    <value>Aktív: kriptoeszköz-kereskedést vagy -őrzést kínál az ügyfeleinek. Részleges: csak az ajánlat egy része, például alapok, tanácsadás vagy tervezett szolgáltatás. Feltárás alatt: kísérleti projektek vagy stabilcoinok, egyelőre nincs ügyfélszolgáltatás. Korlátozott: az ország szabályai vagy a bank szabályzata tiltja vagy korlátozza a kriptoeszközöket. Nem ellenőrzött: nem találtunk megbízható forrást.</value>
+  </data>
   <data name="Add a holding" xml:space="preserve">
     <value>Pozíció hozzáadása</value>
   </data>
@@ -177,6 +183,9 @@
   </data>
   <data name="Add holding" xml:space="preserve">
     <value>Pozíció hozzáadása</value>
+  </data>
+  <data name="All banks" xml:space="preserve">
+    <value>Összes bank</value>
   </data>
   <data name="All countries" xml:space="preserve">
     <value>Minden ország</value>
@@ -267,6 +276,9 @@
   </data>
   <data name="Balance" xml:space="preserve">
     <value>Egyenleg</value>
+  </data>
+  <data name="Bank" xml:space="preserve">
+    <value>Bank</value>
   </data>
   <data name="Below" xml:space="preserve">
     <value>Alatta</value>
@@ -517,6 +529,9 @@
   <data name="Country" xml:space="preserve">
     <value>Ország</value>
   </data>
+  <data name="Crypto policy" xml:space="preserve">
+    <value>Kriptoszabályzat</value>
+  </data>
   <data name="Crypto prices" xml:space="preserve">
     <value>Kriptoárfolyamok</value>
   </data>
@@ -735,6 +750,9 @@
   </data>
   <data name="Expected close in {0} days" xml:space="preserve">
     <value>Várható záróár {0} nap múlva</value>
+  </data>
+  <data name="Exploring" xml:space="preserve">
+    <value>Feltárás alatt</value>
   </data>
   <data name="Export CSV" xml:space="preserve">
     <value>CSV exportálása</value>
@@ -1006,6 +1024,9 @@
   <data name="Light background with blue accents." xml:space="preserve">
     <value>Világos háttér kék kiemelésekkel.</value>
   </data>
+  <data name="Limited" xml:space="preserve">
+    <value>Részleges</value>
+  </data>
   <data name="Live chart" xml:space="preserve">
     <value>Élő grafikon</value>
   </data>
@@ -1174,6 +1195,9 @@
   <data name="No largest holder data has been embedded in this build." xml:space="preserve">
     <value>Ebben a buildben nincsenek beágyazva a legnagyobb tulajdonosok adatai.</value>
   </data>
+  <data name="No list of the top banks is embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincs beágyazva a legnagyobb bankok listája.</value>
+  </data>
   <data name="No market capitalization can be computed from the embedded price history." xml:space="preserve">
     <value>A beágyazott árelőzményekből nem számítható ki piaci kapitalizáció.</value>
   </data>
@@ -1260,6 +1284,9 @@
   </data>
   <data name="Not streaming" xml:space="preserve">
     <value>Nincs adatfolyam</value>
+  </data>
+  <data name="Not verified" xml:space="preserve">
+    <value>Nem ellenőrzött</value>
   </data>
   <data name="Note (optional)" xml:space="preserve">
     <value>Megjegyzés (opcionális)</value>
@@ -1450,6 +1477,12 @@
   <data name="RSI {0} days, buy below {1}, sell above {2}" xml:space="preserve">
     <value>RSI {0} nap, vétel {1} alatt, eladás {2} felett</value>
   </data>
+  <data name="Rank" xml:space="preserve">
+    <value>Helyezés</value>
+  </data>
+  <data name="Ranking by total assets as reported: S&amp;P Global Market Intelligence, April 2026." xml:space="preserve">
+    <value>A rangsor a jelentett eszközök szerint: S&amp;P Global Market Intelligence, 2026. április.</value>
+  </data>
   <data name="Rate chart" xml:space="preserve">
     <value>Árfolyamdiagram</value>
   </data>
@@ -1606,6 +1639,9 @@
   <data name="Shares outstanding" xml:space="preserve">
     <value>Forgalomban lévő részvények</value>
   </data>
+  <data name="Show banks with this crypto policy" xml:space="preserve">
+    <value>A banki kriptoszabályzattal rendelkező bankok megjelenítése</value>
+  </data>
   <data name="Show countries with this status" xml:space="preserve">
     <value>Ezzel az állapottal rendelkező országok megjelenítése</value>
   </data>
@@ -1644,6 +1680,9 @@
   </data>
   <data name="Slow average (days)" xml:space="preserve">
     <value>Lassú átlag (napok)</value>
+  </data>
+  <data name="Snapshot compiled {0}." xml:space="preserve">
+    <value>Pillanatfelvétel összeállítva: {0}.</value>
   </data>
   <data name="Sorry, the content you are looking for does not exist." xml:space="preserve">
     <value>Sajnáljuk, a keresett tartalom nem létezik.</value>
@@ -1696,6 +1735,9 @@
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminál (zöld)</value>
   </data>
+  <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
+    <value>A világ 50 legnagyobb bankja összes eszközük szerint, és hogy mit kínál mindegyik a kriptoeszközökben: kereskedés, őrzés, alapok, stabilcoinok, vagy semmit, mert az ország vagy a saját szabályzata korlátozza. A listát a Beállításokban lehet kiválasztani.</value>
+  </data>
   <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>A Gazdaság oldal a kockázatmentes referenciaérték amerikai állampapírhozamait mutatja a itt kiválasztott forrásból. Adatai előre le vannak töltve, és be vannak ágyazva az alkalmazásba.</value>
   </data>
@@ -1722,6 +1764,9 @@
   </data>
   <data name="The To date is before the From date." xml:space="preserve">
     <value>A záró dátum a kezdő dátum előtt van.</value>
+  </data>
+  <data name="The Top 50 banks page shows the largest banks and their crypto policy from the one source selected here. The list is compiled ahead of time and embedded in the app." xml:space="preserve">
+    <value>A 50 legnagyobb bank oldal a legnagyobb bankokat és kriptoszabályzatukat mutatja az itt kiválasztott forrásból. A listát előre állítjuk össze, és beágyazzuk az alkalmazásba.</value>
   </data>
   <data name="The US M2 money stock: cash, checking and savings deposits, small time deposits and retail money market funds." xml:space="preserve">
     <value>Az USA M2 pénzkészlete: készpénz, folyószámlai és megtakarítási betétek, kis lejáratú betétek és lakossági pénzpiaci alapok.</value>
@@ -1815,6 +1860,9 @@
   </data>
   <data name="The element '{0}' is not a holding and was skipped." xml:space="preserve">
     <value>A(z) '{0}' elem nem pozíció, ezért kihagytuk.</value>
+  </data>
+  <data name="The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them." xml:space="preserve">
+    <value>A bejegyzések nyilvános tudósításokból összeállított pillanatfelvételek, nem pénzügyi vagy jogi tanácsok. A szabályzatok gyorsan változnak, ezért a támaszkodás előtt nézze meg a bank saját közleményeit.</value>
   </data>
   <data name="The figures come from Yahoo Finance and may be late, incomplete or revised. Market capitalization is a size measure only, not a valuation or a recommendation. The analysts' recommendation is the data source's summary, not advice." xml:space="preserve">
     <value>Az adatok a Yahoo Finance-től származnak, késhetnek, hiányosak vagy módosulhatnak. A piaci kapitalizáció csak a méretet mutatja, nem értékelés és nem ajánlás. Az elemzők ajánlása az adatforrás összefoglalója, nem befektetési tanács.</value>
@@ -2020,8 +2068,20 @@
   <data name="Tools" xml:space="preserve">
     <value>Eszközök</value>
   </data>
+  <data name="Top 50 banks" xml:space="preserve">
+    <value>Top 50 bank</value>
+  </data>
+  <data name="Top 50 banks and their crypto policy" xml:space="preserve">
+    <value>A 50 legnagyobb bank és kriptoszabályzatuk</value>
+  </data>
+  <data name="Top 50 banks data source" xml:space="preserve">
+    <value>A 50 legnagyobb bank adatforrása</value>
+  </data>
   <data name="Top correlations" xml:space="preserve">
     <value>Legfontosabb korrelációk</value>
+  </data>
+  <data name="Total assets (US$ bn)" xml:space="preserve">
+    <value>Eszközök összesen (Mrd USD)</value>
   </data>
   <data name="Total cash" xml:space="preserve">
     <value>Összes készpénz</value>

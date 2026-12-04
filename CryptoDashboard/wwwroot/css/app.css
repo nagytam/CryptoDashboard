@@ -1731,6 +1731,39 @@ h1:focus {
     color: #1b1b1b;
 }
 
+/* Top 50 banks: one colour per crypto stance, shared by the legend and the badges. */
+.bank-stance-active { --status-color: #1d7a35; }
+.bank-stance-limited { --status-color: #3b78c9; }
+.bank-stance-exploring { --status-color: #6f42c1; }
+.bank-stance-restricted { --status-color: #e8a317; }
+.bank-stance-notverified { --status-color: #d5dbe3; }
+
+.bank-stance-badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--status-color);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.bank-stance-badge.bank-stance-restricted,
+.bank-stance-badge.bank-stance-notverified {
+    color: #1b1b1b;
+}
+
+.bank-stance-swatch {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border-radius: 2px;
+    background: var(--status-color);
+    vertical-align: -0.05rem;
+}
+
 /* Risk-free rate map: five colour bands from pale (low yield) to dark (high yield), shared by the map, the legend and the table. */
 .rfr-band-0 { --rfr-color: #fde9c4; }
 .rfr-band-1 { --rfr-color: #f9c57a; }

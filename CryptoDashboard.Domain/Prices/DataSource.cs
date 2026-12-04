@@ -1,3 +1,4 @@
+using CryptoDashboard.Domain.Banks;
 using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Holders;
 using CryptoDashboard.Domain.Pillar3a;
@@ -37,6 +38,9 @@ public enum DataSourceKind
     LargestHolders,
     /// <summary>The Säule 3a account rates of the Swiss providers. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
     Pillar3a,
+
+    /// <summary>The largest banks and their crypto policy. It is compiled ahead of time and embedded in the web app.</summary>
+    BankCryptoPolicy,
 }
 
 /// <summary>A named data source of one kind. The name is the key the settings store.</summary>
@@ -59,6 +63,7 @@ public static class DataSources
         .. StockMarketSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.StockMarket)),
         .. LargestHolderSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.LargestHolders)),
         .. Pillar3aSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Pillar3a)),
+        .. BankCryptoPolicySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.BankCryptoPolicy)),
     ];
 
     /// <summary>The sources of one kind, in declaration order.</summary>

@@ -1,4 +1,5 @@
 using CryptoDashboard.Application.AiModels;
+using CryptoDashboard.Application.Banks;
 using CryptoDashboard.Application.Assistant;
 using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Application.Forecasting;
@@ -11,6 +12,7 @@ using CryptoDashboard.Application.RiskFree;
 using CryptoDashboard.Application.Regulation;
 using CryptoDashboard.Application.Stocks;
 using CryptoDashboard.Infrastructure.AiModels.GeminiNano;
+using CryptoDashboard.Infrastructure.Banks;
 using CryptoDashboard.Infrastructure.Assistant;
 using CryptoDashboard.Infrastructure.Assistant.BrowserGeminiNano;
 using CryptoDashboard.Infrastructure.Assistant.OpenAi;
@@ -52,6 +54,7 @@ public static class DependencyInjection
         services.AddSingleton<ICryptoRegulationSurvey, EmbeddedCryptoRegulationSurvey>();
         services.AddSingleton<IRiskFreeRates, EmbeddedCountryRiskFreeRates>();
         services.AddSingleton<IPillar3aAccounts, EmbeddedPillar3aAccounts>();
+        services.AddSingleton<IBankCryptoPolicies, EmbeddedBankCryptoPolicies>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
         services.AddSingleton<IPriceForecaster, MlNetPriceForecaster>();
 
