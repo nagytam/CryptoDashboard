@@ -22,11 +22,11 @@ public enum BankCryptoStance
 }
 
 /// <summary>
-/// One bank of the top 50 list. <see cref="Rank"/> is the place by total assets, <see cref="Code"/> the ISO 3166-1
+/// One bank of the list. <see cref="Rank"/> is the place by total assets, or null for a bank outside the top 100, <see cref="Code"/> the ISO 3166-1
 /// alpha-3 code of the bank's home country, and <see cref="Summary"/> a short English description of its policy.
 /// </summary>
 public sealed record BankCryptoPolicy(
-    int Rank,
+    int? Rank,
     string Name,
     string Code,
     string Country,

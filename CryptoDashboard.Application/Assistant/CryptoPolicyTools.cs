@@ -105,7 +105,7 @@ public sealed class GetBankCryptoPoliciesTool(IBankCryptoPolicies policies) : IA
 
         var rows = list.Banks
             .Where(bank => (stance is null || bank.Stance == stance) && FeedText.Matches(country, bank.Code, bank.Country))
-            .Select(bank => $"#{bank.Rank} {bank.Name} ({bank.Country}), assets ${FeedText.Number(bank.TotalAssetsUsdBn, "#,##0.#")} billion, " +
+            .Select(bank => $"{(bank.Rank is int rank ? $"#{rank}" : "unranked")} {bank.Name} ({bank.Country}), assets ${FeedText.Number(bank.TotalAssetsUsdBn, "#,##0.#")} billion, " +
                             $"{bank.Stance}: {FeedText.Shorten(bank.Summary, 160)}")
             .ToList();
 
