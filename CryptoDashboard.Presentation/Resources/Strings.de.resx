@@ -2536,7 +2536,7 @@
   <data name="reconnecting" xml:space="preserve">
     <value>verbindet neu</value>
   </data>
-  <data name="since {0}" xml:space="preserve">
+  <data name="since year {0}" xml:space="preserve">
     <value>seit {0}</value>
   </data>
   <data name="status:" xml:space="preserve">
