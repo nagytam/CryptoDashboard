@@ -2086,4 +2086,139 @@
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>Ihre geänderten Parameter wurden beibehalten, daher hat {0} nicht seine optimalen Werte erhalten. Mit „Optimale Werte wiederherstellen“ werden sie übernommen.</value>
   </data>
+  <data name="Stock market" xml:space="preserve">
+    <value>Aktienmarkt</value>
+  </data>
+  <data name="Stocks" xml:space="preserve">
+    <value>Aktien</value>
+  </data>
+  <data name="The {0} largest US-listed companies by market capitalization, with their daily prices and financial figures." xml:space="preserve">
+    <value>Die {0} größten US-börsennotierten Unternehmen nach Marktkapitalisierung, mit ihren täglichen Kursen und Finanzkennzahlen.</value>
+  </data>
+  <data name="The companies are ranked once per trading session. The prices and the figures are not live: they are retrieved ahead of time from Yahoo Finance and embedded in the app." xml:space="preserve">
+    <value>Die Unternehmen werden einmal pro Handelstag neu gereiht. Die Kurse und Kennzahlen sind nicht live: Sie werden vorab von Yahoo Finance abgerufen und in die App eingebettet.</value>
+  </data>
+  <data name="No stock market data has been embedded in this build." xml:space="preserve">
+    <value>In diesem Build sind keine Aktienmarktdaten eingebettet.</value>
+  </data>
+  <data name="{0} companies, latest close" xml:space="preserve">
+    <value>{0} Unternehmen, letzter Schlusskurs</value>
+  </data>
+  <data name="Largest company" xml:space="preserve">
+    <value>Größtes Unternehmen</value>
+  </data>
+  <data name="Figures as of" xml:space="preserve">
+    <value>Kennzahlen vom</value>
+  </data>
+  <data name="The last closed trading session" xml:space="preserve">
+    <value>Der letzte abgeschlossene Handelstag</value>
+  </data>
+  <data name="The largest companies by market capitalization, largest first. Select a company to show its chart and figures." xml:space="preserve">
+    <value>Die größten Unternehmen nach Marktkapitalisierung, das größte zuerst. Ein Unternehmen auswählen, um Chart und Kennzahlen anzuzeigen.</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Unternehmen</value>
+  </data>
+  <data name="Trailing P/E" xml:space="preserve">
+    <value>KGV (letzte 12 Monate)</value>
+  </data>
+  <data name="Dividend yield" xml:space="preserve">
+    <value>Dividendenrendite</value>
+  </data>
+  <data name="Chart summary: {0} daily candles from {1} to {2}, closing at ${3} on the last day. Change over {4}: {5}. The figures below list the company's financial data." xml:space="preserve">
+    <value>Diagrammzusammenfassung: {0} Tageskerzen von {1} bis {2}, Schlusskurs am letzten Tag ${3}. Veränderung in {4}: {5}. Die Kennzahlen unten zeigen die Finanzdaten des Unternehmens.</value>
+  </data>
+  <data name="Financial data of {0}" xml:space="preserve">
+    <value>Finanzdaten von {0}</value>
+  </data>
+  <data name="Figures as of {0}. Money is in US dollars. A figure the source does not have is shown as n/a." xml:space="preserve">
+    <value>Stand der Kennzahlen: {0}. Beträge in US-Dollar. Eine Kennzahl, die die Quelle nicht hat, wird als n/a angezeigt.</value>
+  </data>
+  <data name="Company and size" xml:space="preserve">
+    <value>Unternehmen und Größe</value>
+  </data>
+  <data name="Shares outstanding" xml:space="preserve">
+    <value>Ausstehende Aktien</value>
+  </data>
+  <data name="Employees" xml:space="preserve">
+    <value>Mitarbeiter</value>
+  </data>
+  <data name="Sector" xml:space="preserve">
+    <value>Sektor</value>
+  </data>
+  <data name="Industry" xml:space="preserve">
+    <value>Branche</value>
+  </data>
+  <data name="Analysts' recommendation" xml:space="preserve">
+    <value>Empfehlung der Analysten</value>
+  </data>
+  <data name="Forward P/E" xml:space="preserve">
+    <value>KGV (erwartet)</value>
+  </data>
+  <data name="Trailing EPS" xml:space="preserve">
+    <value>Gewinn je Aktie (letzte 12 Monate)</value>
+  </data>
+  <data name="Forward EPS" xml:space="preserve">
+    <value>Gewinn je Aktie (erwartet)</value>
+  </data>
+  <data name="Price to book" xml:space="preserve">
+    <value>Kurs-Buchwert-Verhältnis</value>
+  </data>
+  <data name="Beta" xml:space="preserve">
+    <value>Beta</value>
+  </data>
+  <data name="52-week high" xml:space="preserve">
+    <value>52-Wochen-Hoch</value>
+  </data>
+  <data name="52-week low" xml:space="preserve">
+    <value>52-Wochen-Tief</value>
+  </data>
+  <data name="Analyst target price" xml:space="preserve">
+    <value>Kursziel der Analysten</value>
+  </data>
+  <data name="Financials" xml:space="preserve">
+    <value>Finanzkennzahlen</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Umsatz</value>
+  </data>
+  <data name="Revenue growth" xml:space="preserve">
+    <value>Umsatzwachstum</value>
+  </data>
+  <data name="Gross margin" xml:space="preserve">
+    <value>Bruttomarge</value>
+  </data>
+  <data name="Operating margin" xml:space="preserve">
+    <value>Betriebsmarge</value>
+  </data>
+  <data name="Profit margin" xml:space="preserve">
+    <value>Gewinnmarge</value>
+  </data>
+  <data name="Return on equity" xml:space="preserve">
+    <value>Eigenkapitalrendite</value>
+  </data>
+  <data name="Total debt" xml:space="preserve">
+    <value>Gesamtverschuldung</value>
+  </data>
+  <data name="Total cash" xml:space="preserve">
+    <value>Liquide Mittel insgesamt</value>
+  </data>
+  <data name="Free cash flow" xml:space="preserve">
+    <value>Freier Cashflow</value>
+  </data>
+  <data name="The figures come from Yahoo Finance and may be late, incomplete or revised. Market capitalization is a size measure only, not a valuation or a recommendation. The analysts' recommendation is the data source's summary, not advice." xml:space="preserve">
+    <value>Die Zahlen stammen von Yahoo Finance und können verspätet, unvollständig oder korrigiert sein. Die Marktkapitalisierung ist nur ein Größenmaß, keine Bewertung und keine Empfehlung. Die Empfehlung der Analysten ist die Zusammenfassung der Datenquelle, keine Anlageberatung.</value>
+  </data>
+  <data name="Stock market data source" xml:space="preserve">
+    <value>Datenquelle für Aktienmarktdaten</value>
+  </data>
+  <data name="The Stock market page shows the largest companies by market capitalization and their figures from the source below. Their prices and figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>Die Seite Aktienmarkt zeigt die größten Unternehmen nach Marktkapitalisierung und ihre Kennzahlen aus der unten genannten Quelle. Kurse und Kennzahlen werden vorab abgerufen und in die App eingebettet.</value>
+  </data>
+  <data name="Stock market data" xml:space="preserve">
+    <value>Börsendaten</value>
+  </data>
+  <data name="The prices, market capitalizations and financial figures of the stock market page come from Yahoo Finance, which takes them from the stock exchanges. They are published with a delay, can be incomplete or revised, and are not live data. The list of companies is ranked by market capitalization once per trading session and is limited to the candidate companies CryptoUpdater tracks. The page does not recommend buying or selling any stock." xml:space="preserve">
+    <value>Die Kurse, Marktkapitalisierungen und Finanzkennzahlen der Aktienmarktseite stammen von Yahoo Finance, das sie von den Börsen bezieht. Sie werden mit Verzögerung veröffentlicht, können unvollständig oder korrigiert sein und sind keine Echtzeitdaten. Die Liste der Unternehmen wird einmal pro Handelstag nach Marktkapitalisierung neu gereiht und ist auf die Kandidatenliste beschränkt, die CryptoUpdater verfolgt. Die Seite empfiehlt weder den Kauf noch den Verkauf einer Aktie.</value>
+  </data>
 </root>

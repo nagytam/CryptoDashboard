@@ -27,6 +27,13 @@ public sealed class BrowserSteps(ScenarioContext scenario)
         await Page.GotoAsync(new Uri(Browser.BaseAddress, route).ToString());
     }
 
+    // The tabs of the settings page have the tab role, not the button role.
+    [When("I open the tab {string}")]
+    public async Task WhenIOpenTheTab(string name)
+    {
+        await Page.GetByRole(AriaRole.Tab, new() { Name = name, Exact = true }).ClickAsync();
+    }
+
     // A page opened by its address, for when the header menu cannot be used, e.g. while a banner covers it.
     [When("I go to the page {string}")]
     public async Task WhenIGoToThePage(string route)

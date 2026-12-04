@@ -22,6 +22,8 @@ internal sealed class YahooCandleSource(HttpClient http) : ICandleSource
 
     public string Name => "Yahoo";
 
+    public bool TradesEveryDay => true;
+
     public DateOnly? EarliestDay(string symbol)
     {
         if (FirstDays.TryGetValue(symbol, out var day))
@@ -41,7 +43,8 @@ internal sealed class YahooCandleSource(HttpClient http) : ICandleSource
             ? $"{symbol[..^4]}-USD"
             : throw new ArgumentException($"Unsupported symbol: {symbol}");
 
-    private static async Task<List<(DateOnly Date, string Line)>> FetchDailyCandlesAsync(
+    /// <summary>The daily candles of one Yahoo ticker from "from" to "to", both inclusive. Shared with the stock source.</summary>
+    internal static async Task<List<(DateOnly Date, string Line)>> FetchDailyCandlesAsync(
         HttpClient http, string ticker, DateOnly from, DateOnly to)
     {
         // Yahoo's period2 is exclusive, so ask up to and including "to".

@@ -1,0 +1,325 @@
+@page "/stocks"
+@using CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Application.Stocks
+@using CryptoDashboard.Charts
+@using CryptoDashboard.Domain.Stocks
+@using CryptoDashboard.Services
+@inject IStockMarket StockData
+@inject IPriceHistory PriceHistory
+
+<PageTitle>@T("Stock market") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Stocks")</span>
+    <h1 data-testid="@TestIds.StockMarketHeading"><Icon Name="stock" Class="page-icon" Size="28" />@T("Stock market")</h1>
+    <p class="page-lead">
+        @F("The {0} largest US-listed companies by market capitalization, with their daily prices and financial figures.", _stocks.Count)
+    </p>
+    <p class="small text-muted">
+        @T("The companies are ranked once per trading session. The prices and the figures are not live: they are retrieved ahead of time from Yahoo Finance and embedded in the app.")
+    </p>
+</header>
+
+@if (_stocks.Count == 0)
+{
+    <div class="alert alert-warning" data-testid="@TestIds.StockMarketEmpty">@T("No stock market data has been embedded in this build.")</div>
+}
+else
+{
+    <FreshnessNotice Newest="@_newest" />
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card stat is-accent">
+                <div class="stat-label">@T("Total market cap")</div>
+                <div class="stat-value" data-testid="@TestIds.StockMarketTotal">$@DisplayFormat.Compact(_total)</div>
+                <div class="stat-sub">@F("{0} companies, latest close", _stocks.Count)</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <div class="stat-label">@T("Largest company")</div>
+                <div class="stat-value">@_stocks[0].Symbol</div>
+                <div class="stat-sub">@_stocks[0].Name · $@DisplayFormat.Compact(_stocks[0].Fundamentals.MarketCap ?? 0m)</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <div class="stat-label">@T("Latest close")</div>
+                <div class="stat-value">@(_newest is { } newest ? PriceFormatting.Date(newest) : T("n/a"))</div>
+                <div class="stat-sub">@_latestData</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card stat">
+                <div class="stat-label">@T("Figures as of")</div>
+                <div class="stat-value">@(_asOf is { } asOf ? PriceFormatting.Date(asOf) : T("n/a"))</div>
+                <div class="stat-sub">@T("The last closed trading session")</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-card mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" data-testid="@TestIds.StockMarketTable">
+                <caption class="visually-hidden">@T("The largest companies by market capitalization, largest first. Select a company to show its chart and figures.")</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">@T("Company")</th>
+                        <th scope="col" class="text-end">@T("Price")</th>
+                        <th scope="col" class="text-end">@T("1 day")</th>
+                        <th scope="col" class="text-end">@T("Market cap")</th>
+                        <th scope="col" class="text-end d-none d-md-table-cell">@T("Trailing P/E")</th>
+                        <th scope="col" class="text-end d-none d-md-table-cell">@T("Dividend yield")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var stock in _stocks)
+                    {
+                        var isSelected = stock.Symbol == _selected?.Symbol;
+                        <tr class="@(isSelected ? "table-active" : "")">
+                            <td>@stock.Fundamentals.Rank</td>
+                            <td>
+                                <button type="button" class="btn btn-link coin-link p-0 text-start" aria-pressed="@(isSelected ? "true" : "false")"
+                                        @onclick="() => SelectStock(stock.Symbol)">@stock.Name</button>
+                                <span class="coin-symbol">@stock.Symbol</span>
+                            </td>
+                            <td class="text-end">@(stock.Latest is { } latest ? "$" + DisplayFormat.Price(latest.Close) : T("n/a"))</td>
+                            <td class="text-end fw-semibold @PriceStyle.ChangeClass(stock.ChangePercent(1))">@DisplayFormat.Percent(stock.ChangePercent(1))</td>
+                            <td class="text-end fw-semibold">@Money(stock.Fundamentals.MarketCap)</td>
+                            <td class="text-end d-none d-md-table-cell">@Ratio(stock.Fundamentals.Valuation.TrailingPe)</td>
+                            <td class="text-end d-none d-md-table-cell">@Percent(stock.Fundamentals.Valuation.DividendYieldPercent)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (_selected is { } selected)
+    {
+        <div class="card chart-card mb-4" data-testid="@TestIds.StockMarketChartCard">
+            <div class="card-body">
+                <div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
+                    <h2 class="h4 mb-0">@selected.Name</h2>
+                    <span class="coin-symbol">@selected.Symbol</span>
+                    <span class="small text-muted">@selected.Fundamentals.Exchange</span>
+                </div>
+                <div class="chart-toolbar">
+                    <div class="btn-group segmented" role="group" aria-label="@(T("Chart range"))" data-testid="@TestIds.StockMarketRangeButtons">
+                        @foreach (var range in Ranges)
+                        {
+                            <button type="button"
+                                    class="btn btn-sm @(range == _selectedRange ? "btn-primary" : "btn-outline-primary")"
+                                    aria-pressed="@(range == _selectedRange)"
+                                    @onclick="() => SelectRange(range)">@range.Label</button>
+                        }
+                    </div>
+                    <span class="chart-hint">@T("Drag or scroll to zoom and pan. Use the range buttons to reset.")</span>
+                </div>
+
+                @if (_chartData.Count > 0)
+                {
+                    <p class="chart-hint mt-2 mb-2" data-testid="@TestIds.StockMarketChartSummary">@F("Chart summary: {0} daily candles from {1} to {2}, closing at ${3} on the last day. Change over {4}: {5}. The figures below list the company's financial data.", _chartData.Count, PriceFormatting.Date(DateOnly.FromDateTime(_chartData[0].Date)), PriceFormatting.Date(DateOnly.FromDateTime(_chartData[^1].Date)), DisplayFormat.Price((decimal)_chartData[^1].Close), _selectedRange.Label, DisplayFormat.Percent(_rangeChange))</p>
+                }
+                <div data-testid="@TestIds.StockMarketChart">
+                <SfChart @key="@($"{selected.Symbol}-{_selectedRange.Label}")"
+                         Height="480px"
+                         Width="100%"
+                         Theme="Syncfusion.Blazor.Theme.Bootstrap5">
+                    <ChartPrimaryXAxis ValueType="Syncfusion.Blazor.Charts.ValueType.DateTime"
+                                       LabelFormat="MMM yyyy"
+                                       EdgeLabelPlacement="EdgeLabelPlacement.Shift" />
+                    <ChartPrimaryYAxis LabelFormat="$#,##0.00##" Title="@(T("Price (USD)"))" />
+                    <ChartTooltipSettings Enable="true" />
+                    <ChartZoomSettings EnableSelectionZooming="true"
+                                       EnablePan="true"
+                                       EnableMouseWheelZooming="true" />
+                    <ChartLegendSettings Visible="false" />
+                    <ChartSeriesCollection>
+                        <ChartSeries DataSource="_chartData"
+                                     Type="ChartSeriesType.Candle"
+                                     Name="@selected.Name"
+                                     XName="Date"
+                                     Open="Open"
+                                     High="High"
+                                     Low="Low"
+                                     Close="Close"
+                                     BullFillColor="#1d7a35"
+                                     BearFillColor="#c62828" />
+                    </ChartSeriesCollection>
+                </SfChart>
+                </div>
+            </div>
+        </div>
+
+        <section class="card mb-4" data-testid="@TestIds.StockMarketDetails" aria-labelledby="stock-details-heading">
+            <div class="card-body">
+                <h2 class="h5" id="stock-details-heading">@F("Financial data of {0}", selected.Name)</h2>
+                <p class="chart-hint mb-3">@F("Figures as of {0}. Money is in US dollars. A figure the source does not have is shown as n/a.", PriceFormatting.Date(selected.Fundamentals.AsOf))</p>
+                <div class="row g-4">
+                    <div class="col-12 col-md-4">
+                        <h3 class="h6 stat-label">@T("Company and size")</h3>
+                        <dl class="mb-0">
+                            @Fact(T("Market cap"), Money(selected.Fundamentals.MarketCap))
+                            @Fact(T("Shares outstanding"), Count(selected.Fundamentals.SharesOutstanding))
+                            @Fact(T("Employees"), Count(selected.Fundamentals.Employees))
+                            @Fact(T("Sector"), Text(selected.Fundamentals.Sector))
+                            @Fact(T("Industry"), Text(selected.Fundamentals.Industry))
+                            @Fact(T("Analysts' recommendation"), Recommendation(selected.Fundamentals.Recommendation))
+                        </dl>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <h3 class="h6 stat-label">@T("Valuation")</h3>
+                        <dl class="mb-0">
+                            @Fact(T("Trailing P/E"), Ratio(selected.Fundamentals.Valuation.TrailingPe))
+                            @Fact(T("Forward P/E"), Ratio(selected.Fundamentals.Valuation.ForwardPe))
+                            @Fact(T("Trailing EPS"), Price(selected.Fundamentals.Valuation.TrailingEps))
+                            @Fact(T("Forward EPS"), Price(selected.Fundamentals.Valuation.ForwardEps))
+                            @Fact(T("Price to book"), Ratio(selected.Fundamentals.Valuation.PriceToBook))
+                            @Fact(T("Dividend yield"), Percent(selected.Fundamentals.Valuation.DividendYieldPercent))
+                            @Fact(T("Beta"), Ratio(selected.Fundamentals.Valuation.Beta))
+                            @Fact(T("52-week high"), Price(selected.Fundamentals.Valuation.FiftyTwoWeekHigh))
+                            @Fact(T("52-week low"), Price(selected.Fundamentals.Valuation.FiftyTwoWeekLow))
+                            @Fact(T("Analyst target price"), Price(selected.Fundamentals.Valuation.AnalystTargetPrice))
+                        </dl>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <h3 class="h6 stat-label">@T("Financials")</h3>
+                        <dl class="mb-0">
+                            @Fact(T("Revenue"), Money(selected.Fundamentals.Financials.Revenue))
+                            @Fact(T("Revenue growth"), Percent(selected.Fundamentals.Financials.RevenueGrowthPercent))
+                            @Fact(T("Gross margin"), Percent(selected.Fundamentals.Financials.GrossMarginPercent))
+                            @Fact(T("Operating margin"), Percent(selected.Fundamentals.Financials.OperatingMarginPercent))
+                            @Fact(T("Profit margin"), Percent(selected.Fundamentals.Financials.ProfitMarginPercent))
+                            @Fact(T("Return on equity"), Percent(selected.Fundamentals.Financials.ReturnOnEquityPercent))
+                            @Fact(T("Total debt"), Money(selected.Fundamentals.Financials.TotalDebt))
+                            @Fact(T("Total cash"), Money(selected.Fundamentals.Financials.TotalCash))
+                            @Fact(T("Free cash flow"), Money(selected.Fundamentals.Financials.FreeCashFlow))
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </section>
+    }
+
+    <p class="chart-hint mt-2 mb-0">
+        @T("The figures come from Yahoo Finance and may be late, incomplete or revised. Market capitalization is a size measure only, not a valuation or a recommendation. The analysts' recommendation is the data source's summary, not advice.")
+    </p>
+}
+
+@code {
+    private IReadOnlyList<Stock> _stocks = [];
+    private Stock? _selected;
+    private List<ChartCandle> _chartData = [];
+    private decimal? _rangeChange;
+    private decimal _total;
+    private DateOnly? _newest;
+    private DateOnly? _asOf;
+    private string _latestData = "";
+
+    private sealed record RangeOption(string Label, int? Days);
+
+    private static readonly RangeOption[] Ranges =
+    [
+        new("1M", 30),
+        new("3M", 91),
+        new("6M", 182),
+        new("1Y", 365),
+        new("3Y", 1095),
+        new("All", null),
+    ];
+
+    private RangeOption _selectedRange = Ranges[3];
+
+    protected override void OnInitialized()
+    {
+        _stocks = StockData.Stocks;
+        _total = StockMarketSummary.TotalMarketCap(_stocks);
+        _newest = StockMarketSummary.NewestCandle(_stocks);
+        _asOf = _stocks.Count > 0 ? _stocks[0].Fundamentals.AsOf : null;
+        _latestData = PriceHistory.LastUpdatedUtc is { } updated
+            ? F("Prices last changed {0}", updated.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) + " UTC")
+            : "";
+        _selected = _stocks.FirstOrDefault();
+        ApplyRange();
+    }
+
+    private void SelectStock(string symbol)
+    {
+        _selected = _stocks.FirstOrDefault(stock => stock.Symbol == symbol) ?? _selected;
+        ApplyRange();
+    }
+
+    private void SelectRange(RangeOption range)
+    {
+        _selectedRange = range;
+        ApplyRange();
+    }
+
+    /// <summary>Limits the chart to the candles inside the range, counted back from the company's latest candle.</summary>
+    private void ApplyRange()
+    {
+        _chartData = [];
+        _rangeChange = null;
+        if (_selected?.Candles is not { Count: > 0 } candles)
+        {
+            return;
+        }
+
+        var latest = candles[^1].Date;
+        var inRange = _selectedRange.Days is { } days
+            ? candles.Where(candle => candle.Date >= latest.AddDays(-days)).ToList()
+            : candles.ToList();
+        _chartData = inRange.Select(ChartCandle.From).ToList();
+        if (inRange.Count > 1 && inRange[0].Close != 0)
+        {
+            _rangeChange = (inRange[^1].Close - inRange[0].Close) / inRange[0].Close * 100m;
+        }
+    }
+
+    /// <summary>One figure of the financial data: its label and its value.</summary>
+    private static RenderFragment Fact(string label, string value) => builder =>
+    {
+        builder.OpenElement(0, "div");
+        builder.AddAttribute(1, "class", "d-flex justify-content-between gap-3 py-1 border-bottom");
+        builder.OpenElement(2, "dt");
+        builder.AddAttribute(3, "class", "fw-normal text-muted");
+        builder.AddContent(4, label);
+        builder.CloseElement();
+        builder.OpenElement(5, "dd");
+        builder.AddAttribute(6, "class", "mb-0 fw-semibold text-end");
+        builder.AddContent(7, value);
+        builder.CloseElement();
+        builder.CloseElement();
+    };
+
+    private static string Money(decimal? value) => value is { } amount ? "$" + DisplayFormat.Compact(amount) : T("n/a");
+
+    private static string Price(decimal? value) => value is { } amount ? "$" + DisplayFormat.Price(amount) : T("n/a");
+
+    private static string Ratio(decimal? value) => value is { } number ? DisplayFormat.Fixed(number, 2) : T("n/a");
+
+    private static string Percent(decimal? value) => value is { } number ? DisplayFormat.Fixed(number, 2) + "%" : T("n/a");
+
+    private static string Count(decimal? value) => value is { } number ? DisplayFormat.Quantity(number) : T("n/a");
+
+    private static string Count(long? value) => value is { } number ? DisplayFormat.Quantity(number) : T("n/a");
+
+    private static string Text(string value) => string.IsNullOrWhiteSpace(value) ? T("n/a") : value;
+
+    /// <summary>The recommendation key the source gives, such as "strong_buy", as a sentence: "Strong buy".</summary>
+    private static string Recommendation(string key)
+    {
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            return T("n/a");
+        }
+
+        var words = key.Replace('_', ' ');
+        return char.ToUpperInvariant(words[0]) + words[1..];
+    }
+}

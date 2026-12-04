@@ -30,6 +30,13 @@ using CryptoUpdater;
 //   Date;Value
 //   2026-10-01;337.476
 //
+// The stock market: the 20 largest of a list of large US-listed companies by market capitalization, from Yahoo Finance.
+// They are written to the "stocks" subdirectory: StockFundamentals.txt.gz (the company list, in rank order, with the
+// market capitalization, the valuation and the financial figures) and one candle file per company, e.g. stocks/AAPL.txt.gz,
+// in the same format as the coin files. The list is taken once per trading session, when the newest candle is new (see
+// StockUpdater). A stock market is closed on weekends and holidays, so its candles have gaps and the gaps are not checked.
+// The candle files have the same format as the coin files: Date;Open;High;Low;Close;Volume.
+//
 // The US Treasury's daily par yields at constant maturities of 1, 5, 10 and 20 years (FRED series DGS1, DGS5, DGS10 and
 // DGS20, percent per year, published by the US Treasury) are written the same way to USDYield1Y.txt.gz, USDYield5Y.txt.gz,
 // USDYield10Y.txt.gz and USDYield20Y.txt.gz. They are the risk-free benchmarks. Days without a yield (weekends and
@@ -61,7 +68,8 @@ using CryptoUpdater;
 //
 // The code is split by responsibility: UpdaterOptions (arguments), UpdateRunner (the run and its failure handling),
 // Candles/ (one ICandleSource per provider), History/ (reading, checking and writing a coin's history file),
-// Fred/ (the FRED series) and GzipFile (the compressed files).
+// Fred/ (the FRED series), Stocks/ (the stock market: the company list, its quotes and its candles) and GzipFile (the
+// compressed files).
 
 if (!UpdaterOptions.TryParse(args, out var options, out var error))
 {
@@ -109,5 +117,18 @@ foreach (var seriesId in exchangeRateSeries)
     fredTargets.Add(new FredTarget(seriesId, Path.Combine("fx", $"{seriesId}.txt.gz")));
 }
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred));
+// Yahoo's quote API needs a cookie and a crumb, so this client keeps its cookies.
+using var quotes = new HttpClient(new HttpClientHandler { CookieContainer = new System.Net.CookieContainer() })
+{
+    Timeout = TimeSpan.FromSeconds(30),
+};
+quotes.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; CryptoUpdater/1.0)");
+
+var stockUpdater = new StockUpdater(
+    Path.Combine(outputDir, "stocks"),
+    new YahooQuoteClient(quotes),
+    new YahooStockCandleSource(http),
+    new SymbolHistoryUpdater());
+
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater);
 return await runner.RunAsync(symbols, candleTargets, fredTargets);

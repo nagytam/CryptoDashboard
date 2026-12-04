@@ -2086,4 +2086,139 @@
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>A módosított paraméterei megmaradtak, ezért {0} nem kapta meg az optimális értékeit. Az alkalmazáshoz kattintson az „Optimális értékek visszaállítása” gombra.</value>
   </data>
+  <data name="Stock market" xml:space="preserve">
+    <value>Részvénypiac</value>
+  </data>
+  <data name="Stocks" xml:space="preserve">
+    <value>Részvények</value>
+  </data>
+  <data name="The {0} largest US-listed companies by market capitalization, with their daily prices and financial figures." xml:space="preserve">
+    <value>Az {0} legnagyobb, amerikai tőzsdén jegyzett vállalat piaci kapitalizáció szerint, napi árfolyamaikkal és pénzügyi adataikkal.</value>
+  </data>
+  <data name="The companies are ranked once per trading session. The prices and the figures are not live: they are retrieved ahead of time from Yahoo Finance and embedded in the app." xml:space="preserve">
+    <value>A vállalatok kereskedési naponként egyszer kerülnek sorrendbe. Az árfolyamok és az adatok nem élők: előre lekérjük őket a Yahoo Finance-ből, és beépítjük az alkalmazásba.</value>
+  </data>
+  <data name="No stock market data has been embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek tőzsdei adatok beépítve.</value>
+  </data>
+  <data name="{0} companies, latest close" xml:space="preserve">
+    <value>{0} vállalat, legutóbbi záróár</value>
+  </data>
+  <data name="Largest company" xml:space="preserve">
+    <value>Legnagyobb vállalat</value>
+  </data>
+  <data name="Figures as of" xml:space="preserve">
+    <value>Adatok dátuma</value>
+  </data>
+  <data name="The last closed trading session" xml:space="preserve">
+    <value>Az utolsó lezárt kereskedési nap</value>
+  </data>
+  <data name="The largest companies by market capitalization, largest first. Select a company to show its chart and figures." xml:space="preserve">
+    <value>A legnagyobb vállalatok piaci kapitalizáció szerint, a legnagyobbal kezdve. Egy vállalat kiválasztásával megjelenítheti a grafikonját és az adatait.</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Vállalat</value>
+  </data>
+  <data name="Trailing P/E" xml:space="preserve">
+    <value>P/E (utolsó 12 hónap)</value>
+  </data>
+  <data name="Dividend yield" xml:space="preserve">
+    <value>Osztalékhozam</value>
+  </data>
+  <data name="Chart summary: {0} daily candles from {1} to {2}, closing at ${3} on the last day. Change over {4}: {5}. The figures below list the company's financial data." xml:space="preserve">
+    <value>A grafikon összegzése: {0} napi gyertya {1} és {2} között, az utolsó napon ${3}-es záróárral. Változás a(z) {4} alatt: {5}. Az alábbi adatok a vállalat pénzügyi adatait sorolják fel.</value>
+  </data>
+  <data name="Financial data of {0}" xml:space="preserve">
+    <value>{0} pénzügyi adatai</value>
+  </data>
+  <data name="Figures as of {0}. Money is in US dollars. A figure the source does not have is shown as n/a." xml:space="preserve">
+    <value>Az adatok dátuma: {0}. Az összegek amerikai dollárban vannak. Ha a forrás nem ad meg egy adatot, az n/a-ként jelenik meg.</value>
+  </data>
+  <data name="Company and size" xml:space="preserve">
+    <value>Vállalat és méret</value>
+  </data>
+  <data name="Shares outstanding" xml:space="preserve">
+    <value>Forgalomban lévő részvények</value>
+  </data>
+  <data name="Employees" xml:space="preserve">
+    <value>Alkalmazottak</value>
+  </data>
+  <data name="Sector" xml:space="preserve">
+    <value>Ágazat</value>
+  </data>
+  <data name="Industry" xml:space="preserve">
+    <value>Iparág</value>
+  </data>
+  <data name="Analysts' recommendation" xml:space="preserve">
+    <value>Elemzők ajánlása</value>
+  </data>
+  <data name="Forward P/E" xml:space="preserve">
+    <value>Várható P/E</value>
+  </data>
+  <data name="Trailing EPS" xml:space="preserve">
+    <value>Egy részvényre jutó eredmény (utolsó 12 hónap)</value>
+  </data>
+  <data name="Forward EPS" xml:space="preserve">
+    <value>Várható egy részvényre jutó eredmény</value>
+  </data>
+  <data name="Price to book" xml:space="preserve">
+    <value>Ár/könyv szerinti érték</value>
+  </data>
+  <data name="Beta" xml:space="preserve">
+    <value>Béta</value>
+  </data>
+  <data name="52-week high" xml:space="preserve">
+    <value>52 hetes csúcs</value>
+  </data>
+  <data name="52-week low" xml:space="preserve">
+    <value>52 hetes mélypont</value>
+  </data>
+  <data name="Analyst target price" xml:space="preserve">
+    <value>Elemzők átlagos célárfolyama</value>
+  </data>
+  <data name="Financials" xml:space="preserve">
+    <value>Pénzügyi adatok</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Bevétel</value>
+  </data>
+  <data name="Revenue growth" xml:space="preserve">
+    <value>Bevételnövekedés</value>
+  </data>
+  <data name="Gross margin" xml:space="preserve">
+    <value>Bruttó árrés</value>
+  </data>
+  <data name="Operating margin" xml:space="preserve">
+    <value>Üzemi árrés</value>
+  </data>
+  <data name="Profit margin" xml:space="preserve">
+    <value>Nyereségráta</value>
+  </data>
+  <data name="Return on equity" xml:space="preserve">
+    <value>Saját tőke arányos megtérülés</value>
+  </data>
+  <data name="Total debt" xml:space="preserve">
+    <value>Összes adósság</value>
+  </data>
+  <data name="Total cash" xml:space="preserve">
+    <value>Összes készpénz</value>
+  </data>
+  <data name="Free cash flow" xml:space="preserve">
+    <value>Szabad cash flow</value>
+  </data>
+  <data name="The figures come from Yahoo Finance and may be late, incomplete or revised. Market capitalization is a size measure only, not a valuation or a recommendation. The analysts' recommendation is the data source's summary, not advice." xml:space="preserve">
+    <value>Az adatok a Yahoo Finance-től származnak, késhetnek, hiányosak vagy módosulhatnak. A piaci kapitalizáció csak a méretet mutatja, nem értékelés és nem ajánlás. Az elemzők ajánlása az adatforrás összefoglalója, nem befektetési tanács.</value>
+  </data>
+  <data name="Stock market data source" xml:space="preserve">
+    <value>Tőzsdei adatforrás</value>
+  </data>
+  <data name="The Stock market page shows the largest companies by market capitalization and their figures from the source below. Their prices and figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Tőzsde oldal a piaci kapitalizáció szerint legnagyobb vállalatokat és adataikat mutatja az alábbi forrásból. Árfolyamaik és adataik előre le vannak töltve, és be vannak építve az alkalmazásba.</value>
+  </data>
+  <data name="Stock market data" xml:space="preserve">
+    <value>Tőzsdei adatok</value>
+  </data>
+  <data name="The prices, market capitalizations and financial figures of the stock market page come from Yahoo Finance, which takes them from the stock exchanges. They are published with a delay, can be incomplete or revised, and are not live data. The list of companies is ranked by market capitalization once per trading session and is limited to the candidate companies CryptoUpdater tracks. The page does not recommend buying or selling any stock." xml:space="preserve">
+    <value>A Tőzsde oldal árfolyamai, piaci kapitalizációi és pénzügyi adatai a Yahoo Finance-től származnak, amely a tőzsdéktől kapja azokat. Késéssel jelennek meg, hiányosak vagy módosulhatnak, és nem élő adatok. A vállalatok listáját kereskedési naponként egyszer rendezi újra a piaci kapitalizáció, és a CryptoUpdater által figyelt jelölt vállalatokra korlátozódik. Az oldal nem ajánl részvény vételét vagy eladását.</value>
+  </data>
 </root>

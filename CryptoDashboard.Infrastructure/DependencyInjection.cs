@@ -6,6 +6,7 @@ using CryptoDashboard.Application.History;
 using CryptoDashboard.Application.Prices;
 using CryptoDashboard.Application.RiskFree;
 using CryptoDashboard.Application.Regulation;
+using CryptoDashboard.Application.Stocks;
 using CryptoDashboard.Infrastructure.AiModels.GeminiNano;
 using CryptoDashboard.Infrastructure.Assistant;
 using CryptoDashboard.Infrastructure.Assistant.BrowserGeminiNano;
@@ -19,6 +20,7 @@ using CryptoDashboard.Infrastructure.Prices.Coinbase;
 using CryptoDashboard.Infrastructure.Prices.Kraken;
 using CryptoDashboard.Infrastructure.Regulation;
 using CryptoDashboard.Infrastructure.RiskFree;
+using CryptoDashboard.Infrastructure.Stocks;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CryptoDashboard.Infrastructure;
@@ -37,6 +39,7 @@ public static class DependencyInjection
         services.AddSingleton<IConsumerPriceHistory, EmbeddedConsumerPrices>();
         services.AddSingleton<IExchangeRateHistory, EmbeddedExchangeRates>();
         services.AddSingleton<IRiskFreeRateHistory, EmbeddedRiskFreeRates>();
+        services.AddSingleton<IStockMarket, EmbeddedStockMarket>();
         services.AddSingleton<IRateDecisionCalendar, StaticRateDecisionCalendar>();
         services.AddSingleton<ICryptoRegulationSurvey, EmbeddedCryptoRegulationSurvey>();
         services.AddSingleton<IRiskFreeRates, EmbeddedCountryRiskFreeRates>();

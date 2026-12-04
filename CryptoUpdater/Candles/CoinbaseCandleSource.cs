@@ -18,6 +18,8 @@ internal sealed class CoinbaseCandleSource(HttpClient http) : ICandleSource
 
     public string Name => "Coinbase";
 
+    public bool TradesEveryDay => true;
+
     public DateOnly? EarliestDay(string symbol) => null;
 
     public Task<List<(DateOnly Date, string Line)>> FetchAsync(string symbol, DateOnly from, DateOnly to) =>
