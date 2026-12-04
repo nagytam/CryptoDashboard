@@ -1,0 +1,34 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Services
+
+<section class="card mb-4" data-testid="@TestIds.TopCorrelations" aria-labelledby="top-correlations-heading">
+    <div class="card-body">
+        <h2 class="h5" id="top-correlations-heading">@T("Top correlations")</h2>
+        <p class="chart-hint mt-1 mb-3">@Hint</p>
+        @if (Leaders.Positive.Count == 0 && Leaders.Negative.Count == 0)
+        {
+            <div class="alert alert-info mb-0" role="status">@T("Not enough shared dates to compare any pair.")</div>
+        }
+        else
+        {
+            <div class="row g-4">
+                <div class="col-12 col-md-6">
+                    <h3 class="h6 stat-label">@T("Strongest positive correlations")</h3>
+                    <CorrelationPairRows Pairs="Leaders.Positive" TestId="@TestIds.TopCorrelationsPositive" EmptyText="@T("No pair moves together.")" />
+                </div>
+                <div class="col-12 col-md-6">
+                    <h3 class="h6 stat-label">@T("Strongest negative correlations")</h3>
+                    <CorrelationPairRows Pairs="Leaders.Negative" TestId="@TestIds.TopCorrelationsNegative" EmptyText="@T("No pair moves in opposite directions.")" />
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    /// <summary>What the correlations are and how to read them, shown above the lists.</summary>
+    [Parameter, EditorRequired] public string Hint { get; set; } = "";
+
+    [Parameter, EditorRequired] public CorrelationLeaders Leaders { get; set; } = new([], []);
+}

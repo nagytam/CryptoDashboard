@@ -104,6 +104,12 @@ logged and left out of the ranking; fewer than 20 quoted companies is a failure.
 through `IStockMarket`, and the Settings page shows Yahoo Finance as its source. A stock market is closed on weekends and
 holidays, so its candles have gaps, and the gap check that the coin files use does not apply to them.
 
+The run also keeps the **largest holders** up to date: the account with the largest balance of each coin, read on every run into
+`holders/LargestHolders.txt.gz` (one row per coin: symbol, source, address, balance, label, whether it is a contract, and the UTC day).
+XRP comes from XRPScan's balance list and ETH from the Blockscout explorer's address list sorted by balance; both need no API key.
+Coins without such a free source (for example BTC, SOL, ADA and DOGE) are not listed. A source that fails keeps the row stored
+before, and the Largest holders page reads the file through `ILargestHolders`. The Settings page shows both sources.
+
 The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank
 are not downloaded. They are kept in `StaticRateDecisionCalendar` (`CryptoDashboard.Infrastructure/Economy`), from each
 bank's published calendar, and must be updated by hand when a bank publishes new dates.

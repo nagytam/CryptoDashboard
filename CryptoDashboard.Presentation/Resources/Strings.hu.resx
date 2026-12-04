@@ -2221,4 +2221,118 @@
   <data name="The prices, market capitalizations and financial figures of the stock market page come from Yahoo Finance, which takes them from the stock exchanges. They are published with a delay, can be incomplete or revised, and are not live data. The list of companies is ranked by market capitalization once per trading session and is limited to the candidate companies CryptoUpdater tracks. The page does not recommend buying or selling any stock." xml:space="preserve">
     <value>A Tőzsde oldal árfolyamai, piaci kapitalizációi és pénzügyi adatai a Yahoo Finance-től származnak, amely a tőzsdéktől kapja azokat. Késéssel jelennek meg, hiányosak vagy módosulhatnak, és nem élő adatok. A vállalatok listáját kereskedési naponként egyszer rendezi újra a piaci kapitalizáció, és a CryptoUpdater által figyelt jelölt vállalatokra korlátozódik. Az oldal nem ajánl részvény vételét vagy eladását.</value>
   </data>
+  <data name="Largest holders" xml:space="preserve">
+    <value>Legnagyobb tulajdonosok</value>
+  </data>
+  <data name="Holders" xml:space="preserve">
+    <value>Tulajdonosok</value>
+  </data>
+  <data name="The account with the largest balance of each coin, from the source named in its row." xml:space="preserve">
+    <value>Minden kriptovaluta legnagyobb egyenlegű számlája, a sorban megnevezett forrásból.</value>
+  </data>
+  <data name="The accounts are retrieved ahead of time and are not live. A large balance is often an exchange, a custodian or a protocol contract, not one person, and a label is the source's name for the account, not a verified owner. Only coins with a free source that needs no key are listed." xml:space="preserve">
+    <value>A számlákat előre töltjük le, nem élő adatok. A nagy egyenleg gyakran tőzsde, letéti kezelő vagy protokoll-szerződés, nem egy személy. A címke a forrás neve a számlára, nem ellenőrzött tulajdonos. Csak olyan kriptovaluták szerepelnek, amelyekhez van ingyenes, kulcs nélküli forrás.</value>
+  </data>
+  <data name="No largest holder data has been embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek beágyazva a legnagyobb tulajdonosok adatai.</value>
+  </data>
+  <data name="With a largest holder" xml:space="preserve">
+    <value>Legnagyobb tulajdonossal</value>
+  </data>
+  <data name="The day the accounts were read" xml:space="preserve">
+    <value>Az a nap, amikor a számlákat beolvastuk</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Számla</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>Egyenleg</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Típus</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Szerződés</value>
+  </data>
+  <data name="The figures come from the sources named in the table and may be late, incomplete or revised. The balances are not a measure of ownership, and the accounts are not a recommendation." xml:space="preserve">
+    <value>Az adatok a táblázatban megnevezett forrásokból származnak, lehetnek késettek, hiányosak vagy módosultak. Az egyenlegek nem a tulajdonlást mérik, és a számlák nem ajánlások.</value>
+  </data>
+  <data name="Largest holders data source" xml:space="preserve">
+    <value>A legnagyobb tulajdonosok adatforrása</value>
+  </data>
+  <data name="The Largest holders page shows the account with the largest balance of each coin from the sources below. Their accounts are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Legnagyobb tulajdonosok oldal minden kriptovalutához az alábbi forrásokból mutatja a legnagyobb egyenlegű számlát. Ezeket a számlákat előre letöltjük, és beépítjük az alkalmazásba.</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Források</value>
+  </data>
+  <data name="Institutional holders" xml:space="preserve">
+    <value>Intézményi tulajdonosok</value>
+  </data>
+  <data name="The companies and ETFs that hold the most of each coin, with the figure each one reports." xml:space="preserve">
+    <value>A cégek és ETF-ek, amelyek az egyes kriptovalutákból a legtöbbet birtokolják, a saját jelentésükben közölt adatokkal.</value>
+  </data>
+  <data name="Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete." xml:space="preserve">
+    <value>Minden szám a sorban megnevezett jelentésből származik, a feltüntetett dátummal. A listát kézzel karbantartjuk, nem élő adat. Csak elsődleges forrásból származó, dátummal ellátott adatok szerepelnek, ezért a lista nem teljes.</value>
+  </data>
+  <data name="No institutional holder data has been embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek beágyazva intézményi tulajdonosok adatai.</value>
+  </data>
+  <data name="Holder" xml:space="preserve">
+    <value>Tulajdonos</value>
+  </data>
+  <data name="As of" xml:space="preserve">
+    <value>Dátum</value>
+  </data>
+  <data name="ETF" xml:space="preserve">
+    <value>ETF</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Jelentés</value>
+  </data>
+  <data name="A company's holding is its own treasury; an ETF's holding is the coins held for its investors. The two are not the same measure, and neither is a recommendation." xml:space="preserve">
+    <value>Egy cég birtoka a saját kincstára; egy ETF birtoka a befektetői számára tartott kriptovaluta. A kettő nem ugyanaz a mérték, és egyik sem ajánlás.</value>
+  </data>
+  <data name="Show top correlations" xml:space="preserve">
+    <value>Legfontosabb korrelációk megjelenítése</value>
+  </data>
+  <data name="Hide top correlations" xml:space="preserve">
+    <value>Legfontosabb korrelációk elrejtése</value>
+  </data>
+  <data name="Top correlations" xml:space="preserve">
+    <value>Legfontosabb korrelációk</value>
+  </data>
+  <data name="Strongest positive correlations" xml:space="preserve">
+    <value>Legerősebb pozitív korrelációk</value>
+  </data>
+  <data name="Strongest negative correlations" xml:space="preserve">
+    <value>Legerősebb negatív korrelációk</value>
+  </data>
+  <data name="Pair" xml:space="preserve">
+    <value>Pár</value>
+  </data>
+  <data name="Correlation" xml:space="preserve">
+    <value>Korreláció</value>
+  </data>
+  <data name="Shared dates" xml:space="preserve">
+    <value>Közös napok</value>
+  </data>
+  <data name="Not enough shared dates to compare any pair." xml:space="preserve">
+    <value>Nincs elég közös nap ahhoz, hogy párt lehessen összehasonlítani.</value>
+  </data>
+  <data name="No pair moves together." xml:space="preserve">
+    <value>Egyetlen pár sem mozog együtt.</value>
+  </data>
+  <data name="No pair moves in opposite directions." xml:space="preserve">
+    <value>Egyetlen pár sem mozog ellentétes irányba.</value>
+  </data>
+  <data name="Correlation of the daily percentage changes of the closing prices of the companies in the table, over the dates both companies have a close. Each pair is listed with the number of shared dates. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
+    <value>A táblázatban szereplő vállalatok záróárainak napi százalékos változásainak korrelációja, azokra a napokra, amelyeken mindkét vállalatnak van záróára. Minden pár mellett a közös napok száma látható. Az 1 azt jelenti, hogy a két érték együtt mozog, a -1 ellentétes irányú mozgást, a 0 közeli értékek pedig kevés lineáris kapcsolatot. A korreláció nem mutat okot, és nem előrejelzés. A beépített teljes előzmény van használatban, nem a diagram időszaka.</value>
+  </data>
+  <data name="Correlation of the daily percentage changes of each currency&#x27;s rate against US dollars, over the dates both currencies have a rate. Each pair is listed with the number of shared dates. A positive value means the two currencies tend to strengthen or weaken against the dollar together, a negative value means they tend to move in opposite directions against it. 1 means they move together, -1 means opposite directions, and values near 0 mean little linear relation. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
+    <value>Az egyes devizák dollárárfolyamának napi százalékos változásainak korrelációja az USA-dollárral szemben, azokra a napokra, amelyeken mindkét devizának van árfolyama. Minden pár mellett a közös napok száma látható. A pozitív érték azt jelenti, hogy a két deviza hajlamos együtt erősödni vagy gyengülni a dollárral szemben, a negatív érték pedig azt, hogy ellentétes irányba mozognak hozzá képest. Az 1 együttes, a -1 ellentétes mozgást jelent, a 0 közeli értékek pedig kevés lineáris kapcsolatot. A korreláció nem mutat okot, és nem előrejelzés. A beépített teljes előzmény van használatban, nem a diagram időszaka.</value>
+  </data>
 </root>

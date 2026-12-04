@@ -42,6 +42,7 @@ public static class TestIds
     public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
     public const string SettingsStockMarketSourceList = "settings-stock-market-source-list";
+    public const string SettingsLargestHoldersSourceList = "settings-largest-holders-source-list";
     public const string SettingsCoinList = "settings-coin-list";
     public const string SettingsResetCoins = "settings-reset-coins";
     public const string SettingsResetSources = "settings-reset-sources";
@@ -95,6 +96,23 @@ public static class TestIds
     public const string StockMarketChartSummary = "stock-market-chart-summary";
     public const string StockMarketChart = "stock-market-chart";
     public const string StockMarketDetails = "stock-market-details";
+    public const string StockMarketCorrelationToggle = "stock-market-correlation-toggle";
+
+    // Top correlations (stock market and currency pages)
+    public const string TopCorrelations = "top-correlations";
+    public const string TopCorrelationsPositive = "top-correlations-positive";
+    public const string TopCorrelationsNegative = "top-correlations-negative";
+
+    // Largest holders page
+    public const string LargestHoldersHeading = "largest-holders-heading";
+    public const string LargestHoldersEmpty = "largest-holders-empty";
+    public const string LargestHoldersCount = "largest-holders-count";
+    public const string LargestHoldersTable = "largest-holders-table";
+
+    // Institutional holders page
+    public const string InstitutionalHoldersHeading = "institutional-holders-heading";
+    public const string InstitutionalHoldersEmpty = "institutional-holders-empty";
+    public const string InstitutionalHoldersTable = "institutional-holders-table";
 
     // Economy page
     public const string EconomyHeading = "economy-heading";
@@ -143,5 +161,6 @@ public static class TestIds
     public const string CurrencyChartCurrencies = "currency-chart-currencies";
     public const string CurrencyChartRanges = "currency-chart-ranges";
     public const string CurrencyChart = "currency-chart";
+    public const string CurrencyCorrelationToggle = "currency-correlation-toggle";
 
 }

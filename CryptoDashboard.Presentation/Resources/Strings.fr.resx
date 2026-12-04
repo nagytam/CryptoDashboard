@@ -2221,4 +2221,118 @@
   <data name="The prices, market capitalizations and financial figures of the stock market page come from Yahoo Finance, which takes them from the stock exchanges. They are published with a delay, can be incomplete or revised, and are not live data. The list of companies is ranked by market capitalization once per trading session and is limited to the candidate companies CryptoUpdater tracks. The page does not recommend buying or selling any stock." xml:space="preserve">
     <value>Les cours, les capitalisations boursières et les données financières de la page Marché boursier proviennent de Yahoo Finance, qui les tient des bourses. Ils sont publiés avec un délai, peuvent être incomplets ou révisés, et ne sont pas des données en direct. La liste des sociétés est reclassée par capitalisation boursière une fois par séance et se limite aux sociétés candidates suivies par CryptoUpdater. La page ne recommande pas l'achat ou la vente d'une action.</value>
   </data>
+  <data name="Largest holders" xml:space="preserve">
+    <value>Plus gros détenteurs</value>
+  </data>
+  <data name="Holders" xml:space="preserve">
+    <value>Détenteurs</value>
+  </data>
+  <data name="The account with the largest balance of each coin, from the source named in its row." xml:space="preserve">
+    <value>Le compte au plus gros solde de chaque crypto, issu de la source indiquée dans sa ligne.</value>
+  </data>
+  <data name="The accounts are retrieved ahead of time and are not live. A large balance is often an exchange, a custodian or a protocol contract, not one person, and a label is the source's name for the account, not a verified owner. Only coins with a free source that needs no key are listed." xml:space="preserve">
+    <value>Les comptes sont récupérés à l'avance et ne sont pas en temps réel. Un gros solde est souvent une plateforme d'échange, un dépositaire ou un contrat de protocole, pas une personne. Un nom est celui que la source donne au compte, pas un propriétaire vérifié. Seules les cryptos avec une source gratuite sans clé sont listées.</value>
+  </data>
+  <data name="No largest holder data has been embedded in this build." xml:space="preserve">
+    <value>Aucune donnée sur les plus gros détenteurs n'est intégrée à cette version.</value>
+  </data>
+  <data name="With a largest holder" xml:space="preserve">
+    <value>Avec un plus gros détenteur</value>
+  </data>
+  <data name="The day the accounts were read" xml:space="preserve">
+    <value>Le jour où les comptes ont été lus</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Compte</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>Solde</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Contract" xml:space="preserve">
+    <value>Contrat</value>
+  </data>
+  <data name="The figures come from the sources named in the table and may be late, incomplete or revised. The balances are not a measure of ownership, and the accounts are not a recommendation." xml:space="preserve">
+    <value>Les chiffres proviennent des sources indiquées dans le tableau et peuvent être en retard, incomplets ou révisés. Les soldes ne mesurent pas la propriété, et les comptes ne sont pas une recommandation.</value>
+  </data>
+  <data name="Largest holders data source" xml:space="preserve">
+    <value>Source des données sur les plus gros détenteurs</value>
+  </data>
+  <data name="The Largest holders page shows the account with the largest balance of each coin from the sources below. Their accounts are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>La page Plus gros détenteurs affiche, pour chaque crypto, le compte au plus gros solde provenant des sources ci-dessous. Ces comptes sont récupérés à l'avance et intégrés à l'application.</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="Institutional holders" xml:space="preserve">
+    <value>Détenteurs institutionnels</value>
+  </data>
+  <data name="The companies and ETFs that hold the most of each coin, with the figure each one reports." xml:space="preserve">
+    <value>Les entreprises et ETF qui détiennent le plus de chaque crypto, avec le chiffre que chacun publie.</value>
+  </data>
+  <data name="Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete." xml:space="preserve">
+    <value>Chaque chiffre provient du rapport indiqué dans sa ligne, à la date affichée. La liste est tenue à la main et n'est pas en temps réel. Seuls les chiffres datés issus d'une source primaire sont listés, la liste n'est donc pas complète.</value>
+  </data>
+  <data name="No institutional holder data has been embedded in this build." xml:space="preserve">
+    <value>Aucune donnée sur les détenteurs institutionnels n'est intégrée à cette version.</value>
+  </data>
+  <data name="Holder" xml:space="preserve">
+    <value>Détenteur</value>
+  </data>
+  <data name="As of" xml:space="preserve">
+    <value>Au</value>
+  </data>
+  <data name="ETF" xml:space="preserve">
+    <value>ETF</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Rapport</value>
+  </data>
+  <data name="A company's holding is its own treasury; an ETF's holding is the coins held for its investors. The two are not the same measure, and neither is a recommendation." xml:space="preserve">
+    <value>La détention d'une entreprise est sa propre trésorerie ; celle d'un ETF correspond aux cryptos détenues pour ses investisseurs. Ce ne sont pas la même mesure, et aucune n'est une recommandation.</value>
+  </data>
+  <data name="Show top correlations" xml:space="preserve">
+    <value>Afficher les principales corrélations</value>
+  </data>
+  <data name="Hide top correlations" xml:space="preserve">
+    <value>Masquer les principales corrélations</value>
+  </data>
+  <data name="Top correlations" xml:space="preserve">
+    <value>Principales corrélations</value>
+  </data>
+  <data name="Strongest positive correlations" xml:space="preserve">
+    <value>Corrélations positives les plus fortes</value>
+  </data>
+  <data name="Strongest negative correlations" xml:space="preserve">
+    <value>Corrélations négatives les plus fortes</value>
+  </data>
+  <data name="Pair" xml:space="preserve">
+    <value>Paire</value>
+  </data>
+  <data name="Correlation" xml:space="preserve">
+    <value>Corrélation</value>
+  </data>
+  <data name="Shared dates" xml:space="preserve">
+    <value>Dates communes</value>
+  </data>
+  <data name="Not enough shared dates to compare any pair." xml:space="preserve">
+    <value>Pas assez de dates communes pour comparer une paire.</value>
+  </data>
+  <data name="No pair moves together." xml:space="preserve">
+    <value>Aucune paire n'évolue dans le même sens.</value>
+  </data>
+  <data name="No pair moves in opposite directions." xml:space="preserve">
+    <value>Aucune paire n'évolue en sens opposé.</value>
+  </data>
+  <data name="Correlation of the daily percentage changes of the closing prices of the companies in the table, over the dates both companies have a close. Each pair is listed with the number of shared dates. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
+    <value>Corrélation des variations quotidiennes en pourcentage des cours de clôture des entreprises du tableau, sur les dates où les deux entreprises ont un cours de clôture. Chaque paire est affichée avec le nombre de dates communes. 1 signifie que les deux évoluent ensemble, -1 qu'elles évoluent en sens opposé, et des valeurs proches de 0 signifient peu de lien linéaire. La corrélation ne montre pas de cause et n'est pas une prévision. Tout l'historique intégré est utilisé, et non la période du graphique.</value>
+  </data>
+  <data name="Correlation of the daily percentage changes of each currency&#x27;s rate against US dollars, over the dates both currencies have a rate. Each pair is listed with the number of shared dates. A positive value means the two currencies tend to strengthen or weaken against the dollar together, a negative value means they tend to move in opposite directions against it. 1 means they move together, -1 means opposite directions, and values near 0 mean little linear relation. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range." xml:space="preserve">
+    <value>Corrélation des variations quotidiennes en pourcentage du taux de chaque devise par rapport au dollar américain, sur les dates où les deux devises ont un taux. Chaque paire est affichée avec le nombre de dates communes. Une valeur positive signifie que les deux devises tendent à se renforcer ou à s'affaiblir ensemble face au dollar, une valeur négative qu'elles tendent à évoluer en sens opposé face à celui-ci. 1 signifie qu'elles évoluent ensemble, -1 en sens opposé, et des valeurs proches de 0 signifient peu de lien linéaire. La corrélation ne montre pas de cause et n'est pas une prévision. Tout l'historique intégré est utilisé, et non la période du graphique.</value>
+  </data>
 </root>

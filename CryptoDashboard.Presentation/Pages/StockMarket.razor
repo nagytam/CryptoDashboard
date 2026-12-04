@@ -1,5 +1,6 @@
 @page "/stocks"
 @using CryptoDashboard.Components
+@using CryptoDashboard.Application.Economy
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Application.Stocks
@@ -98,6 +99,20 @@ else
             </table>
         </div>
     </div>
+
+    <div class="mb-4">
+        <button type="button" class="btn btn-sm btn-outline-primary" data-testid="@TestIds.StockMarketCorrelationToggle"
+                aria-expanded="@(_showCorrelations ? "true" : "false")" aria-controls="top-correlations-heading"
+                @onclick="ToggleCorrelations">
+            @(_showCorrelations ? T("Hide top correlations") : T("Show top correlations"))
+        </button>
+    </div>
+
+    @if (_showCorrelations && _correlations is { } leaders)
+    {
+        <TopCorrelationsCard Hint="@(T("Correlation of the daily percentage changes of the closing prices of the companies in the table, over the dates both companies have a close. Each pair is listed with the number of shared dates. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Correlation does not show cause and is not a forecast. All embedded history is used, not the chart range."))"
+                             Leaders="leaders" />
+    }
 
     @if (_selected is { } selected)
     {
@@ -220,6 +235,11 @@ else
     private DateOnly? _newest;
     private DateOnly? _asOf;
     private string _latestData = "";
+    private bool _showCorrelations;
+    private CorrelationLeaders? _correlations;
+
+    /// <summary>How many positive and how many negative pairs the top correlations list.</summary>
+    private const int CorrelationLeaderCount = 5;
 
     private sealed record RangeOption(string Label, int? Days);
 
@@ -246,6 +266,23 @@ else
             : "";
         _selected = _stocks.FirstOrDefault();
         ApplyRange();
+    }
+
+    /// <summary>Shows or hides the top correlations. They are worked out the first time they are shown.</summary>
+    private void ToggleCorrelations()
+    {
+        _showCorrelations = !_showCorrelations;
+        _correlations ??= _showCorrelations ? RankCorrelations() : null;
+    }
+
+    private CorrelationLeaders RankCorrelations()
+    {
+        var series = _stocks
+            .Select(stock => new NamedSeries(
+                stock.Symbol,
+                TopCorrelations.DailyChanges(stock.Candles.Select(candle => (candle.Date, candle.Close)))))
+            .ToList();
+        return TopCorrelations.Rank(series, CorrelationLeaderCount);
     }
 
     private void SelectStock(string symbol)
