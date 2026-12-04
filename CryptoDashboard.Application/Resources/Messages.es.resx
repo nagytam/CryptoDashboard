@@ -58,119 +58,86 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="The model returned an empty answer." xml:space="preserve">
-    <value>El modelo devolvió una respuesta vacía.</value>
-  </data>
-  <data name="The assistant stopped after {0} rounds of tool calls without an answer. Try a narrower question." xml:space="preserve">
-    <value>El asistente se detuvo después de {0} rondas de llamadas a herramientas sin dar una respuesta. Prueba con una pregunta más concreta.</value>
-  </data>
-  <data name="Browser reported: {0}" xml:space="preserve">
-    <value>El navegador informó: {0}</value>
-  </data>
-  <data name="Use desktop Chrome" xml:space="preserve">
-    <value>Usa Chrome de escritorio</value>
-  </data>
-  <data name="The built-in model is available only in desktop Chrome. Check the version at chrome://version and update it under Chrome&#x27;s menu, Help, About Google Chrome." xml:space="preserve">
-    <value>El modelo integrado solo está disponible en Chrome de escritorio. Comprueba la versión en chrome://version y actualízala desde el menú de Chrome, Ayuda, Acerca de Google Chrome.</value>
-  </data>
-  <data name="Open the dashboard in a secure context" xml:space="preserve">
-    <value>Abre el panel en un contexto seguro</value>
-  </data>
-  <data name="Use HTTPS or http://localhost. Chrome gives the Prompt API only in a secure context." xml:space="preserve">
-    <value>Usa HTTPS o http://localhost. Chrome ofrece la API Prompt solo en un contexto seguro.</value>
-  </data>
-  <data name="Enable the Prompt API flag" xml:space="preserve">
-    <value>Activa el indicador de la API Prompt</value>
-  </data>
-  <data name="Open chrome://flags/#prompt-api-for-gemini-nano and set it to Enabled. If the model stays unavailable, also try chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement). Relaunch Chrome after changing a flag. Flag names change between versions, so search the flags page if one is missing." xml:space="preserve">
-    <value>Abre chrome://flags/#prompt-api-for-gemini-nano y ponlo en Enabled. Si el modelo sigue sin estar disponible, prueba también chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement). Reinicia Chrome después de cambiar un indicador. Los nombres de los indicadores cambian entre versiones, así que busca en la página de indicadores si falta alguno.</value>
-  </data>
-  <data name="Meet the hardware and disk requirements" xml:space="preserve">
-    <value>Cumple los requisitos de hardware y de espacio en disco</value>
-  </data>
-  <data name="Chrome needs several gigabytes of free space on the profile&#x27;s drive (about 22 GB per Chrome&#x27;s documentation), and either a GPU with more than 4 GB of video memory or a CPU with at least 4 cores and 16 GB of RAM. Chrome reports the model as unavailable on devices that cannot run it." xml:space="preserve">
-    <value>Chrome necesita varios gigabytes de espacio libre en la unidad del perfil (unos 22 GB según la documentación de Chrome) y, además, una GPU con más de 4 GB de memoria de vídeo o una CPU con al menos 4 núcleos y 16 GB de RAM. Chrome indica que el modelo no está disponible en los dispositivos que no pueden ejecutarlo.</value>
-  </data>
-  <data name="Download the model" xml:space="preserve">
-    <value>Descargar el modelo</value>
-  </data>
-  <data name="Open chrome://components, find Optimization Guide On Device Model and choose Check for update, then press Download Gemini Nano on this page. Chrome needs that click to start the download. The step completes when the model is available." xml:space="preserve">
-    <value>Abre chrome://components, busca Optimization Guide On Device Model, elige Buscar actualización y luego pulsa Descargar Gemini Nano en esta página. Chrome necesita ese clic para iniciar la descarga. El paso se completa cuando el modelo está disponible.</value>
-  </data>
-  <data name="Gemini Nano, in this browser" xml:space="preserve">
-    <value>Gemini Nano, en este navegador</value>
-  </data>
-  <data name="Ready. The assistant answers with this model." xml:space="preserve">
-    <value>Listo. El asistente responde con este modelo.</value>
-  </data>
-  <data name="Supported on this device, but not downloaded yet." xml:space="preserve">
-    <value>Compatible con este dispositivo, pero aún no descargado.</value>
-  </data>
-  <data name="Chrome is downloading the model. Check again later." xml:space="preserve">
-    <value>Chrome está descargando el modelo. Vuelve a comprobarlo más tarde.</value>
-  </data>
-  <data name="This page is not a secure context. Open it over HTTPS or as http://localhost." xml:space="preserve">
-    <value>Esta página no es un contexto seguro. Ábrela con HTTPS o como http://localhost.</value>
-  </data>
-  <data name="This browser has no Prompt API. Use desktop Chrome." xml:space="preserve">
-    <value>Este navegador no tiene la API Prompt. Usa Chrome de escritorio.</value>
-  </data>
-  <data name="Chrome reports the model as unavailable on this device. Follow the checklist." xml:space="preserve">
-    <value>Chrome indica que el modelo no está disponible en este dispositivo. Sigue la lista de comprobación.</value>
+  <data name="(mobile)" xml:space="preserve">
+    <value>(móvil)</value>
   </data>
   <data name="Browser" xml:space="preserve">
     <value>Navegador</value>
   </data>
-  <data name="Not Chrome" xml:space="preserve">
-    <value>No es Chrome</value>
-  </data>
-  <data name="Chrome {0}" xml:space="preserve">
-    <value>Chrome {0}</value>
-  </data>
-  <data name="Platform" xml:space="preserve">
-    <value>Plataforma</value>
-  </data>
-  <data name="(mobile)" xml:space="preserve">
-    <value>(móvil)</value>
-  </data>
-  <data name="Secure context" xml:space="preserve">
-    <value>Contexto seguro</value>
-  </data>
-  <data name="Prompt API" xml:space="preserve">
-    <value>API Prompt</value>
-  </data>
-  <data name="Model state reported by Chrome" xml:space="preserve">
-    <value>Estado del modelo informado por Chrome</value>
-  </data>
-  <data name="n/a" xml:space="preserve">
-    <value>n/d</value>
-  </data>
-  <data name="WebGPU" xml:space="preserve">
-    <value>WebGPU</value>
+  <data name="Browser reported: {0}" xml:space="preserve">
+    <value>El navegador informó: {0}</value>
   </data>
   <data name="CPU threads" xml:space="preserve">
     <value>Hilos de CPU</value>
   </data>
-  <data name="unknown" xml:space="preserve">
-    <value>desconocido</value>
+  <data name="Chrome is downloading the model. Check again later." xml:space="preserve">
+    <value>Chrome está descargando el modelo. Vuelve a comprobarlo más tarde.</value>
+  </data>
+  <data name="Chrome needs several gigabytes of free space on the profile&#x27;s drive (about 22 GB per Chrome&#x27;s documentation), and either a GPU with more than 4 GB of video memory or a CPU with at least 4 cores and 16 GB of RAM. Chrome reports the model as unavailable on devices that cannot run it." xml:space="preserve">
+    <value>Chrome necesita varios gigabytes de espacio libre en la unidad del perfil (unos 22 GB según la documentación de Chrome) y, además, una GPU con más de 4 GB de memoria de vídeo o una CPU con al menos 4 núcleos y 16 GB de RAM. Chrome indica que el modelo no está disponible en los dispositivos que no pueden ejecutarlo.</value>
+  </data>
+  <data name="Chrome reports the model as unavailable on this device. Follow the checklist." xml:space="preserve">
+    <value>Chrome indica que el modelo no está disponible en este dispositivo. Sigue la lista de comprobación.</value>
+  </data>
+  <data name="Chrome {0}" xml:space="preserve">
+    <value>Chrome {0}</value>
+  </data>
+  <data name="Could not load the Gemini Nano bridge: {0}" xml:space="preserve">
+    <value>No se pudo cargar el puente de Gemini Nano: {0}</value>
   </data>
   <data name="Device memory" xml:space="preserve">
     <value>Memoria del dispositivo</value>
   </data>
-  <data name="{0} GB (rounded by the browser)" xml:space="preserve">
-    <value>{0} GB (redondeado por el navegador)</value>
+  <data name="Download the model" xml:space="preserve">
+    <value>Descargar el modelo</value>
   </data>
-  <data name="yes" xml:space="preserve">
-    <value>sí</value>
+  <data name="Enable the Prompt API flag" xml:space="preserve">
+    <value>Activa el indicador de la API Prompt</value>
   </data>
-  <data name="no" xml:space="preserve">
-    <value>no</value>
+  <data name="Gemini Nano, in this browser" xml:space="preserve">
+    <value>Gemini Nano, en este navegador</value>
+  </data>
+  <data name="Meet the hardware and disk requirements" xml:space="preserve">
+    <value>Cumple los requisitos de hardware y de espacio en disco</value>
+  </data>
+  <data name="Model state reported by Chrome" xml:space="preserve">
+    <value>Estado del modelo informado por Chrome</value>
+  </data>
+  <data name="Not Chrome" xml:space="preserve">
+    <value>No es Chrome</value>
+  </data>
+  <data name="Open chrome://components, find Optimization Guide On Device Model and choose Check for update, then press Download Gemini Nano on this page. Chrome needs that click to start the download. The step completes when the model is available." xml:space="preserve">
+    <value>Abre chrome://components, busca Optimization Guide On Device Model, elige Buscar actualización y luego pulsa Descargar Gemini Nano en esta página. Chrome necesita ese clic para iniciar la descarga. El paso se completa cuando el modelo está disponible.</value>
+  </data>
+  <data name="Open chrome://flags/#prompt-api-for-gemini-nano and set it to Enabled. If the model stays unavailable, also try chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement). Relaunch Chrome after changing a flag. Flag names change between versions, so search the flags page if one is missing." xml:space="preserve">
+    <value>Abre chrome://flags/#prompt-api-for-gemini-nano y ponlo en Enabled. Si el modelo sigue sin estar disponible, prueba también chrome://flags/#optimization-guide-on-device-model (Enabled BypassPerfRequirement). Reinicia Chrome después de cambiar un indicador. Los nombres de los indicadores cambian entre versiones, así que busca en la página de indicadores si falta alguno.</value>
+  </data>
+  <data name="Open the dashboard in a secure context" xml:space="preserve">
+    <value>Abre el panel en un contexto seguro</value>
+  </data>
+  <data name="Platform" xml:space="preserve">
+    <value>Plataforma</value>
+  </data>
+  <data name="Prompt API" xml:space="preserve">
+    <value>API Prompt</value>
+  </data>
+  <data name="Ready. The assistant answers with this model." xml:space="preserve">
+    <value>Listo. El asistente responde con este modelo.</value>
   </data>
   <data name="Sampling defaults" xml:space="preserve">
     <value>Valores predeterminados de muestreo</value>
   </data>
-  <data name="topK {0} (max {1}), temperature {2} (max {3})" xml:space="preserve">
-    <value>topK {0} (máx. {1}), temperatura {2} (máx. {3})</value>
+  <data name="Secure context" xml:space="preserve">
+    <value>Contexto seguro</value>
+  </data>
+  <data name="Supported on this device, but not downloaded yet." xml:space="preserve">
+    <value>Compatible con este dispositivo, pero aún no descargado.</value>
+  </data>
+  <data name="The assistant stopped after {0} rounds of tool calls without an answer. Try a narrower question." xml:space="preserve">
+    <value>El asistente se detuvo después de {0} rondas de llamadas a herramientas sin dar una respuesta. Prueba con una pregunta más concreta.</value>
+  </data>
+  <data name="The built-in model is available only in desktop Chrome. Check the version at chrome://version and update it under Chrome&#x27;s menu, Help, About Google Chrome." xml:space="preserve">
+    <value>El modelo integrado solo está disponible en Chrome de escritorio. Comprueba la versión en chrome://version y actualízala desde el menú de Chrome, Ayuda, Acerca de Google Chrome.</value>
   </data>
   <data name="The model endpoint answered {0}: {1}" xml:space="preserve">
     <value>El endpoint del modelo respondió {0}: {1}</value>
@@ -178,7 +145,40 @@
   <data name="The model endpoint returned no choices." xml:space="preserve">
     <value>El endpoint del modelo no devolvió opciones.</value>
   </data>
-  <data name="Could not load the Gemini Nano bridge: {0}" xml:space="preserve">
-    <value>No se pudo cargar el puente de Gemini Nano: {0}</value>
+  <data name="The model returned an empty answer." xml:space="preserve">
+    <value>El modelo devolvió una respuesta vacía.</value>
+  </data>
+  <data name="This browser has no Prompt API. Use desktop Chrome." xml:space="preserve">
+    <value>Este navegador no tiene la API Prompt. Usa Chrome de escritorio.</value>
+  </data>
+  <data name="This page is not a secure context. Open it over HTTPS or as http://localhost." xml:space="preserve">
+    <value>Esta página no es un contexto seguro. Ábrela con HTTPS o como http://localhost.</value>
+  </data>
+  <data name="Use HTTPS or http://localhost. Chrome gives the Prompt API only in a secure context." xml:space="preserve">
+    <value>Usa HTTPS o http://localhost. Chrome ofrece la API Prompt solo en un contexto seguro.</value>
+  </data>
+  <data name="Use desktop Chrome" xml:space="preserve">
+    <value>Usa Chrome de escritorio</value>
+  </data>
+  <data name="WebGPU" xml:space="preserve">
+    <value>WebGPU</value>
+  </data>
+  <data name="n/a" xml:space="preserve">
+    <value>n/d</value>
+  </data>
+  <data name="no" xml:space="preserve">
+    <value>no</value>
+  </data>
+  <data name="topK {0} (max {1}), temperature {2} (max {3})" xml:space="preserve">
+    <value>topK {0} (máx. {1}), temperatura {2} (máx. {3})</value>
+  </data>
+  <data name="unknown" xml:space="preserve">
+    <value>desconocido</value>
+  </data>
+  <data name="yes" xml:space="preserve">
+    <value>sí</value>
+  </data>
+  <data name="{0} GB (rounded by the browser)" xml:space="preserve">
+    <value>{0} GB (redondeado por el navegador)</value>
   </data>
 </root>
