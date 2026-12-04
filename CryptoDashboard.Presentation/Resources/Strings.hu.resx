@@ -130,6 +130,9 @@
   <data name="A dark background with light text." xml:space="preserve">
     <value>Sötét háttér világos szöveggel.</value>
   </data>
+  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close of the day before. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Az index szintje az index saját pénznemében van megadva, nincs átváltva. A változás a legutóbbi nap záróára az előző nap záróárához képest. Az adatok ebben a verzióban beágyazott pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács.</value>
+  </data>
   <data name="A percentage fall must stay below 100." xml:space="preserve">
     <value>A százalékos csökkenés 100 alatt maradjon.</value>
   </data>
@@ -337,6 +340,9 @@
   <data name="Change" xml:space="preserve">
     <value>Változás</value>
   </data>
+  <data name="Change on the day" xml:space="preserve">
+    <value>Napi változás</value>
+  </data>
   <data name="Change over the last year" xml:space="preserve">
     <value>Változás az elmúlt évben</value>
   </data>
@@ -525,6 +531,9 @@
   </data>
   <data name="Countries shown in grey have no entry in the survey. Small countries without an outline on the map are listed below." xml:space="preserve">
     <value>A szürkével jelölt országok nem szerepelnek a felmérésben. A térképen körvonal nélküli kis országok az alábbi listában szerepelnek.</value>
+  </data>
+  <data name="Countries shown in grey have no index in the list. Hong Kong and Singapore are too small to be drawn on this map, and the Euro Stoxx 50 covers several countries: they are listed in the table." xml:space="preserve">
+    <value>A szürke országokhoz nincs index a listában. Hongkong és Szingapúr túl kicsi ahhoz, hogy ezen a térképen megjelenjen, az Euro Stoxx 50 pedig több országot fed le: ők a táblázatban szerepelnek.</value>
   </data>
   <data name="Country" xml:space="preserve">
     <value>Ország</value>
@@ -739,6 +748,9 @@
   <data name="Error 404" xml:space="preserve">
     <value>404-es hiba</value>
   </data>
+  <data name="Euro area" xml:space="preserve">
+    <value>Euróövezet</value>
+  </data>
   <data name="Every daily candle of one coin, newest or oldest first. The export downloads the full history of the selected coin, as CSV or as an Excel workbook, newest candle first." xml:space="preserve">
     <value>Egy kriptovaluta minden napi gyertyája, a legújabb vagy a legrégebbi elöl. Az exportálás a kiválasztott kriptovaluta teljes előzményét tölti le CSV-ben vagy Excel-munkafüzetben, a legújabb gyertyával elöl.</value>
   </data>
@@ -765,6 +777,12 @@
   </data>
   <data name="Export and import" xml:space="preserve">
     <value>Exportálás és importálás</value>
+  </data>
+  <data name="Falling by more than 1%" xml:space="preserve">
+    <value>1%-nál nagyobb esés</value>
+  </data>
+  <data name="Falling by up to 1%" xml:space="preserve">
+    <value>1%-ig terjedő esés</value>
   </data>
   <data name="Falls to or below" xml:space="preserve">
     <value>Eléri vagy alá csökken</value>
@@ -913,6 +931,9 @@
   <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
     <value>Importálva: {0}, {1} már szerepelt és kihagyva, {2} elutasítva.</value>
   </data>
+  <data name="Index" xml:space="preserve">
+    <value>Index</value>
+  </data>
   <data name="Index (start = 100)" xml:space="preserve">
     <value>Index (kezdet = 100)</value>
   </data>
@@ -924,6 +945,9 @@
   </data>
   <data name="Indicator" xml:space="preserve">
     <value>Mutató</value>
+  </data>
+  <data name="Indices" xml:space="preserve">
+    <value>Indexek</value>
   </data>
   <data name="Industry" xml:space="preserve">
     <value>Iparág</value>
@@ -991,6 +1015,9 @@
   <data name="Latest close" xml:space="preserve">
     <value>Legutóbbi záróár</value>
   </data>
+  <data name="Latest daily close: {0}." xml:space="preserve">
+    <value>Legutóbbi napi záróár: {0}.</value>
+  </data>
   <data name="Latest daily prices, price changes and next buy and sell triggers for each coin" xml:space="preserve">
     <value>Az egyes kriptovalutákhoz tartozó legutóbbi napi árak, árváltozások, valamint a következő vétel- és eladási kiváltási árak</value>
   </data>
@@ -1014,6 +1041,9 @@
   </data>
   <data name="Legal" xml:space="preserve">
     <value>Jogi információk</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Szint</value>
   </data>
   <data name="Level in USD" xml:space="preserve">
     <value>Szint USD-ben</value>
@@ -1245,6 +1275,9 @@
   </data>
   <data name="No selected coin has a dated supply history yet, so there is no history to show. The table above still shows the current market capitalization." xml:space="preserve">
     <value>A kiválasztott kriptovalutáknak még nincs dátumozott készletelőzményük, ezért nincs megjeleníthető előzmény. A fenti táblázat továbbra is az aktuális piaci kapitalizációt mutatja.</value>
+  </data>
+  <data name="No stock index figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazott tőzsdeindex-adatok.</value>
   </data>
   <data name="No stock market data has been embedded in this build." xml:space="preserve">
     <value>Ebben a verzióban nincsenek tőzsdei adatok beépítve.</value>
@@ -1558,6 +1591,12 @@
   <data name="Rises to or above" xml:space="preserve">
     <value>Eléri vagy meghaladja</value>
   </data>
+  <data name="Rising by more than 1%" xml:space="preserve">
+    <value>1%-nál nagyobb emelkedés</value>
+  </data>
+  <data name="Rising by up to 1%" xml:space="preserve">
+    <value>1%-ig terjedő emelkedés</value>
+  </data>
   <data name="Rolling, as reported by the exchange" xml:space="preserve">
     <value>Gördülő, a tőzsde szerint</value>
   </data>
@@ -1699,6 +1738,12 @@
   <data name="Status" xml:space="preserve">
     <value>Állapot</value>
   </data>
+  <data name="Stock indices" xml:space="preserve">
+    <value>Tőzsdeindexek</value>
+  </data>
+  <data name="Stock indices data source" xml:space="preserve">
+    <value>Tőzsdeindex-adatforrás</value>
+  </data>
   <data name="Stock market" xml:space="preserve">
     <value>Részvénypiac</value>
   </data>
@@ -1758,6 +1803,9 @@
   </data>
   <data name="The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey." xml:space="preserve">
     <value>A Szabályozás oldal minden ország kriptoszabályait mutatja az itt kiválasztott forrásból. Az összefoglalók előre készülnek és be vannak építve az alkalmazásba. Alapértelmezett a kriptoszabályozási felmérés.</value>
+  </data>
+  <data name="The Stock indices page shows the major stock market indices of the world from the source below. Their daily prices are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Tőzsdeindexek oldal a világ fontosabb tőzsdeindexeit mutatja az alábbi forrásból. Napi árfolyamaik előre le vannak töltve és be vannak ágyazva az alkalmazásba.</value>
   </data>
   <data name="The Stock market page shows the largest companies by market capitalization and their figures from the source below. Their prices and figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>A Tőzsde oldal a piaci kapitalizáció szerint legnagyobb vállalatokat és adataikat mutatja az alábbi forrásból. Árfolyamaik és adataik előre le vannak töltve, és be vannak építve az alkalmazásba.</value>
@@ -1864,6 +1912,9 @@
   <data name="The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them." xml:space="preserve">
     <value>A bejegyzések nyilvános tudósításokból összeállított pillanatfelvételek, nem pénzügyi vagy jogi tanácsok. A szabályzatok gyorsan változnak, ezért a támaszkodás előtt nézze meg a bank saját közleményeit.</value>
   </data>
+  <data name="The figures come from Yahoo Finance and may be late, incomplete or revised." xml:space="preserve">
+    <value>Az adatok a Yahoo Finance-tól származnak, és késhetnek, hiányosak lehetnek vagy módosulhatnak.</value>
+  </data>
   <data name="The figures come from Yahoo Finance and may be late, incomplete or revised. Market capitalization is a size measure only, not a valuation or a recommendation. The analysts' recommendation is the data source's summary, not advice." xml:space="preserve">
     <value>Az adatok a Yahoo Finance-től származnak, késhetnek, hiányosak vagy módosulhatnak. A piaci kapitalizáció csak a méretet mutatja, nem értékelés és nem ajánlás. Az elemzők ajánlása az adatforrás összefoglalója, nem befektetési tanács.</value>
   </data>
@@ -1932,6 +1983,9 @@
   </data>
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>Az élő árak az itt kiválasztott egyetlen valós idejű forrásból folyamatosan érkeznek. Azt a kriptovalutát, amelyet a forrás nem jelöl, nem küldik el. Az alapértelmezett forrás a Binance.</value>
+  </data>
+  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index on the latest day. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
+    <value>A világ fontosabb tőzsdeindexei térképen. Minden országot a fő indexe legutóbbi napi változása szerint színezünk. Vigye az egeret egy ország fölé az indexei megtekintéséhez, vagy olvassa a térkép alatti táblázatot.</value>
   </data>
   <data name="The model answered" xml:space="preserve">
     <value>A modell ezt válaszolta</value>
