@@ -2449,4 +2449,103 @@
   <data name="{0}: {1} on {2}" xml:space="preserve">
     <value>{0} : {1} le {2}</value>
   </data>
+  <data name="Payment costs" xml:space="preserve">
+    <value>Coûts de paiement</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>Paiements</value>
+  </data>
+  <data name="Payment option" xml:space="preserve">
+    <value>Mode de paiement</value>
+  </data>
+  <data name="Amount per payment (CHF)" xml:space="preserve">
+    <value>Montant par paiement (CHF)</value>
+  </data>
+  <data name="Payments per year" xml:space="preserve">
+    <value>Paiements par année</value>
+  </data>
+  <data name="Paid abroad or in a foreign currency" xml:space="preserve">
+    <value>Payé à l'étranger ou en devise étrangère</value>
+  </data>
+  <data name="Fixed fee per payment (CHF)" xml:space="preserve">
+    <value>Frais fixes par paiement (CHF)</value>
+  </data>
+  <data name="Fee per payment (% of the amount)" xml:space="preserve">
+    <value>Frais par paiement (% du montant)</value>
+  </data>
+  <data name="Foreign currency fee (% of the amount)" xml:space="preserve">
+    <value>Frais de devise étrangère (% du montant)</value>
+  </data>
+  <data name="Annual fee (CHF)" xml:space="preserve">
+    <value>Frais annuels (CHF)</value>
+  </data>
+  <data name="Reset to the usual fees" xml:space="preserve">
+    <value>Revenir aux frais habituels</value>
+  </data>
+  <data name="Enter zero or more in every field." xml:space="preserve">
+    <value>Saisissez zéro ou une valeur positive dans chaque champ.</value>
+  </data>
+  <data name="Cost per payment" xml:space="preserve">
+    <value>Coût par paiement</value>
+  </data>
+  <data name="Cost per year" xml:space="preserve">
+    <value>Coût par année</value>
+  </data>
+  <data name="Including the annual fee" xml:space="preserve">
+    <value>Frais annuels compris</value>
+  </data>
+  <data name="Share of the money paid" xml:space="preserve">
+    <value>Part du montant payé</value>
+  </data>
+  <data name="Yearly cost as a share of the amount paid" xml:space="preserve">
+    <value>Coût annuel en part du montant payé</value>
+  </data>
+  <data name="Payment cost calculator" xml:space="preserve">
+    <value>Calculateur des coûts de paiement</value>
+  </data>
+  <data name="Options compared" xml:space="preserve">
+    <value>Options comparées</value>
+  </data>
+  <data name="The same payments, with the usual fees of each option." xml:space="preserve">
+    <value>Les mêmes paiements, avec les frais habituels de chaque option.</value>
+  </data>
+  <data name="What each option costs" xml:space="preserve">
+    <value>Ce que coûte chaque option</value>
+  </data>
+  <data name="What it costs to pay with a credit card, TWINT or a bank transfer. The fees shown are the usual ones. The calculator uses the fees you enter, so you can check them against your own bank and card." xml:space="preserve">
+    <value>Ce que coûte un paiement par carte de crédit, TWINT ou virement bancaire. Les frais affichés sont les frais habituels. Le calculateur utilise les frais que vous saisissez, afin de les comparer à ceux de votre banque et de votre carte.</value>
+  </data>
+  <data name="Fees compiled on {0}." xml:space="preserve">
+    <value>Frais relevés le {0}.</value>
+  </data>
+  <data name="Not included: exchange-rate margins, cash withdrawals, interest on card balances and the fees of the receiving side. Your bank or card issuer's price list has the exact fees." xml:space="preserve">
+    <value>Non inclus : marges de change, retraits d'espèces, intérêts sur le solde de la carte et frais côté bénéficiaire. La liste de prix de votre banque ou de l'émetteur de votre carte indique les frais exacts.</value>
+  </data>
+  <data name="The figures are a snapshot, not live data, and this page is not financial advice. Banks and card issuers change their fees, and each sets its own prices." xml:space="preserve">
+    <value>Les chiffres sont un instantané, non des données en direct, et cette page ne constitue pas un conseil financier. Les banques et émetteurs de cartes modifient leurs frais, et chacun fixe ses propres tarifs.</value>
+  </data>
+  <data name="Credit card" xml:space="preserve">
+    <value>Carte de crédit</value>
+  </data>
+  <data name="TWINT" xml:space="preserve">
+    <value>TWINT</value>
+  </data>
+  <data name="SEPA transfer in euro" xml:space="preserve">
+    <value>Virement SEPA en euros</value>
+  </data>
+  <data name="International transfer" xml:space="preserve">
+    <value>Virement international</value>
+  </data>
+  <data name="The card issuer charges an annual fee on some cards, and a foreign currency fee on purchases abroad or in a foreign currency. The usual foreign currency fee is 2 percent here; the fees found range from 0 to 3 percent. Cash withdrawals usually cost extra, and unpaid balances carry interest." xml:space="preserve">
+    <value>L'émetteur de la carte facture une cotisation annuelle sur certaines cartes, et des frais de devise étrangère pour les achats à l'étranger ou en devise étrangère. Les frais de devise habituels sont de 2 % ici ; ceux relevés vont de 0 à 3 %. Les retraits d'espèces coûtent en général davantage, et les soldes impayés portent intérêt.</value>
+  </data>
+  <data name="No fee for private users was found in the sources, so the default is free. TWINT charges the shops that accept it: 1.3 percent per payment on the Basis model, or 0.99 percent plus CHF 0.09 for payments from CHF 10 on the Hybrid model." xml:space="preserve">
+    <value>Aucun frais pour les particuliers n'a été trouvé dans les sources ; la valeur par défaut est donc gratuite. TWINT facture aux commerces qui l'acceptent : 1,3 % par paiement avec le modèle Basis, ou 0,99 % plus 0,09 CHF pour les paiements dès 10 CHF avec le modèle Hybrid.</value>
+  </data>
+  <data name="Possible only in euro. Many banks charge nothing for a SEPA transfer from Switzerland, but some charge a fee for each transfer. The receiving bank may charge a fee too." xml:space="preserve">
+    <value>Possible uniquement en euros. Beaucoup de banques ne facturent rien pour un virement SEPA depuis la Suisse, mais certaines facturent des frais par virement. La banque du bénéficiaire peut aussi facturer des frais.</value>
+  </data>
+  <data name="A payment outside SEPA, for example in US dollars, costs a fixed fee. PostFinance lists CHF 2 for a standard international transfer and CHF 12 for an urgent one. Banks also add a margin to the exchange rate, which is not in the figures here." xml:space="preserve">
+    <value>Un paiement hors de l'espace SEPA, par exemple en dollars américains, coûte des frais fixes. PostFinance indique 2 CHF pour un virement international standard et 12 CHF pour un virement urgent. Les banques ajoutent aussi une marge sur le taux de change, qui n'est pas incluse dans les chiffres ici.</value>
+  </data>
 </root>

@@ -2449,4 +2449,103 @@
   <data name="{0}: {1} on {2}" xml:space="preserve">
     <value>{0}: {1}, {2}</value>
   </data>
+  <data name="Payment costs" xml:space="preserve">
+    <value>Fizetési költségek</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>Fizetések</value>
+  </data>
+  <data name="Payment option" xml:space="preserve">
+    <value>Fizetési mód</value>
+  </data>
+  <data name="Amount per payment (CHF)" xml:space="preserve">
+    <value>Összeg fizetésenként (CHF)</value>
+  </data>
+  <data name="Payments per year" xml:space="preserve">
+    <value>Fizetések évente</value>
+  </data>
+  <data name="Paid abroad or in a foreign currency" xml:space="preserve">
+    <value>Külföldön vagy devizában fizetve</value>
+  </data>
+  <data name="Fixed fee per payment (CHF)" xml:space="preserve">
+    <value>Fix díj fizetésenként (CHF)</value>
+  </data>
+  <data name="Fee per payment (% of the amount)" xml:space="preserve">
+    <value>Díj fizetésenként (az összeg %-a)</value>
+  </data>
+  <data name="Foreign currency fee (% of the amount)" xml:space="preserve">
+    <value>Devizaforgalmi díj (az összeg %-a)</value>
+  </data>
+  <data name="Annual fee (CHF)" xml:space="preserve">
+    <value>Éves díj (CHF)</value>
+  </data>
+  <data name="Reset to the usual fees" xml:space="preserve">
+    <value>Visszaállítás a szokásos díjakra</value>
+  </data>
+  <data name="Enter zero or more in every field." xml:space="preserve">
+    <value>Minden mezőbe nulla vagy annál nagyobb értéket adjon meg.</value>
+  </data>
+  <data name="Cost per payment" xml:space="preserve">
+    <value>Költség fizetésenként</value>
+  </data>
+  <data name="Cost per year" xml:space="preserve">
+    <value>Költség évente</value>
+  </data>
+  <data name="Including the annual fee" xml:space="preserve">
+    <value>Az éves díjjal együtt</value>
+  </data>
+  <data name="Share of the money paid" xml:space="preserve">
+    <value>A kifizetett összeg hányada</value>
+  </data>
+  <data name="Yearly cost as a share of the amount paid" xml:space="preserve">
+    <value>Éves költség a kifizetett összeg hányadaként</value>
+  </data>
+  <data name="Payment cost calculator" xml:space="preserve">
+    <value>Fizetési költségkalkulátor</value>
+  </data>
+  <data name="Options compared" xml:space="preserve">
+    <value>Összehasonlított lehetőségek</value>
+  </data>
+  <data name="The same payments, with the usual fees of each option." xml:space="preserve">
+    <value>Ugyanazok a fizetések, az egyes lehetőségek szokásos díjaival.</value>
+  </data>
+  <data name="What each option costs" xml:space="preserve">
+    <value>Az egyes lehetőségek költsége</value>
+  </data>
+  <data name="What it costs to pay with a credit card, TWINT or a bank transfer. The fees shown are the usual ones. The calculator uses the fees you enter, so you can check them against your own bank and card." xml:space="preserve">
+    <value>Mennyibe kerül a fizetés hitelkártyával, TWINT-tel vagy banki átutalással. A megjelenített díjak a szokásosak. A kalkulátor az Ön által megadott díjakat használja, így összevetheti őket a saját bankjáéval és kártyájáéval.</value>
+  </data>
+  <data name="Fees compiled on {0}." xml:space="preserve">
+    <value>A díjak összeállításának dátuma: {0}.</value>
+  </data>
+  <data name="Not included: exchange-rate margins, cash withdrawals, interest on card balances and the fees of the receiving side. Your bank or card issuer's price list has the exact fees." xml:space="preserve">
+    <value>Nincs benne: a váltási árfolyam felára, a készpénzfelvétel, a kártyaegyenleg kamata és a kedvezményezett oldalának díjai. A pontos díjakat a bank vagy a kártyakibocsátó díjjegyzéke tartalmazza.</value>
+  </data>
+  <data name="The figures are a snapshot, not live data, and this page is not financial advice. Banks and card issuers change their fees, and each sets its own prices." xml:space="preserve">
+    <value>Az adatok pillanatfelvételek, nem élő adatok, és ez az oldal nem pénzügyi tanács. A bankok és kártyakibocsátók változtatják díjaikat, mindegyik saját árakat állapít meg.</value>
+  </data>
+  <data name="Credit card" xml:space="preserve">
+    <value>Hitelkártya</value>
+  </data>
+  <data name="TWINT" xml:space="preserve">
+    <value>TWINT</value>
+  </data>
+  <data name="SEPA transfer in euro" xml:space="preserve">
+    <value>SEPA-átutalás euróban</value>
+  </data>
+  <data name="International transfer" xml:space="preserve">
+    <value>Nemzetközi átutalás</value>
+  </data>
+  <data name="The card issuer charges an annual fee on some cards, and a foreign currency fee on purchases abroad or in a foreign currency. The usual foreign currency fee is 2 percent here; the fees found range from 0 to 3 percent. Cash withdrawals usually cost extra, and unpaid balances carry interest." xml:space="preserve">
+    <value>A kártyakibocsátó egyes kártyáknál éves díjat, külföldi vagy devizás vásárlásnál devizaforgalmi díjat számol fel. A szokásos devizaforgalmi díj itt 2 százalék; a talált díjak 0 és 3 százalék közöttiek. A készpénzfelvétel általában többe kerül, a ki nem egyenlített egyenleg pedig kamatozik.</value>
+  </data>
+  <data name="No fee for private users was found in the sources, so the default is free. TWINT charges the shops that accept it: 1.3 percent per payment on the Basis model, or 0.99 percent plus CHF 0.09 for payments from CHF 10 on the Hybrid model." xml:space="preserve">
+    <value>A források szerint magánszemélyeknek nincs díj, ezért az alapérték ingyenes. A TWINT a elfogadó üzleteknek számol fel díjat: a Basis modellnél fizetésenként 1,3 százalékot, a Hybrid modellnél 10 CHF-tól 0,99 százalékot plusz 0,09 CHF-ot.</value>
+  </data>
+  <data name="Possible only in euro. Many banks charge nothing for a SEPA transfer from Switzerland, but some charge a fee for each transfer. The receiving bank may charge a fee too." xml:space="preserve">
+    <value>Csak euróban lehetséges. Sok bank nem számol fel díjat a Svájcból indított SEPA-átutalásért, de egyesek átutalásonként díjat kérnek. A kedvezményezett bankja is számolhat fel díjat.</value>
+  </data>
+  <data name="A payment outside SEPA, for example in US dollars, costs a fixed fee. PostFinance lists CHF 2 for a standard international transfer and CHF 12 for an urgent one. Banks also add a margin to the exchange rate, which is not in the figures here." xml:space="preserve">
+    <value>Az SEPA-térségen kívüli fizetés, például amerikai dollárban, fix díjat von maga után. A PostFinance a szabványos nemzetközi átutalásért 2 CHF-ot, a sürgősért 12 CHF-ot említ. A bankok emellett felárat számítanak az árfolyamra, amely a számokban itt nincs benne.</value>
+  </data>
 </root>
