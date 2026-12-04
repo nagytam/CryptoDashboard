@@ -208,6 +208,9 @@
   <data name="Add holding" xml:space="preserve">
     <value>Bestand hinzufügen</value>
   </data>
+  <data name="After inflation" xml:space="preserve">
+    <value>Nach Inflation</value>
+  </data>
   <data name="Algorithm" xml:space="preserve">
     <value>Algorithmus</value>
   </data>
@@ -295,6 +298,24 @@
   <data name="Average error, no change" xml:space="preserve">
     <value>Mittlerer Fehler, ohne Änderung</value>
   </data>
+  <data name="Average rate" xml:space="preserve">
+    <value>Durchschnittssatz</value>
+  </data>
+  <data name="Average rate credited by the funds" xml:space="preserve">
+    <value>Durchschnittlich gutgeschriebener Zinssatz</value>
+  </data>
+  <data name="Average rate credited in {0}" xml:space="preserve">
+    <value>Durchschnittlich gutgeschrieben {0}</value>
+  </data>
+  <data name="BVG minimum rate" xml:space="preserve">
+    <value>BVG-Mindestzinssatz</value>
+  </data>
+  <data name="BVG minimum rate by year" xml:space="preserve">
+    <value>BVG-Mindestzinssatz nach Jahren</value>
+  </data>
+  <data name="BVG minimum rate in {0}" xml:space="preserve">
+    <value>BVG-Mindestzinssatz {0}</value>
+  </data>
   <data name="Back to prices" xml:space="preserve">
     <value>Zurück zu den Kursen</value>
   </data>
@@ -318,6 +339,9 @@
   </data>
   <data name="Bank" xml:space="preserve">
     <value>Bank</value>
+  </data>
+  <data name="Basis" xml:space="preserve">
+    <value>Grundlage</value>
   </data>
   <data name="Below" xml:space="preserve">
     <value>Unter</value>
@@ -898,6 +922,9 @@
   <data name="From {0} to {1}" xml:space="preserve">
     <value>Von {0} bis {1}</value>
   </data>
+  <data name="Funds" xml:space="preserve">
+    <value>Kassen</value>
+  </data>
   <data name="General" xml:space="preserve">
     <value>Allgemein</value>
   </data>
@@ -927,6 +954,9 @@
   </data>
   <data name="High {0}" xml:space="preserve">
     <value>Hoch {0}</value>
+  </data>
+  <data name="Highest BVG minimum since 1985" xml:space="preserve">
+    <value>Höchster BVG-Mindestzinssatz seit 1985</value>
   </data>
   <data name="Historical rate" xml:space="preserve">
     <value>Historischer Kurs</value>
@@ -981,6 +1011,9 @@
   </data>
   <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
     <value>Importiert: {0}, {1} bereits vorhanden und übersprungen, {2} abgelehnt.</value>
+  </data>
+  <data name="In {0}" xml:space="preserve">
+    <value>Im Jahr {0}</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Index</value>
@@ -1252,6 +1285,9 @@
   <data name="No algorithm with this name is in the overview." xml:space="preserve">
     <value>Kein Algorithmus mit diesem Namen ist in der Übersicht enthalten.</value>
   </data>
+  <data name="No average rate is compiled." xml:space="preserve">
+    <value>Es ist kein Durchschnittssatz erfasst.</value>
+  </data>
   <data name="No crypto regulation survey is embedded in this build." xml:space="preserve">
     <value>In diesem Build ist keine Übersicht zur Krypto-Regulierung eingebettet.</value>
   </data>
@@ -1296,6 +1332,9 @@
   </data>
   <data name="No pair moves together." xml:space="preserve">
     <value>Kein Paar bewegt sich gemeinsam.</value>
+  </data>
+  <data name="No pension fund rates are embedded in this build." xml:space="preserve">
+    <value>In diesem Build sind keine Zinssätze der Pensionskassen eingebettet.</value>
   </data>
   <data name="No portfolio alerts yet." xml:space="preserve">
     <value>Noch keine Portfolio-Alarme.</value>
@@ -1369,6 +1408,9 @@
   <data name="Not holding" xml:space="preserve">
     <value>Nicht investiert</value>
   </data>
+  <data name="Not stated" xml:space="preserve">
+    <value>Nicht angegeben</value>
+  </data>
   <data name="Not streaming" xml:space="preserve">
     <value>Keine Übertragung</value>
   </data>
@@ -1437,6 +1479,12 @@
   </data>
   <data name="Past accuracy" xml:space="preserve">
     <value>Vergangene Genauigkeit</value>
+  </data>
+  <data name="Pension fund rates data source" xml:space="preserve">
+    <value>Datenquelle Zinssätze der Pensionskassen</value>
+  </data>
+  <data name="Pension funds" xml:space="preserve">
+    <value>Pensionskassen</value>
   </data>
   <data name="Per US dollar" xml:space="preserve">
     <value>Pro US-Dollar</value>
@@ -1594,6 +1642,9 @@
   <data name="Rate of {0}" xml:space="preserve">
     <value>Kurs vom {0}</value>
   </data>
+  <data name="Rates compiled on {0}." xml:space="preserve">
+    <value>Sätze erfasst am {0}.</value>
+  </data>
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Kurse am {0} (Einheiten jeder Währung pro US-Dollar)</value>
   </data>
@@ -1735,6 +1786,9 @@
   <data name="Sell trigger:" xml:space="preserve">
     <value>Verkaufsauslöser:</value>
   </data>
+  <data name="Set by the Federal Council" xml:space="preserve">
+    <value>Vom Bundesrat festgelegt</value>
+  </data>
   <data name="Setting categories" xml:space="preserve">
     <value>Einstellungskategorien</value>
   </data>
@@ -1861,6 +1915,9 @@
   <data name="Strongest positive correlations" xml:space="preserve">
     <value>Stärkste positive Korrelationen</value>
   </data>
+  <data name="Study" xml:space="preserve">
+    <value>Studie</value>
+  </data>
   <data name="Summary" xml:space="preserve">
     <value>Zusammenfassung</value>
   </data>
@@ -1875,6 +1932,9 @@
   </data>
   <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
     <value>Die 50 größten Banken der Welt nach Bilanzsumme und was jede davon mit Kryptowerten anbietet: Handel, Verwahrung, Fonds, Stablecoins oder nichts, weil das Land oder die eigene Richtlinie es begrenzt. Die Liste wird in den Einstellungen gewählt.</value>
+  </data>
+  <data name="The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts." xml:space="preserve">
+    <value>Der BVG-Mindestzinssatz ist der Mindestbetrag, den eine Pensionskasse auf die obligatorischen Altersguthaben gutschreiben muss. Die Kassen können mehr gutschreiben. Der Satz für das nächste Jahr wird vom Bundesrat festgelegt, bevor dieses Jahr beginnt.</value>
   </data>
   <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>Die Seite Wirtschaft zeigt die US-Staatsanleihenrenditen des risikofreien Maßstabs aus der hier gewählten Quelle. Die Werte werden im Voraus abgerufen und in die App eingebettet.</value>
@@ -1896,6 +1956,9 @@
   </data>
   <data name="The NSA's advisory of 2 December 2026 urges the owners, operators and vendors of national security systems to speed up their move to quantum-resistant algorithms. Under its CNSA 2.0 suite, new acquisitions are to support these algorithms from 2027, and national security systems are expected to be quantum-resistant by 2035. A large quantum computer would break the public-key algorithms in use today, so data that must stay secret for years should move to ML-KEM and ML-DSA now." xml:space="preserve">
     <value>Die Warnung der NSA vom 2. Dezember 2026 fordert die Betreiber, Eigentümer und Hersteller nationaler Sicherheitssysteme auf, den Umstieg auf quantenresistente Algorithmen zu beschleunigen. Nach der Suite CNSA 2.0 sollen neue Beschaffungen diese Algorithmen ab 2027 unterstützen, und nationale Sicherheitssysteme sollen bis 2035 quantenresistent sein. Ein großer Quantencomputer würde die heute genutzten Public-Key-Verfahren brechen. Daten, die jahrelang geheim bleiben müssen, sollten daher jetzt zu ML-KEM und ML-DSA wechseln.</value>
+  </data>
+  <data name="The Pension funds page shows the BVG minimum interest rates and the average rates of the Swiss pension funds from the one source selected here. The figures are compiled ahead of time and embedded in the app." xml:space="preserve">
+    <value>Die Seite Pensionskassen zeigt die BVG-Mindestzinssätze und die Durchschnittssätze der Schweizer Pensionskassen aus der hier gewählten Quelle. Die Angaben werden vorab erfasst und in die App eingebettet.</value>
   </data>
   <data name="The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey." xml:space="preserve">
     <value>Die Seite Regulierung zeigt die Krypto-Regeln jedes Landes aus der hier gewählten Quelle. Ihre Zusammenfassungen werden vorab erstellt und in die App eingebettet. Standard ist die Übersicht zur Krypto-Regulierung.</value>
@@ -1954,6 +2017,9 @@
   <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
     <value>Der Assistent ist so konfiguriert, dass er einen HTTP-Endpunkt verwendet</value>
   </data>
+  <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2025 were not found, so they are not shown." xml:space="preserve">
+    <value>Die Durchschnittswerte stammen aus den Pensionskassenstudien. Die Studien verwenden unterschiedliche Stichproben und Grundlagen und sind daher untereinander und mit dem Mindestzinssatz nicht direkt vergleichbar. Durchschnittswerte vor 2025 wurden nicht gefunden und sind daher nicht aufgeführt.</value>
+  </data>
   <data name="The baseline keeps the latest close for every day" xml:space="preserve">
     <value>Die Vergleichsgröße behält für jeden Tag den letzten Schlusskurs bei</value>
   </data>
@@ -2011,6 +2077,9 @@
   <data name="The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them." xml:space="preserve">
     <value>Die Einträge sind eine Momentaufnahme aus öffentlichen Berichten, keine Finanz- oder Rechtsberatung. Richtlinien ändern sich schnell, daher sollten Sie die eigenen Ankündigungen der Bank prüfen, bevor Sie sich darauf verlassen.</value>
   </data>
+  <data name="The figures are a snapshot, not live data, and this page is not financial or legal advice. Your own pension fund&#x27;s annual statement shows the rate it credits to your retirement assets." xml:space="preserve">
+    <value>Die Angaben sind eine Momentaufnahme, keine Live-Daten, und diese Seite ist keine Finanz- oder Rechtsberatung. Der Jahresausweis Ihrer Pensionskasse zeigt den Satz, der Ihrem Altersguthaben gutgeschrieben wird.</value>
+  </data>
   <data name="The figures come from Yahoo Finance and may be late, incomplete or revised." xml:space="preserve">
     <value>Die Angaben stammen von Yahoo Finance und können verspätet, unvollständig oder überarbeitet sein.</value>
   </data>
@@ -2049,6 +2118,9 @@
   </data>
   <data name="The institute can be at most {0} characters." xml:space="preserve">
     <value>Der Institut darf höchstens {0} Zeichen lang sein.</value>
+  </data>
+  <data name="The interest rates Swiss pension funds pay on the retirement assets of the occupational pension (BVG). The legal minimum rate is set by the Federal Council each year. The average rates from the pension fund studies show what the funds actually credited." xml:space="preserve">
+    <value>Die Zinssätze, die Schweizer Pensionskassen auf die Altersguthaben der beruflichen Vorsorge (BVG) zahlen. Der gesetzliche Mindestzinssatz wird jedes Jahr vom Bundesrat festgelegt. Die durchschnittlichen Sätze aus den Pensionskassenstudien zeigen, was die Kassen tatsächlich gutgeschrieben haben.</value>
   </data>
   <data name="The known strategies have no buy or sell signals in the embedded history." xml:space="preserve">
     <value>Die bekannten Strategien haben im eingebetteten Verlauf keine Kauf- oder Verkaufssignale.</value>
@@ -2397,6 +2469,9 @@
   </data>
   <data name="World map of crypto regulation by country" xml:space="preserve">
     <value>Weltkarte der Krypto-Regulierung nach Land</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Jahr</value>
   </data>
   <data name="Yield (%)" xml:space="preserve">
     <value>Rendite (%)</value>

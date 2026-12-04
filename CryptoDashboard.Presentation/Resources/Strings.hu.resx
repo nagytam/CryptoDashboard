@@ -208,6 +208,9 @@
   <data name="Add holding" xml:space="preserve">
     <value>Pozíció hozzáadása</value>
   </data>
+  <data name="After inflation" xml:space="preserve">
+    <value>Infláció után</value>
+  </data>
   <data name="Algorithm" xml:space="preserve">
     <value>Algoritmus</value>
   </data>
@@ -295,6 +298,24 @@
   <data name="Average error, no change" xml:space="preserve">
     <value>Átlagos hiba, változatlan ár</value>
   </data>
+  <data name="Average rate" xml:space="preserve">
+    <value>Átlagos kamat</value>
+  </data>
+  <data name="Average rate credited by the funds" xml:space="preserve">
+    <value>A pénztárak által jóváírt átlagos kamat</value>
+  </data>
+  <data name="Average rate credited in {0}" xml:space="preserve">
+    <value>Jóváírt átlagos kamat ({0})</value>
+  </data>
+  <data name="BVG minimum rate" xml:space="preserve">
+    <value>BVG minimális kamat</value>
+  </data>
+  <data name="BVG minimum rate by year" xml:space="preserve">
+    <value>BVG minimális kamat évenként</value>
+  </data>
+  <data name="BVG minimum rate in {0}" xml:space="preserve">
+    <value>BVG minimális kamat ({0})</value>
+  </data>
   <data name="Back to prices" xml:space="preserve">
     <value>Vissza az árakhoz</value>
   </data>
@@ -318,6 +339,9 @@
   </data>
   <data name="Bank" xml:space="preserve">
     <value>Bank</value>
+  </data>
+  <data name="Basis" xml:space="preserve">
+    <value>Alap</value>
   </data>
   <data name="Below" xml:space="preserve">
     <value>Alatta</value>
@@ -898,6 +922,9 @@
   <data name="From {0} to {1}" xml:space="preserve">
     <value>{0} és {1} között</value>
   </data>
+  <data name="Funds" xml:space="preserve">
+    <value>Pénztárak</value>
+  </data>
   <data name="General" xml:space="preserve">
     <value>Általános</value>
   </data>
@@ -927,6 +954,9 @@
   </data>
   <data name="High {0}" xml:space="preserve">
     <value>Csúcs {0}</value>
+  </data>
+  <data name="Highest BVG minimum since 1985" xml:space="preserve">
+    <value>A legmagasabb BVG minimális kamat 1985 óta</value>
   </data>
   <data name="Historical rate" xml:space="preserve">
     <value>Történeti árfolyam</value>
@@ -981,6 +1011,9 @@
   </data>
   <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
     <value>Importálva: {0}, {1} már szerepelt és kihagyva, {2} elutasítva.</value>
+  </data>
+  <data name="In {0}" xml:space="preserve">
+    <value>{0}-ben</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Index</value>
@@ -1252,6 +1285,9 @@
   <data name="No algorithm with this name is in the overview." xml:space="preserve">
     <value>Ezzel a névvel nincs algoritmus az áttekintésben.</value>
   </data>
+  <data name="No average rate is compiled." xml:space="preserve">
+    <value>Nincs összegyűjtött átlagos kamat.</value>
+  </data>
   <data name="No crypto regulation survey is embedded in this build." xml:space="preserve">
     <value>Ebben a verzióban nincs beágyazva kriptoszabályozási felmérés.</value>
   </data>
@@ -1296,6 +1332,9 @@
   </data>
   <data name="No pair moves together." xml:space="preserve">
     <value>Egyetlen pár sem mozog együtt.</value>
+  </data>
+  <data name="No pension fund rates are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek nyugdíjpénztári kamatok beépítve.</value>
   </data>
   <data name="No portfolio alerts yet." xml:space="preserve">
     <value>Még nincs portfólióriasztás.</value>
@@ -1369,6 +1408,9 @@
   <data name="Not holding" xml:space="preserve">
     <value>Nincs birtokolva</value>
   </data>
+  <data name="Not stated" xml:space="preserve">
+    <value>Nincs megadva</value>
+  </data>
   <data name="Not streaming" xml:space="preserve">
     <value>Nincs adatfolyam</value>
   </data>
@@ -1437,6 +1479,12 @@
   </data>
   <data name="Past accuracy" xml:space="preserve">
     <value>Korábbi pontosság</value>
+  </data>
+  <data name="Pension fund rates data source" xml:space="preserve">
+    <value>Nyugdíjpénztári kamatok adatforrása</value>
+  </data>
+  <data name="Pension funds" xml:space="preserve">
+    <value>Nyugdíjpénztárak</value>
   </data>
   <data name="Per US dollar" xml:space="preserve">
     <value>Egy USA-dollárra</value>
@@ -1594,6 +1642,9 @@
   <data name="Rate of {0}" xml:space="preserve">
     <value>Árfolyam: {0}</value>
   </data>
+  <data name="Rates compiled on {0}." xml:space="preserve">
+    <value>Az adatok gyűjtésének dátuma: {0}.</value>
+  </data>
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Árfolyamok: {0} (egy USA-dollárra jutó egységek pénznemenként)</value>
   </data>
@@ -1735,6 +1786,9 @@
   <data name="Sell trigger:" xml:space="preserve">
     <value>Eladási kiváltás:</value>
   </data>
+  <data name="Set by the Federal Council" xml:space="preserve">
+    <value>A Szövetségi Tanács állapítja meg</value>
+  </data>
   <data name="Setting categories" xml:space="preserve">
     <value>Beállítás-kategóriák</value>
   </data>
@@ -1861,6 +1915,9 @@
   <data name="Strongest positive correlations" xml:space="preserve">
     <value>Legerősebb pozitív korrelációk</value>
   </data>
+  <data name="Study" xml:space="preserve">
+    <value>Tanulmány</value>
+  </data>
   <data name="Summary" xml:space="preserve">
     <value>Összefoglaló</value>
   </data>
@@ -1875,6 +1932,9 @@
   </data>
   <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
     <value>A világ 50 legnagyobb bankja összes eszközük szerint, és hogy mit kínál mindegyik a kriptoeszközökben: kereskedés, őrzés, alapok, stabilcoinok, vagy semmit, mert az ország vagy a saját szabályzata korlátozza. A listát a Beállításokban lehet kiválasztani.</value>
+  </data>
+  <data name="The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts." xml:space="preserve">
+    <value>A BVG minimális kamat az a legkisebb összeg, amelyet a nyugdíjpénztárnak a kötelező nyugdíjmegtakarítás után jóvá kell írnia. A pénztárak ennél többet is jóváírhatnak. A következő év kamatát a Szövetségi Tanács az adott év kezdete előtt állapítja meg.</value>
   </data>
   <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>A Gazdaság oldal a kockázatmentes referenciaérték amerikai állampapírhozamait mutatja a itt kiválasztott forrásból. Adatai előre le vannak töltve, és be vannak ágyazva az alkalmazásba.</value>
@@ -1896,6 +1956,9 @@
   </data>
   <data name="The NSA's advisory of 2 December 2026 urges the owners, operators and vendors of national security systems to speed up their move to quantum-resistant algorithms. Under its CNSA 2.0 suite, new acquisitions are to support these algorithms from 2027, and national security systems are expected to be quantum-resistant by 2035. A large quantum computer would break the public-key algorithms in use today, so data that must stay secret for years should move to ML-KEM and ML-DSA now." xml:space="preserve">
     <value>A NSA 2026. december 2-i figyelmeztetése arra kéri a nemzetbiztonsági rendszerek tulajdonosait, üzemeltetőit és gyártóit, hogy gyorsítsák a kvantumálló algoritmusokra való átállást. A CNSA 2.0 csomag szerint az új beszerzéseknek 2027-től kell támogatniuk ezeket az algoritmusokat, a nemzetbiztonsági rendszereknek pedig 2035-re kvantumállóknak kell lenniük. Egy nagy kvantumszámítógép feltörné a mai nyilvános kulcsú algoritmusokat, ezért az évekig titkos adatokat most érdemes ML-KEM és ML-DSA alapúra átállítani.</value>
+  </data>
+  <data name="The Pension funds page shows the BVG minimum interest rates and the average rates of the Swiss pension funds from the one source selected here. The figures are compiled ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Nyugdíjpénztárak oldal a BVG minimális kamatait és a svájci nyugdíjpénztárak átlagos kamatait mutatja az itt kiválasztott egyetlen forrásból. Az adatok előre összeállítottak és az alkalmazásba vannak építve.</value>
   </data>
   <data name="The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey." xml:space="preserve">
     <value>A Szabályozás oldal minden ország kriptoszabályait mutatja az itt kiválasztott forrásból. Az összefoglalók előre készülnek és be vannak építve az alkalmazásba. Alapértelmezett a kriptoszabályozási felmérés.</value>
@@ -1954,6 +2017,9 @@
   <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
     <value>Az asszisztens HTTP-végpontot használ</value>
   </data>
+  <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2025 were not found, so they are not shown." xml:space="preserve">
+    <value>Az átlagok a nyugdíjpénztári tanulmányokból származnak. A tanulmányok eltérő mintát és alapot használnak, ezért egymással és a minimális kamattal nem közvetlenül összehasonlíthatók. A 2025 előtti átlagokat nem találtuk, ezért nem jelennek meg.</value>
+  </data>
   <data name="The baseline keeps the latest close for every day" xml:space="preserve">
     <value>Az alap minden napra az utolsó záróárat tartja</value>
   </data>
@@ -2011,6 +2077,9 @@
   <data name="The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them." xml:space="preserve">
     <value>A bejegyzések nyilvános tudósításokból összeállított pillanatfelvételek, nem pénzügyi vagy jogi tanácsok. A szabályzatok gyorsan változnak, ezért a támaszkodás előtt nézze meg a bank saját közleményeit.</value>
   </data>
+  <data name="The figures are a snapshot, not live data, and this page is not financial or legal advice. Your own pension fund&#x27;s annual statement shows the rate it credits to your retirement assets." xml:space="preserve">
+    <value>Az adatok pillanatfelvételt jelentenek, nem valós idejű adatok, és ez az oldal nem pénzügyi vagy jogi tanács. A nyugdíjpénztár éves kimutatása mutatja, milyen kamatot írt jóvá a nyugdíjmegtakarítására.</value>
+  </data>
   <data name="The figures come from Yahoo Finance and may be late, incomplete or revised." xml:space="preserve">
     <value>Az adatok a Yahoo Finance-tól származnak, és késhetnek, hiányosak lehetnek vagy módosulhatnak.</value>
   </data>
@@ -2049,6 +2118,9 @@
   </data>
   <data name="The institute can be at most {0} characters." xml:space="preserve">
     <value>Az intézmény neve legfeljebb {0} karakter lehet.</value>
+  </data>
+  <data name="The interest rates Swiss pension funds pay on the retirement assets of the occupational pension (BVG). The legal minimum rate is set by the Federal Council each year. The average rates from the pension fund studies show what the funds actually credited." xml:space="preserve">
+    <value>A svájci nyugdíjpénztárak által a foglalkozási nyugdíjrendszer (BVG) nyugdíjmegtakarításai után fizetett kamatok. A törvényes minimális kamatlábat minden évben a Szövetségi Tanács állapítja meg. A nyugdíjpénztári tanulmányok átlagos kamatai azt mutatják, mit írtak jóvá a pénztárak ténylegesen.</value>
   </data>
   <data name="The known strategies have no buy or sell signals in the embedded history." xml:space="preserve">
     <value>Az ismert stratégiáknak nincs vételi vagy eladási jelzése a beágyazott előzményekben.</value>
@@ -2397,6 +2469,9 @@
   </data>
   <data name="World map of crypto regulation by country" xml:space="preserve">
     <value>Kriptoszabályozás világtérképe országonként</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Év</value>
   </data>
   <data name="Yield (%)" xml:space="preserve">
     <value>Hozam (%)</value>

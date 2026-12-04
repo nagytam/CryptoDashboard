@@ -208,6 +208,9 @@
   <data name="Add holding" xml:space="preserve">
     <value>Aggiungi posizione</value>
   </data>
+  <data name="After inflation" xml:space="preserve">
+    <value>Al netto dell'inflazione</value>
+  </data>
   <data name="Algorithm" xml:space="preserve">
     <value>Algoritmo</value>
   </data>
@@ -295,6 +298,24 @@
   <data name="Average error, no change" xml:space="preserve">
     <value>Errore medio, nessuna variazione</value>
   </data>
+  <data name="Average rate" xml:space="preserve">
+    <value>Tasso medio</value>
+  </data>
+  <data name="Average rate credited by the funds" xml:space="preserve">
+    <value>Tasso medio accreditato dalle casse</value>
+  </data>
+  <data name="Average rate credited in {0}" xml:space="preserve">
+    <value>Tasso medio accreditato nel {0}</value>
+  </data>
+  <data name="BVG minimum rate" xml:space="preserve">
+    <value>Tasso minimo LPP</value>
+  </data>
+  <data name="BVG minimum rate by year" xml:space="preserve">
+    <value>Tasso minimo LPP per anno</value>
+  </data>
+  <data name="BVG minimum rate in {0}" xml:space="preserve">
+    <value>Tasso minimo LPP {0}</value>
+  </data>
   <data name="Back to prices" xml:space="preserve">
     <value>Torna ai prezzi</value>
   </data>
@@ -318,6 +339,9 @@
   </data>
   <data name="Bank" xml:space="preserve">
     <value>Banca</value>
+  </data>
+  <data name="Basis" xml:space="preserve">
+    <value>Base</value>
   </data>
   <data name="Below" xml:space="preserve">
     <value>Sotto</value>
@@ -898,6 +922,9 @@
   <data name="From {0} to {1}" xml:space="preserve">
     <value>Dal {0} al {1}</value>
   </data>
+  <data name="Funds" xml:space="preserve">
+    <value>Casse</value>
+  </data>
   <data name="General" xml:space="preserve">
     <value>Generale</value>
   </data>
@@ -927,6 +954,9 @@
   </data>
   <data name="High {0}" xml:space="preserve">
     <value>Massimo {0}</value>
+  </data>
+  <data name="Highest BVG minimum since 1985" xml:space="preserve">
+    <value>Tasso minimo LPP più alto dal 1985</value>
   </data>
   <data name="Historical rate" xml:space="preserve">
     <value>Tasso storico</value>
@@ -981,6 +1011,9 @@
   </data>
   <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
     <value>Importate: {0}, {1} già presenti e saltate, {2} rifiutate.</value>
+  </data>
+  <data name="In {0}" xml:space="preserve">
+    <value>Nel {0}</value>
   </data>
   <data name="Index" xml:space="preserve">
     <value>Indice</value>
@@ -1252,6 +1285,9 @@
   <data name="No algorithm with this name is in the overview." xml:space="preserve">
     <value>Nessun algoritmo con questo nome è presente nella panoramica.</value>
   </data>
+  <data name="No average rate is compiled." xml:space="preserve">
+    <value>Nessun tasso medio rilevato.</value>
+  </data>
   <data name="No crypto regulation survey is embedded in this build." xml:space="preserve">
     <value>In questa versione non è incluso alcun sondaggio sulla regolamentazione delle criptovalute.</value>
   </data>
@@ -1296,6 +1332,9 @@
   </data>
   <data name="No pair moves together." xml:space="preserve">
     <value>Nessuna coppia si muove insieme.</value>
+  </data>
+  <data name="No pension fund rates are embedded in this build." xml:space="preserve">
+    <value>In questa versione non sono integrati tassi delle casse pensione.</value>
   </data>
   <data name="No portfolio alerts yet." xml:space="preserve">
     <value>Nessun avviso sul portafoglio.</value>
@@ -1369,6 +1408,9 @@
   <data name="Not holding" xml:space="preserve">
     <value>Non investito</value>
   </data>
+  <data name="Not stated" xml:space="preserve">
+    <value>Non indicato</value>
+  </data>
   <data name="Not streaming" xml:space="preserve">
     <value>Nessun flusso</value>
   </data>
@@ -1437,6 +1479,12 @@
   </data>
   <data name="Past accuracy" xml:space="preserve">
     <value>Accuratezza passata</value>
+  </data>
+  <data name="Pension fund rates data source" xml:space="preserve">
+    <value>Fonte dei dati sui tassi delle casse pensione</value>
+  </data>
+  <data name="Pension funds" xml:space="preserve">
+    <value>Casse pensione</value>
   </data>
   <data name="Per US dollar" xml:space="preserve">
     <value>Per dollaro USA</value>
@@ -1594,6 +1642,9 @@
   <data name="Rate of {0}" xml:space="preserve">
     <value>Tasso del {0}</value>
   </data>
+  <data name="Rates compiled on {0}." xml:space="preserve">
+    <value>Tassi rilevati il {0}.</value>
+  </data>
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Tassi del {0} (unità di ogni valuta per dollaro USA)</value>
   </data>
@@ -1735,6 +1786,9 @@
   <data name="Sell trigger:" xml:space="preserve">
     <value>Attivazione vendita:</value>
   </data>
+  <data name="Set by the Federal Council" xml:space="preserve">
+    <value>Fissato dal Consiglio federale</value>
+  </data>
   <data name="Setting categories" xml:space="preserve">
     <value>Categorie di impostazioni</value>
   </data>
@@ -1861,6 +1915,9 @@
   <data name="Strongest positive correlations" xml:space="preserve">
     <value>Correlazioni positive più forti</value>
   </data>
+  <data name="Study" xml:space="preserve">
+    <value>Studio</value>
+  </data>
   <data name="Summary" xml:space="preserve">
     <value>Riepilogo</value>
   </data>
@@ -1875,6 +1932,9 @@
   </data>
   <data name="The 50 largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
     <value>Le 50 banche più grandi del mondo per totale attivo e ciò che ciascuna offre in criptoattività: trading, custodia, fondi, stablecoin, oppure nulla perché il paese o la politica interna lo vietano. L'elenco si sceglie nelle Impostazioni.</value>
+  </data>
+  <data name="The BVG minimum rate is the least a pension fund must credit to the mandatory retirement assets. Funds may credit more. The rate for the next year is set by the Federal Council before that year starts." xml:space="preserve">
+    <value>Il tasso minimo LPP è l'importo minimo che una cassa pensione deve accreditare sugli averi di vecchiaia obbligatori. Le casse possono accreditare di più. Il tasso dell'anno successivo è fissato dal Consiglio federale prima dell'inizio di quell'anno.</value>
   </data>
   <data name="The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>La pagina Economia mostra i rendimenti dei titoli del Tesoro USA del benchmark privo di rischio dalla fonte scelta qui. I valori sono recuperati in anticipo e incorporati nell'app.</value>
@@ -1896,6 +1956,9 @@
   </data>
   <data name="The NSA's advisory of 2 December 2026 urges the owners, operators and vendors of national security systems to speed up their move to quantum-resistant algorithms. Under its CNSA 2.0 suite, new acquisitions are to support these algorithms from 2027, and national security systems are expected to be quantum-resistant by 2035. A large quantum computer would break the public-key algorithms in use today, so data that must stay secret for years should move to ML-KEM and ML-DSA now." xml:space="preserve">
     <value>L'avviso della NSA del 2 dicembre 2026 invita i proprietari, gli operatori e i fornitori dei sistemi di sicurezza nazionale ad accelerare il passaggio ad algoritmi resistenti ai quantistici. Nella suite CNSA 2.0, i nuovi acquisti dovranno supportare questi algoritmi dal 2027, e i sistemi di sicurezza nazionale dovranno essere resistenti ai quantistici entro il 2035. Un grande computer quantistico infrangerebbe gli algoritmi a chiave pubblica oggi in uso, quindi i dati che devono restare segreti per anni dovrebbero passare subito a ML-KEM e ML-DSA.</value>
+  </data>
+  <data name="The Pension funds page shows the BVG minimum interest rates and the average rates of the Swiss pension funds from the one source selected here. The figures are compiled ahead of time and embedded in the app." xml:space="preserve">
+    <value>La pagina Casse pensione mostra i tassi d'interesse minimi LPP e i tassi medi delle casse pensione svizzere dall'unica fonte scelta qui. I dati sono rilevati in anticipo e integrati nell'app.</value>
   </data>
   <data name="The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey." xml:space="preserve">
     <value>La pagina Regolamentazione mostra le regole sulle criptovalute di ogni paese dalla sola fonte selezionata qui. I riepiloghi sono preparati in anticipo e incorporati nell'app. Il valore predefinito è il sondaggio sulla regolamentazione delle criptovalute.</value>
@@ -1954,6 +2017,9 @@
   <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
     <value>L'assistente è configurato per usare un endpoint HTTP</value>
   </data>
+  <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2025 were not found, so they are not shown." xml:space="preserve">
+    <value>Le medie provengono dagli studi sulle casse pensione. Gli studi usano campioni e basi diversi, quindi non sono direttamente confrontabili tra loro né con il tasso minimo. Le medie precedenti al 2025 non sono state trovate e quindi non sono mostrate.</value>
+  </data>
   <data name="The baseline keeps the latest close for every day" xml:space="preserve">
     <value>La base di confronto mantiene l'ultima chiusura per ogni giorno</value>
   </data>
@@ -2011,6 +2077,9 @@
   <data name="The entries are a snapshot compiled from public reporting, not financial or legal advice. Policies change quickly, so check the bank's own announcements before relying on them." xml:space="preserve">
     <value>Le voci sono un'istantanea compilata da fonti pubbliche, non consulenza finanziaria o legale. Le politiche cambiano rapidamente, quindi verificate gli annunci della banca prima di farvi affidamento.</value>
   </data>
+  <data name="The figures are a snapshot, not live data, and this page is not financial or legal advice. Your own pension fund&#x27;s annual statement shows the rate it credits to your retirement assets." xml:space="preserve">
+    <value>I dati sono un'istantanea, non dati in tempo reale, e questa pagina non è consulenza finanziaria o legale. Il certificato annuale della vostra cassa pensione indica il tasso accreditato sui vostri averi di vecchiaia.</value>
+  </data>
   <data name="The figures come from Yahoo Finance and may be late, incomplete or revised." xml:space="preserve">
     <value>I dati provengono da Yahoo Finance e possono essere in ritardo, incompleti o rivisti.</value>
   </data>
@@ -2049,6 +2118,9 @@
   </data>
   <data name="The institute can be at most {0} characters." xml:space="preserve">
     <value>L'istituto può avere al massimo {0} caratteri.</value>
+  </data>
+  <data name="The interest rates Swiss pension funds pay on the retirement assets of the occupational pension (BVG). The legal minimum rate is set by the Federal Council each year. The average rates from the pension fund studies show what the funds actually credited." xml:space="preserve">
+    <value>I tassi d'interesse che le casse pensione svizzere versano sugli averi di vecchiaia della previdenza professionale (LPP). Il tasso minimo legale è fissato ogni anno dal Consiglio federale. I tassi medi degli studi sulle casse pensione mostrano quanto le casse hanno effettivamente accreditato.</value>
   </data>
   <data name="The known strategies have no buy or sell signals in the embedded history." xml:space="preserve">
     <value>Le strategie note non hanno segnali di acquisto o vendita nello storico incluso.</value>
@@ -2397,6 +2469,9 @@
   </data>
   <data name="World map of crypto regulation by country" xml:space="preserve">
     <value>Mappa mondiale della regolamentazione delle criptovalute per paese</value>
+  </data>
+  <data name="Year" xml:space="preserve">
+    <value>Anno</value>
   </data>
   <data name="Yield (%)" xml:space="preserve">
     <value>Rendimento (%)</value>

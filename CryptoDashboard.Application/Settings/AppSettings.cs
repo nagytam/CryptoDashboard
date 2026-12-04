@@ -1,6 +1,7 @@
 using CryptoDashboard.Application.Prices;
 using CryptoDashboard.Domain.Banks;
 using CryptoDashboard.Domain.Economy;
+using CryptoDashboard.Domain.PensionFunds;
 using CryptoDashboard.Domain.Pillar3a;
 using CryptoDashboard.Domain.Prices;
 using CryptoDashboard.Domain.Regulation;
@@ -21,6 +22,7 @@ namespace CryptoDashboard.Application.Settings;
 /// <param name="RiskFreeRateSource">The active risk-free rate data source, by name: where the US Treasury yields come from.</param>
 /// <param name="Pillar3aSource">The active Säule 3a data source, by name: where the account rates of the providers come from.</param>
 /// <param name="BankCryptoPolicySource">The active bank crypto policy data source, by name: where the top banks and their crypto policy come from.</param>
+/// <param name="PensionFundRateSource">The active pension fund rate data source, by name: where the BVG minimum rates and the pension fund averages come from.</param>
 public sealed record AppSettings(
     IReadOnlyList<string> Coins,
     string DailySource,
@@ -31,7 +33,8 @@ public sealed record AppSettings(
     string RegulationSource,
     string RiskFreeRateSource,
     string Pillar3aSource,
-    string BankCryptoPolicySource)
+    string BankCryptoPolicySource,
+    string PensionFundRateSource)
 {
     /// <summary>
     /// The settings a browser starts with: BTC, ETH and SOL, from Yahoo Finance (daily), Binance (realtime), FRED
@@ -47,7 +50,8 @@ public sealed record AppSettings(
         RegulationSources.Survey.Name,
         RiskFreeRateSources.UsTreasury.Name,
         Pillar3aSources.VermogensZentrum.Name,
-        BankCryptoPolicySources.TopBanks.Name);
+        BankCryptoPolicySources.TopBanks.Name,
+        PensionFundRateSources.SwissPensionFunds.Name);
 
     /// <summary>
     /// Returns a valid copy of the given settings. Coin symbols are trimmed, upper-cased, without duplicates or blanks.
@@ -64,7 +68,8 @@ public sealed record AppSettings(
         string? regulationSource = null,
         string? riskFreeRateSource = null,
         string? pillar3aSource = null,
-        string? bankCryptoPolicySource = null)
+        string? bankCryptoPolicySource = null,
+        string? pensionFundRateSource = null)
     {
         var cleanCoins = (coins ?? [])
             .Where(symbol => !string.IsNullOrWhiteSpace(symbol))
@@ -82,7 +87,8 @@ public sealed record AppSettings(
             IsKnown(regulationSource, DataSourceKind.Regulation) ? regulationSource! : Defaults.RegulationSource,
             IsKnown(riskFreeRateSource, DataSourceKind.RiskFreeRate) ? riskFreeRateSource! : Defaults.RiskFreeRateSource,
             IsKnown(pillar3aSource, DataSourceKind.Pillar3a) ? pillar3aSource! : Defaults.Pillar3aSource,
-            IsKnown(bankCryptoPolicySource, DataSourceKind.BankCryptoPolicy) ? bankCryptoPolicySource! : Defaults.BankCryptoPolicySource);
+            IsKnown(bankCryptoPolicySource, DataSourceKind.BankCryptoPolicy) ? bankCryptoPolicySource! : Defaults.BankCryptoPolicySource,
+            IsKnown(pensionFundRateSource, DataSourceKind.PensionFundRates) ? pensionFundRateSource! : Defaults.PensionFundRateSource);
     }
 
     private static bool IsKnown(string? name, DataSourceKind kind) =>

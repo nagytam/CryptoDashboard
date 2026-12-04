@@ -135,6 +135,7 @@ The browser client speaks the OpenAI chat shape (messages and tools in, a messag
 - Holders: `get_largest_holders`, `get_institutional_holders`.
 - Crypto policy: `get_crypto_regulation`, `get_bank_crypto_policies`.
 - Pillar 3a: `get_pillar3a_rates`.
+- Pension funds: `get_pension_fund_rates`.
 
 A tool that lists rows takes an optional filter and a `limit` (default 10, at most 50). Gemini Nano has no
 native function calling, so the tools are described in the prompt and the tool calls are read back from its
