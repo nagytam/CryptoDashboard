@@ -29,11 +29,15 @@
 
 <body>
     <div id="app">
-        <svg class="loading-progress">
-            <circle r="40%" cx="50%" cy="50%" />
-            <circle r="40%" cx="50%" cy="50%" />
-        </svg>
+        <div class="coin-loader" aria-hidden="true">
+            <svg class="loading-progress">
+                <circle r="40%" cx="50%" cy="50%" />
+                <circle r="40%" cx="50%" cy="50%" />
+            </svg>
+            <div class="coin"></div>
+        </div>
         <div class="loading-progress-text" id="loading-text" role="status"></div>
+        <div class="loading-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
 
     <div id="blazor-error-ui" role="alert">
