@@ -13,7 +13,7 @@ namespace CryptoDashboard.Infrastructure.StockIndices;
 /// </summary>
 public sealed class EmbeddedStockIndices : IStockIndices
 {
-    private readonly Lazy<IReadOnlyList<StockIndexLevel>> _latest;
+    private readonly Lazy<Loaded> _loaded;
 
     public EmbeddedStockIndices()
         : this(Assembly.GetExecutingAssembly())
@@ -23,14 +23,21 @@ public sealed class EmbeddedStockIndices : IStockIndices
     /// <param name="resources">The assembly whose manifest resources hold the index files.</param>
     public EmbeddedStockIndices(Assembly resources)
     {
-        _latest = new Lazy<IReadOnlyList<StockIndexLevel>>(() => Load(resources));
+        _loaded = new Lazy<Loaded>(() => Load(resources));
     }
 
-    public IReadOnlyList<StockIndexLevel> Latest => _latest.Value;
+    public IReadOnlyList<StockIndexLevel> Latest => _loaded.Value.Latest;
 
-    private static IReadOnlyList<StockIndexLevel> Load(Assembly assembly)
+    public IReadOnlyDictionary<string, IReadOnlyList<StockIndexCandle>> History => _loaded.Value.History;
+
+    private sealed record Loaded(
+        IReadOnlyList<StockIndexLevel> Latest,
+        IReadOnlyDictionary<string, IReadOnlyList<StockIndexCandle>> History);
+
+    private static Loaded Load(Assembly assembly)
     {
         var levels = new List<StockIndexLevel>();
+        var history = new Dictionary<string, IReadOnlyList<StockIndexCandle>>(StringComparer.Ordinal);
         foreach (var index in StockIndexCatalog.All)
         {
             var candles = ReadCandles(assembly, index.Code);
@@ -42,9 +49,10 @@ public sealed class EmbeddedStockIndices : IStockIndices
             var last = candles[^1];
             var previous = candles.Count > 1 ? candles[^2].Close : (decimal?)null;
             levels.Add(new StockIndexLevel(index, last.Date, last.Close, previous));
+            history[index.Code] = candles.Select(candle => new StockIndexCandle(candle.Date, candle.Close)).ToList();
         }
 
-        return levels;
+        return new Loaded(levels, history);
     }
 
     private static IReadOnlyList<CoinPrice> ReadCandles(Assembly assembly, string code)

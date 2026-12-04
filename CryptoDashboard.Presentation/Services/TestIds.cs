@@ -115,6 +115,7 @@ public static class TestIds
     public const string StockIndicesLegend = "stock-indices-legend";
     public const string StockIndicesTable = "stock-indices-table";
     public const string StockIndicesAsOf = "stock-indices-as-of";
+    public const string StockIndicesTimeframeButtons = "stock-indices-timeframe-buttons";
 
     // Stock market page
     public const string StockMarketHeading = "stock-market-heading";

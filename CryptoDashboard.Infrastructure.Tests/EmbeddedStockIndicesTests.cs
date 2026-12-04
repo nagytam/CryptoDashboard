@@ -31,6 +31,25 @@ public class EmbeddedStockIndicesTests
     }
 
     [TestMethod]
+    public void History_HasTheWholeOrderedHistoryOfEachLevel()
+    {
+        var history = new EmbeddedStockIndices().History;
+
+        CollectionAssert.AreEquivalent(Levels.Select(level => level.Index.Code).ToArray(), history.Keys.ToArray());
+        foreach (var level in Levels)
+        {
+            var candles = history[level.Index.Code];
+            Assert.IsTrue(candles.Count > 1, level.Index.Code);
+            Assert.AreEqual(level.Date, candles[^1].Date, level.Index.Code);
+            Assert.AreEqual(level.Close, candles[^1].Close, level.Index.Code);
+            for (var i = 1; i < candles.Count; i++)
+            {
+                Assert.IsTrue(candles[i - 1].Date < candles[i].Date, level.Index.Code);
+            }
+        }
+    }
+
+    [TestMethod]
     public void Levels_ChangesAreModest()
     {
         // A one-day move of more than 25 % in a major index is a data error, not a market move.
