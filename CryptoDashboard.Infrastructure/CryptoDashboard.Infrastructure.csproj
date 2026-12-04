@@ -33,6 +33,8 @@
     <EmbeddedResource Include="Data\institutions\InstitutionalHolders.txt" LogicalName="institutions/InstitutionalHolders.txt" />
     <EmbeddedResource Include="Data\updated.txt" LogicalName="updated.txt" />
     <EmbeddedResource Include="Data\pillar3a\*.txt.gz" LogicalName="pillar3a/%(Filename)%(Extension)" />
+    <!-- The mortgage interest rates of the Swiss providers, from VermögensZentrum's comparison, in the "mortgages" folder. -->
+    <EmbeddedResource Include="Data\mortgages\*.txt.gz" LogicalName="mortgages/%(Filename)%(Extension)" />
     <!-- The daily candles of the major stock market indices from Yahoo Finance, in the "indices" folder, one file per index. -->
     <EmbeddedResource Include="Data\indices\*.txt.gz" LogicalName="indices/%(Filename)%(Extension)" />
   </ItemGroup>

@@ -41,6 +41,7 @@ public static class TestIds
     public const string SettingsInflationSourceList = "settings-inflation-source-list";
     public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
     public const string SettingsPillar3aSourceList = "settings-pillar-3a-source-list";
+    public const string SettingsMortgageSourceList = "settings-mortgage-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
     public const string SettingsBankCryptoPolicySourceList = "settings-bank-crypto-policy-source-list";
     public const string SettingsPensionFundRateSourceList = "settings-pension-fund-rate-source-list";
@@ -110,6 +111,13 @@ public static class TestIds
     public const string Pillar3aTable = "pillar-3a-table";
     public const string Pillar3aRelatedRates = "pillar-3a-related-rates";
 
+    // Mortgage rates page
+    public const string MortgageHeading = "mortgage-rates-heading";
+    public const string MortgageAsOf = "mortgage-rates-as-of";
+    public const string MortgageTermSelect = "mortgage-rates-term";
+    public const string MortgageStats = "mortgage-rates-stats";
+    public const string MortgageTable = "mortgage-rates-table";
+    public const string MortgageRelatedRates = "mortgage-rates-related-rates";
     public const string PensionFundsHeading = "pension-funds-heading";
     public const string PensionFundsAsOf = "pension-funds-as-of";
     public const string PensionFundsStats = "pension-funds-stats";

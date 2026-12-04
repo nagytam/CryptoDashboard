@@ -258,6 +258,19 @@ else if (_tab == SettingsTab.DataSources)
                 }
             </p>
 
+            <h2 class="h5 mt-4">@T("Mortgage rates data source")</h2>
+            <p class="text-muted">
+                @T("The Mortgage rates page shows the fixed and variable mortgage rates of the Swiss providers from the source below. They are retrieved ahead of time and embedded in the app, and CryptoUpdater refreshes them with the other data.")
+            </p>
+
+            <p class="mb-0" data-testid="@TestIds.SettingsMortgageSourceList">
+                <span class="fw-semibold">@T("Source"):</span>
+                @foreach (var source in MortgageOptions.Take(1))
+                {
+                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+                }
+            </p>
+
             <h2 class="h5 mt-4">@T("Crypto regulation data source")</h2>
             <p class="text-muted">
                 @T("The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey.")
@@ -456,6 +469,7 @@ else if (_tab == SettingsTab.Appearance)
     private static readonly IReadOnlyList<DataSource> StockIndexOptions = DataSources.Of(DataSourceKind.StockIndices);
     private static readonly IReadOnlyList<DataSource> LargestHolderOptions = DataSources.Of(DataSourceKind.LargestHolders);
     private static readonly IReadOnlyList<DataSource> Pillar3aOptions = DataSources.Of(DataSourceKind.Pillar3a);
+    private static readonly IReadOnlyList<DataSource> MortgageOptions = DataSources.Of(DataSourceKind.MortgageOfferings);
     private static readonly IReadOnlyList<DataSource> BankCryptoPolicyOptions = DataSources.Of(DataSourceKind.BankCryptoPolicy);
     private static readonly IReadOnlyList<DataSource> PensionFundRateOptions = DataSources.Of(DataSourceKind.PensionFundRates);
 

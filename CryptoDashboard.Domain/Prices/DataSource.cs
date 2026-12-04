@@ -1,6 +1,7 @@
 using CryptoDashboard.Domain.Banks;
 using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Holders;
+using CryptoDashboard.Domain.Mortgages;
 using CryptoDashboard.Domain.PensionFunds;
 using CryptoDashboard.Domain.Pillar3a;
 using CryptoDashboard.Domain.Regulation;
@@ -45,6 +46,8 @@ public enum DataSourceKind
     /// <summary>The Säule 3a account rates of the Swiss providers. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
     Pillar3a,
 
+    /// <summary>The mortgage interest rates of the Swiss providers. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
+    MortgageOfferings,
     /// <summary>The largest banks and their crypto policy. It is compiled ahead of time and embedded in the web app.</summary>
     BankCryptoPolicy,
 
@@ -72,6 +75,7 @@ public static class DataSources
         .. StockMarketSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.StockMarket)),
         .. LargestHolderSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.LargestHolders)),
         .. Pillar3aSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.Pillar3a)),
+        .. MortgageSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.MortgageOfferings)),
         .. BankCryptoPolicySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.BankCryptoPolicy)),
         .. StockIndexSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.StockIndices)),
         .. PensionFundRateSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.PensionFundRates)),

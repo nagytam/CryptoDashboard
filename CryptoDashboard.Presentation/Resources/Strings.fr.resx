@@ -61,6 +61,9 @@
   <data name=" Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration." xml:space="preserve">
     <value> Vérifiez que le point de terminaison GeminiNano est actif et que ses paramètres sont corrects ; la page Modèle d'IA explique la configuration.</value>
   </data>
+  <data name="#" xml:space="preserve">
+    <value>#</value>
+  </data>
   <data name="(opens in a new tab)" xml:space="preserve">
     <value>(s'ouvre dans un nouvel onglet)</value>
   </data>
@@ -306,6 +309,9 @@
   </data>
   <data name="Average rate credited in {0}" xml:space="preserve">
     <value>Taux moyen crédité en {0}</value>
+  </data>
+  <data name="Average rate for this term" xml:space="preserve">
+    <value>Taux moyen pour cette durée</value>
   </data>
   <data name="BVG minimum rate" xml:space="preserve">
     <value>Taux minimal LPP</value>
@@ -958,6 +964,9 @@
   <data name="Highest BVG minimum since 1985" xml:space="preserve">
     <value>Taux minimal LPP le plus élevé depuis 1985</value>
   </data>
+  <data name="Highest rate" xml:space="preserve">
+    <value>Taux le plus élevé</value>
+  </data>
   <data name="Historical rate" xml:space="preserve">
     <value>Taux historique</value>
   </data>
@@ -1177,6 +1186,12 @@
   <data name="Low {0}" xml:space="preserve">
     <value>Bas {0}</value>
   </data>
+  <data name="Lowest rate" xml:space="preserve">
+    <value>Taux le plus bas</value>
+  </data>
+  <data name="Lowest rate for this term" xml:space="preserve">
+    <value>Taux le plus bas pour cette durée</value>
+  </data>
   <data name="M2 (USD trillions)" xml:space="preserve">
     <value>M2 (billions USD)</value>
   </data>
@@ -1245,6 +1260,12 @@
   </data>
   <data name="Monthly, seasonally adjusted, from the St. Louis Fed (FRED, series M2SL)." xml:space="preserve">
     <value>Mensuel, corrigé des variations saisonnières, de la Banque fédérale de St. Louis (FRED, série M2SL).</value>
+  </data>
+  <data name="Mortgage rates" xml:space="preserve">
+    <value>Taux hypothécaires</value>
+  </data>
+  <data name="Mortgage rates data source" xml:space="preserve">
+    <value>Source des taux hypothécaires</value>
   </data>
   <data name="Most recent trading day" xml:space="preserve">
     <value>Dernière journée de cotation</value>
@@ -1324,6 +1345,9 @@
   <data name="No money supply history is embedded in this build." xml:space="preserve">
     <value>Aucun historique de masse monétaire n'est intégré à cette version.</value>
   </data>
+  <data name="No mortgage rates are embedded in this build." xml:space="preserve">
+    <value>Aucun taux hypothécaire n'est intégré à cette version.</value>
+  </data>
   <data name="No national debt figures are available in the application." xml:space="preserve">
     <value>Aucune donnée sur la dette publique n'est disponible dans l'application.</value>
   </data>
@@ -1362,6 +1386,9 @@
   </data>
   <data name="No price history is available for this coin." xml:space="preserve">
     <value>Aucun historique de cours n'est disponible pour cette crypto.</value>
+  </data>
+  <data name="No provider in the comparison offers this term." xml:space="preserve">
+    <value>Aucun prestataire du comparatif ne propose cette durée.</value>
   </data>
   <data name="No realtime data source is selected in Settings." xml:space="preserve">
     <value>Aucune source en temps réel n'est sélectionnée dans les paramètres.</value>
@@ -1419,6 +1446,12 @@
   </data>
   <data name="Note (optional)" xml:space="preserve">
     <value>Note (facultatif)</value>
+  </data>
+  <data name="Of {0} providers" xml:space="preserve">
+    <value>Sur {0} prestataires</value>
+  </data>
+  <data name="Of {0} providers in the comparison" xml:space="preserve">
+    <value>Sur {0} prestataires dans le comparatif</value>
   </data>
   <data name="Older" xml:space="preserve">
     <value>Plus ancien</value>
@@ -1591,6 +1624,15 @@
   <data name="Prohibited" xml:space="preserve">
     <value>Interdit</value>
   </data>
+  <data name="Provider" xml:space="preserve">
+    <value>Prestataire</value>
+  </data>
+  <data name="Providers" xml:space="preserve">
+    <value>Prestataires</value>
+  </data>
+  <data name="Providers listed" xml:space="preserve">
+    <value>Prestataires listés</value>
+  </data>
   <data name="Public finance" xml:space="preserve">
     <value>Finances publiques</value>
   </data>
@@ -1633,6 +1675,9 @@
   <data name="Ranking by total assets as reported: S&amp;P Global Market Intelligence, April 2026." xml:space="preserve">
     <value>Classement par total de bilan tel que publié : S&amp;P Global Market Intelligence, avril 2026.</value>
   </data>
+  <data name="Rate" xml:space="preserve">
+    <value>Taux</value>
+  </data>
   <data name="Rate chart" xml:space="preserve">
     <value>Graphique des taux de change</value>
   </data>
@@ -1642,11 +1687,17 @@
   <data name="Rate of {0}" xml:space="preserve">
     <value>Taux du {0}</value>
   </data>
+  <data name="Rates" xml:space="preserve">
+    <value>Taux</value>
+  </data>
   <data name="Rates compiled on {0}." xml:space="preserve">
     <value>Taux établis le {0}.</value>
   </data>
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Taux du {0} (unités de chaque devise par dollar américain)</value>
+  </data>
+  <data name="Rates shown on {0}." xml:space="preserve">
+    <value>Taux du {0}.</value>
   </data>
   <data name="Re-arm" xml:space="preserve">
     <value>Réactiver</value>
@@ -1924,8 +1975,14 @@
   <data name="Swap" xml:space="preserve">
     <value>Inverser</value>
   </data>
+  <data name="Swiss 10-year government bond yield" xml:space="preserve">
+    <value>Rendement de l'obligation d'État suisse à 10 ans</value>
+  </data>
   <data name="Symmetric encryption" xml:space="preserve">
     <value>Chiffrement symétrique</value>
+  </data>
+  <data name="Term" xml:space="preserve">
+    <value>Durée</value>
   </data>
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminal (vert)</value>
@@ -1954,6 +2011,9 @@
   <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
     <value>La masse monétaire M2 utilise l'axe de gauche en billions de USD, le cours de la crypto-monnaie l'axe de droite en USD. Les boutons de période s'appliquent aux deux courbes.</value>
   </data>
+  <data name="The Mortgage rates page shows the fixed and variable mortgage rates of the Swiss providers from the source below. They are retrieved ahead of time and embedded in the app, and CryptoUpdater refreshes them with the other data." xml:space="preserve">
+    <value>La page Taux hypothécaires affiche les taux fixes et variables des prestataires suisses, provenant de la source indiquée ci-dessous. Ils sont récupérés à l'avance et intégrés à l'application, et CryptoUpdater les actualise avec les autres données.</value>
+  </data>
   <data name="The NSA's advisory of 2 December 2026 urges the owners, operators and vendors of national security systems to speed up their move to quantum-resistant algorithms. Under its CNSA 2.0 suite, new acquisitions are to support these algorithms from 2027, and national security systems are expected to be quantum-resistant by 2035. A large quantum computer would break the public-key algorithms in use today, so data that must stay secret for years should move to ML-KEM and ML-DSA now." xml:space="preserve">
     <value>L'avis de la NSA du 2 décembre 2026 demande aux propriétaires, exploitants et fournisseurs des systèmes de sécurité nationale d'accélérer leur passage aux algorithmes résistants aux quantiques. Dans la suite CNSA 2.0, les nouvelles acquisitions doivent prendre en charge ces algorithmes à partir de 2027, et les systèmes de sécurité nationale doivent être résistants aux quantiques d'ici 2035. Un grand ordinateur quantique briserait les algorithmes à clé publique utilisés aujourd'hui. Les données qui doivent rester secrètes pendant des années devraient donc passer dès maintenant à ML-KEM et ML-DSA.</value>
   </data>
@@ -1968,6 +2028,9 @@
   </data>
   <data name="The Stock market page shows the largest companies by market capitalization and their figures from the source below. Their prices and figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>La page Marché boursier présente les plus grandes sociétés par capitalisation boursière et leurs chiffres, provenant de la source ci-dessous. Leurs cours et chiffres sont récupérés à l'avance et intégrés à l'application.</value>
+  </data>
+  <data name="The Swiss 10-year government bond yield is the long-term risk-free benchmark from the Risk-free rate page. Long-term fixed mortgage rates are set against long-term market rates, so the two are usually compared." xml:space="preserve">
+    <value>Le rendement de l'obligation d'État suisse à 10 ans est la référence sans risque à long terme de la page Taux sans risque. Les taux hypothécaires fixes à long terme se fixent par rapport aux taux de marché à long terme, c'est pourquoi on les compare généralement.</value>
   </data>
   <data name="The To date is before the From date." xml:space="preserve">
     <value>La date de fin est antérieure à la date de début.</value>
@@ -2122,6 +2185,9 @@
   <data name="The interest rates Swiss pension funds pay on the retirement assets of the occupational pension (BVG). The legal minimum rate is set by the Federal Council each year. The average rates from the pension fund studies show what the funds actually credited." xml:space="preserve">
     <value>Les taux d'intérêt que les caisses de pension suisses versent sur les avoirs de vieillesse de la prévoyance professionnelle (LPP). Le taux minimal légal est fixé chaque année par le Conseil fédéral. Les taux moyens issus des études sur les caisses de pension montrent ce que les caisses ont réellement crédité.</value>
   </data>
+  <data name="The interest rates of the Swiss mortgage providers, for a fixed term or the variable rate. Choose the term below to rank the providers from the lowest rate up. The bars show the rates against the highest one in the list." xml:space="preserve">
+    <value>Les taux d'intérêt des prestataires suisses de crédits hypothécaires, pour une durée fixe ou le taux variable. Choisissez la durée ci-dessous pour classer les prestataires du taux le plus bas au plus haut. Les barres montrent les taux par rapport au plus élevé de la liste.</value>
+  </data>
   <data name="The known strategies have no buy or sell signals in the embedded history." xml:space="preserve">
     <value>Les stratégies connues n'ont aucun signal d'achat ou de vente dans l'historique intégré.</value>
   </data>
@@ -2214,6 +2280,12 @@
   </data>
   <data name="The purchase price cannot be negative." xml:space="preserve">
     <value>Le prix d'achat ne peut pas être négatif.</value>
+  </data>
+  <data name="The rates are a snapshot from the comparison of VermögensZentrum, embedded in this build, not live data, and this page is not financial advice." xml:space="preserve">
+    <value>Les taux sont un instantané du comparatif de VermögensZentrum, intégré à cette version, et non des données en direct ; cette page ne constitue pas un conseil financier.</value>
+  </data>
+  <data name="The rates are the ones the comparison showed for each provider on the date above. A rate depends on the loan amount, the property and the borrower, which this list does not show, and providers can change their rates at any time. Check the provider before you apply." xml:space="preserve">
+    <value>Les taux sont ceux que le comparatif affichait pour chaque prestataire à la date indiquée ci-dessus. Un taux dépend du montant du prêt, du bien et de l'emprunteur, que cette liste ne montre pas, et les prestataires peuvent modifier leurs taux à tout moment. Vérifiez le prestataire avant de faire une demande.</value>
   </data>
   <data name="The settings changed since this result was calculated. The results below are for the previous settings." xml:space="preserve">
     <value>Les paramètres ont changé depuis le calcul de ce résultat. Les résultats ci-dessous correspondent aux paramètres précédents.</value>
@@ -2428,6 +2500,9 @@
   <data name="Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD." xml:space="preserve">
     <value>Les valeurs sont converties en {0} au taux de change du {1}. Les prix d'achat restent en USD.</value>
   </data>
+  <data name="Variable rate" xml:space="preserve">
+    <value>Taux variable</value>
+  </data>
   <data name="Versus buy and hold" xml:space="preserve">
     <value>Par rapport à acheter et conserver</value>
   </data>
@@ -2616,6 +2691,9 @@
   </data>
   <data name="{0} trillion USD" xml:space="preserve">
     <value>{0} billions de USD</value>
+  </data>
+  <data name="{0} years" xml:space="preserve">
+    <value>{0} ans</value>
   </data>
   <data name="{0} {1} USD" xml:space="preserve">
     <value>{0} {1} USD</value>
