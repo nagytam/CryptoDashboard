@@ -2086,4 +2086,64 @@
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>Ihre geänderten Parameter wurden beibehalten, daher hat {0} nicht seine optimalen Werte erhalten. Mit „Optimale Werte wiederherstellen“ werden sie übernommen.</value>
   </data>
+  <data name="10-year yield" xml:space="preserve">
+    <value>Rendite 10 Jahre</value>
+  </data>
+  <data name="2% to 4%" xml:space="preserve">
+    <value>2 % bis 4 %</value>
+  </data>
+  <data name="4% to 6%" xml:space="preserve">
+    <value>4 % bis 6 %</value>
+  </data>
+  <data name="6% to 8%" xml:space="preserve">
+    <value>6 % bis 8 %</value>
+  </data>
+  <data name="8% and over" xml:space="preserve">
+    <value>8 % und mehr</value>
+  </data>
+  <data name="Under 2%" xml:space="preserve">
+    <value>Unter 2 %</value>
+  </data>
+  <data name="Countries shown in grey have no recent figure. Countries without an outline on the map are listed in the table." xml:space="preserve">
+    <value>Grau dargestellte Länder haben keinen aktuellen Wert. Länder ohne Umriss auf der Karte stehen in der Tabelle.</value>
+  </data>
+  <data name="Latest monthly observation: {0}." xml:space="preserve">
+    <value>Letzter Monatswert: {0}.</value>
+  </data>
+  <data name="No risk-free rate figures are embedded in this build." xml:space="preserve">
+    <value>In diesem Build sind keine Werte für den risikofreien Zins enthalten.</value>
+  </data>
+  <data name="Observation" xml:space="preserve">
+    <value>Beobachtung</value>
+  </data>
+  <data name="Rates" xml:space="preserve">
+    <value>Zinssätze</value>
+  </data>
+  <data name="Risk-free rate" xml:space="preserve">
+    <value>Risikofreier Zins</value>
+  </data>
+  <data name="Snapshot compiled {0}." xml:space="preserve">
+    <value>Stand der Daten: {0}.</value>
+  </data>
+  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
+    <value>Die vorherige Frage wird noch beantwortet. Drücken Sie Stopp, um sie abzubrechen, oder warten Sie auf die Antwort.</value>
+  </data>
+  <data name="This page could not be shown. The other pages still work." xml:space="preserve">
+    <value>Diese Seite konnte nicht angezeigt werden. Die anderen Seiten funktionieren weiterhin.</value>
+  </data>
+  <data name="Try again" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="The yield is the 10-year government bond yield, a common long-term proxy for the risk-free rate. It is not a forecast, and the rates of other maturities can differ." xml:space="preserve">
+    <value>Die Rendite ist die Rendite der 10-jährigen Staatsanleihe, ein gängiger langfristiger Näherungswert für den risikofreien Zins. Sie ist keine Prognose, und die Zinsen anderer Laufzeiten können abweichen.</value>
+  </data>
+  <data name="The figures are the OECD long-term government bond yield series, published by the Federal Reserve Bank of St. Louis (FRED). They are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Die Werte sind die langfristigen Staatsanleihe-Renditen der OECD, veröffentlicht von der Federal Reserve Bank of St. Louis (FRED). Sie sind eine in diesem Build eingebettete Momentaufnahme, keine Live-Daten, und diese Seite ist keine Anlageberatung.</value>
+  </data>
+  <data name="The yield of each country's 10-year government bond, on a world map. Darker countries pay more. Hover over a country to see its rate, or read the table below the map." xml:space="preserve">
+    <value>Die Rendite der 10-jährigen Staatsanleihe jedes Landes auf einer Weltkarte. Dunklere Länder zahlen mehr. Fahren Sie mit dem Mauszeiger über ein Land, um seinen Zinssatz zu sehen, oder lesen Sie die Tabelle unter der Karte.</value>
+  </data>
+  <data name="The US Treasury yields of the risk-free benchmark come from the US Treasury through FRED. The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank come from each bank's published calendar, are kept in the app and are not updated automatically. Check them against the bank's own page before relying on them." xml:space="preserve">
+    <value>Die US-Treasury-Renditen des risikofreien Richtwerts stammen vom US-Finanzministerium über FRED. Die Termine der Zinsentscheidungen der Federal Reserve, der Bank of England, der Schweizerischen Nationalbank und der Europäischen Zentralbank stammen aus dem jeweils veröffentlichten Kalender jeder Bank, sind in der App gespeichert und werden nicht automatisch aktualisiert. Prüfen Sie sie vor einer Verwendung auf der Seite der jeweiligen Bank.</value>
+  </data>
 </root>

@@ -2086,4 +2086,64 @@
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>Vos paramètres modifiés ont été conservés, donc {0} n'a pas reçu ses valeurs optimales. Cliquez sur « Rétablir les valeurs optimales » pour les appliquer.</value>
   </data>
+  <data name="10-year yield" xml:space="preserve">
+    <value>Rendement à 10 ans</value>
+  </data>
+  <data name="2% to 4%" xml:space="preserve">
+    <value>De 2 % à 4 %</value>
+  </data>
+  <data name="4% to 6%" xml:space="preserve">
+    <value>De 4 % à 6 %</value>
+  </data>
+  <data name="6% to 8%" xml:space="preserve">
+    <value>De 6 % à 8 %</value>
+  </data>
+  <data name="8% and over" xml:space="preserve">
+    <value>8 % et plus</value>
+  </data>
+  <data name="Under 2%" xml:space="preserve">
+    <value>Moins de 2 %</value>
+  </data>
+  <data name="Countries shown in grey have no recent figure. Countries without an outline on the map are listed in the table." xml:space="preserve">
+    <value>Les pays en gris n'ont pas de chiffre récent. Les pays sans contour sur la carte figurent dans le tableau.</value>
+  </data>
+  <data name="Latest monthly observation: {0}." xml:space="preserve">
+    <value>Dernière observation mensuelle : {0}.</value>
+  </data>
+  <data name="No risk-free rate figures are embedded in this build." xml:space="preserve">
+    <value>Cette version ne contient aucune donnée de taux sans risque.</value>
+  </data>
+  <data name="Observation" xml:space="preserve">
+    <value>Observation</value>
+  </data>
+  <data name="Rates" xml:space="preserve">
+    <value>Taux</value>
+  </data>
+  <data name="Risk-free rate" xml:space="preserve">
+    <value>Taux sans risque</value>
+  </data>
+  <data name="Snapshot compiled {0}." xml:space="preserve">
+    <value>Instantané compilé le {0}.</value>
+  </data>
+  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
+    <value>La question précédente est encore en cours de traitement. Appuyez sur Arrêter pour l'annuler, ou attendez la réponse.</value>
+  </data>
+  <data name="This page could not be shown. The other pages still work." xml:space="preserve">
+    <value>Cette page n'a pas pu être affichée. Les autres pages fonctionnent toujours.</value>
+  </data>
+  <data name="Try again" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="The yield is the 10-year government bond yield, a common long-term proxy for the risk-free rate. It is not a forecast, and the rates of other maturities can differ." xml:space="preserve">
+    <value>Le rendement est celui des obligations d'État à 10 ans, une approximation courante à long terme du taux sans risque. Ce n'est pas une prévision, et les taux d'autres échéances peuvent différer.</value>
+  </data>
+  <data name="The figures are the OECD long-term government bond yield series, published by the Federal Reserve Bank of St. Louis (FRED). They are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Les chiffres sont la série des rendements des obligations d'État à long terme de l'OCDE, publiée par la Réserve fédérale de Saint-Louis (FRED). Il s'agit d'un instantané intégré à cette version, non de données en direct, et cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="The yield of each country's 10-year government bond, on a world map. Darker countries pay more. Hover over a country to see its rate, or read the table below the map." xml:space="preserve">
+    <value>Le rendement de l'obligation d'État à 10 ans de chaque pays, sur une carte du monde. Plus le pays est foncé, plus le rendement est élevé. Survolez un pays pour voir son taux, ou consultez le tableau sous la carte.</value>
+  </data>
+  <data name="The US Treasury yields of the risk-free benchmark come from the US Treasury through FRED. The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank come from each bank's published calendar, are kept in the app and are not updated automatically. Check them against the bank's own page before relying on them." xml:space="preserve">
+    <value>Les rendements du Trésor américain du taux de référence sans risque proviennent du Trésor américain via FRED. Les dates de décision de taux de la Réserve fédérale, de la Banque d'Angleterre, de la Banque nationale suisse et de la Banque centrale européenne proviennent du calendrier publié par chaque banque, sont conservées dans l'application et ne sont pas mises à jour automatiquement. Vérifiez-les sur le site de la banque avant de vous y fier.</value>
+  </data>
 </root>

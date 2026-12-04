@@ -2086,4 +2086,64 @@
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>A módosított paraméterei megmaradtak, ezért {0} nem kapta meg az optimális értékeit. Az alkalmazáshoz kattintson az „Optimális értékek visszaállítása” gombra.</value>
   </data>
+  <data name="10-year yield" xml:space="preserve">
+    <value>10 éves hozam</value>
+  </data>
+  <data name="2% to 4%" xml:space="preserve">
+    <value>2% és 4% között</value>
+  </data>
+  <data name="4% to 6%" xml:space="preserve">
+    <value>4% és 6% között</value>
+  </data>
+  <data name="6% to 8%" xml:space="preserve">
+    <value>6% és 8% között</value>
+  </data>
+  <data name="8% and over" xml:space="preserve">
+    <value>8% vagy több</value>
+  </data>
+  <data name="Under 2%" xml:space="preserve">
+    <value>2% alatt</value>
+  </data>
+  <data name="Countries shown in grey have no recent figure. Countries without an outline on the map are listed in the table." xml:space="preserve">
+    <value>A szürkével jelölt országokhoz nincs friss adat. A térképen körvonal nélküli országok a táblázatban szerepelnek.</value>
+  </data>
+  <data name="Latest monthly observation: {0}." xml:space="preserve">
+    <value>Legutóbbi havi adat: {0}.</value>
+  </data>
+  <data name="No risk-free rate figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincs beágyazott kockázatmentes hozamadat.</value>
+  </data>
+  <data name="Observation" xml:space="preserve">
+    <value>Megfigyelés</value>
+  </data>
+  <data name="Rates" xml:space="preserve">
+    <value>Hozamok</value>
+  </data>
+  <data name="Risk-free rate" xml:space="preserve">
+    <value>Kockázatmentes hozam</value>
+  </data>
+  <data name="Snapshot compiled {0}." xml:space="preserve">
+    <value>Pillanatkép összeállítva: {0}.</value>
+  </data>
+  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
+    <value>Az előző kérdésre még válaszol. Nyomja meg a Leállítás gombot a megszakításhoz, vagy várja meg a választ.</value>
+  </data>
+  <data name="This page could not be shown. The other pages still work." xml:space="preserve">
+    <value>Ez az oldal nem jeleníthető meg. A többi oldal továbbra is működik.</value>
+  </data>
+  <data name="Try again" xml:space="preserve">
+    <value>Újrapróbálás</value>
+  </data>
+  <data name="The yield is the 10-year government bond yield, a common long-term proxy for the risk-free rate. It is not a forecast, and the rates of other maturities can differ." xml:space="preserve">
+    <value>A hozam a 10 éves állampapír hozama, a kockázatmentes hozam általánosan használt hosszú távú közelítése. Nem előrejelzés, és más lejáratok hozama eltérhet.</value>
+  </data>
+  <data name="The figures are the OECD long-term government bond yield series, published by the Federal Reserve Bank of St. Louis (FRED). They are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Az adatok az OECD hosszú lejáratú állampapír-hozamsorai, amelyeket a St. Louis-i Federal Reserve Bank (FRED) tett közzé. Ez a build része, nem élő adat, és ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The yield of each country's 10-year government bond, on a world map. Darker countries pay more. Hover over a country to see its rate, or read the table below the map." xml:space="preserve">
+    <value>Minden ország 10 éves állampapírjának hozama világtérképen. A sötétebb országok magasabb hozamot fizetnek. Vigye az egeret egy ország fölé a hozama megtekintéséhez, vagy olvassa a térkép alatti táblázatot.</value>
+  </data>
+  <data name="The US Treasury yields of the risk-free benchmark come from the US Treasury through FRED. The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank come from each bank's published calendar, are kept in the app and are not updated automatically. Check them against the bank's own page before relying on them." xml:space="preserve">
+    <value>Az kockázatmentes referenciamutató amerikai kincstárjegy-hozamai az amerikai Kincstárból származnak, a FRED-en keresztül. A Federal Reserve, a Bank of England, a Svájci Nemzeti Bank és az Európai Központi Bank kamatdöntési időpontjai az egyes bankok közzétett naptárából származnak, az alkalmazásban tárolódnak, és nem frissülnek automatikusan. Mielőtt rájuk hagyatkozna, ellenőrizze őket a bank saját oldalán.</value>
+  </data>
 </root>
