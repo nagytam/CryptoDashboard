@@ -2269,4 +2269,31 @@
   <data name="Sources" xml:space="preserve">
     <value>Fonti</value>
   </data>
+  <data name="Institutional holders" xml:space="preserve">
+    <value>Detentori istituzionali</value>
+  </data>
+  <data name="The companies and ETFs that hold the most of each coin, with the figure each one reports." xml:space="preserve">
+    <value>Le aziende e gli ETF che detengono di più di ciascuna moneta, con la cifra che ciascuno riporta.</value>
+  </data>
+  <data name="Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete." xml:space="preserve">
+    <value>Ogni cifra è tratta dal rapporto indicato nella sua riga, alla data mostrata. La lista è aggiornata a mano e non è in tempo reale. Sono elencate solo cifre con data da una fonte primaria, quindi la lista non è completa.</value>
+  </data>
+  <data name="No institutional holder data has been embedded in this build." xml:space="preserve">
+    <value>In questa build non sono incorporati dati sui detentori istituzionali.</value>
+  </data>
+  <data name="Holder" xml:space="preserve">
+    <value>Detentore</value>
+  </data>
+  <data name="As of" xml:space="preserve">
+    <value>Al</value>
+  </data>
+  <data name="ETF" xml:space="preserve">
+    <value>ETF</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Rapporto</value>
+  </data>
+  <data name="A company's holding is its own treasury; an ETF's holding is the coins held for its investors. The two are not the same measure, and neither is a recommendation." xml:space="preserve">
+    <value>La detenzione di un'azienda è il proprio tesoro; quella di un ETF sono le monete detenute per i suoi investitori. Non sono la stessa misura, e nessuna delle due è una raccomandazione.</value>
+  </data>
 </root>

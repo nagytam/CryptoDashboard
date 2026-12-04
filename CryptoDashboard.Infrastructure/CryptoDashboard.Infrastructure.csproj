@@ -29,6 +29,8 @@
     <EmbeddedResource Include="Data\stocks\*.txt.gz" LogicalName="stocks/%(Filename)%(Extension)" />
     <!-- The largest holder of each coin, from XRPScan and Blockscout, in the "holders" folder. -->
     <EmbeddedResource Include="Data\holders\*.txt.gz" LogicalName="holders/%(Filename)%(Extension)" />
+    <!-- The institutional holdings of each coin, maintained by hand (see InstitutionalHolders.txt). -->
+    <EmbeddedResource Include="Data\institutions\InstitutionalHolders.txt" LogicalName="institutions/InstitutionalHolders.txt" />
     <EmbeddedResource Include="Data\updated.txt" LogicalName="updated.txt" />
   </ItemGroup>
 

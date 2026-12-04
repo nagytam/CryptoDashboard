@@ -2269,4 +2269,31 @@
   <data name="Sources" xml:space="preserve">
     <value>Sources</value>
   </data>
+  <data name="Institutional holders" xml:space="preserve">
+    <value>Institutional holders</value>
+  </data>
+  <data name="The companies and ETFs that hold the most of each coin, with the figure each one reports." xml:space="preserve">
+    <value>The companies and ETFs that hold the most of each coin, with the figure each one reports.</value>
+  </data>
+  <data name="Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete." xml:space="preserve">
+    <value>Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete.</value>
+  </data>
+  <data name="No institutional holder data has been embedded in this build." xml:space="preserve">
+    <value>No institutional holder data has been embedded in this build.</value>
+  </data>
+  <data name="Holder" xml:space="preserve">
+    <value>Holder</value>
+  </data>
+  <data name="As of" xml:space="preserve">
+    <value>As of</value>
+  </data>
+  <data name="ETF" xml:space="preserve">
+    <value>ETF</value>
+  </data>
+  <data name="Report" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="A company's holding is its own treasury; an ETF's holding is the coins held for its investors. The two are not the same measure, and neither is a recommendation." xml:space="preserve">
+    <value>A company's holding is its own treasury; an ETF's holding is the coins held for its investors. The two are not the same measure, and neither is a recommendation.</value>
+  </data>
 </root>
