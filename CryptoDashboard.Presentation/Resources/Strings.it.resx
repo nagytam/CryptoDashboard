@@ -79,6 +79,15 @@
   <data name="1 holding" xml:space="preserve">
     <value>1 posizione</value>
   </data>
+  <data name="1 month" xml:space="preserve">
+    <value>1 mese</value>
+  </data>
+  <data name="1 week" xml:space="preserve">
+    <value>1 settimana</value>
+  </data>
+  <data name="1 year" xml:space="preserve">
+    <value>1 anno</value>
+  </data>
   <data name="1 {0} = {1} {2}" xml:space="preserve">
     <value>1 {0} = {1} {2}</value>
   </data>
@@ -94,11 +103,17 @@
   <data name="24h" xml:space="preserve">
     <value>24 h</value>
   </data>
+  <data name="3 months" xml:space="preserve">
+    <value>3 mesi</value>
+  </data>
   <data name="30 days" xml:space="preserve">
     <value>30 giorni</value>
   </data>
   <data name="30d" xml:space="preserve">
     <value>30 g</value>
+  </data>
+  <data name="5 years" xml:space="preserve">
+    <value>5 anni</value>
   </data>
   <data name="52-week high" xml:space="preserve">
     <value>Massimo a 52 settimane</value>
@@ -130,8 +145,8 @@
   <data name="A dark background with light text." xml:space="preserve">
     <value>Sfondo scuro con testo chiaro.</value>
   </data>
-  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close of the day before. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
-    <value>Un livello è espresso nella valuta del suo indice e non viene convertito. La variazione è la chiusura dell'ultimo giorno rispetto alla chiusura del giorno precedente. I dati sono un'istantanea incorporata in questa build, non dati in tempo reale, e questa pagina non è una consulenza finanziaria.</value>
+  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for All. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Un livello è nella valuta del suo indice e i livelli non sono convertiti. La variazione è la chiusura dell’ultimo giorno rispetto alla chiusura all’inizio del periodo scelto: il giorno precedente per 1 giorno, e il primo giorno dello storico per Tutto. I dati sono un’istantanea incorporata in questa versione, non dati in tempo reale, e questa pagina non è consulenza di investimento.</value>
   </data>
   <data name="A percentage fall must stay below 100." xml:space="preserve">
     <value>Un calo percentuale deve restare sotto 100.</value>
@@ -186,6 +201,9 @@
   </data>
   <data name="Add holding" xml:space="preserve">
     <value>Aggiungi posizione</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Tutto</value>
   </data>
   <data name="All banks" xml:space="preserve">
     <value>Tutte le banche</value>
@@ -339,9 +357,6 @@
   </data>
   <data name="Change" xml:space="preserve">
     <value>Variazione</value>
-  </data>
-  <data name="Change on the day" xml:space="preserve">
-    <value>Variazione del giorno</value>
   </data>
   <data name="Change over the last year" xml:space="preserve">
     <value>Variazione nell'ultimo anno</value>
@@ -778,11 +793,11 @@
   <data name="Export and import" xml:space="preserve">
     <value>Esportazione e importazione</value>
   </data>
-  <data name="Falling by more than 1%" xml:space="preserve">
-    <value>In calo di oltre l'1%</value>
+  <data name="Falling by more than {0}%" xml:space="preserve">
+    <value>In calo di oltre il {0}%</value>
   </data>
-  <data name="Falling by up to 1%" xml:space="preserve">
-    <value>In calo fino all'1%</value>
+  <data name="Falling by up to {0}%" xml:space="preserve">
+    <value>In calo fino al {0}%</value>
   </data>
   <data name="Falls to or below" xml:space="preserve">
     <value>Scende a o sotto</value>
@@ -1591,11 +1606,11 @@
   <data name="Rises to or above" xml:space="preserve">
     <value>Sale a o sopra</value>
   </data>
-  <data name="Rising by more than 1%" xml:space="preserve">
-    <value>In rialzo di oltre l'1%</value>
+  <data name="Rising by more than {0}%" xml:space="preserve">
+    <value>In rialzo di oltre il {0}%</value>
   </data>
-  <data name="Rising by up to 1%" xml:space="preserve">
-    <value>In rialzo fino all'1%</value>
+  <data name="Rising by up to {0}%" xml:space="preserve">
+    <value>In rialzo fino al {0}%</value>
   </data>
   <data name="Rolling, as reported by the exchange" xml:space="preserve">
     <value>Mobile, secondo l'exchange</value>
@@ -1984,8 +1999,8 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>I prezzi in tempo reale sono trasmessi dall'unica fonte in tempo reale selezionata qui. Una criptovaluta che la fonte non elenca non viene inviata. L'impostazione predefinita è Binance.</value>
   </data>
-  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index on the latest day. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
-    <value>I principali indici azionari del mondo su una mappa. Ogni paese è colorato in base alla variazione del suo indice principale nell'ultimo giorno. Passa il mouse su un paese per vedere i suoi indici, oppure leggi la tabella sotto la mappa.</value>
+  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index over the chosen period. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
+    <value>I principali indici azionari del mondo su una mappa. Ogni paese è colorato in base alla variazione del suo indice principale nel periodo scelto. Passate il mouse su un paese per vedere i suoi indici, oppure leggete la tabella sotto la mappa.</value>
   </data>
   <data name="The model answered" xml:space="preserve">
     <value>Il modello ha risposto</value>

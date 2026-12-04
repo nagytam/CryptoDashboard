@@ -79,6 +79,15 @@
   <data name="1 holding" xml:space="preserve">
     <value>1 tétel</value>
   </data>
+  <data name="1 month" xml:space="preserve">
+    <value>1 hónap</value>
+  </data>
+  <data name="1 week" xml:space="preserve">
+    <value>1 hét</value>
+  </data>
+  <data name="1 year" xml:space="preserve">
+    <value>1 év</value>
+  </data>
   <data name="1 {0} = {1} {2}" xml:space="preserve">
     <value>1 {0} = {1} {2}</value>
   </data>
@@ -94,11 +103,17 @@
   <data name="24h" xml:space="preserve">
     <value>24 ó</value>
   </data>
+  <data name="3 months" xml:space="preserve">
+    <value>3 hónap</value>
+  </data>
   <data name="30 days" xml:space="preserve">
     <value>30 nap</value>
   </data>
   <data name="30d" xml:space="preserve">
     <value>30 n</value>
+  </data>
+  <data name="5 years" xml:space="preserve">
+    <value>5 év</value>
   </data>
   <data name="52-week high" xml:space="preserve">
     <value>52 hetes csúcs</value>
@@ -130,8 +145,8 @@
   <data name="A dark background with light text." xml:space="preserve">
     <value>Sötét háttér világos szöveggel.</value>
   </data>
-  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close of the day before. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
-    <value>Az index szintje az index saját pénznemében van megadva, nincs átváltva. A változás a legutóbbi nap záróára az előző nap záróárához képest. Az adatok ebben a verzióban beágyazott pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács.</value>
+  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for All. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>A szint az index pénznemében van, a szinteket nem váltjuk át. A változás az utolsó nap záróárának és a kiválasztott időszak elején lévő záróárnak a különbsége: 1 napnál az előző nap, Összesnél az előzmények első napja. A számok ebbe a verzióba beépített pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács.</value>
   </data>
   <data name="A percentage fall must stay below 100." xml:space="preserve">
     <value>A százalékos csökkenés 100 alatt maradjon.</value>
@@ -186,6 +201,9 @@
   </data>
   <data name="Add holding" xml:space="preserve">
     <value>Pozíció hozzáadása</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>Összes</value>
   </data>
   <data name="All banks" xml:space="preserve">
     <value>Összes bank</value>
@@ -339,9 +357,6 @@
   </data>
   <data name="Change" xml:space="preserve">
     <value>Változás</value>
-  </data>
-  <data name="Change on the day" xml:space="preserve">
-    <value>Napi változás</value>
   </data>
   <data name="Change over the last year" xml:space="preserve">
     <value>Változás az elmúlt évben</value>
@@ -778,11 +793,11 @@
   <data name="Export and import" xml:space="preserve">
     <value>Exportálás és importálás</value>
   </data>
-  <data name="Falling by more than 1%" xml:space="preserve">
-    <value>1%-nál nagyobb esés</value>
+  <data name="Falling by more than {0}%" xml:space="preserve">
+    <value>{0}%-nál nagyobb esés</value>
   </data>
-  <data name="Falling by up to 1%" xml:space="preserve">
-    <value>1%-ig terjedő esés</value>
+  <data name="Falling by up to {0}%" xml:space="preserve">
+    <value>{0}%-ig terjedő esés</value>
   </data>
   <data name="Falls to or below" xml:space="preserve">
     <value>Eléri vagy alá csökken</value>
@@ -1591,11 +1606,11 @@
   <data name="Rises to or above" xml:space="preserve">
     <value>Eléri vagy meghaladja</value>
   </data>
-  <data name="Rising by more than 1%" xml:space="preserve">
-    <value>1%-nál nagyobb emelkedés</value>
+  <data name="Rising by more than {0}%" xml:space="preserve">
+    <value>{0}%-nál nagyobb emelkedés</value>
   </data>
-  <data name="Rising by up to 1%" xml:space="preserve">
-    <value>1%-ig terjedő emelkedés</value>
+  <data name="Rising by up to {0}%" xml:space="preserve">
+    <value>{0}%-ig terjedő emelkedés</value>
   </data>
   <data name="Rolling, as reported by the exchange" xml:space="preserve">
     <value>Gördülő, a tőzsde szerint</value>
@@ -1984,8 +1999,8 @@
   <data name="The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance." xml:space="preserve">
     <value>Az élő árak az itt kiválasztott egyetlen valós idejű forrásból folyamatosan érkeznek. Azt a kriptovalutát, amelyet a forrás nem jelöl, nem küldik el. Az alapértelmezett forrás a Binance.</value>
   </data>
-  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index on the latest day. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
-    <value>A világ fontosabb tőzsdeindexei térképen. Minden országot a fő indexe legutóbbi napi változása szerint színezünk. Vigye az egeret egy ország fölé az indexei megtekintéséhez, vagy olvassa a térkép alatti táblázatot.</value>
+  <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index over the chosen period. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
+    <value>A világ főbb tőzsdeindexei térképen. Minden ország színe a fő indexének változását mutatja a kiválasztott időszakban. Vigye az egérmutatót egy ország fölé, hogy lássa az indexeit, vagy olvassa el a térkép alatti táblázatot.</value>
   </data>
   <data name="The model answered" xml:space="preserve">
     <value>A modell ezt válaszolta</value>
