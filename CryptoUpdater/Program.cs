@@ -74,6 +74,12 @@ using CryptoUpdater;
 //             BTCUSDT and ETHUSDT start earlier, on their first trade day (see YahooCandleSource), and are
 //             extended back to it on the next run.
 //
+// The Säule 3a account rates of the Swiss providers, from VermögensZentrum's comparison: one row per provider in
+// pillar3a/AccountRates.txt.gz, with the provider, the rate in percent per year and the day of the rates:
+//
+//   Provider;RatePercent;AsOf
+//   Tellco;0.65;2026-11-01
+//
 // The code is split by responsibility: UpdaterOptions (arguments), UpdateRunner (the run and its failure handling),
 // Candles/ (one ICandleSource per provider), History/ (reading, checking and writing a coin's history file),
 // Fred/ (the FRED series), Stocks/ (the stock market: the company list, its quotes and its candles), Holders/ (the largest
@@ -143,5 +149,5 @@ var holderUpdater = new LargestHolderUpdater(
     Path.Combine(outputDir, "holders", LargestHolderFile.FileName),
     [new XrpScanHolderSource(http), new BlockscoutHolderSource(http)]);
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, holderUpdater);
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, holderUpdater, new Pillar3aRatesUpdater(http));
 return await runner.RunAsync(symbols, candleTargets, fredTargets);

@@ -1,0 +1,172 @@
+@page "/pillar-3a"
+@using System.Globalization
+@using CryptoDashboard.Application.Pillar3a
+@using CryptoDashboard.Application.RiskFree
+@using CryptoDashboard.Domain.Pillar3a
+@using CryptoDashboard.Domain.RiskFree
+@using CryptoDashboard.Services
+@inject IPillar3aAccounts Accounts
+@inject IRiskFreeRates RiskFree
+@inject SettingsStore UserSettings
+
+<PageTitle>@T("Säule 3a accounts") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Rates")</span>
+    <h1 data-testid="@TestIds.Pillar3aHeading">@T("Säule 3a accounts")</h1>
+    <p class="page-lead">
+        @T("The interest rate of each Swiss provider's Säule 3a account, ranked from the highest rate down. The bars show the rates against the highest one on the list.")
+    </p>
+    @if (_offers.Count > 0)
+    {
+        <p class="small text-muted" data-testid="@TestIds.Pillar3aAsOf">@F("Rates shown on {0}.", _asOf.ToString("d MMMM yyyy", CultureInfo.CurrentCulture))</p>
+    }
+</header>
+
+@if (_offers.Count == 0)
+{
+    <div class="alert alert-warning">@T("No Säule 3a account rates are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4" data-testid="@TestIds.Pillar3aStats">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@T("Highest rate")</div>
+                <div class="h4 mb-0">@Percent(_highest.RatePercent)</div>
+                <div class="small text-muted">@_highest.Provider</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@T("Average rate")</div>
+                <div class="h4 mb-0">@Percent(_average)</div>
+                <div class="small text-muted">@F("Of {0} providers", _offers.Count)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@T("Lowest rate")</div>
+                <div class="h4 mb-0">@Percent(_lowest.RatePercent)</div>
+                <div class="small text-muted">@_lowest.Provider</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@T("Providers paying nothing")</div>
+                <div class="h4 mb-0">@_zeroCount</div>
+                <div class="small text-muted">@F("Of {0} providers", _offers.Count)</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("Providers")</h2>
+            <div class="table-responsive" style="max-height: 36rem; overflow-y: auto;">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.Pillar3aTable">
+                    <thead class="sticky-top">
+                        <tr>
+                            <th scope="col">@T("Provider")</th>
+                            <th scope="col" style="width: 40%;">@T("Rate")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var offer in _byRate)
+                        {
+                            <tr>
+                                <th scope="row" class="fw-normal">@offer.Provider</th>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="text-nowrap" style="min-width: 4.5rem;">@Percent(offer.RatePercent)</span>
+                                        <div class="progress flex-grow-1" style="height: .5rem;" aria-hidden="true">
+                                            <div class="progress-bar" style="width: @Width(offer.RatePercent)%;"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The rates are the ones providers showed for their Säule 3a accounts on the date above. They can change at any time, and some providers differ in their conditions, which this list does not show. Check the provider before you open an account.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4" data-testid="@TestIds.Pillar3aRelatedRates">
+        <div class="card-body">
+            <h2 class="h5">@T("Related rates")</h2>
+            <ul class="list-unstyled mb-0">
+                <li class="d-flex justify-content-between py-2 border-bottom">
+                    <span>@T("Swiss 10-year government bond yield")</span>
+                    <span class="text-nowrap">
+                        @if (_swissBond is null)
+                        {
+                            <span class="text-muted">@T("No data")</span>
+                        }
+                        else
+                        {
+                            <strong>@Percent(_swissBond.YieldPercent)</strong>
+                            <span class="small text-muted ms-2">@_swissBond.Date.ToString("yyyy-MM", CultureInfo.InvariantCulture)</span>
+                        }
+                    </span>
+                </li>
+                <li class="d-flex justify-content-between py-2 border-bottom">
+                    <span>@T("Average Säule 3a account rate")</span>
+                    <strong class="text-nowrap">@Percent(_average)</strong>
+                </li>
+                <li class="d-flex justify-content-between py-2">
+                    <span>@T("Highest Säule 3a account rate")</span>
+                    <strong class="text-nowrap">@Percent(_highest.RatePercent)</strong>
+                </li>
+            </ul>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The Swiss 10-year government bond yield is the long-term risk-free benchmark from the Risk-free rate page. A bank account rate usually stays well below it, because the account keeps the money safe and liquid. Money invested in securities can earn more over the long term, with more risk.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The yield is the OECD long-term government bond series published by the Federal Reserve Bank of St. Louis (FRED), embedded in this build. The rates are a snapshot, not live data, and this page is not investment advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<Pillar3aAccountOffer> _offers = [];
+    private IReadOnlyList<Pillar3aAccountOffer> _byRate = [];
+    private Pillar3aAccountOffer _highest = new(string.Empty, 0m);
+    private Pillar3aAccountOffer _lowest = new(string.Empty, 0m);
+    private decimal _average;
+    private int _zeroCount;
+    private DateOnly _asOf;
+    private CountryRiskFreeRate? _swissBond;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        var rates = Accounts.For(settings.Pillar3aSource);
+        _offers = rates?.Offers ?? [];
+        _asOf = rates?.AsOf ?? default;
+        _byRate = _offers
+            .OrderByDescending(offer => offer.RatePercent)
+            .ThenBy(offer => offer.Provider, StringComparer.CurrentCulture)
+            .ToList();
+
+        if (_offers.Count > 0)
+        {
+            _highest = _byRate[0];
+            _lowest = _byRate[^1];
+            _average = _offers.Average(offer => offer.RatePercent);
+            _zeroCount = _offers.Count(offer => offer.RatePercent == 0m);
+        }
+
+        _swissBond = RiskFree.Latest.FirstOrDefault(rate => rate.Code == "CHE");
+    }
+
+    private static string Percent(decimal ratePercent) =>
+        ratePercent.ToString("0.00", CultureInfo.CurrentCulture) + "%";
+
+    private decimal Width(decimal ratePercent) =>
+        _highest.RatePercent > 0m ? Math.Round(ratePercent / _highest.RatePercent * 100m, 1) : 0m;
+}

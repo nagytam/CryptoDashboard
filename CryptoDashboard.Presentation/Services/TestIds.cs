@@ -40,6 +40,7 @@ public static class TestIds
     public const string SettingsNationalDebtSourceList = "settings-national-debt-source-list";
     public const string SettingsInflationSourceList = "settings-inflation-source-list";
     public const string SettingsRiskFreeRateSourceList = "settings-risk-free-rate-source-list";
+    public const string SettingsPillar3aSourceList = "settings-pillar-3a-source-list";
     public const string SettingsRegulationSourceList = "settings-regulation-source-list";
     public const string SettingsStockMarketSourceList = "settings-stock-market-source-list";
     public const string SettingsLargestHoldersSourceList = "settings-largest-holders-source-list";
@@ -85,6 +86,13 @@ public static class TestIds
     public const string RiskFreeTable = "risk-free-table";
     public const string RiskFreeAsOf = "risk-free-as-of";
     public const string PageError = "page-error";
+
+    // Säule 3a page
+    public const string Pillar3aHeading = "pillar-3a-heading";
+    public const string Pillar3aAsOf = "pillar-3a-as-of";
+    public const string Pillar3aStats = "pillar-3a-stats";
+    public const string Pillar3aTable = "pillar-3a-table";
+    public const string Pillar3aRelatedRates = "pillar-3a-related-rates";
 
     // Stock market page
     public const string StockMarketHeading = "stock-market-heading";

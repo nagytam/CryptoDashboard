@@ -9,7 +9,7 @@ internal sealed record CandleTarget(ICandleSource Source, string Directory);
 internal sealed record FredTarget(string SeriesId, string FileName);
 
 /// <summary>
-/// Runs one update: every coin from each candle source, the stock market, the largest holders, then every FRED series. A failure in one item is logged and the
+/// Runs one update: every coin from each candle source, the stock market, the largest holders, the Säule 3a account rates, then every FRED series. A failure in one item is logged and the
 /// run goes on with the next one. When any stored data changed, the UTC time of the run is written to updated.txt.
 /// </summary>
 internal sealed class UpdateRunner(
@@ -18,9 +18,11 @@ internal sealed class UpdateRunner(
     SymbolHistoryUpdater symbolUpdater,
     FredSeriesUpdater fredUpdater,
     StockUpdater stockUpdater,
-    LargestHolderUpdater holderUpdater)
+    LargestHolderUpdater holderUpdater,
+    Pillar3aRatesUpdater pillar3aUpdater)
 {
     private const string UpdatedFileName = "updated.txt";
+    private const string Pillar3aDirectoryName = "pillar3a";
 
     // The sources are polite: a short pause after each symbol.
     private const int DelayBetweenSymbolsMilliseconds = 500;
@@ -29,6 +31,7 @@ internal sealed class UpdateRunner(
     public async Task<int> RunAsync(IReadOnlyList<string> symbols, IReadOnlyList<CandleTarget> candleTargets, IReadOnlyList<FredTarget> fredTargets)
     {
         Directory.CreateDirectory(outputDirectory);
+        Directory.CreateDirectory(Path.Combine(outputDirectory, Pillar3aDirectoryName));
         foreach (var target in candleTargets)
         {
             Directory.CreateDirectory(target.Directory);
@@ -84,6 +87,17 @@ internal sealed class UpdateRunner(
         {
             failures++;
             Console.Error.WriteLine($"[holders] failed: {ex.Message}");
+        }
+
+        // The Säule 3a account rates of the providers. A failure leaves the stored file as it was.
+        try
+        {
+            anyChanged |= await pillar3aUpdater.UpdateAsync(Path.Combine(outputDirectory, Pillar3aDirectoryName));
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[pillar3a] failed: {ex.Message}");
         }
 
         foreach (var target in fredTargets)
