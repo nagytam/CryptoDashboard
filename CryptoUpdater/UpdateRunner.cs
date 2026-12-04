@@ -9,7 +9,7 @@ internal sealed record CandleTarget(ICandleSource Source, string Directory);
 internal sealed record FredTarget(string SeriesId, string FileName);
 
 /// <summary>
-/// Runs one update: every coin from each candle source, the stock market, the largest holders, the Säule 3a account rates, then every FRED series. A failure in one item is logged and the
+/// Runs one update: every coin from each candle source, the stock market, the largest holders, the Säule 3a account rates, the mortgage rates, then every FRED series. A failure in one item is logged and the
 /// run goes on with the next one. When any stored data changed, the UTC time of the run is written to updated.txt.
 /// </summary>
 internal sealed class UpdateRunner(
@@ -19,10 +19,12 @@ internal sealed class UpdateRunner(
     FredSeriesUpdater fredUpdater,
     StockUpdater stockUpdater,
     LargestHolderUpdater holderUpdater,
-    Pillar3aRatesUpdater pillar3aUpdater)
+    Pillar3aRatesUpdater pillar3aUpdater,
+    MortgageOfferingsUpdater mortgageUpdater)
 {
     private const string UpdatedFileName = "updated.txt";
     private const string Pillar3aDirectoryName = "pillar3a";
+    private const string MortgagesDirectoryName = "mortgages";
 
     // The sources are polite: a short pause after each symbol.
     private const int DelayBetweenSymbolsMilliseconds = 500;
@@ -32,6 +34,7 @@ internal sealed class UpdateRunner(
     {
         Directory.CreateDirectory(outputDirectory);
         Directory.CreateDirectory(Path.Combine(outputDirectory, Pillar3aDirectoryName));
+        Directory.CreateDirectory(Path.Combine(outputDirectory, MortgagesDirectoryName));
         foreach (var target in candleTargets)
         {
             Directory.CreateDirectory(target.Directory);
@@ -98,6 +101,17 @@ internal sealed class UpdateRunner(
         {
             failures++;
             Console.Error.WriteLine($"[pillar3a] failed: {ex.Message}");
+        }
+
+        // The mortgage rates of the providers. A failure leaves the stored file as it was.
+        try
+        {
+            anyChanged |= await mortgageUpdater.UpdateAsync(Path.Combine(outputDirectory, MortgagesDirectoryName));
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[mortgages] failed: {ex.Message}");
         }
 
         foreach (var target in fredTargets)

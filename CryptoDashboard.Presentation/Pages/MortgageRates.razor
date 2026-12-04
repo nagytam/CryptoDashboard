@@ -1,0 +1,223 @@
+@page "/mortgage-rates"
+@using System.Globalization
+@using CryptoDashboard.Application.Mortgages
+@using CryptoDashboard.Application.RiskFree
+@using CryptoDashboard.Domain.Mortgages
+@using CryptoDashboard.Domain.RiskFree
+@using CryptoDashboard.Services
+@inject IMortgageOfferings Offerings
+@inject IRiskFreeRates RiskFree
+
+<PageTitle>@T("Mortgage rates") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Rates")</span>
+    <h1 data-testid="@TestIds.MortgageHeading">@T("Mortgage rates")</h1>
+    <p class="page-lead">
+        @T("The interest rates of the Swiss mortgage providers, for a fixed term or the variable rate. Choose the term below to rank the providers from the lowest rate up. The bars show the rates against the highest one in the list.")
+    </p>
+    @if (_offers.Count > 0)
+    {
+        <p class="small text-muted" data-testid="@TestIds.MortgageAsOf">@F("Rates shown on {0}.", _asOf.ToString("d MMMM yyyy", CultureInfo.CurrentCulture))</p>
+    }
+</header>
+
+@if (_offers.Count == 0)
+{
+    <div class="alert alert-warning">@T("No mortgage rates are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body d-flex flex-wrap align-items-center gap-3">
+            <label class="form-label mb-0 fw-semibold" for="mortgage-term">@T("Term")</label>
+            <select id="mortgage-term" class="form-select form-select-sm w-auto" data-testid="@TestIds.MortgageTermSelect"
+                    value="@_term.ToString(CultureInfo.InvariantCulture)" @onchange="OnTermChanged">
+                <option value="0">@T("Variable rate")</option>
+                @foreach (var years in _fixedTerms)
+                {
+                    <option value="@years.ToString(CultureInfo.InvariantCulture)">@(years == 1 ? T("1 year") : F("{0} years", years))</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4" data-testid="@TestIds.MortgageStats">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@T("Lowest rate")</div>
+                <div class="h4 mb-0">@(_ranked.Count == 0 ? "–" : Percent(_lowest.RatePercent))</div>
+                <div class="small text-muted">@(_ranked.Count == 0 ? string.Empty : _lowest.Provider)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@T("Average rate")</div>
+                <div class="h4 mb-0">@(_ranked.Count == 0 ? "–" : Percent(_average))</div>
+                <div class="small text-muted">@F("Of {0} providers", _ranked.Count)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@T("Highest rate")</div>
+                <div class="h4 mb-0">@(_ranked.Count == 0 ? "–" : Percent(_highest.RatePercent))</div>
+                <div class="small text-muted">@(_ranked.Count == 0 ? string.Empty : _highest.Provider)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="small text-muted">@T("Providers listed")</div>
+                <div class="h4 mb-0">@_ranked.Count</div>
+                <div class="small text-muted">@F("Of {0} providers in the comparison", _offers.Count)</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("Providers")</h2>
+            @if (_ranked.Count == 0)
+            {
+                <div class="alert alert-info mb-0">@T("No provider in the comparison offers this term.")</div>
+            }
+            else
+            {
+                <div class="table-responsive" style="max-height: 36rem; overflow-y: auto;">
+                    <table class="table table-sm align-middle mb-0" data-testid="@TestIds.MortgageTable">
+                        <thead class="sticky-top">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">@T("Provider")</th>
+                                <th scope="col" style="width: 40%;">@T("Rate")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var index = 0; index < _ranked.Count; index++)
+                            {
+                                var entry = _ranked[index];
+                                <tr>
+                                    <td class="text-muted">@(index + 1)</td>
+                                    <th scope="row" class="fw-normal">@entry.Provider</th>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="text-nowrap" style="min-width: 4.5rem;">@Percent(entry.RatePercent)</span>
+                                            <div class="progress flex-grow-1" style="height: .5rem;" aria-hidden="true">
+                                                <div class="progress-bar" style="width: @Width(entry.RatePercent)%;"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            <p class="small text-muted mt-2 mb-0">
+                @T("The rates are the ones the comparison showed for each provider on the date above. A rate depends on the loan amount, the property and the borrower, which this list does not show, and providers can change their rates at any time. Check the provider before you apply.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4" data-testid="@TestIds.MortgageRelatedRates">
+        <div class="card-body">
+            <h2 class="h5">@T("Related rates")</h2>
+            <ul class="list-unstyled mb-0">
+                <li class="d-flex justify-content-between py-2 border-bottom">
+                    <span>@T("Swiss 10-year government bond yield")</span>
+                    <span class="text-nowrap">
+                        @if (_swissBond is null)
+                        {
+                            <span class="text-muted">@T("No data")</span>
+                        }
+                        else
+                        {
+                            <strong>@Percent(_swissBond.YieldPercent)</strong>
+                            <span class="small text-muted ms-2">@_swissBond.Date.ToString("yyyy-MM", CultureInfo.InvariantCulture)</span>
+                        }
+                    </span>
+                </li>
+                <li class="d-flex justify-content-between py-2 border-bottom">
+                    <span>@T("Average rate for this term")</span>
+                    <strong class="text-nowrap">@(_ranked.Count == 0 ? "–" : Percent(_average))</strong>
+                </li>
+                <li class="d-flex justify-content-between py-2">
+                    <span>@T("Lowest rate for this term")</span>
+                    <strong class="text-nowrap">@(_ranked.Count == 0 ? "–" : Percent(_lowest.RatePercent))</strong>
+                </li>
+            </ul>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The Swiss 10-year government bond yield is the long-term risk-free benchmark from the Risk-free rate page. Long-term fixed mortgage rates are set against long-term market rates, so the two are usually compared.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The rates are a snapshot from the comparison of VermögensZentrum, embedded in this build, not live data, and this page is not financial advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private sealed record TermRate(string Provider, decimal RatePercent);
+
+    private IReadOnlyList<MortgageOffer> _offers = [];
+    private IReadOnlyList<int> _fixedTerms = [];
+    private DateOnly _asOf;
+    private CountryRiskFreeRate? _swissBond;
+
+    // The term in years, or 0 for the variable rate.
+    private int _term;
+    private IReadOnlyList<TermRate> _ranked = [];
+    private TermRate _lowest = new(string.Empty, 0m);
+    private TermRate _highest = new(string.Empty, 0m);
+    private decimal _average;
+
+    protected override void OnInitialized()
+    {
+        var offerings = Offerings.For(MortgageSources.VermogensZentrum.Name);
+        _offers = offerings?.Offers ?? [];
+        _asOf = offerings?.AsOf ?? default;
+        // Only the terms that at least one provider offers, so the selector has no empty choice.
+        _fixedTerms = MortgageTerms.FixedYears
+            .Where(years => _offers.Any(offer => offer.FixedRatesPercent.ContainsKey(years)))
+            .ToList();
+        _swissBond = RiskFree.Latest.FirstOrDefault(rate => rate.Code == "CHE");
+        Rank();
+    }
+
+    private void OnTermChanged(ChangeEventArgs args)
+    {
+        if (int.TryParse(args.Value?.ToString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var term))
+        {
+            _term = term;
+            Rank();
+        }
+    }
+
+    /// <summary>Ranks the providers that offer the chosen term, the lowest rate first.</summary>
+    private void Rank()
+    {
+        _ranked = _offers
+            .Select(offer => RateFor(offer) is { } rate ? new TermRate(offer.Provider, rate) : null)
+            .OfType<TermRate>()
+            .OrderBy(entry => entry.RatePercent)
+            .ThenBy(entry => entry.Provider, StringComparer.CurrentCulture)
+            .ToList();
+
+        if (_ranked.Count > 0)
+        {
+            _lowest = _ranked[0];
+            _highest = _ranked[^1];
+            _average = _ranked.Average(entry => entry.RatePercent);
+        }
+    }
+
+    private decimal? RateFor(MortgageOffer offer) =>
+        _term == 0
+            ? offer.VariableRatePercent
+            : offer.FixedRatesPercent.TryGetValue(_term, out var rate) ? rate : null;
+
+    private static string Percent(decimal ratePercent) =>
+        ratePercent.ToString("0.00", CultureInfo.CurrentCulture) + "%";
+
+    private decimal Width(decimal ratePercent) =>
+        _highest.RatePercent > 0m ? Math.Round(ratePercent / _highest.RatePercent * 100m, 1) : 0m;
+}

@@ -110,6 +110,11 @@ XRP comes from XRPScan's balance list and ETH from the Blockscout explorer's add
 Coins without such a free source (for example BTC, SOL, ADA and DOGE) are not listed. A source that fails keeps the row stored
 before, and the Largest holders page reads the file through `ILargestHolders`. The Settings page shows both sources.
 
+The run also keeps the **mortgage rates** of the Swiss providers up to date, from VermögensZentrum's mortgage comparison.
+Each row of `mortgages/MortgageOfferings.txt.gz` is one provider, with its fixed rate for each term from 1 to 15 years (an
+empty cell when it offers no such term), its variable rate and the day of the rates. The Mortgage rates page reads the file
+through `IMortgageOfferings`, and the Settings page shows VermögensZentrum as its source.
+
 The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank
 are not downloaded. They are kept in `StaticRateDecisionCalendar` (`CryptoDashboard.Infrastructure/Economy`), from each
 bank's published calendar, and must be updated by hand when a bank publishes new dates.

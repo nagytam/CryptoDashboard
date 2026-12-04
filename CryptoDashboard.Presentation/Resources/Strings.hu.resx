@@ -61,6 +61,9 @@
   <data name=" Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration." xml:space="preserve">
     <value> Ellenőrizze, hogy a GeminiNano-végpont fut-e, és a beállításai helyesek-e; a MI-modell oldal ismerteti a konfigurációt.</value>
   </data>
+  <data name="#" xml:space="preserve">
+    <value>#</value>
+  </data>
   <data name="(opens in a new tab)" xml:space="preserve">
     <value>(új lapon nyílik meg)</value>
   </data>
@@ -78,6 +81,9 @@
   </data>
   <data name="1 holding" xml:space="preserve">
     <value>1 tétel</value>
+  </data>
+  <data name="1 year" xml:space="preserve">
+    <value>1 év</value>
   </data>
   <data name="1 {0} = {1} {2}" xml:space="preserve">
     <value>1 {0} = {1} {2}</value>
@@ -249,6 +255,12 @@
   </data>
   <data name="Average error, no change" xml:space="preserve">
     <value>Átlagos hiba, változatlan ár</value>
+  </data>
+  <data name="Average rate" xml:space="preserve">
+    <value>Átlagos kamat</value>
+  </data>
+  <data name="Average rate for this term" xml:space="preserve">
+    <value>Átlagos kamat erre a futamidőre</value>
   </data>
   <data name="Back to prices" xml:space="preserve">
     <value>Vissza az árakhoz</value>
@@ -841,6 +853,9 @@
   <data name="High {0}" xml:space="preserve">
     <value>Csúcs {0}</value>
   </data>
+  <data name="Highest rate" xml:space="preserve">
+    <value>Legmagasabb kamat</value>
+  </data>
   <data name="Historical rate" xml:space="preserve">
     <value>Történeti árfolyam</value>
   </data>
@@ -1042,6 +1057,12 @@
   <data name="Low {0}" xml:space="preserve">
     <value>Mélypont {0}</value>
   </data>
+  <data name="Lowest rate" xml:space="preserve">
+    <value>Legalacsonyabb kamat</value>
+  </data>
+  <data name="Lowest rate for this term" xml:space="preserve">
+    <value>Legalacsonyabb kamat erre a futamidőre</value>
+  </data>
   <data name="M2 (USD trillions)" xml:space="preserve">
     <value>M2 (billió USD)</value>
   </data>
@@ -1110,6 +1131,12 @@
   </data>
   <data name="Monthly, seasonally adjusted, from the St. Louis Fed (FRED, series M2SL)." xml:space="preserve">
     <value>Havi, szezonálisan kiigazított adat, a St. Louis-i Fed forrásából (FRED, M2SL sorozat).</value>
+  </data>
+  <data name="Mortgage rates" xml:space="preserve">
+    <value>Jelzáloghitel-kamatok</value>
+  </data>
+  <data name="Mortgage rates data source" xml:space="preserve">
+    <value>A jelzáloghitel-kamatok adatforrása</value>
   </data>
   <data name="Most recent trading day" xml:space="preserve">
     <value>Legutóbbi kereskedési nap</value>
@@ -1180,6 +1207,9 @@
   <data name="No money supply history is embedded in this build." xml:space="preserve">
     <value>Ez a verzió nem tartalmaz pénzkínálat-történetet.</value>
   </data>
+  <data name="No mortgage rates are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek jelzáloghitel-kamatok.</value>
+  </data>
   <data name="No national debt figures are available in the application." xml:space="preserve">
     <value>Az alkalmazásban nem állnak rendelkezésre államadósság-adatok.</value>
   </data>
@@ -1215,6 +1245,9 @@
   </data>
   <data name="No price history is available for this coin." xml:space="preserve">
     <value>Ehhez a kriptovalutához nincs elérhető árelőzmény.</value>
+  </data>
+  <data name="No provider in the comparison offers this term." xml:space="preserve">
+    <value>Az összehasonlításban egyetlen szolgáltató sem kínálja ezt a futamidőt.</value>
   </data>
   <data name="No realtime data source is selected in Settings." xml:space="preserve">
     <value>A beállításokban nincs valós idejű forrás kiválasztva.</value>
@@ -1263,6 +1296,12 @@
   </data>
   <data name="Note (optional)" xml:space="preserve">
     <value>Megjegyzés (opcionális)</value>
+  </data>
+  <data name="Of {0} providers" xml:space="preserve">
+    <value>{0} szolgáltató közül</value>
+  </data>
+  <data name="Of {0} providers in the comparison" xml:space="preserve">
+    <value>Az összehasonlítás {0} szolgáltatója közül</value>
   </data>
   <data name="Older" xml:space="preserve">
     <value>Régebbi</value>
@@ -1423,6 +1462,15 @@
   <data name="Prohibited" xml:space="preserve">
     <value>Tiltott</value>
   </data>
+  <data name="Provider" xml:space="preserve">
+    <value>Szolgáltató</value>
+  </data>
+  <data name="Providers" xml:space="preserve">
+    <value>Szolgáltatók</value>
+  </data>
+  <data name="Providers listed" xml:space="preserve">
+    <value>Felsorolt szolgáltatók</value>
+  </data>
   <data name="Public finance" xml:space="preserve">
     <value>Közpénzügyek</value>
   </data>
@@ -1450,6 +1498,9 @@
   <data name="RSI {0} days, buy below {1}, sell above {2}" xml:space="preserve">
     <value>RSI {0} nap, vétel {1} alatt, eladás {2} felett</value>
   </data>
+  <data name="Rate" xml:space="preserve">
+    <value>Kamat</value>
+  </data>
   <data name="Rate chart" xml:space="preserve">
     <value>Árfolyamdiagram</value>
   </data>
@@ -1459,8 +1510,14 @@
   <data name="Rate of {0}" xml:space="preserve">
     <value>Árfolyam: {0}</value>
   </data>
+  <data name="Rates" xml:space="preserve">
+    <value>Kamatok</value>
+  </data>
   <data name="Rates on {0} (units of each currency per US dollar)" xml:space="preserve">
     <value>Árfolyamok: {0} (egy USA-dollárra jutó egységek pénznemenként)</value>
+  </data>
+  <data name="Rates shown on {0}." xml:space="preserve">
+    <value>A kamatok dátuma: {0}.</value>
   </data>
   <data name="Re-arm" xml:space="preserve">
     <value>Újra aktiválás</value>
@@ -1693,6 +1750,12 @@
   <data name="Swap" xml:space="preserve">
     <value>Csere</value>
   </data>
+  <data name="Swiss 10-year government bond yield" xml:space="preserve">
+    <value>A svájci 10 éves állampapír hozama</value>
+  </data>
+  <data name="Term" xml:space="preserve">
+    <value>Futamidő</value>
+  </data>
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminál (zöld)</value>
   </data>
@@ -1714,11 +1777,17 @@
   <data name="The M2 money stock uses the left-hand axis in USD trillions and the coin price the right-hand axis in USD. The range buttons apply to both lines." xml:space="preserve">
     <value>Az M2 pénzmennyiség a bal oldali tengelyen, billió USD-ben, a kriptovaluta árfolyama a jobb oldali tengelyen, USD-ben látszik. Az időszak-gombok mindkét vonalra vonatkoznak.</value>
   </data>
+  <data name="The Mortgage rates page shows the fixed and variable mortgage rates of the Swiss providers from the source below. They are retrieved ahead of time and embedded in the app, and CryptoUpdater refreshes them with the other data." xml:space="preserve">
+    <value>A Jelzáloghitel-kamatok oldal a svájci szolgáltatók fix és változó kamatait mutatja az alábbi forrásból. Előre le vannak töltve és be vannak építve az alkalmazásba, a CryptoUpdater a többi adattal együtt frissíti őket.</value>
+  </data>
   <data name="The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey." xml:space="preserve">
     <value>A Szabályozás oldal minden ország kriptoszabályait mutatja az itt kiválasztott forrásból. Az összefoglalók előre készülnek és be vannak építve az alkalmazásba. Alapértelmezett a kriptoszabályozási felmérés.</value>
   </data>
   <data name="The Stock market page shows the largest companies by market capitalization and their figures from the source below. Their prices and figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>A Tőzsde oldal a piaci kapitalizáció szerint legnagyobb vállalatokat és adataikat mutatja az alábbi forrásból. Árfolyamaik és adataik előre le vannak töltve, és be vannak építve az alkalmazásba.</value>
+  </data>
+  <data name="The Swiss 10-year government bond yield is the long-term risk-free benchmark from the Risk-free rate page. Long-term fixed mortgage rates are set against long-term market rates, so the two are usually compared." xml:space="preserve">
+    <value>A svájci 10 éves állampapír hozama a Kockázatmentes kamat oldal hosszú távú, kockázatmentes viszonyítási alapja. A hosszú lejáratú fix jelzáloghitel-kamatok a hosszú távú piaci kamatokhoz igazodnak, ezért általában ezekkel hasonlítják össze.</value>
   </data>
   <data name="The To date is before the From date." xml:space="preserve">
     <value>A záró dátum a kezdő dátum előtt van.</value>
@@ -1852,6 +1921,9 @@
   <data name="The institute can be at most {0} characters." xml:space="preserve">
     <value>Az intézmény neve legfeljebb {0} karakter lehet.</value>
   </data>
+  <data name="The interest rates of the Swiss mortgage providers, for a fixed term or the variable rate. Choose the term below to rank the providers from the lowest rate up. The bars show the rates against the highest one in the list." xml:space="preserve">
+    <value>A svájci jelzáloghitel-szolgáltatók kamatai fix futamidőre vagy változó kamatra. Válassza ki alul a futamidőt, hogy a szolgáltatókat a legalacsonyabb kamattól felfelé rendezze. A sávok a lista legmagasabb kamatához képest mutatják a kamatokat.</value>
+  </data>
   <data name="The known strategies have no buy or sell signals in the embedded history." xml:space="preserve">
     <value>Az ismert stratégiáknak nincs vételi vagy eladási jelzése a beágyazott előzményekben.</value>
   </data>
@@ -1941,6 +2013,12 @@
   </data>
   <data name="The purchase price cannot be negative." xml:space="preserve">
     <value>A vételi ár nem lehet negatív.</value>
+  </data>
+  <data name="The rates are a snapshot from the comparison of VermögensZentrum, embedded in this build, not live data, and this page is not financial advice." xml:space="preserve">
+    <value>A kamatok a VermögensZentrum összehasonlításának pillanatfelvételei, amelyek ebbe a verzióba vannak építve, nem élő adatok, és ez az oldal nem pénzügyi tanács.</value>
+  </data>
+  <data name="The rates are the ones the comparison showed for each provider on the date above. A rate depends on the loan amount, the property and the borrower, which this list does not show, and providers can change their rates at any time. Check the provider before you apply." xml:space="preserve">
+    <value>A kamatok azok, amelyeket az összehasonlítás szolgáltatónként a fenti napon mutatott. A kamat függ a kölcsön összegétől, az ingatlantól és az adóstól, amit ez a lista nem mutat, a szolgáltatók pedig bármikor módosíthatják kamataikat. Igénylés előtt ellenőrizze a szolgáltatót.</value>
   </data>
   <data name="The settings changed since this result was calculated. The results below are for the previous settings." xml:space="preserve">
     <value>A beállítások megváltoztak az eredmény kiszámítása óta. Az alábbi eredmények a korábbi beállításokkal készültek.</value>
@@ -2134,6 +2212,9 @@
   <data name="Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD." xml:space="preserve">
     <value>Az értékek {0} pénznemre vannak átszámítva a {1}-i árfolyamon. A vételárak USD-ben maradnak.</value>
   </data>
+  <data name="Variable rate" xml:space="preserve">
+    <value>Változó kamat</value>
+  </data>
   <data name="Versus buy and hold" xml:space="preserve">
     <value>A „vétel és tartás” stratégiához képest</value>
   </data>
@@ -2307,6 +2388,9 @@
   </data>
   <data name="{0} trillion USD" xml:space="preserve">
     <value>{0} billió USD</value>
+  </data>
+  <data name="{0} years" xml:space="preserve">
+    <value>{0} év</value>
   </data>
   <data name="{0} {1} USD" xml:space="preserve">
     <value>{0} {1} USD</value>

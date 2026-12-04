@@ -80,6 +80,13 @@ using CryptoUpdater;
 //   Provider;RatePercent;AsOf
 //   Tellco;0.65;2026-11-01
 //
+// The mortgage interest rates of the Swiss providers, from VermögensZentrum's comparison: one row per provider in
+// mortgages/MortgageOfferings.txt.gz. Each fixed term of 1 to 15 years has a column, and a provider that does not offer a
+// term has an empty cell. The rates are in percent per year, with the variable rate in its own column:
+//
+//   Provider;Fixed1Y;...;Fixed15Y;Variable;AsOf
+//   acrevis Bank;;1.85;1.90;...;2.10;;2.75;2026-12-04
+//
 // The code is split by responsibility: UpdaterOptions (arguments), UpdateRunner (the run and its failure handling),
 // Candles/ (one ICandleSource per provider), History/ (reading, checking and writing a coin's history file),
 // Fred/ (the FRED series), Stocks/ (the stock market: the company list, its quotes and its candles), Holders/ (the largest
@@ -149,5 +156,5 @@ var holderUpdater = new LargestHolderUpdater(
     Path.Combine(outputDir, "holders", LargestHolderFile.FileName),
     [new XrpScanHolderSource(http), new BlockscoutHolderSource(http)]);
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, holderUpdater, new Pillar3aRatesUpdater(http));
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http));
 return await runner.RunAsync(symbols, candleTargets, fredTargets);

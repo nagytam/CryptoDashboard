@@ -6,6 +6,7 @@ using CryptoDashboard.Application.Holders;
 using CryptoDashboard.Application.Institutions;
 using CryptoDashboard.Application.Pillar3a;
 using CryptoDashboard.Application.History;
+using CryptoDashboard.Application.Mortgages;
 using CryptoDashboard.Application.Prices;
 using CryptoDashboard.Application.RiskFree;
 using CryptoDashboard.Application.Regulation;
@@ -19,6 +20,7 @@ using CryptoDashboard.Infrastructure.Export;
 using CryptoDashboard.Infrastructure.Forecasting;
 using CryptoDashboard.Infrastructure.Holders;
 using CryptoDashboard.Infrastructure.Institutions;
+using CryptoDashboard.Infrastructure.Mortgages;
 using CryptoDashboard.Infrastructure.Pillar3a;
 using CryptoDashboard.Infrastructure.Prices;
 using CryptoDashboard.Infrastructure.Prices.Binance;
@@ -52,6 +54,7 @@ public static class DependencyInjection
         services.AddSingleton<ICryptoRegulationSurvey, EmbeddedCryptoRegulationSurvey>();
         services.AddSingleton<IRiskFreeRates, EmbeddedCountryRiskFreeRates>();
         services.AddSingleton<IPillar3aAccounts, EmbeddedPillar3aAccounts>();
+        services.AddSingleton<IMortgageOfferings, EmbeddedMortgageOfferings>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
         services.AddSingleton<IPriceForecaster, MlNetPriceForecaster>();
 
