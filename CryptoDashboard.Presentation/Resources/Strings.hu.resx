@@ -3169,4 +3169,361 @@
   <data name="Latest Bitcoin blocks" xml:space="preserve">
     <value>Legfrissebb Bitcoin-blokkok</value>
   </data>
+  <data name="1-hour fee" xml:space="preserve">
+    <value>1 órás díj</value>
+  </data>
+  <data name="A price a little above or below one dollar is normal; a large gap that lasts is a warning that the peg is under strain. This page is not investment advice." xml:space="preserve">
+    <value>Az egy dollár körüli kis eltérés normális; a tartós, nagy eltérés azt jelzi, hogy a rögzített árfolyam nyomás alatt van. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="A score from 0 to 100 that sums up the mood of crypto investors: near 0 is extreme fear, near 100 is extreme greed. Extreme moods have often come before a change in the price, but the index is not a signal to trade." xml:space="preserve">
+    <value>A kriptobefektetők hangulatát 0 és 100 közötti pontszámban foglalja össze: 0 közelében extrém félelem, 100 közelében extrém mohóság. A szélsőséges hangulatok gyakran megelőzték az árváltozást, de az index nem kereskedési jelzés.</value>
+  </data>
+  <data name="An estimate of the electricity the Bitcoin network uses. The network's hash rate says how much computing it does; the efficiency of the mining hardware says how much power each unit of that work takes. Set the efficiency to see how the estimate changes." xml:space="preserve">
+    <value>A Bitcoin-hálózat áramfogyasztásának becslése. A hash-ráta azt mutatja, mennyi számítást végez a hálózat; a bányászhardver hatékonysága azt, hogy mennyi áram kell egy-egy egységnyi munkához. Állítsa a hatékonyságot, és lássa, hogyan változik a becslés.</value>
+  </data>
+  <data name="Average gas" xml:space="preserve">
+    <value>Átlagos gázdíj</value>
+  </data>
+  <data name="Average power" xml:space="preserve">
+    <value>Átlagos teljesítmény</value>
+  </data>
+  <data name="Base fee" xml:space="preserve">
+    <value>Alapdíj</value>
+  </data>
+  <data name="Bitcoin energy use" xml:space="preserve">
+    <value>Bitcoin energiafelhasználása</value>
+  </data>
+  <data name="Bitcoin mempool and Lightning" xml:space="preserve">
+    <value>Bitcoin mempool és Lightning</value>
+  </data>
+  <data name="Bitcoin network" xml:space="preserve">
+    <value>Bitcoin-hálózat</value>
+  </data>
+  <data name="Block explorer" xml:space="preserve">
+    <value>Blokkböngésző</value>
+  </data>
+  <data name="Chains" xml:space="preserve">
+    <value>Láncok</value>
+  </data>
+  <data name="Change over 1 year" xml:space="preserve">
+    <value>Változás 1 év alatt</value>
+  </data>
+  <data name="Change over 30 days" xml:space="preserve">
+    <value>Változás 30 nap alatt</value>
+  </data>
+  <data name="Circulating" xml:space="preserve">
+    <value>Forgalomban</value>
+  </data>
+  <data name="Coin supply" xml:space="preserve">
+    <value>Kriptovaluták kínálata</value>
+  </data>
+  <data name="Commodities" xml:space="preserve">
+    <value>Nyersanyagok</value>
+  </data>
+  <data name="Crypto tax" xml:space="preserve">
+    <value>Kriptoadó</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Nap</value>
+  </data>
+  <data name="Each point is the energy the network would use in a year at the hash rate of that day. The chart is an estimate, not a measurement." xml:space="preserve">
+    <value>Minden pont az az energia, amennyit a hálózat egy év alatt használna az adott napi hash-rátával. A diagram becslés, nem mérés.</value>
+  </data>
+  <data name="Economy fee" xml:space="preserve">
+    <value>Gazdaságos díj</value>
+  </data>
+  <data name="Energy per day" xml:space="preserve">
+    <value>Energia naponta</value>
+  </data>
+  <data name="Energy per year" xml:space="preserve">
+    <value>Energia évente</value>
+  </data>
+  <data name="Ethereum network" xml:space="preserve">
+    <value>Ethereum-hálózat</value>
+  </data>
+  <data name="Extreme fear" xml:space="preserve">
+    <value>Extrém félelem</value>
+  </data>
+  <data name="Extreme greed" xml:space="preserve">
+    <value>Extrém mohóság</value>
+  </data>
+  <data name="Fast gas" xml:space="preserve">
+    <value>Gyors gázdíj</value>
+  </data>
+  <data name="Fastest fee" xml:space="preserve">
+    <value>Leggyorsabb díj</value>
+  </data>
+  <data name="Fear" xml:space="preserve">
+    <value>Félelem</value>
+  </data>
+  <data name="Fear and greed index" xml:space="preserve">
+    <value>Félelem és mohóság index</value>
+  </data>
+  <data name="Fees are in satoshis per virtual byte, the size of a transaction. The mempool size is the total virtual size of the waiting transactions, in megavirtual bytes. Lightning capacity is the total of the public channels, in bitcoin. This page is not investment advice." xml:space="preserve">
+    <value>A díjak satoshiban, virtuális bájtonként vannak megadva, ami egy tranzakció mérete. A mempool mérete a várakozó tranzakciók összes virtuális mérete megavirtuális bájtban. A Lightning kapacitása a nyilvános csatornák összege bitcoinban. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="Funding, yearly" xml:space="preserve">
+    <value>Funding, évesítve</value>
+  </data>
+  <data name="Futures funding and open interest" xml:space="preserve">
+    <value>Határidős finanszírozás és nyitott pozíciók</value>
+  </data>
+  <data name="Gas prices are in gwei, a billionth of an ether. The burned amount is not shown: the free explorer data has no daily series of it. This page is not investment advice." xml:space="preserve">
+    <value>A gázdíjak gwei-ban vannak megadva, ami az éter milliárdod része. Az elégetett mennyiség nem látszik: az ingyenes böngészőadatok nem tartalmaznak napi sorozatot róla. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="Greed" xml:space="preserve">
+    <value>Mohóság</value>
+  </data>
+  <data name="Hacks and exploits" xml:space="preserve">
+    <value>Feltörések és kihasználások</value>
+  </data>
+  <data name="Hardware efficiency: {0} J/TH" xml:space="preserve">
+    <value>Hardver hatékonysága: {0} J/TH</value>
+  </data>
+  <data name="Hash rate, latest day" xml:space="preserve">
+    <value>Hash-ráta, legutóbbi nap</value>
+  </data>
+  <data name="How busy the Bitcoin network is right now: the fee a transaction needs to be confirmed soon, the transactions waiting in the mempool, and the size of the Lightning Network. Each day is a snapshot taken when the data was last updated." xml:space="preserve">
+    <value>A Bitcoin-hálózat aktuális terheltsége: a gyors megerősítéshez szükséges díj, a mempoolban várakozó tranzakciók és a Lightning-hálózat mérete. Minden nap a legutóbbi adatfrissítéskor készült pillanatkép.</value>
+  </data>
+  <data name="How it happened" xml:space="preserve">
+    <value>Hogyan történt</value>
+  </data>
+  <data name="How many coins exist, how many are in circulation and how close each coin is to its fixed cap, if it has one, and how new coins are created." xml:space="preserve">
+    <value>Hány kriptovaluta létezik, mennyi van forgalomban, és hogy az egyes valuták mennyire közelítik fix plafonjukat, ha van ilyen, továbbá hogyan keletkeznek az új egységek.</value>
+  </data>
+  <data name="How new coins are created" xml:space="preserve">
+    <value>Hogyan keletkeznek új egységek</value>
+  </data>
+  <data name="Incidents recorded" xml:space="preserve">
+    <value>Rögzített esetek</value>
+  </data>
+  <data name="Joules per terahash: a lower number is more efficient hardware. The default of 25 is an assumption about the average hardware in use, not a measurement." xml:space="preserve">
+    <value>Joule terahashenként: minél alacsonyabb a szám, annál hatékonyabb a hardver. Az alapértelmezett 25 a használt átlagos hardverre tett feltételezés, nem mérés.</value>
+  </data>
+  <data name="Largest single loss" xml:space="preserve">
+    <value>Legnagyobb egyedi veszteség</value>
+  </data>
+  <data name="Latest day: {0}." xml:space="preserve">
+    <value>Legutóbbi nap: {0}.</value>
+  </data>
+  <data name="Latest figures: {0}." xml:space="preserve">
+    <value>Legutóbbi adatok: {0}.</value>
+  </data>
+  <data name="Latest snapshot: {0}." xml:space="preserve">
+    <value>Legutóbbi pillanatkép: {0}.</value>
+  </data>
+  <data name="Latest value, {0}" xml:space="preserve">
+    <value>Legutóbbi érték, {0}</value>
+  </data>
+  <data name="Lightning capacity" xml:space="preserve">
+    <value>Lightning kapacitás</value>
+  </data>
+  <data name="Lightning nodes" xml:space="preserve">
+    <value>Lightning csomópontok</value>
+  </data>
+  <data name="Long/short ratio" xml:space="preserve">
+    <value>Long/short arány</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>Veszteség</value>
+  </data>
+  <data name="Lost in the last 12 months" xml:space="preserve">
+    <value>Veszteség az elmúlt 12 hónapban</value>
+  </data>
+  <data name="Lost in total" xml:space="preserve">
+    <value>Összes veszteség</value>
+  </data>
+  <data name="Maximum" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Mempool size" xml:space="preserve">
+    <value>Mempool mérete</value>
+  </data>
+  <data name="Metric" xml:space="preserve">
+    <value>Mutató</value>
+  </data>
+  <data name="Mood" xml:space="preserve">
+    <value>Hangulat</value>
+  </data>
+  <data name="Networks" xml:space="preserve">
+    <value>Hálózatok</value>
+  </data>
+  <data name="Networks and security" xml:space="preserve">
+    <value>Hálózatok és biztonság</value>
+  </data>
+  <data name="Neutral" xml:space="preserve">
+    <value>Semleges</value>
+  </data>
+  <data name="No Bitcoin network figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek Bitcoin-hálózati adatok.</value>
+  </data>
+  <data name="No Ethereum network figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek Ethereum-hálózati adatok.</value>
+  </data>
+  <data name="No fear and greed figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek félelem és mohóság adatok.</value>
+  </data>
+  <data name="No fixed cap" xml:space="preserve">
+    <value>Nincs fix plafon</value>
+  </data>
+  <data name="No futures figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek határidős adatok.</value>
+  </data>
+  <data name="No hacks are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek feltörések.</value>
+  </data>
+  <data name="No mempool snapshots are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek mempool-pillanatképek.</value>
+  </data>
+  <data name="No stablecoin figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek stablecoin-adatok.</value>
+  </data>
+  <data name="No supply figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek kínálati adatok.</value>
+  </data>
+  <data name="Off the peg" xml:space="preserve">
+    <value>Eltérés a rögzített árfolyamtól</value>
+  </data>
+  <data name="Open interest (USD)" xml:space="preserve">
+    <value>Nyitott pozíciók (USD)</value>
+  </data>
+  <data name="Open interest and the long/short ratio are kept for the days the updater has seen, since the source gives only the last 30 days." xml:space="preserve">
+    <value>A nyitott pozíciók és a long/short arány azokra a napokra van eltárolva, amelyeket a frissítő látott, mert a forrás csak az utolsó 30 napot adja.</value>
+  </data>
+  <data name="Returned" xml:space="preserve">
+    <value>Visszaadva</value>
+  </data>
+  <data name="Risk" xml:space="preserve">
+    <value>Kockázat</value>
+  </data>
+  <data name="Risk-free rate" xml:space="preserve">
+    <value>Kockázatmentes kamat</value>
+  </data>
+  <data name="Share of maximum" xml:space="preserve">
+    <value>A maximum része</value>
+  </data>
+  <data name="Slow gas" xml:space="preserve">
+    <value>Lassú gázdíj</value>
+  </data>
+  <data name="Stablecoins" xml:space="preserve">
+    <value>Stablecoinok</value>
+  </data>
+  <data name="Stablecoins are tokens that aim to stay at one US dollar. Their total value shows how much money is parked in crypto, and the price of each one shows how well it keeps its peg." xml:space="preserve">
+    <value>A stablecoinok olyan tokenek, amelyek egy amerikai dollár értékén igyekeznek maradni. Összértékük azt mutatja, mennyi pénz van kriptoban, árfolyamuk pedig azt, mennyire tartják a rögzített árfolyamot.</value>
+  </data>
+  <data name="Säule 3a accounts" xml:space="preserve">
+    <value>3a pillér számlák</value>
+  </data>
+  <data name="The Ethereum network day by day: how many transactions it processed, and what it costs to send one now. The gas price is what a transaction pays for each unit of work; the base fee is the part of it that is burned." xml:space="preserve">
+    <value>Az Ethereum-hálózat napról napra: hány tranzakciót dolgozott fel, és mennyibe kerül most egy küldés. A gázdíj az, amit egy tranzakció munkaegységenként fizet; az alapdíj az a rész, amely elég.</value>
+  </data>
+  <data name="The amounts are DefiLlama's estimates in US dollars at the time of each incident, and they may be revised. Proof-of-reserves reports of exchanges are not shown: no free, machine-readable source of them is used here. This page is not investment advice." xml:space="preserve">
+    <value>Az összegek a DefiLlama becslései amerikai dollárban az egyes esetek idején, és módosulhatnak. A tőzsdék tartalékigazolásai nem láthatók: nincs ingyenes, géppel olvasható forrásunk hozzájuk. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The chart shows the total value of all the stablecoins that DefiLlama tracks, in US dollars." xml:space="preserve">
+    <value>A diagram a DefiLlama által követett összes stablecoin összértékét mutatja amerikai dollárban.</value>
+  </data>
+  <data name="The chart starts with the first snapshot that was stored, so a short history is expected for a new metric." xml:space="preserve">
+    <value>A diagram az első tárolt pillanatképpel kezdődik, ezért egy új mutatónál rövid előzmény várható.</value>
+  </data>
+  <data name="The estimate is the hash rate times the efficiency of the hardware. The real energy use depends on which machines are running, their cooling and how much of the power is renewable. Published estimates differ, and they are not a measurement of the network. This page is not investment advice." xml:space="preserve">
+    <value>A becslés a hash-ráta és a hardver hatékonyságának szorzata. A valós fogyasztás attól függ, mely gépek működnek, hogyan hűtik őket és mennyi a megújuló energia. A közzétett becslések eltérnek egymástól, és nem a hálózat mérései. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The estimated yearly energy use of the Bitcoin network over the chosen range" xml:space="preserve">
+    <value>A Bitcoin-hálózat becsült éves energiafelhasználása a kiválasztott időszakban</value>
+  </data>
+  <data name="The fear and greed index over the chosen range" xml:space="preserve">
+    <value>A félelem és mohóság index a kiválasztott időszakban</value>
+  </data>
+  <data name="The figures are the coin counts that CoinGecko reports. A coin with no fixed cap has no maximum, so its share of the maximum is not shown. This page is not investment advice." xml:space="preserve">
+    <value>Az adatok a CoinGecko által közölt érmeszámok. A fix plafon nélküli valuták nem rendelkeznek maximummal, ezért a maximumhoz viszonyított részük nem látszik. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The figures come from Binance and may be late or incomplete." xml:space="preserve">
+    <value>Az adatok a Binance-től származnak, és késhetnek vagy hiányosak lehetnek.</value>
+  </data>
+  <data name="The figures come from CoinGecko and may be late or incomplete." xml:space="preserve">
+    <value>Az adatok a CoinGeckótól származnak, és késhetnek vagy hiányosak lehetnek.</value>
+  </data>
+  <data name="The figures come from DefiLlama and may be late or incomplete." xml:space="preserve">
+    <value>Az adatok a DefiLlamától származnak, és késhetnek vagy hiányosak lehetnek.</value>
+  </data>
+  <data name="The figures come from alternative.me and may be late or incomplete." xml:space="preserve">
+    <value>Az adatok az alternative.me-től származnak, és késhetnek vagy hiányosak lehetnek.</value>
+  </data>
+  <data name="The figures come from mempool.space and may be late or incomplete." xml:space="preserve">
+    <value>Az adatok a mempool.space-től származnak, és késhetnek vagy hiányosak lehetnek.</value>
+  </data>
+  <data name="The figures come from the Blockscout explorer and may be late or incomplete." xml:space="preserve">
+    <value>Az adatok a Blockscout böngészőtől származnak, és késhetnek vagy hiányosak lehetnek.</value>
+  </data>
+  <data name="The gas and base fee history starts with the first day that was stored, so older days have only the transaction count." xml:space="preserve">
+    <value>A gázdíj és az alapdíj előzményei az első tárolt nappal kezdődnek, így a korábbi napokhoz csak a tranzakciószám tartozik.</value>
+  </data>
+  <data name="The index combines volatility, trading volume, social media, surveys and the dominance of Bitcoin. This page is not investment advice." xml:space="preserve">
+    <value>Az index a volatilitást, a kereskedési volument, a közösségi médiát, a felméréseket és a Bitcoin dominanciáját veszi figyelembe. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The known hacks and exploits of crypto protocols, exchanges and bridges: when they happened, how the funds were taken, and how much was lost. Most of the money lost in crypto has been lost this way." xml:space="preserve">
+    <value>A kriptoprotokollok, tőzsdék és hidak ismert feltörései és kihasználásai: mikor történtek, hogyan vitték el a pénzt és mennyi veszett el. A kriptóban elveszett pénz nagy része így veszett el.</value>
+  </data>
+  <data name="The largest stablecoins" xml:space="preserve">
+    <value>A legnagyobb stablecoinok</value>
+  </data>
+  <data name="The latest 30 days" xml:space="preserve">
+    <value>Az elmúlt 30 nap</value>
+  </data>
+  <data name="The latest 30 snapshots" xml:space="preserve">
+    <value>Az utolsó 30 pillanatkép</value>
+  </data>
+  <data name="The latest day of each market" xml:space="preserve">
+    <value>Minden piac legutóbbi napja</value>
+  </data>
+  <data name="The list comes from DefiLlama and may be late or incomplete." xml:space="preserve">
+    <value>A lista a DefiLlamától származik, és késhet vagy hiányos lehet.</value>
+  </data>
+  <data name="The perpetual futures of each coin on Binance: the funding rate, which tells whether the traders who hold longs or shorts are paying the other side; the open interest, the money in open positions; and the long/short ratio of the accounts." xml:space="preserve">
+    <value>Minden kriptovaluta örök határidős szerződései a Binance-en: a finanszírozási díj, amely megmutatja, hogy a long vagy short pozíciót tartók fizetnek-e a másik oldalnak; a nyitott pozíciók, vagyis az ilyen pozíciókban lévő pénz; és a fiókok long/short aránya.</value>
+  </data>
+  <data name="The scale runs from 0 (extreme fear) to 100 (extreme greed). Fear is from 25 to 44, neutral from 45 to 54, greed from 55 to 74." xml:space="preserve">
+    <value>A skála 0 (extrém félelem) és 100 (extrém mohóság) között fut. A félelem 25–44, a semleges 45–54, a mohóság 55–74.</value>
+  </data>
+  <data name="The yearly funding is the day's average funding rate, times three settlements a day and 365 days. A positive rate means the longs pay the shorts. The figures are from one exchange, not the whole market. This page is not investment advice." xml:space="preserve">
+    <value>Az éves finanszírozás a napi átlagos finanszírozási díj, szorozva napi három elszámolással és 365 nappal. A pozitív díj azt jelenti, hogy a long pozíciók fizetnek a short pozícióknak. Az adatok egyetlen tőzsdétől származnak, nem a teljes piacról. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The {0} newest incidents" xml:space="preserve">
+    <value>A {0} legújabb eset</value>
+  </data>
+  <data name="These descriptions are how each protocol is designed, checked on {0}. They are not a live rate: inflation and fees change over time, so check the protocol's own documentation for the current figures." xml:space="preserve">
+    <value>Ezek a leírások az egyes protokollok felépítését tükrözik, ellenőrizve: {0}. Nem élő adatok: az infláció és a díjak idővel változnak, ezért a pontos értékekért nézze meg a protokoll saját dokumentációját.</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Összesen</value>
+  </data>
+  <data name="Total value of the stablecoins over the chosen range" xml:space="preserve">
+    <value>A stablecoinok összértéke a kiválasztott időszakban</value>
+  </data>
+  <data name="Transactions" xml:space="preserve">
+    <value>Tranzakciók</value>
+  </data>
+  <data name="Transactions in the latest day" xml:space="preserve">
+    <value>Tranzakciók a legutóbbi napon</value>
+  </data>
+  <data name="Transactions waiting" xml:space="preserve">
+    <value>Várakozó tranzakciók</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Tegnap</value>
+  </data>
+  <data name="{0} of {1} over the chosen range" xml:space="preserve">
+    <value>{1} {0} értéke a kiválasztott időszakban</value>
+  </data>
+  <data name="{0} over the chosen range" xml:space="preserve">
+    <value>{0} a kiválasztott időszakban</value>
+  </data>
+  <data name="Network and market data sources" xml:space="preserve">
+    <value>Hálózati és piaci adatforrások</value>
+  </data>
+  <data name="The network, supply, futures, sentiment, stablecoin and security pages show figures from the sources below. Their figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A hálózati, kínálati, határidős, hangulati, stablecoin- és biztonsági oldalak az alábbi forrásokból származó adatokat mutatnak. Az adatokat előre lekérjük, és beépítjük az alkalmazásba.</value>
+  </data>
 </root>

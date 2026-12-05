@@ -3169,4 +3169,361 @@
   <data name="Latest Bitcoin blocks" xml:space="preserve">
     <value>Latest Bitcoin blocks</value>
   </data>
+  <data name="1-hour fee" xml:space="preserve">
+    <value>1-hour fee</value>
+  </data>
+  <data name="A price a little above or below one dollar is normal; a large gap that lasts is a warning that the peg is under strain. This page is not investment advice." xml:space="preserve">
+    <value>A price a little above or below one dollar is normal; a large gap that lasts is a warning that the peg is under strain. This page is not investment advice.</value>
+  </data>
+  <data name="A score from 0 to 100 that sums up the mood of crypto investors: near 0 is extreme fear, near 100 is extreme greed. Extreme moods have often come before a change in the price, but the index is not a signal to trade." xml:space="preserve">
+    <value>A score from 0 to 100 that sums up the mood of crypto investors: near 0 is extreme fear, near 100 is extreme greed. Extreme moods have often come before a change in the price, but the index is not a signal to trade.</value>
+  </data>
+  <data name="An estimate of the electricity the Bitcoin network uses. The network's hash rate says how much computing it does; the efficiency of the mining hardware says how much power each unit of that work takes. Set the efficiency to see how the estimate changes." xml:space="preserve">
+    <value>An estimate of the electricity the Bitcoin network uses. The network's hash rate says how much computing it does; the efficiency of the mining hardware says how much power each unit of that work takes. Set the efficiency to see how the estimate changes.</value>
+  </data>
+  <data name="Average gas" xml:space="preserve">
+    <value>Average gas</value>
+  </data>
+  <data name="Average power" xml:space="preserve">
+    <value>Average power</value>
+  </data>
+  <data name="Base fee" xml:space="preserve">
+    <value>Base fee</value>
+  </data>
+  <data name="Bitcoin energy use" xml:space="preserve">
+    <value>Bitcoin energy use</value>
+  </data>
+  <data name="Bitcoin mempool and Lightning" xml:space="preserve">
+    <value>Bitcoin mempool and Lightning</value>
+  </data>
+  <data name="Bitcoin network" xml:space="preserve">
+    <value>Bitcoin network</value>
+  </data>
+  <data name="Block explorer" xml:space="preserve">
+    <value>Block explorer</value>
+  </data>
+  <data name="Chains" xml:space="preserve">
+    <value>Chains</value>
+  </data>
+  <data name="Change over 1 year" xml:space="preserve">
+    <value>Change over 1 year</value>
+  </data>
+  <data name="Change over 30 days" xml:space="preserve">
+    <value>Change over 30 days</value>
+  </data>
+  <data name="Circulating" xml:space="preserve">
+    <value>Circulating</value>
+  </data>
+  <data name="Coin supply" xml:space="preserve">
+    <value>Coin supply</value>
+  </data>
+  <data name="Commodities" xml:space="preserve">
+    <value>Commodities</value>
+  </data>
+  <data name="Crypto tax" xml:space="preserve">
+    <value>Crypto tax</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Each point is the energy the network would use in a year at the hash rate of that day. The chart is an estimate, not a measurement." xml:space="preserve">
+    <value>Each point is the energy the network would use in a year at the hash rate of that day. The chart is an estimate, not a measurement.</value>
+  </data>
+  <data name="Economy fee" xml:space="preserve">
+    <value>Economy fee</value>
+  </data>
+  <data name="Energy per day" xml:space="preserve">
+    <value>Energy per day</value>
+  </data>
+  <data name="Energy per year" xml:space="preserve">
+    <value>Energy per year</value>
+  </data>
+  <data name="Ethereum network" xml:space="preserve">
+    <value>Ethereum network</value>
+  </data>
+  <data name="Extreme fear" xml:space="preserve">
+    <value>Extreme fear</value>
+  </data>
+  <data name="Extreme greed" xml:space="preserve">
+    <value>Extreme greed</value>
+  </data>
+  <data name="Fast gas" xml:space="preserve">
+    <value>Fast gas</value>
+  </data>
+  <data name="Fastest fee" xml:space="preserve">
+    <value>Fastest fee</value>
+  </data>
+  <data name="Fear" xml:space="preserve">
+    <value>Fear</value>
+  </data>
+  <data name="Fear and greed index" xml:space="preserve">
+    <value>Fear and greed index</value>
+  </data>
+  <data name="Fees are in satoshis per virtual byte, the size of a transaction. The mempool size is the total virtual size of the waiting transactions, in megavirtual bytes. Lightning capacity is the total of the public channels, in bitcoin. This page is not investment advice." xml:space="preserve">
+    <value>Fees are in satoshis per virtual byte, the size of a transaction. The mempool size is the total virtual size of the waiting transactions, in megavirtual bytes. Lightning capacity is the total of the public channels, in bitcoin. This page is not investment advice.</value>
+  </data>
+  <data name="Funding, yearly" xml:space="preserve">
+    <value>Funding, yearly</value>
+  </data>
+  <data name="Futures funding and open interest" xml:space="preserve">
+    <value>Futures funding and open interest</value>
+  </data>
+  <data name="Gas prices are in gwei, a billionth of an ether. The burned amount is not shown: the free explorer data has no daily series of it. This page is not investment advice." xml:space="preserve">
+    <value>Gas prices are in gwei, a billionth of an ether. The burned amount is not shown: the free explorer data has no daily series of it. This page is not investment advice.</value>
+  </data>
+  <data name="Greed" xml:space="preserve">
+    <value>Greed</value>
+  </data>
+  <data name="Hacks and exploits" xml:space="preserve">
+    <value>Hacks and exploits</value>
+  </data>
+  <data name="Hardware efficiency: {0} J/TH" xml:space="preserve">
+    <value>Hardware efficiency: {0} J/TH</value>
+  </data>
+  <data name="Hash rate, latest day" xml:space="preserve">
+    <value>Hash rate, latest day</value>
+  </data>
+  <data name="How busy the Bitcoin network is right now: the fee a transaction needs to be confirmed soon, the transactions waiting in the mempool, and the size of the Lightning Network. Each day is a snapshot taken when the data was last updated." xml:space="preserve">
+    <value>How busy the Bitcoin network is right now: the fee a transaction needs to be confirmed soon, the transactions waiting in the mempool, and the size of the Lightning Network. Each day is a snapshot taken when the data was last updated.</value>
+  </data>
+  <data name="How it happened" xml:space="preserve">
+    <value>How it happened</value>
+  </data>
+  <data name="How many coins exist, how many are in circulation and how close each coin is to its fixed cap, if it has one, and how new coins are created." xml:space="preserve">
+    <value>How many coins exist, how many are in circulation and how close each coin is to its fixed cap, if it has one, and how new coins are created.</value>
+  </data>
+  <data name="How new coins are created" xml:space="preserve">
+    <value>How new coins are created</value>
+  </data>
+  <data name="Incidents recorded" xml:space="preserve">
+    <value>Incidents recorded</value>
+  </data>
+  <data name="Joules per terahash: a lower number is more efficient hardware. The default of 25 is an assumption about the average hardware in use, not a measurement." xml:space="preserve">
+    <value>Joules per terahash: a lower number is more efficient hardware. The default of 25 is an assumption about the average hardware in use, not a measurement.</value>
+  </data>
+  <data name="Largest single loss" xml:space="preserve">
+    <value>Largest single loss</value>
+  </data>
+  <data name="Latest day: {0}." xml:space="preserve">
+    <value>Latest day: {0}.</value>
+  </data>
+  <data name="Latest figures: {0}." xml:space="preserve">
+    <value>Latest figures: {0}.</value>
+  </data>
+  <data name="Latest snapshot: {0}." xml:space="preserve">
+    <value>Latest snapshot: {0}.</value>
+  </data>
+  <data name="Latest value, {0}" xml:space="preserve">
+    <value>Latest value, {0}</value>
+  </data>
+  <data name="Lightning capacity" xml:space="preserve">
+    <value>Lightning capacity</value>
+  </data>
+  <data name="Lightning nodes" xml:space="preserve">
+    <value>Lightning nodes</value>
+  </data>
+  <data name="Long/short ratio" xml:space="preserve">
+    <value>Long/short ratio</value>
+  </data>
+  <data name="Lost" xml:space="preserve">
+    <value>Lost</value>
+  </data>
+  <data name="Lost in the last 12 months" xml:space="preserve">
+    <value>Lost in the last 12 months</value>
+  </data>
+  <data name="Lost in total" xml:space="preserve">
+    <value>Lost in total</value>
+  </data>
+  <data name="Maximum" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Mempool size" xml:space="preserve">
+    <value>Mempool size</value>
+  </data>
+  <data name="Metric" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="Mood" xml:space="preserve">
+    <value>Mood</value>
+  </data>
+  <data name="Networks" xml:space="preserve">
+    <value>Networks</value>
+  </data>
+  <data name="Networks and security" xml:space="preserve">
+    <value>Networks and security</value>
+  </data>
+  <data name="Neutral" xml:space="preserve">
+    <value>Neutral</value>
+  </data>
+  <data name="No Bitcoin network figures are embedded in this build." xml:space="preserve">
+    <value>No Bitcoin network figures are embedded in this build.</value>
+  </data>
+  <data name="No Ethereum network figures are embedded in this build." xml:space="preserve">
+    <value>No Ethereum network figures are embedded in this build.</value>
+  </data>
+  <data name="No fear and greed figures are embedded in this build." xml:space="preserve">
+    <value>No fear and greed figures are embedded in this build.</value>
+  </data>
+  <data name="No fixed cap" xml:space="preserve">
+    <value>No fixed cap</value>
+  </data>
+  <data name="No futures figures are embedded in this build." xml:space="preserve">
+    <value>No futures figures are embedded in this build.</value>
+  </data>
+  <data name="No hacks are embedded in this build." xml:space="preserve">
+    <value>No hacks are embedded in this build.</value>
+  </data>
+  <data name="No mempool snapshots are embedded in this build." xml:space="preserve">
+    <value>No mempool snapshots are embedded in this build.</value>
+  </data>
+  <data name="No stablecoin figures are embedded in this build." xml:space="preserve">
+    <value>No stablecoin figures are embedded in this build.</value>
+  </data>
+  <data name="No supply figures are embedded in this build." xml:space="preserve">
+    <value>No supply figures are embedded in this build.</value>
+  </data>
+  <data name="Off the peg" xml:space="preserve">
+    <value>Off the peg</value>
+  </data>
+  <data name="Open interest (USD)" xml:space="preserve">
+    <value>Open interest (USD)</value>
+  </data>
+  <data name="Open interest and the long/short ratio are kept for the days the updater has seen, since the source gives only the last 30 days." xml:space="preserve">
+    <value>Open interest and the long/short ratio are kept for the days the updater has seen, since the source gives only the last 30 days.</value>
+  </data>
+  <data name="Returned" xml:space="preserve">
+    <value>Returned</value>
+  </data>
+  <data name="Risk" xml:space="preserve">
+    <value>Risk</value>
+  </data>
+  <data name="Risk-free rate" xml:space="preserve">
+    <value>Risk-free rate</value>
+  </data>
+  <data name="Share of maximum" xml:space="preserve">
+    <value>Share of maximum</value>
+  </data>
+  <data name="Slow gas" xml:space="preserve">
+    <value>Slow gas</value>
+  </data>
+  <data name="Stablecoins" xml:space="preserve">
+    <value>Stablecoins</value>
+  </data>
+  <data name="Stablecoins are tokens that aim to stay at one US dollar. Their total value shows how much money is parked in crypto, and the price of each one shows how well it keeps its peg." xml:space="preserve">
+    <value>Stablecoins are tokens that aim to stay at one US dollar. Their total value shows how much money is parked in crypto, and the price of each one shows how well it keeps its peg.</value>
+  </data>
+  <data name="Säule 3a accounts" xml:space="preserve">
+    <value>Säule 3a accounts</value>
+  </data>
+  <data name="The Ethereum network day by day: how many transactions it processed, and what it costs to send one now. The gas price is what a transaction pays for each unit of work; the base fee is the part of it that is burned." xml:space="preserve">
+    <value>The Ethereum network day by day: how many transactions it processed, and what it costs to send one now. The gas price is what a transaction pays for each unit of work; the base fee is the part of it that is burned.</value>
+  </data>
+  <data name="The amounts are DefiLlama's estimates in US dollars at the time of each incident, and they may be revised. Proof-of-reserves reports of exchanges are not shown: no free, machine-readable source of them is used here. This page is not investment advice." xml:space="preserve">
+    <value>The amounts are DefiLlama's estimates in US dollars at the time of each incident, and they may be revised. Proof-of-reserves reports of exchanges are not shown: no free, machine-readable source of them is used here. This page is not investment advice.</value>
+  </data>
+  <data name="The chart shows the total value of all the stablecoins that DefiLlama tracks, in US dollars." xml:space="preserve">
+    <value>The chart shows the total value of all the stablecoins that DefiLlama tracks, in US dollars.</value>
+  </data>
+  <data name="The chart starts with the first snapshot that was stored, so a short history is expected for a new metric." xml:space="preserve">
+    <value>The chart starts with the first snapshot that was stored, so a short history is expected for a new metric.</value>
+  </data>
+  <data name="The estimate is the hash rate times the efficiency of the hardware. The real energy use depends on which machines are running, their cooling and how much of the power is renewable. Published estimates differ, and they are not a measurement of the network. This page is not investment advice." xml:space="preserve">
+    <value>The estimate is the hash rate times the efficiency of the hardware. The real energy use depends on which machines are running, their cooling and how much of the power is renewable. Published estimates differ, and they are not a measurement of the network. This page is not investment advice.</value>
+  </data>
+  <data name="The estimated yearly energy use of the Bitcoin network over the chosen range" xml:space="preserve">
+    <value>The estimated yearly energy use of the Bitcoin network over the chosen range</value>
+  </data>
+  <data name="The fear and greed index over the chosen range" xml:space="preserve">
+    <value>The fear and greed index over the chosen range</value>
+  </data>
+  <data name="The figures are the coin counts that CoinGecko reports. A coin with no fixed cap has no maximum, so its share of the maximum is not shown. This page is not investment advice." xml:space="preserve">
+    <value>The figures are the coin counts that CoinGecko reports. A coin with no fixed cap has no maximum, so its share of the maximum is not shown. This page is not investment advice.</value>
+  </data>
+  <data name="The figures come from Binance and may be late or incomplete." xml:space="preserve">
+    <value>The figures come from Binance and may be late or incomplete.</value>
+  </data>
+  <data name="The figures come from CoinGecko and may be late or incomplete." xml:space="preserve">
+    <value>The figures come from CoinGecko and may be late or incomplete.</value>
+  </data>
+  <data name="The figures come from DefiLlama and may be late or incomplete." xml:space="preserve">
+    <value>The figures come from DefiLlama and may be late or incomplete.</value>
+  </data>
+  <data name="The figures come from alternative.me and may be late or incomplete." xml:space="preserve">
+    <value>The figures come from alternative.me and may be late or incomplete.</value>
+  </data>
+  <data name="The figures come from mempool.space and may be late or incomplete." xml:space="preserve">
+    <value>The figures come from mempool.space and may be late or incomplete.</value>
+  </data>
+  <data name="The figures come from the Blockscout explorer and may be late or incomplete." xml:space="preserve">
+    <value>The figures come from the Blockscout explorer and may be late or incomplete.</value>
+  </data>
+  <data name="The gas and base fee history starts with the first day that was stored, so older days have only the transaction count." xml:space="preserve">
+    <value>The gas and base fee history starts with the first day that was stored, so older days have only the transaction count.</value>
+  </data>
+  <data name="The index combines volatility, trading volume, social media, surveys and the dominance of Bitcoin. This page is not investment advice." xml:space="preserve">
+    <value>The index combines volatility, trading volume, social media, surveys and the dominance of Bitcoin. This page is not investment advice.</value>
+  </data>
+  <data name="The known hacks and exploits of crypto protocols, exchanges and bridges: when they happened, how the funds were taken, and how much was lost. Most of the money lost in crypto has been lost this way." xml:space="preserve">
+    <value>The known hacks and exploits of crypto protocols, exchanges and bridges: when they happened, how the funds were taken, and how much was lost. Most of the money lost in crypto has been lost this way.</value>
+  </data>
+  <data name="The largest stablecoins" xml:space="preserve">
+    <value>The largest stablecoins</value>
+  </data>
+  <data name="The latest 30 days" xml:space="preserve">
+    <value>The latest 30 days</value>
+  </data>
+  <data name="The latest 30 snapshots" xml:space="preserve">
+    <value>The latest 30 snapshots</value>
+  </data>
+  <data name="The latest day of each market" xml:space="preserve">
+    <value>The latest day of each market</value>
+  </data>
+  <data name="The list comes from DefiLlama and may be late or incomplete." xml:space="preserve">
+    <value>The list comes from DefiLlama and may be late or incomplete.</value>
+  </data>
+  <data name="The perpetual futures of each coin on Binance: the funding rate, which tells whether the traders who hold longs or shorts are paying the other side; the open interest, the money in open positions; and the long/short ratio of the accounts." xml:space="preserve">
+    <value>The perpetual futures of each coin on Binance: the funding rate, which tells whether the traders who hold longs or shorts are paying the other side; the open interest, the money in open positions; and the long/short ratio of the accounts.</value>
+  </data>
+  <data name="The scale runs from 0 (extreme fear) to 100 (extreme greed). Fear is from 25 to 44, neutral from 45 to 54, greed from 55 to 74." xml:space="preserve">
+    <value>The scale runs from 0 (extreme fear) to 100 (extreme greed). Fear is from 25 to 44, neutral from 45 to 54, greed from 55 to 74.</value>
+  </data>
+  <data name="The yearly funding is the day's average funding rate, times three settlements a day and 365 days. A positive rate means the longs pay the shorts. The figures are from one exchange, not the whole market. This page is not investment advice." xml:space="preserve">
+    <value>The yearly funding is the day's average funding rate, times three settlements a day and 365 days. A positive rate means the longs pay the shorts. The figures are from one exchange, not the whole market. This page is not investment advice.</value>
+  </data>
+  <data name="The {0} newest incidents" xml:space="preserve">
+    <value>The {0} newest incidents</value>
+  </data>
+  <data name="These descriptions are how each protocol is designed, checked on {0}. They are not a live rate: inflation and fees change over time, so check the protocol's own documentation for the current figures." xml:space="preserve">
+    <value>These descriptions are how each protocol is designed, checked on {0}. They are not a live rate: inflation and fees change over time, so check the protocol's own documentation for the current figures.</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Total value of the stablecoins over the chosen range" xml:space="preserve">
+    <value>Total value of the stablecoins over the chosen range</value>
+  </data>
+  <data name="Transactions" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="Transactions in the latest day" xml:space="preserve">
+    <value>Transactions in the latest day</value>
+  </data>
+  <data name="Transactions waiting" xml:space="preserve">
+    <value>Transactions waiting</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="{0} of {1} over the chosen range" xml:space="preserve">
+    <value>{0} of {1} over the chosen range</value>
+  </data>
+  <data name="{0} over the chosen range" xml:space="preserve">
+    <value>{0} over the chosen range</value>
+  </data>
+  <data name="Network and market data sources" xml:space="preserve">
+    <value>Network and market data sources</value>
+  </data>
+  <data name="The network, supply, futures, sentiment, stablecoin and security pages show figures from the sources below. Their figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>The network, supply, futures, sentiment, stablecoin and security pages show figures from the sources below. Their figures are retrieved ahead of time and embedded in the app.</value>
+  </data>
 </root>
