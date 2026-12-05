@@ -1,0 +1,123 @@
+@page "/security-incidents"
+@using System.Globalization
+@using CryptoDashboard.Application.Security
+@using CryptoDashboard.Domain.Security
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject ISecurityIncidents Incidents
+
+<PageTitle>@T("Hacks and exploits") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Risk")</span>
+    <h1 data-testid="@TestIds.SecurityHeading">@T("Hacks and exploits")</h1>
+    <p class="page-lead">
+        @T("The known hacks and exploits of crypto protocols, exchanges and bridges: when they happened, how the funds were taken, and how much was lost. Most of the money lost in crypto has been lost this way.")
+    </p>
+</header>
+
+@if (_all.Count == 0)
+{
+    <div class="alert alert-warning">@T("No hacks are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Incidents recorded")</div>
+                <div class="stat-value">@_all.Count.ToString("#,##0", CultureInfo.CurrentCulture)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Lost in total")</div>
+                <div class="stat-value">@Billions(_total)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Lost in the last 12 months")</div>
+                <div class="stat-value">@Billions(_lastYear)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Largest single loss")</div>
+                <div class="stat-value">@Billions(_largest?.AmountUsd)</div>
+                <div class="small text-muted">@_largest?.Name</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@F("The {0} newest incidents", Math.Min(RowLimit, _all.Count))</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.SecurityTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Date")</th>
+                            <th scope="col">@T("Name")</th>
+                            <th scope="col">@T("Type")</th>
+                            <th scope="col">@T("How it happened")</th>
+                            <th scope="col">@T("Chains")</th>
+                            <th scope="col" class="text-end">@T("Lost")</th>
+                            <th scope="col" class="text-end">@T("Returned")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var incident in _all.Take(RowLimit))
+                        {
+                            <tr>
+                                <th scope="row">@incident.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</th>
+                                <td>@incident.Name</td>
+                                <td>@incident.Classification</td>
+                                <td>@incident.Technique</td>
+                                <td>@string.Join(", ", incident.Chains)</td>
+                                <td class="text-end">@Billions(incident.AmountUsd)</td>
+                                <td class="text-end">@(incident.ReturnedUsd is { } returned and > 0m ? Billions(returned) : "–")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The amounts are DefiLlama's estimates in US dollars at the time of each incident, and they may be revised. Proof-of-reserves reports of exchanges are not shown: no free, machine-readable source of them is used here. This page is not investment advice.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The list comes from DefiLlama and may be late or incomplete.")
+                <a href="https://defillama.com/hacks" target="_blank" rel="noopener noreferrer">DefiLlama</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private const int RowLimit = 100;
+
+    private IReadOnlyList<SecurityIncident> _all = [];
+
+    private decimal _total;
+
+    private decimal _lastYear;
+
+    private SecurityIncident? _largest;
+
+    protected override void OnInitialized()
+    {
+        _all = Incidents.All;
+        _total = _all.Sum(incident => incident.AmountUsd ?? 0m);
+        var since = DateOnly.FromDateTime(DateTime.UtcNow).AddYears(-1);
+        _lastYear = _all.Where(incident => incident.Date >= since).Sum(incident => incident.AmountUsd ?? 0m);
+        _largest = _all.Where(incident => incident.AmountUsd is not null).OrderByDescending(incident => incident.AmountUsd).FirstOrDefault();
+    }
+
+    private static string Billions(decimal? value) =>
+        value is { } usd ? (usd / 1_000_000_000m).ToString("#,##0.00", CultureInfo.CurrentCulture) + " bn USD" : "–";
+}

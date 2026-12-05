@@ -1,4 +1,5 @@
 using System.Globalization;
+using CryptoUpdater.Market;
 
 namespace CryptoUpdater;
 
@@ -23,7 +24,8 @@ internal sealed class UpdateRunner(
     BitcoinNetworkUpdater networkUpdater,
     LargestHolderUpdater holderUpdater,
     Pillar3aRatesUpdater pillar3aUpdater,
-    MortgageOfferingsUpdater mortgageUpdater)
+    MortgageOfferingsUpdater mortgageUpdater,
+    MarketDataUpdater marketUpdater)
 {
     private const string UpdatedFileName = "updated.txt";
     private const string Pillar3aDirectoryName = "pillar3a";
@@ -158,6 +160,19 @@ internal sealed class UpdateRunner(
         {
             failures++;
             Console.Error.WriteLine($"[mortgages] failed: {ex.Message}");
+        }
+
+        // The mempool, Ethereum, supply, derivatives, sentiment, stablecoin and security figures. A failed source keeps its stored file.
+        try
+        {
+            var (changed, marketFailures) = await marketUpdater.UpdateAsync(today);
+            anyChanged |= changed;
+            failures += marketFailures;
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[market] failed: {ex.Message}");
         }
 
         foreach (var target in fredTargets)

@@ -39,6 +39,17 @@
     <EmbeddedResource Include="Data\indices\*.txt.gz" LogicalName="indices/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\commodities\*.txt.gz" LogicalName="commodities/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\network\*.txt.gz" LogicalName="network/%(Filename)%(Extension)" />
+    <!-- The Bitcoin mempool and Lightning snapshots, and the Ethereum network figures, are in the "network" folder too. -->
+    <!-- The circulating, total and maximum supply of each coin, from CoinGecko, in the "supply" folder. -->
+    <EmbeddedResource Include="Data\supply\*.txt.gz" LogicalName="supply/%(Filename)%(Extension)" />
+    <!-- The funding rate, open interest and long/short ratio of each perpetual-futures market, from Binance, in the "derivatives" folder. -->
+    <EmbeddedResource Include="Data\derivatives\*.txt.gz" LogicalName="derivatives/%(Filename)%(Extension)" />
+    <!-- The Crypto Fear and Greed Index, from alternative.me, in the "sentiment" folder. -->
+    <EmbeddedResource Include="Data\sentiment\*.txt.gz" LogicalName="sentiment/%(Filename)%(Extension)" />
+    <!-- The total value of the stablecoins and the largest ones, from DefiLlama, in the "stablecoins" folder. -->
+    <EmbeddedResource Include="Data\stablecoins\*.txt.gz" LogicalName="stablecoins/%(Filename)%(Extension)" />
+    <!-- The known hacks and exploits, from DefiLlama, in the "security" folder. -->
+    <EmbeddedResource Include="Data\security\*.txt.gz" LogicalName="security/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

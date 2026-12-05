@@ -215,6 +215,34 @@ Each coin page (`/coin/...`) links to the block explorer of its chain: mempool.s
 XRPScan for XRP. The Bitcoin coin page also links to the live **Block explorer** page (`/block-explorer`). The explorers
 are listed in `CryptoDashboard.Domain/Explorers/BlockExplorer.cs`.
 
+## Networks, supply, futures, sentiment and security
+
+Each page is fed by one file that CryptoUpdater writes into `CryptoDashboard.Infrastructure/Data/` on every run (the market
+sources are in `CryptoUpdater/Market/`, run by `MarketDataUpdater`). A failed source keeps its stored file.
+
+- **Bitcoin mempool and Lightning** (`/bitcoin-mempool`): the fee tiers, the transactions waiting in the mempool and the size of
+  the Lightning Network, from mempool.space. The file `network/BitcoinMempool.txt.gz` keeps one snapshot a day, so the history
+  starts with the first run.
+- **Ethereum network** (`/ethereum-network`): the daily transactions from the Blockscout explorer, and the gas prices and the base
+  fee of the latest run (`network/Ethereum.txt.gz`). The burned amount is not shown: the free explorer data has no daily series of it.
+- **Coin supply** (`/supply`): the circulating, total and maximum supply of each coin from CoinGecko (`supply/CoinSupply.txt.gz`).
+  How each protocol creates new coins is in `CryptoDashboard.Domain/Supply/CoinSupply.cs` (`IssuanceRules`), written by hand with
+  an `AsOf` date.
+- **Futures funding and open interest** (`/derivatives`): the funding rate, the open interest and the long/short ratio of each
+  perpetual-futures market on Binance (`derivatives/Derivatives.txt.gz`). The first run pages back through the funding history to
+  2020. Binance gives only the last 30 days of open interest and the ratio, so each run keeps the days it has seen.
+- **Fear and greed index** (`/fear-greed`): the full history from alternative.me (`sentiment/FearGreed.txt.gz`).
+- **Stablecoins** (`/stablecoins`): the total value of all stablecoins by day, and the largest ones with their price, from DefiLlama
+  (`stablecoins/TotalStablecoins.txt.gz` and `stablecoins/TopStablecoins.txt.gz`).
+- **Hacks and exploits** (`/security-incidents`): the whole list of DefiLlama's known hacks, newest first (`security/Hacks.txt.gz`).
+  Proof-of-reserves reports of exchanges are not shown: there is no free, machine-readable source of them.
+- **Bitcoin energy use** (`/bitcoin-energy`): an estimate, not a measurement. It is the hash rate of the Bitcoin network times the
+  efficiency of the mining hardware, which is an assumption (25 J/TH by default, adjustable on the page). It uses the existing
+  blockchain.info figures, so it needs no new file.
+
+Not built: the spot Bitcoin ETF flows (the usual source returns 403 to automated requests) and the token unlock schedules (the
+DefiLlama emissions API needs a paid plan).
+
 ## Local development
 
 ```bash

@@ -1,0 +1,121 @@
+@page "/supply"
+@using System.Globalization
+@using CryptoDashboard.Application.Supply
+@using CryptoDashboard.Domain.Supply
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject ICoinSupply Supply
+
+<PageTitle>@T("Coin supply") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.SupplyHeading">@T("Coin supply")</h1>
+    <p class="page-lead">
+        @T("How many coins exist, how many are in circulation and how close each coin is to its fixed cap, if it has one, and how new coins are created.")
+    </p>
+    @if (_latest.Count > 0)
+    {
+        <p class="small text-muted">@F("Latest figures: {0}.", _latest[0].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_latest.Count == 0)
+{
+    <div class="alert alert-warning">@T("No supply figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.SupplyTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Coin")</th>
+                            <th scope="col" class="text-end">@T("Circulating")</th>
+                            <th scope="col" class="text-end">@T("Total")</th>
+                            <th scope="col" class="text-end">@T("Maximum")</th>
+                            <th scope="col" class="text-end">@T("Share of maximum")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in _latest)
+                        {
+                            var rule = Rule(row.Symbol);
+                            <tr>
+                                <th scope="row">
+                                    @Ticker(row.Symbol)
+                                    @if (rule is not null)
+                                    {
+                                        <div class="small text-muted">@T(rule.Model)</div>
+                                    }
+                                </th>
+                                <td class="text-end">@Count(row.Circulating)</td>
+                                <td class="text-end">@Count(row.Total)</td>
+                                <td class="text-end">@(row.Max is { } max ? Count(max) : T("No fixed cap"))</td>
+                                <td class="text-end">@(row.PercentOfMax is { } percent ? percent.ToString("0.0", CultureInfo.CurrentCulture) + " %" : "–")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("How new coins are created")</h2>
+            <ul class="list-unstyled mb-0">
+                @foreach (var rule in IssuanceRules.All)
+                {
+                    <li class="mb-2">
+                        <strong>@Ticker(rule.Symbol)</strong>: @T(rule.Description)
+                    </li>
+                }
+            </ul>
+            <p class="small text-muted mt-3 mb-0">
+                @F("These descriptions are how each protocol is designed, checked on {0}. They are not a live rate: inflation and fees change over time, so check the protocol's own documentation for the current figures.", IssuanceRules.AsOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The figures are the coin counts that CoinGecko reports. A coin with no fixed cap has no maximum, so its share of the maximum is not shown. This page is not investment advice.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The figures come from CoinGecko and may be late or incomplete.")
+                <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<CoinSupplyDay> _latest = [];
+
+    protected override void OnInitialized()
+    {
+        var history = Supply.History;
+        if (history.Count == 0)
+        {
+            return;
+        }
+
+        // The rows of the newest day, in the order the coins are listed in IssuanceRules.
+        var latestDate = history[^1].Date;
+        var latest = history.Where(row => row.Date == latestDate).ToDictionary(row => row.Symbol, StringComparer.Ordinal);
+        _latest = IssuanceRules.All
+            .Where(rule => latest.ContainsKey(rule.Symbol))
+            .Select(rule => latest[rule.Symbol])
+            .ToList();
+    }
+
+    private static IssuanceRule? Rule(string symbol) => IssuanceRules.All.FirstOrDefault(rule => rule.Symbol == symbol);
+
+    private static string Ticker(string symbol) => symbol.EndsWith("USDT", StringComparison.Ordinal) ? symbol[..^4] : symbol;
+
+    private static string Count(decimal? value) => value is { } number ? number.ToString("#,##0", CultureInfo.CurrentCulture) : "–";
+}

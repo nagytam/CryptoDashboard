@@ -1,0 +1,173 @@
+@page "/derivatives"
+@using System.Globalization
+@using CryptoDashboard.Application.Derivatives
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Derivatives
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IDerivatives Futures
+
+<PageTitle>@T("Futures funding and open interest") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.DerivativesHeading">@T("Futures funding and open interest")</h1>
+    <p class="page-lead">
+        @T("The perpetual futures of each coin on Binance: the funding rate, which tells whether the traders who hold longs or shorts are paying the other side; the open interest, the money in open positions; and the long/short ratio of the accounts.")
+    </p>
+    @if (_latest.Count > 0)
+    {
+        <p class="small text-muted">@F("Latest day: {0}.", _latest[0].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_symbols.Count == 0)
+{
+    <div class="alert alert-warning">@T("No futures figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Coin")">
+                    @foreach (var symbol in _symbols)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(symbol == _symbol ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(symbol == _symbol)"
+                                @onclick="() => _symbol = symbol">@Ticker(symbol)</button>
+                    }
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Metric")">
+                    @foreach (var metric in Enum.GetValues<DerivativesMetric>())
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(metric == _metric ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(metric == _metric)"
+                                @onclick="() => _metric = metric">@Label(metric)</button>
+                    }
+                </div>
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+
+            <SeriesLineChart Points="_points" Format="v => Format(_metric, v)" AriaLabel="@F("{0} of {1} over the chosen range", Label(_metric), Ticker(_symbol))" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("Open interest and the long/short ratio are kept for the days the updater has seen, since the source gives only the last 30 days.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("The latest day of each market")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.DerivativesTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Coin")</th>
+                            <th scope="col" class="text-end">@Label(DerivativesMetric.AnnualizedFunding)</th>
+                            <th scope="col" class="text-end">@Label(DerivativesMetric.OpenInterest)</th>
+                            <th scope="col" class="text-end">@Label(DerivativesMetric.LongShortRatio)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in _latest)
+                        {
+                            <tr>
+                                <th scope="row">@Ticker(row.Symbol)</th>
+                                <td class="text-end">@Format(DerivativesMetric.AnnualizedFunding, row.AnnualizedFunding)</td>
+                                <td class="text-end">@Format(DerivativesMetric.OpenInterest, row.OpenInterestUsd)</td>
+                                <td class="text-end">@Format(DerivativesMetric.LongShortRatio, row.LongShortRatio)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The yearly funding is the day's average funding rate, times three settlements a day and 365 days. A positive rate means the longs pay the shorts. The figures are from one exchange, not the whole market. This page is not investment advice.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The figures come from Binance and may be late or incomplete.")
+                <a href="https://www.binance.com/en/futures" target="_blank" rel="noopener noreferrer">Binance</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<DerivativesDay> _history = [];
+
+    private List<string> _symbols = [];
+
+    private IReadOnlyList<DerivativesDay> _latest = [];
+
+    private string _symbol = "BTCUSDT";
+
+    private DerivativesMetric _metric = DerivativesMetric.AnnualizedFunding;
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized()
+    {
+        _history = Futures.History;
+        _symbols = _history.Select(day => day.Symbol).Distinct(StringComparer.Ordinal).ToList();
+        if (_symbols.Count > 0 && !_symbols.Contains(_symbol, StringComparer.Ordinal))
+        {
+            _symbol = _symbols[0];
+        }
+
+        // The newest row of each market.
+        _latest = _history
+            .GroupBy(day => day.Symbol, StringComparer.Ordinal)
+            .Select(group => group.Last())
+            .OrderBy(day => _symbols.IndexOf(day.Symbol))
+            .ToList();
+    }
+
+    private IReadOnlyList<SeriesPoint> _points => SeriesRange.Points(
+        _history.Where(day => day.Symbol == _symbol).ToList(),
+        day => day.Date,
+        day => DerivativesMetrics.ValueOf(day, _metric),
+        _range);
+
+    private static string Ticker(string symbol) => symbol.EndsWith("USDT", StringComparison.Ordinal) ? symbol[..^4] : symbol;
+
+    private static string Label(DerivativesMetric metric) => metric switch
+    {
+        DerivativesMetric.AnnualizedFunding => T("Funding, yearly"),
+        DerivativesMetric.OpenInterest => T("Open interest (USD)"),
+        _ => T("Long/short ratio"),
+    };
+
+    private static string Format(DerivativesMetric metric, decimal? value)
+    {
+        if (value is not { } number)
+        {
+            return "–";
+        }
+
+        return metric switch
+        {
+            DerivativesMetric.AnnualizedFunding => (number * 100m).ToString("0.00", CultureInfo.CurrentCulture) + " %",
+            DerivativesMetric.OpenInterest => (number / 1_000_000_000m).ToString("#,##0.00", CultureInfo.CurrentCulture) + " bn USD",
+            _ => number.ToString("0.00", CultureInfo.CurrentCulture),
+        };
+    }
+}

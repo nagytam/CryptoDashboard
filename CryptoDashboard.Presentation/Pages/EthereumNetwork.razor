@@ -1,0 +1,157 @@
+@page "/ethereum-network"
+@using System.Globalization
+@using CryptoDashboard.Application.Ethereum
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Ethereum
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IEthereumNetwork Ethereum
+
+<PageTitle>@T("Ethereum network") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Networks")</span>
+    <h1 data-testid="@TestIds.EthereumHeading">@T("Ethereum network")</h1>
+    <p class="page-lead">
+        @T("The Ethereum network day by day: how many transactions it processed, and what it costs to send one now. The gas price is what a transaction pays for each unit of work; the base fee is the part of it that is burned.")
+    </p>
+    @if (_days.Count > 0)
+    {
+        <p class="small text-muted">@F("Latest day: {0}.", _days[^1].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_days.Count == 0)
+{
+    <div class="alert alert-warning">@T("No Ethereum network figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        @foreach (var card in Cards())
+        {
+            <div class="col-6 col-lg-4 col-xl">
+                <div class="card h-100"><div class="card-body">
+                    <div class="stat-label">@card.Label</div>
+                    <div class="stat-value">@card.Value</div>
+                </div></div>
+            </div>
+        }
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Metric")">
+                    @foreach (var metric in Enum.GetValues<EthereumMetric>())
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(metric == _metric ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(metric == _metric)"
+                                @onclick="() => _metric = metric">@Label(metric)</button>
+                    }
+                </div>
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+
+            <SeriesLineChart Points="_points" Format="v => Format(_metric, v)" AriaLabel="@F("{0} over the chosen range", Label(_metric))" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("The gas and base fee history starts with the first day that was stored, so older days have only the transaction count.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("The latest 30 days")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.EthereumTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Day")</th>
+                            <th scope="col" class="text-end">@Label(EthereumMetric.Transactions)</th>
+                            <th scope="col" class="text-end">@T("Slow gas")</th>
+                            <th scope="col" class="text-end">@T("Average gas")</th>
+                            <th scope="col" class="text-end">@T("Fast gas")</th>
+                            <th scope="col" class="text-end">@T("Base fee")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var day in _days.TakeLast(30).Reverse())
+                        {
+                            <tr>
+                                <th scope="row">@day.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</th>
+                                <td class="text-end">@Format(EthereumMetric.Transactions, day.Transactions)</td>
+                                <td class="text-end">@Gwei(day.GasSlowGwei)</td>
+                                <td class="text-end">@Gwei(day.GasAverageGwei)</td>
+                                <td class="text-end">@Gwei(day.GasFastGwei)</td>
+                                <td class="text-end">@Gwei(day.BaseFeeGwei)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("Gas prices are in gwei, a billionth of an ether. The burned amount is not shown: the free explorer data has no daily series of it. This page is not investment advice.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The figures come from the Blockscout explorer and may be late or incomplete.")
+                <a href="https://eth.blockscout.com" target="_blank" rel="noopener noreferrer">Blockscout</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<EthereumDay> _days = [];
+
+    private EthereumMetric _metric = EthereumMetric.Transactions;
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized() => _days = Ethereum.History;
+
+    private IReadOnlyList<SeriesPoint> _points =>
+        SeriesRange.Points(_days, day => day.Date, day => EthereumMetrics.ValueOf(day, _metric), _range);
+
+    private List<(string Label, string Value)> Cards() =>
+    [
+        (T("Slow gas"), Gwei(Latest(day => day.GasSlowGwei))),
+        (T("Average gas"), Gwei(Latest(day => day.GasAverageGwei))),
+        (T("Fast gas"), Gwei(Latest(day => day.GasFastGwei))),
+        (T("Base fee"), Gwei(Latest(day => day.BaseFeeGwei))),
+        (T("Transactions in the latest day"), Format(EthereumMetric.Transactions, Latest(day => day.Transactions))),
+    ];
+
+    private decimal? Latest(Func<EthereumDay, decimal?> value) => SeriesRange.Latest(_days, value);
+
+    private static string Label(EthereumMetric metric) => metric switch
+    {
+        EthereumMetric.Transactions => T("Transactions"),
+        EthereumMetric.GasAverage => T("Average gas"),
+        _ => T("Base fee"),
+    };
+
+    private static string Format(EthereumMetric metric, decimal? value) => metric switch
+    {
+        EthereumMetric.Transactions => value is { } count ? count.ToString("#,##0", CultureInfo.CurrentCulture) : "–",
+        _ => Gwei(value),
+    };
+
+    private static string Gwei(decimal? value) =>
+        value is { } gwei ? gwei.ToString("#,##0.00", CultureInfo.CurrentCulture) + " gwei" : "–";
+}

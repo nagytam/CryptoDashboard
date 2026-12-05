@@ -1,0 +1,122 @@
+@page "/bitcoin-energy"
+@using System.Globalization
+@using CryptoDashboard.Application.BitcoinNetwork
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Energy
+@using CryptoDashboard.Domain.Network
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IBitcoinNetwork Network
+
+<PageTitle>@T("Bitcoin energy use") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Networks")</span>
+    <h1 data-testid="@TestIds.EnergyHeading">@T("Bitcoin energy use")</h1>
+    <p class="page-lead">
+        @T("An estimate of the electricity the Bitcoin network uses. The network's hash rate says how much computing it does; the efficiency of the mining hardware says how much power each unit of that work takes. Set the efficiency to see how the estimate changes.")
+    </p>
+</header>
+
+@if (_days.Count == 0)
+{
+    <div class="alert alert-warning">@T("No Bitcoin network figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <label for="energy-efficiency" class="form-label">
+                @F("Hardware efficiency: {0} J/TH", _joules.ToString("0.0", CultureInfo.CurrentCulture))
+            </label>
+            <input id="energy-efficiency" type="range" class="form-range"
+                   min="@BitcoinEnergyEstimate.MinJoulesPerTerahash" max="@BitcoinEnergyEstimate.MaxJoulesPerTerahash" step="0.5"
+                   value="@_joules.ToString(CultureInfo.InvariantCulture)"
+                   @oninput="OnEfficiencyChanged" />
+            <p class="small text-muted mb-0">
+                @T("Joules per terahash: a lower number is more efficient hardware. The default of 25 is an assumption about the average hardware in use, not a measurement.")
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Hash rate, latest day")</div>
+                <div class="stat-value">@(_latest is { } hash ? (hash / 1_000_000m).ToString("#,##0", CultureInfo.CurrentCulture) + " EH/s" : "–")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Average power")</div>
+                <div class="stat-value">@(_latest is { } rate ? BitcoinEnergyEstimate.PowerGigawatts(rate, _joules).ToString("#,##0.0", CultureInfo.CurrentCulture) + " GW" : "–")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Energy per day")</div>
+                <div class="stat-value">@(_latest is { } daily ? (BitcoinEnergyEstimate.DailyGigawattHours(daily, _joules) / 1000m).ToString("#,##0.0", CultureInfo.CurrentCulture) + " TWh" : "–")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Energy per year")</div>
+                <div class="stat-value">@(_latest is { } yearly ? BitcoinEnergyEstimate.AnnualTerawattHours(yearly, _joules).ToString("#,##0", CultureInfo.CurrentCulture) + " TWh" : "–")</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+            <SeriesLineChart Points="_points" Format="TwhText" AriaLabel="@T("The estimated yearly energy use of the Bitcoin network over the chosen range")" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("Each point is the energy the network would use in a year at the hash rate of that day. The chart is an estimate, not a measurement.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The estimate is the hash rate times the efficiency of the hardware. The real energy use depends on which machines are running, their cooling and how much of the power is renewable. Published estimates differ, and they are not a measurement of the network. This page is not investment advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<BitcoinNetworkDay> _days = [];
+
+    private decimal _joules = BitcoinEnergyEstimate.DefaultJoulesPerTerahash;
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized() => _days = Network.History;
+
+    private decimal? _latest => _days.Select(day => day.HashRateThs).LastOrDefault(value => value is not null);
+
+    private IReadOnlyList<SeriesPoint> _points =>
+        SeriesRange.Points(_days, day => day.Date, day => day.HashRateThs is { } rate ? BitcoinEnergyEstimate.AnnualTerawattHours(rate, _joules) : null, _range);
+
+    private static string TwhText(decimal value) => value.ToString("#,##0", CultureInfo.CurrentCulture) + " TWh";
+
+    private void OnEfficiencyChanged(ChangeEventArgs args)
+    {
+        if (decimal.TryParse(args.Value?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var value))
+        {
+            _joules = Math.Clamp(value, BitcoinEnergyEstimate.MinJoulesPerTerahash, BitcoinEnergyEstimate.MaxJoulesPerTerahash);
+        }
+    }
+}
