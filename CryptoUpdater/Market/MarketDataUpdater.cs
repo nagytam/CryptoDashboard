@@ -1,7 +1,7 @@
 namespace CryptoUpdater.Market;
 
 /// <summary>
-/// Runs the market sources of the mempool, Ethereum, supply, derivatives, sentiment, stablecoins and security pages. Each source
+/// Runs the market sources of the mempool, Ethereum, Solana, chain value, supply, derivatives, options, ETF, sentiment, stablecoins and security pages. Each source
 /// writes its own file under the output directory; a failed source is logged and counted, and it keeps its stored file.
 /// </summary>
 internal sealed class MarketDataUpdater(string outputDirectory, HttpClient http)
@@ -13,6 +13,10 @@ internal sealed class MarketDataUpdater(string outputDirectory, HttpClient http)
     private readonly SentimentUpdater _sentiment = new(http);
     private readonly StablecoinUpdater _stablecoins = new(http);
     private readonly SecurityUpdater _security = new(http);
+    private readonly OptionsUpdater _options = new(http);
+    private readonly SolanaUpdater _solana = new(http);
+    private readonly ChainTvlUpdater _chains = new(http);
+    private readonly EtfUpdater _etf = new(http);
 
     /// <summary>Returns whether any file changed, and how many sources failed.</summary>
     public async Task<(bool Changed, int Failures)> UpdateAsync(DateOnly today)
@@ -36,6 +40,10 @@ internal sealed class MarketDataUpdater(string outputDirectory, HttpClient http)
             Path.Combine(outputDirectory, "stablecoins", "TopStablecoins.txt.gz"),
             today)));
         Add(await Run("security", () => _security.UpdateAsync(Path.Combine(outputDirectory, "security", "Hacks.txt.gz"))));
+        Add(await RunCounted("options", () => _options.UpdateAsync(Path.Combine(outputDirectory, "options", "Options.txt.gz"), today)));
+        Add(await Run("solana", () => _solana.UpdateAsync(Path.Combine(outputDirectory, "network", "Solana.txt.gz"), today)));
+        Add(await RunCounted("chains", () => _chains.UpdateAsync(Path.Combine(outputDirectory, "chains", "ChainTvl.txt.gz"), today)));
+        Add(await RunCounted("etf", () => _etf.UpdateAsync(Path.Combine(outputDirectory, "etf", "SpotBitcoinEtfs.txt.gz"), today)));
 
         return (changed, failures);
     }

@@ -3526,4 +3526,508 @@
   <data name="The network, supply, futures, sentiment, stablecoin and security pages show figures from the sources below. Their figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>Les pages sur les réseaux, l'offre, les contrats à terme, le sentiment, les stablecoins et la sécurité affichent des chiffres provenant des sources ci-dessous. Ces chiffres sont récupérés à l'avance et intégrés à l'application.</value>
   </data>
+  <data name="10-year yield" xml:space="preserve">
+    <value>Rendement à 10 ans</value>
+  </data>
+  <data name="2% to 4%" xml:space="preserve">
+    <value>2 % à 4 %</value>
+  </data>
+  <data name="4% to 6%" xml:space="preserve">
+    <value>4 % à 6 %</value>
+  </data>
+  <data name="6% to 8%" xml:space="preserve">
+    <value>6 % à 8 %</value>
+  </data>
+  <data name="8% and over" xml:space="preserve">
+    <value>8 % et plus</value>
+  </data>
+  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for all. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Un niveau est exprimé dans la devise de son indice, et les niveaux ne sont pas convertis. La variation est la clôture du dernier jour comparée à la clôture au début de la période choisie : la veille pour 1 jour, et le premier jour de l'historique pour toutes. Les chiffres sont un instantané intégré à cette version, pas des données en direct, et cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="Active addresses" xml:space="preserve">
+    <value>Adresses actives</value>
+  </data>
+  <data name="Average Säule 3a account rate" xml:space="preserve">
+    <value>Taux moyen des comptes Pilier 3a</value>
+  </data>
+  <data name="Bitcoin" xml:space="preserve">
+    <value>Bitcoin</value>
+  </data>
+  <data name="Blocks received this visit ({0})" xml:space="preserve">
+    <value>Blocs reçus pendant cette visite ({0})</value>
+  </data>
+  <data name="Break-even bitcoin price" xml:space="preserve">
+    <value>Prix du bitcoin au seuil de rentabilité</value>
+  </data>
+  <data name="Chain" xml:space="preserve">
+    <value>Blockchain</value>
+  </data>
+  <data name="Choose a country" xml:space="preserve">
+    <value>Choisissez un pays</value>
+  </data>
+  <data name="Choose a country on the map or in the list to read its summary." xml:space="preserve">
+    <value>Choisissez un pays sur la carte ou dans la liste pour lire sa synthèse.</value>
+  </data>
+  <data name="Commodity" xml:space="preserve">
+    <value>Matière première</value>
+  </data>
+  <data name="Commodity and Bitcoin network data sources" xml:space="preserve">
+    <value>Sources de données des matières premières et du réseau Bitcoin</value>
+  </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Connecté</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Connexion en cours</value>
+  </data>
+  <data name="Countries shown in grey do not have a summary yet." xml:space="preserve">
+    <value>Les pays en gris n'ont pas encore de synthèse.</value>
+  </data>
+  <data name="Countries shown in grey have no recent figure. Countries without an outline on the map are listed in the table." xml:space="preserve">
+    <value>Les pays en gris n'ont pas de chiffre récent. Les pays sans contour sur la carte figurent dans le tableau.</value>
+  </data>
+  <data name="Days without a figure from the source are left out of the chart." xml:space="preserve">
+    <value>Les jours sans chiffre de la source sont omis du graphique.</value>
+  </data>
+  <data name="Derivatives" xml:space="preserve">
+    <value>Dérivés</value>
+  </data>
+  <data name="Derivatives and ETFs" xml:space="preserve">
+    <value>Dérivés et ETF</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Difficulté</value>
+  </data>
+  <data name="Dollar volume" xml:space="preserve">
+    <value>Volume en dollars</value>
+  </data>
+  <data name="Dollar volume, latest day" xml:space="preserve">
+    <value>Volume en dollars, dernier jour</value>
+  </data>
+  <data name="Each point is the gross daily revenue of the network per terahash per second, from the day's hash rate, fees and bitcoin price. Before the pool fee, the hardware and the electricity." xml:space="preserve">
+    <value>Chaque point est le revenu brut quotidien du réseau par térahash par seconde, calculé à partir du taux de hachage, des frais et du cours du bitcoin du jour. Avant les frais de pool, le matériel et l'électricité.</value>
+  </data>
+  <data name="Electricity cost" xml:space="preserve">
+    <value>Coût de l'électricité</value>
+  </data>
+  <data name="Electricity price, USD per kWh" xml:space="preserve">
+    <value>Prix de l'électricité, USD par kWh</value>
+  </data>
+  <data name="Epoch" xml:space="preserve">
+    <value>Époque</value>
+  </data>
+  <data name="Fees (BTC)" xml:space="preserve">
+    <value>Frais (BTC)</value>
+  </data>
+  <data name="Fees (USD)" xml:space="preserve">
+    <value>Frais (USD)</value>
+  </data>
+  <data name="Found at" xml:space="preserve">
+    <value>Trouvé à</value>
+  </data>
+  <data name="Fund" xml:space="preserve">
+    <value>Fonds</value>
+  </data>
+  <data name="Gains exempt for private investors" xml:space="preserve">
+    <value>Gains exonérés pour les particuliers</value>
+  </data>
+  <data name="Gains from selling or swapping" xml:space="preserve">
+    <value>Gains issus de la vente ou de l'échange</value>
+  </data>
+  <data name="Gains taxed" xml:space="preserve">
+    <value>Gains imposés</value>
+  </data>
+  <data name="Hash price and miner profitability" xml:space="preserve">
+    <value>Prix du hachage et rentabilité du minage</value>
+  </data>
+  <data name="Hash price, latest day" xml:space="preserve">
+    <value>Prix du hachage, dernier jour</value>
+  </data>
+  <data name="Hash rate" xml:space="preserve">
+    <value>Taux de hachage</value>
+  </data>
+  <data name="Height" xml:space="preserve">
+    <value>Hauteur</value>
+  </data>
+  <data name="Highest Säule 3a account rate" xml:space="preserve">
+    <value>Taux le plus élevé des comptes Pilier 3a</value>
+  </data>
+  <data name="Holding period" xml:space="preserve">
+    <value>Durée de détention</value>
+  </data>
+  <data name="How the tax rules of each country treat a private investor's crypto gains, on a world map. Click a country to read its summary, or choose one from the list below the map." xml:space="preserve">
+    <value>Le traitement fiscal des gains crypto d'un particulier dans chaque pays, sur une carte du monde. Cliquez sur un pays pour lire sa synthèse, ou choisissez-en un dans la liste sous la carte.</value>
+  </data>
+  <data name="Implied volatility is the market's forecast of the size of the price moves, not a forecast of their direction. Open interest is the contracts that are still open, valued at the price of the underlying. This page is not investment advice." xml:space="preserve">
+    <value>La volatilité implicite est l'anticipation du marché sur l'ampleur des mouvements de prix, pas sur leur direction. Les positions ouvertes sont les contrats encore ouverts, valorisés au cours du sous-jacent. Cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="Implied volatility, 30 days" xml:space="preserve">
+    <value>Volatilité implicite, 30 jours</value>
+  </data>
+  <data name="Joules per terahash: a lower number is more efficient hardware." xml:space="preserve">
+    <value>Joules par térahash : plus le chiffre est bas, plus le matériel est efficace.</value>
+  </data>
+  <data name="Latest block height" xml:space="preserve">
+    <value>Hauteur du dernier bloc</value>
+  </data>
+  <data name="Latest monthly observation: {0}." xml:space="preserve">
+    <value>Dernière observation mensuelle : {0}.</value>
+  </data>
+  <data name="Live Bitcoin block data source" xml:space="preserve">
+    <value>Source des données en direct des blocs Bitcoin</value>
+  </data>
+  <data name="Live data source" xml:space="preserve">
+    <value>Source des données en direct</value>
+  </data>
+  <data name="Mined by" xml:space="preserve">
+    <value>Miné par</value>
+  </data>
+  <data name="NSA: quantum-resistant algorithm requirements" xml:space="preserve">
+    <value>NSA : exigences pour les algorithmes résistants au quantique</value>
+  </data>
+  <data name="No ETF figures are embedded in this build." xml:space="preserve">
+    <value>Aucun chiffre d'ETF n'est intégré à cette version.</value>
+  </data>
+  <data name="No Solana network figures are embedded in this build." xml:space="preserve">
+    <value>Aucun chiffre du réseau Solana n'est intégré à cette version.</value>
+  </data>
+  <data name="No Säule 3a account rates are embedded in this build." xml:space="preserve">
+    <value>Aucun taux de compte Pilier 3a n'est intégré à cette version.</value>
+  </data>
+  <data name="No block has arrived yet. A new block is found about every ten minutes, so the first one can take a while." xml:space="preserve">
+    <value>Aucun bloc n'est encore arrivé. Un nouveau bloc est trouvé environ toutes les dix minutes, le premier peut donc prendre un moment.</value>
+  </data>
+  <data name="No chain figures are embedded in this build." xml:space="preserve">
+    <value>Aucun chiffre de blockchain n'est intégré à cette version.</value>
+  </data>
+  <data name="No figures for this commodity are embedded in this build." xml:space="preserve">
+    <value>Aucun chiffre pour cette matière première n'est intégré à cette version.</value>
+  </data>
+  <data name="No options figures are embedded in this build." xml:space="preserve">
+    <value>Aucun chiffre d'options n'est intégré à cette version.</value>
+  </data>
+  <data name="No risk-free rate figures are embedded in this build." xml:space="preserve">
+    <value>Aucun chiffre de taux sans risque n'est intégré à cette version.</value>
+  </data>
+  <data name="No summary yet" xml:space="preserve">
+    <value>Pas encore de synthèse</value>
+  </data>
+  <data name="Observation" xml:space="preserve">
+    <value>Observation</value>
+  </data>
+  <data name="Official source" xml:space="preserve">
+    <value>Source officielle</value>
+  </data>
+  <data name="One point a day, from DefiLlama. The value follows the prices of the tokens held, so it moves with the market as well as with the deposits." xml:space="preserve">
+    <value>Un point par jour, issu de DefiLlama. La valeur suit les cours des jetons détenus, elle évolue donc avec le marché autant qu'avec les dépôts.</value>
+  </data>
+  <data name="One point a day, from the order book at the time of the update. The volatility is the average of the call and the put at the strike nearest the price, in the expiry nearest 30 days ahead." xml:space="preserve">
+    <value>Un point par jour, tiré du carnet d'ordres au moment de la mise à jour. La volatilité est la moyenne du call et du put au prix d'exercice le plus proche du cours, pour l'échéance la plus proche de 30 jours.</value>
+  </data>
+  <data name="One point a day: the shares traded of all funds times their closing prices. The funds are listed on the Settings page." xml:space="preserve">
+    <value>Un point par jour : le nombre de parts échangées de tous les fonds multiplié par leurs cours de clôture. Les fonds figurent sur la page Paramètres.</value>
+  </data>
+  <data name="Open interest" xml:space="preserve">
+    <value>Positions ouvertes</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Other blockchains" xml:space="preserve">
+    <value>Autres blockchains</value>
+  </data>
+  <data name="Pool fee, %" xml:space="preserve">
+    <value>Frais de pool, %</value>
+  </data>
+  <data name="Price of the underlying" xml:space="preserve">
+    <value>Cours du sous-jacent</value>
+  </data>
+  <data name="Profitability is an estimate. It leaves out the cost of the hardware, the pool fee beyond the one entered here, and the change of the difficulty and of the price after the day shown. The electricity is the efficiency times the terahash, at the price entered. This page is not investment advice." xml:space="preserve">
+    <value>La rentabilité est une estimation. Elle ne tient pas compte du coût du matériel, des frais de pool au-delà de celui saisi ici, ni de l'évolution de la difficulté et du cours après le jour affiché. L'électricité est l'efficacité multipliée par le térahash, au prix saisi. Cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="Providers paying nothing" xml:space="preserve">
+    <value>Fournisseurs sans frais</value>
+  </data>
+  <data name="Puts over calls, open interest" xml:space="preserve">
+    <value>Puts sur calls, positions ouvertes</value>
+  </data>
+  <data name="Rates, thresholds and exemptions change. The official source is the reference, and this page is not investment or tax advice." xml:space="preserve">
+    <value>Les taux, seuils et exonérations évoluent. La source officielle fait foi, et cette page ne constitue pas un conseil en investissement ou en fiscalité.</value>
+  </data>
+  <data name="Reconnecting" xml:space="preserve">
+    <value>Reconnexion en cours</value>
+  </data>
+  <data name="Regulation and tax" xml:space="preserve">
+    <value>Réglementation et fiscalité</value>
+  </data>
+  <data name="Related rates" xml:space="preserve">
+    <value>Taux associés</value>
+  </data>
+  <data name="Rules unsettled" xml:space="preserve">
+    <value>Règles non stabilisées</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Part</value>
+  </data>
+  <data name="Shares traded" xml:space="preserve">
+    <value>Parts échangées</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Taille</value>
+  </data>
+  <data name="Solana network" xml:space="preserve">
+    <value>Réseau Solana</value>
+  </data>
+  <data name="Spot Bitcoin ETFs" xml:space="preserve">
+    <value>ETF Bitcoin spot</value>
+  </data>
+  <data name="Staking and mining" xml:space="preserve">
+    <value>Staking et minage</value>
+  </data>
+  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
+    <value>Répond encore à la question précédente. Appuyez sur Arrêter pour l'annuler, ou attendez la réponse.</value>
+  </data>
+  <data name="Stocks and commodities" xml:space="preserve">
+    <value>Actions et matières premières</value>
+  </data>
+  <data name="Swiss finance" xml:space="preserve">
+    <value>Finance suisse</value>
+  </data>
+  <data name="Säule 3a account data source" xml:space="preserve">
+    <value>Source des données des comptes Pilier 3a</value>
+  </data>
+  <data name="Taxed in some cases" xml:space="preserve">
+    <value>Imposés dans certains cas</value>
+  </data>
+  <data name="Technology and security" xml:space="preserve">
+    <value>Technologie et sécurité</value>
+  </data>
+  <data name="The 30-day implied volatility of the chosen currency over the chosen range" xml:space="preserve">
+    <value>La volatilité implicite à 30 jours de la devise choisie sur la période choisie</value>
+  </data>
+  <data name="The Block explorer page streams the newest Bitcoin blocks from the source below. It is not used for prices, and it has no setting to choose." xml:space="preserve">
+    <value>La page Explorateur de blocs affiche en direct les derniers blocs Bitcoin depuis la source ci-dessous. Elle ne sert pas aux cours et n'a aucun réglage.</value>
+  </data>
+  <data name="The Commodities page shows the daily closes of the front-month futures contracts from Yahoo Finance. The Bitcoin network page shows the daily figures of the network from blockchain.info. Both are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>La page Matières premières affiche les clôtures quotidiennes des contrats à terme du mois le plus proche, issues de Yahoo Finance. La page Réseau Bitcoin affiche les chiffres quotidiens du réseau, issus de blockchain.info. Les deux sont récupérés à l'avance et intégrés à l'application.</value>
+  </data>
+  <data name="The Solana blockchain from a public node: the transactions it processes each day, its speed, its supply and the number of validators." xml:space="preserve">
+    <value>La blockchain Solana vue depuis un nœud public : les transactions traitées chaque jour, sa vitesse, son offre et le nombre de validateurs.</value>
+  </data>
+  <data name="The Swiss 10-year government bond yield is the long-term risk-free benchmark from the Risk-free rate page. A bank account rate usually stays well below it, because the account keeps the money safe and liquid. Money invested in securities can earn more over the long term, with more risk." xml:space="preserve">
+    <value>Le rendement suisse à 10 ans est la référence à long terme du taux sans risque de la page Taux sans risque. Le taux d'un compte bancaire reste généralement bien en dessous, car le compte garde l'argent en sécurité et disponible. L'argent investi en titres peut rapporter davantage à long terme, avec plus de risque.</value>
+  </data>
+  <data name="The Säule 3a accounts page shows the account rates of the Swiss providers from the source below. They are retrieved ahead of time and embedded in the app, and CryptoUpdater refreshes them with the other data." xml:space="preserve">
+    <value>La page Comptes Pilier 3a affiche les taux des comptes des fournisseurs suisses, issus de la source ci-dessous. Ils sont récupérés à l'avance et intégrés à l'application ; CryptoUpdater les actualise avec les autres données.</value>
+  </data>
+  <data name="The US Treasury yields of the risk-free benchmark come from the US Treasury through FRED. The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank come from each bank's published calendar, are kept in the app and are not updated automatically. Check them against the bank's own page before relying on them." xml:space="preserve">
+    <value>Les rendements du Trésor américain de la référence sans risque proviennent du Trésor américain, via FRED. Les dates de décision des taux de la Réserve fédérale, de la Banque d'Angleterre, de la Banque nationale suisse et de la Banque centrale européenne proviennent du calendrier publié par chaque banque ; elles sont conservées dans l'application et ne sont pas mises à jour automatiquement. Vérifiez-les sur le site de la banque avant de vous y fier.</value>
+  </data>
+  <data name="The US spot Bitcoin exchange-traded funds: their closing price and the shares traded each day, and an estimate of the dollars traded." xml:space="preserve">
+    <value>Les ETF Bitcoin spot américains : leur cours de clôture, le nombre de parts échangées chaque jour et une estimation des dollars échangés.</value>
+  </data>
+  <data name="The assistant stopped after {0} rounds of tool calls without an answer. Try a narrower question." xml:space="preserve">
+    <value>L'assistant s'est arrêté après {0} séries d'appels d'outils sans réponse. Essayez une question plus précise.</value>
+  </data>
+  <data name="The chains shown are the ones tracked by the updater. Value locked is a measure of use, not of value: it counts the tokens deposited in the protocols at their current prices, and the same tokens can be counted in more than one protocol. This page is not investment advice." xml:space="preserve">
+    <value>Les blockchains affichées sont celles suivies par l'outil de mise à jour. La valeur verrouillée mesure l'usage, pas la valeur : elle compte les jetons déposés dans les protocoles à leurs cours actuels, et les mêmes jetons peuvent être comptés dans plus d'un protocole. Cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="The daily close of the {0} futures contract, in {1} per {2}. Weekends and holidays have no close." xml:space="preserve">
+    <value>Le cours de clôture quotidien du contrat à terme {0}, en {1} par {2}. Il n'y a pas de clôture les week-ends et jours fériés.</value>
+  </data>
+  <data name="The daily count is the increase of the total since the day before. The speed is the average of the last hour, recorded once a day." xml:space="preserve">
+    <value>Le nombre quotidien est la hausse du total depuis la veille. La vitesse est la moyenne de la dernière heure, relevée une fois par jour.</value>
+  </data>
+  <data name="The daily transactions of the Solana network over the chosen range" xml:space="preserve">
+    <value>Les transactions quotidiennes du réseau Solana sur la période choisie</value>
+  </data>
+  <data name="The figures are a snapshot embedded in this app, not live data, and this page is not investment advice. Hash rate is the estimate the network reports, in exahashes per second. Fees are the total paid in the day, in US dollars." xml:space="preserve">
+    <value>Les chiffres sont un instantané intégré à cette application, pas des données en direct, et cette page ne constitue pas un conseil en investissement. Le taux de hachage est l'estimation publiée par le réseau, en exahachages par seconde. Les frais sont le total payé dans la journée, en dollars américains.</value>
+  </data>
+  <data name="The figures are the OECD long-term government bond yield series, published by the Federal Reserve Bank of St. Louis (FRED). They are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Les chiffres sont la série des rendements à long terme des obligations d'État de l'OCDE, publiée par la Federal Reserve Bank of St. Louis (FRED). Ils constituent un instantané intégré à cette version, pas des données en direct, et cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="The figures come from blockchain.info and may be late, incomplete or revised." xml:space="preserve">
+    <value>Les chiffres proviennent de blockchain.info et peuvent être en retard, incomplets ou révisés.</value>
+  </data>
+  <data name="The futures contract is the front month, and it changes at each expiry, so the line can jump where one contract ends and the next begins." xml:space="preserve">
+    <value>Le contrat à terme est celui du mois le plus proche et il change à chaque échéance ; la courbe peut donc sauter là où un contrat finit et où le suivant commence.</value>
+  </data>
+  <data name="The hash price is what one terahash per second earns in a day: the block subsidy and the fees of the network, valued at the bitcoin price, divided by the network's hash rate. Set your hardware and electricity price to see what a miner keeps." xml:space="preserve">
+    <value>Le prix du hachage est ce que rapporte en un jour un térahash par seconde : la récompense de bloc et les frais du réseau, valorisés au cours du bitcoin, divisés par le taux de hachage du réseau. Renseignez votre matériel et le prix de l'électricité pour voir ce que garde un mineur.</value>
+  </data>
+  <data name="The hash price of the Bitcoin network over the chosen range" xml:space="preserve">
+    <value>Le prix du hachage du réseau Bitcoin sur la période choisie</value>
+  </data>
+  <data name="The health of the Bitcoin network, day by day: the computing power that secures it, how hard mining is, how many transactions and addresses it sees, and the fees paid. Choose a metric to chart it." xml:space="preserve">
+    <value>La santé du réseau Bitcoin, jour après jour : la puissance de calcul qui le sécurise, la difficulté du minage, le nombre de transactions et d'adresses observées et les frais payés. Choisissez un indicateur à afficher.</value>
+  </data>
+  <data name="The interest rate of each Swiss provider's Säule 3a account, ranked from the highest rate down. The bars show the rates against the highest one on the list." xml:space="preserve">
+    <value>Le taux d'intérêt du compte Pilier 3a de chaque fournisseur suisse, classé du taux le plus élevé au plus bas. Les barres comparent les taux au plus élevé de la liste.</value>
+  </data>
+  <data name="The model returned an empty answer." xml:space="preserve">
+    <value>Le modèle a renvoyé une réponse vide.</value>
+  </data>
+  <data name="The most common commodities. Select a commodity to show its chart and figures." xml:space="preserve">
+    <value>Les matières premières les plus courantes. Sélectionnez une matière première pour afficher son graphique et ses chiffres.</value>
+  </data>
+  <data name="The newest blocks of the Bitcoin blockchain as the block explorer announces them. A new block is found about every ten minutes. The page keeps the blocks it receives while it is open, and nothing is stored." xml:space="preserve">
+    <value>Les derniers blocs de la blockchain Bitcoin tels que l'explorateur de blocs les annonce. Un nouveau bloc est trouvé environ toutes les dix minutes. La page conserve les blocs reçus pendant qu'elle est ouverte ; rien n'est enregistré.</value>
+  </data>
+  <data name="The options market of bitcoin and ether on Deribit, the largest venue for options: the open interest of the calls and the puts, their volume, the price of the underlying and the implied volatility of the at-the-money options that expire in about 30 days." xml:space="preserve">
+    <value>Le marché des options sur bitcoin et ether sur Deribit, la plus grande plateforme d'options : les positions ouvertes des calls et des puts, leur volume, le cours du sous-jacent et la volatilité implicite des options à la monnaie qui expirent dans environ 30 jours.</value>
+  </data>
+  <data name="The prices are not live: they are retrieved ahead of time from Yahoo Finance and embedded in the app." xml:space="preserve">
+    <value>Les cours ne sont pas en direct : ils sont récupérés à l'avance sur Yahoo Finance et intégrés à l'application.</value>
+  </data>
+  <data name="The put to call open interest ratio of the chosen currency over the chosen range" xml:space="preserve">
+    <value>Le ratio des positions ouvertes de puts sur calls de la devise choisie sur la période choisie</value>
+  </data>
+  <data name="The rates are the ones providers showed for their Säule 3a accounts on the date above. They can change at any time, and some providers differ in their conditions, which this list does not show. Check the provider before you open an account." xml:space="preserve">
+    <value>Les taux sont ceux que les fournisseurs affichaient pour leurs comptes Pilier 3a à la date indiquée ci-dessus. Ils peuvent changer à tout moment, et certains fournisseurs diffèrent par leurs conditions, que cette liste ne montre pas. Vérifiez le fournisseur avant d'ouvrir un compte.</value>
+  </data>
+  <data name="The total dollar volume of the spot Bitcoin ETFs over the chosen range" xml:space="preserve">
+    <value>Le volume total en dollars des ETF Bitcoin spot sur la période choisie</value>
+  </data>
+  <data name="The transactions per second of the Solana network over the chosen range" xml:space="preserve">
+    <value>Les transactions par seconde du réseau Solana sur la période choisie</value>
+  </data>
+  <data name="The value locked in DeFi on the chosen chain over the chosen range" xml:space="preserve">
+    <value>La valeur verrouillée dans la DeFi sur la blockchain choisie sur la période choisie</value>
+  </data>
+  <data name="The value locked in the DeFi protocols of each blockchain: the money deposited in lending, trading and other applications on it, in US dollars. The chains are ranked by their value on the latest day." xml:space="preserve">
+    <value>La valeur verrouillée dans les protocoles DeFi de chaque blockchain : les fonds déposés dans les applications de prêt, d'échange et autres, en dollars américains. Les blockchains sont classées selon leur valeur du dernier jour.</value>
+  </data>
+  <data name="The yield is the 10-year government bond yield, a common long-term proxy for the risk-free rate. It is not a forecast, and the rates of other maturities can differ." xml:space="preserve">
+    <value>Le rendement est celui de l'obligation d'État à 10 ans, un indicateur long terme courant du taux sans risque. Ce n'est pas une prévision, et les taux d'autres échéances peuvent différer.</value>
+  </data>
+  <data name="The yield is the OECD long-term government bond series published by the Federal Reserve Bank of St. Louis (FRED), embedded in this build. The rates are a snapshot, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Le rendement est la série des obligations d'État à long terme de l'OCDE publiée par la Federal Reserve Bank of St. Louis (FRED), intégrée à cette version. Les taux sont un instantané, pas des données en direct, et cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="The yield of each country's 10-year government bond, on a world map. Darker countries pay more. Hover over a country to see its rate, or read the table below the map." xml:space="preserve">
+    <value>Le rendement de l'obligation d'État à 10 ans de chaque pays, sur une carte du monde. Plus le pays est foncé, plus il verse. Survolez un pays pour voir son taux, ou lisez le tableau sous la carte.</value>
+  </data>
+  <data name="The {0} most common commodities: energy, precious and industrial metals, and grains. Each price is the daily close of its front-month futures contract." xml:space="preserve">
+    <value>Les {0} matières premières les plus courantes : énergie, métaux précieux et industriels, et céréales. Chaque cours est la clôture quotidienne de son contrat à terme du mois le plus proche.</value>
+  </data>
+  <data name="These summaries are a first draft. They have not yet been checked line by line against the official sources linked, and they are not tax advice. Check the official source, and a tax adviser, before you act." xml:space="preserve">
+    <value>Ces synthèses sont un premier brouillon. Elles n'ont pas encore été vérifiées ligne par ligne avec les sources officielles liées, et ne constituent pas un conseil fiscal. Vérifiez la source officielle et un conseiller fiscal avant d'agir.</value>
+  </data>
+  <data name="This chart is on a logarithmic scale, because the hash rate and the difficulty have grown by many times over the years." xml:space="preserve">
+    <value>Ce graphique est à échelle logarithmique, car le taux de hachage et la difficulté ont été multipliés au fil des années.</value>
+  </data>
+  <data name="This page could not be shown. The other pages still work." xml:space="preserve">
+    <value>Cette page n'a pas pu être affichée. Les autres pages fonctionnent toujours.</value>
+  </data>
+  <data name="This page is a snapshot embedded in the app, not live data, and is not investment advice." xml:space="preserve">
+    <value>Cette page est un instantané intégré à l'application, pas des données en direct, et ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="This page shows trading volume, not flows. A net flow is the money that went into or out of a fund, and it needs the shares the fund has outstanding each day. The free sources the app can reach do not publish those, so the dollar volume here is the shares traded times the closing price. It measures trading activity and says nothing about whether money came in or went out." xml:space="preserve">
+    <value>Cette page montre le volume échangé, pas les flux. Un flux net est l'argent entré dans un fonds ou sorti de celui-ci ; il faut pour cela les parts en circulation de chaque jour. Les sources gratuites accessibles à l'application ne les publient pas. Le volume en dollars ici est donc le nombre de parts échangées multiplié par le cours de clôture. Il mesure l'activité de négociation et ne dit rien sur l'entrée ou la sortie d'argent.</value>
+  </data>
+  <data name="Transactions are not the same as economic activity: a transaction can move little value, and a few busy applications can account for most of the count. This page is not investment advice." xml:space="preserve">
+    <value>Les transactions ne sont pas équivalentes à l'activité économique : une transaction peut ne déplacer que peu de valeur, et quelques applications très utilisées peuvent représenter l'essentiel du total. Cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="Transactions per day, without votes" xml:space="preserve">
+    <value>Transactions par jour, hors votes</value>
+  </data>
+  <data name="Transactions per second" xml:space="preserve">
+    <value>Transactions par seconde</value>
+  </data>
+  <data name="Transactions, latest day" xml:space="preserve">
+    <value>Transactions, dernier jour</value>
+  </data>
+  <data name="Treatment" xml:space="preserve">
+    <value>Traitement</value>
+  </data>
+  <data name="Try again" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Under 2%" xml:space="preserve">
+    <value>Moins de 2 %</value>
+  </data>
+  <data name="Validators" xml:space="preserve">
+    <value>Validateurs</value>
+  </data>
+  <data name="Value locked" xml:space="preserve">
+    <value>Valeur verrouillée</value>
+  </data>
+  <data name="Value locked by chain" xml:space="preserve">
+    <value>Valeur verrouillée par blockchain</value>
+  </data>
+  <data name="Wealth tax" xml:space="preserve">
+    <value>Impôt sur la fortune</value>
+  </data>
+  <data name="World map of crypto tax treatment" xml:space="preserve">
+    <value>Carte mondiale du traitement fiscal des cryptos</value>
+  </data>
+  <data name="Your hash rate, TH/s" xml:space="preserve">
+    <value>Votre taux de hachage, TH/s</value>
+  </data>
+  <data name="Your profit per day" xml:space="preserve">
+    <value>Votre bénéfice par jour</value>
+  </data>
+  <data name="a year, at the money" xml:space="preserve">
+    <value>par an, à la monnaie</value>
+  </data>
+  <data name="above 1: more puts are open than calls" xml:space="preserve">
+    <value>au-dessus de 1 : plus de puts que de calls sont ouverts</value>
+  </data>
+  <data name="average of the last hour, without votes" xml:space="preserve">
+    <value>moyenne de la dernière heure, hors votes</value>
+  </data>
+  <data name="calls {0}, puts {1}" xml:space="preserve">
+    <value>calls {0}, puts {1}</value>
+  </data>
+  <data name="migrosbank.ch (price list)" xml:space="preserve">
+    <value>migrosbank.ch (liste des tarifs)</value>
+  </data>
+  <data name="on {0}" xml:space="preserve">
+    <value>le {0}</value>
+  </data>
+  <data name="per TH/s a day" xml:space="preserve">
+    <value>par TH/s et par jour</value>
+  </data>
+  <data name="per TH/s a day, before costs" xml:space="preserve">
+    <value>par TH/s et par jour, avant coûts</value>
+  </data>
+  <data name="slot {0}" xml:space="preserve">
+    <value>slot {0}</value>
+  </data>
+  <data name="the price at which the network pays only the electricity" xml:space="preserve">
+    <value>le cours auquel le réseau ne rémunère que l'électricité</value>
+  </data>
+  <data name="total {0} M SOL" xml:space="preserve">
+    <value>total {0} M SOL</value>
+  </data>
+  <data name="ubs.com (Mastercard Excellence)" xml:space="preserve">
+    <value>ubs.com (Mastercard Excellence)</value>
+  </data>
+  <data name="ubs.com (credit card fees)" xml:space="preserve">
+    <value>ubs.com (frais des cartes de crédit)</value>
+  </data>
+  <data name="ubs.com (key4)" xml:space="preserve">
+    <value>ubs.com (key4)</value>
+  </data>
+  <data name="ubs.com (price brochure, card fees on page 13)" xml:space="preserve">
+    <value>ubs.com (brochure tarifaire, frais de carte page 13)</value>
+  </data>
+  <data name="vote accounts, active and delinquent" xml:space="preserve">
+    <value>comptes de vote, actifs et défaillants</value>
+  </data>
+  <data name="with a price on the latest day" xml:space="preserve">
+    <value>avec un cours le dernier jour</value>
+  </data>
+  <data name="without votes" xml:space="preserve">
+    <value>hors votes</value>
+  </data>
+  <data name="{0} a month at {1} TH/s" xml:space="preserve">
+    <value>{0} par mois à {1} TH/s</value>
+  </data>
+  <data name="{0} closes over the chosen range" xml:space="preserve">
+    <value>{0} clôtures sur la période choisie</value>
+  </data>
+  <data name="{0}%" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
 </root>

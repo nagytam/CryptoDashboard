@@ -1,0 +1,119 @@
+@page "/solana"
+@using System.Globalization
+@using CryptoDashboard.Application.Solana
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Solana
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject ISolanaNetwork SolanaData
+
+<PageTitle>@T("Solana network") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Other blockchains")</span>
+    <h1 data-testid="@TestIds.SolanaHeading">@T("Solana network")</h1>
+    <p class="page-lead">
+        @T("The Solana blockchain from a public node: the transactions it processes each day, its speed, its supply and the number of validators.")
+    </p>
+</header>
+
+@if (_days.Count == 0)
+{
+    <div class="alert alert-warning">@T("No Solana network figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Transactions, latest day")</div>
+                <div class="stat-value">@(_dailyTransactions.Count == 0 ? "–" : MarketFormat.Number(_dailyTransactions[^1].Transactions))</div>
+                <div class="small text-muted">@T("without votes")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Transactions per second")</div>
+                <div class="stat-value">@MarketFormat.Number(_latest.TransactionsPerSecond, "#,##0.0")</div>
+                <div class="small text-muted">@T("average of the last hour, without votes")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Epoch")</div>
+                <div class="stat-value">@MarketFormat.Number(_latest.Epoch)</div>
+                <div class="small text-muted">@F("slot {0}", MarketFormat.Number(_latest.Slot))</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Validators")</div>
+                <div class="stat-value">@MarketFormat.Number(_latest.Validators)</div>
+                <div class="small text-muted">@T("vote accounts, active and delinquent")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Circulating supply")</div>
+                <div class="stat-value">@MarketFormat.Number(_latest.CirculatingSol / 1_000_000m, "#,##0.0") M SOL</div>
+                <div class="small text-muted">@F("total {0} M SOL", MarketFormat.Number(_latest.SupplySol / 1_000_000m, "#,##0.0"))</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+            <h2 class="h6">@T("Transactions per day, without votes")</h2>
+            <div data-testid="@TestIds.SolanaChart">
+                <SeriesLineChart Points="_transactionPoints" Format="CountText" AriaLabel="@T("The daily transactions of the Solana network over the chosen range")" />
+            </div>
+            <h2 class="h6 mt-4">@T("Transactions per second")</h2>
+            <SeriesLineChart Points="_speedPoints" Format="CountText" AriaLabel="@T("The transactions per second of the Solana network over the chosen range")" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("The daily count is the increase of the total since the day before. The speed is the average of the last hour, recorded once a day.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("Transactions are not the same as economic activity: a transaction can move little value, and a few busy applications can account for most of the count. This page is not investment advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<SolanaDay> _days = [];
+    private IReadOnlyList<(DateOnly Date, long Transactions)> _dailyTransactions = [];
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized()
+    {
+        _days = SolanaData.History;
+        _dailyTransactions = SolanaStatistics.DailyTransactions(_days);
+    }
+
+    private SolanaDay _latest => _days[^1];
+
+    private IReadOnlyList<SeriesPoint> _transactionPoints =>
+        SeriesRange.Points(_dailyTransactions, day => day.Date, day => day.Transactions, _range);
+
+    private IReadOnlyList<SeriesPoint> _speedPoints =>
+        SeriesRange.Points(_days, day => day.Date, day => day.TransactionsPerSecond, _range);
+
+    private static string CountText(decimal value) => MarketFormat.Number(value);
+}

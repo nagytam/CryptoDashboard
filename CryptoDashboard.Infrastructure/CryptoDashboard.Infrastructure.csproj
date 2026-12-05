@@ -50,6 +50,12 @@
     <EmbeddedResource Include="Data\stablecoins\*.txt.gz" LogicalName="stablecoins/%(Filename)%(Extension)" />
     <!-- The known hacks and exploits, from DefiLlama, in the "security" folder. -->
     <EmbeddedResource Include="Data\security\*.txt.gz" LogicalName="security/%(Filename)%(Extension)" />
+    <!-- The daily options figures of BTC and ETH, from Deribit, in the "options" folder. -->
+    <EmbeddedResource Include="Data\options\*.txt.gz" LogicalName="options/%(Filename)%(Extension)" />
+    <!-- The value locked in DeFi per blockchain, from DefiLlama, in the "chains" folder. -->
+    <EmbeddedResource Include="Data\chains\*.txt.gz" LogicalName="chains/%(Filename)%(Extension)" />
+    <!-- The daily closing price and volume of the spot Bitcoin ETFs, from StockAnalysis, in the "etf" folder. -->
+    <EmbeddedResource Include="Data\etf\*.txt.gz" LogicalName="etf/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,0 +1,129 @@
+@page "/spot-bitcoin-etfs"
+@using System.Globalization
+@using CryptoDashboard.Application.Etf
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Etf
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject ISpotBitcoinEtfs Etfs
+
+<PageTitle>@T("Spot Bitcoin ETFs") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Derivatives and ETFs")</span>
+    <h1 data-testid="@TestIds.EtfHeading">@T("Spot Bitcoin ETFs")</h1>
+    <p class="page-lead">
+        @T("The US spot Bitcoin exchange-traded funds: their closing price and the shares traded each day, and an estimate of the dollars traded.")
+    </p>
+</header>
+
+<div class="alert alert-info">
+    @T("This page shows trading volume, not flows. A net flow is the money that went into or out of a fund, and it needs the shares the fund has outstanding each day. The free sources the app can reach do not publish those, so the dollar volume here is the shares traded times the closing price. It measures trading activity and says nothing about whether money came in or went out.")
+</div>
+
+@if (_rows.Count == 0)
+{
+    <div class="alert alert-warning">@T("No ETF figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Dollar volume, latest day")</div>
+                <div class="stat-value">@MarketFormat.Billions(_latestTotal)</div>
+                <div class="small text-muted">@F("on {0}", _latestDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Funds")</div>
+                <div class="stat-value">@_latestFunds.Count</div>
+                <div class="small text-muted">@T("with a price on the latest day")</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body table-responsive">
+            <table class="table table-sm align-middle mb-0" data-testid="@TestIds.EtfTable">
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Fund")</th>
+                        <th scope="col" class="text-end">@T("Close")</th>
+                        <th scope="col" class="text-end">@T("Change")</th>
+                        <th scope="col" class="text-end">@T("Shares traded")</th>
+                        <th scope="col" class="text-end">@T("Dollar volume")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var fund in _latestFunds)
+                    {
+                        var last = fund.Rows[^1];
+                        <tr>
+                            <td class="fw-semibold">@fund.Ticker</td>
+                            <td class="text-end">@MarketFormat.Usd(last.Close)</td>
+                            <td class="text-end">@MarketFormat.Percent(SpotBitcoinEtfMetrics.DailyChange(fund.Rows))</td>
+                            <td class="text-end">@MarketFormat.Number(last.Volume)</td>
+                            <td class="text-end">@MarketFormat.Billions(last.DollarVolume)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="btn-group segmented mb-3" role="group" aria-label="@T("Chart range")">
+                @foreach (var range in SeriesRange.Options)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(range == _range)"
+                            @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                }
+            </div>
+            <SeriesLineChart Points="_points" Format="BillionsText" AriaLabel="@T("The total dollar volume of the spot Bitcoin ETFs over the chosen range")" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("One point a day: the shares traded of all funds times their closing prices. The funds are listed on the Settings page.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private sealed record FundRows(string Ticker, IReadOnlyList<SpotBitcoinEtfDay> Rows);
+
+    private IReadOnlyList<SpotBitcoinEtfDay> _rows = [];
+    private IReadOnlyList<(DateOnly Date, decimal DollarVolume)> _totals = [];
+    private IReadOnlyList<FundRows> _latestFunds = [];
+    private DateOnly _latestDate;
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized()
+    {
+        _rows = Etfs.History;
+        _totals = SpotBitcoinEtfMetrics.TotalDollarVolume(_rows);
+        if (_rows.Count == 0)
+        {
+            return;
+        }
+
+        _latestDate = _rows[^1].Date;
+        _latestFunds = _rows
+            .GroupBy(row => row.Ticker)
+            .OrderBy(group => group.Key, StringComparer.Ordinal)
+            .Select(group => new FundRows(group.Key, group.OrderBy(row => row.Date).ToList()))
+            .Where(fund => fund.Rows[^1].Date == _latestDate)
+            .ToList();
+    }
+
+    private decimal _latestTotal => _totals.Count == 0 ? 0m : _totals[^1].DollarVolume;
+
+    private IReadOnlyList<SeriesPoint> _points =>
+        SeriesRange.Points(_totals, day => day.Date, day => day.DollarVolume, _range);
+
+    private static string BillionsText(decimal value) => MarketFormat.Billions(value);
+}
