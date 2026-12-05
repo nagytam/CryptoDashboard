@@ -57,6 +57,9 @@ public enum DataSourceKind
 
     /// <summary>A live stream of new Bitcoin blocks from a block explorer. The block explorer page streams it; it is not a price source.</summary>
     LiveBlocks,
+
+    /// <summary>The network, supply, futures, sentiment, stablecoin and security figures. CryptoUpdater retrieves them and they are embedded in the web app.</summary>
+    MarketData,
 }
 
 /// <summary>A named data source of one kind. The name is the key the settings store.</summary>
@@ -83,6 +86,7 @@ public static class DataSources
         .. BankCryptoPolicySources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.BankCryptoPolicy)),
         .. StockIndexSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.StockIndices)),
         .. PensionFundRateSources.All.Select(source => new DataSource(source.Name, source.Url, DataSourceKind.PensionFundRates)),
+        .. MarketDataSources.All,
         .. BlockStreamSources.All,
     ];
 
