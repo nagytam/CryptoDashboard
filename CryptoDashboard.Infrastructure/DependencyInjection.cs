@@ -90,6 +90,8 @@ public static class DependencyInjection
         services.AddSingleton<ISpotBitcoinEtfs, EmbeddedSpotBitcoinEtfs>();
         services.AddSingleton<ICoinSupply, EmbeddedCoinSupply>();
         services.AddSingleton<IDerivatives, EmbeddedDerivatives>();
+        services.AddSingleton<IDerivativeRatios, EmbeddedDerivativeRatios>();
+        services.AddSingleton<ILiquidations, EmbeddedLiquidations>();
         services.AddSingleton<IFearGreedIndex, EmbeddedFearGreedIndex>();
         services.AddSingleton<IStablecoins, EmbeddedStablecoins>();
         services.AddSingleton<ISecurityIncidents, EmbeddedSecurityIncidents>();

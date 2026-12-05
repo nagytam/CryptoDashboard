@@ -7,6 +7,7 @@
 @using CryptoDashboard.Localization
 @using CryptoDashboard.Services
 @inject IDerivatives Futures
+@inject IDerivativeRatios Ratios
 
 <PageTitle>@T("Futures funding and open interest") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -65,6 +66,44 @@ else
             <SeriesLineChart Points="_points" Format="v => Format(_metric, v)" AriaLabel="@F("{0} of {1} over the chosen range", Label(_metric), Ticker(_symbol))" />
             <p class="small text-muted mt-2 mb-0">
                 @T("Open interest and the long/short ratio are kept for the days the updater has seen, since the source gives only the last 30 days.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4" data-testid="@TestIds.DerivativesRatios">
+        <div class="card-body">
+            <h2 class="h5">@T("Long/short ratios")</h2>
+            <p class="chart-hint mt-1 mb-3">
+                @T("Three ratios of the same market. Above 1 means more longs than shorts, and below 1 means more shorts. All accounts counts every account. Top traders counts the positions of the largest accounts. Taker volume is the market orders bought divided by those sold on the day.")
+            </p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Ratio")">
+                    @foreach (var kind in Enum.GetValues<LongShortKind>())
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(kind == _ratio ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(kind == _ratio)"
+                                @onclick="() => _ratio = kind">@RatioLabel(kind)</button>
+                    }
+                </div>
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _ratioRange ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _ratioRange)"
+                                @onclick="() => _ratioRange = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+            <SeriesLineChart Points="_ratioPoints" Format="v => RatioText(v)" AriaLabel="@F("{0} of {1} over the chosen range", RatioLabel(_ratio), Ticker(_symbol))" />
+            @if (_ratioPoints.Count > 0)
+            {
+                var latest = _ratioPoints[^1];
+                <p class="small text-muted mt-2 mb-0">@F("Latest: {0} on {1}.", RatioText(latest.Value), latest.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+            }
+            <p class="small text-muted mt-2 mb-0">
+                @T("The top-trader and taker ratios are kept for the last 30 days that Binance publishes, and every day the updater has seen after that.")
             </p>
         </div>
     </div>
@@ -146,6 +185,34 @@ else
         day => day.Date,
         day => DerivativesMetrics.ValueOf(day, _metric),
         _range);
+
+    private LongShortKind _ratio = LongShortKind.AllAccounts;
+
+    private StockIndexTimeframe _ratioRange = StockIndexTimeframe.Year;
+
+    private IReadOnlyList<SeriesPoint> _ratioPoints
+    {
+        get
+        {
+            var rows = Ratios.History.Where(day => day.Symbol == _symbol).ToList();
+            return _ratio switch
+            {
+                LongShortKind.AllAccounts => SeriesRange.Points(
+                    _history.Where(day => day.Symbol == _symbol).ToList(), day => day.Date, day => day.LongShortRatio, _ratioRange),
+                LongShortKind.TopTraders => SeriesRange.Points(rows, day => day.Date, day => day.TopTraderLongShortRatio, _ratioRange),
+                _ => SeriesRange.Points(rows, day => day.Date, day => day.TakerBuySellRatio, _ratioRange),
+            };
+        }
+    }
+
+    private static string RatioLabel(LongShortKind kind) => kind switch
+    {
+        LongShortKind.TopTraders => T("Top traders' positions"),
+        LongShortKind.TakerVolume => T("Taker buy/sell volume"),
+        _ => T("All accounts"),
+    };
+
+    private static string RatioText(decimal? value) => value is { } number ? number.ToString("0.00", CultureInfo.CurrentCulture) : "–";
 
     private static string Ticker(string symbol) => symbol.EndsWith("USDT", StringComparison.Ordinal) ? symbol[..^4] : symbol;
 

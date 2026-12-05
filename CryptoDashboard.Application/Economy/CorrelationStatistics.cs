@@ -17,9 +17,15 @@ public static class CorrelationStatistics
     /// The correlation of the two series over the dates they both have a value for. Null when there are fewer than
     /// <see cref="MinObservations"/> shared dates, or when either series does not change over them.
     /// </summary>
-    public static Correlation Between(IReadOnlyList<(DateOnly Date, decimal Value)> first, IReadOnlyList<(DateOnly Date, decimal Value)> second)
+    public static Correlation Between(IReadOnlyList<(DateOnly Date, decimal Value)> first, IReadOnlyList<(DateOnly Date, decimal Value)> second) =>
+        Between(first, second.ToDictionary(point => point.Date, point => point.Value));
+
+    /// <summary>
+    /// The same as <see cref="Between(IReadOnlyList{ValueTuple{DateOnly, decimal}}, IReadOnlyList{ValueTuple{DateOnly, decimal}})"/>, with the second series
+    /// already indexed by date. A matrix of many pairs builds each index once instead of once per pair.
+    /// </summary>
+    public static Correlation Between(IReadOnlyList<(DateOnly Date, decimal Value)> first, IReadOnlyDictionary<DateOnly, decimal> secondByDate)
     {
-        var secondByDate = second.ToDictionary(point => point.Date, point => point.Value);
         var pairs = first
             .Where(point => secondByDate.ContainsKey(point.Date))
             .Select(point => ((double)point.Value, (double)secondByDate[point.Date]))

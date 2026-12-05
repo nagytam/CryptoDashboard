@@ -1,0 +1,112 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Domain.Rainbow
+@using CryptoDashboard.Services
+
+@if (_line.Length > 0)
+{
+    <svg class="series-chart rainbow-chart" viewBox="0 0 800 360" role="img" aria-label="@AriaLabel" preserveAspectRatio="none">
+        @foreach (var band in _bands)
+        {
+            <polygon points="@band.Points" style="fill: @band.Fill" />
+        }
+        <polyline points="@_line" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="series-chart-scale small text-muted d-flex justify-content-between mt-1">
+        <span>@_firstLabel</span>
+        <span>@_lowLabel – @_highLabel</span>
+        <span>@_lastLabel</span>
+    </div>
+}
+
+@code {
+    private const int MaxSamples = 200;
+    private const double Width = 800;
+    private const double Height = 360;
+
+    /// <summary>One band: the points of its polygon and its fill colour.</summary>
+    private sealed record BandShape(string Points, string Fill);
+
+    /// <summary>The prices, oldest first, that the price line is drawn from.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<(DateOnly Date, decimal Price)> Prices { get; set; } = [];
+
+    /// <summary>The trend the bands are drawn around.</summary>
+    [Parameter, EditorRequired]
+    public RainbowFit Fit { get; set; } = new(0, 0);
+
+    /// <summary>The text read by screen readers for the chart.</summary>
+    [Parameter]
+    public string AriaLabel { get; set; } = string.Empty;
+
+    private string _line = string.Empty;
+    private List<BandShape> _bands = [];
+    private string _firstLabel = string.Empty;
+    private string _lastLabel = string.Empty;
+    private string _lowLabel = string.Empty;
+    private string _highLabel = string.Empty;
+
+    protected override void OnParametersSet()
+    {
+        var drawable = Prices.Where(point => point.Price > 0m).ToList();
+        if (drawable.Count < 2)
+        {
+            _line = string.Empty;
+            _bands = [];
+            return;
+        }
+
+        // Thin out long series, keeping the first and the last day.
+        var stride = Math.Max(1, drawable.Count / MaxSamples);
+        var samples = drawable.Where((_, index) => index % stride == 0 || index == drawable.Count - 1).ToList();
+        var first = samples[0].Date.DayNumber;
+        var span = Math.Max(1, samples[^1].Date.DayNumber - first);
+
+        // The boundaries at each sampled day, in log10 units.
+        var boundaries = new double[samples.Count][];
+        for (var i = 0; i < samples.Count; i++)
+        {
+            boundaries[i] = new double[BitcoinRainbow.Offsets.Length];
+            for (var k = 0; k < BitcoinRainbow.Offsets.Length; k++)
+            {
+                boundaries[i][k] = Math.Log10((double)BitcoinRainbow.BoundaryOn(Fit, samples[i].Date, k));
+            }
+        }
+
+        var logPrices = samples.Select(sample => Math.Log10((double)sample.Price)).ToList();
+        var low = Math.Min(logPrices.Min(), boundaries.Min(row => row.Min()));
+        var high = Math.Max(logPrices.Max(), boundaries.Max(row => row.Max()));
+        var range = Math.Max(1e-9, high - low);
+
+        double X(int i) => (samples[i].Date.DayNumber - first) * Width / span;
+        double Y(double log10Value) => Height - (log10Value - low) / range * Height;
+
+        _bands = [];
+        for (var band = 0; band < BitcoinRainbow.BandCount; band++)
+        {
+            var points = new List<string>();
+            for (var i = 0; i < samples.Count; i++)
+            {
+                points.Add(Point(X(i), Y(boundaries[i][band])));
+            }
+
+            for (var i = samples.Count - 1; i >= 0; i--)
+            {
+                points.Add(Point(X(i), Y(boundaries[i][band + 1])));
+            }
+
+            // The bands run from blue at the bottom to red at the top.
+            var hue = 240 - 240.0 * band / (BitcoinRainbow.BandCount - 1);
+            _bands.Add(new BandShape(string.Join(' ', points), $"hsl({hue.ToString("0", CultureInfo.InvariantCulture)} 75% 55% / 0.35)"));
+        }
+
+        _line = string.Join(' ', samples.Select((sample, i) => Point(X(i), Y(logPrices[i]))));
+        _firstLabel = samples[0].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        _lastLabel = samples[^1].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+        _lowLabel = MarketFormat.Usd(drawable.Min(point => point.Price));
+        _highLabel = MarketFormat.Usd(drawable.Max(point => point.Price));
+    }
+
+    private static string Point(double x, double y) =>
+        x.ToString("0.0", CultureInfo.InvariantCulture) + "," + y.ToString("0.0", CultureInfo.InvariantCulture);
+}

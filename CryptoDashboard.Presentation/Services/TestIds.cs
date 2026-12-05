@@ -274,6 +274,18 @@ public static class TestIds
     public const string SupplyTable = "supply-table";
     public const string DerivativesHeading = "derivatives-heading";
     public const string DerivativesTable = "derivatives-table";
+    public const string DerivativesRatios = "derivatives-ratios";
+    public const string LiquidationsHeading = "liquidations-heading";
+    public const string LiquidationsEmpty = "liquidations-empty";
+    public const string LiquidationsTable = "liquidations-table";
+    public const string LiquidationsHeatmap = "liquidations-heatmap";
+    public const string CorrelationMatrixHeading = "correlation-matrix-heading";
+    public const string CorrelationMatrixEmpty = "correlation-matrix-empty";
+    public const string CorrelationMatrixTable = "correlation-matrix-table";
+    public const string RainbowHeading = "rainbow-heading";
+    public const string RainbowEmpty = "rainbow-empty";
+    public const string RainbowPosition = "rainbow-position";
+    public const string RainbowBands = "rainbow-bands";
     public const string FearGreedHeading = "fear-greed-heading";
     public const string FearGreedTable = "fear-greed-table";
     public const string StablecoinsHeading = "stablecoins-heading";
@@ -292,4 +304,5 @@ public static class TestIds
     public const string ChainTvlTable = "chain-tvl-table";
     public const string EtfHeading = "etf-heading";
     public const string EtfTable = "etf-table";
+    public const string EtfFundDetail = "etf-fund-detail";
 }

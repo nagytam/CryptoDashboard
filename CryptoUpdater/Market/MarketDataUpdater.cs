@@ -1,7 +1,7 @@
 namespace CryptoUpdater.Market;
 
 /// <summary>
-/// Runs the market sources of the mempool, Ethereum, Solana, chain value, supply, derivatives, options, ETF, sentiment, stablecoins and security pages. Each source
+/// Runs the market sources of the mempool, Ethereum, Solana, chain value, supply, derivatives (funding, ratios and liquidations), options, ETF, sentiment, stablecoins and security pages. Each source
 /// writes its own file under the output directory; a failed source is logged and counted, and it keeps its stored file.
 /// </summary>
 internal sealed class MarketDataUpdater(string outputDirectory, HttpClient http)
@@ -10,6 +10,8 @@ internal sealed class MarketDataUpdater(string outputDirectory, HttpClient http)
     private readonly EthereumUpdater _ethereum = new(http);
     private readonly SupplyUpdater _supply = new(http);
     private readonly DerivativesUpdater _derivatives = new(http);
+    private readonly DerivativeRatiosUpdater _ratios = new(http);
+    private readonly LiquidationsUpdater _liquidations = new(http);
     private readonly SentimentUpdater _sentiment = new(http);
     private readonly StablecoinUpdater _stablecoins = new(http);
     private readonly SecurityUpdater _security = new(http);
@@ -34,6 +36,8 @@ internal sealed class MarketDataUpdater(string outputDirectory, HttpClient http)
         Add(await Run("ethereum", () => _ethereum.UpdateAsync(Path.Combine(outputDirectory, "network", "Ethereum.txt.gz"), today)));
         Add(await Run("supply", () => _supply.UpdateAsync(Path.Combine(outputDirectory, "supply", "CoinSupply.txt.gz"), today)));
         Add(await RunCounted("derivatives", () => _derivatives.UpdateAsync(Path.Combine(outputDirectory, "derivatives", "Derivatives.txt.gz"), today)));
+        Add(await RunCounted("derivatives ratios", () => _ratios.UpdateAsync(Path.Combine(outputDirectory, "derivatives", "LongShortRatios.txt.gz"), today)));
+        Add(await RunCounted("liquidations", () => _liquidations.UpdateAsync(Path.Combine(outputDirectory, "derivatives", "Liquidations.txt.gz"), today, DateTime.UtcNow)));
         Add(await Run("sentiment", () => _sentiment.UpdateAsync(Path.Combine(outputDirectory, "sentiment", "FearGreed.txt.gz"))));
         Add(await Run("stablecoins", () => _stablecoins.UpdateAsync(
             Path.Combine(outputDirectory, "stablecoins", "TotalStablecoins.txt.gz"),

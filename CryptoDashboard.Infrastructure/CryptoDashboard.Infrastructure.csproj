@@ -44,6 +44,7 @@
     <EmbeddedResource Include="Data\supply\*.txt.gz" LogicalName="supply/%(Filename)%(Extension)" />
     <!-- The funding rate, open interest and long/short ratio of each perpetual-futures market, from Binance, in the "derivatives" folder. -->
     <EmbeddedResource Include="Data\derivatives\*.txt.gz" LogicalName="derivatives/%(Filename)%(Extension)" />
+    <!-- The top-trader and taker-volume ratios of each market, from Binance, and the liquidation orders by hour and price band, from OKX, are in "derivatives" too. -->
     <!-- The Crypto Fear and Greed Index, from alternative.me, in the "sentiment" folder. -->
     <EmbeddedResource Include="Data\sentiment\*.txt.gz" LogicalName="sentiment/%(Filename)%(Extension)" />
     <!-- The total value of the stablecoins and the largest ones, from DefiLlama, in the "stablecoins" folder. -->

@@ -34,4 +34,23 @@ public static class SpotBitcoinEtfMetrics
             ? (last.Close - previous.Close) / previous.Close * 100m
             : null;
     }
+
+    /// <summary>The share of the day's total dollar volume that a fund traded, in percent, or null when the fund or the total has no row that day.</summary>
+    public static decimal? ShareOfTotal(IReadOnlyList<SpotBitcoinEtfDay> rows, string ticker, DateOnly date)
+    {
+        var total = rows.Where(row => row.Date == date).Sum(row => row.DollarVolume);
+        var fund = rows.FirstOrDefault(row => row.Date == date && row.Ticker == ticker);
+        return fund is null || total <= 0m ? null : fund.DollarVolume / total * 100m;
+    }
+
+    /// <summary>The average dollar volume of a fund over its last rows, at most the given number of days. Null when the fund has no rows.</summary>
+    public static decimal? AverageDollarVolume(IReadOnlyList<SpotBitcoinEtfDay> fundRows, int days)
+    {
+        if (fundRows.Count == 0 || days < 1)
+        {
+            return null;
+        }
+
+        return fundRows.Skip(Math.Max(0, fundRows.Count - days)).Average(row => row.DollarVolume);
+    }
 }

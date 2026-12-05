@@ -1,0 +1,218 @@
+@page "/liquidations"
+@using System.Globalization
+@using CryptoDashboard.Application.Derivatives
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Derivatives
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject ILiquidations LiquidationFeed
+
+<PageTitle>@T("Liquidations") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Derivatives and ETFs")</span>
+    <h1 data-testid="@TestIds.LiquidationsHeading">@T("Liquidations")</h1>
+    <p class="page-lead">
+        @T("When the price moves against a leveraged position far enough, the exchange closes it by force. A long liquidation sells the position, and a short liquidation buys it back. This page shows the dollars of those forced closings by day, and where in the price range they happened.")
+    </p>
+</header>
+
+<div class="alert alert-warning">
+    @T("These are the liquidations the public feed of OKX showed when the updater ran, not every liquidation on the market. The feed keeps only the most recent orders, so an hour that the updater could not read in full holds part of its liquidations, and the totals are a lower bound. The first hours of the record are the least complete. The figures are not from a full exchange history.")
+</div>
+
+@if (_symbols.Count == 0)
+{
+    <div class="alert alert-warning" data-testid="@TestIds.LiquidationsEmpty">@T("No liquidation figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Coin")">
+                    @foreach (var symbol in _symbols)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(symbol == _symbol ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(symbol == _symbol)"
+                                @onclick="() => SelectSymbol(symbol)">@Ticker(symbol)</button>
+                    }
+                </div>
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+            <div class="stat-label">@F("Liquidated each day, {0}", Ticker(_symbol))</div>
+            <SeriesLineChart Points="_points" Format="MarketFormat.Billions" AriaLabel="@F("The dollars liquidated each day in {0} over the chosen range", Ticker(_symbol))" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("One point a day: the long and short liquidations of the coin added together, in US dollars.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("The latest day of each market")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.LiquidationsTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Coin")</th>
+                            <th scope="col" class="text-end">@T("Long liquidations")</th>
+                            <th scope="col" class="text-end">@T("Short liquidations")</th>
+                            <th scope="col" class="text-end">@T("Total")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in _latest)
+                        {
+                            <tr>
+                                <th scope="row">@Ticker(row.Symbol)</th>
+                                <td class="text-end">@MarketFormat.Billions(row.Total.LongUsd)</td>
+                                <td class="text-end">@MarketFormat.Billions(row.Total.ShortUsd)</td>
+                                <td class="text-end">@MarketFormat.Billions(row.Total.TotalUsd)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (_latestDate is not null)
+            {
+                <p class="small text-muted mt-2 mb-0">@F("The latest day in the record: {0}.", _latestDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+            }
+        </div>
+    </div>
+
+    <div class="card mb-4" data-testid="@TestIds.LiquidationsHeatmap">
+        <div class="card-body">
+            <h2 class="h5">@F("Where the liquidations happened in {0}", Ticker(_symbol))</h2>
+            <p class="chart-hint mt-1 mb-3">
+                @T("Each row is a band of prices, the highest at the top, and each column is a day of the last 30 days. A darker cell holds more dollars liquidated in that band on that day. The bands split the price range of the record into equal parts.")
+            </p>
+            @if (_heatmap.Dates.Count == 0)
+            {
+                <div class="alert alert-info mb-0">@T("No liquidations are recorded for this coin yet.")</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0 liquidation-heatmap">
+                        <thead>
+                            <tr>
+                                <th scope="col">@T("Price")</th>
+                                @foreach (var date in _heatmap.Dates)
+                                {
+                                    <th scope="col" class="text-center small">@date.ToString("dd.MM", CultureInfo.InvariantCulture)</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var row = 0; row < _heatmap.Bands.Count; row++)
+                            {
+                                <tr>
+                                    <th scope="row" class="small text-nowrap">@MarketFormat.Usd(_heatmap.Bands[row].Low, "#,##0.####")</th>
+                                    @for (var column = 0; column < _heatmap.Dates.Count; column++)
+                                    {
+                                        var value = _heatmap.Values[row][column];
+                                        <td title="@MarketFormat.Billions(value)" style="@ShadeStyle(value, _heatmap.Maximum)"></td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The figures come from the public liquidation feed of OKX, read by the updater once an hour. The liquidation of a position is a forced closing by the exchange, so a large figure means that many leveraged positions were closed together, and says nothing on its own about the cause of the move. This page is not investment advice.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                <a href="https://www.okx.com/docs-v5/en/#public-data-rest-api-get-liquidation-orders" target="_blank" rel="noopener noreferrer">OKX</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private const int HeatmapDays = 30;
+    private const int HeatmapBands = 20;
+
+    private IReadOnlyList<LiquidationBucket> _history = [];
+
+    private List<string> _symbols = [];
+
+    private IReadOnlyList<(string Symbol, LiquidationDayTotal Total)> _latest = [];
+
+    private DateOnly? _latestDate;
+
+    private string _symbol = "BTCUSDT";
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized()
+    {
+        _history = LiquidationFeed.History;
+        _symbols = _history.Select(bucket => bucket.Symbol).Distinct(StringComparer.Ordinal).OrderBy(symbol => symbol, StringComparer.Ordinal).ToList();
+        if (_symbols.Count > 0 && !_symbols.Contains(_symbol, StringComparer.Ordinal))
+        {
+            _symbol = _symbols[0];
+        }
+
+        _heatmap = BuildHeatmap(_symbol);
+
+        // The newest day of each market, with the coins in the order of the list.
+        _latestDate = _history.Count == 0 ? null : _history.Max(bucket => bucket.Date);
+        _latest = _symbols
+            .Select(symbol => (Symbol: symbol, Total: LiquidationStatistics.DailyTotals(_history, symbol).LastOrDefault()))
+            .Where(row => row.Total is not null && row.Total.Date == _latestDate)
+            .Select(row => (row.Symbol, Total: row.Total!))
+            .ToList();
+    }
+
+    private IReadOnlyList<SeriesPoint> _points => SeriesRange.Points(
+        LiquidationStatistics.DailyTotals(_history, _symbol),
+        total => total.Date,
+        total => total.TotalUsd,
+        _range);
+
+    // The grid of the selected coin, built once when the coin changes rather than on every render.
+    private LiquidationHeatmap _heatmap = new([], [], []);
+
+    private void SelectSymbol(string symbol)
+    {
+        _symbol = symbol;
+        _heatmap = BuildHeatmap(symbol);
+    }
+
+    private LiquidationHeatmap BuildHeatmap(string symbol)
+    {
+        var latest = _history.Where(bucket => bucket.Symbol == symbol).Select(bucket => bucket.Date).DefaultIfEmpty().Max();
+        return LiquidationStatistics.Heatmap(_history, symbol, latest == default ? latest : latest.AddDays(1 - HeatmapDays), HeatmapBands);
+    }
+
+    private static string Ticker(string symbol) => symbol.EndsWith("USDT", StringComparison.Ordinal) ? symbol[..^4] : symbol;
+
+    /// <summary>A red tint, darker the more dollars were liquidated in the cell, relative to the largest cell.</summary>
+    private static string ShadeStyle(decimal value, decimal maximum)
+    {
+        if (value <= 0m || maximum <= 0m)
+        {
+            return "";
+        }
+
+        var alpha = (double)Math.Min(1m, value / maximum) * 0.9;
+        return $"background-color: rgba(192, 57, 43, {alpha.ToString("0.00", CultureInfo.InvariantCulture)});";
+    }
+}

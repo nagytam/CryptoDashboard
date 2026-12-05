@@ -151,9 +151,6 @@
   <data name="A dark background with light text." xml:space="preserve">
     <value>A dark background with light text.</value>
   </data>
-  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for All. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
-    <value>A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for All. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice.</value>
-  </data>
   <data name="A payment outside SEPA, for example in US dollars, costs a fixed fee. PostFinance lists CHF 2 for a standard international transfer and CHF 12 for an urgent one. Banks also add a margin to the exchange rate, which is not in the figures here." xml:space="preserve">
     <value>A payment outside SEPA, for example in US dollars, costs a fixed fee. PostFinance lists CHF 2 for a standard international transfer and CHF 12 for an urgent one. Banks also add a margin to the exchange rate, which is not in the figures here.</value>
   </data>
@@ -2722,9 +2719,6 @@
   <data name="complete" xml:space="preserve">
     <value>complete</value>
   </data>
-  <data name="connecting" xml:space="preserve">
-    <value>connecting</value>
-  </data>
   <data name="connection failed" xml:space="preserve">
     <value>connection failed</value>
   </data>
@@ -2757,9 +2751,6 @@
   </data>
   <data name="oldest" xml:space="preserve">
     <value>oldest</value>
-  </data>
-  <data name="reconnecting" xml:space="preserve">
-    <value>reconnecting</value>
   </data>
   <data name="since year {0}" xml:space="preserve">
     <value>since {0}</value>

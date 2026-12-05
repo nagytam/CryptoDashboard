@@ -293,12 +293,12 @@ else
 
         if (PriceFeed.State == LiveFeedState.Reconnecting)
         {
-            return ("connecting", T("reconnecting"));
+            return ("connecting", T("Reconnecting"));
         }
 
         if (PriceFeed.State == LiveFeedState.Connecting)
         {
-            return ("connecting", T("connecting"));
+            return ("connecting", T("Connecting"));
         }
 
         if (_symbol.Length == 0 || _sources.Count == 0 || PriceFeed.State == LiveFeedState.Stopped)
@@ -319,8 +319,8 @@ else
             ? state switch
             {
                 LiveFeedState.Live => ("live", T("live")),
-                LiveFeedState.Connecting => ("connecting", T("connecting")),
-                LiveFeedState.Reconnecting => ("connecting", T("reconnecting")),
+                LiveFeedState.Connecting => ("connecting", T("Connecting")),
+                LiveFeedState.Reconnecting => ("connecting", T("Reconnecting")),
                 LiveFeedState.Failed => ("failed", T("connection failed")),
                 _ => ("idle", T("stopped")),
             }
