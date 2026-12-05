@@ -1,0 +1,188 @@
+@page "/bitcoin-mempool"
+@using System.Globalization
+@using CryptoDashboard.Application.Mempool
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Mempool
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IBitcoinMempool Mempool
+
+<PageTitle>@T("Bitcoin mempool and Lightning") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Networks")</span>
+    <h1 data-testid="@TestIds.BitcoinMempoolHeading">@T("Bitcoin mempool and Lightning")</h1>
+    <p class="page-lead">
+        @T("How busy the Bitcoin network is right now: the fee a transaction needs to be confirmed soon, the transactions waiting in the mempool, and the size of the Lightning Network. Each day is a snapshot taken when the data was last updated.")
+    </p>
+    @if (_days.Count > 0)
+    {
+        <p class="small text-muted">@F("Latest snapshot: {0}.", _days[^1].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_days.Count == 0)
+{
+    <div class="alert alert-warning">@T("No mempool snapshots are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        @foreach (var card in Cards())
+        {
+            <div class="col-6 col-lg-4 col-xl">
+                <div class="card h-100"><div class="card-body">
+                    <div class="stat-label">@card.Label</div>
+                    <div class="stat-value">@card.Value</div>
+                </div></div>
+            </div>
+        }
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Metric")">
+                    @foreach (var metric in ChartMetrics)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(metric == _metric ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(metric == _metric)"
+                                @onclick="() => _metric = metric">@Label(metric)</button>
+                    }
+                </div>
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+
+            <SeriesLineChart Points="_points" Format="v => Format(_metric, v)" AriaLabel="@F("{0} over the chosen range", Label(_metric))" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("The chart starts with the first snapshot that was stored, so a short history is expected for a new metric.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("The latest 30 snapshots")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.BitcoinMempoolTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Day")</th>
+                            <th scope="col" class="text-end">@T("Fastest fee")</th>
+                            <th scope="col" class="text-end">@T("1-hour fee")</th>
+                            <th scope="col" class="text-end">@T("Economy fee")</th>
+                            <th scope="col" class="text-end">@T("Transactions waiting")</th>
+                            <th scope="col" class="text-end">@T("Mempool size")</th>
+                            <th scope="col" class="text-end">@T("Lightning nodes")</th>
+                            <th scope="col" class="text-end">@T("Lightning capacity")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var day in _days.TakeLast(30).Reverse())
+                        {
+                            <tr>
+                                <th scope="row">@day.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</th>
+                                <td class="text-end">@Cell(MempoolMetric.FastestFee, day)</td>
+                                <td class="text-end">@Cell(MempoolMetric.HourFee, day)</td>
+                                <td class="text-end">@Cell(MempoolMetric.EconomyFee, day)</td>
+                                <td class="text-end">@Cell(MempoolMetric.MempoolTransactions, day)</td>
+                                <td class="text-end">@Cell(MempoolMetric.MempoolVsize, day)</td>
+                                <td class="text-end">@Count(day.LightningNodes)</td>
+                                <td class="text-end">@Cell(MempoolMetric.LightningCapacity, day)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("Fees are in satoshis per virtual byte, the size of a transaction. The mempool size is the total virtual size of the waiting transactions, in megavirtual bytes. Lightning capacity is the total of the public channels, in bitcoin. This page is not investment advice.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The figures come from mempool.space and may be late or incomplete.")
+                <a href="https://mempool.space" target="_blank" rel="noopener noreferrer">mempool.space</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private static readonly MempoolMetric[] ChartMetrics =
+    [
+        MempoolMetric.FastestFee,
+        MempoolMetric.HourFee,
+        MempoolMetric.EconomyFee,
+        MempoolMetric.MempoolTransactions,
+        MempoolMetric.MempoolVsize,
+        MempoolMetric.LightningCapacity,
+    ];
+
+    private IReadOnlyList<BitcoinMempoolDay> _days = [];
+
+    private MempoolMetric _metric = MempoolMetric.FastestFee;
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized() => _days = Mempool.History;
+
+    private IReadOnlyList<SeriesPoint> _points =>
+        SeriesRange.Points(_days, day => day.Date, day => MempoolMetrics.ValueOf(day, _metric), _range);
+
+    private List<(string Label, string Value)> Cards() =>
+    [
+        (T("Fastest fee"), Format(MempoolMetric.FastestFee, Latest(MempoolMetric.FastestFee))),
+        (T("1-hour fee"), Format(MempoolMetric.HourFee, Latest(MempoolMetric.HourFee))),
+        (T("Economy fee"), Format(MempoolMetric.EconomyFee, Latest(MempoolMetric.EconomyFee))),
+        (T("Transactions waiting"), Format(MempoolMetric.MempoolTransactions, Latest(MempoolMetric.MempoolTransactions))),
+        (T("Mempool size"), Format(MempoolMetric.MempoolVsize, Latest(MempoolMetric.MempoolVsize))),
+        (T("Lightning capacity"), Format(MempoolMetric.LightningCapacity, Latest(MempoolMetric.LightningCapacity))),
+    ];
+
+    private decimal? Latest(MempoolMetric metric) => SeriesRange.Latest(_days, day => MempoolMetrics.ValueOf(day, metric));
+
+    private string Cell(MempoolMetric metric, BitcoinMempoolDay day) =>
+        MempoolMetrics.ValueOf(day, metric) is { } value ? Format(metric, value) : "–";
+
+    private static string Count(decimal? value) => value is { } number ? number.ToString("#,##0", CultureInfo.CurrentCulture) : "–";
+
+    private static string Label(MempoolMetric metric) => metric switch
+    {
+        MempoolMetric.FastestFee => T("Fastest fee"),
+        MempoolMetric.HourFee => T("1-hour fee"),
+        MempoolMetric.EconomyFee => T("Economy fee"),
+        MempoolMetric.MempoolTransactions => T("Transactions waiting"),
+        MempoolMetric.MempoolVsize => T("Mempool size"),
+        _ => T("Lightning capacity"),
+    };
+
+    /// <summary>A value in the unit the page shows it in: sat/vB for fees, a count, megavirtual bytes, or bitcoin.</summary>
+    private static string Format(MempoolMetric metric, decimal? value)
+    {
+        if (value is not { } number)
+        {
+            return "–";
+        }
+
+        return metric switch
+        {
+            MempoolMetric.MempoolVsize => number.ToString("#,##0.0", CultureInfo.CurrentCulture) + " MvB",
+            MempoolMetric.LightningCapacity => number.ToString("#,##0", CultureInfo.CurrentCulture) + " BTC",
+            MempoolMetric.MempoolTransactions => number.ToString("#,##0", CultureInfo.CurrentCulture),
+            _ => number.ToString("#,##0.0", CultureInfo.CurrentCulture) + " sat/vB",
+        };
+    }
+}

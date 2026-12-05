@@ -264,4 +264,21 @@ public static class TestIds
     public const string CryptoTaxMap = "crypto-tax-map";
     public const string CryptoTaxDetail = "crypto-tax-detail";
     public const string CryptoTaxTable = "crypto-tax-table";
+
+    public const string BitcoinMempoolHeading = "bitcoin-mempool-heading";
+    public const string BitcoinMempoolTable = "bitcoin-mempool-table";
+    public const string EthereumHeading = "ethereum-heading";
+    public const string EthereumTable = "ethereum-table";
+    public const string SupplyHeading = "supply-heading";
+    public const string SupplyTable = "supply-table";
+    public const string DerivativesHeading = "derivatives-heading";
+    public const string DerivativesTable = "derivatives-table";
+    public const string FearGreedHeading = "fear-greed-heading";
+    public const string FearGreedTable = "fear-greed-table";
+    public const string StablecoinsHeading = "stablecoins-heading";
+    public const string StablecoinsTable = "stablecoins-table";
+    public const string SecurityHeading = "security-heading";
+    public const string SecurityTable = "security-table";
+    public const string EnergyHeading = "energy-heading";
+    public const string EnergyTable = "energy-table";
 }

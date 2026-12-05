@@ -1,0 +1,160 @@
+@page "/stablecoins"
+@using System.Globalization
+@using CryptoDashboard.Application.Stablecoins
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Stablecoins
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IStablecoins Coins
+
+<PageTitle>@T("Stablecoins") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.StablecoinsHeading">@T("Stablecoins")</h1>
+    <p class="page-lead">
+        @T("Stablecoins are tokens that aim to stay at one US dollar. Their total value shows how much money is parked in crypto, and the price of each one shows how well it keeps its peg.")
+    </p>
+    @if (_totals.Count > 0)
+    {
+        <p class="small text-muted">@F("Latest day: {0}.", _totals[^1].Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_totals.Count == 0 && _largest.Count == 0)
+{
+    <div class="alert alert-warning">@T("No stablecoin figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-4">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Total value")</div>
+                <div class="stat-value">@Billions(_latestTotal)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-4">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Change over 30 days")</div>
+                <div class="stat-value">@Change(_change30)</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-4">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Change over 1 year")</div>
+                <div class="stat-value">@Change(_change365)</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+            <SeriesLineChart Points="_points" Format="BillionsText" AriaLabel="@T("Total value of the stablecoins over the chosen range")" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("The chart shows the total value of all the stablecoins that DefiLlama tracks, in US dollars.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("The largest stablecoins")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.StablecoinsTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Coin")</th>
+                            <th scope="col">@T("Name")</th>
+                            <th scope="col" class="text-end">@T("Value")</th>
+                            <th scope="col" class="text-end">@T("Price")</th>
+                            <th scope="col" class="text-end">@T("Off the peg")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var coin in _largest)
+                        {
+                            <tr>
+                                <th scope="row">@coin.Symbol</th>
+                                <td>@coin.Name</td>
+                                <td class="text-end">@Billions(coin.CirculatingUsd)</td>
+                                <td class="text-end">@(coin.Price is { } price ? price.ToString("0.0000", CultureInfo.CurrentCulture) + " USD" : "–")</td>
+                                <td class="text-end">@(coin.PegDeviation is { } deviation ? (deviation * 100m).ToString("+0.00;-0.00;0.00", CultureInfo.CurrentCulture) + " %" : "–")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("A price a little above or below one dollar is normal; a large gap that lasts is a warning that the peg is under strain. This page is not investment advice.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The figures come from DefiLlama and may be late or incomplete.")
+                <a href="https://defillama.com/stablecoins" target="_blank" rel="noopener noreferrer">DefiLlama</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<StablecoinDay> _totals = [];
+
+    private IReadOnlyList<StablecoinSnapshot> _largest = [];
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized()
+    {
+        _totals = Coins.TotalHistory;
+        _largest = Coins.Largest.Count == 0
+            ? []
+            : Coins.Largest.Where(coin => coin.Date == Coins.Largest[^1].Date).ToList();
+    }
+
+    private IReadOnlyList<SeriesPoint> _points =>
+        SeriesRange.Points(_totals, day => day.Date, day => day.TotalUsd, _range);
+
+    private decimal? _latestTotal => _totals.Count == 0 ? null : _totals[^1].TotalUsd;
+
+    private decimal? _change30 => ChangeSince(30);
+
+    private decimal? _change365 => ChangeSince(365);
+
+    // The change in total value from the last day on or before the given number of days ago, as a fraction.
+    private decimal? ChangeSince(int days)
+    {
+        if (_totals.Count == 0)
+        {
+            return null;
+        }
+
+        var latest = _totals[^1];
+        var earlier = _totals.LastOrDefault(day => day.Date <= latest.Date.AddDays(-days));
+        return earlier is null || earlier.TotalUsd == 0m ? null : latest.TotalUsd / earlier.TotalUsd - 1m;
+    }
+
+    private static string Change(decimal? fraction) =>
+        fraction is { } change ? (change * 100m).ToString("+0.0;-0.0;0.0", CultureInfo.CurrentCulture) + " %" : "–";
+
+    private static string BillionsText(decimal value) => Billions(value);
+
+    private static string Billions(decimal? value) =>
+        value is { } usd ? (usd / 1_000_000_000m).ToString("#,##0.0", CultureInfo.CurrentCulture) + " bn USD" : "–";
+}

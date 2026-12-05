@@ -1,0 +1,125 @@
+@page "/fear-greed"
+@using System.Globalization
+@using CryptoDashboard.Application.Sentiment
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Sentiment
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IFearGreedIndex Sentiment
+
+<PageTitle>@T("Fear and greed index") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.FearGreedHeading">@T("Fear and greed index")</h1>
+    <p class="page-lead">
+        @T("A score from 0 to 100 that sums up the mood of crypto investors: near 0 is extreme fear, near 100 is extreme greed. Extreme moods have often come before a change in the price, but the index is not a signal to trade.")
+    </p>
+</header>
+
+@if (_days.Count == 0)
+{
+    <div class="alert alert-warning">@T("No fear and greed figures are embedded in this build.")</div>
+}
+else
+{
+    var latest = _days[^1];
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@F("Latest value, {0}", latest.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</div>
+                <div class="stat-value" data-testid="fear-greed-value">@latest.Value</div>
+                <div>@Label(FearGreedClassifier.Classify(latest.Value))</div>
+            </div></div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Yesterday")</div>
+                <div class="stat-value">@(_days.Count > 1 ? _days[^2].Value.ToString(CultureInfo.CurrentCulture) : "–")</div>
+                <div>@(_days.Count > 1 ? Label(FearGreedClassifier.Classify(_days[^2].Value)) : "")</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+            <SeriesLineChart Points="_points" Format="ScoreText" AriaLabel="@T("The fear and greed index over the chosen range")" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("The scale runs from 0 (extreme fear) to 100 (extreme greed). Fear is from 25 to 44, neutral from 45 to 54, greed from 55 to 74.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("The latest 30 days")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.FearGreedTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Day")</th>
+                            <th scope="col" class="text-end">@T("Value")</th>
+                            <th scope="col">@T("Mood")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var day in _days.TakeLast(30).Reverse())
+                        {
+                            <tr>
+                                <th scope="row">@day.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</th>
+                                <td class="text-end">@day.Value</td>
+                                <td>@Label(FearGreedClassifier.Classify(day.Value))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The index combines volatility, trading volume, social media, surveys and the dominance of Bitcoin. This page is not investment advice.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The figures come from alternative.me and may be late or incomplete.")
+                <a href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener noreferrer">alternative.me</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<FearGreedDay> _days = [];
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized() => _days = Sentiment.History;
+
+    private IReadOnlyList<SeriesPoint> _points =>
+        SeriesRange.Points(_days, day => day.Date, day => day.Value, _range);
+
+    private static string ScoreText(decimal value) => value.ToString("0", CultureInfo.CurrentCulture);
+
+    private static string Label(FearGreedLevel level) => level switch
+    {
+        FearGreedLevel.ExtremeFear => T("Extreme fear"),
+        FearGreedLevel.Fear => T("Fear"),
+        FearGreedLevel.Neutral => T("Neutral"),
+        FearGreedLevel.Greed => T("Greed"),
+        _ => T("Extreme greed"),
+    };
+}

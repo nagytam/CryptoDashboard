@@ -1,4 +1,5 @@
 using CryptoUpdater;
+using CryptoUpdater.Market;
 
 // CryptoUpdater: downloads daily OHLCV candles from three daily sources and maintains one history file per
 // coin and source, e.g. BTCUSDT.txt.gz (Yahoo Finance chart API, in the output directory),
@@ -106,9 +107,27 @@ using CryptoUpdater;
 //   Provider;Fixed1Y;...;Fixed15Y;Variable;AsOf
 //   acrevis Bank;;1.85;1.90;...;2.10;;2.75;2026-12-04
 //
+// The market sources (CryptoUpdater/Market, see MarketDataUpdater). Each is one file, gzip-compressed, with a header line:
+//   network/BitcoinMempool.txt.gz   mempool.space: one snapshot a day of the fee tiers, the mempool and the Lightning Network.
+//     Date;FastestFeeSatVb;HalfHourFeeSatVb;HourFeeSatVb;EconomyFeeSatVb;MempoolTransactions;MempoolVsizeMvb;LightningNodes;LightningChannels;LightningCapacityBtc
+//   network/Ethereum.txt.gz         Blockscout: the daily transactions, and the gas prices and base fee of the day of the run.
+//     Date;Transactions;GasSlowGwei;GasAverageGwei;GasFastGwei;BaseFeeGwei
+//   supply/CoinSupply.txt.gz        CoinGecko: the circulating, total and maximum supply of each coin, one row a coin and day.
+//     Date;Symbol;CirculatingSupply;TotalSupply;MaxSupply
+//   derivatives/Derivatives.txt.gz  Binance futures: the daily average funding rate, the open interest in USD and the long/short ratio.
+//     Date;Symbol;FundingRate;OpenInterestUsd;LongShortRatio
+//   sentiment/FearGreed.txt.gz      alternative.me: the Crypto Fear and Greed Index, the whole history.
+//     Date;Value
+//   stablecoins/TotalStablecoins.txt.gz  DefiLlama: the total value of the stablecoins by day, in US dollars.
+//     Date;TotalUsd
+//   stablecoins/TopStablecoins.txt.gz    DefiLlama: the ten largest stablecoins at each run, with their price.
+//     Date;Symbol;Name;CirculatingUsd;Price
+//   security/Hacks.txt.gz           DefiLlama: the known hacks and exploits, the whole list, newest first.
+//     Date;Name;Classification;Technique;AmountUsd;Chains;ReturnedUsd
+//
 // The code is split by responsibility: UpdaterOptions (arguments), UpdateRunner (the run and its failure handling),
 // Candles/ (one ICandleSource per provider), History/ (reading, checking and writing a coin's history file),
-// Fred/ (the FRED series), Stocks/ (the stock market: the company list, its quotes and its candles), Holders/ (the largest
+// Fred/ (the FRED series), Market/ (the mempool, Ethereum, supply, derivatives, sentiment, stablecoin and security sources), Stocks/ (the stock market: the company list, its quotes and its candles), Holders/ (the largest
 // holder of each coin, one IHolderSource per coin) and GzipFile (the compressed files).
 
 if (!UpdaterOptions.TryParse(args, out var options, out var error))
@@ -190,5 +209,5 @@ var commodityUpdater = new CommodityUpdater(
 // The Bitcoin network figures from blockchain.info, in network/BitcoinNetwork.txt.gz.
 var networkUpdater = new BitcoinNetworkUpdater(http);
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, commodityUpdater, networkUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http));
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, commodityUpdater, networkUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http), new MarketDataUpdater(outputDir, http));
 return await runner.RunAsync(symbols, candleTargets, fredTargets);
