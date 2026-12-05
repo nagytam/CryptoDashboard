@@ -1,0 +1,118 @@
+@page "/chain-tvl"
+@using System.Globalization
+@using CryptoDashboard.Application.Chains
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Chains
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IChainTvl ChainValues
+
+<PageTitle>@T("Value locked by chain") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Other blockchains")</span>
+    <h1 data-testid="@TestIds.ChainTvlHeading">@T("Value locked by chain")</h1>
+    <p class="page-lead">
+        @T("The value locked in the DeFi protocols of each blockchain: the money deposited in lending, trading and other applications on it, in US dollars. The chains are ranked by their value on the latest day.")
+    </p>
+</header>
+
+@if (_ranking.Count == 0)
+{
+    <div class="alert alert-warning">@T("No chain figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body table-responsive">
+            <table class="table table-sm align-middle mb-0" data-testid="@TestIds.ChainTvlTable">
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Rank")</th>
+                        <th scope="col">@T("Chain")</th>
+                        <th scope="col" class="text-end">@T("Value locked")</th>
+                        <th scope="col" class="text-end">@T("Share")</th>
+                        <th scope="col" class="text-end">@T("7 days")</th>
+                        <th scope="col" class="text-end">@T("30 days")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ var rank = 0; }
+                    @foreach (var row in _ranking)
+                    {
+                        rank++;
+                        <tr>
+                            <td>@rank</td>
+                            <td class="fw-semibold">@row.Chain</td>
+                            <td class="text-end">@MarketFormat.Billions(row.Tvl)</td>
+                            <td class="text-end">@row.Share.ToString("0.0%", CultureInfo.CurrentCulture)</td>
+                            <td class="text-end">@MarketFormat.Percent(row.Change7d)</td>
+                            <td class="text-end">@MarketFormat.Percent(row.Change30d)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end mb-3">
+                <div class="col-md-4">
+                    <label for="chain-select" class="form-label">@T("Chain")</label>
+                    <select id="chain-select" class="form-select" @onchange="OnChainChanged">
+                        @foreach (var row in _ranking)
+                        {
+                            <option value="@row.Chain" selected="@(row.Chain == _chain)">@row.Chain</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-8">
+                    <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                        @foreach (var range in SeriesRange.Options)
+                        {
+                            <button type="button"
+                                    class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                    aria-pressed="@(range == _range)"
+                                    @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                        }
+                    </div>
+                </div>
+            </div>
+            <SeriesLineChart Points="_points" Format="BillionsText" AriaLabel="@T("The value locked in DeFi on the chosen chain over the chosen range")" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("One point a day, from DefiLlama. The value follows the prices of the tokens held, so it moves with the market as well as with the deposits.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The chains shown are the ones tracked by the updater. Value locked is a measure of use, not of value: it counts the tokens deposited in the protocols at their current prices, and the same tokens can be counted in more than one protocol. This page is not investment advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<ChainTvlDay> _rows = [];
+    private IReadOnlyList<ChainRank> _ranking = [];
+    private string _chain = string.Empty;
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized()
+    {
+        _rows = ChainValues.History;
+        _ranking = ChainTvlRanking.Latest(_rows);
+        _chain = _ranking.FirstOrDefault()?.Chain ?? string.Empty;
+    }
+
+    private IReadOnlyList<SeriesPoint> _points =>
+        SeriesRange.Points(_rows.Where(row => row.Chain == _chain).ToList(), day => day.Date, day => day.Tvl, _range);
+
+    private void OnChainChanged(ChangeEventArgs args) => _chain = args.Value?.ToString() ?? _chain;
+
+    private static string BillionsText(decimal value) => MarketFormat.Billions(value);
+}

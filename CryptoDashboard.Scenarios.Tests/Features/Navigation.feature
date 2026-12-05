@@ -49,6 +49,11 @@ Feature: Navigation
       | bitcoin-network | Bitcoin network   |
       | block-explorer | Block explorer     |
       | crypto-tax     | Crypto tax         |
+      | hash-price    | Hash price and miner profitability |
+      | options        | Options            |
+      | solana         | Solana network     |
+      | chain-tvl      | Value locked by chain |
+      | spot-bitcoin-etfs | Spot Bitcoin ETFs |
 
   Scenario: An unknown address explains that the page was not found
     Given I open the page "no-such-page"

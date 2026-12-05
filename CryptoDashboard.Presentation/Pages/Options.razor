@@ -1,0 +1,135 @@
+@page "/options"
+@using System.Globalization
+@using CryptoDashboard.Application.Derivatives
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Derivatives
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IOptionsMarket OptionsData
+
+<PageTitle>@T("Options") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Derivatives")</span>
+    <h1 data-testid="@TestIds.OptionsHeading">@T("Options")</h1>
+    <p class="page-lead">
+        @T("The options market of bitcoin and ether on Deribit, the largest venue for options: the open interest of the calls and the puts, their volume, the price of the underlying and the implied volatility of the at-the-money options that expire in about 30 days.")
+    </p>
+</header>
+
+@if (_days.Count == 0)
+{
+    <div class="alert alert-warning">@T("No options figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="btn-group segmented" role="group" aria-label="@T("Currency")" data-testid="@TestIds.OptionsCurrency">
+                @foreach (var currency in _currencies)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(currency == _currency ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(currency == _currency)"
+                            @onclick="() => _currency = currency">@currency</button>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (_latest is { } latest)
+    {
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="card h-100"><div class="card-body">
+                    <div class="stat-label">@T("Price of the underlying")</div>
+                    <div class="stat-value">@MarketFormat.Usd(latest.SpotUsd, "#,##0.00")</div>
+                </div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card h-100"><div class="card-body">
+                    <div class="stat-label">@T("Open interest")</div>
+                    <div class="stat-value">@MarketFormat.Billions(latest.TotalOpenInterestUsd)</div>
+                    <div class="small text-muted">@F("calls {0}, puts {1}", MarketFormat.Billions(latest.CallOpenInterestUsd), MarketFormat.Billions(latest.PutOpenInterestUsd))</div>
+                </div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card h-100"><div class="card-body">
+                    <div class="stat-label">@T("Puts over calls, open interest")</div>
+                    <div class="stat-value">@(latest.PutCallOpenInterestRatio is { } ratio ? ratio.ToString("0.00", CultureInfo.CurrentCulture) : "–")</div>
+                    <div class="small text-muted">@T("above 1: more puts are open than calls")</div>
+                </div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card h-100"><div class="card-body">
+                    <div class="stat-label">@T("Implied volatility, 30 days")</div>
+                    <div class="stat-value">@(latest.ImpliedVolatility30d is { } iv ? iv.ToString("0.0", CultureInfo.CurrentCulture) + " %" : "–")</div>
+                    <div class="small text-muted">@T("a year, at the money")</div>
+                </div></div>
+            </div>
+        </div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+            <h2 class="h6">@T("Implied volatility, 30 days")</h2>
+            <SeriesLineChart Points="_volatility" Format="PercentText" AriaLabel="@T("The 30-day implied volatility of the chosen currency over the chosen range")" />
+            <h2 class="h6 mt-4">@T("Puts over calls, open interest")</h2>
+            <SeriesLineChart Points="_putCall" Format="RatioText" AriaLabel="@T("The put to call open interest ratio of the chosen currency over the chosen range")" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("One point a day, from the order book at the time of the update. The volatility is the average of the call and the put at the strike nearest the price, in the expiry nearest 30 days ahead.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("Implied volatility is the market's forecast of the size of the price moves, not a forecast of their direction. Open interest is the contracts that are still open, valued at the price of the underlying. This page is not investment advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<OptionsDay> _all = [];
+    private IReadOnlyList<string> _currencies = [];
+    private string _currency = "BTC";
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized()
+    {
+        _all = OptionsData.History;
+        _currencies = _all.Select(day => day.Currency).Distinct().Order(StringComparer.Ordinal).ToList();
+        if (_currencies.Count > 0 && !_currencies.Contains(_currency))
+        {
+            _currency = _currencies[0];
+        }
+    }
+
+    private IReadOnlyList<OptionsDay> _days => _all.Where(day => day.Currency == _currency).ToList();
+
+    private OptionsDay? _latest => _days.Count == 0 ? null : _days[^1];
+
+    private IReadOnlyList<SeriesPoint> _volatility =>
+        SeriesRange.Points(_days, day => day.Date, day => day.ImpliedVolatility30d, _range);
+
+    private IReadOnlyList<SeriesPoint> _putCall =>
+        SeriesRange.Points(_days, day => day.Date, day => day.PutCallOpenInterestRatio, _range);
+
+    private static string PercentText(decimal value) => value.ToString("0.0", CultureInfo.CurrentCulture) + " %";
+
+    private static string RatioText(decimal value) => value.ToString("0.00", CultureInfo.CurrentCulture);
+}

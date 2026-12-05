@@ -3526,4 +3526,508 @@
   <data name="The network, supply, futures, sentiment, stablecoin and security pages show figures from the sources below. Their figures are retrieved ahead of time and embedded in the app." xml:space="preserve">
     <value>A hálózati, kínálati, határidős, hangulati, stablecoin- és biztonsági oldalak az alábbi forrásokból származó adatokat mutatnak. Az adatokat előre lekérjük, és beépítjük az alkalmazásba.</value>
   </data>
+  <data name="10-year yield" xml:space="preserve">
+    <value>10 éves hozam</value>
+  </data>
+  <data name="2% to 4%" xml:space="preserve">
+    <value>2% és 4% között</value>
+  </data>
+  <data name="4% to 6%" xml:space="preserve">
+    <value>4% és 6% között</value>
+  </data>
+  <data name="6% to 8%" xml:space="preserve">
+    <value>6% és 8% között</value>
+  </data>
+  <data name="8% and over" xml:space="preserve">
+    <value>8% felett</value>
+  </data>
+  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for all. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Az érték az index pénznemében értendő, az értékeket nem váltjuk át. A változás az utolsó nap záróárának és a kiválasztott időszak kezdetén lévő záróárnak a különbsége: 1 napnál az előző nap, minden másnál a történet első napja. Az adatok ebbe a verzióba beágyazott pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="Active addresses" xml:space="preserve">
+    <value>Aktív címek</value>
+  </data>
+  <data name="Average Säule 3a account rate" xml:space="preserve">
+    <value>A 3a pillér számlák átlagos kamata</value>
+  </data>
+  <data name="Bitcoin" xml:space="preserve">
+    <value>Bitcoin</value>
+  </data>
+  <data name="Blocks received this visit ({0})" xml:space="preserve">
+    <value>Ezen a látogatáson érkezett blokkok ({0})</value>
+  </data>
+  <data name="Break-even bitcoin price" xml:space="preserve">
+    <value>Nullszaldós bitcoinárfolyam</value>
+  </data>
+  <data name="Chain" xml:space="preserve">
+    <value>Blokklánc</value>
+  </data>
+  <data name="Choose a country" xml:space="preserve">
+    <value>Válasszon egy országot</value>
+  </data>
+  <data name="Choose a country on the map or in the list to read its summary." xml:space="preserve">
+    <value>Válasszon egy országot a térképen vagy a listából az összefoglaló megtekintéséhez.</value>
+  </data>
+  <data name="Commodity" xml:space="preserve">
+    <value>Nyersanyag</value>
+  </data>
+  <data name="Commodity and Bitcoin network data sources" xml:space="preserve">
+    <value>A nyersanyagok és a Bitcoin-hálózat adatforrásai</value>
+  </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Kapcsolódva</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Kapcsolódás</value>
+  </data>
+  <data name="Countries shown in grey do not have a summary yet." xml:space="preserve">
+    <value>A szürkével jelölt országoknak még nincs összefoglalójuk.</value>
+  </data>
+  <data name="Countries shown in grey have no recent figure. Countries without an outline on the map are listed in the table." xml:space="preserve">
+    <value>A szürkével jelölt országoknak nincs friss adatuk. A térképen körvonal nélküli országok a táblázatban szerepelnek.</value>
+  </data>
+  <data name="Days without a figure from the source are left out of the chart." xml:space="preserve">
+    <value>A forrásban adat nélküli napok nem szerepelnek a grafikonon.</value>
+  </data>
+  <data name="Derivatives" xml:space="preserve">
+    <value>Derivatívák</value>
+  </data>
+  <data name="Derivatives and ETFs" xml:space="preserve">
+    <value>Derivatívák és ETF-ek</value>
+  </data>
+  <data name="Difficulty" xml:space="preserve">
+    <value>Nehézség</value>
+  </data>
+  <data name="Dollar volume" xml:space="preserve">
+    <value>Dollárforgalom</value>
+  </data>
+  <data name="Dollar volume, latest day" xml:space="preserve">
+    <value>Dollárforgalom, utolsó nap</value>
+  </data>
+  <data name="Each point is the gross daily revenue of the network per terahash per second, from the day's hash rate, fees and bitcoin price. Before the pool fee, the hardware and the electricity." xml:space="preserve">
+    <value>Minden pont a hálózat napi bruttó bevétele terahash/másodpercenként, a napi hashrátából, díjakból és bitcoinárfolyamból számítva. A poolalapú díj, a hardver és az áram levonása előtt.</value>
+  </data>
+  <data name="Electricity cost" xml:space="preserve">
+    <value>Áramköltség</value>
+  </data>
+  <data name="Electricity price, USD per kWh" xml:space="preserve">
+    <value>Áramár, USD/kWh</value>
+  </data>
+  <data name="Epoch" xml:space="preserve">
+    <value>Korszak</value>
+  </data>
+  <data name="Fees (BTC)" xml:space="preserve">
+    <value>Díjak (BTC)</value>
+  </data>
+  <data name="Fees (USD)" xml:space="preserve">
+    <value>Díjak (USD)</value>
+  </data>
+  <data name="Found at" xml:space="preserve">
+    <value>Megtalálva ekkor</value>
+  </data>
+  <data name="Fund" xml:space="preserve">
+    <value>Alap</value>
+  </data>
+  <data name="Gains exempt for private investors" xml:space="preserve">
+    <value>Magánbefektetőknek adómentes nyereségek</value>
+  </data>
+  <data name="Gains from selling or swapping" xml:space="preserve">
+    <value>Eladásból vagy cseréből származó nyereség</value>
+  </data>
+  <data name="Gains taxed" xml:space="preserve">
+    <value>Adózott nyereségek</value>
+  </data>
+  <data name="Hash price and miner profitability" xml:space="preserve">
+    <value>Hashár és bányászati jövedelmezőség</value>
+  </data>
+  <data name="Hash price, latest day" xml:space="preserve">
+    <value>Hashár, utolsó nap</value>
+  </data>
+  <data name="Hash rate" xml:space="preserve">
+    <value>Hashráta</value>
+  </data>
+  <data name="Height" xml:space="preserve">
+    <value>Magasság</value>
+  </data>
+  <data name="Highest Säule 3a account rate" xml:space="preserve">
+    <value>A 3a pillér számlák legmagasabb kamata</value>
+  </data>
+  <data name="Holding period" xml:space="preserve">
+    <value>Tartási idő</value>
+  </data>
+  <data name="How the tax rules of each country treat a private investor's crypto gains, on a world map. Click a country to read its summary, or choose one from the list below the map." xml:space="preserve">
+    <value>Hogyan kezeli az egyes országok adószabályai egy magánbefektető kriptonyereségét, világtérképen. Kattintson egy országra az összefoglaló megtekintéséhez, vagy válasszon egyet a térkép alatti listából.</value>
+  </data>
+  <data name="Implied volatility is the market's forecast of the size of the price moves, not a forecast of their direction. Open interest is the contracts that are still open, valued at the price of the underlying. This page is not investment advice." xml:space="preserve">
+    <value>Az implied volatilitás a piac várakozása az árfolyammozgások nagyságáról, nem azok irányáról. A nyitott pozíció a még nyitva lévő szerződések, az alapeszköz árán értékelve. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="Implied volatility, 30 days" xml:space="preserve">
+    <value>Implied volatilitás, 30 nap</value>
+  </data>
+  <data name="Joules per terahash: a lower number is more efficient hardware." xml:space="preserve">
+    <value>Joule terahashenként: minél alacsonyabb a szám, annál hatékonyabb a hardver.</value>
+  </data>
+  <data name="Latest block height" xml:space="preserve">
+    <value>Legutolsó blokkmagasság</value>
+  </data>
+  <data name="Latest monthly observation: {0}." xml:space="preserve">
+    <value>Legutolsó havi adat: {0}.</value>
+  </data>
+  <data name="Live Bitcoin block data source" xml:space="preserve">
+    <value>Az élő Bitcoin-blokkadatok forrása</value>
+  </data>
+  <data name="Live data source" xml:space="preserve">
+    <value>Élő adatforrás</value>
+  </data>
+  <data name="Mined by" xml:space="preserve">
+    <value>Bányászta</value>
+  </data>
+  <data name="NSA: quantum-resistant algorithm requirements" xml:space="preserve">
+    <value>NSA: kvantumálló algoritmusok követelményei</value>
+  </data>
+  <data name="No ETF figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazva ETF-adatok.</value>
+  </data>
+  <data name="No Solana network figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazva Solana-hálózati adatok.</value>
+  </data>
+  <data name="No Säule 3a account rates are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazva a 3a pillér számláinak kamatai.</value>
+  </data>
+  <data name="No block has arrived yet. A new block is found about every ten minutes, so the first one can take a while." xml:space="preserve">
+    <value>Még nem érkezett blokk. Körülbelül tízpercenként találnak új blokkot, így az első eltarthat egy ideig.</value>
+  </data>
+  <data name="No chain figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazva blokklánc-adatok.</value>
+  </data>
+  <data name="No figures for this commodity are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazva ehhez a nyersanyaghoz tartozó adatok.</value>
+  </data>
+  <data name="No options figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazva opciós adatok.</value>
+  </data>
+  <data name="No risk-free rate figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazva kockázatmentes kamatadatok.</value>
+  </data>
+  <data name="No summary yet" xml:space="preserve">
+    <value>Még nincs összefoglaló</value>
+  </data>
+  <data name="Observation" xml:space="preserve">
+    <value>Megfigyelés</value>
+  </data>
+  <data name="Official source" xml:space="preserve">
+    <value>Hivatalos forrás</value>
+  </data>
+  <data name="One point a day, from DefiLlama. The value follows the prices of the tokens held, so it moves with the market as well as with the deposits." xml:space="preserve">
+    <value>Naponta egy pont, a DefiLlamától. Az érték a tartott tokenek árfolyamát követi, ezért a piaccal és a betétekkel együtt mozog.</value>
+  </data>
+  <data name="One point a day, from the order book at the time of the update. The volatility is the average of the call and the put at the strike nearest the price, in the expiry nearest 30 days ahead." xml:space="preserve">
+    <value>Naponta egy pont, a frissítés idején lévő megbízási könyvből. A volatilitás az árfolyamhoz legközelebbi kötési árú call és put átlaga, a 30 napnál legközelebbi lejáratnál.</value>
+  </data>
+  <data name="One point a day: the shares traded of all funds times their closing prices. The funds are listed on the Settings page." xml:space="preserve">
+    <value>Naponta egy pont: az összes alap forgalmazott részvényeinek száma szorozva a záróárakkal. Az alapok a Beállítások oldalon szerepelnek.</value>
+  </data>
+  <data name="Open interest" xml:space="preserve">
+    <value>Nyitott pozíciók</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Opciók</value>
+  </data>
+  <data name="Other blockchains" xml:space="preserve">
+    <value>Egyéb blokkláncok</value>
+  </data>
+  <data name="Pool fee, %" xml:space="preserve">
+    <value>Poolos díj, %</value>
+  </data>
+  <data name="Price of the underlying" xml:space="preserve">
+    <value>Az alapeszköz ára</value>
+  </data>
+  <data name="Profitability is an estimate. It leaves out the cost of the hardware, the pool fee beyond the one entered here, and the change of the difficulty and of the price after the day shown. The electricity is the efficiency times the terahash, at the price entered. This page is not investment advice." xml:space="preserve">
+    <value>A jövedelmezőség becslés. Nem tartalmazza a hardver költségét, a itt megadottnál magasabb poolos díjat, valamint a nehézség és az árfolyam a megjelenített nap után bekövetkező változását. Az áram a hatékonyság szorozva a terahasheggel, a megadott áron. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="Providers paying nothing" xml:space="preserve">
+    <value>Díjmentes szolgáltatók</value>
+  </data>
+  <data name="Puts over calls, open interest" xml:space="preserve">
+    <value>Put-ok a call-okhoz képest, nyitott pozíciók</value>
+  </data>
+  <data name="Rates, thresholds and exemptions change. The official source is the reference, and this page is not investment or tax advice." xml:space="preserve">
+    <value>A kulcsok, küszöbök és mentességek változnak. A hivatalos forrás az irányadó, és ez az oldal nem befektetési vagy adótanács.</value>
+  </data>
+  <data name="Reconnecting" xml:space="preserve">
+    <value>Újracsatlakozás</value>
+  </data>
+  <data name="Regulation and tax" xml:space="preserve">
+    <value>Szabályozás és adózás</value>
+  </data>
+  <data name="Related rates" xml:space="preserve">
+    <value>Kapcsolódó kamatok</value>
+  </data>
+  <data name="Rules unsettled" xml:space="preserve">
+    <value>Szabályok nincsenek lezárva</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Részesedés</value>
+  </data>
+  <data name="Shares traded" xml:space="preserve">
+    <value>Forgalmazott részvények</value>
+  </data>
+  <data name="Size" xml:space="preserve">
+    <value>Méret</value>
+  </data>
+  <data name="Solana network" xml:space="preserve">
+    <value>Solana-hálózat</value>
+  </data>
+  <data name="Spot Bitcoin ETFs" xml:space="preserve">
+    <value>Spot bitcoin ETF-ek</value>
+  </data>
+  <data name="Staking and mining" xml:space="preserve">
+    <value>Staking és bányászat</value>
+  </data>
+  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
+    <value>Még az előző kérdésre válaszol. A megszakításhoz nyomja meg a Leállítás gombot, vagy várja meg a választ.</value>
+  </data>
+  <data name="Stocks and commodities" xml:space="preserve">
+    <value>Részvények és nyersanyagok</value>
+  </data>
+  <data name="Swiss finance" xml:space="preserve">
+    <value>Svájci pénzügyek</value>
+  </data>
+  <data name="Säule 3a account data source" xml:space="preserve">
+    <value>A 3a pillér számláinak adatforrása</value>
+  </data>
+  <data name="Taxed in some cases" xml:space="preserve">
+    <value>Bizonyos esetekben adózik</value>
+  </data>
+  <data name="Technology and security" xml:space="preserve">
+    <value>Technológia és biztonság</value>
+  </data>
+  <data name="The 30-day implied volatility of the chosen currency over the chosen range" xml:space="preserve">
+    <value>A kiválasztott pénznem 30 napos implied volatilitása a kiválasztott időszakban</value>
+  </data>
+  <data name="The Block explorer page streams the newest Bitcoin blocks from the source below. It is not used for prices, and it has no setting to choose." xml:space="preserve">
+    <value>A Blokkböngésző oldal az alábbi forrásból élőben közvetíti a legújabb Bitcoin-blokkokat. Árfolyamokhoz nem használja, és nincs beállítása.</value>
+  </data>
+  <data name="The Commodities page shows the daily closes of the front-month futures contracts from Yahoo Finance. The Bitcoin network page shows the daily figures of the network from blockchain.info. Both are retrieved ahead of time and embedded in the app." xml:space="preserve">
+    <value>A Nyersanyagok oldal a Yahoo Financeból származó, a legközelebbi lejáratú határidős szerződések napi záróárait mutatja. A Bitcoin-hálózat oldal a blockchain.info napi hálózati adatait. Mindkettő előre le van töltve és be van ágyazva az alkalmazásba.</value>
+  </data>
+  <data name="The Solana blockchain from a public node: the transactions it processes each day, its speed, its supply and the number of validators." xml:space="preserve">
+    <value>A Solana-blokklánc nyilvános csomópontról: a naponta feldolgozott tranzakciók, a sebessége, a kínálata és a validátorok száma.</value>
+  </data>
+  <data name="The Swiss 10-year government bond yield is the long-term risk-free benchmark from the Risk-free rate page. A bank account rate usually stays well below it, because the account keeps the money safe and liquid. Money invested in securities can earn more over the long term, with more risk." xml:space="preserve">
+    <value>A svájci 10 éves állampapír hozama a kockázatmentes kamat hosszú távú viszonyítási alapja a Kockázatmentes kamat oldalon. A banki számla kamata általában jóval ez alatt marad, mert a számlán a pénz biztonságban és likvid marad. Az értékpapírba fektetett pénz hosszú távon többet hozhat, nagyobb kockázattal.</value>
+  </data>
+  <data name="The Säule 3a accounts page shows the account rates of the Swiss providers from the source below. They are retrieved ahead of time and embedded in the app, and CryptoUpdater refreshes them with the other data." xml:space="preserve">
+    <value>A 3a pillér számlák oldal a svájci szolgáltatók számláinak kamatait mutatja az alábbi forrásból. Előre le vannak töltve és be vannak ágyazva az alkalmazásba, a CryptoUpdater a többi adattal együtt frissíti őket.</value>
+  </data>
+  <data name="The US Treasury yields of the risk-free benchmark come from the US Treasury through FRED. The rate decision dates of the Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank come from each bank's published calendar, are kept in the app and are not updated automatically. Check them against the bank's own page before relying on them." xml:space="preserve">
+    <value>A kockázatmentes viszonyítási alap amerikai kincstárjegy-hozamai az amerikai Kincstártól származnak, az FRED-en keresztül. A Federal Reserve, a Bank of England, a Svájci Nemzeti Bank és az Európai Központi Bank kamatdöntési dátumai az egyes bankok közzétett naptárából származnak, az alkalmazásban vannak tárolva, és nem frissülnek automatikusan. Támaszkodás előtt ellenőrizze őket az adott bank oldalán.</value>
+  </data>
+  <data name="The US spot Bitcoin exchange-traded funds: their closing price and the shares traded each day, and an estimate of the dollars traded." xml:space="preserve">
+    <value>Az amerikai spot bitcoin tőzsdei alapok: záróárfolyamuk és a naponta forgalmazott részvények, valamint a forgalmazott dollárösszeg becslése.</value>
+  </data>
+  <data name="The assistant stopped after {0} rounds of tool calls without an answer. Try a narrower question." xml:space="preserve">
+    <value>Az asszisztens {0} eszközhívási kör után válasz nélkül leállt. Próbáljon szűkebb kérdést feltenni.</value>
+  </data>
+  <data name="The chains shown are the ones tracked by the updater. Value locked is a measure of use, not of value: it counts the tokens deposited in the protocols at their current prices, and the same tokens can be counted in more than one protocol. This page is not investment advice." xml:space="preserve">
+    <value>A megjelenített blokkláncok azok, amelyeket a frissítő követ. A zárolt érték a használatot méri, nem az értéket: a protokollokba helyezett tokeneket számolja az aktuális áraikon, és ugyanaz a token több protokollban is szerepelhet. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The daily close of the {0} futures contract, in {1} per {2}. Weekends and holidays have no close." xml:space="preserve">
+    <value>A(z) {0} határidős szerződés napi záróára, {1} egységben {2}-enként. Hétvégén és ünnepnapokon nincs záróár.</value>
+  </data>
+  <data name="The daily count is the increase of the total since the day before. The speed is the average of the last hour, recorded once a day." xml:space="preserve">
+    <value>A napi szám az összeg növekedése az előző naphoz képest. A sebesség az utolsó óra átlaga, naponta egyszer rögzítve.</value>
+  </data>
+  <data name="The daily transactions of the Solana network over the chosen range" xml:space="preserve">
+    <value>A Solana-hálózat napi tranzakciói a kiválasztott időszakban</value>
+  </data>
+  <data name="The figures are a snapshot embedded in this app, not live data, and this page is not investment advice. Hash rate is the estimate the network reports, in exahashes per second. Fees are the total paid in the day, in US dollars." xml:space="preserve">
+    <value>Az adatok ebbe az alkalmazásba beágyazott pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács. A hashráta a hálózat által jelentett becslés, exahash/másodpercben. A díjak a napon fizetett összes díj, USD-ben.</value>
+  </data>
+  <data name="The figures are the OECD long-term government bond yield series, published by the Federal Reserve Bank of St. Louis (FRED). They are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>Az adatok az OECD hosszú lejáratú állampapírhozam-sorozata, amelyet a Federal Reserve Bank of St. Louis (FRED) tesz közzé. Ebbe a verzióba beágyazott pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The figures come from blockchain.info and may be late, incomplete or revised." xml:space="preserve">
+    <value>Az adatok a blockchain.info-tól származnak, és késhetnek, hiányosak lehetnek vagy módosulhatnak.</value>
+  </data>
+  <data name="The futures contract is the front month, and it changes at each expiry, so the line can jump where one contract ends and the next begins." xml:space="preserve">
+    <value>A határidős szerződés a legközelebbi lejáratú hónapé, és minden lejáratkor változik, ezért a vonal ugorhat, ahol egy szerződés véget ér és a következő kezdődik.</value>
+  </data>
+  <data name="The hash price is what one terahash per second earns in a day: the block subsidy and the fees of the network, valued at the bitcoin price, divided by the network's hash rate. Set your hardware and electricity price to see what a miner keeps." xml:space="preserve">
+    <value>A hashár az, amit egy terahash másodpercenként egy nap alatt termel: a blokkjutalom és a hálózati díjak, bitcoinárfolyamon értékelve, elosztva a hálózat hashrátájával. Adja meg a hardverét és az áramárat, hogy lássa, mennyit tart meg egy bányász.</value>
+  </data>
+  <data name="The hash price of the Bitcoin network over the chosen range" xml:space="preserve">
+    <value>A Bitcoin-hálózat hashára a kiválasztott időszakban</value>
+  </data>
+  <data name="The health of the Bitcoin network, day by day: the computing power that secures it, how hard mining is, how many transactions and addresses it sees, and the fees paid. Choose a metric to chart it." xml:space="preserve">
+    <value>A Bitcoin-hálózat állapota napról napra: a biztosító számítási teljesítmény, a bányászat nehézsége, a látott tranzakciók és címek száma és a fizetett díjak. Válasszon mutatót a grafikonhoz.</value>
+  </data>
+  <data name="The interest rate of each Swiss provider's Säule 3a account, ranked from the highest rate down. The bars show the rates against the highest one on the list." xml:space="preserve">
+    <value>Minden svájci szolgáltató 3a pillér számlájának kamata, a legmagasabbtól a legalacsonyabb felé rendezve. A sávok a kamatokat a lista legmagasabbjához viszonyítják.</value>
+  </data>
+  <data name="The model returned an empty answer." xml:space="preserve">
+    <value>A modell üres választ adott.</value>
+  </data>
+  <data name="The most common commodities. Select a commodity to show its chart and figures." xml:space="preserve">
+    <value>A leggyakoribb nyersanyagok. Válasszon egy nyersanyagot a grafikonja és adatai megjelenítéséhez.</value>
+  </data>
+  <data name="The newest blocks of the Bitcoin blockchain as the block explorer announces them. A new block is found about every ten minutes. The page keeps the blocks it receives while it is open, and nothing is stored." xml:space="preserve">
+    <value>A Bitcoin-blokklánc legújabb blokkjai, ahogy a blokkböngésző közli őket. Körülbelül tízpercenként találnak új blokkot. Az oldal nyitva tartása alatt a kapott blokkokat megtartja, semmi sincs tárolva.</value>
+  </data>
+  <data name="The options market of bitcoin and ether on Deribit, the largest venue for options: the open interest of the calls and the puts, their volume, the price of the underlying and the implied volatility of the at-the-money options that expire in about 30 days." xml:space="preserve">
+    <value>A bitcoin- és ether-opciós piac a Deribiten, a legnagyobb opciós platformon: a call- és put-opciók nyitott pozíciói, forgalmuk, az alapeszköz ára és a körülbelül 30 nap múlva lejáró, pénzen lévő (at-the-money) opciók implied volatilitása.</value>
+  </data>
+  <data name="The prices are not live: they are retrieved ahead of time from Yahoo Finance and embedded in the app." xml:space="preserve">
+    <value>Az árfolyamok nem élők: előre le vannak töltve a Yahoo Financeból, és be vannak ágyazva az alkalmazásba.</value>
+  </data>
+  <data name="The put to call open interest ratio of the chosen currency over the chosen range" xml:space="preserve">
+    <value>A kiválasztott pénznem put/call nyitott pozíció-aránya a kiválasztott időszakban</value>
+  </data>
+  <data name="The rates are the ones providers showed for their Säule 3a accounts on the date above. They can change at any time, and some providers differ in their conditions, which this list does not show. Check the provider before you open an account." xml:space="preserve">
+    <value>A kamatok azok, amelyeket a szolgáltatók a fenti dátumon a 3a pillér számláikhoz mutattak. Bármikor változhatnak, és egyes szolgáltatók feltételei eltérhetnek, amelyet ez a lista nem mutat. Számlanyitás előtt ellenőrizze a szolgáltatót.</value>
+  </data>
+  <data name="The total dollar volume of the spot Bitcoin ETFs over the chosen range" xml:space="preserve">
+    <value>A spot bitcoin ETF-ek összes dollárforgalma a kiválasztott időszakban</value>
+  </data>
+  <data name="The transactions per second of the Solana network over the chosen range" xml:space="preserve">
+    <value>A Solana-hálózat másodpercenkénti tranzakciói a kiválasztott időszakban</value>
+  </data>
+  <data name="The value locked in DeFi on the chosen chain over the chosen range" xml:space="preserve">
+    <value>A kiválasztott blokkláncon a DeFiben zárolt érték a kiválasztott időszakban</value>
+  </data>
+  <data name="The value locked in the DeFi protocols of each blockchain: the money deposited in lending, trading and other applications on it, in US dollars. The chains are ranked by their value on the latest day." xml:space="preserve">
+    <value>Az egyes blokkláncok DeFi-protokolljaiban zárolt érték: a hitelezési, kereskedési és egyéb alkalmazásokba helyezett pénz, USD-ben. A blokkláncok az utolsó napi értékük szerint vannak sorrendben.</value>
+  </data>
+  <data name="The yield is the 10-year government bond yield, a common long-term proxy for the risk-free rate. It is not a forecast, and the rates of other maturities can differ." xml:space="preserve">
+    <value>A hozam a 10 éves állampapír hozama, a kockázatmentes kamat gyakori hosszú távú helyettesítője. Nem előrejelzés, és más lejáratok kamatai eltérhetnek.</value>
+  </data>
+  <data name="The yield is the OECD long-term government bond series published by the Federal Reserve Bank of St. Louis (FRED), embedded in this build. The rates are a snapshot, not live data, and this page is not investment advice." xml:space="preserve">
+    <value>A hozam az OECD hosszú lejáratú állampapír-sorozata, amelyet a Federal Reserve Bank of St. Louis (FRED) tesz közzé, ebbe a verzióba beágyazva. A kamatok pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The yield of each country's 10-year government bond, on a world map. Darker countries pay more. Hover over a country to see its rate, or read the table below the map." xml:space="preserve">
+    <value>Az egyes országok 10 éves állampapírjának hozama világtérképen. A sötétebb országok többet fizetnek. Vigye az egeret egy országra a kamat megtekintéséhez, vagy olvassa a térkép alatti táblázatot.</value>
+  </data>
+  <data name="The {0} most common commodities: energy, precious and industrial metals, and grains. Each price is the daily close of its front-month futures contract." xml:space="preserve">
+    <value>A {0} leggyakoribb nyersanyag: energia, nemesfémek és ipari fémek, valamint gabonafélék. Minden ár a legközelebbi lejáratú határidős szerződésének napi záróára.</value>
+  </data>
+  <data name="These summaries are a first draft. They have not yet been checked line by line against the official sources linked, and they are not tax advice. Check the official source, and a tax adviser, before you act." xml:space="preserve">
+    <value>Ezek az összefoglalók első vázlatok. A hivatkozott hivatalos forrásokkal még nem vetettük össze őket sorról sorra, és nem adótanácsok. Cselekvés előtt ellenőrizze a hivatalos forrást és egy adótanácsadót.</value>
+  </data>
+  <data name="This chart is on a logarithmic scale, because the hash rate and the difficulty have grown by many times over the years." xml:space="preserve">
+    <value>Ez a grafikon logaritmikus skálán van, mert a hashráta és a nehézség évek alatt sokszorosára nőtt.</value>
+  </data>
+  <data name="This page could not be shown. The other pages still work." xml:space="preserve">
+    <value>Ezt az oldalt nem lehetett megjeleníteni. A többi oldal továbbra is működik.</value>
+  </data>
+  <data name="This page is a snapshot embedded in the app, not live data, and is not investment advice." xml:space="preserve">
+    <value>Ez az oldal az alkalmazásba beágyazott pillanatfelvétel, nem élő adat, és nem befektetési tanács.</value>
+  </data>
+  <data name="This page shows trading volume, not flows. A net flow is the money that went into or out of a fund, and it needs the shares the fund has outstanding each day. The free sources the app can reach do not publish those, so the dollar volume here is the shares traded times the closing price. It measures trading activity and says nothing about whether money came in or went out." xml:space="preserve">
+    <value>Ez az oldal a kereskedési forgalmat mutatja, nem a pénzáramlásokat. A nettó áramlás az alapba be- vagy kiáramló pénz, amelyhez az alap napi forgalomban lévő részvényei kellenek. Az alkalmazás által elérhető ingyenes források ezeket nem teszik közzé, ezért a dollárforgalom itt a forgalmazott részvények szorozva a záróárral. A kereskedési aktivitást méri, és nem mond semmit arról, hogy a pénz be- vagy kiáramlott-e.</value>
+  </data>
+  <data name="Transactions are not the same as economic activity: a transaction can move little value, and a few busy applications can account for most of the count. This page is not investment advice." xml:space="preserve">
+    <value>A tranzakciók nem azonosak a gazdasági aktivitással: egy tranzakció kevés értéket mozgathat, és néhány erősen használt alkalmazás adhatja a szám nagy részét. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="Transactions per day, without votes" xml:space="preserve">
+    <value>Napi tranzakciók, szavazások nélkül</value>
+  </data>
+  <data name="Transactions per second" xml:space="preserve">
+    <value>Tranzakciók másodpercenként</value>
+  </data>
+  <data name="Transactions, latest day" xml:space="preserve">
+    <value>Tranzakciók, utolsó nap</value>
+  </data>
+  <data name="Treatment" xml:space="preserve">
+    <value>Kezelés</value>
+  </data>
+  <data name="Try again" xml:space="preserve">
+    <value>Próbálja újra</value>
+  </data>
+  <data name="Under 2%" xml:space="preserve">
+    <value>2% alatt</value>
+  </data>
+  <data name="Validators" xml:space="preserve">
+    <value>Validátorok</value>
+  </data>
+  <data name="Value locked" xml:space="preserve">
+    <value>Zárolt érték</value>
+  </data>
+  <data name="Value locked by chain" xml:space="preserve">
+    <value>Zárolt érték blokklánconként</value>
+  </data>
+  <data name="Wealth tax" xml:space="preserve">
+    <value>Vagyonadó</value>
+  </data>
+  <data name="World map of crypto tax treatment" xml:space="preserve">
+    <value>A kriptoadózás világtérképe</value>
+  </data>
+  <data name="Your hash rate, TH/s" xml:space="preserve">
+    <value>Az Ön hashrátája, TH/s</value>
+  </data>
+  <data name="Your profit per day" xml:space="preserve">
+    <value>Az Ön napi nyeresége</value>
+  </data>
+  <data name="a year, at the money" xml:space="preserve">
+    <value>évente, at the money</value>
+  </data>
+  <data name="above 1: more puts are open than calls" xml:space="preserve">
+    <value>1 felett: több put van nyitva, mint call</value>
+  </data>
+  <data name="average of the last hour, without votes" xml:space="preserve">
+    <value>az utolsó óra átlaga, szavazások nélkül</value>
+  </data>
+  <data name="calls {0}, puts {1}" xml:space="preserve">
+    <value>call-ok {0}, put-ok {1}</value>
+  </data>
+  <data name="migrosbank.ch (price list)" xml:space="preserve">
+    <value>migrosbank.ch (árlista)</value>
+  </data>
+  <data name="on {0}" xml:space="preserve">
+    <value>ekkor: {0}</value>
+  </data>
+  <data name="per TH/s a day" xml:space="preserve">
+    <value>TH/s naponta</value>
+  </data>
+  <data name="per TH/s a day, before costs" xml:space="preserve">
+    <value>TH/s naponta, költségek előtt</value>
+  </data>
+  <data name="slot {0}" xml:space="preserve">
+    <value>slot {0}</value>
+  </data>
+  <data name="the price at which the network pays only the electricity" xml:space="preserve">
+    <value>az az ár, amelynél a hálózat csak az áramot fizeti meg</value>
+  </data>
+  <data name="total {0} M SOL" xml:space="preserve">
+    <value>összesen {0} M SOL</value>
+  </data>
+  <data name="ubs.com (Mastercard Excellence)" xml:space="preserve">
+    <value>ubs.com (Mastercard Excellence)</value>
+  </data>
+  <data name="ubs.com (credit card fees)" xml:space="preserve">
+    <value>ubs.com (hitelkártya-díjak)</value>
+  </data>
+  <data name="ubs.com (key4)" xml:space="preserve">
+    <value>ubs.com (key4)</value>
+  </data>
+  <data name="ubs.com (price brochure, card fees on page 13)" xml:space="preserve">
+    <value>ubs.com (árfüzet, kártyadíjak a 13. oldalon)</value>
+  </data>
+  <data name="vote accounts, active and delinquent" xml:space="preserve">
+    <value>szavazati számlák, aktív és késedelmes</value>
+  </data>
+  <data name="with a price on the latest day" xml:space="preserve">
+    <value>árral az utolsó napon</value>
+  </data>
+  <data name="without votes" xml:space="preserve">
+    <value>szavazások nélkül</value>
+  </data>
+  <data name="{0} a month at {1} TH/s" xml:space="preserve">
+    <value>{0} havonta, {1} TH/s mellett</value>
+  </data>
+  <data name="{0} closes over the chosen range" xml:space="preserve">
+    <value>{0} záróár a kiválasztott időszakban</value>
+  </data>
+  <data name="{0}%" xml:space="preserve">
+    <value>{0}%</value>
+  </data>
 </root>

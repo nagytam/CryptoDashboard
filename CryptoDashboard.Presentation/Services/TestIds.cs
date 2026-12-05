@@ -282,4 +282,14 @@ public static class TestIds
     public const string SecurityTable = "security-table";
     public const string EnergyHeading = "energy-heading";
     public const string EnergyTable = "energy-table";
+    public const string HashPriceHeading = "hash-price-heading";
+    public const string HashPriceChart = "hash-price-chart";
+    public const string OptionsHeading = "options-heading";
+    public const string OptionsCurrency = "options-currency";
+    public const string SolanaHeading = "solana-heading";
+    public const string SolanaChart = "solana-chart";
+    public const string ChainTvlHeading = "chain-tvl-heading";
+    public const string ChainTvlTable = "chain-tvl-table";
+    public const string EtfHeading = "etf-heading";
+    public const string EtfTable = "etf-table";
 }

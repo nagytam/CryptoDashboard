@@ -215,7 +215,7 @@ Each coin page (`/coin/...`) links to the block explorer of its chain: mempool.s
 XRPScan for XRP. The Bitcoin coin page also links to the live **Block explorer** page (`/block-explorer`). The explorers
 are listed in `CryptoDashboard.Domain/Explorers/BlockExplorer.cs`.
 
-## Networks, supply, futures, sentiment and security
+## Networks, supply, futures, options, ETFs, chains, sentiment and security
 
 Each page is fed by one file that CryptoUpdater writes into `CryptoDashboard.Infrastructure/Data/` on every run (the market
 sources are in `CryptoUpdater/Market/`, run by `MarketDataUpdater`). A failed source keeps its stored file.
@@ -240,8 +240,24 @@ sources are in `CryptoUpdater/Market/`, run by `MarketDataUpdater`). A failed so
   efficiency of the mining hardware, which is an assumption (25 J/TH by default, adjustable on the page). It uses the existing
   blockchain.info figures, so it needs no new file.
 
-Not built: the spot Bitcoin ETF flows (the usual source returns 403 to automated requests) and the token unlock schedules (the
-DefiLlama emissions API needs a paid plan).
+- **Solana network** (`/solana`): the daily transactions without votes, the transactions per second over the last hour, the epoch,
+  the supply and the validators, from a public Solana RPC node (`network/Solana.txt.gz`). The daily count is the difference of the
+  cumulative count between two days.
+- **Value locked by chain** (`/chain-tvl`): the DeFi value locked on eleven blockchains, the whole daily history from DefiLlama
+  (`chains/ChainTvl.txt.gz`). The chains are listed in `CryptoUpdater/Market/ChainTvlUpdater.cs`.
+- **Options** (`/options`): the BTC and ETH options of Deribit, one snapshot a day: the open interest of calls and puts in US
+  dollars, the 24-hour volume, the price of the underlying and the 30-day at-the-money implied volatility
+  (`options/Options.txt.gz`). The volatility uses the expiry nearest 30 days ahead and the strike nearest the price.
+- **Hash price and miner profitability** (`/hash-price`): computed in the browser from the Bitcoin network file and the bitcoin
+  price history, so it needs no new file. The hash price is the block subsidy and the fees of the network, valued at the bitcoin
+  price, divided by the hash rate. The page adds the electricity of a machine at the efficiency and price entered, the pool fee,
+  and the bitcoin price at which the electricity alone is paid. The rules are in `CryptoDashboard.Domain/Mining/MinerEconomics.cs`.
+- **Spot Bitcoin ETFs** (`/spot-bitcoin-etfs`): the daily closing price and the shares traded of the ten US spot Bitcoin ETFs,
+  from StockAnalysis (`etf/SpotBitcoinEtfs.txt.gz`). The page shows trading volume, not net flows: a net flow needs the shares
+  outstanding each day, and the free sources do not publish them. Farside and SoSoValue, the usual flow sources, return 403 to
+  automated requests.
+
+Not built: the token unlock schedules (the DefiLlama emissions API needs a paid plan).
 
 ## Local development
 

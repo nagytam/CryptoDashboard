@@ -1,0 +1,191 @@
+@page "/hash-price"
+@using System.Globalization
+@using CryptoDashboard.Application.BitcoinNetwork
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Energy
+@using CryptoDashboard.Domain.Mining
+@using CryptoDashboard.Domain.Network
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IBitcoinNetwork Network
+@inject IPriceHistory PriceHistory
+
+<PageTitle>@T("Hash price and miner profitability") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Bitcoin")</span>
+    <h1 data-testid="@TestIds.HashPriceHeading">@T("Hash price and miner profitability")</h1>
+    <p class="page-lead">
+        @T("The hash price is what one terahash per second earns in a day: the block subsidy and the fees of the network, valued at the bitcoin price, divided by the network's hash rate. Set your hardware and electricity price to see what a miner keeps.")
+    </p>
+</header>
+
+@if (_hashPrices.Count == 0)
+{
+    <div class="alert alert-warning">@T("No Bitcoin network figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="hash-efficiency" class="form-label">
+                        @F("Hardware efficiency: {0} J/TH", _joules.ToString("0.0", CultureInfo.CurrentCulture))
+                    </label>
+                    <input id="hash-efficiency" type="range" class="form-range"
+                           min="@BitcoinEnergyEstimate.MinJoulesPerTerahash" max="@BitcoinEnergyEstimate.MaxJoulesPerTerahash" step="0.5"
+                           value="@_joules.ToString(CultureInfo.InvariantCulture)" @oninput="OnEfficiencyChanged" />
+                    <p class="small text-muted mb-0">@T("Joules per terahash: a lower number is more efficient hardware.")</p>
+                </div>
+                <div class="col-md-3">
+                    <label for="hash-price-kwh" class="form-label">@T("Electricity price, USD per kWh")</label>
+                    <input id="hash-price-kwh" type="number" class="form-control" min="0" step="0.01"
+                           value="@_usdPerKwh.ToString(CultureInfo.InvariantCulture)" @onchange="OnKwhChanged" />
+                </div>
+                <div class="col-md-2">
+                    <label for="hash-pool-fee" class="form-label">@T("Pool fee, %")</label>
+                    <input id="hash-pool-fee" type="number" class="form-control" min="0" max="100" step="0.5"
+                           value="@_poolFeePercent.ToString(CultureInfo.InvariantCulture)" @onchange="OnPoolFeeChanged" />
+                </div>
+                <div class="col-md-3">
+                    <label for="hash-machine-ths" class="form-label">@T("Your hash rate, TH/s")</label>
+                    <input id="hash-machine-ths" type="number" class="form-control" min="0" step="1"
+                           value="@_machineThs.ToString(CultureInfo.InvariantCulture)" @onchange="OnMachineChanged" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Hash price, latest day")</div>
+                <div class="stat-value">@(_latest is { } price ? MarketFormat.Usd(price, "0.0000") : "–")</div>
+                <div class="small text-muted">@T("per TH/s a day, before costs")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Electricity cost")</div>
+                <div class="stat-value">@MarketFormat.Usd(_electricityPerThs, "0.0000")</div>
+                <div class="small text-muted">@T("per TH/s a day")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Break-even bitcoin price")</div>
+                <div class="stat-value">@(_breakEven is { } be ? MarketFormat.Usd(be, "#,##0") : "–")</div>
+                <div class="small text-muted">@T("the price at which the network pays only the electricity")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Your profit per day")</div>
+                <div class="stat-value @(_machine.ProfitUsd < 0m ? "text-danger" : "")">@MarketFormat.Usd(_machine.ProfitUsd)</div>
+                <div class="small text-muted">@F("{0} a month at {1} TH/s", MarketFormat.Usd(_machine.ProfitUsd * 30m), _machineThs.ToString("#,##0.##", CultureInfo.CurrentCulture))</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+            </div>
+            <div data-testid="@TestIds.HashPriceChart">
+                <SeriesLineChart Points="_points" Format="PerThsText" AriaLabel="@T("The hash price of the Bitcoin network over the chosen range")" />
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @T("Each point is the gross daily revenue of the network per terahash per second, from the day's hash rate, fees and bitcoin price. Before the pool fee, the hardware and the electricity.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("Profitability is an estimate. It leaves out the cost of the hardware, the pool fee beyond the one entered here, and the change of the difficulty and of the price after the day shown. The electricity is the efficiency times the terahash, at the price entered. This page is not investment advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<BitcoinNetworkDay> _days = [];
+    private IReadOnlyDictionary<DateOnly, decimal> _closes = new Dictionary<DateOnly, decimal>();
+    private IReadOnlyList<HashPriceDay> _hashPrices = [];
+
+    private decimal _joules = BitcoinEnergyEstimate.DefaultJoulesPerTerahash;
+    private decimal _usdPerKwh = 0.05m;
+    private decimal _poolFeePercent = 2m;
+    private decimal _machineThs = 100m;
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    protected override void OnInitialized()
+    {
+        _days = Network.History;
+        var btc = PriceHistory.Coins.FirstOrDefault(coin => coin.Symbol == "BTCUSDT");
+        _closes = btc is null ? new Dictionary<DateOnly, decimal>() : btc.Candles.ToDictionary(candle => candle.Date, candle => candle.Close);
+        _hashPrices = _days
+            .Select(day => MinerEconomics.HashPrice(day.Date, day.HashRateThs, day.FeesUsd, _closes.GetValueOrDefault(day.Date)) is { } value
+                ? new HashPriceDay(day.Date, value)
+                : (HashPriceDay?)null)
+            .OfType<HashPriceDay>()
+            .ToList();
+    }
+
+    private decimal? _latest => _hashPrices.Count == 0 ? null : _hashPrices[^1].UsdPerThsPerDay;
+
+    private decimal _electricityPerThs => MinerEconomics.ElectricityUsdPerThsDay(_joules, _usdPerKwh);
+
+    private decimal? _breakEven
+    {
+        get
+        {
+            var latest = _days.LastOrDefault(day => day.HashRateThs is > 0m && _closes.ContainsKey(day.Date));
+            return latest is null
+                ? null
+                : MinerEconomics.BreakEvenBtcPrice(_electricityPerThs, latest.HashRateThs!.Value, latest.Date, latest.FeesUsd, _closes[latest.Date]);
+        }
+    }
+
+    private MinerDay _machine =>
+        MinerEconomics.Machine(_latest ?? 0m, _machineThs, _joules, _usdPerKwh, _poolFeePercent / 100m);
+
+    private IReadOnlyList<SeriesPoint> _points =>
+        SeriesRange.Points(_hashPrices, day => day.Date, day => day.UsdPerThsPerDay, _range);
+
+    private static string PerThsText(decimal value) => MarketFormat.Usd(value, "0.000") + " / TH/s";
+
+    private void OnEfficiencyChanged(ChangeEventArgs args)
+    {
+        if (decimal.TryParse(args.Value?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var value))
+        {
+            _joules = Math.Clamp(value, BitcoinEnergyEstimate.MinJoulesPerTerahash, BitcoinEnergyEstimate.MaxJoulesPerTerahash);
+        }
+    }
+
+    private void OnKwhChanged(ChangeEventArgs args) => _usdPerKwh = Parse(args, _usdPerKwh, 0m, 10m);
+
+    private void OnPoolFeeChanged(ChangeEventArgs args) => _poolFeePercent = Parse(args, _poolFeePercent, 0m, 100m);
+
+    private void OnMachineChanged(ChangeEventArgs args) => _machineThs = Parse(args, _machineThs, 0m, 1_000_000m);
+
+    private static decimal Parse(ChangeEventArgs args, decimal current, decimal min, decimal max) =>
+        decimal.TryParse(args.Value?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
+            ? Math.Clamp(value, min, max)
+            : current;
+}
