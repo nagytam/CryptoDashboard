@@ -151,9 +151,6 @@
   <data name="A dark background with light text." xml:space="preserve">
     <value>Sötét háttér világos szöveggel.</value>
   </data>
-  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for All. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
-    <value>A szint az index pénznemében van, a szinteket nem váltjuk át. A változás az utolsó nap záróárának és a kiválasztott időszak elején lévő záróárnak a különbsége: 1 napnál az előző nap, Összesnél az előzmények első napja. A számok ebbe a verzióba beépített pillanatfelvételek, nem élő adatok, és ez az oldal nem befektetési tanács.</value>
-  </data>
   <data name="A percentage fall must stay below 100." xml:space="preserve">
     <value>A százalékos csökkenés 100 alatt maradjon.</value>
   </data>
@@ -2575,9 +2572,6 @@
   <data name="complete" xml:space="preserve">
     <value>kész</value>
   </data>
-  <data name="connecting" xml:space="preserve">
-    <value>csatlakozik</value>
-  </data>
   <data name="connection failed" xml:space="preserve">
     <value>kapcsolat sikertelen</value>
   </data>
@@ -2610,9 +2604,6 @@
   </data>
   <data name="oldest" xml:space="preserve">
     <value>a legrégebbi</value>
-  </data>
-  <data name="reconnecting" xml:space="preserve">
-    <value>újracsatlakozás</value>
   </data>
   <data name="since year {0}" xml:space="preserve">
     <value>{0} óta</value>
@@ -3982,9 +3973,6 @@
   <data name="migrosbank.ch (price list)" xml:space="preserve">
     <value>migrosbank.ch (árlista)</value>
   </data>
-  <data name="on {0}" xml:space="preserve">
-    <value>ekkor: {0}</value>
-  </data>
   <data name="per TH/s a day" xml:space="preserve">
     <value>TH/s naponta</value>
   </data>
@@ -4029,5 +4017,188 @@
   </data>
   <data name="{0}%" xml:space="preserve">
     <value>{0}%</value>
+  </data>
+  <data name="Above the highest band" xml:space="preserve">
+    <value>A legmagasabb sáv felett</value>
+  </data>
+  <data name="Above trend" xml:space="preserve">
+    <value>Trend felett</value>
+  </data>
+  <data name="All accounts" xml:space="preserve">
+    <value>Összes számla</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Eszköz</value>
+  </data>
+  <data name="Average, 30 days" xml:space="preserve">
+    <value>Átlag, 30 nap</value>
+  </data>
+  <data name="Average, 5 days" xml:space="preserve">
+    <value>Átlag, 5 nap</value>
+  </data>
+  <data name="Band" xml:space="preserve">
+    <value>Sáv</value>
+  </data>
+  <data name="Below the lowest band" xml:space="preserve">
+    <value>A legalacsonyabb sáv alatt</value>
+  </data>
+  <data name="Below trend" xml:space="preserve">
+    <value>Trend alatt</value>
+  </data>
+  <data name="Bitcoin price, latest day" xml:space="preserve">
+    <value>Bitcoin ár, legutolsó nap</value>
+  </data>
+  <data name="Bitcoin rainbow chart" xml:space="preserve">
+    <value>Bitcoin szivárvány-diagram</value>
+  </data>
+  <data name="Choose at least two groups with a price history." xml:space="preserve">
+    <value>Válasszon legalább két olyan csoportot, amelynek van árfolyamtörténete.</value>
+  </data>
+  <data name="Coins trade every day and stocks only on their trading days, so a pair with a stock compares the dates both trade. Correlation does not show cause, and it is not a forecast." xml:space="preserve">
+    <value>A kriptovaluták minden nap kereskednek, a részvények csak kereskedési napokon, ezért a részvényt is tartalmazó páros csak azokat a napokat hasonlítja össze, amikor mindkettő kereskedik. A korreláció nem mutat okot, és nem előrejelzés.</value>
+  </data>
+  <data name="Correlation of daily changes" xml:space="preserve">
+    <value>A napi változások korrelációja</value>
+  </data>
+  <data name="Each cell is the correlation between the daily percentage changes of two assets, over the dates both have a price. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Each cell&#x27;s tooltip counts the shared dates." xml:space="preserve">
+    <value>Minden cella két eszköz napi százalékos változásainak korrelációja azokon a napokon, amikor mindkettőnek van ára. Az 1 azt jelenti, hogy együtt mozognak, a -1 azt, hogy ellentétesen, a 0 közeli érték pedig kevés lineáris kapcsolatot. Minden cella súgója a közös napokat számolja.</value>
+  </data>
+  <data name="Each row is a band of prices, the highest at the top, and each column is a day of the last 30 days. A darker cell holds more dollars liquidated in that band on that day. The bands split the price range of the record into equal parts." xml:space="preserve">
+    <value>Minden sor egy árszint-sáv, a legmagasabb felül, minden oszlop pedig az elmúlt 30 nap egy napja. A sötétebb cella több dollárt tartalmaz, amelyet azon a napon ebben a sávban számoltak fel. A sávok a feljegyzés ártartományát egyenlő részekre osztják.</value>
+  </data>
+  <data name="Extreme" xml:space="preserve">
+    <value>Szélsőséges</value>
+  </data>
+  <data name="Fund detail" xml:space="preserve">
+    <value>Alapok részletei</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Csoportok</value>
+  </data>
+  <data name="How closely the daily moves of the coins, the stock indices, the commodities and the companies have moved together. Choose the groups to compare and the period to measure over." xml:space="preserve">
+    <value>Mennyire mozogtak együtt a kriptovaluták, a részvényindexek, a nyersanyagok és a vállalatok napi változásai. Válassza ki az összehasonlítandó csoportokat és a mérés időszakát.</value>
+  </data>
+  <data name="Latest: {0} on {1}." xml:space="preserve">
+    <value>Legutóbbi: {0}, ekkor: {1}.</value>
+  </data>
+  <data name="Liquidated each day, {0}" xml:space="preserve">
+    <value>Naponta felszámolva, {0}</value>
+  </data>
+  <data name="Liquidations" xml:space="preserve">
+    <value>Likvidációk</value>
+  </data>
+  <data name="Long liquidations" xml:space="preserve">
+    <value>Long likvidációk</value>
+  </data>
+  <data name="Long/short ratios" xml:space="preserve">
+    <value>Long/short arányok</value>
+  </data>
+  <data name="Near trend" xml:space="preserve">
+    <value>Trend közelében</value>
+  </data>
+  <data name="No Bitcoin price history is embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincs beágyazott Bitcoin-árfolyamtörténet.</value>
+  </data>
+  <data name="No liquidation figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazott likvidációs adatok.</value>
+  </data>
+  <data name="No liquidations are recorded for this coin yet." xml:space="preserve">
+    <value>Ehhez a kriptovalutához még nincs rögzített likvidáció.</value>
+  </data>
+  <data name="Not enough price history to compare any two assets." xml:space="preserve">
+    <value>Nincs elég árfolyamtörténet két eszköz összehasonlításához.</value>
+  </data>
+  <data name="One point a day: the long and short liquidations of the coin added together, in US dollars." xml:space="preserve">
+    <value>Naponta egy pont: a kriptovaluta long és short likvidációi összeadva, amerikai dollárban.</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>Időszak</value>
+  </data>
+  <data name="Position on the latest day" xml:space="preserve">
+    <value>Helyzet a legutolsó napon</value>
+  </data>
+  <data name="Ratio" xml:space="preserve">
+    <value>Arány</value>
+  </data>
+  <data name="Share of the day&#x27;s volume" xml:space="preserve">
+    <value>Részesedés a napi forgalomból</value>
+  </data>
+  <data name="Short liquidations" xml:space="preserve">
+    <value>Short likvidációk</value>
+  </data>
+  <data name="Taker buy/sell volume" xml:space="preserve">
+    <value>Taker vételi/eladási forgalom</value>
+  </data>
+  <data name="The Bitcoin price on a logarithmic scale, with eight coloured bands around a trend line. The trend is a straight line fitted through the closing prices against the days since the first block. The bands are a fixed factor above and below it, so each band is about twice the one below." xml:space="preserve">
+    <value>A Bitcoin ára logaritmikus skálán, nyolc színes sávval a trendvonal körül. A trend az záróárakra illesztett egyenes az első blokk óta eltelt napok függvényében. A sávok rögzített szorzóval vannak a trend felett és alatt, így mindegyik nagyjából kétszer olyan messze van a trendtől, mint az előző.</value>
+  </data>
+  <data name="The Bitcoin price with its rainbow bands over the chosen range" xml:space="preserve">
+    <value>A Bitcoin ára szivárványsávjaival a kiválasztott időszakban</value>
+  </data>
+  <data name="The bands are fixed by the trend and the day, so a band&#x27;s prices rise over time as the trend does. The table is for the latest day only." xml:space="preserve">
+    <value>A sávokat a trend és a nap rögzíti, így egy sáv árai a trenddel együtt emelkednek. A táblázat csak a legutolsó napra vonatkozik.</value>
+  </data>
+  <data name="The bands on the latest day" xml:space="preserve">
+    <value>A sávok a legutolsó napon</value>
+  </data>
+  <data name="The dollar volume of one fund over time, its share of the day&#x27;s total, and its average over the last 5 and 30 days." xml:space="preserve">
+    <value>Egy alap dollárforgalma időben, napi összesen belüli részesedése, valamint az utolsó 5 és 30 nap átlaga.</value>
+  </data>
+  <data name="The dollar volume of {0} over the chosen range" xml:space="preserve">
+    <value>{0} dollárforgalma a kiválasztott időszakban</value>
+  </data>
+  <data name="The dollars liquidated each day in {0} over the chosen range" xml:space="preserve">
+    <value>{0} naponta felszámolt dollárjai a kiválasztott időszakban</value>
+  </data>
+  <data name="The figures come from the public liquidation feed of OKX, read by the updater once an hour. The liquidation of a position is a forced closing by the exchange, so a large figure means that many leveraged positions were closed together, and says nothing on its own about the cause of the move. This page is not investment advice." xml:space="preserve">
+    <value>Az adatok az OKX nyilvános likvidációs csatornájából származnak, amelyet a frissítő óránként olvas. Egy pozíció likvidációja a tőzsde általi kényszerzárás: a magas összeg azt jelenti, hogy sok tőkeáttételes pozíciót zártak be egyszerre, de önmagában nem mond semmit a mozgás okáról. Ez az oldal nem befektetési tanács.</value>
+  </data>
+  <data name="The latest day in the record: {0}." xml:space="preserve">
+    <value>A feljegyzés legutolsó napja: {0}.</value>
+  </data>
+  <data name="The period ends on {0}." xml:space="preserve">
+    <value>Az időszak vége: {0}.</value>
+  </data>
+  <data name="The top-trader and taker ratios are kept for the last 30 days that Binance publishes, and every day the updater has seen after that." xml:space="preserve">
+    <value>A top traderek és a takerek arányait a Binance által közzétett utolsó 30 napra, valamint a frissítő által azóta látott minden napra megőrizzük.</value>
+  </data>
+  <data name="The trend is fitted on the closing prices from {0}, the first day of the embedded history. The price axis is logarithmic, so equal distances are equal changes in percent." xml:space="preserve">
+    <value>A trend a beágyazott történet első napjától, a {0}-tól származó záróárakra illeszkedik. Az ártengely logaritmikus, így az egyenlő távolságok egyenlő százalékos változásokat jelentenek.</value>
+  </data>
+  <data name="These are the liquidations the public feed of OKX showed when the updater ran, not every liquidation on the market. The feed keeps only the most recent orders, so an hour that the updater could not read in full holds part of its liquidations, and the totals are a lower bound. The first hours of the record are the least complete. The figures are not from a full exchange history." xml:space="preserve">
+    <value>Ezek azok a likvidációk, amelyeket az OKX nyilvános csatornája a frissítés idején mutatott, nem a piac összes likvidációja. A csatorna csak a legfrissebb megbízásokat tartja meg, ezért az az óra, amelyet a frissítő nem tudott teljesen beolvasni, csak részben tartalmazza a likvidációit, az összegek pedig alsó becslések. A feljegyzés első órái a leghiányosabbak. Az adatok nem teljes tőzsdei történetből származnak.</value>
+  </data>
+  <data name="This chart is a statistical fit, not a forecast. The band labels describe where the price sits compared with the trend, and they are not buy or sell advice. The bands are this app&#x27;s own approximation, not the published values of any other chart." xml:space="preserve">
+    <value>Ez a diagram statisztikai illesztés, nem előrejelzés. A sávcímkék azt írják le, hol van az ár a trendhez képest, és nem vételi vagy eladási tanácsok. A sávok az alkalmazás saját közelítései, nem egy másik diagram közzétett értékei.</value>
+  </data>
+  <data name="Three ratios of the same market. Above 1 means more longs than shorts, and below 1 means more shorts. All accounts counts every account. Top traders counts the positions of the largest accounts. Taker volume is the market orders bought divided by those sold on the day." xml:space="preserve">
+    <value>Ugyanazon piac három aránya. 1 felett több a long, 1 alatt több a short pozíció. Az összes számla minden számlát számol. A top traderek a legnagyobb számlák pozícióit számolják. A takerek aránya a piaci megbízásokkal vett és eladott mennyiség hányadosa az adott napon.</value>
+  </data>
+  <data name="Top traders&#x27; positions" xml:space="preserve">
+    <value>Top traderek pozíciói</value>
+  </data>
+  <data name="Trend price today" xml:space="preserve">
+    <value>Trend ár ma</value>
+  </data>
+  <data name="Very high" xml:space="preserve">
+    <value>Nagyon magas</value>
+  </data>
+  <data name="Very low" xml:space="preserve">
+    <value>Nagyon alacsony</value>
+  </data>
+  <data name="When the price moves against a leveraged position far enough, the exchange closes it by force. A long liquidation sells the position, and a short liquidation buys it back. This page shows the dollars of those forced closings by day, and where in the price range they happened." xml:space="preserve">
+    <value>Ha az ár elég erősen mozog a tőkeáttételes pozíció ellen, a tőzsde kényszerrel zárja le. A long likvidáció eladja a pozíciót, a short likvidáció visszavásárolja. Ez az oldal napra bontva mutatja ezeknek a kényszerzárásoknak a dollárértékét, és azt, hogy az ártartomány mely részén történtek.</value>
+  </data>
+  <data name="Where the liquidations happened in {0}" xml:space="preserve">
+    <value>Hol történtek a likvidációk: {0}</value>
+  </data>
+  <data name="the band the price is in, against the trend of the same day" xml:space="preserve">
+    <value>az a sáv, amelyben az ár van, az adott nap trendjéhez képest</value>
+  </data>
+  <data name="the middle of the chart" xml:space="preserve">
+    <value>a diagram közepe</value>
+  </data>
+  <data name="{0} shared days" xml:space="preserve">
+    <value>{0} közös nap</value>
   </data>
 </root>

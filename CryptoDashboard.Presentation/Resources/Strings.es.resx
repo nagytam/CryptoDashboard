@@ -151,9 +151,6 @@
   <data name="A dark background with light text." xml:space="preserve">
     <value>Fondo oscuro con texto claro.</value>
   </data>
-  <data name="A level is in the currency of its index, and the levels are not converted. The change is the close of the latest day against the close at the start of the chosen period: the day before for 1 day, and the first day of the history for All. The figures are a snapshot embedded in this build, not live data, and this page is not investment advice." xml:space="preserve">
-    <value>Un nivel está en la moneda de su índice, y los niveles no se convierten. El cambio es el cierre del último día frente al cierre al inicio del periodo elegido: el día anterior para 1 día, y el primer día del historial para Todo. Las cifras son una instantánea incluida en esta versión, no datos en tiempo real, y esta página no es asesoramiento de inversión.</value>
-  </data>
   <data name="A percentage fall must stay below 100." xml:space="preserve">
     <value>Una caída porcentual debe quedar por debajo de 100.</value>
   </data>
@@ -2575,9 +2572,6 @@
   <data name="complete" xml:space="preserve">
     <value>completado</value>
   </data>
-  <data name="connecting" xml:space="preserve">
-    <value>conectando</value>
-  </data>
   <data name="connection failed" xml:space="preserve">
     <value>conexión fallida</value>
   </data>
@@ -2610,9 +2604,6 @@
   </data>
   <data name="oldest" xml:space="preserve">
     <value>las más antiguas</value>
-  </data>
-  <data name="reconnecting" xml:space="preserve">
-    <value>reconectando</value>
   </data>
   <data name="since year {0}" xml:space="preserve">
     <value>desde {0}</value>
@@ -3982,9 +3973,6 @@
   <data name="migrosbank.ch (price list)" xml:space="preserve">
     <value>migrosbank.ch (lista de precios)</value>
   </data>
-  <data name="on {0}" xml:space="preserve">
-    <value>el {0}</value>
-  </data>
   <data name="per TH/s a day" xml:space="preserve">
     <value>por TH/s al día</value>
   </data>
@@ -4029,5 +4017,188 @@
   </data>
   <data name="{0}%" xml:space="preserve">
     <value>{0} %</value>
+  </data>
+  <data name="Above the highest band" xml:space="preserve">
+    <value>Por encima de la banda más alta</value>
+  </data>
+  <data name="Above trend" xml:space="preserve">
+    <value>Por encima de la tendencia</value>
+  </data>
+  <data name="All accounts" xml:space="preserve">
+    <value>Todas las cuentas</value>
+  </data>
+  <data name="Asset" xml:space="preserve">
+    <value>Activo</value>
+  </data>
+  <data name="Average, 30 days" xml:space="preserve">
+    <value>Media, 30 días</value>
+  </data>
+  <data name="Average, 5 days" xml:space="preserve">
+    <value>Media, 5 días</value>
+  </data>
+  <data name="Band" xml:space="preserve">
+    <value>Banda</value>
+  </data>
+  <data name="Below the lowest band" xml:space="preserve">
+    <value>Por debajo de la banda más baja</value>
+  </data>
+  <data name="Below trend" xml:space="preserve">
+    <value>Por debajo de la tendencia</value>
+  </data>
+  <data name="Bitcoin price, latest day" xml:space="preserve">
+    <value>Precio de bitcoin, último día</value>
+  </data>
+  <data name="Bitcoin rainbow chart" xml:space="preserve">
+    <value>Gráfico arcoíris de bitcoin</value>
+  </data>
+  <data name="Choose at least two groups with a price history." xml:space="preserve">
+    <value>Elija al menos dos grupos con historial de precios.</value>
+  </data>
+  <data name="Coins trade every day and stocks only on their trading days, so a pair with a stock compares the dates both trade. Correlation does not show cause, and it is not a forecast." xml:space="preserve">
+    <value>Las criptomonedas cotizan cada día y las acciones solo en días hábiles, así que un par con una acción compara las fechas en que ambas cotizan. La correlación no muestra causas y no es una previsión.</value>
+  </data>
+  <data name="Correlation of daily changes" xml:space="preserve">
+    <value>Correlación de los cambios diarios</value>
+  </data>
+  <data name="Each cell is the correlation between the daily percentage changes of two assets, over the dates both have a price. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Each cell&#x27;s tooltip counts the shared dates." xml:space="preserve">
+    <value>Cada celda es la correlación entre los cambios porcentuales diarios de dos activos, en las fechas en que ambos tienen precio. 1 significa que se mueven juntos, -1 que se mueven en sentido opuesto, y valores cercanos a 0 poca relación lineal. La información de cada celda cuenta los días compartidos.</value>
+  </data>
+  <data name="Each row is a band of prices, the highest at the top, and each column is a day of the last 30 days. A darker cell holds more dollars liquidated in that band on that day. The bands split the price range of the record into equal parts." xml:space="preserve">
+    <value>Cada fila es una banda de precios, la más alta arriba, y cada columna un día de los últimos 30 días. Una celda más oscura contiene más dólares liquidados en esa banda ese día. Las bandas dividen el rango de precios del registro en partes iguales.</value>
+  </data>
+  <data name="Extreme" xml:space="preserve">
+    <value>Extremo</value>
+  </data>
+  <data name="Fund detail" xml:space="preserve">
+    <value>Detalle por fondo</value>
+  </data>
+  <data name="Groups" xml:space="preserve">
+    <value>Grupos</value>
+  </data>
+  <data name="How closely the daily moves of the coins, the stock indices, the commodities and the companies have moved together. Choose the groups to compare and the period to measure over." xml:space="preserve">
+    <value>Lo estrechamente que se han movido juntas las variaciones diarias de las criptomonedas, los índices bursátiles, las materias primas y las empresas. Elija los grupos a comparar y el periodo a medir.</value>
+  </data>
+  <data name="Latest: {0} on {1}." xml:space="preserve">
+    <value>Último: {0} el {1}.</value>
+  </data>
+  <data name="Liquidated each day, {0}" xml:space="preserve">
+    <value>Liquidado cada día, {0}</value>
+  </data>
+  <data name="Liquidations" xml:space="preserve">
+    <value>Liquidaciones</value>
+  </data>
+  <data name="Long liquidations" xml:space="preserve">
+    <value>Liquidaciones largas</value>
+  </data>
+  <data name="Long/short ratios" xml:space="preserve">
+    <value>Ratios largos/cortos</value>
+  </data>
+  <data name="Near trend" xml:space="preserve">
+    <value>Cerca de la tendencia</value>
+  </data>
+  <data name="No Bitcoin price history is embedded in this build." xml:space="preserve">
+    <value>Esta versión no incluye historial de precios de bitcoin.</value>
+  </data>
+  <data name="No liquidation figures are embedded in this build." xml:space="preserve">
+    <value>Esta versión no incluye cifras de liquidaciones.</value>
+  </data>
+  <data name="No liquidations are recorded for this coin yet." xml:space="preserve">
+    <value>Todavía no hay liquidaciones registradas para esta criptomoneda.</value>
+  </data>
+  <data name="Not enough price history to compare any two assets." xml:space="preserve">
+    <value>No hay historial de precios suficiente para comparar dos activos.</value>
+  </data>
+  <data name="One point a day: the long and short liquidations of the coin added together, in US dollars." xml:space="preserve">
+    <value>Un punto al día: las liquidaciones largas y cortas de la criptomoneda sumadas, en dólares estadounidenses.</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>Período</value>
+  </data>
+  <data name="Position on the latest day" xml:space="preserve">
+    <value>Posición el último día</value>
+  </data>
+  <data name="Ratio" xml:space="preserve">
+    <value>Ratio</value>
+  </data>
+  <data name="Share of the day&#x27;s volume" xml:space="preserve">
+    <value>Participación en el volumen del día</value>
+  </data>
+  <data name="Short liquidations" xml:space="preserve">
+    <value>Liquidaciones cortas</value>
+  </data>
+  <data name="Taker buy/sell volume" xml:space="preserve">
+    <value>Volumen comprador/vendedor de los takers</value>
+  </data>
+  <data name="The Bitcoin price on a logarithmic scale, with eight coloured bands around a trend line. The trend is a straight line fitted through the closing prices against the days since the first block. The bands are a fixed factor above and below it, so each band is about twice the one below." xml:space="preserve">
+    <value>El precio de bitcoin en escala logarítmica, con ocho bandas de colores alrededor de una línea de tendencia. La tendencia es una recta ajustada a los cierres frente a los días desde el primer bloque. Las bandas están a un factor fijo por encima y por debajo, de modo que cada una está aproximadamente al doble de distancia de la tendencia que la anterior.</value>
+  </data>
+  <data name="The Bitcoin price with its rainbow bands over the chosen range" xml:space="preserve">
+    <value>El precio de bitcoin con sus bandas arcoíris en el periodo elegido</value>
+  </data>
+  <data name="The bands are fixed by the trend and the day, so a band&#x27;s prices rise over time as the trend does. The table is for the latest day only." xml:space="preserve">
+    <value>Las bandas se fijan según la tendencia y el día, así que los precios de una banda suben con la tendencia. La tabla es solo para el último día.</value>
+  </data>
+  <data name="The bands on the latest day" xml:space="preserve">
+    <value>Las bandas el último día</value>
+  </data>
+  <data name="The dollar volume of one fund over time, its share of the day&#x27;s total, and its average over the last 5 and 30 days." xml:space="preserve">
+    <value>El volumen en dólares de un fondo a lo largo del tiempo, su participación en el total del día y su media de los últimos 5 y 30 días.</value>
+  </data>
+  <data name="The dollar volume of {0} over the chosen range" xml:space="preserve">
+    <value>El volumen en dólares de {0} en el periodo elegido</value>
+  </data>
+  <data name="The dollars liquidated each day in {0} over the chosen range" xml:space="preserve">
+    <value>Los dólares liquidados cada día en {0} en el periodo elegido</value>
+  </data>
+  <data name="The figures come from the public liquidation feed of OKX, read by the updater once an hour. The liquidation of a position is a forced closing by the exchange, so a large figure means that many leveraged positions were closed together, and says nothing on its own about the cause of the move. This page is not investment advice." xml:space="preserve">
+    <value>Las cifras proceden del flujo público de liquidaciones de OKX, que el actualizador lee una vez por hora. La liquidación de una posición es un cierre forzoso por parte del exchange: una cifra alta significa que muchas posiciones apalancadas se cerraron juntas, pero por sí sola no dice nada sobre la causa del movimiento. Esta página no es asesoramiento de inversión.</value>
+  </data>
+  <data name="The latest day in the record: {0}." xml:space="preserve">
+    <value>El último día del registro: {0}.</value>
+  </data>
+  <data name="The period ends on {0}." xml:space="preserve">
+    <value>El periodo termina el {0}.</value>
+  </data>
+  <data name="The top-trader and taker ratios are kept for the last 30 days that Binance publishes, and every day the updater has seen after that." xml:space="preserve">
+    <value>Los ratios de los grandes traders y de los takers se guardan durante los últimos 30 días que publica Binance, y cada día que el actualizador ha visto después.</value>
+  </data>
+  <data name="The trend is fitted on the closing prices from {0}, the first day of the embedded history. The price axis is logarithmic, so equal distances are equal changes in percent." xml:space="preserve">
+    <value>La tendencia se ajusta a los cierres desde el {0}, primer día del historial incluido. El eje de precios es logarítmico, así que distancias iguales son cambios porcentuales iguales.</value>
+  </data>
+  <data name="These are the liquidations the public feed of OKX showed when the updater ran, not every liquidation on the market. The feed keeps only the most recent orders, so an hour that the updater could not read in full holds part of its liquidations, and the totals are a lower bound. The first hours of the record are the least complete. The figures are not from a full exchange history." xml:space="preserve">
+    <value>Son las liquidaciones que el flujo público de OKX mostraba cuando se ejecutó el actualizador, no todas las del mercado. El flujo solo conserva las órdenes más recientes, así que una hora que el actualizador no leyó completa contiene solo parte de sus liquidaciones, y los totales son un mínimo. Las primeras horas del registro son las menos completas. Las cifras no proceden de un historial completo del exchange.</value>
+  </data>
+  <data name="This chart is a statistical fit, not a forecast. The band labels describe where the price sits compared with the trend, and they are not buy or sell advice. The bands are this app&#x27;s own approximation, not the published values of any other chart." xml:space="preserve">
+    <value>Este gráfico es un ajuste estadístico, no una previsión. Las etiquetas de las bandas describen la posición del precio frente a la tendencia y no son consejo de compra o venta. Las bandas son una aproximación propia de la aplicación, no los valores publicados de otro gráfico.</value>
+  </data>
+  <data name="Three ratios of the same market. Above 1 means more longs than shorts, and below 1 means more shorts. All accounts counts every account. Top traders counts the positions of the largest accounts. Taker volume is the market orders bought divided by those sold on the day." xml:space="preserve">
+    <value>Tres ratios del mismo mercado. Por encima de 1 hay más posiciones largas que cortas, y por debajo de 1 más cortas. Todas las cuentas cuenta cada cuenta. Grandes traders cuenta las posiciones de las cuentas más grandes. Volumen de takers es el volumen de órdenes de mercado compradas dividido entre el vendido en el día.</value>
+  </data>
+  <data name="Top traders&#x27; positions" xml:space="preserve">
+    <value>Posiciones de grandes traders</value>
+  </data>
+  <data name="Trend price today" xml:space="preserve">
+    <value>Precio de tendencia de hoy</value>
+  </data>
+  <data name="Very high" xml:space="preserve">
+    <value>Muy alto</value>
+  </data>
+  <data name="Very low" xml:space="preserve">
+    <value>Muy bajo</value>
+  </data>
+  <data name="When the price moves against a leveraged position far enough, the exchange closes it by force. A long liquidation sells the position, and a short liquidation buys it back. This page shows the dollars of those forced closings by day, and where in the price range they happened." xml:space="preserve">
+    <value>Cuando el precio se mueve en contra de una posición apalancada lo suficiente, el exchange la cierra por la fuerza. Una liquidación larga vende la posición y una corta la recompra. Esta página muestra los dólares de esos cierres forzosos por día y dónde en el rango de precios ocurrieron.</value>
+  </data>
+  <data name="Where the liquidations happened in {0}" xml:space="preserve">
+    <value>Dónde ocurrieron las liquidaciones de {0}</value>
+  </data>
+  <data name="the band the price is in, against the trend of the same day" xml:space="preserve">
+    <value>la banda en la que está el precio, frente a la tendencia del mismo día</value>
+  </data>
+  <data name="the middle of the chart" xml:space="preserve">
+    <value>el centro del gráfico</value>
+  </data>
+  <data name="{0} shared days" xml:space="preserve">
+    <value>{0} días compartidos</value>
   </data>
 </root>

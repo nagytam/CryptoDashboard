@@ -1,0 +1,238 @@
+@page "/correlation-matrix"
+@using System.Globalization
+@using CryptoDashboard.Application.Commodities
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Markets
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Application.StockIndices
+@using CryptoDashboard.Application.Stocks
+@using CryptoDashboard.Domain.Commodities
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Components
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IPriceHistory PriceHistory
+@inject IStockIndices StockIndices
+@inject ICommodityPrices CommodityPrices
+@inject IStockMarket StockMarket
+@inject SettingsStore UserSettings
+
+<PageTitle>@T("Correlation matrix") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.CorrelationMatrixHeading">@T("Correlation matrix")</h1>
+    <p class="page-lead">
+        @T("How closely the daily moves of the coins, the stock indices, the commodities and the companies have moved together. Choose the groups to compare and the period to measure over.")
+    </p>
+</header>
+
+@if (_assets.Count < 2)
+{
+    <div class="alert alert-warning" data-testid="@TestIds.CorrelationMatrixEmpty">@T("Not enough price history to compare any two assets.")</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="d-flex flex-wrap gap-4 align-items-start">
+                <div>
+                    <div class="stat-label mb-1">@T("Groups")</div>
+                    @foreach (var (key, label) in Groups())
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="group-@key" checked="@_enabled.Contains(key)"
+                                   @onchange="e => ToggleGroup(key, e.Value is true)" />
+                            <label class="form-check-label" for="group-@key">@label <span class="coin-symbol">@_assets.Count(asset => asset.Group == key)</span></label>
+                        </div>
+                    }
+                </div>
+                <div>
+                    <div class="stat-label mb-1">@T("Period")</div>
+                    <div class="btn-group segmented" role="group" aria-label="@T("Period")">
+                        @foreach (var window in Windows)
+                        {
+                            <button type="button"
+                                    class="btn btn-sm @(window == _window ? "btn-primary" : "btn-outline-primary")"
+                                    aria-pressed="@(window == _window)"
+                                    @onclick="() => SelectWindow(window)">@T(window.Label)</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4" data-testid="@TestIds.CorrelationMatrixTable">
+        <div class="card-body">
+            <div class="stat-label">@T("Correlation of daily changes")</div>
+            <p class="chart-hint mt-1">
+                @T("Each cell is the correlation between the daily percentage changes of two assets, over the dates both have a price. 1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Each cell's tooltip counts the shared dates.")
+            </p>
+            <p class="chart-hint mb-3">
+                @T("Coins trade every day and stocks only on their trading days, so a pair with a stock compares the dates both trade. Correlation does not show cause, and it is not a forecast.")
+            </p>
+            @if (_matrixAssets.Count < 2)
+            {
+                <div class="alert alert-info mb-0">@T("Choose at least two groups with a price history.")</div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered align-middle mb-0 correlation-matrix">
+                        <thead>
+                            <tr>
+                                <th scope="col"><span class="visually-hidden">@T("Asset")</span></th>
+                                @foreach (var asset in _matrixAssets)
+                                {
+                                    <th scope="col" class="correlation-head small">@asset.Name</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var row = 0; row < _matrixAssets.Count; row++)
+                            {
+                                <tr>
+                                    <th scope="row" class="small text-nowrap">@_matrixAssets[row].Name</th>
+                                    @for (var column = 0; column < _matrixAssets.Count; column++)
+                                    {
+                                        var cell = _matrix[row][column];
+                                        <td class="text-center small" style="@ShadeStyle(cell.Coefficient)"
+                                            title="@F("{0} shared days", cell.Observations)">@Text(cell)</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            @if (_lastDate is not null)
+            {
+                <p class="chart-hint mt-2 mb-0">@F("The period ends on {0}.", _lastDate.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    /// <summary>An asset of the matrix, with the group it is listed in.</summary>
+    private sealed record Asset(string Name, string Group, IReadOnlyList<(DateOnly Date, decimal Value)> Changes);
+
+    /// <summary>A period of the matrix: the years counted back from the latest date, or all of the history when the years are null.</summary>
+    private sealed record WindowOption(string Label, int? Years);
+
+    private static readonly WindowOption[] Windows =
+    [
+        new("1 year", 1),
+        new("3 years", 3),
+        new("5 years", 5),
+        new("All", null),
+    ];
+
+    private List<Asset> _assets = [];
+
+    private readonly HashSet<string> _enabled = ["coins", "indices", "commodities", "stocks"];
+
+    private List<Asset> _matrixAssets = [];
+
+    private IReadOnlyList<IReadOnlyList<Correlation>> _matrix = [];
+
+    private WindowOption _window = Windows[2];
+
+    private DateOnly? _lastDate;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var settings = await UserSettings.LoadAsync();
+        var coins = DisplayedCoins.Selected(PriceHistory.CoinsFrom(settings.DailySource), settings.Coins);
+
+        var assets = new List<Asset>();
+        assets.AddRange(coins.Select(coin => new Asset(
+            coin.Name,
+            "coins",
+            TopCorrelations.DailyChanges(coin.Candles.Select(candle => (candle.Date, candle.Close))))));
+        assets.AddRange(StockIndexCatalog.All
+            .Where(index => StockIndices.History.ContainsKey(index.Code))
+            .Select(index => new Asset(
+                index.Name,
+                "indices",
+                TopCorrelations.DailyChanges(StockIndices.History[index.Code].Select(candle => (candle.Date, candle.Close))))));
+        assets.AddRange(CommodityCatalog.All
+            .Where(commodity => CommodityPrices.History.ContainsKey(commodity.Code))
+            .Select(commodity => new Asset(
+                commodity.Name,
+                "commodities",
+                TopCorrelations.DailyChanges(CommodityPrices.History[commodity.Code].Select(candle => (candle.Date, candle.Close))))));
+        assets.AddRange(StockMarket.Stocks.Select(stock => new Asset(
+            stock.Name,
+            "stocks",
+            TopCorrelations.DailyChanges(stock.Candles.Select(candle => (candle.Date, candle.Close))))));
+
+        _assets = assets.Where(asset => asset.Changes.Count >= 2).ToList();
+        BuildMatrix();
+    }
+
+    private IEnumerable<(string Key, string Label)> Groups() =>
+    [
+        ("coins", T("Coins")),
+        ("indices", T("Stock indices")),
+        ("commodities", T("Commodities")),
+        ("stocks", T("Stocks")),
+    ];
+
+    private void ToggleGroup(string key, bool enabled)
+    {
+        if (enabled)
+        {
+            _enabled.Add(key);
+        }
+        else
+        {
+            _enabled.Remove(key);
+        }
+
+        BuildMatrix();
+    }
+
+    private void SelectWindow(WindowOption window)
+    {
+        _window = window;
+        BuildMatrix();
+    }
+
+    /// <summary>
+    /// Fills the matrix from the enabled groups over the period. The period is counted back from the latest date that the
+    /// assets have, so every correlation covers the same dates.
+    /// </summary>
+    private void BuildMatrix()
+    {
+        _matrixAssets = _assets.Where(asset => _enabled.Contains(asset.Group)).ToList();
+        if (_matrixAssets.Count < 2)
+        {
+            _matrix = [];
+            _lastDate = null;
+            return;
+        }
+
+        var latest = _matrixAssets.Max(asset => asset.Changes[^1].Date);
+        DateOnly? start = _window.Years is { } years ? latest.AddYears(-years) : null;
+        _lastDate = latest;
+        _matrix = MarketCorrelationMatrix.Build(_matrixAssets.Select(asset => new MatrixAsset(asset.Name, asset.Group, asset.Changes)).ToList(), start);
+    }
+
+    private static string Text(Correlation correlation) =>
+        correlation.Coefficient is { } coefficient ? coefficient.ToString("0.00", CultureInfo.InvariantCulture) : "–";
+
+    /// <summary>A blue tint for positive and a red tint for negative correlation, stronger the further from zero.</summary>
+    private static string ShadeStyle(decimal? coefficient)
+    {
+        if (coefficient is not { } value)
+        {
+            return "";
+        }
+
+        var rgb = value >= 0 ? "21, 101, 216" : "192, 57, 43";
+        var alpha = (double)Math.Abs(value) * 0.5;
+        return $"background-color: rgba({rgb}, {alpha.ToString("0.00", CultureInfo.InvariantCulture)});";
+    }
+}

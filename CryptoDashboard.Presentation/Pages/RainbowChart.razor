@@ -1,0 +1,168 @@
+@page "/bitcoin-rainbow"
+@using System.Globalization
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Domain.Rainbow
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IPriceHistory PriceHistory
+
+<PageTitle>@T("Bitcoin rainbow chart") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Bitcoin")</span>
+    <h1 data-testid="@TestIds.RainbowHeading">@T("Bitcoin rainbow chart")</h1>
+    <p class="page-lead">
+        @T("The Bitcoin price on a logarithmic scale, with eight coloured bands around a trend line. The trend is a straight line fitted through the closing prices against the days since the first block. The bands are a fixed factor above and below it, so each band is about twice the one below.")
+    </p>
+</header>
+
+<div class="alert alert-info">
+    @T("This chart is a statistical fit, not a forecast. The band labels describe where the price sits compared with the trend, and they are not buy or sell advice. The bands are this app's own approximation, not the published values of any other chart.")
+</div>
+
+@if (_fit is not { } fit || _btc is null)
+{
+    <div class="alert alert-warning" data-testid="@TestIds.RainbowEmpty">@T("No Bitcoin price history is embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Bitcoin price, latest day")</div>
+                <div class="stat-value">@MarketFormat.Usd(_latestPrice)</div>
+                <div class="small text-muted">@F("On {0}", _latestDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Trend price today")</div>
+                <div class="stat-value">@MarketFormat.Usd(fit.TrendOn(_latestDate))</div>
+                <div class="small text-muted">@T("the middle of the chart")</div>
+            </div></div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Position on the latest day")</div>
+                <div class="stat-value" data-testid="@TestIds.RainbowPosition">@_positionText</div>
+                <div class="small text-muted">@T("the band the price is in, against the trend of the same day")</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="btn-group segmented mb-3" role="group" aria-label="@T("Chart range")">
+                @foreach (var range in SeriesRange.Options)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(range == _range)"
+                            @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                }
+            </div>
+            <RainbowChartView Prices="_visible" Fit="fit" AriaLabel="@T("The Bitcoin price with its rainbow bands over the chosen range")" />
+            <p class="small text-muted mt-2 mb-0">
+                @F("The trend is fitted on the closing prices from {0}, the first day of the embedded history. The price axis is logarithmic, so equal distances are equal changes in percent.", _firstDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
+            </p>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("The bands on the latest day")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.RainbowBands">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Band")</th>
+                            <th scope="col" class="text-end">@T("From")</th>
+                            <th scope="col" class="text-end">@T("To")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var band = 0; band < BitcoinRainbow.BandCount; band++)
+                        {
+                            <tr class="@(band == _latestBand ? "table-active" : "")">
+                                <th scope="row">@T(BitcoinRainbow.BandNames[band])</th>
+                                <td class="text-end">@MarketFormat.Usd(BitcoinRainbow.BoundaryOn(fit, _latestDate, band))</td>
+                                <td class="text-end">@MarketFormat.Usd(BitcoinRainbow.BoundaryOn(fit, _latestDate, band + 1))</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The bands are fixed by the trend and the day, so a band's prices rise over time as the trend does. The table is for the latest day only.")
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The fit is a straight line on logarithmic axes, so it assumes that the growth of the price slows down in a regular way over time. The price can leave every band, and past fits do not show what comes next. Prices are the daily closes of the Bitcoin history the app embeds. This page is not investment advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private CoinHistory? _btc;
+
+    private RainbowFit? _fit;
+
+    private DateOnly _latestDate;
+
+    private decimal _latestPrice;
+
+    private DateOnly _firstDate;
+
+    private int _latestBand;
+
+    private string _positionText = string.Empty;
+
+    private StockIndexTimeframe _range = StockIndexTimeframe.All;
+
+    protected override void OnInitialized()
+    {
+        _btc = PriceHistory.Coins.FirstOrDefault(coin => coin.Symbol == "BTCUSDT" && coin.Latest is not null);
+        if (_btc is null)
+        {
+            return;
+        }
+
+        _fit = BitcoinRainbow.Fit(_btc.Candles.Select(candle => (candle.Date, candle.Close)).ToList());
+        _latestDate = _btc.Latest!.Date;
+        _latestPrice = _btc.Latest.Close;
+        _firstDate = _btc.Candles[0].Date;
+        if (_fit is { } fit)
+        {
+            _latestBand = BitcoinRainbow.BandOf(fit, _latestDate, _latestPrice);
+            _positionText = _latestBand switch
+            {
+                < 0 => T("Below the lowest band"),
+                _ when _latestBand >= BitcoinRainbow.BandCount => T("Above the highest band"),
+                _ => T(BitcoinRainbow.BandNames[_latestBand]),
+            };
+        }
+    }
+
+    /// <summary>The daily prices of the chosen range, oldest first.</summary>
+    private IReadOnlyList<(DateOnly Date, decimal Price)> _visible
+    {
+        get
+        {
+            if (_btc is null)
+            {
+                return [];
+            }
+
+            var start = SeriesRange.Start(_latestDate, _range);
+            return _btc.Candles.Where(candle => candle.Date >= start).Select(candle => (candle.Date, candle.Close)).ToList();
+        }
+    }
+}

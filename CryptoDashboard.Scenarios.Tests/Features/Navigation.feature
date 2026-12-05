@@ -22,6 +22,9 @@ Feature: Navigation
       | Bitcoin network | Bitcoin network |
       | Block explorer | Block explorer |
       | Crypto tax  | Crypto tax         |
+      | Correlation matrix | Correlation matrix |
+      | Bitcoin rainbow chart | Bitcoin rainbow chart |
+      | Liquidations | Liquidations |
 
   Scenario Outline: A page opens directly at its address
     Given I open the page "<route>"

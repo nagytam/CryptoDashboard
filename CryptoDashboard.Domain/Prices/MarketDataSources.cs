@@ -12,6 +12,7 @@ public static class MarketDataSources
         new("Blockscout", "https://eth.blockscout.com", DataSourceKind.MarketData),
         new("CoinGecko", "https://www.coingecko.com", DataSourceKind.MarketData),
         new("Binance futures", "https://www.binance.com/en/futures", DataSourceKind.MarketData),
+        new("OKX", "https://www.okx.com", DataSourceKind.MarketData),
         new("alternative.me", "https://alternative.me/crypto/fear-and-greed-index/", DataSourceKind.MarketData),
         new("DefiLlama", "https://defillama.com", DataSourceKind.MarketData),
         new("Solana RPC", "https://api.mainnet-beta.solana.com", DataSourceKind.MarketData),

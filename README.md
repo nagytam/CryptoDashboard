@@ -231,6 +231,13 @@ sources are in `CryptoUpdater/Market/`, run by `MarketDataUpdater`). A failed so
 - **Futures funding and open interest** (`/derivatives`): the funding rate, the open interest and the long/short ratio of each
   perpetual-futures market on Binance (`derivatives/Derivatives.txt.gz`). The first run pages back through the funding history to
   2020. Binance gives only the last 30 days of open interest and the ratio, so each run keeps the days it has seen.
+  The page also shows the top-trader position ratio and the taker buy/sell volume ratio of each market, from Binance
+  (`derivatives/LongShortRatios.txt.gz`, the same 30-day rule).
+- **Liquidations** (`/liquidations`): the long and short liquidations of BTC, ETH, SOL, XRP and DOGE in US dollars, by day, and a
+  heatmap of the price bands they happened in, from the public liquidation feed of OKX (`derivatives/Liquidations.txt.gz`). The feed
+  shows only the most recent orders, and the updater reads at most ten pages of 100 per market each hour. The totals are therefore a
+  lower bound, not the full market: an hour the updater could not read in full holds only the part it saw. Binance's liquidation
+  endpoint needs an API key, and the free sources with full history need a paid plan or a key.
 - **Fear and greed index** (`/fear-greed`): the full history from alternative.me (`sentiment/FearGreed.txt.gz`).
 - **Stablecoins** (`/stablecoins`): the total value of all stablecoins by day, and the largest ones with their price, from DefiLlama
   (`stablecoins/TotalStablecoins.txt.gz` and `stablecoins/TopStablecoins.txt.gz`).
@@ -255,7 +262,14 @@ sources are in `CryptoUpdater/Market/`, run by `MarketDataUpdater`). A failed so
 - **Spot Bitcoin ETFs** (`/spot-bitcoin-etfs`): the daily closing price and the shares traded of the ten US spot Bitcoin ETFs,
   from StockAnalysis (`etf/SpotBitcoinEtfs.txt.gz`). The page shows trading volume, not net flows: a net flow needs the shares
   outstanding each day, and the free sources do not publish them. Farside and SoSoValue, the usual flow sources, return 403 to
-  automated requests.
+  automated requests. The page has a fund detail section: one fund's dollar volume over time, its share of the day's total, and its
+  averages over 5 and 30 days.
+- **Correlation matrix** (`/correlation-matrix`): the correlation of the daily changes of the selected coins, the US and world stock
+  indices, the commodity futures and the largest companies, over one, three or five years or the whole history. It is computed in the
+  browser from the embedded price files, so it needs no new file.
+- **Bitcoin rainbow chart** (`/bitcoin-rainbow`): a log-regression trend of the Bitcoin price from the embedded history (from 2014,
+  the first day of that file) with eight bands around it, and the band the latest price is in. The bands and their labels are this
+  app's own approximation of the public idea, not the published values of another chart. It is computed in the browser.
 
 Not built: the token unlock schedules (the DefiLlama emissions API needs a paid plan).
 
