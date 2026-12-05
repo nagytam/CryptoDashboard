@@ -167,14 +167,13 @@ public static class TestIds
     public const string TopCorrelationsPositive = "top-correlations-positive";
     public const string TopCorrelationsNegative = "top-correlations-negative";
 
-    // Largest holders page
-    public const string LargestHoldersHeading = "largest-holders-heading";
+    // Holders page (largest and institutional holders tabs)
+    public const string HoldersHeading = "holders-heading";
+    public const string HoldersLargestTab = "holders-largest-tab";
+    public const string HoldersInstitutionalTab = "holders-institutional-tab";
     public const string LargestHoldersEmpty = "largest-holders-empty";
     public const string LargestHoldersCount = "largest-holders-count";
     public const string LargestHoldersTable = "largest-holders-table";
-
-    // Institutional holders page
-    public const string InstitutionalHoldersHeading = "institutional-holders-heading";
     public const string InstitutionalHoldersEmpty = "institutional-holders-empty";
     public const string InstitutionalHoldersTable = "institutional-holders-table";
 
