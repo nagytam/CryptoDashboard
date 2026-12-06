@@ -27,17 +27,28 @@ internal sealed class DerivativesUpdater(HttpClient http)
     /// <summary>The symbols of the Binance perpetual-futures markets, in the trading-pair form the dashboard uses.</summary>
     internal static readonly string[] Symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "BCHUSDT", "DOTUSDT", "TRXUSDT", "LTCUSDT"];
 
-    /// <summary>Returns true when the stored file changed. A market whose source fails keeps its stored rows, and the failures are counted.</summary>
+    /// <summary>
+    /// Returns true when the stored file changed. A market whose source fails keeps its stored rows, and the failures are counted.
+    /// When Binance refuses the address (HTTP 451), the run stops at the first refused market and is not counted as a failure: the stored rows are kept.
+    /// </summary>
     public async Task<(bool Changed, int Failures)> UpdateAsync(string path, DateOnly today)
     {
         var table = new TableFile(path, Header, keyColumns: 2, Columns);
         table.Load();
         var failures = 0;
+        var unavailable = false;
         foreach (var symbol in Symbols)
         {
             try
             {
                 await UpdateMarketAsync(table, symbol, today);
+            }
+            catch (SourceUnavailableException ex)
+            {
+                // Binance refuses every market from this address, so there is nothing more to try.
+                Console.Error.WriteLine($"[derivatives] {ex.Message} Skipped; the stored rows are kept.");
+                unavailable = true;
+                break;
             }
             catch (Exception ex)
             {
@@ -49,6 +60,12 @@ internal sealed class DerivativesUpdater(HttpClient http)
         }
 
         var changed = await table.SaveAsync();
+        if (unavailable)
+        {
+            Console.WriteLine($"[derivatives] source unavailable from this address, changed: {changed} -> {path}");
+            return (changed, failures);
+        }
+
         Console.WriteLine($"[derivatives] {Symbols.Length - failures} of {Symbols.Length} market(s), changed: {changed} -> {path}");
         return (changed, failures);
     }
