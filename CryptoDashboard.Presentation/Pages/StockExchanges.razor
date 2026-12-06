@@ -3,7 +3,9 @@
 @using CryptoDashboard.Application.StockIndices
 @using CryptoDashboard.Domain.StockIndices
 @using CryptoDashboard.Services
+@implements IDisposable
 @inject IStockIndices Indices
+@inject TimeProvider Time
 
 <PageTitle>@T("Stock exchanges") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -63,6 +65,8 @@
                         <th scope="col">@T("Exchange")</th>
                         <th scope="col">@T("City")</th>
                         <th scope="col">@T("Region")</th>
+                        <th scope="col">@T("Trading hours")</th>
+                        <th scope="col">@T("Status")</th>
                         <th scope="col" class="text-end">@T("Market capitalization")</th>
                         <th scope="col" class="text-end">@T("Share of the world")</th>
                     </tr>
@@ -75,6 +79,31 @@
                             <th scope="row"><span aria-hidden="true">@row.Exchange.Flag</span> @row.Exchange.Name</th>
                             <td>@row.Exchange.City</td>
                             <td>@RegionName(row.Exchange.Region)</td>
+                            @if (StockExchangeSchedule.SessionOf(row.Exchange) is { } session && StockExchangeSchedule.Evaluate(row.Exchange, _now) is { } state)
+                            {
+                                <td class="text-nowrap">@StockExchangeSchedule.HoursOf(session)</td>
+                                <td class="text-nowrap">
+                                    @if (state.IsOpen)
+                                    {
+                                        <span class="badge text-bg-success">@T("Open")</span>
+                                        <div class="small text-muted">@F("Open until {0}", StockExchangeSchedule.FormatLocal(state.CloseAt!.Value, session))</div>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge text-bg-secondary">@T("Closed")</span>
+                                        @if (state.LastClose is { } closed)
+                                        {
+                                            <div class="small text-muted">@F("Closed since {0}", StockExchangeSchedule.FormatLocal(closed, session))</div>
+                                        }
+                                        <div class="small text-muted">@F("Opens {0}", StockExchangeSchedule.FormatLocal(state.NextOpen, session))</div>
+                                    }
+                                </td>
+                            }
+                            else
+                            {
+                                <td>–</td>
+                                <td>–</td>
+                            }
                             <td class="text-end">@Capitalization(row.Exchange.MarketCapMillions)</td>
                             <td class="text-end">
                                 <div class="exchange-share">
@@ -89,6 +118,9 @@
         </div>
         <p class="small text-muted mt-2 mb-0">
             @T("Each figure is the domestic market capitalization of the companies listed on the exchange, in US dollars. Exchanges that run several markets are shown once. The ranking is by this figure, not by trading volume.")
+        </p>
+        <p class="small text-muted mt-2 mb-0">
+            @T("Trading hours are the regular local sessions on weekdays (Sunday to Thursday in Saudi Arabia, Qatar, Kuwait, Egypt and Palestine). Lunch breaks, public holidays and extended sessions are not included. Times are in each exchange's local time zone.")
         </p>
         <p class="small text-muted mt-2 mb-0">
             @T("The figures come from the World Federation of Exchanges and may be revised.")
@@ -153,6 +185,10 @@
 
     private StockExchangeRegion? _region;
 
+    private DateTimeOffset _now;
+
+    private System.Threading.Timer? _clock;
+
     private IEnumerable<(int Rank, StockExchange Exchange)> Rows =>
         _ranked.Select((exchange, index) => (index + 1, exchange))
             .Where(row => _region is null || row.exchange.Region == _region);
@@ -162,7 +198,20 @@
         _ranked = StockExchangeCatalog.Exchanges.OrderByDescending(exchange => exchange.MarketCapMillions).ToList();
         _world = _ranked.Sum(exchange => exchange.MarketCapMillions);
         _levels = Indices.Latest;
+        _now = Time.GetUtcNow();
+
+        // Open and closed states change with the clock, so refresh them every minute.
+        var everyMinute = TimeSpan.FromMinutes(1);
+        _clock = new System.Threading.Timer(_ => _ = InvokeAsync(Tick), null, everyMinute, everyMinute);
     }
+
+    private void Tick()
+    {
+        _now = Time.GetUtcNow();
+        StateHasChanged();
+    }
+
+    public void Dispose() => _clock?.Dispose();
 
     private void SelectRegion(StockExchangeRegion? region) => _region = region;
 

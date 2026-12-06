@@ -4600,6 +4600,24 @@
   <data name="Share of the world" xml:space="preserve">
     <value>Anteil an der Welt</value>
   </data>
+  <data name="Trading hours" xml:space="preserve">
+    <value>Handelszeiten</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Geschlossen</value>
+  </data>
+  <data name="Open until {0}" xml:space="preserve">
+    <value>Geöffnet bis {0}</value>
+  </data>
+  <data name="Closed since {0}" xml:space="preserve">
+    <value>Geschlossen seit {0}</value>
+  </data>
+  <data name="Opens {0}" xml:space="preserve">
+    <value>Öffnet {0}</value>
+  </data>
+  <data name="Trading hours are the regular local sessions on weekdays (Sunday to Thursday in Saudi Arabia, Qatar, Kuwait, Egypt and Palestine). Lunch breaks, public holidays and extended sessions are not included. Times are in each exchange's local time zone." xml:space="preserve">
+    <value>Die Handelszeiten sind die regulären lokalen Sitzungen an Werktagen (in Saudi-Arabien, Katar, Kuwait, Ägypten und Palästina von Sonntag bis Donnerstag). Mittagspausen, Feiertage und verlängerte Sitzungen sind nicht enthalten. Die Zeiten gelten in der Ortszeit der jeweiligen Börse.</value>
+  </data>
   <data name="Stock exchanges" xml:space="preserve">
     <value>Börsen</value>
   </data>
