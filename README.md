@@ -27,7 +27,7 @@ inside it, never the ones outside it.
   and Coinbase Daily (Coinbase Exchange market data API, USD pairs) to `coinbase/BTCUSDT.txt.gz`, ...
   Re-running it fetches the last stored day again, together with any newer days, and it logs every stored day whose values changed.
   It also keeps the stock market up to date: the 20 largest companies by market capitalization of a fixed list of large
-  US-listed companies, from Yahoo Finance (see *Stock market* below).
+  US-listed companies, of the Swiss Market Index companies and of the BUX companies of the Budapest Stock Exchange, from Yahoo Finance, in US dollars (see *Stock market* below).
 - `CryptoDashboard.Server/` – serves the published client, for local runs and the scenario tests.
 
 Unit tests sit next to each layer (`CryptoDashboard.*.Tests/`), and `CryptoDashboard.Scenarios.Tests/` holds
@@ -111,9 +111,12 @@ Some large one-day moves are real: the first listing days of a coin, and the ral
 another venue shows the same close. Add a day there only after that check.
 
 The run also keeps the **stock market** up to date, from Yahoo Finance. The candidate companies are listed in
-`CryptoUpdater/Stocks/StockUniverse.cs`, and every run quotes them and ranks them by market capitalization. The 20 largest are kept,
+`CryptoUpdater/Stocks/StockUniverse.cs`: the US companies, the Swiss Market Index companies (tickers end in `.SW`) and the BUX companies (tickers end in `.BD`).
+Every run quotes them and ranks them by market capitalization in US dollars. The 20 largest are kept,
 with their valuation and financial figures, in `stocks/StockFundamentals.txt.gz`, and each has its daily candles in
-`stocks/<SYMBOL>.txt.gz` (for example `stocks/AAPL.txt.gz`). The candles are updated on every run. The company list is only
+`stocks/<SYMBOL>.txt.gz` (for example `stocks/AAPL.txt.gz` or `stocks/NESN.SW.txt.gz`). A Swiss company is quoted in francs and a Hungarian one in forints, so their
+prices and figures are converted to US dollars at the FRED rates in `fx/` (`DEXSZUS`, `DEXUSEU` and `DEXHUUS`), day by day for the candles,
+so every stock file is in US dollars. The candles are updated on every run. The company list is only
 taken again once a new trading session has closed, so it changes at most once a day. A candidate that Yahoo cannot quote is
 logged and left out of the ranking; fewer than 20 quoted companies is a failure. The stock market page reads these files
 through `IStockMarket`, and the Settings page shows Yahoo Finance as its source. A stock market is closed on weekends and

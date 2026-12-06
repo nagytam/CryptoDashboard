@@ -1,21 +1,71 @@
 @namespace CryptoDashboard.Components
 @using CryptoDashboard.Domain.Portfolio
 @using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Domain.Stocks
 
 <section class="card h-100" aria-labelledby="holding-form-heading">
     <div class="card-body">
         <h2 class="h5" id="holding-form-heading">@(Editing is null ? T("Add a holding") : T("Edit the holding"))</h2>
         <div class="row g-3">
             <div class="col-md-6">
-                <label class="form-label" for="holding-coin">@T("Coin")</label>
-                <select id="holding-coin" class="form-select" @ref="_coinSelect" @bind="_symbol">
-                    <option value="">@T("Choose a coin")</option>
-                    @foreach (var coin in Coins)
-                    {
-                        <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
-                    }
+                <label class="form-label" for="holding-kind">@T("Asset type")</label>
+                <select id="holding-kind" class="form-select" data-testid="holding-kind" @ref="_kindSelect" @bind="_kind" @bind:after="OnKindChanged">
+                    <option value="coin">@T("Coin")</option>
+                    <option value="stock">@T("Stock")</option>
+                    <option value="fund">@T("Fund")</option>
                 </select>
             </div>
+
+            @if (_kind == "coin")
+            {
+                <div class="col-md-6">
+                    <label class="form-label" for="holding-coin">@T("Coin")</label>
+                    <select id="holding-coin" class="form-select" @bind="_symbol">
+                        <option value="">@T("Choose a coin")</option>
+                        @foreach (var coin in Coins)
+                        {
+                            <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
+                        }
+                    </select>
+                </div>
+            }
+            else if (_kind == "stock")
+            {
+                <div class="col-md-6">
+                    <label class="form-label" for="holding-source">@T("Price")</label>
+                    <select id="holding-source" class="form-select" data-testid="holding-source" @bind="_source" @bind:after="OnSourceChanged">
+                        <option value="feed">@T("Known stock, priced from the data feed")</option>
+                        <option value="custom">@T("Custom stock, price entered by hand")</option>
+                    </select>
+                </div>
+            }
+
+            @if (IsKnownStock)
+            {
+                <div class="col-md-6">
+                    <label class="form-label" for="holding-stock">@T("Stock")</label>
+                    <select id="holding-stock" class="form-select" data-testid="holding-stock" @bind="_symbol">
+                        <option value="">@T("Choose a stock")</option>
+                        @foreach (var stock in Stocks)
+                        {
+                            <option value="@stock.Symbol">@stock.Name (@stock.Symbol)</option>
+                        }
+                    </select>
+                </div>
+            }
+            else if (IsCustom)
+            {
+                <div class="col-md-6">
+                    <label class="form-label" for="holding-name">@T("Name")</label>
+                    <input id="holding-name" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" data-testid="holding-name" @bind="_name" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="holding-manual-price">@T("Price in USD")</label>
+                    <input id="holding-manual-price" type="number" min="0" step="any" class="form-control" data-testid="holding-manual-price" @bind="_manualPrice" />
+                    <div class="form-text">@T("The price you enter is used as it is; it is not updated from a data feed.")</div>
+                </div>
+            }
+
             <div class="col-md-6">
                 <label class="form-label" for="holding-amount">@T("Amount")</label>
                 <input id="holding-amount" type="number" min="0" step="any" class="form-control" @bind="_amount" />
@@ -61,12 +111,20 @@
 </section>
 
 @code {
-    private ElementReference _coinSelect;
+    // The asset type is always on the form, so it takes the focus when a holding is chosen for editing.
+    private ElementReference _kindSelect;
+
+    // The asset type and the price source, as the form selects them: "coin", "stock" or "fund", and "feed" for a
+    // price from the data feed or "custom" for a price typed in.
+    private string _kind = "coin";
+    private string _source = "feed";
 
     // The holding whose values are in the fields. The fields are reloaded only when a different holding is chosen,
     // so the values typed into the form survive the page re-rendering.
     private Guid? _loadedId;
     private string _symbol = "";
+    private string _name = "";
+    private decimal? _manualPrice;
     private decimal? _amount;
     private DateOnly? _purchaseDate;
     private decimal? _purchasePrice;
@@ -74,7 +132,15 @@
     private string _institute = "";
     private string _account = "";
 
+    // A fund is always entered by hand, because the data feed has no fund prices.
+    private bool IsCustom => _kind == "fund" || (_kind == "stock" && _source == "custom");
+
+    private bool IsKnownStock => _kind == "stock" && _source == "feed";
+
     [Parameter, EditorRequired] public IReadOnlyList<CoinHistory> Coins { get; set; } = [];
+
+    /// <summary>The known stocks of the stock data feed, which a stock holding can be picked from.</summary>
+    [Parameter] public IReadOnlyList<Stock> Stocks { get; set; } = [];
 
     /// <summary>The holding being edited, or null to add a new one. Going from a holding to null clears the form.</summary>
     [Parameter] public Holding? Editing { get; set; }
@@ -96,7 +162,11 @@
         }
 
         _loadedId = Editing?.Id;
+        _kind = Editing is null ? "coin" : KindText(Editing.Kind);
+        _source = Editing is { IsCustom: true } ? "custom" : "feed";
         _symbol = Editing?.Symbol ?? "";
+        _name = Editing?.Name ?? "";
+        _manualPrice = Editing?.ManualPrice;
         _amount = Editing?.Amount;
         _purchaseDate = Editing?.PurchaseDate;
         _purchasePrice = Editing?.PurchasePrice;
@@ -105,16 +175,48 @@
         _account = Editing?.Account ?? "";
     }
 
-    /// <summary>Moves the focus to the coin field, so a keyboard user lands on the form after choosing Edit.</summary>
-    public ValueTask FocusAsync() => _coinSelect.FocusAsync();
+    /// <summary>Moves the focus to the form, so a keyboard user lands on it after choosing Edit.</summary>
+    public ValueTask FocusAsync() => _kindSelect.FocusAsync();
+
+    /// <summary>A different asset type has other choices, so the coin or stock picked before is cleared.</summary>
+    private Task OnKindChanged()
+    {
+        _symbol = "";
+        _source = "feed";
+        return Task.CompletedTask;
+    }
+
+    private Task OnSourceChanged()
+    {
+        _symbol = "";
+        return Task.CompletedTask;
+    }
 
     private Task Save() => OnSave.InvokeAsync(new HoldingDraft(
         Editing?.Id,
-        _symbol,
+        IsCustom ? "" : _symbol,
         _amount,
         _purchaseDate,
         _purchasePrice,
         _note,
         _institute,
-        _account));
+        _account,
+        KindOf(_kind),
+        IsCustom,
+        IsCustom ? _name : "",
+        IsCustom ? _manualPrice : null));
+
+    private static string KindText(HoldingKind kind) => kind switch
+    {
+        HoldingKind.Stock => "stock",
+        HoldingKind.Fund => "fund",
+        _ => "coin",
+    };
+
+    private static HoldingKind KindOf(string kind) => kind switch
+    {
+        "stock" => HoldingKind.Stock,
+        "fund" => HoldingKind.Fund,
+        _ => HoldingKind.Coin,
+    };
 }

@@ -7,12 +7,15 @@
 @using CryptoDashboard.Application.Portfolio
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Application.Settings
+@using CryptoDashboard.Application.Stocks
 @using CryptoDashboard.Components
 @using CryptoDashboard.Domain.Economy
 @using CryptoDashboard.Domain.Portfolio
 @using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Domain.Stocks
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
+@inject IStockMarket StockMarket
 @inject LivePriceService PriceFeed
 @inject RealtimeSubscriptions Subscriptions
 @inject PersonalData Data
@@ -27,17 +30,13 @@
     <span class="eyebrow">@T("Personal, stored in this browser")</span>
     <h1 data-testid="@TestIds.PortfolioHeading"><Icon Name="portfolio" Class="page-icon" Size="28" />@T("Portfolio")</h1>
     <p class="page-lead">
-        @T("Your holdings, valued at the current price or at the price on a past date. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again.")
+        @T("Your holdings, valued at the current price or at the price on a past date. Coins and the known stocks are priced from the data feeds; a custom stock or fund is valued at the price you enter. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again.")
     </p>
 </header>
 
 @if (!_loaded)
 {
     <p class="text-muted">@T("Loading holdings…")</p>
-}
-else if (_coins.Count == 0)
-{
-    <div class="alert alert-warning">@T("No price history has been embedded in this build, so there are no coins to hold.")</div>
 }
 else
 {
@@ -84,11 +83,11 @@ else
         <div class="small text-muted mt-3">
             @if (_mode == "date")
             {
-                @T("Each coin is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out.")
+                @T("Each holding is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out, and a custom holding has no price for a past day.")
             }
             else
             {
-                @T("Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close.")
+                @T("Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close. A stock is valued at its latest close, and a custom holding at the price you entered.")
             }
             @if (_currency != CurrencyConversion.HubCurrency)
             {
@@ -110,6 +109,7 @@ else
         <div class="col-12 col-lg-7">
             <HoldingEditor @ref="_editor"
                            Coins="@_coins"
+                           Stocks="@_stocks"
                            Editing="@_editing"
                            MaxDate="@_maxDate"
                            Errors="@_formErrors"
@@ -140,7 +140,10 @@ else
     private bool _dirty;
     private string _realtimeSource = "";
     private IReadOnlyList<CoinHistory> _coins = [];
-    private Dictionary<string, CoinHistory> _coinsBySymbol = new(StringComparer.Ordinal);
+    private IReadOnlyList<Stock> _stocks = [];
+
+    // The daily history of every feed-priced symbol: the coins and the known stocks.
+    private Dictionary<string, CoinHistory> _feed = new(StringComparer.Ordinal);
     private string _minDate = "";
     private string _maxDate = "";
     private IReadOnlyList<HoldingLine> _lines = [];
@@ -179,10 +182,11 @@ else
         _realtimeSource = settings.RealtimeSource;
 
         _coins = PriceHistory.CoinsFrom(settings.DailySource).Where(coin => coin.Latest is not null).ToList();
-        _coinsBySymbol = _coins.ToDictionary(coin => coin.Symbol, StringComparer.Ordinal);
-        if (_coins.Count > 0)
+        _stocks = StockMarket.Stocks.Where(stock => stock.Latest is not null).ToList();
+        _feed = PortfolioValue.Feed(_coins, _stocks);
+        if (_feed.Count > 0)
         {
-            _minDate = DateFormatOf(_coins.Min(coin => coin.Candles[0].Date));
+            _minDate = DateFormatOf(_feed.Values.Min(history => history.Candles[0].Date));
         }
 
         _maxDate = DateFormatOf(DateOnly.FromDateTime(DateTime.UtcNow));
@@ -238,7 +242,7 @@ else
         if (_mode == "date")
         {
             // An empty date field starts from the newest candle.
-            _asOfDate ??= _coins.Max(coin => coin.Latest!.Date);
+            _asOfDate ??= _feed.Count > 0 ? _feed.Values.Max(history => history.Latest!.Date) : DateOnly.FromDateTime(DateTime.UtcNow);
             _asOf = _asOfDate;
         }
         else
@@ -256,7 +260,10 @@ else
     {
         if (_asOf is null && _realtimeSource.Length > 0)
         {
-            Subscriptions.Set(RealtimeOwners.Portfolio, Data.Holdings.Select(holding => holding.Symbol), [_realtimeSource]);
+            // Only coins are streamed: a stock or a custom holding has no live feed.
+            Subscriptions.Set(RealtimeOwners.Portfolio,
+                Data.Holdings.Where(holding => holding.Kind == HoldingKind.Coin && !holding.IsCustom).Select(holding => holding.Symbol),
+                [_realtimeSource]);
         }
         else
         {
@@ -270,21 +277,24 @@ else
         _rateDay = _asOf ?? CurrencyConversion.LatestDate(_series) ?? DateOnly.FromDateTime(DateTime.UtcNow);
         var prices = _asOf is { } date
             ? PriceOnDate(date)
-            : PortfolioValue.Prices(Data.Holdings, _coinsBySymbol, PriceFeed.Latest);
+            : PortfolioValue.Prices(Data.Holdings, _feed, PriceFeed.Latest);
 
         _lines = PortfolioValuation.Value(Data.Holdings, prices, _asOf);
         _summary = PortfolioValuation.Summarise(_lines);
     }
 
-    /// <summary>The close on or before the date for each held coin, for a valuation on a past day.</summary>
+    /// <summary>
+    /// The close on or before the date for each feed-priced holding, for a valuation on a past day. A custom holding has
+    /// no past price, so it is not priced.
+    /// </summary>
     private Dictionary<string, HoldingPrice> PriceOnDate(DateOnly date)
     {
         var prices = new Dictionary<string, HoldingPrice>(StringComparer.Ordinal);
-        foreach (var symbol in Data.Holdings.Select(holding => holding.Symbol).Distinct(StringComparer.Ordinal))
+        foreach (var holding in Data.Holdings.Where(holding => !holding.IsCustom))
         {
-            if (_coinsBySymbol.TryGetValue(symbol, out var coin) && PortfolioValuation.PriceOn(coin, date) is { } price)
+            if (_feed.TryGetValue(holding.Symbol, out var history) && PortfolioValuation.PriceOn(history, date) is { } price)
             {
-                prices[symbol] = price;
+                prices[HoldingRules.PriceKey(holding)] = price;
             }
         }
 
@@ -295,21 +305,31 @@ else
     {
         _formErrors.Clear();
 
-        if (draft.Symbol.Length > 0 && !_coinsBySymbol.ContainsKey(draft.Symbol))
+        if (!draft.Custom && draft.Symbol.Length == 0)
         {
-            _formErrors.Add(T("Choose a coin with price history."));
+            _formErrors.Add(draft.Kind == HoldingKind.Stock ? T("Choose a stock.") : T("Choose a coin."));
+        }
+        else if (!draft.Custom && !_feed.ContainsKey(draft.Symbol))
+        {
+            _formErrors.Add(T("Choose a coin or stock with price history."));
         }
 
         var holding = new Holding(
             draft.EditingId ?? Guid.NewGuid(),
-            draft.Symbol,
+            draft.Custom ? "" : draft.Symbol,
             draft.Amount ?? 0m,
             draft.PurchaseDate,
             draft.PurchasePrice,
             string.IsNullOrWhiteSpace(draft.Note) ? null : draft.Note.Trim(),
             string.IsNullOrWhiteSpace(draft.Institute) ? null : draft.Institute.Trim(),
-            string.IsNullOrWhiteSpace(draft.Account) ? null : draft.Account.Trim());
-        _formErrors.AddRange(HoldingRules.Check(holding).Select(PersonalText.Problem));
+            string.IsNullOrWhiteSpace(draft.Account) ? null : draft.Account.Trim(),
+            draft.Kind,
+            draft.Custom && !string.IsNullOrWhiteSpace(draft.Name) ? draft.Name.Trim() : null,
+            draft.Custom ? draft.ManualPrice : null);
+        if (_formErrors.Count == 0)
+        {
+            _formErrors.AddRange(HoldingRules.Check(holding).Select(PersonalText.Problem));
+        }
 
         if (_formErrors.Count > 0)
         {
@@ -402,7 +422,18 @@ else
             return;
         }
 
-        var result = HoldingsXml.Import(text, _coinsBySymbol.Keys.ToHashSet(StringComparer.Ordinal));
+        var known = new Dictionary<string, HoldingKind>(StringComparer.Ordinal);
+        foreach (var coin in _coins)
+        {
+            known[coin.Symbol] = HoldingKind.Coin;
+        }
+
+        foreach (var stock in _stocks)
+        {
+            known.TryAdd(stock.Symbol, HoldingKind.Stock);
+        }
+
+        var result = HoldingsXml.Import(text, known);
         var fileProblem = result.Issues.FirstOrDefault(issue => issue.Problem is ImportProblem.MalformedXml or ImportProblem.WrongRoot);
         if (fileProblem is not null)
         {
@@ -462,7 +493,7 @@ else
         usd is { } value && Converted(value) is { } text ? text + " " + _currency : T("n/a");
 
     private string NameOf(string symbol) =>
-        _coinsBySymbol.TryGetValue(symbol, out var coin) ? coin.Name : PersonalText.Ticker(symbol);
+        _feed.TryGetValue(symbol, out var history) ? history.Name : PersonalText.Ticker(symbol);
 
     private string ValuationLabel() =>
         _asOf is { } date ? F("Prices on {0}", PriceFormatting.Date(date)) : T("Current prices, live where streamed");

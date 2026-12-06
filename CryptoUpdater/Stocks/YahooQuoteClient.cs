@@ -20,12 +20,13 @@ internal sealed class YahooQuoteClient(HttpClient http)
     private string? _crumb;
 
     /// <summary>
-    /// Returns the company with its figures. The rank is 0: the caller ranks the companies. Throws when Yahoo has no
-    /// quote for the symbol, or the quote is not in US dollars.
+    /// Returns the company with its figures, in US dollars. The rank is 0: the caller ranks the companies. Throws when
+    /// Yahoo has no quote for the symbol, or the quote is not in the currency of the symbol (see <see cref="StockUniverse.CurrencyOf"/>).
     /// </summary>
-    /// <param name="symbol">The Yahoo ticker, e.g. AAPL or BRK-B.</param>
+    /// <param name="symbol">The Yahoo ticker, e.g. AAPL, BRK-B or NESN.SW.</param>
     /// <param name="asOf">The day the figures are stored for.</param>
-    public async Task<StockFundamentals> FetchFundamentalsAsync(string symbol, DateOnly asOf)
+    /// <param name="rates">The rates the money figures are converted with.</param>
+    public async Task<StockFundamentals> FetchFundamentalsAsync(string symbol, DateOnly asOf, FxRates rates)
     {
         var crumb = await GetCrumbAsync();
         var url = $"{SummaryUrl}/{Uri.EscapeDataString(symbol)}?modules={Modules}&crumb={Uri.EscapeDataString(crumb)}";
@@ -40,11 +41,16 @@ internal sealed class YahooQuoteClient(HttpClient http)
         }
 
         var result = root.GetProperty("result")[0];
-        return Parse(symbol, result, asOf);
+        return Parse(symbol, result, asOf, rates);
     }
 
-    /// <summary>Builds the company from one quoteSummary result. Figures Yahoo does not have stay null.</summary>
-    public static StockFundamentals Parse(string symbol, JsonElement result, DateOnly asOf)
+    /// <summary>
+    /// Builds the company from one quoteSummary result, with the money figures in US dollars. Figures Yahoo does not have
+    /// stay null. The share price, the market capitalization and the 52-week range are in the quote's currency; the earnings
+    /// per share and the financial statements are in the currency Yahoo reports the financials in, which can differ (a
+    /// Swiss bank reporting in euros, for example).
+    /// </summary>
+    public static StockFundamentals Parse(string symbol, JsonElement result, DateOnly asOf, FxRates rates)
     {
         var price = Module(result, "price");
         var summary = Module(result, "summaryDetail");
@@ -52,11 +58,15 @@ internal sealed class YahooQuoteClient(HttpClient http)
         var financial = Module(result, "financialData");
         var profile = Module(result, "assetProfile");
 
-        var currency = Text(price, "currency");
-        if (currency is not null && currency != "USD")
+        var quoteCurrency = Text(price, "currency") ?? StockUniverse.CurrencyOf(symbol);
+        if (quoteCurrency != StockUniverse.CurrencyOf(symbol))
         {
-            throw new InvalidOperationException($"{symbol} is quoted in {currency}, not in US dollars.");
+            throw new InvalidOperationException($"{symbol} is quoted in {quoteCurrency}, not in {StockUniverse.CurrencyOf(symbol)}.");
         }
+
+        var financialCurrency = Text(financial, "financialCurrency") ?? quoteCurrency;
+        decimal? Quote(decimal? value) => ToUsd(value, quoteCurrency, asOf, rates);
+        decimal? Reported(decimal? value) => ToUsd(value, financialCurrency, asOf, rates);
 
         var employees = Raw(profile, "fullTimeEmployees");
         return new StockFundamentals(
@@ -67,32 +77,41 @@ internal sealed class YahooQuoteClient(HttpClient http)
             Sector: Clean(Text(profile, "sector") ?? ""),
             Industry: Clean(Text(profile, "industry") ?? ""),
             Employees: employees is { } count ? (long)count : null,
-            MarketCap: Raw(price, "marketCap") ?? Raw(summary, "marketCap"),
+            MarketCap: Quote(Raw(price, "marketCap") ?? Raw(summary, "marketCap")),
             SharesOutstanding: Raw(keyStatistics, "sharesOutstanding"),
             Recommendation: Clean(Text(financial, "recommendationKey") ?? ""),
             AsOf: asOf,
             Valuation: new StockValuation(
                 TrailingPe: Raw(summary, "trailingPE"),
                 ForwardPe: Raw(summary, "forwardPE"),
-                TrailingEps: Raw(keyStatistics, "trailingEps"),
-                ForwardEps: Raw(keyStatistics, "forwardEps"),
+                TrailingEps: Reported(Raw(keyStatistics, "trailingEps")),
+                ForwardEps: Reported(Raw(keyStatistics, "forwardEps")),
                 PriceToBook: Raw(keyStatistics, "priceToBook"),
                 DividendYieldPercent: Percent(Raw(summary, "dividendYield")),
                 Beta: Raw(summary, "beta") ?? Raw(keyStatistics, "beta"),
-                FiftyTwoWeekHigh: Raw(summary, "fiftyTwoWeekHigh"),
-                FiftyTwoWeekLow: Raw(summary, "fiftyTwoWeekLow"),
-                AnalystTargetPrice: Raw(financial, "targetMeanPrice")),
+                FiftyTwoWeekHigh: Quote(Raw(summary, "fiftyTwoWeekHigh")),
+                FiftyTwoWeekLow: Quote(Raw(summary, "fiftyTwoWeekLow")),
+                AnalystTargetPrice: Quote(Raw(financial, "targetMeanPrice"))),
             Financials: new StockFinancials(
-                Revenue: Raw(financial, "totalRevenue"),
+                Revenue: Reported(Raw(financial, "totalRevenue")),
                 RevenueGrowthPercent: Percent(Raw(financial, "revenueGrowth")),
                 GrossMarginPercent: Percent(Raw(financial, "grossMargins")),
                 OperatingMarginPercent: Percent(Raw(financial, "operatingMargins")),
                 ProfitMarginPercent: Percent(Raw(financial, "profitMargins")),
                 ReturnOnEquityPercent: Percent(Raw(financial, "returnOnEquity")),
-                TotalDebt: Raw(financial, "totalDebt"),
-                TotalCash: Raw(financial, "totalCash"),
-                FreeCashFlow: Raw(financial, "freeCashflow")));
+                TotalDebt: Reported(Raw(financial, "totalDebt")),
+                TotalCash: Reported(Raw(financial, "totalCash")),
+                FreeCashFlow: Reported(Raw(financial, "freeCashflow"))));
     }
+
+    // A money figure in its currency, converted to US dollars on the day. US dollars are kept as they are. A currency
+    // without a rate leaves the figure unknown, rather than stored as dollars or dropping the company from the ranking.
+    private static decimal? ToUsd(decimal? value, string currency, DateOnly day, FxRates rates) =>
+        value is not { } amount || !rates.Supports(currency)
+            ? null
+            : currency == "USD"
+                ? amount
+                : Math.Round(amount * rates.UsdPerUnit(currency, day), 4);
 
     private async Task<string> GetCrumbAsync()
     {

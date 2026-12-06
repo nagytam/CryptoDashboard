@@ -2,8 +2,11 @@ using CryptoDashboard.Domain.Prices;
 
 namespace CryptoDashboard.Domain.Portfolio;
 
-/// <summary>A price used to value a holding. <see cref="Date"/> is the day of a daily close; it is null for a live tick.</summary>
-public sealed record HoldingPrice(decimal Price, DateOnly? Date, bool IsLive = false);
+/// <summary>
+/// A price used to value a holding. <see cref="Date"/> is the day of a daily close; it is null for a live tick and for a
+/// manual price, which <see cref="IsManual"/> tells apart.
+/// </summary>
+public sealed record HoldingPrice(decimal Price, DateOnly? Date, bool IsLive = false, bool IsManual = false);
 
 public enum HoldingStatus
 {
@@ -40,7 +43,7 @@ public sealed record PortfolioSummary(decimal Value, decimal? Cost, decimal? Pro
 public static class PortfolioValuation
 {
     /// <summary>
-    /// Values each holding with the price of its symbol. The price is looked up with <paramref name="prices"/>;
+    /// Values each holding with its price, looked up with <see cref="HoldingRules.PriceKey"/> in <paramref name="prices"/>.
     /// <paramref name="asOf"/> is the valuation date, or null for the current value. A holding bought after that
     /// date is reported as <see cref="HoldingStatus.NotBoughtYet"/> and left out of the totals.
     /// </summary>
@@ -58,7 +61,7 @@ public static class PortfolioValuation
                 continue;
             }
 
-            if (!prices.TryGetValue(holding.Symbol, out var price))
+            if (!prices.TryGetValue(HoldingRules.PriceKey(holding), out var price))
             {
                 lines.Add(new HoldingLine(holding, HoldingStatus.NoPrice, null, null, null, null));
                 continue;

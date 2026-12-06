@@ -12,6 +12,25 @@ Feature: Personal holdings and price alerts
     And I enter "2024-01-15" in the field labelled "Date"
     Then I see the text "Prices on 2024-01-15"
 
+  Scenario: A known stock from the data feed is added and priced from the feed
+    Given I open the page "portfolio"
+    When I choose "Stock" in the list with id "holding-kind"
+    And I choose "Known stock, priced from the data feed" in the list with id "holding-source"
+    And I choose "Apple Inc. (AAPL)" in the list with id "holding-stock"
+    And I enter "2" in the field labelled "Amount"
+    And I click the button "Add holding"
+    Then I see the table row "AAPL"
+
+  Scenario: A custom fund is added with a price typed in by hand
+    Given I open the page "portfolio"
+    When I choose "Fund" in the list with id "holding-kind"
+    And I enter "Index fund" in the field with id "holding-name"
+    And I enter "10" in the field with id "holding-manual-price"
+    And I enter "3" in the field labelled "Amount"
+    And I click the button "Add holding"
+    Then I see the table row "Index fund"
+    And I see the text "Entered price"
+
   Scenario: Holdings are imported from an XML file
     Given I open the page "portfolio"
     When I import the holdings file:

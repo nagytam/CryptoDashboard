@@ -86,7 +86,44 @@ public class StockUniverseTests
     {
         foreach (var symbol in StockUniverse.Candidates)
         {
-            Assert.IsTrue(symbol.All(c => char.IsAsciiLetterUpper(c) || c == '-'), symbol);
+            var ticker = symbol.Contains('.') ? symbol[..symbol.IndexOf('.')] : symbol;
+            Assert.IsTrue(ticker.Length > 0 && ticker.All(c => char.IsAsciiLetterUpper(c) || char.IsAsciiDigit(c) || c == '-'), symbol);
         }
+    }
+
+    [TestMethod]
+    public void CurrencyOf_SwissTickersAreFrancs_AndTheRestAreDollars()
+    {
+        Assert.AreEqual("CHF", StockUniverse.CurrencyOf("NESN.SW"));
+        Assert.AreEqual("USD", StockUniverse.CurrencyOf("AAPL"));
+        Assert.AreEqual("USD", StockUniverse.CurrencyOf("BRK-B"));
+    }
+
+    [TestMethod]
+    public void CurrencyOf_BudapestTickersAreForints()
+    {
+        Assert.AreEqual("HUF", StockUniverse.CurrencyOf("OTP.BD"));
+    }
+
+    [TestMethod]
+    public void Candidates_IncludeTheBuxCompanies()
+    {
+        var hungarian = StockUniverse.Candidates.Where(symbol => symbol.EndsWith(".BD", StringComparison.Ordinal)).ToList();
+
+        Assert.AreEqual(17, hungarian.Count);
+        CollectionAssert.Contains(hungarian, "OTP.BD");
+        CollectionAssert.Contains(hungarian, "MOL.BD");
+        CollectionAssert.Contains(hungarian, "RICHTER.BD");
+    }
+
+    [TestMethod]
+    public void Candidates_IncludeTheSwissMarketIndexCompanies()
+    {
+        var swiss = StockUniverse.Candidates.Where(symbol => symbol.EndsWith(".SW", StringComparison.Ordinal)).ToList();
+
+        Assert.AreEqual(20, swiss.Count);
+        CollectionAssert.Contains(swiss, "NESN.SW");
+        CollectionAssert.Contains(swiss, "ROG.SW");
+        CollectionAssert.Contains(swiss, "NOVN.SW");
     }
 }

@@ -34,8 +34,14 @@
                     {
                         <tr>
                             <th scope="row" class="ps-3">
-                                @PersonalText.Ticker(line.Holding.Symbol)
-                                <div class="small text-muted">@NameOf(line.Holding.Symbol)</div>
+                                @Title(line.Holding)
+                                @if (!line.Holding.IsCustom)
+                                {
+                                    <div class="small text-muted">@NameOf(line.Holding.Symbol)</div>
+                                }
+                                <div class="small text-muted" data-testid="holding-kind-label">
+                                    @KindLabel(line.Holding.Kind)@(line.Holding.IsCustom ? " · " + T("custom") : "")
+                                </div>
                                 @if (!string.IsNullOrEmpty(line.Holding.Institute) || !string.IsNullOrEmpty(line.Holding.Account))
                                 {
                                     <div class="small text-muted" data-testid="holding-account">
@@ -53,7 +59,7 @@
                                 {
                                     @Amount(price.Price)
                                     <div class="small text-muted">
-                                        @(price.IsLive ? T("Live price") : F("Close of {0}", PriceFormatting.Date(price.Date!.Value)))
+                                        @PriceLabel(price)
                                     </div>
                                 }
                                 else
@@ -81,10 +87,10 @@
                             </td>
                             <td class="text-end pe-3 text-nowrap">
                                 <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => OnEdit.InvokeAsync(line.Holding)">
-                                    @T("Edit")<span class="visually-hidden"> @PersonalText.Ticker(line.Holding.Symbol)</span>
+                                    @T("Edit")<span class="visually-hidden"> @Title(line.Holding)</span>
                                 </button>
                                 <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => OnDelete.InvokeAsync(line.Holding.Id)">
-                                    @T("Delete")<span class="visually-hidden"> @PersonalText.Ticker(line.Holding.Symbol)</span>
+                                    @T("Delete")<span class="visually-hidden"> @Title(line.Holding)</span>
                                 </button>
                             </td>
                         </tr>
@@ -110,10 +116,36 @@
     /// <summary>Formats a profit or loss in the display currency, with a sign, for a table cell.</summary>
     [Parameter, EditorRequired] public Func<decimal?, string> SignedAmount { get; set; } = _ => "";
 
-    /// <summary>The coin's name for a symbol.</summary>
+    /// <summary>The name of a feed-priced coin or stock, for its symbol.</summary>
     [Parameter, EditorRequired] public Func<string, string> NameOf { get; set; } = symbol => symbol;
 
     [Parameter] public EventCallback<Holding> OnEdit { get; set; }
 
     [Parameter] public EventCallback<Guid> OnDelete { get; set; }
+
+    // The heading of a row: the ticker for a holding priced from the feed, the name the user gave a custom one.
+    private string Title(Holding holding) =>
+        holding.IsCustom ? holding.Name ?? "" : PersonalText.Ticker(holding.Symbol);
+
+    private string KindLabel(HoldingKind kind) => kind switch
+    {
+        HoldingKind.Stock => T("Stock"),
+        HoldingKind.Fund => T("Fund"),
+        _ => T("Coin"),
+    };
+
+    private string PriceLabel(HoldingPrice price)
+    {
+        if (price.IsManual)
+        {
+            return T("Entered price");
+        }
+
+        if (price.IsLive)
+        {
+            return T("Live price");
+        }
+
+        return F("Close of {0}", PriceFormatting.Date(price.Date!.Value));
+    }
 }
