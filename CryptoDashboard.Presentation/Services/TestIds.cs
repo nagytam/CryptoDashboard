@@ -305,4 +305,18 @@ public static class TestIds
     public const string EtfHeading = "etf-heading";
     public const string EtfTable = "etf-table";
     public const string EtfFundDetail = "etf-fund-detail";
+
+    // Paper money
+    public const string PaperMoneyHeading = "paper-money-heading";
+    public const string PaperMoneyCurrencyButton = "paper-money-currency-button";
+    public const string PaperMoneyCurrencyName = "paper-money-currency-name";
+    public const string PaperMoneyBrowser = "paper-money-browser";
+    public const string PaperMoneyFlip = "paper-money-flip";
+    public const string PaperMoneyRandom = "paper-money-random";
+    public const string PaperMoneyThumb = "paper-money-thumb";
+    public const string PaperMoneyDetails = "paper-money-details";
+    public const string PaperMoneyChangeCard = "paper-money-change-card";
+    public const string PaperMoneyAmount = "paper-money-amount";
+    public const string PaperMoneyChangeTotal = "paper-money-change-total";
+    public const string PaperMoneyNoChange = "paper-money-no-change";
 }
