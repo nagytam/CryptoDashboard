@@ -1864,9 +1864,6 @@
   <data name="Show top correlations" xml:space="preserve">
     <value>Legfontosabb korrelációk megjelenítése</value>
   </data>
-  <data name="Show values in" xml:space="preserve">
-    <value>Értékek megjelenítése ebben</value>
-  </data>
   <data name="Show {0} buy and sell signals" xml:space="preserve">
     <value>{0} vételi és eladási jelzéseinek megjelenítése</value>
   </data>
@@ -4710,5 +4707,35 @@
   </data>
   <data name="The {0} largest listed companies, US, Swiss and Hungarian, with their daily prices and financial figures." xml:space="preserve">
     <value>A {0} legnagyobb tőzsdei társaság az Egyesült Államokból, Svájcból és Magyarországról, napi árfolyamaikkal és pénzügyi adataikkal.</value>
+  </data>
+  <data name="Valuation currency" xml:space="preserve">
+    <value>Értékelési pénznem</value>
+  </data>
+  <data name="Breakdown" xml:space="preserve">
+    <value>Megoszlás</value>
+  </data>
+  <data name="Show pie chart" xml:space="preserve">
+    <value>Kördiagram megjelenítése</value>
+  </data>
+  <data name="Group by" xml:space="preserve">
+    <value>Csoportosítás</value>
+  </data>
+  <data name="Institute" xml:space="preserve">
+    <value>Intézmény</value>
+  </data>
+  <data name="Investment type" xml:space="preserve">
+    <value>Befektetés típusa</value>
+  </data>
+  <data name="No institute" xml:space="preserve">
+    <value>Intézmény nélkül</value>
+  </data>
+  <data name="Pie chart of the holdings' value" xml:space="preserve">
+    <value>A tételek értékének kördiagramja</value>
+  </data>
+  <data name="No holdings have a value to chart." xml:space="preserve">
+    <value>Nincs ábrázolható értékű tétel.</value>
+  </data>
+  <data name="Not in the chart, for lack of a value: {0}" xml:space="preserve">
+    <value>Nincs a diagramon, mert nincs értéke: {0}</value>
   </data>
 </root>

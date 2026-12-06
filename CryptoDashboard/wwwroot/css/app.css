@@ -29,6 +29,16 @@
     --cd-surface: #ffffff;
     --cd-neutral-tint: #f1f2f4;
 
+    /* The slices of the portfolio pie chart, in order. */
+    --cd-chart-1: #1565d8;
+    --cd-chart-2: #1d7a35;
+    --cd-chart-3: #c62828;
+    --cd-chart-4: #b26a00;
+    --cd-chart-5: #6a3fb5;
+    --cd-chart-6: #00838f;
+    --cd-chart-7: #ad1457;
+    --cd-chart-8: #5d6b1f;
+
     --cd-header-bg: var(--cd-ink);
     --cd-on-header: #fff;
 
@@ -1969,6 +1979,27 @@ h1:focus {
 .tax-map .country.selected {
     stroke: var(--cd-ink);
     stroke-width: 1.6;
+}
+
+.portfolio-pie {
+    display: block;
+    width: 100%;
+    max-width: 16rem;
+    height: auto;
+    margin-inline: auto;
+}
+
+.portfolio-pie-slice {
+    stroke: var(--cd-surface);
+    stroke-width: 0.6;
+}
+
+.portfolio-pie-swatch {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 3px;
+    vertical-align: middle;
 }
 
 .series-chart {
