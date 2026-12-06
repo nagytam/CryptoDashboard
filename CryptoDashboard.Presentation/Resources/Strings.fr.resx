@@ -4600,6 +4600,24 @@
   <data name="Share of the world" xml:space="preserve">
     <value>Part du monde</value>
   </data>
+  <data name="Trading hours" xml:space="preserve">
+    <value>Horaires de cotation</value>
+  </data>
+  <data name="Closed" xml:space="preserve">
+    <value>Fermé</value>
+  </data>
+  <data name="Open until {0}" xml:space="preserve">
+    <value>Ouvert jusqu'à {0}</value>
+  </data>
+  <data name="Closed since {0}" xml:space="preserve">
+    <value>Fermé depuis {0}</value>
+  </data>
+  <data name="Opens {0}" xml:space="preserve">
+    <value>Ouvre {0}</value>
+  </data>
+  <data name="Trading hours are the regular local sessions on weekdays (Sunday to Thursday in Saudi Arabia, Qatar, Kuwait, Egypt and Palestine). Lunch breaks, public holidays and extended sessions are not included. Times are in each exchange's local time zone." xml:space="preserve">
+    <value>Les horaires de cotation sont les séances locales régulières les jours ouvrables (du dimanche au jeudi en Arabie saoudite, au Qatar, au Koweït, en Égypte et en Palestine). Les pauses déjeuner, les jours fériés et les séances étendues ne sont pas incluses. Les heures sont celles de chaque bourse.</value>
+  </data>
   <data name="Stock exchanges" xml:space="preserve">
     <value>Bourses de valeurs</value>
   </data>
