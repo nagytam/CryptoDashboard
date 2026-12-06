@@ -1,0 +1,192 @@
+@page "/stock-exchanges"
+@using System.Globalization
+@using CryptoDashboard.Application.StockIndices
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Services
+@inject IStockIndices Indices
+
+<PageTitle>@T("Stock exchanges") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.StockExchangesHeading">@T("Stock exchanges")</h1>
+    <p class="page-lead">
+        @T("The stock exchanges of the world, ranked by the market value of the domestic companies listed on them, and the most important stock market indices.")
+    </p>
+    <p class="small text-muted" data-testid="@TestIds.StockExchangesAsOf">@F("Market capitalization at the end of {0}.", StockExchangeCatalog.AsOf.ToString("MMMM yyyy", CultureInfo.CurrentCulture))</p>
+</header>
+
+<div class="row g-3 mb-4" data-testid="@TestIds.StockExchangesSummary">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="small text-muted">@T("World total")</div>
+                <div class="h4 mb-0">@Capitalization(_world)</div>
+                <div class="small text-muted">@F("{0} exchanges", _ranked.Count)</div>
+            </div>
+        </div>
+    </div>
+    @foreach (var region in Regions)
+    {
+        var total = _ranked.Where(exchange => exchange.Region == region).Sum(exchange => exchange.MarketCapMillions);
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="small text-muted">@RegionName(region)</div>
+                    <div class="h4 mb-0">@Capitalization(total)</div>
+                    <div class="small text-muted">@F("{0} of the world total", Percent(total / _world * 100m))</div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5">@T("Exchanges")</h2>
+        <div class="btn-group segmented mb-3" role="group" aria-label="@T("Region")" data-testid="@TestIds.StockExchangesRegionButtons">
+            <button type="button" class="btn btn-sm @(_region is null ? "btn-primary" : "btn-outline-primary")"
+                    aria-pressed="@(_region is null)" @onclick="() => SelectRegion(null)">@T("All exchanges")</button>
+            @foreach (var region in Regions)
+            {
+                var current = region;
+                <button type="button" class="btn btn-sm @(_region == current ? "btn-primary" : "btn-outline-primary")"
+                        aria-pressed="@(_region == current)" @onclick="() => SelectRegion(current)">@RegionName(current)</button>
+            }
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0" data-testid="@TestIds.StockExchangesTable">
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Rank")</th>
+                        <th scope="col">@T("Exchange")</th>
+                        <th scope="col">@T("City")</th>
+                        <th scope="col">@T("Region")</th>
+                        <th scope="col" class="text-end">@T("Market capitalization")</th>
+                        <th scope="col" class="text-end">@T("Share of the world")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Rows)
+                    {
+                        <tr>
+                            <td>@row.Rank</td>
+                            <th scope="row"><span aria-hidden="true">@row.Exchange.Flag</span> @row.Exchange.Name</th>
+                            <td>@row.Exchange.City</td>
+                            <td>@RegionName(row.Exchange.Region)</td>
+                            <td class="text-end">@Capitalization(row.Exchange.MarketCapMillions)</td>
+                            <td class="text-end">
+                                <div class="exchange-share">
+                                    <span class="exchange-bar" style="width: @BarWidth(row.Exchange)%"></span>
+                                    <span>@Percent(row.Exchange.MarketCapMillions / _world * 100m)</span>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="small text-muted mt-2 mb-0">
+            @T("Each figure is the domestic market capitalization of the companies listed on the exchange, in US dollars. Exchanges that run several markets are shown once. The ranking is by this figure, not by trading volume.")
+        </p>
+        <p class="small text-muted mt-2 mb-0">
+            @T("The figures come from the World Federation of Exchanges and may be revised.")
+            <a href="https://focus.world-exchanges.org/" target="_blank" rel="noopener noreferrer">World Federation of Exchanges</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
+        </p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5">@T("Most important indices")</h2>
+        @if (_levels.Count == 0)
+        {
+            <div class="alert alert-warning">@T("No stock index figures are embedded in this build.")</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.StockExchangesIndexTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Index")</th>
+                            <th scope="col">@T("Market")</th>
+                            <th scope="col" class="text-end">@T("Level")</th>
+                            <th scope="col" class="text-end">@T("Change on the day")</th>
+                            <th scope="col">@T("Date")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var level in _levels)
+                        {
+                            <tr>
+                                <th scope="row">@level.Index.Name</th>
+                                <td>@(level.Index.CountryCode ?? "EU")</td>
+                                <td class="text-end">@level.Close.ToString("#,##0.00", CultureInfo.CurrentCulture) @level.Index.Currency</td>
+                                <td class="text-end">@Change(level.ChangePercent)</td>
+                                <td>@level.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The levels are the latest daily closes and are not converted, so each index is in its own currency.")
+                <a href="stock-indices">@T("Open the map of stock indices")</a>
+            </p>
+        }
+        <p class="small text-muted mt-2 mb-0">
+            @T("The index figures come from Yahoo Finance and may be late, incomplete or revised. This page is not investment advice.")
+        </p>
+    </div>
+</div>
+
+@code {
+    private static readonly StockExchangeRegion[] Regions = Enum.GetValues<StockExchangeRegion>();
+
+    private IReadOnlyList<StockExchange> _ranked = [];
+
+    private IReadOnlyList<StockIndexLevel> _levels = [];
+
+    private decimal _world;
+
+    private StockExchangeRegion? _region;
+
+    private IEnumerable<(int Rank, StockExchange Exchange)> Rows =>
+        _ranked.Select((exchange, index) => (index + 1, exchange))
+            .Where(row => _region is null || row.exchange.Region == _region);
+
+    protected override void OnInitialized()
+    {
+        _ranked = StockExchangeCatalog.Exchanges.OrderByDescending(exchange => exchange.MarketCapMillions).ToList();
+        _world = _ranked.Sum(exchange => exchange.MarketCapMillions);
+        _levels = Indices.Latest;
+    }
+
+    private void SelectRegion(StockExchangeRegion? region) => _region = region;
+
+    private string BarWidth(StockExchange exchange) =>
+        (exchange.MarketCapMillions / _ranked[0].MarketCapMillions * 100m).ToString("0.0", CultureInfo.InvariantCulture);
+
+    private string RegionName(StockExchangeRegion region) => region switch
+    {
+        StockExchangeRegion.Americas => T("Americas"),
+        StockExchangeRegion.AsiaPacific => T("Asia-Pacific"),
+        _ => T("Europe, Middle East and Africa"),
+    };
+
+    // The figures are in US dollar millions: trillions from one trillion up, billions below.
+    private static string Capitalization(decimal millions) =>
+        millions >= 1_000_000m
+            ? "$" + (millions / 1_000_000m).ToString("#,##0.00", CultureInfo.CurrentCulture) + " T"
+            : "$" + (millions / 1_000m).ToString("#,##0.0", CultureInfo.CurrentCulture) + " B";
+
+    private static string Percent(decimal value) =>
+        value.ToString("0.0", CultureInfo.CurrentCulture) + " %";
+
+    private static string Change(decimal? changePercent) =>
+        changePercent is { } change
+            ? change.ToString("+0.00;-0.00;0.00", CultureInfo.CurrentCulture) + " %"
+            : "–";
+}
