@@ -148,3 +148,20 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+8. Japanese yen banknote photographs (images, not software)
+-----------------------------------------------------------
+Files:     CryptoDashboard/wwwroot/banknotes/jpy/ (six PNG files: the front and
+           back of the 1,000, 5,000 and 10,000 yen notes of the current series).
+           They are shown unaltered on the paper money page.
+Author:    National Printing Bureau (Japan), as named on the image pages.
+License:   Creative Commons Attribution 4.0 International (CC BY 4.0)
+           https://creativecommons.org/licenses/by/4.0
+Source:    The design pages of the National Printing Bureau:
+           https://www.npb.go.jp/ja/n_banknote/design01/ (1,000 yen)
+           https://www.npb.go.jp/ja/n_banknote/design05/ (5,000 yen)
+           https://www.npb.go.jp/ja/n_banknote/design10/ (10,000 yen)
+           The files were taken from Wikimedia Commons, where they are listed
+           under CC BY 4.0.
+Credit:    Each note's credit and license are shown under it on the page.

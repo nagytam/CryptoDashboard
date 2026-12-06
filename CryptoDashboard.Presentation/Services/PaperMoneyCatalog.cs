@@ -15,6 +15,18 @@ public enum BillMotif
 }
 
 /// <summary>
+/// A photograph of a real note, shown in place of the drawing. <see cref="Front"/> and <see cref="Back"/> are paths
+/// under wwwroot. The credit and licence are shown under the note, as the licence requires.
+/// </summary>
+/// <param name="Front">The path of the photograph of the front.</param>
+/// <param name="Back">The path of the photograph of the back.</param>
+/// <param name="Credit">The author as named on the image's source page.</param>
+/// <param name="Source">The issuer's page the image comes from.</param>
+/// <param name="License">The licence name, such as CC BY 4.0.</param>
+/// <param name="LicenseUrl">The licence text.</param>
+public sealed record BanknotePhoto(string Front, string Back, string Credit, string Source, string License, string LicenseUrl);
+
+/// <summary>
 /// One denomination of a currency. <see cref="Portrait"/> names the person on the front, or is empty when the note
 /// shows no person. <see cref="Description"/> is the text shown in the browser, in English; it is translated through
 /// the resource files. <see cref="Tint"/> and <see cref="Accent"/> colour the illustration of the bill.
@@ -25,7 +37,8 @@ public sealed record Banknote(
     BillMotif Motif,
     string Tint,
     string Accent,
-    string Description);
+    string Description,
+    BanknotePhoto? Photo = null);
 
 /// <summary>A currency and the denominations the catalog shows for it.</summary>
 /// <param name="Code">The ISO 4217 code, such as USD.</param>
@@ -110,11 +123,23 @@ public static class PaperMoneyCatalog
             "The current series came into circulation on 3 July 2024. It has three-dimensional holographic portraits and tactile marks that help people with impaired sight tell the values apart.",
             [
                 new(1000, "Shibasaburō Kitasato", BillMotif.Waves, "#3c6fa8", "#d2e2f3",
-                    "The bacteriologist Shibasaburō Kitasato is on the 1,000-yen note. The back shows Katsushika Hokusai's print The Great Wave off Kanagawa."),
+                    "The bacteriologist Shibasaburō Kitasato is on the 1,000-yen note. The back shows Katsushika Hokusai's print The Great Wave off Kanagawa.",
+                    Photo: new(
+                        "banknotes/jpy/1000-front.png", "banknotes/jpy/1000-back.png",
+                        "National Printing Bureau (Japan)", "https://www.npb.go.jp/ja/n_banknote/design01/",
+                        "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0")),
                 new(5000, "Umeko Tsuda", BillMotif.Leaves, "#a86a3c", "#f2dfcf",
-                    "Umeko Tsuda, who founded one of the first women's universities in Japan, is on the 5,000-yen note. The back shows wisteria flowers."),
+                    "Umeko Tsuda, who founded one of the first women's universities in Japan, is on the 5,000-yen note. The back shows wisteria flowers.",
+                    Photo: new(
+                        "banknotes/jpy/5000-front.png", "banknotes/jpy/5000-back.png",
+                        "National Printing Bureau (Japan)", "https://www.npb.go.jp/ja/n_banknote/design05/",
+                        "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0")),
                 new(10000, "Eiichi Shibusawa", BillMotif.Skyline, "#7b4a2e", "#ead7c8",
-                    "Eiichi Shibusawa, who helped found hundreds of companies, is on the 10,000-yen note. The back shows Tokyo Station."),
+                    "Eiichi Shibusawa, who helped found hundreds of companies, is on the 10,000-yen note. The back shows Tokyo Station.",
+                    Photo: new(
+                        "banknotes/jpy/10000-front.png", "banknotes/jpy/10000-back.png",
+                        "National Printing Bureau (Japan)", "https://www.npb.go.jp/ja/n_banknote/design10/",
+                        "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0")),
             ]),
 
         new("CNY", "Chinese yuan (renminbi)", "CN", "People's Bank of China",
