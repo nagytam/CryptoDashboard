@@ -4201,4 +4201,358 @@
   <data name="{0} shared days" xml:space="preserve">
     <value>{0} gemeinsame Tage</value>
   </data>
+  <data name="Paper money" xml:space="preserve">
+    <value>Papiergeld</value>
+  </data>
+  <data name="Money" xml:space="preserve">
+    <value>Geld</value>
+  </data>
+  <data name="Denominations" xml:space="preserve">
+    <value>Stückelungen</value>
+  </data>
+  <data name="Denominations of the {0}" xml:space="preserve">
+    <value>Stückelungen des {0}</value>
+  </data>
+  <data name="Issued by {0}" xml:space="preserve">
+    <value>Herausgegeben von {0}</value>
+  </data>
+  <data name="Bill {0} of {1}" xml:space="preserve">
+    <value>Schein {0} von {1}</value>
+  </data>
+  <data name="{0} banknotes" xml:space="preserve">
+    <value>Banknoten: {0}</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Previous bill" xml:space="preserve">
+    <value>Vorheriger Schein</value>
+  </data>
+  <data name="Next bill" xml:space="preserve">
+    <value>Nächster Schein</value>
+  </data>
+  <data name="Turn it over" xml:space="preserve">
+    <value>Umdrehen</value>
+  </data>
+  <data name="Show the front" xml:space="preserve">
+    <value>Vorderseite zeigen</value>
+  </data>
+  <data name="Surprise me" xml:space="preserve">
+    <value>Überrasch mich</value>
+  </data>
+  <data name="Keyboard: the left and right arrow keys change the bill, and F turns it over when the card has focus." xml:space="preserve">
+    <value>Tastatur: Mit den Pfeiltasten links und rechts wechseln Sie den Schein, mit F drehen Sie ihn um, solange die Karte den Fokus hat.</value>
+  </data>
+  <data name="The notes are drawings made for this app, in the colours and shapes of each note's design. They are not photographs or copies of real banknotes, and the portraits are shown as plain silhouettes." xml:space="preserve">
+    <value>Die Scheine sind Zeichnungen für diese App, in den Farben und Formen des jeweiligen Designs. Es sind keine Fotos oder Kopien echter Banknoten, und die Porträts erscheinen als einfache Silhouetten.</value>
+  </data>
+  <data name="The ten most traded currencies and the Hungarian forint, with the banknotes of each. Pick a currency, then browse its denominations, turn a note over, and read who is on it and what the back shows." xml:space="preserve">
+    <value>Die zehn meistgehandelten Währungen und der ungarische Forint, mit den Banknoten jeder Währung. Wählen Sie eine Währung, blättern Sie durch ihre Stückelungen, drehen Sie einen Schein um und lesen Sie, wer darauf abgebildet ist und was die Rückseite zeigt.</value>
+  </data>
+  <data name="The front of the {0} {1} banknote" xml:space="preserve">
+    <value>Vorderseite des Scheins {0} {1}</value>
+  </data>
+  <data name="The back of the {0} {1} banknote" xml:space="preserve">
+    <value>Rückseite des Scheins {0} {1}</value>
+  </data>
+  <data name="About the {0} {1} note" xml:space="preserve">
+    <value>Zum Schein {0} {1}</value>
+  </data>
+  <data name="Portrait on the front" xml:space="preserve">
+    <value>Porträt auf der Vorderseite</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Rückseite</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Herausgeber</value>
+  </data>
+  <data name="None. The front shows a design without a person." xml:space="preserve">
+    <value>Keine. Die Vorderseite zeigt einen Entwurf ohne Person.</value>
+  </data>
+  <data name="A row of arches" xml:space="preserve">
+    <value>Eine Reihe von Bögen</value>
+  </data>
+  <data name="A classical building with columns" xml:space="preserve">
+    <value>Ein klassisches Gebäude mit Säulen</value>
+  </data>
+  <data name="A mountain landscape" xml:space="preserve">
+    <value>Eine Gebirgslandschaft</value>
+  </data>
+  <data name="Water or waves" xml:space="preserve">
+    <value>Wasser oder Wellen</value>
+  </data>
+  <data name="A seal with a star" xml:space="preserve">
+    <value>Ein Siegel mit einem Stern</value>
+  </data>
+  <data name="A government or public building" xml:space="preserve">
+    <value>Ein Regierungs- oder öffentliches Gebäude</value>
+  </data>
+  <data name="Leaves and plants" xml:space="preserve">
+    <value>Blätter und Pflanzen</value>
+  </data>
+  <data name="A city skyline" xml:space="preserve">
+    <value>Eine Stadtsilhouette</value>
+  </data>
+  <data name="A dome" xml:space="preserve">
+    <value>Eine Kuppel</value>
+  </data>
+  <data name="Make change" xml:space="preserve">
+    <value>Wechselgeld berechnen</value>
+  </data>
+  <data name="Type an amount in this currency. The page shows the fewest notes of this currency's denominations that add up to it exactly." xml:space="preserve">
+    <value>Geben Sie einen Betrag in dieser Währung ein. Die Seite zeigt die geringste Anzahl an Scheinen dieser Währung, die genau diesen Betrag ergibt.</value>
+  </data>
+  <data name="Amount in {0}" xml:space="preserve">
+    <value>Betrag in {0}</value>
+  </data>
+  <data name="Enter a whole number from 0 to {0}." xml:space="preserve">
+    <value>Geben Sie eine ganze Zahl von 0 bis {0} ein.</value>
+  </data>
+  <data name="This amount cannot be made exactly with the denominations of this currency." xml:space="preserve">
+    <value>Dieser Betrag lässt sich mit den Stückelungen dieser Währung nicht genau bilden.</value>
+  </data>
+  <data name="{0} {1} needs {2} notes." xml:space="preserve">
+    <value>{0} {1} braucht {2} Scheine.</value>
+  </data>
+  <data name="US dollar" xml:space="preserve">
+    <value>US-Dollar</value>
+  </data>
+  <data name="Euro" xml:space="preserve">
+    <value>Euro</value>
+  </data>
+  <data name="Pound sterling" xml:space="preserve">
+    <value>Pfund Sterling</value>
+  </data>
+  <data name="Japanese yen" xml:space="preserve">
+    <value>Japanischer Yen</value>
+  </data>
+  <data name="Chinese yuan (renminbi)" xml:space="preserve">
+    <value>Chinesischer Yuan (Renminbi)</value>
+  </data>
+  <data name="Australian dollar" xml:space="preserve">
+    <value>Australischer Dollar</value>
+  </data>
+  <data name="Canadian dollar" xml:space="preserve">
+    <value>Kanadischer Dollar</value>
+  </data>
+  <data name="Swiss franc" xml:space="preserve">
+    <value>Schweizer Franken</value>
+  </data>
+  <data name="Hong Kong dollar" xml:space="preserve">
+    <value>Hongkong-Dollar</value>
+  </data>
+  <data name="Singapore dollar" xml:space="preserve">
+    <value>Singapur-Dollar</value>
+  </data>
+  <data name="Hungarian forint" xml:space="preserve">
+    <value>Ungarischer Forint</value>
+  </data>
+  <data name="The most used currency in the world for trade and reserves. Each denomination has its own colour and portrait." xml:space="preserve">
+    <value>Die im Welthandel und bei den Währungsreserven meistgenutzte Währung. Jede Stückelung hat ihre eigene Farbe und ihr eigenes Porträt.</value>
+  </data>
+  <data name="Shared by the members of the euro area. The notes show no real people: each denomination uses a style of architecture, from the Classical period to the 20th century." xml:space="preserve">
+    <value>Gemeinsam von den Mitgliedern des Euroraums genutzt. Die Scheine zeigen keine realen Personen: Jede Stückelung greift einen Architekturstil auf, von der Klassik bis zum 20. Jahrhundert.</value>
+  </data>
+  <data name="The Bank of England issues the notes for England and Wales and has printed polymer notes since 2016. Scottish and Northern Irish banks issue their own notes." xml:space="preserve">
+    <value>Die Bank of England gibt die Banknoten für England und Wales aus und druckt seit 2016 Polymerbanknoten. Schottische und nordirische Banken geben eigene Noten aus.</value>
+  </data>
+  <data name="The current series came into circulation on 3 July 2024. It has three-dimensional holographic portraits and tactile marks that help people with impaired sight tell the values apart." xml:space="preserve">
+    <value>Die aktuelle Serie kam am 3. Juli 2024 in Umlauf. Sie hat dreidimensionale Hologramm-Porträts und Tastmarkierungen, die Menschen mit Sehbehinderung helfen, die Werte zu unterscheiden.</value>
+  </data>
+  <data name="The renminbi is the currency of mainland China. The fifth series is in use, and Mao Zedong appears on the front of the notes. Each back shows a landscape or a landmark." xml:space="preserve">
+    <value>Der Renminbi ist die Währung des chinesischen Festlands. Die fünfte Serie ist im Umlauf, und Mao Zedong erscheint auf der Vorderseite der Scheine. Jede Rückseite zeigt eine Landschaft oder ein Wahrzeichen.</value>
+  </data>
+  <data name="Australia was among the first countries to issue polymer banknotes, and its notes are printed on plastic. Each denomination has a different portrait on the front." xml:space="preserve">
+    <value>Australien gehörte zu den ersten Ländern mit Polymerbanknoten, und seine Scheine sind aus Kunststoff gedruckt. Jede Stückelung hat auf der Vorderseite ein anderes Porträt.</value>
+  </data>
+  <data name="Canada's Frontier series is printed on polymer. Most of its fronts show former prime ministers; the twenty-dollar note shows the reigning monarch, and the Bank has said King Charles III will replace Queen Elizabeth II on future issues." xml:space="preserve">
+    <value>Die Frontier-Serie Kanadas ist auf Polymer gedruckt. Die meisten Vorderseiten zeigen frühere Premierminister; der Zwanzigdollarschein zeigt die regierende Monarchin, und die Bank hat erklärt, dass König Charles III. Königin Elizabeth II. auf künftigen Ausgaben ersetzen wird.</value>
+  </data>
+  <data name="The ninth series, issued from 2016 to 2019, has no portraits. Each denomination shows a theme, and the designs are by the graphic designer Manuela Pfrunder. The denominations are the same as in the eighth series." xml:space="preserve">
+    <value>Die neunte Serie, ausgegeben von 2016 bis 2019, hat keine Porträts. Jede Stückelung zeigt ein Thema, die Entwürfe stammen von der Grafikerin Manuela Pfrunder. Die Stückelungen sind dieselben wie in der achten Serie.</value>
+  </data>
+  <data name="The Portrait Series has been in circulation since 1999, and every note shows Yusof bin Ishak, Singapore's first president, on the front. Each back shows a different theme from his life." xml:space="preserve">
+    <value>Die Portrait-Serie ist seit 1999 im Umlauf, und jeder Schein zeigt auf der Vorderseite Yusof bin Ishak, Singapurs ersten Präsidenten. Jede Rückseite zeigt ein anderes Thema aus seinem Leben.</value>
+  </data>
+  <data name="The current series was issued from 2014 to 2017. Several of its fronts show figures from Hungarian history, and the backs show places linked to them. The 500 and 1,000 forint notes are not shown here." xml:space="preserve">
+    <value>Die aktuelle Serie wurde von 2014 bis 2017 ausgegeben. Mehrere Vorderseiten zeigen Gestalten der ungarischen Geschichte, die Rückseiten Orte, die mit ihnen verbunden sind. Die Scheine zu 500 und 1.000 Forint sind hier nicht dargestellt.</value>
+  </data>
+  <data name="Several banks issue Hong Kong notes under licence from the Monetary Authority. The ten-dollar note is the exception: the government issues it. The other notes are issued by HSBC, the Bank of China and Standard Chartered, with designs that are similar for each denomination." xml:space="preserve">
+    <value>Mehrere Banken geben Hongkong-Scheine im Auftrag der Währungsbehörde aus. Die Zehn-Dollar-Note ist die Ausnahme: Sie gibt die Regierung aus. Die übrigen Scheine geben HSBC, die Bank of China und Standard Chartered aus, mit je Stückelung ähnlichen Entwürfen.</value>
+  </data>
+  <data name="Sir John A. Macdonald, the first prime minister of Canada, is on the ten-dollar note." xml:space="preserve">
+    <value>Sir John A. Macdonald, der erste Premierminister Kanadas, ist auf dem Zehn-Dollar-Schein abgebildet.</value>
+  </data>
+  <data name="Sir Robert Borden, prime minister during the First World War, is on the hundred-dollar note." xml:space="preserve">
+    <value>Sir Robert Borden, Premierminister im Ersten Weltkrieg, ist auf dem Hundert-Dollar-Schein abgebildet.</value>
+  </data>
+  <data name="Wilfrid Laurier, Canada's first French-speaking prime minister, is on the five-dollar note." xml:space="preserve">
+    <value>Wilfrid Laurier, der erste französischsprachige Premierminister Kanadas, ist auf dem Fünf-Dollar-Schein abgebildet.</value>
+  </data>
+  <data name="William Lyon Mackenzie King, the longest-serving prime minister in Canadian history, is on the fifty-dollar note." xml:space="preserve">
+    <value>William Lyon Mackenzie King, der am längsten amtierende Premierminister der kanadischen Geschichte, ist auf dem Fünfzig-Dollar-Schein abgebildet.</value>
+  </data>
+  <data name="Queen Elizabeth II is on the twenty-dollar note. The Bank of Canada has said King Charles III will replace her on future issues." xml:space="preserve">
+    <value>Königin Elizabeth II. ist auf dem Zwanzig-Dollar-Schein abgebildet. Die Bank of Canada hat erklärt, dass König Charles III. sie auf künftigen Ausgaben ersetzen wird.</value>
+  </data>
+  <data name="The ten-dollar note is issued by the government rather than by a bank, and it is printed on polymer." xml:space="preserve">
+    <value>Der Zehn-Dollar-Schein wird von der Regierung statt von einer Bank ausgegeben und ist auf Polymer gedruckt.</value>
+  </data>
+  <data name="The twenty-dollar note is issued by the three licensed banks, which use designs that are similar for each denomination." xml:space="preserve">
+    <value>Der Zwanzig-Dollar-Schein wird von den drei lizenzierten Banken ausgegeben, die für jede Stückelung ähnliche Entwürfe verwenden.</value>
+  </data>
+  <data name="The fifty-dollar note is issued by the three licensed banks under one shared design." xml:space="preserve">
+    <value>Der Fünfzig-Dollar-Schein wird von den drei lizenzierten Banken mit einem gemeinsamen Entwurf ausgegeben.</value>
+  </data>
+  <data name="The hundred-dollar note is issued by the three licensed banks and printed at the Hong Kong Note Printing Limited." xml:space="preserve">
+    <value>Der Hundert-Dollar-Schein wird von den drei lizenzierten Banken ausgegeben und bei der Hong Kong Note Printing Limited gedruckt.</value>
+  </data>
+  <data name="The five-hundred-dollar note is issued by the three licensed banks under a design that is similar across them." xml:space="preserve">
+    <value>Der Fünfhundert-Dollar-Schein wird von den drei lizenzierten Banken mit einem untereinander ähnlichen Entwurf ausgegeben.</value>
+  </data>
+  <data name="The thousand-dollar note is the largest denomination of the Hong Kong dollar. The three licensed banks issue it." xml:space="preserve">
+    <value>Der Tausend-Dollar-Schein ist die größte Stückelung des Hongkong-Dollars. Ihn geben die drei lizenzierten Banken aus.</value>
+  </data>
+  <data name="The five-dollar note is green. Its back shows a Tembusu tree from the Singapore Botanic Gardens, for the garden city theme." xml:space="preserve">
+    <value>Der Fünf-Dollar-Schein ist grün. Seine Rückseite zeigt einen Tembusu-Baum aus den Botanischen Gärten Singapurs, passend zum Thema Gartenstadt.</value>
+  </data>
+  <data name="The hundred-dollar note has Yusof bin Ishak on the front and is printed on paper." xml:space="preserve">
+    <value>Der Hundert-Dollar-Schein zeigt Yusof bin Ishak auf der Vorderseite und ist auf Papier gedruckt.</value>
+  </data>
+  <data name="The fifty-dollar note has Yusof bin Ishak on the front. It is printed on paper." xml:space="preserve">
+    <value>Der Fünfzig-Dollar-Schein zeigt Yusof bin Ishak auf der Vorderseite. Er ist auf Papier gedruckt.</value>
+  </data>
+  <data name="The ten-dollar note has Yusof bin Ishak on the front. It is printed on polymer." xml:space="preserve">
+    <value>Der Zehn-Dollar-Schein zeigt Yusof bin Ishak auf der Vorderseite. Er ist auf Polymer gedruckt.</value>
+  </data>
+  <data name="Yusof bin Ishak, Singapore's first president, is on the front of the two-dollar note. The note is printed on polymer." xml:space="preserve">
+    <value>Yusof bin Ishak, Singapurs erster Präsident, ist auf der Vorderseite des Zwei-Dollar-Scheins abgebildet. Der Schein ist auf Polymer gedruckt.</value>
+  </data>
+  <data name="The one-dollar note carries George Washington on the front and the Great Seal of the United States on the back. Its green ink gave US paper money its nickname, the greenback." xml:space="preserve">
+    <value>Der Ein-Dollar-Schein zeigt George Washington auf der Vorderseite und das Große Siegel der Vereinigten Staaten auf der Rückseite. Seine grüne Farbe gab dem US-Papiergeld den Spitznamen Greenback.</value>
+  </data>
+  <data name="Thomas Jefferson is on the front of the two-dollar note, which is rarely seen in everyday use. The back shows John Trumbull's painting of the Declaration of Independence." xml:space="preserve">
+    <value>Thomas Jefferson ist auf der Vorderseite des Zwei-Dollar-Scheins abgebildet, der im Alltag selten zu sehen ist. Die Rückseite zeigt John Trumbulls Gemälde der Unabhängigkeitserklärung.</value>
+  </data>
+  <data name="Abraham Lincoln is on the five-dollar note. The back shows the Lincoln Memorial in Washington, D.C." xml:space="preserve">
+    <value>Abraham Lincoln ist auf dem Fünf-Dollar-Schein abgebildet. Die Rückseite zeigt das Lincoln Memorial in Washington, D.C.</value>
+  </data>
+  <data name="Alexander Hamilton, the first Secretary of the Treasury, is on the ten-dollar note. The back shows the Treasury building." xml:space="preserve">
+    <value>Alexander Hamilton, der erste Finanzminister, ist auf dem Zehn-Dollar-Schein abgebildet. Die Rückseite zeigt das Finanzministerium.</value>
+  </data>
+  <data name="Andrew Jackson is on the twenty-dollar note. The back shows the White House." xml:space="preserve">
+    <value>Andrew Jackson ist auf dem Zwanzig-Dollar-Schein abgebildet. Die Rückseite zeigt das Weiße Haus.</value>
+  </data>
+  <data name="Ulysses S. Grant, the commander who later became president, is on the fifty-dollar note. The back shows the United States Capitol." xml:space="preserve">
+    <value>Ulysses S. Grant, der Feldherr, der später Präsident wurde, ist auf dem Fünfzig-Dollar-Schein abgebildet. Die Rückseite zeigt das Kapitol der Vereinigten Staaten.</value>
+  </data>
+  <data name="Benjamin Franklin is on the hundred-dollar note, the largest denomination still printed for everyday use. The back shows Independence Hall in Philadelphia." xml:space="preserve">
+    <value>Benjamin Franklin ist auf dem Hundert-Dollar-Schein abgebildet, der größten noch für den Alltag gedruckten Stückelung. Die Rückseite zeigt die Independence Hall in Philadelphia.</value>
+  </data>
+  <data name="The smallest euro note. It shows a Classical design with columns and arches, and no real person." xml:space="preserve">
+    <value>Der kleinste Euro-Schein. Er zeigt einen klassizistischen Entwurf mit Säulen und Bögen, ohne reale Person.</value>
+  </data>
+  <data name="The ten-euro note is themed on the Romanesque style, with round arches and thick stone walls." xml:space="preserve">
+    <value>Der Zehn-Euro-Schein ist dem romanischen Stil gewidmet, mit Rundbögen und dicken Steinmauern.</value>
+  </data>
+  <data name="The twenty-euro note is themed on the Gothic style, with pointed arches and tall windows." xml:space="preserve">
+    <value>Der Zwanzig-Euro-Schein ist dem gotischen Stil gewidmet, mit Spitzbögen und hohen Fenstern.</value>
+  </data>
+  <data name="The fifty-euro note is themed on the Renaissance, a period of balanced arches and open courtyards." xml:space="preserve">
+    <value>Der Fünfzig-Euro-Schein ist der Renaissance gewidmet, einer Epoche ausgewogener Bögen und offener Innenhöfe.</value>
+  </data>
+  <data name="The hundred-euro note is themed on the Baroque and Rococo styles, with ornate windows and curves." xml:space="preserve">
+    <value>Der Hundert-Euro-Schein ist dem Barock und Rokoko gewidmet, mit reich verzierten Fenstern und Schwüngen.</value>
+  </data>
+  <data name="The two-hundred-euro note is themed on iron and glass architecture, the buildings of the 19th century that used new materials." xml:space="preserve">
+    <value>Der Zweihundert-Euro-Schein ist der Eisen- und Glasarchitektur gewidmet, den Bauten des 19. Jahrhunderts, die neue Werkstoffe nutzten.</value>
+  </data>
+  <data name="The five-hundred-euro note is the largest euro denomination. It is no longer issued but remains legal tender. Its theme is 20th-century architecture." xml:space="preserve">
+    <value>Der Fünfhundert-Euro-Schein ist die größte Euro-Stückelung. Er wird nicht mehr ausgegeben, bleibt aber gesetzliches Zahlungsmittel. Sein Thema ist die Architektur des 20. Jahrhunderts.</value>
+  </data>
+  <data name="Winston Churchill, the wartime prime minister, is on the five-pound note. It was the first Bank of England note printed on polymer, issued in 2016." xml:space="preserve">
+    <value>Winston Churchill, der Premierminister während des Krieges, ist auf dem Fünf-Pfund-Schein abgebildet. Es war die erste Banknote der Bank of England auf Polymer, ausgegeben 2016.</value>
+  </data>
+  <data name="The novelist Jane Austen is on the ten-pound note, printed on polymer and issued in 2017." xml:space="preserve">
+    <value>Die Schriftstellerin Jane Austen ist auf dem Zehn-Pfund-Schein abgebildet, auf Polymer gedruckt und 2017 ausgegeben.</value>
+  </data>
+  <data name="The painter J. M. W. Turner is on the twenty-pound note, printed on polymer and issued in 2020." xml:space="preserve">
+    <value>Der Maler J. M. W. Turner ist auf dem Zwanzig-Pfund-Schein abgebildet, auf Polymer gedruckt und 2020 ausgegeben.</value>
+  </data>
+  <data name="The mathematician and codebreaker Alan Turing is on the fifty-pound note, printed on polymer and issued in 2021." xml:space="preserve">
+    <value>Der Mathematiker und Codeknacker Alan Turing ist auf dem Fünfzig-Pfund-Schein abgebildet, auf Polymer gedruckt und 2021 ausgegeben.</value>
+  </data>
+  <data name="The one-yuan note, the smallest denomination of the fifth series, shows Mao Zedong on the front and a landscape on the back." xml:space="preserve">
+    <value>Der Ein-Yuan-Schein, die kleinste Stückelung der fünften Serie, zeigt Mao Zedong auf der Vorderseite und eine Landschaft auf der Rückseite.</value>
+  </data>
+  <data name="The five-yuan note has Mao Zedong on the front. Its back shows a mountain landscape." xml:space="preserve">
+    <value>Der Fünf-Yuan-Schein zeigt Mao Zedong auf der Vorderseite. Die Rückseite zeigt eine Gebirgslandschaft.</value>
+  </data>
+  <data name="The ten-yuan note has Mao Zedong on the front and a landscape on the back." xml:space="preserve">
+    <value>Der Zehn-Yuan-Schein zeigt Mao Zedong auf der Vorderseite und eine Landschaft auf der Rückseite.</value>
+  </data>
+  <data name="The twenty-yuan note has Mao Zedong on the front and a landscape on the back." xml:space="preserve">
+    <value>Der Zwanzig-Yuan-Schein zeigt Mao Zedong auf der Vorderseite und eine Landschaft auf der Rückseite.</value>
+  </data>
+  <data name="The fifty-yuan note has Mao Zedong on the front. Its back shows the Potala Palace in Lhasa." xml:space="preserve">
+    <value>Der Fünfzig-Yuan-Schein zeigt Mao Zedong auf der Vorderseite. Die Rückseite zeigt den Potala-Palast in Lhasa.</value>
+  </data>
+  <data name="The hundred-yuan note, the largest renminbi denomination, has Mao Zedong on the front. The back shows the Great Hall of the People in Beijing, built in 1959." xml:space="preserve">
+    <value>Der Hundert-Yuan-Schein, die größte Renminbi-Stückelung, zeigt Mao Zedong auf der Vorderseite. Die Rückseite zeigt die 1959 erbaute Große Halle des Volkes in Peking.</value>
+  </data>
+  <data name="The bacteriologist Shibasaburō Kitasato is on the 1,000-yen note. The back shows Katsushika Hokusai's print The Great Wave off Kanagawa." xml:space="preserve">
+    <value>Der Bakteriologe Shibasaburō Kitasato ist auf dem 1.000-Yen-Schein abgebildet. Die Rückseite zeigt Katsushika Hokusais Holzschnitt Die große Welle vor Kanagawa.</value>
+  </data>
+  <data name="Umeko Tsuda, who founded one of the first women's universities in Japan, is on the 5,000-yen note. The back shows wisteria flowers." xml:space="preserve">
+    <value>Umeko Tsuda, die eine der ersten Frauenuniversitäten Japans gründete, ist auf dem 5.000-Yen-Schein abgebildet. Die Rückseite zeigt Glyzinienblüten.</value>
+  </data>
+  <data name="Eiichi Shibusawa, who helped found hundreds of companies, is on the 10,000-yen note. The back shows Tokyo Station." xml:space="preserve">
+    <value>Eiichi Shibusawa, der beim Gründen Hunderter Unternehmen half, ist auf dem 10.000-Yen-Schein abgebildet. Die Rückseite zeigt den Bahnhof Tokio.</value>
+  </data>
+  <data name="The ten-dollar note carries two writers, Banjo Paterson and Dame Mary Gilmore." xml:space="preserve">
+    <value>Der Zehn-Dollar-Schein zeigt zwei Schriftsteller, Banjo Paterson und Dame Mary Gilmore.</value>
+  </data>
+  <data name="David Unaipon, an Aboriginal writer and inventor, is on the fifty-dollar note." xml:space="preserve">
+    <value>David Unaipon, ein Schriftsteller und Erfinder der Aborigines, ist auf dem Fünfzig-Dollar-Schein abgebildet.</value>
+  </data>
+  <data name="The opera singer Dame Nellie Melba is on the hundred-dollar note." xml:space="preserve">
+    <value>Die Opernsängerin Dame Nellie Melba ist auf dem Hundert-Dollar-Schein abgebildet.</value>
+  </data>
+  <data name="Queen Elizabeth II is on the front of the five-dollar note. The back shows Parliament House in Canberra." xml:space="preserve">
+    <value>Königin Elizabeth II. ist auf der Vorderseite des Fünf-Dollar-Scheins abgebildet. Die Rückseite zeigt das Parlamentsgebäude in Canberra.</value>
+  </data>
+  <data name="The thousand-franc note, the largest Swiss denomination, has the theme of language." xml:space="preserve">
+    <value>Der Tausend-Franken-Schein, die größte Schweizer Stückelung, hat das Thema Sprache.</value>
+  </data>
+  <data name="The ten-franc note has the theme of time." xml:space="preserve">
+    <value>Der Zehn-Franken-Schein hat das Thema Zeit.</value>
+  </data>
+  <data name="The twenty-franc note has the theme of light." xml:space="preserve">
+    <value>Der Zwanzig-Franken-Schein hat das Thema Licht.</value>
+  </data>
+  <data name="The fifty-franc note has the theme of wind. It was the first denomination of the ninth series to be issued, in April 2016." xml:space="preserve">
+    <value>Der Fünfzig-Franken-Schein hat das Thema Wind. Er war die erste Stückelung der neunten Serie, die im April 2016 ausgegeben wurde.</value>
+  </data>
+  <data name="The hundred-franc note has the theme of water, reflecting Switzerland's humanitarian tradition." xml:space="preserve">
+    <value>Der Hundert-Franken-Schein hat das Thema Wasser und spiegelt Schweizer humanitäre Tradition wider.</value>
+  </data>
+  <data name="The two-hundred-franc note has the theme of matter." xml:space="preserve">
+    <value>Der Zweihundert-Franken-Schein hat das Thema Materie.</value>
+  </data>
+  <data name="The twenty-thousand-forint note is the highest-value note of the current series." xml:space="preserve">
+    <value>Der Zwanzigtausend-Forint-Schein ist der höchstwertige Schein der aktuellen Serie.</value>
+  </data>
+  <data name="The two-thousand-forint note was issued in 2017 as part of the current series." xml:space="preserve">
+    <value>Der Zweitausend-Forint-Schein wurde 2017 als Teil der aktuellen Serie ausgegeben.</value>
+  </data>
+  <data name="Count István Széchenyi, the reformer of the Hungarian economy and nation, is on the five-thousand-forint note. The back shows his mansion at Nagycenk." xml:space="preserve">
+    <value>Graf István Széchenyi, der Reformer der ungarischen Wirtschaft und Nation, ist auf dem Fünftausend-Forint-Schein abgebildet. Die Rückseite zeigt sein Herrenhaus in Nagycenk.</value>
+  </data>
+  <data name="King Stephen, the first king of Hungary, is on the ten-thousand-forint note. The back shows a view of Esztergom." xml:space="preserve">
+    <value>König Stephan, der erste König Ungarns, ist auf dem Zehntausend-Forint-Schein abgebildet. Die Rückseite zeigt eine Ansicht von Esztergom.</value>
+  </data>
+  <data name="{0} {1}" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
 </root>

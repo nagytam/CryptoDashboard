@@ -25,6 +25,7 @@ Feature: Navigation
       | Correlation matrix | Correlation matrix |
       | Bitcoin rainbow chart | Bitcoin rainbow chart |
       | Liquidations | Liquidations |
+      | Paper money | Paper money |
 
   Scenario Outline: A page opens directly at its address
     Given I open the page "<route>"

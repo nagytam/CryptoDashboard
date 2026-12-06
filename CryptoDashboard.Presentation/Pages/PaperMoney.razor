@@ -1,0 +1,252 @@
+@page "/paper-money"
+@using System.Globalization
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.PaperMoney
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@using Microsoft.AspNetCore.Components.Web
+
+<PageTitle>@T("Paper money") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Money")</span>
+    <h1 data-testid="@TestIds.PaperMoneyHeading">@T("Paper money")</h1>
+    <p class="page-lead">
+        @T("The ten most traded currencies and the Hungarian forint, with the banknotes of each. Pick a currency, then browse its denominations, turn a note over, and read who is on it and what the back shows.")
+    </p>
+</header>
+
+<div class="alert alert-info">
+    @T("The notes are drawings made for this app, in the colours and shapes of each note's design. They are not photographs or copies of real banknotes, and the portraits are shown as plain silhouettes.")
+</div>
+
+<div class="paper-money-currencies mb-4" role="group" aria-label="@T("Currency")">
+    @for (var i = 0; i < PaperMoneyCatalog.Currencies.Length; i++)
+    {
+        var index = i;
+        var currency = PaperMoneyCatalog.Currencies[i];
+        <button type="button"
+                class="paper-money-currency @(index == _currency ? "is-selected" : "")"
+                aria-pressed="@(index == _currency)"
+                data-testid="@TestIds.PaperMoneyCurrencyButton"
+                @onclick="() => SelectCurrency(index)">
+            <span class="paper-money-flag" aria-hidden="true">@currency.Flag</span>
+            <span class="paper-money-currency-code">@currency.Code</span>
+            <span class="paper-money-currency-name">@T(currency.Name)</span>
+        </button>
+    }
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+            <h2 class="h4 mb-0" data-testid="@TestIds.PaperMoneyCurrencyName">@Current.Flag @T(Current.Name) <span class="text-muted small">@Current.Code</span></h2>
+            <span class="small text-muted">@F("Issued by {0}", Current.Issuer)</span>
+        </div>
+        <p class="mb-0">@T(Current.Intro)</p>
+    </div>
+</div>
+
+<div class="card mb-4 paper-money-browser" tabindex="0" role="region" aria-label="@F("{0} banknotes", T(Current.Name))"
+     data-testid="@TestIds.PaperMoneyBrowser" @onkeydown="OnKeyDown">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 mb-0">@F("Denominations of the {0}", T(Current.Name))</h2>
+            <span class="small text-muted">@F("Bill {0} of {1}", _bill + 1, Current.Banknotes.Length)</span>
+        </div>
+
+        <div class="paper-money-stage">
+            @* The key makes Blazor draw a new element on every change, which restarts the turning animation. *@
+            <div class="paper-money-note" @key="@($"{_currency}-{_bill}-{_back}")">
+                <BanknoteArt Currency="Current" Note="Bill" Back="_back" AriaLabel="@NoteLabel" />
+            </div>
+        </div>
+
+        <div class="paper-money-controls d-flex flex-wrap justify-content-center gap-2 mt-3">
+            <button type="button" class="btn btn-outline-secondary btn-sm" aria-label="@T("Previous bill")" @onclick="Previous" disabled="@(_bill == 0)">
+                ← @T("Previous")
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" data-testid="@TestIds.PaperMoneyFlip" @onclick="Flip">
+                @(_back ? T("Show the front") : T("Turn it over"))
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" aria-label="@T("Next bill")" @onclick="Next" disabled="@(_bill == Current.Banknotes.Length - 1)">
+                @T("Next") →
+            </button>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-testid="@TestIds.PaperMoneyRandom" @onclick="SurpriseMe">
+                @T("Surprise me")
+            </button>
+        </div>
+        <p class="small text-muted text-center mt-2 mb-0">@T("Keyboard: the left and right arrow keys change the bill, and F turns it over when the card has focus.")</p>
+
+        <div class="paper-money-thumbs mt-4" role="group" aria-label="@T("Denominations")">
+            @for (var i = 0; i < Current.Banknotes.Length; i++)
+            {
+                var index = i;
+                var note = Current.Banknotes[i];
+                <button type="button"
+                        class="paper-money-thumb @(index == _bill ? "is-selected" : "")"
+                        style="--thumb-tint: @note.Tint; --thumb-accent: @note.Accent"
+                        aria-pressed="@(index == _bill)"
+                        aria-label="@F("{0} {1}", Current.Code, Amount(note.Value))"
+                        data-testid="@TestIds.PaperMoneyThumb"
+                        @onclick="() => SelectBill(index)">
+                    <span class="paper-money-thumb-value">@Amount(note.Value)</span>
+                    <span class="paper-money-thumb-code">@Current.Code</span>
+                </button>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12 col-lg-7">
+        <div class="card h-100" data-testid="@TestIds.PaperMoneyDetails">
+            <div class="card-body">
+                <h2 class="h5">@F("About the {0} {1} note", Current.Code, Amount(Bill.Value))</h2>
+                <dl class="paper-money-facts mb-3">
+                    <dt>@T("Portrait on the front")</dt>
+                    <dd>@(string.IsNullOrEmpty(Bill.Portrait) ? T("None. The front shows a design without a person.") : Bill.Portrait)</dd>
+                    <dt>@T("Back")</dt>
+                    <dd>@T(MotifName(Bill.Motif))</dd>
+                    <dt>@T("Issuer")</dt>
+                    <dd>@Current.Issuer</dd>
+                </dl>
+                <p class="mb-0">@T(Bill.Description)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+        <div class="card h-100" data-testid="@TestIds.PaperMoneyChangeCard">
+            <div class="card-body">
+                <h2 class="h5">@T("Make change")</h2>
+                <p class="small text-muted">@T("Type an amount in this currency. The page shows the fewest notes of this currency's denominations that add up to it exactly.")</p>
+                <label class="form-label" for="paper-money-amount">@F("Amount in {0}", Current.Code)</label>
+                <input id="paper-money-amount" type="number" class="form-control mb-3" min="0" max="@BanknoteChange.MaxAmount" step="1"
+                       inputmode="numeric" data-testid="@TestIds.PaperMoneyAmount"
+                       @bind-value="_amountText" @bind-value:event="oninput" />
+
+                @if (_amount is null)
+                {
+                    <div class="alert alert-warning">@F("Enter a whole number from 0 to {0}.", Amount(BanknoteChange.MaxAmount))</div>
+                }
+                else if (_change is null)
+                {
+                    <div class="alert alert-warning" data-testid="@TestIds.PaperMoneyNoChange">@T("This amount cannot be made exactly with the denominations of this currency.")</div>
+                }
+                else
+                {
+                    <p class="mb-2" data-testid="@TestIds.PaperMoneyChangeTotal">@F("{0} {1} needs {2} notes.", Current.Code, Amount(_amount.Value), _change.Values.Sum())</p>
+                    <ul class="paper-money-change">
+                        @foreach (var (value, count) in _change.OrderByDescending(pair => pair.Key))
+                        {
+                            var note = Current.Banknotes.First(candidate => candidate.Value == value);
+                            <li style="--thumb-tint: @note.Tint; --thumb-accent: @note.Accent">@count × @Current.Code @Amount(value)</li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private int _currency;
+    private int _bill;
+    private bool _back;
+    private string _amountText = "287";
+
+    private Currency Current => PaperMoneyCatalog.Currencies[_currency];
+
+    private Banknote Bill => Current.Banknotes[_bill];
+
+    private string NoteLabel => _back
+        ? F("The back of the {0} {1} banknote", Current.Code, Amount(Bill.Value))
+        : F("The front of the {0} {1} banknote", Current.Code, Amount(Bill.Value));
+
+    /// <summary>The typed amount, or null when the text is not a whole number in the allowed range.</summary>
+    private long? _amount => long.TryParse(_amountText, NumberStyles.None, CultureInfo.InvariantCulture, out var amount)
+        && amount >= 0 && amount <= BanknoteChange.MaxAmount
+            ? amount
+            : null;
+
+    /// <summary>The notes that make the amount, or null when no combination makes it exactly.</summary>
+    private IReadOnlyDictionary<long, int>? _change => _amount is { } amount
+        ? BanknoteChange.Make(amount, Current.Banknotes.Select(note => note.Value))
+        : null;
+
+    private static string Amount(long value) => value.ToString("N0", CultureInfo.InvariantCulture);
+
+    private static string MotifName(BillMotif motif) => motif switch
+    {
+        BillMotif.Arches => "A row of arches",
+        BillMotif.Columns => "A classical building with columns",
+        BillMotif.Mountains => "A mountain landscape",
+        BillMotif.Waves => "Water or waves",
+        BillMotif.Seal => "A seal with a star",
+        BillMotif.Building => "A government or public building",
+        BillMotif.Leaves => "Leaves and plants",
+        BillMotif.Skyline => "A city skyline",
+        BillMotif.Dome => "A dome",
+        _ => string.Empty,
+    };
+
+    private void SelectCurrency(int index)
+    {
+        _currency = index;
+        _bill = 0;
+        _back = false;
+    }
+
+    private void SelectBill(int index)
+    {
+        _bill = index;
+        _back = false;
+    }
+
+    private void Previous()
+    {
+        if (_bill > 0)
+        {
+            _bill--;
+            _back = false;
+        }
+    }
+
+    private void Next()
+    {
+        if (_bill < Current.Banknotes.Length - 1)
+        {
+            _bill++;
+            _back = false;
+        }
+    }
+
+    private void Flip() => _back = !_back;
+
+    private void SurpriseMe()
+    {
+        // A different currency from the current one, so the button always changes something.
+        var count = PaperMoneyCatalog.Currencies.Length;
+        _currency = (_currency + 1 + Random.Shared.Next(count - 1)) % count;
+        _bill = Random.Shared.Next(Current.Banknotes.Length);
+        _back = Random.Shared.Next(2) == 1;
+    }
+
+    private void OnKeyDown(KeyboardEventArgs e)
+    {
+        switch (e.Key)
+        {
+            case "ArrowLeft":
+                Previous();
+                break;
+            case "ArrowRight":
+                Next();
+                break;
+            case "f":
+            case "F":
+                Flip();
+                break;
+        }
+    }
+}

@@ -1,0 +1,87 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using System.Text
+@using CryptoDashboard.Services
+
+@* A stylised drawing of one side of a banknote, made from the bill's colours and motif. It is not a reproduction of
+   any real note: the portrait is a plain silhouette, and the artwork is simple shapes. *@
+<svg class="banknote-art" viewBox="0 0 600 300" role="img" aria-label="@AriaLabel" focusable="false">
+    <defs>
+        <linearGradient id="@_gradientId" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="@Note.Tint" />
+            <stop offset="1" stop-color="@Note.Accent" />
+        </linearGradient>
+        <pattern id="@_patternId" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="11" cy="11" r="8" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
+        </pattern>
+    </defs>
+    <rect width="600" height="300" rx="16" fill="url(#@_gradientId)" />
+    <rect x="16" y="16" width="568" height="268" rx="10" fill="url(#@_patternId)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2" />
+    <rect x="28" y="28" width="544" height="244" rx="6" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5" />
+
+    @if (Back || string.IsNullOrEmpty(Note.Portrait))
+    {
+        <g opacity="0.85">@((MarkupString)Motif(Note.Motif, Note.Accent, 1.0))</g>
+    }
+    else
+    {
+        <g opacity="0.35">@((MarkupString)Motif(Note.Motif, Note.Accent, 0.8))</g>
+        <circle cx="300" cy="150" r="78" fill="@Note.Accent" fill-opacity="0.92" stroke="#ffffff" stroke-width="3" />
+        <circle cx="300" cy="150" r="66" fill="none" stroke="@Note.Tint" stroke-opacity="0.6" stroke-width="1.5" />
+        <circle cx="300" cy="131" r="25" fill="@Note.Tint" />
+        <path d="M252 206 Q255 164 300 164 Q345 164 348 206 Z" fill="@Note.Tint" />
+    }
+
+    <text x="50" y="92" font-family="sans-serif" font-size="26" font-weight="700" fill="#ffffff">@Currency.Code</text>
+    <text x="50" y="128" font-family="sans-serif" font-size="46" font-weight="800" fill="#ffffff">@Amount</text>
+    <text x="550" y="256" text-anchor="end" font-family="sans-serif" font-size="46" font-weight="800" fill="#ffffff">@Amount</text>
+    <text x="50" y="268" font-family="sans-serif" font-size="16" font-weight="600" fill="#ffffff" fill-opacity="0.9">@Currency.Issuer</text>
+</svg>
+
+@code {
+    [Parameter, EditorRequired] public Currency Currency { get; set; } = null!;
+
+    [Parameter, EditorRequired] public Banknote Note { get; set; } = null!;
+
+    /// <summary>Draws the back of the note instead of the front.</summary>
+    [Parameter] public bool Back { get; set; }
+
+    /// <summary>The text read by screen readers. The drawing carries no other text worth reading.</summary>
+    [Parameter] public string AriaLabel { get; set; } = string.Empty;
+
+    // The ids must be unique on the page, because several notes can be drawn at once (the thumbnails).
+    private readonly string _gradientId = "bill-gradient-" + Guid.NewGuid().ToString("N");
+    private readonly string _patternId = "bill-pattern-" + Guid.NewGuid().ToString("N");
+
+    private string Amount => Note.Value.ToString("N0", CultureInfo.InvariantCulture);
+
+    /// <summary>The motif as SVG shapes in the middle of the note. The scale shrinks it toward the centre.</summary>
+    private static string Motif(BillMotif motif, string accent, double scale)
+    {
+        var shapes = motif switch
+        {
+            BillMotif.Arches => $"<path d=\"M96 250V160a52 52 0 0 1 104 0v90M200 250V160a52 52 0 0 1 104 0v90M304 250V160a52 52 0 0 1 104 0v90M408 250V160a52 52 0 0 1 104 0v90\" fill=\"none\" stroke=\"{accent}\" stroke-width=\"12\"/>",
+            BillMotif.Columns => $"<path d=\"M190 116L300 60L410 116Z\" fill=\"{accent}\"/><rect x=\"130\" y=\"116\" width=\"340\" height=\"12\" fill=\"{accent}\"/>"
+                + string.Concat(new[] { 150, 220, 290, 360, 430 }.Select(x => $"<rect x=\"{x}\" y=\"128\" width=\"22\" height=\"104\" fill=\"{accent}\"/>"))
+                + $"<rect x=\"128\" y=\"232\" width=\"344\" height=\"14\" fill=\"{accent}\"/>",
+            BillMotif.Mountains => $"<path d=\"M70 240L190 118L256 180L332 92L470 240Z\" fill=\"{accent}\"/><path d=\"M190 118L214 146L190 140L168 146Z\" fill=\"#ffffff\" fill-opacity=\"0.8\"/>",
+            BillMotif.Waves => string.Concat(new[] { 150, 190, 230 }.Select((y, i) => $"<path d=\"M70 {y}q30 -22 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0\" fill=\"none\" stroke=\"{accent}\" stroke-width=\"{10 - i * 2}\"/>")),
+            BillMotif.Seal => $"<circle cx=\"300\" cy=\"150\" r=\"110\" fill=\"none\" stroke=\"{accent}\" stroke-width=\"10\"/><circle cx=\"300\" cy=\"150\" r=\"84\" fill=\"none\" stroke=\"{accent}\" stroke-width=\"4\"/><path d=\"M300 92L340 186H260Z\" fill=\"{accent}\"/><path d=\"M300 208L260 122H340Z\" fill=\"{accent}\" fill-opacity=\"0.6\"/>",
+            BillMotif.Building => $"<path d=\"M150 150L300 84L450 150Z\" fill=\"{accent}\"/><rect x=\"150\" y=\"150\" width=\"300\" height=\"14\" fill=\"{accent}\"/>"
+                + string.Concat(new[] { 176, 226, 276, 326, 376, 426 }.Select(x => $"<rect x=\"{x}\" y=\"172\" width=\"14\" height=\"70\" fill=\"{accent}\"/>"))
+                + $"<rect x=\"130\" y=\"242\" width=\"340\" height=\"12\" fill=\"{accent}\"/>",
+            BillMotif.Leaves => string.Concat(new[] { (150, -30), (220, 20), (300, -10), (380, 25), (450, -25) }.Select(p => $"<ellipse cx=\"{p.Item1}\" cy=\"{170 + p.Item2 / 3}\" rx=\"34\" ry=\"62\" transform=\"rotate({p.Item2} {p.Item1} {170 + p.Item2 / 3})\" fill=\"{accent}\" fill-opacity=\"0.8\"/>")),
+            BillMotif.Skyline => string.Concat(new[] { (120, 120), (170, 90), (220, 140), (270, 70), (320, 110), (370, 60), (420, 130), (470, 96) }
+                .Select(b => $"<rect x=\"{b.Item1}\" y=\"{b.Item2}\" width=\"40\" height=\"{240 - b.Item2}\" fill=\"{accent}\"/>")),
+            BillMotif.Dome => $"<path d=\"M160 230A140 140 0 0 1 440 230Z\" fill=\"{accent}\"/><rect x=\"130\" y=\"230\" width=\"340\" height=\"14\" fill=\"{accent}\"/>"
+                + $"<path d=\"M300 90V70\" stroke=\"{accent}\" stroke-width=\"6\"/>",
+            _ => string.Empty,
+        };
+
+        // Shrink the drawing toward the centre (300,150) for the front, where the portrait medallion sits on top.
+        var transform = scale >= 1.0
+            ? string.Empty
+            : $" transform=\"translate({300 - 300 * scale:0.##} {150 - 150 * scale:0.##}) scale({scale:0.##})\"";
+        return $"<g{transform}>{shapes}</g>";
+    }
+}

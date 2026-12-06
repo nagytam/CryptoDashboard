@@ -4201,4 +4201,358 @@
   <data name="{0} shared days" xml:space="preserve">
     <value>{0} jours communs</value>
   </data>
+  <data name="Paper money" xml:space="preserve">
+    <value>Papier-monnaie</value>
+  </data>
+  <data name="Money" xml:space="preserve">
+    <value>Argent</value>
+  </data>
+  <data name="Denominations" xml:space="preserve">
+    <value>Coupures</value>
+  </data>
+  <data name="Denominations of the {0}" xml:space="preserve">
+    <value>Coupures du {0}</value>
+  </data>
+  <data name="Issued by {0}" xml:space="preserve">
+    <value>Émis par {0}</value>
+  </data>
+  <data name="Bill {0} of {1}" xml:space="preserve">
+    <value>Billet {0} sur {1}</value>
+  </data>
+  <data name="{0} banknotes" xml:space="preserve">
+    <value>Billets : {0}</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Précédent</value>
+  </data>
+  <data name="Previous bill" xml:space="preserve">
+    <value>Billet précédent</value>
+  </data>
+  <data name="Next bill" xml:space="preserve">
+    <value>Billet suivant</value>
+  </data>
+  <data name="Turn it over" xml:space="preserve">
+    <value>Retourner</value>
+  </data>
+  <data name="Show the front" xml:space="preserve">
+    <value>Afficher le recto</value>
+  </data>
+  <data name="Surprise me" xml:space="preserve">
+    <value>Surprise-moi</value>
+  </data>
+  <data name="Keyboard: the left and right arrow keys change the bill, and F turns it over when the card has focus." xml:space="preserve">
+    <value>Clavier : les flèches gauche et droite changent de billet, et F le retourne lorsque la carte a le focus.</value>
+  </data>
+  <data name="The notes are drawings made for this app, in the colours and shapes of each note's design. They are not photographs or copies of real banknotes, and the portraits are shown as plain silhouettes." xml:space="preserve">
+    <value>Les billets sont des dessins réalisés pour cette application, dans les couleurs et les formes du design de chaque billet. Ce ne sont ni des photographies ni des copies de billets réels, et les portraits apparaissent sous forme de silhouettes simples.</value>
+  </data>
+  <data name="The ten most traded currencies and the Hungarian forint, with the banknotes of each. Pick a currency, then browse its denominations, turn a note over, and read who is on it and what the back shows." xml:space="preserve">
+    <value>Les dix devises les plus échangées et le forint hongrois, avec les billets de chacune. Choisissez une devise, parcourez ses coupures, retournez un billet et lisez qui y figure et ce que montre le verso.</value>
+  </data>
+  <data name="The front of the {0} {1} banknote" xml:space="preserve">
+    <value>Recto du billet de {0} {1}</value>
+  </data>
+  <data name="The back of the {0} {1} banknote" xml:space="preserve">
+    <value>Verso du billet de {0} {1}</value>
+  </data>
+  <data name="About the {0} {1} note" xml:space="preserve">
+    <value>À propos du billet de {0} {1}</value>
+  </data>
+  <data name="Portrait on the front" xml:space="preserve">
+    <value>Portrait au recto</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Verso</value>
+  </data>
+  <data name="Issuer" xml:space="preserve">
+    <value>Émetteur</value>
+  </data>
+  <data name="None. The front shows a design without a person." xml:space="preserve">
+    <value>Aucun. Le recto montre un motif sans personne.</value>
+  </data>
+  <data name="A row of arches" xml:space="preserve">
+    <value>Une rangée d'arcs</value>
+  </data>
+  <data name="A classical building with columns" xml:space="preserve">
+    <value>Un bâtiment classique à colonnes</value>
+  </data>
+  <data name="A mountain landscape" xml:space="preserve">
+    <value>Un paysage de montagne</value>
+  </data>
+  <data name="Water or waves" xml:space="preserve">
+    <value>De l'eau ou des vagues</value>
+  </data>
+  <data name="A seal with a star" xml:space="preserve">
+    <value>Un sceau avec une étoile</value>
+  </data>
+  <data name="A government or public building" xml:space="preserve">
+    <value>Un bâtiment public ou gouvernemental</value>
+  </data>
+  <data name="Leaves and plants" xml:space="preserve">
+    <value>Feuilles et plantes</value>
+  </data>
+  <data name="A city skyline" xml:space="preserve">
+    <value>Une silhouette urbaine</value>
+  </data>
+  <data name="A dome" xml:space="preserve">
+    <value>Un dôme</value>
+  </data>
+  <data name="Make change" xml:space="preserve">
+    <value>Rendre la monnaie</value>
+  </data>
+  <data name="Type an amount in this currency. The page shows the fewest notes of this currency's denominations that add up to it exactly." xml:space="preserve">
+    <value>Saisissez un montant dans cette devise. La page indique le plus petit nombre de billets de cette devise qui totalisent exactement ce montant.</value>
+  </data>
+  <data name="Amount in {0}" xml:space="preserve">
+    <value>Montant en {0}</value>
+  </data>
+  <data name="Enter a whole number from 0 to {0}." xml:space="preserve">
+    <value>Saisissez un nombre entier de 0 à {0}.</value>
+  </data>
+  <data name="This amount cannot be made exactly with the denominations of this currency." xml:space="preserve">
+    <value>Ce montant ne peut pas être composé exactement avec les coupures de cette devise.</value>
+  </data>
+  <data name="{0} {1} needs {2} notes." xml:space="preserve">
+    <value>{0} {1} nécessite {2} billets.</value>
+  </data>
+  <data name="US dollar" xml:space="preserve">
+    <value>Dollar américain</value>
+  </data>
+  <data name="Euro" xml:space="preserve">
+    <value>Euro</value>
+  </data>
+  <data name="Pound sterling" xml:space="preserve">
+    <value>Livre sterling</value>
+  </data>
+  <data name="Japanese yen" xml:space="preserve">
+    <value>Yen japonais</value>
+  </data>
+  <data name="Chinese yuan (renminbi)" xml:space="preserve">
+    <value>Yuan chinois (renminbi)</value>
+  </data>
+  <data name="Australian dollar" xml:space="preserve">
+    <value>Dollar australien</value>
+  </data>
+  <data name="Canadian dollar" xml:space="preserve">
+    <value>Dollar canadien</value>
+  </data>
+  <data name="Swiss franc" xml:space="preserve">
+    <value>Franc suisse</value>
+  </data>
+  <data name="Hong Kong dollar" xml:space="preserve">
+    <value>Dollar de Hong Kong</value>
+  </data>
+  <data name="Singapore dollar" xml:space="preserve">
+    <value>Dollar de Singapour</value>
+  </data>
+  <data name="Hungarian forint" xml:space="preserve">
+    <value>Forint hongrois</value>
+  </data>
+  <data name="The most used currency in the world for trade and reserves. Each denomination has its own colour and portrait." xml:space="preserve">
+    <value>La devise la plus utilisée au monde pour le commerce et les réserves. Chaque coupure a sa propre couleur et son propre portrait.</value>
+  </data>
+  <data name="Shared by the members of the euro area. The notes show no real people: each denomination uses a style of architecture, from the Classical period to the 20th century." xml:space="preserve">
+    <value>Partagée par les membres de la zone euro. Les billets ne représentent aucune personne réelle : chaque coupure reprend un style architectural, de l'époque classique au XXe siècle.</value>
+  </data>
+  <data name="The Bank of England issues the notes for England and Wales and has printed polymer notes since 2016. Scottish and Northern Irish banks issue their own notes." xml:space="preserve">
+    <value>La Banque d'Angleterre émet les billets pour l'Angleterre et le pays de Galles et imprime des billets en polymère depuis 2016. Les banques écossaises et nord-irlandaises émettent leurs propres billets.</value>
+  </data>
+  <data name="The current series came into circulation on 3 July 2024. It has three-dimensional holographic portraits and tactile marks that help people with impaired sight tell the values apart." xml:space="preserve">
+    <value>La série actuelle est entrée en circulation le 3 juillet 2024. Elle comporte des portraits holographiques en trois dimensions et des repères tactiles qui aident les personnes malvoyantes à distinguer les valeurs.</value>
+  </data>
+  <data name="The renminbi is the currency of mainland China. The fifth series is in use, and Mao Zedong appears on the front of the notes. Each back shows a landscape or a landmark." xml:space="preserve">
+    <value>Le renminbi est la monnaie de la Chine continentale. La cinquième série est en usage, et Mao Zedong figure au recto des billets. Chaque verso montre un paysage ou un monument.</value>
+  </data>
+  <data name="Australia was among the first countries to issue polymer banknotes, and its notes are printed on plastic. Each denomination has a different portrait on the front." xml:space="preserve">
+    <value>L'Australie a compté parmi les premiers pays à émettre des billets en polymère, imprimés sur plastique. Chaque coupure porte un portrait différent au recto.</value>
+  </data>
+  <data name="Canada's Frontier series is printed on polymer. Most of its fronts show former prime ministers; the twenty-dollar note shows the reigning monarch, and the Bank has said King Charles III will replace Queen Elizabeth II on future issues." xml:space="preserve">
+    <value>La série Frontier du Canada est imprimée sur polymère. La plupart des rectos montrent d'anciens premiers ministres ; le billet de vingt dollars montre la souveraine régnante, et la Banque a annoncé que le roi Charles III remplacera la reine Elizabeth II sur les futures émissions.</value>
+  </data>
+  <data name="The ninth series, issued from 2016 to 2019, has no portraits. Each denomination shows a theme, and the designs are by the graphic designer Manuela Pfrunder. The denominations are the same as in the eighth series." xml:space="preserve">
+    <value>La neuvième série, émise de 2016 à 2019, ne comporte aucun portrait. Chaque coupure illustre un thème, et les motifs sont l'œuvre de la graphiste Manuela Pfrunder. Les coupures sont les mêmes que dans la huitième série.</value>
+  </data>
+  <data name="The Portrait Series has been in circulation since 1999, and every note shows Yusof bin Ishak, Singapore's first president, on the front. Each back shows a different theme from his life." xml:space="preserve">
+    <value>La série des portraits circule depuis 1999, et chaque billet montre au recto Yusof bin Ishak, premier président de Singapour. Chaque verso présente un thème différent de sa vie.</value>
+  </data>
+  <data name="The current series was issued from 2014 to 2017. Several of its fronts show figures from Hungarian history, and the backs show places linked to them. The 500 and 1,000 forint notes are not shown here." xml:space="preserve">
+    <value>La série actuelle a été émise de 2014 à 2017. Plusieurs rectos représentent des figures de l'histoire hongroise, et les versos des lieux qui leur sont liés. Les billets de 500 et de 1 000 forints ne sont pas présentés ici.</value>
+  </data>
+  <data name="Several banks issue Hong Kong notes under licence from the Monetary Authority. The ten-dollar note is the exception: the government issues it. The other notes are issued by HSBC, the Bank of China and Standard Chartered, with designs that are similar for each denomination." xml:space="preserve">
+    <value>Plusieurs banques émettent des billets de Hong Kong sous licence de l'Autorité monétaire. Le billet de dix dollars fait exception : c'est le gouvernement qui l'émet. Les autres billets sont émis par HSBC, la Bank of China et Standard Chartered, avec des motifs semblables pour chaque coupure.</value>
+  </data>
+  <data name="Sir John A. Macdonald, the first prime minister of Canada, is on the ten-dollar note." xml:space="preserve">
+    <value>Sir John A. Macdonald, premier ministre du Canada, figure sur le billet de dix dollars.</value>
+  </data>
+  <data name="Sir Robert Borden, prime minister during the First World War, is on the hundred-dollar note." xml:space="preserve">
+    <value>Sir Robert Borden, premier ministre pendant la Première Guerre mondiale, figure sur le billet de cent dollars.</value>
+  </data>
+  <data name="Wilfrid Laurier, Canada's first French-speaking prime minister, is on the five-dollar note." xml:space="preserve">
+    <value>Wilfrid Laurier, premier ministre francophone du Canada, figure sur le billet de cinq dollars.</value>
+  </data>
+  <data name="William Lyon Mackenzie King, the longest-serving prime minister in Canadian history, is on the fifty-dollar note." xml:space="preserve">
+    <value>William Lyon Mackenzie King, le premier ministre ayant exercé le plus longtemps au Canada, figure sur le billet de cinquante dollars.</value>
+  </data>
+  <data name="Queen Elizabeth II is on the twenty-dollar note. The Bank of Canada has said King Charles III will replace her on future issues." xml:space="preserve">
+    <value>La reine Elizabeth II figure sur le billet de vingt dollars. La Banque du Canada a annoncé que le roi Charles III la remplacera sur les futures émissions.</value>
+  </data>
+  <data name="The ten-dollar note is issued by the government rather than by a bank, and it is printed on polymer." xml:space="preserve">
+    <value>Le billet de dix dollars est émis par le gouvernement et non par une banque, et il est imprimé sur polymère.</value>
+  </data>
+  <data name="The twenty-dollar note is issued by the three licensed banks, which use designs that are similar for each denomination." xml:space="preserve">
+    <value>Le billet de vingt dollars est émis par les trois banques agréées, qui utilisent des motifs semblables pour chaque coupure.</value>
+  </data>
+  <data name="The fifty-dollar note is issued by the three licensed banks under one shared design." xml:space="preserve">
+    <value>Le billet de cinquante dollars est émis par les trois banques agréées selon un motif commun.</value>
+  </data>
+  <data name="The hundred-dollar note is issued by the three licensed banks and printed at the Hong Kong Note Printing Limited." xml:space="preserve">
+    <value>Le billet de cent dollars est émis par les trois banques agréées et imprimé par la Hong Kong Note Printing Limited.</value>
+  </data>
+  <data name="The five-hundred-dollar note is issued by the three licensed banks under a design that is similar across them." xml:space="preserve">
+    <value>Le billet de cinq cents dollars est émis par les trois banques agréées selon un motif semblable pour chacune.</value>
+  </data>
+  <data name="The thousand-dollar note is the largest denomination of the Hong Kong dollar. The three licensed banks issue it." xml:space="preserve">
+    <value>Le billet de mille dollars est la plus grande coupure du dollar de Hong Kong. Il est émis par les trois banques agréées.</value>
+  </data>
+  <data name="The five-dollar note is green. Its back shows a Tembusu tree from the Singapore Botanic Gardens, for the garden city theme." xml:space="preserve">
+    <value>Le billet de cinq dollars est vert. Son verso montre un arbre tembusu des jardins botaniques de Singapour, pour le thème de la ville-jardin.</value>
+  </data>
+  <data name="The hundred-dollar note has Yusof bin Ishak on the front and is printed on paper." xml:space="preserve">
+    <value>Le billet de cent dollars montre Yusof bin Ishak au recto et est imprimé sur papier.</value>
+  </data>
+  <data name="The fifty-dollar note has Yusof bin Ishak on the front. It is printed on paper." xml:space="preserve">
+    <value>Le billet de cinquante dollars montre Yusof bin Ishak au recto. Il est imprimé sur papier.</value>
+  </data>
+  <data name="The ten-dollar note has Yusof bin Ishak on the front. It is printed on polymer." xml:space="preserve">
+    <value>Le billet de dix dollars montre Yusof bin Ishak au recto. Il est imprimé sur polymère.</value>
+  </data>
+  <data name="Yusof bin Ishak, Singapore's first president, is on the front of the two-dollar note. The note is printed on polymer." xml:space="preserve">
+    <value>Yusof bin Ishak, premier président de Singapour, figure au recto du billet de deux dollars. Le billet est imprimé sur polymère.</value>
+  </data>
+  <data name="The one-dollar note carries George Washington on the front and the Great Seal of the United States on the back. Its green ink gave US paper money its nickname, the greenback." xml:space="preserve">
+    <value>Le billet d'un dollar porte George Washington au recto et le grand sceau des États-Unis au verso. Son encre verte a donné au papier-monnaie américain son surnom de greenback.</value>
+  </data>
+  <data name="Thomas Jefferson is on the front of the two-dollar note, which is rarely seen in everyday use. The back shows John Trumbull's painting of the Declaration of Independence." xml:space="preserve">
+    <value>Thomas Jefferson figure au recto du billet de deux dollars, rarement vu dans la vie courante. Le verso montre le tableau de John Trumbull sur la Déclaration d'indépendance.</value>
+  </data>
+  <data name="Abraham Lincoln is on the five-dollar note. The back shows the Lincoln Memorial in Washington, D.C." xml:space="preserve">
+    <value>Abraham Lincoln figure sur le billet de cinq dollars. Le verso montre le mémorial Lincoln à Washington, D.C.</value>
+  </data>
+  <data name="Alexander Hamilton, the first Secretary of the Treasury, is on the ten-dollar note. The back shows the Treasury building." xml:space="preserve">
+    <value>Alexander Hamilton, le premier secrétaire au Trésor, figure sur le billet de dix dollars. Le verso montre le bâtiment du Trésor.</value>
+  </data>
+  <data name="Andrew Jackson is on the twenty-dollar note. The back shows the White House." xml:space="preserve">
+    <value>Andrew Jackson figure sur le billet de vingt dollars. Le verso montre la Maison-Blanche.</value>
+  </data>
+  <data name="Ulysses S. Grant, the commander who later became president, is on the fifty-dollar note. The back shows the United States Capitol." xml:space="preserve">
+    <value>Ulysses S. Grant, le général devenu président, figure sur le billet de cinquante dollars. Le verso montre le Capitole des États-Unis.</value>
+  </data>
+  <data name="Benjamin Franklin is on the hundred-dollar note, the largest denomination still printed for everyday use. The back shows Independence Hall in Philadelphia." xml:space="preserve">
+    <value>Benjamin Franklin figure sur le billet de cent dollars, la plus grande coupure encore imprimée pour l'usage courant. Le verso montre l'Independence Hall de Philadelphie.</value>
+  </data>
+  <data name="The smallest euro note. It shows a Classical design with columns and arches, and no real person." xml:space="preserve">
+    <value>Le plus petit billet en euros. Il présente un motif classique à colonnes et arcs, sans aucune personne réelle.</value>
+  </data>
+  <data name="The ten-euro note is themed on the Romanesque style, with round arches and thick stone walls." xml:space="preserve">
+    <value>Le billet de dix euros est inspiré du style roman, avec des arcs en plein cintre et d'épaisses murailles de pierre.</value>
+  </data>
+  <data name="The twenty-euro note is themed on the Gothic style, with pointed arches and tall windows." xml:space="preserve">
+    <value>Le billet de vingt euros est inspiré du style gothique, avec des arcs brisés et de hautes fenêtres.</value>
+  </data>
+  <data name="The fifty-euro note is themed on the Renaissance, a period of balanced arches and open courtyards." xml:space="preserve">
+    <value>Le billet de cinquante euros est inspiré de la Renaissance, une époque d'arcs équilibrés et de cours ouvertes.</value>
+  </data>
+  <data name="The hundred-euro note is themed on the Baroque and Rococo styles, with ornate windows and curves." xml:space="preserve">
+    <value>Le billet de cent euros est inspiré des styles baroque et rococo, avec des fenêtres ornées et des courbes.</value>
+  </data>
+  <data name="The two-hundred-euro note is themed on iron and glass architecture, the buildings of the 19th century that used new materials." xml:space="preserve">
+    <value>Le billet de deux cents euros est inspiré de l'architecture du fer et du verre, les constructions du XIXe siècle qui utilisaient des matériaux nouveaux.</value>
+  </data>
+  <data name="The five-hundred-euro note is the largest euro denomination. It is no longer issued but remains legal tender. Its theme is 20th-century architecture." xml:space="preserve">
+    <value>Le billet de cinq cents euros est la plus grande coupure de l'euro. Il n'est plus émis, mais reste d'usage légal. Son thème est l'architecture du XXe siècle.</value>
+  </data>
+  <data name="Winston Churchill, the wartime prime minister, is on the five-pound note. It was the first Bank of England note printed on polymer, issued in 2016." xml:space="preserve">
+    <value>Winston Churchill, premier ministre pendant la guerre, figure sur le billet de cinq livres. C'était le premier billet de la Banque d'Angleterre imprimé sur polymère, émis en 2016.</value>
+  </data>
+  <data name="The novelist Jane Austen is on the ten-pound note, printed on polymer and issued in 2017." xml:space="preserve">
+    <value>La romancière Jane Austen figure sur le billet de dix livres, imprimé sur polymère et émis en 2017.</value>
+  </data>
+  <data name="The painter J. M. W. Turner is on the twenty-pound note, printed on polymer and issued in 2020." xml:space="preserve">
+    <value>Le peintre J. M. W. Turner figure sur le billet de vingt livres, imprimé sur polymère et émis en 2020.</value>
+  </data>
+  <data name="The mathematician and codebreaker Alan Turing is on the fifty-pound note, printed on polymer and issued in 2021." xml:space="preserve">
+    <value>Le mathématicien et décrypteur Alan Turing figure sur le billet de cinquante livres, imprimé sur polymère et émis en 2021.</value>
+  </data>
+  <data name="The one-yuan note, the smallest denomination of the fifth series, shows Mao Zedong on the front and a landscape on the back." xml:space="preserve">
+    <value>Le billet d'un yuan, la plus petite coupure de la cinquième série, montre Mao Zedong au recto et un paysage au verso.</value>
+  </data>
+  <data name="The five-yuan note has Mao Zedong on the front. Its back shows a mountain landscape." xml:space="preserve">
+    <value>Le billet de cinq yuans montre Mao Zedong au recto. Son verso montre un paysage montagneux.</value>
+  </data>
+  <data name="The ten-yuan note has Mao Zedong on the front and a landscape on the back." xml:space="preserve">
+    <value>Le billet de dix yuans montre Mao Zedong au recto et un paysage au verso.</value>
+  </data>
+  <data name="The twenty-yuan note has Mao Zedong on the front and a landscape on the back." xml:space="preserve">
+    <value>Le billet de vingt yuans montre Mao Zedong au recto et un paysage au verso.</value>
+  </data>
+  <data name="The fifty-yuan note has Mao Zedong on the front. Its back shows the Potala Palace in Lhasa." xml:space="preserve">
+    <value>Le billet de cinquante yuans montre Mao Zedong au recto. Son verso montre le palais du Potala à Lhassa.</value>
+  </data>
+  <data name="The hundred-yuan note, the largest renminbi denomination, has Mao Zedong on the front. The back shows the Great Hall of the People in Beijing, built in 1959." xml:space="preserve">
+    <value>Le billet de cent yuans, la plus grande coupure du renminbi, montre Mao Zedong au recto. Le verso montre le Grand Palais du peuple à Pékin, construit en 1959.</value>
+  </data>
+  <data name="The bacteriologist Shibasaburō Kitasato is on the 1,000-yen note. The back shows Katsushika Hokusai's print The Great Wave off Kanagawa." xml:space="preserve">
+    <value>Le bactériologiste Shibasaburō Kitasato figure sur le billet de 1 000 yens. Le verso montre l'estampe de Katsushika Hokusai, La Grande Vague de Kanagawa.</value>
+  </data>
+  <data name="Umeko Tsuda, who founded one of the first women's universities in Japan, is on the 5,000-yen note. The back shows wisteria flowers." xml:space="preserve">
+    <value>Umeko Tsuda, fondatrice de l'une des premières universités pour femmes du Japon, figure sur le billet de 5 000 yens. Le verso montre des fleurs de glycine.</value>
+  </data>
+  <data name="Eiichi Shibusawa, who helped found hundreds of companies, is on the 10,000-yen note. The back shows Tokyo Station." xml:space="preserve">
+    <value>Eiichi Shibusawa, qui a contribué à la création de centaines d'entreprises, figure sur le billet de 10 000 yens. Le verso montre la gare de Tokyo.</value>
+  </data>
+  <data name="The ten-dollar note carries two writers, Banjo Paterson and Dame Mary Gilmore." xml:space="preserve">
+    <value>Le billet de dix dollars honore deux écrivains, Banjo Paterson et Dame Mary Gilmore.</value>
+  </data>
+  <data name="David Unaipon, an Aboriginal writer and inventor, is on the fifty-dollar note." xml:space="preserve">
+    <value>David Unaipon, écrivain et inventeur aborigène, figure sur le billet de cinquante dollars.</value>
+  </data>
+  <data name="The opera singer Dame Nellie Melba is on the hundred-dollar note." xml:space="preserve">
+    <value>La cantatrice Dame Nellie Melba figure sur le billet de cent dollars.</value>
+  </data>
+  <data name="Queen Elizabeth II is on the front of the five-dollar note. The back shows Parliament House in Canberra." xml:space="preserve">
+    <value>La reine Elizabeth II figure au recto du billet de cinq dollars. Le verso montre le Parlement à Canberra.</value>
+  </data>
+  <data name="The thousand-franc note, the largest Swiss denomination, has the theme of language." xml:space="preserve">
+    <value>Le billet de mille francs, la plus grande coupure suisse, a pour thème la langue.</value>
+  </data>
+  <data name="The ten-franc note has the theme of time." xml:space="preserve">
+    <value>Le billet de dix francs a pour thème le temps.</value>
+  </data>
+  <data name="The twenty-franc note has the theme of light." xml:space="preserve">
+    <value>Le billet de vingt francs a pour thème la lumière.</value>
+  </data>
+  <data name="The fifty-franc note has the theme of wind. It was the first denomination of the ninth series to be issued, in April 2016." xml:space="preserve">
+    <value>Le billet de cinquante francs a pour thème le vent. Ce fut la première coupure de la neuvième série à être émise, en avril 2016.</value>
+  </data>
+  <data name="The hundred-franc note has the theme of water, reflecting Switzerland's humanitarian tradition." xml:space="preserve">
+    <value>Le billet de cent francs a pour thème l'eau, qui reflète la tradition humanitaire de la Suisse.</value>
+  </data>
+  <data name="The two-hundred-franc note has the theme of matter." xml:space="preserve">
+    <value>Le billet de deux cents francs a pour thème la matière.</value>
+  </data>
+  <data name="The twenty-thousand-forint note is the highest-value note of the current series." xml:space="preserve">
+    <value>Le billet de vingt mille forints est le billet de plus forte valeur de la série actuelle.</value>
+  </data>
+  <data name="The two-thousand-forint note was issued in 2017 as part of the current series." xml:space="preserve">
+    <value>Le billet de deux mille forints a été émis en 2017 dans le cadre de la série actuelle.</value>
+  </data>
+  <data name="Count István Széchenyi, the reformer of the Hungarian economy and nation, is on the five-thousand-forint note. The back shows his mansion at Nagycenk." xml:space="preserve">
+    <value>Le comte István Széchenyi, réformateur de l'économie et de la nation hongroises, figure sur le billet de cinq mille forints. Le verso montre son manoir de Nagycenk.</value>
+  </data>
+  <data name="King Stephen, the first king of Hungary, is on the ten-thousand-forint note. The back shows a view of Esztergom." xml:space="preserve">
+    <value>Le roi Étienne, premier roi de Hongrie, figure sur le billet de dix mille forints. Le verso montre une vue d'Esztergom.</value>
+  </data>
+  <data name="{0} {1}" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
 </root>
