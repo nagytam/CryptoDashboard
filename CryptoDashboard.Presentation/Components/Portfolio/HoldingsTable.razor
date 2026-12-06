@@ -48,6 +48,12 @@
                                         @string.Join(" · ", new[] { line.Holding.Institute, line.Holding.Account }.Where(part => !string.IsNullOrEmpty(part)))
                                     </div>
                                 }
+                                @if (!string.IsNullOrEmpty(line.Holding.Isin) || !string.IsNullOrEmpty(line.Holding.StockExchange))
+                                {
+                                    <div class="small text-muted" data-testid="holding-listing">
+                                        @string.Join(" · ", new[] { line.Holding.Isin, line.Holding.StockExchange }.Where(part => !string.IsNullOrEmpty(part)))
+                                    </div>
+                                }
                                 @if (!string.IsNullOrEmpty(line.Holding.Note))
                                 {
                                     <div class="small text-muted">@line.Holding.Note</div>
@@ -77,9 +83,9 @@
                                 {
                                     <span class="text-muted">@T("n/a")</span>
                                 }
-                                @if (line.Holding.PurchasePrice is { } purchase)
+                                @if (line.Holding.CostPrice is { } cost)
                                 {
-                                    <div class="small text-muted">@F("at {0} USD", PriceFormatting.Price(purchase))</div>
+                                    <div class="small text-muted">@F("at {0} {1}", PriceFormatting.Price(cost), line.Holding.Currency)</div>
                                 }
                             </td>
                             <td class="text-end @PriceStyle.ChangeClass(line.ProfitLoss)">
@@ -127,7 +133,7 @@
 
     [Parameter] public EventCallback<Guid> OnDelete { get; set; }
 
-    // The profit or loss as a percentage of the cost, or null when the holding has no purchase price.
+    // The profit or loss as a percentage of the cost, or null when the holding has no cost price.
     private static decimal? ProfitPercent(HoldingLine line) =>
         line.Cost is { } cost && cost > 0 && line.ProfitLoss is { } profit ? profit / cost * 100m : null;
 

@@ -32,10 +32,10 @@ public class HoldingsXmlTests
         Assert.AreEqual("BTCUSDT", first.Symbol);
         Assert.AreEqual(0.25m, first.Amount);
         Assert.AreEqual(new DateOnly(2024, 1, 15), first.PurchaseDate);
-        Assert.AreEqual(42000.5m, first.PurchasePrice);
+        Assert.AreEqual(42000.5m, first.CostPrice);
         Assert.AreEqual("Cold storage, \"main\" & <spare>", first.Note);
         Assert.IsNull(result.Holdings[1].PurchaseDate);
-        Assert.IsNull(result.Holdings[1].PurchasePrice);
+        Assert.IsNull(result.Holdings[1].CostPrice);
         Assert.IsNull(result.Holdings[1].Note);
     }
 
@@ -76,7 +76,7 @@ public class HoldingsXmlTests
 
         StringAssert.StartsWith(xml, "<?xml version=\"1.0\" encoding=\"utf-8\"?>");
         StringAssert.Contains(xml, "amount=\"1.5\"");
-        StringAssert.Contains(xml, "purchasePrice=\"1234.5\"");
+        StringAssert.Contains(xml, "costPrice=\"1234.5\"");
     }
 
     [TestMethod]
@@ -87,7 +87,47 @@ public class HoldingsXmlTests
         var result = HoldingsXml.Import(xml, Known);
 
         Assert.AreEqual(0.5m, result.Holdings[0].Amount);
-        Assert.AreEqual(30000.75m, result.Holdings[0].PurchasePrice);
+        Assert.AreEqual(30000.75m, result.Holdings[0].CostPrice);
+        Assert.AreEqual("USD", result.Holdings[0].Currency, "a purchasePrice is in US dollars");
+    }
+
+    [TestMethod]
+    public void ExportThenImport_KeepsTheCostCurrencyIsinAndStockExchange()
+    {
+        var holdings = new[]
+        {
+            new Holding(Guid.NewGuid(), "NESN.SW", 10m, null, 90m, null, Kind: HoldingKind.Stock, Currency: "CHF", Isin: "CH0038863350", StockExchange: "SIX Swiss Exchange"),
+        };
+
+        var result = HoldingsXml.Import(HoldingsXml.Export(holdings), Known);
+
+        var imported = result.Holdings[0];
+        Assert.AreEqual(90m, imported.CostPrice);
+        Assert.AreEqual("CHF", imported.Currency);
+        Assert.AreEqual("CH0038863350", imported.Isin);
+        Assert.AreEqual("SIX Swiss Exchange", imported.StockExchange);
+    }
+
+    [TestMethod]
+    public void Import_RejectsAnIsinWithAWrongCheckDigit()
+    {
+        var xml = "<holdings><holding symbol=\"NESN.SW\" amount=\"1\" isin=\"US0378331006\"/></holdings>";
+
+        var result = HoldingsXml.Import(xml, Known);
+
+        Assert.AreEqual(0, result.Holdings.Count);
+        Assert.AreEqual(ImportProblem.IsinInvalid, result.Issues[0].Problem);
+    }
+
+    [TestMethod]
+    public void Import_ReadsAnOmittedCurrencyAsUsDollars()
+    {
+        var xml = "<holdings><holding symbol=\"BTCUSDT\" amount=\"1\" costPrice=\"40000\"/></holdings>";
+
+        var result = HoldingsXml.Import(xml, Known);
+
+        Assert.AreEqual("USD", result.Holdings[0].Currency);
+        Assert.AreEqual(40000m, result.Holdings[0].CostPrice);
     }
 
     [TestMethod]
@@ -116,7 +156,7 @@ public class HoldingsXmlTests
                 (4, ImportProblem.AmountNotPositive),
                 (5, ImportProblem.InvalidDate),
                 (6, ImportProblem.MissingAttribute),
-                (7, ImportProblem.PurchasePriceNegative),
+                (7, ImportProblem.CostPriceNegative),
             },
             result.Issues.Select(issue => (issue.Position, issue.Problem)).ToArray());
     }

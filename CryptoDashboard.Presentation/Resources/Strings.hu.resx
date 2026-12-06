@@ -238,9 +238,6 @@
   <data name="Amount (USD)" xml:space="preserve">
     <value>Összeg (USD)</value>
   </data>
-  <data name="Amount times purchase price, for {0} of {1} priced holdings" xml:space="preserve">
-    <value>Mennyiség × vételi ár, {1} árazott tételből {0}-re</value>
-  </data>
   <data name="An alert fires once, when the live price first reaches the level. It then shows as fired until you re-arm it. Alerts are checked against the live price, and a notice appears at the top of every page." xml:space="preserve">
     <value>A riasztás egyszer szólal meg, amikor az élő ár először eléri a szintet. Ezután megszólalt állapotban marad, amíg újra nem aktiválja. A riasztásokat az élő árfolyam alapján ellenőrzi, és minden oldal tetején értesítés jelenik meg.</value>
   </data>
@@ -991,9 +988,6 @@
   <data name="Holding {0}: the note can be at most {1} characters." xml:space="preserve">
     <value>{0}. pozíció: a megjegyzés legfeljebb {1} karakter lehet.</value>
   </data>
-  <data name="Holding {0}: the purchase price cannot be negative." xml:space="preserve">
-    <value>{0}. pozíció: a vételi ár nem lehet negatív.</value>
-  </data>
   <data name="Holdings" xml:space="preserve">
     <value>Pozíciók</value>
   </data>
@@ -1620,9 +1614,6 @@
   </data>
   <data name="Purchase date (optional)" xml:space="preserve">
     <value>Vásárlás dátuma (opcionális)</value>
-  </data>
-  <data name="Purchase price in USD (optional)" xml:space="preserve">
-    <value>Vételi ár USD-ben (opcionális)</value>
   </data>
   <data name="Quantity" xml:space="preserve">
     <value>Mennyiség</value>
@@ -2260,9 +2251,6 @@
   <data name="The prices, market capitalizations and financial figures of the stock market page come from Yahoo Finance, which takes them from the stock exchanges. They are published with a delay, can be incomplete or revised, and are not live data. The list of companies is ranked by market capitalization once per trading session and is limited to the candidate companies CryptoUpdater tracks. The page does not recommend buying or selling any stock." xml:space="preserve">
     <value>A Tőzsde oldal árfolyamai, piaci kapitalizációi és pénzügyi adatai a Yahoo Finance-től származnak, amely a tőzsdéktől kapja azokat. Késéssel jelennek meg, hiányosak vagy módosulhatnak, és nem élő adatok. A vállalatok listáját kereskedési naponként egyszer rendezi újra a piaci kapitalizáció, és a CryptoUpdater által figyelt jelölt vállalatokra korlátozódik. Az oldal nem ajánl részvény vételét vagy eladását.</value>
   </data>
-  <data name="The purchase price cannot be negative." xml:space="preserve">
-    <value>A vételi ár nem lehet negatív.</value>
-  </data>
   <data name="The rates are a snapshot from the comparison of VermögensZentrum, embedded in this build, not live data, and this page is not financial advice." xml:space="preserve">
     <value>A kamatok a VermögensZentrum összehasonlításának pillanatfelvételei, amelyek ebbe a verzióba vannak építve, nem élő adatok, és ez az oldal nem pénzügyi tanács.</value>
   </data>
@@ -2479,9 +2467,6 @@
   <data name="Value in {0}" xml:space="preserve">
     <value>Érték ({0})</value>
   </data>
-  <data name="Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD." xml:space="preserve">
-    <value>Az értékek {0} pénznemre vannak átszámítva a {1}-i árfolyamon. A vételárak USD-ben maradnak.</value>
-  </data>
   <data name="Variable rate" xml:space="preserve">
     <value>Változó kamat</value>
   </data>
@@ -2544,9 +2529,6 @@
   </data>
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>A módosított paraméterei megmaradtak, ezért {0} nem kapta meg az optimális értékeit. Az alkalmazáshoz kattintson az „Optimális értékek visszaállítása” gombra.</value>
-  </data>
-  <data name="at {0} USD" xml:space="preserve">
-    <value>{0} USD áron</value>
   </data>
   <data name="complete" xml:space="preserve">
     <value>kész</value>
@@ -4737,5 +4719,50 @@
   </data>
   <data name="Not in the chart, for lack of a value: {0}" xml:space="preserve">
     <value>Nincs a diagramon, mert nincs értéke: {0}</value>
+  </data>
+  <data name="Cost price (optional)" xml:space="preserve">
+    <value>Beszerzési ár (opcionális)</value>
+  </data>
+  <data name="ISIN (optional)" xml:space="preserve">
+    <value>ISIN (opcionális)</value>
+  </data>
+  <data name="Stock exchange (optional)" xml:space="preserve">
+    <value>Tőzsde (opcionális)</value>
+  </data>
+  <data name="Converted to USD at the exchange rate of the purchase date, or of the valuation day when there is no purchase date." xml:space="preserve">
+    <value>USD-re átszámítva a vétel napi, vételi dátum nélkül pedig az értékelés napi árfolyamán.</value>
+  </data>
+  <data name="The cost price cannot be negative." xml:space="preserve">
+    <value>A beszerzési ár nem lehet negatív.</value>
+  </data>
+  <data name="Holding {0}: the cost price cannot be negative." xml:space="preserve">
+    <value>{0}. pozíció: a beszerzési ár nem lehet negatív.</value>
+  </data>
+  <data name="The currency must be a three-letter code, such as USD." xml:space="preserve">
+    <value>A pénznem három betűs kód legyen, például USD.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a three-letter currency code." xml:space="preserve">
+    <value>{0}. pozíció: a(z) '{1}' nem három betűs pénznemkód.</value>
+  </data>
+  <data name="The ISIN must be 12 letters and digits, with a valid check digit." xml:space="preserve">
+    <value>Az ISIN 12 betűből és számjegyből álljon, érvényes ellenőrző számjeggyel.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a valid ISIN." xml:space="preserve">
+    <value>{0}. pozíció: a(z) '{1}' nem érvényes ISIN.</value>
+  </data>
+  <data name="The stock exchange can be at most {0} characters." xml:space="preserve">
+    <value>A tőzsde legfeljebb {0} karakter lehet.</value>
+  </data>
+  <data name="Holding {0}: the stock exchange can be at most {1} characters." xml:space="preserve">
+    <value>{0}. pozíció: a tőzsde legfeljebb {1} karakter lehet.</value>
+  </data>
+  <data name="Amount times cost price in USD, for {0} of {1} priced holdings" xml:space="preserve">
+    <value>Mennyiség × beszerzési ár USD-ben, {1} árazott tételből {0}-re</value>
+  </data>
+  <data name="at {0} {1}" xml:space="preserve">
+    <value>{0} {1} áron</value>
+  </data>
+  <data name="Values are converted to {0} at the exchange rate of {1}." xml:space="preserve">
+    <value>Az értékek {0} pénznemre vannak átszámítva a {1}-i árfolyamon.</value>
   </data>
 </root>

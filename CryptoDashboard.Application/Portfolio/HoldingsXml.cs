@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
+using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Portfolio;
 
 namespace CryptoDashboard.Application.Portfolio;
@@ -10,7 +11,8 @@ namespace CryptoDashboard.Application.Portfolio;
 /// The XML file that carries the holdings in and out of the browser. Each holding is one element:
 /// <code>
 /// &lt;holdings version="1"&gt;
-///   &lt;holding kind="coin" symbol="BTCUSDT" amount="0.5" purchaseDate="2026-01-15" purchasePrice="42000.5" note="Cold storage" institute="Example Bank" account="Savings"/&gt;
+///   &lt;holding kind="coin" symbol="BTCUSDT" amount="0.5" purchaseDate="2026-01-15" costPrice="42000.5" currency="USD" note="Cold storage" institute="Example Bank" account="Savings"/&gt;
+///   &lt;holding kind="stock" symbol="NESN.SW" amount="10" costPrice="90" currency="CHF" isin="CH0038863350" stockExchange="SIX Swiss Exchange"/&gt;
 ///   &lt;holding kind="stock" symbol="NESN.SW" amount="10"/&gt;
 ///   &lt;holding kind="fund" name="Example Index Fund" manualPrice="131.2" amount="40"/&gt;
 /// &lt;/holdings&gt;
@@ -18,8 +20,9 @@ namespace CryptoDashboard.Application.Portfolio;
 /// Numbers use the invariant culture (a dot as the decimal separator) and dates are yyyy-MM-dd. A holding with a
 /// <c>symbol</c> is priced from the feed, and <c>kind</c> (coin, stock or fund) is taken from the feed when it is
 /// missing; a holding without one is a custom stock or fund, which needs a <c>name</c> and a <c>manualPrice</c>. Only
-/// <c>amount</c> and the symbol or the name are required; <c>institute</c> and <c>account</c> are optional. A file
-/// without <c>kind</c> is read as coins, as before.
+/// <c>amount</c> and the symbol or the name are required; the other attributes are optional. <c>costPrice</c> is in
+/// <c>currency</c>, a three-letter code that is USD when it is missing. A file that has <c>purchasePrice</c> instead
+/// of <c>costPrice</c> is read as a cost price in USD. A file without <c>kind</c> is read as coins, as before.
 /// </summary>
 public static class HoldingsXml
 {
@@ -56,9 +59,10 @@ public static class HoldingsXml
                 element.Add(new XAttribute("purchaseDate", date.ToString(DateFormat, CultureInfo.InvariantCulture)));
             }
 
-            if (holding.PurchasePrice is { } price)
+            if (holding.CostPrice is { } price)
             {
-                element.Add(new XAttribute("purchasePrice", price.ToString(CultureInfo.InvariantCulture)));
+                element.Add(new XAttribute("costPrice", price.ToString(CultureInfo.InvariantCulture)));
+                element.Add(new XAttribute("currency", holding.Currency));
             }
 
             if (!string.IsNullOrEmpty(holding.Note))
@@ -74,6 +78,16 @@ public static class HoldingsXml
             if (!string.IsNullOrEmpty(holding.Account))
             {
                 element.Add(new XAttribute("account", holding.Account));
+            }
+
+            if (!string.IsNullOrEmpty(holding.Isin))
+            {
+                element.Add(new XAttribute("isin", holding.Isin));
+            }
+
+            if (!string.IsNullOrEmpty(holding.StockExchange))
+            {
+                element.Add(new XAttribute("stockExchange", holding.StockExchange));
             }
 
             root.Add(element);
@@ -227,17 +241,22 @@ public static class HoldingsXml
             purchaseDate = date;
         }
 
-        decimal? purchasePrice = null;
-        if (Attribute(element, "purchasePrice") is { } priceText)
+        // A file exported before the cost price had a currency kept it as "purchasePrice", in US dollars.
+        var costText = Attribute(element, "costPrice") ?? Attribute(element, "purchasePrice");
+        decimal? costPrice = null;
+        if (costText is not null)
         {
-            if (!decimal.TryParse(priceText, NumberStyles.Number, CultureInfo.InvariantCulture, out var price))
+            if (!decimal.TryParse(costText, NumberStyles.Number, CultureInfo.InvariantCulture, out var cost))
             {
-                return (null, (ImportProblem.InvalidNumber, priceText));
+                return (null, (ImportProblem.InvalidNumber, costText));
             }
 
-            purchasePrice = price;
+            costPrice = cost;
         }
 
+        var currency = Attribute(element, "currency")?.ToUpperInvariant() ?? CurrencyConversion.HubCurrency;
+        var isin = Attribute(element, "isin")?.ToUpperInvariant();
+        var stockExchange = Attribute(element, "stockExchange");
         var note = Attribute(element, "note");
         var institute = Attribute(element, "institute");
         var account = Attribute(element, "account");
@@ -246,13 +265,16 @@ public static class HoldingsXml
             symbol,
             amount,
             purchaseDate,
-            purchasePrice,
+            costPrice,
             string.IsNullOrEmpty(note) ? null : note,
             string.IsNullOrEmpty(institute) ? null : institute,
             string.IsNullOrEmpty(account) ? null : account,
             kind,
             name,
-            manualPrice);
+            manualPrice,
+            currency,
+            string.IsNullOrEmpty(isin) ? null : isin,
+            string.IsNullOrEmpty(stockExchange) ? null : stockExchange);
 
         var problems = HoldingRules.Check(holding);
         if (problems.Count > 0)
@@ -260,7 +282,10 @@ public static class HoldingsXml
             var detail = problems[0] switch
             {
                 HoldingProblem.AmountNotPositive => amountText,
-                HoldingProblem.PurchasePriceNegative => Attribute(element, "purchasePrice") ?? "",
+                HoldingProblem.CostPriceNegative => costText ?? "",
+                HoldingProblem.CurrencyInvalid => currency,
+                HoldingProblem.IsinInvalid => isin ?? "",
+                HoldingProblem.StockExchangeTooLong => stockExchange ?? "",
                 HoldingProblem.InstituteTooLong => institute ?? "",
                 HoldingProblem.AccountTooLong => account ?? "",
                 HoldingProblem.NameTooLong => name ?? "",
@@ -279,7 +304,10 @@ public static class HoldingsXml
         HoldingProblem.NameMissing => ImportProblem.MissingAttribute,
         HoldingProblem.ManualPriceMissing => ImportProblem.MissingAttribute,
         HoldingProblem.AmountNotPositive => ImportProblem.AmountNotPositive,
-        HoldingProblem.PurchasePriceNegative => ImportProblem.PurchasePriceNegative,
+        HoldingProblem.CostPriceNegative => ImportProblem.CostPriceNegative,
+        HoldingProblem.CurrencyInvalid => ImportProblem.CurrencyInvalid,
+        HoldingProblem.IsinInvalid => ImportProblem.IsinInvalid,
+        HoldingProblem.StockExchangeTooLong => ImportProblem.StockExchangeTooLong,
         HoldingProblem.ManualPriceNegative => ImportProblem.ManualPriceNegative,
         HoldingProblem.InstituteTooLong => ImportProblem.InstituteTooLong,
         HoldingProblem.AccountTooLong => ImportProblem.AccountTooLong,
@@ -330,7 +358,10 @@ public enum ImportProblem
     UnknownSymbol,
     UnknownKind,
     AmountNotPositive,
-    PurchasePriceNegative,
+    CostPriceNegative,
+    CurrencyInvalid,
+    IsinInvalid,
+    StockExchangeTooLong,
     ManualPriceNegative,
     NoteTooLong,
     InstituteTooLong,
