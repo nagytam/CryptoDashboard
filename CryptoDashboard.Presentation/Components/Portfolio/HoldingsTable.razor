@@ -84,6 +84,10 @@
                             </td>
                             <td class="text-end @PriceStyle.ChangeClass(line.ProfitLoss)">
                                 @SignedAmount(line.ProfitLoss)
+                                @if (ProfitPercent(line) is { } percent)
+                                {
+                                    <div class="small" data-testid="holding-profit-percent">@PriceFormatting.Percent(percent)</div>
+                                }
                             </td>
                             <td class="text-end pe-3 text-nowrap">
                                 <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="() => OnEdit.InvokeAsync(line.Holding)">
@@ -122,6 +126,10 @@
     [Parameter] public EventCallback<Holding> OnEdit { get; set; }
 
     [Parameter] public EventCallback<Guid> OnDelete { get; set; }
+
+    // The profit or loss as a percentage of the cost, or null when the holding has no purchase price.
+    private static decimal? ProfitPercent(HoldingLine line) =>
+        line.Cost is { } cost && cost > 0 && line.ProfitLoss is { } profit ? profit / cost * 100m : null;
 
     // The heading of a row: the ticker for a holding priced from the feed, the name the user gave a custom one.
     private string Title(Holding holding) =>
