@@ -13,7 +13,8 @@ public class EmbeddedMortgageOfferingsTests
         var offerings = new EmbeddedMortgageOfferings().For(MortgageSources.VermogensZentrum.Name);
 
         Assert.IsNotNull(offerings);
-        Assert.AreEqual(new DateOnly(2026, 12, 4), offerings.AsOf);
+        // The file is rewritten with the date of each hourly run, so only a floor is stable.
+        Assert.IsTrue(offerings.AsOf >= new DateOnly(2026, 12, 4), $"The rates are dated {offerings.AsOf}.");
         Assert.IsTrue(offerings.Offers.Count >= 10, "The comparison lists about thirty providers.");
         Assert.AreEqual(offerings.Offers.Count, offerings.Offers.Select(offer => offer.Provider).Distinct(StringComparer.Ordinal).Count());
         Assert.IsTrue(
