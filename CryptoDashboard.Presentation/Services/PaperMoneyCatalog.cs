@@ -251,14 +251,14 @@ public static class PaperMoneyCatalog
         new("CNY", 5, "1936", "Central Bank of China",
             "Wikimedia Commons, uploaded by Fake Handa (scan)", "https://commons.wikimedia.org/wiki/File:Central_Bank_of_China-1936-5_Yuan.jpg",
             "Public domain", "https://creativecommons.org/publicdomain/mark/1.0/",
-            "historical/cn-5-yuan-1936.jpg",
+            "banknotes/historical/cn-5-yuan-1936.jpg",
             "A five-yuan note of the Central Bank of China from 1936, printed by Waterlow & Sons in London. The photograph shows the front and the back on one picture. The note is no longer issued."),
 
         new("JPY", 1000, "Series D", "Bank of Japan",
             "Wikimedia Commons, own work", "https://commons.wikimedia.org/wiki/File:1000_Yen_banknotes_of_Japan_(Series_D)_-_A.JPG",
             "Public domain in Japan, as stated on Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:1000_Yen_banknotes_of_Japan_(Series_D)_-_A.JPG",
-            "historical/jp-1000-yen-series-d-a.jpg",
+            "banknotes/historical/jp-1000-yen-series-d-a.jpg",
             "A 1,000-yen note of a previous series, with Hideyo Noguchi on the front and cranes on the back. It is not the current 1,000-yen note, which is the one with Shibasaburō Kitasato shown above.",
-            "historical/jp-1000-yen-series-d-b.jpg"),
+            "banknotes/historical/jp-1000-yen-series-d-b.jpg"),
     ];
 }
