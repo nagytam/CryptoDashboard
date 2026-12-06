@@ -27,6 +27,23 @@ public sealed record Banknote(
     string Accent,
     string Description);
 
+/// <summary>
+/// A historical note: a photograph of a note that is no longer current. <see cref="Front"/> is the photograph, which
+/// shows both sides when <see cref="Back"/> is null. <see cref="Back"/> is a second file for the back, when there is one.
+/// </summary>
+public sealed record HistoricalNote(
+    string Currency,
+    long Value,
+    string Date,
+    string Issuer,
+    string Credit,
+    string Source,
+    string License,
+    string LicenseUrl,
+    string Front,
+    string Description,
+    string? Back = null);
+
 /// <summary>A currency and the denominations the catalog shows for it.</summary>
 /// <param name="Code">The ISO 4217 code, such as USD.</param>
 /// <param name="Name">The currency's name in English.</param>
@@ -223,5 +240,25 @@ public static class PaperMoneyCatalog
                 new(20000, "", BillMotif.Arches, "#7b5a2f", "#eadcc8",
                     "The twenty-thousand-forint note is the highest-value note of the current series."),
             ]),
+    ];
+
+    /// <summary>
+    /// Historical notes: photographs of notes that are no longer current. They are shown in their own section, and
+    /// are not part of the currency browser. Each one says what it is and where its photograph comes from.
+    /// </summary>
+    public static readonly HistoricalNote[] HistoricalNotes =
+    [
+        new("CNY", 5, "1936", "Central Bank of China",
+            "Wikimedia Commons, uploaded by Fake Handa (scan)", "https://commons.wikimedia.org/wiki/File:Central_Bank_of_China-1936-5_Yuan.jpg",
+            "Public domain", "https://creativecommons.org/publicdomain/mark/1.0/",
+            "historical/cn-5-yuan-1936.jpg",
+            "A five-yuan note of the Central Bank of China from 1936, printed by Waterlow & Sons in London. The photograph shows the front and the back on one picture. The note is no longer issued."),
+
+        new("JPY", 1000, "Series D", "Bank of Japan",
+            "Wikimedia Commons, own work", "https://commons.wikimedia.org/wiki/File:1000_Yen_banknotes_of_Japan_(Series_D)_-_A.JPG",
+            "Public domain in Japan, as stated on Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:1000_Yen_banknotes_of_Japan_(Series_D)_-_A.JPG",
+            "historical/jp-1000-yen-series-d-a.jpg",
+            "A 1,000-yen note of a previous series, with Hideyo Noguchi on the front and cranes on the back. It is not the current 1,000-yen note, which is the one with Shibasaburō Kitasato shown above.",
+            "historical/jp-1000-yen-series-d-b.jpg"),
     ];
 }

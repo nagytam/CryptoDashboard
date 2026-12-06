@@ -2137,6 +2137,14 @@ h1:focus {
     animation: paper-money-turn 0.5s ease-out;
 }
 
+.paper-money-historical-image {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    border-radius: 6px;
+}
+
 .banknote-art {
     display: block;
     width: 100%;
