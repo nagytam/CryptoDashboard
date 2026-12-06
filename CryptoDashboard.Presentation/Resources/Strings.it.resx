@@ -1984,6 +1984,9 @@
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminale (verde)</value>
   </data>
+  <data name="The ten strongest positive and the ten strongest negative pairs in the matrix above, for the groups and the period chosen. Each pair is listed with the number of shared dates. Correlation does not show cause and is not a forecast." xml:space="preserve">
+    <value>Le dieci coppie con correlazione positiva più forte e le dieci con correlazione negativa più forte nella matrice sopra, per i gruppi e il periodo scelti. Ogni coppia è elencata con il numero di date condivise. La correlazione non mostra una causa e non è una previsione.</value>
+  </data>
   <data name="The {0} largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
     <value>Le {0} banche più grandi del mondo per totale attivo e ciò che ciascuna offre in criptoattività: trading, custodia, fondi, stablecoin, oppure nulla perché il paese o la politica interna lo vietano. L'elenco si sceglie nelle Impostazioni.</value>
   </data>

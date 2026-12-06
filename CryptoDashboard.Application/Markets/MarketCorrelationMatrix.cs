@@ -47,6 +47,28 @@ public static class MarketCorrelationMatrix
         return cells.Select(row => (IReadOnlyList<Correlation>)row).ToList();
     }
 
+    /// <summary>
+    /// The strongest positive and negative pairs of a matrix built by <see cref="Build"/>, each pair of assets listed once.
+    /// Cells without a coefficient are left out.
+    /// </summary>
+    public static CorrelationLeaders Leaders(IReadOnlyList<MatrixAsset> assets, IReadOnlyList<IReadOnlyList<Correlation>> matrix, int count)
+    {
+        var pairs = new List<CorrelatedPair>();
+        for (var row = 0; row < assets.Count; row++)
+        {
+            for (var column = row + 1; column < assets.Count; column++)
+            {
+                var cell = matrix[row][column];
+                if (cell.Coefficient is { } coefficient)
+                {
+                    pairs.Add(new CorrelatedPair(assets[row].Name, assets[column].Name, coefficient, cell.Observations));
+                }
+            }
+        }
+
+        return TopCorrelations.Leaders(pairs, count);
+    }
+
     /// <summary>The values of one asset on the shared date axis, with NaN for the dates it has no value for.</summary>
     private static double[] Axis(IReadOnlyList<(DateOnly Date, decimal Value)> points, Dictionary<DateOnly, int> position, int length)
     {

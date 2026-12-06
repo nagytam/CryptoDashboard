@@ -37,6 +37,49 @@ public class MarketCorrelationMatrixTests
     }
 
     [TestMethod]
+    public void Leaders_ListsEachPairOnceStrongestFirst()
+    {
+        var assets = new List<MatrixAsset>
+        {
+            new("A", "coins", Changes(1, 2, 3, 4, 5)),
+            new("B", "stocks", Changes(2, 4, 6, 8, 10)),    // moves with A
+            new("C", "commodities", Changes(5, 4, 3, 2, 1)), // moves against A and B
+            new("D", "indices", Changes(1, 3, 2, 4, 3)),    // loosely with A
+        };
+
+        var matrix = MarketCorrelationMatrix.Build(assets, null);
+        var leaders = MarketCorrelationMatrix.Leaders(assets, matrix, 10);
+
+        Assert.AreEqual(1, leaders.Positive[0].Coefficient, 0.000001m);
+        Assert.AreEqual("A", leaders.Positive[0].First);
+        Assert.AreEqual("B", leaders.Positive[0].Second);
+        Assert.AreEqual(-1m, leaders.Negative[0].Coefficient, 0.000001m);
+        Assert.IsTrue(leaders.Positive.All(pair => pair.Coefficient > 0));
+        Assert.IsTrue(leaders.Negative.All(pair => pair.Coefficient < 0));
+        Assert.IsTrue(leaders.Negative.Any(pair => pair.First == "A" && pair.Second == "C"), "A and C appear once, as a pair");
+        Assert.AreEqual(1, leaders.Positive.Count(pair => pair.First == "A" && pair.Second == "B"), "each pair is listed once");
+        Assert.AreEqual(0, leaders.Positive.Count(pair => pair.First == "A" && pair.Second == "A"), "the diagonal is not a pair");
+    }
+
+    [TestMethod]
+    public void Leaders_KeepsOnlyTheRequestedNumberOfEachSign()
+    {
+        var random = new Random(3);
+        var start = new DateOnly(2024, 1, 1);
+        var assets = Enumerable.Range(0, 6)
+            .Select(i => new MatrixAsset("A" + i, "g", Enumerable.Range(0, 40)
+                .Select(d => (start.AddDays(d), (decimal)Math.Round(random.NextDouble() - 0.5, 4)))
+                .ToList()))
+            .ToList();
+
+        var matrix = MarketCorrelationMatrix.Build(assets, null);
+        var leaders = MarketCorrelationMatrix.Leaders(assets, matrix, 3);
+
+        Assert.AreEqual(3, leaders.Positive.Count);
+        Assert.AreEqual(3, leaders.Negative.Count);
+    }
+
+    [TestMethod]
     public void Build_UsesTheDatesBothAssetsShare()
     {
         var first = Changes(1, 2, 3, 4, 5);

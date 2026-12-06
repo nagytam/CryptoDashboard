@@ -1984,6 +1984,9 @@
   <data name="Terminal (green)" xml:space="preserve">
     <value>Terminál (zöld)</value>
   </data>
+  <data name="The ten strongest positive and the ten strongest negative pairs in the matrix above, for the groups and the period chosen. Each pair is listed with the number of shared dates. Correlation does not show cause and is not a forecast." xml:space="preserve">
+    <value>A fenti mátrix tíz legerősebb pozitív és tíz legerősebb negatív párja a kiválasztott csoportokra és időszakra. Minden pár mellett fel van tüntetve a közös napok száma. A korreláció nem mutat okot, és nem előrejelzés.</value>
+  </data>
   <data name="The {0} largest banks in the world by total assets, and what each one offers in crypto assets: trading, custody, funds, stablecoins, or nothing because its country or its own policy limits it. The list is chosen in Settings." xml:space="preserve">
     <value>A világ {0} legnagyobb bankja összes eszközük szerint, és hogy mit kínál mindegyik a kriptoeszközökben: kereskedés, őrzés, alapok, stabilcoinok, vagy semmit, mert az ország vagy a saját szabályzata korlátozza. A listát a Beállításokban lehet kiválasztani.</value>
   </data>
