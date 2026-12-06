@@ -481,9 +481,6 @@
   <data name="Choose a coin and a level above zero. A percentage fall must stay below 100." xml:space="preserve">
     <value>Choose a coin and a level above zero. A percentage fall must stay below 100.</value>
   </data>
-  <data name="Choose a coin with price history." xml:space="preserve">
-    <value>Choose a coin with price history.</value>
-  </data>
   <data name="Choose a coin." xml:space="preserve">
     <value>Choose a coin.</value>
   </data>
@@ -784,12 +781,6 @@
   <data name="ETF" xml:space="preserve">
     <value>ETF</value>
   </data>
-  <data name="Each coin is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out." xml:space="preserve">
-    <value>Each coin is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out.</value>
-  </data>
-  <data name="Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close." xml:space="preserve">
-    <value>Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close.</value>
-  </data>
   <data name="Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete." xml:space="preserve">
     <value>Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete.</value>
   </data>
@@ -1011,9 +1002,6 @@
   </data>
   <data name="Holders" xml:space="preserve">
     <value>Holders</value>
-  </data>
-  <data name="Holding {0}: '{1}' is not a coin with price history." xml:space="preserve">
-    <value>Holding {0}: '{1}' is not a coin with price history.</value>
   </data>
   <data name="Holding {0}: '{1}' is not a date in the form yyyy-MM-dd." xml:space="preserve">
     <value>Holding {0}: '{1}' is not a date in the form yyyy-MM-dd.</value>
@@ -1416,9 +1404,6 @@
   </data>
   <data name="No price history has been embedded in this build, so there are no coins to follow." xml:space="preserve">
     <value>No price history has been embedded in this build, so there are no coins to follow.</value>
-  </data>
-  <data name="No price history has been embedded in this build, so there are no coins to hold." xml:space="preserve">
-    <value>No price history has been embedded in this build, so there are no coins to hold.</value>
   </data>
   <data name="No price history has been embedded in this build, so there is nothing to forecast." xml:space="preserve">
     <value>No price history has been embedded in this build, so there is nothing to forecast.</value>
@@ -2425,9 +2410,6 @@
   <data name="The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level." xml:space="preserve">
     <value>The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level.</value>
   </data>
-  <data name="The {0} largest US-listed companies by market capitalization, with their daily prices and financial figures." xml:space="preserve">
-    <value>The {0} largest US-listed companies by market capitalization, with their daily prices and financial figures.</value>
-  </data>
   <data name="Theme" xml:space="preserve">
     <value>Theme</value>
   </data>
@@ -2712,9 +2694,6 @@
   </data>
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them.</value>
-  </data>
-  <data name="Your holdings, valued at the current price or at the price on a past date. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again." xml:space="preserve">
-    <value>Your holdings, valued at the current price or at the price on a past date. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again.</value>
   </data>
   <data name="at {0} USD" xml:space="preserve">
     <value>at {0} USD</value>
@@ -3960,5 +3939,74 @@
   </data>
   <data name="{0} of the world total" xml:space="preserve">
     <value>{0} of the world total</value>
+  </data>
+  <data name="Your holdings, valued at the current price or at the price on a past date. Coins and the known stocks are priced from the data feeds; a custom stock or fund is valued at the price you enter. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again." xml:space="preserve">
+    <value>Your holdings, valued at the current price or at the price on a past date. Coins and the known stocks are priced from the data feeds; a custom stock or fund is valued at the price you enter. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again.</value>
+  </data>
+  <data name="Each holding is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out, and a custom holding has no price for a past day." xml:space="preserve">
+    <value>Each holding is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out, and a custom holding has no price for a past day.</value>
+  </data>
+  <data name="Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close. A stock is valued at its latest close, and a custom holding at the price you entered." xml:space="preserve">
+    <value>Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close. A stock is valued at its latest close, and a custom holding at the price you entered.</value>
+  </data>
+  <data name="Choose a coin or stock with price history." xml:space="preserve">
+    <value>Choose a coin or stock with price history.</value>
+  </data>
+  <data name="Choose a stock." xml:space="preserve">
+    <value>Choose a stock.</value>
+  </data>
+  <data name="Asset type" xml:space="preserve">
+    <value>Asset type</value>
+  </data>
+  <data name="Stock" xml:space="preserve">
+    <value>Stock</value>
+  </data>
+  <data name="Known stock, priced from the data feed" xml:space="preserve">
+    <value>Known stock, priced from the data feed</value>
+  </data>
+  <data name="Custom stock, price entered by hand" xml:space="preserve">
+    <value>Custom stock, price entered by hand</value>
+  </data>
+  <data name="Choose a stock" xml:space="preserve">
+    <value>Choose a stock</value>
+  </data>
+  <data name="Price in USD" xml:space="preserve">
+    <value>Price in USD</value>
+  </data>
+  <data name="The price you enter is used as it is; it is not updated from a data feed." xml:space="preserve">
+    <value>The price you enter is used as it is; it is not updated from a data feed.</value>
+  </data>
+  <data name="custom" xml:space="preserve">
+    <value>custom</value>
+  </data>
+  <data name="Entered price" xml:space="preserve">
+    <value>Entered price</value>
+  </data>
+  <data name="Enter a name for the holding." xml:space="preserve">
+    <value>Enter a name for the holding.</value>
+  </data>
+  <data name="The name can be at most {0} characters." xml:space="preserve">
+    <value>The name can be at most {0} characters.</value>
+  </data>
+  <data name="Enter the price of the holding." xml:space="preserve">
+    <value>Enter the price of the holding.</value>
+  </data>
+  <data name="The price cannot be negative." xml:space="preserve">
+    <value>The price cannot be negative.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a coin or stock with price history." xml:space="preserve">
+    <value>Holding {0}: '{1}' is not a coin or stock with price history.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not an asset type; use coin, stock or fund." xml:space="preserve">
+    <value>Holding {0}: '{1}' is not an asset type; use coin, stock or fund.</value>
+  </data>
+  <data name="Holding {0}: the price cannot be negative." xml:space="preserve">
+    <value>Holding {0}: the price cannot be negative.</value>
+  </data>
+  <data name="Holding {0}: the name can be at most {1} characters." xml:space="preserve">
+    <value>Holding {0}: the name can be at most {1} characters.</value>
+  </data>
+  <data name="The {0} largest listed companies, US, Swiss and Hungarian, with their daily prices and financial figures." xml:space="preserve">
+    <value>The {0} largest listed companies, US, Swiss and Hungarian, with their daily prices and financial figures.</value>
   </data>
 </root>

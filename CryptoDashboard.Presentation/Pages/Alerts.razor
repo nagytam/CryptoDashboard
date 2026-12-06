@@ -4,12 +4,14 @@
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Application.Settings
+@using CryptoDashboard.Application.Stocks
 @using CryptoDashboard.Components
 @using CryptoDashboard.Domain.Alerts
 @using CryptoDashboard.Domain.Portfolio
 @using CryptoDashboard.Domain.Prices
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
+@inject IStockMarket StockMarket
 @inject LivePriceService PriceFeed
 @inject PersonalData Data
 @inject SettingsStore UserSettings
@@ -257,6 +259,9 @@ else
     private bool _dirty;
     private IReadOnlyList<CoinHistory> _coins = [];
     private Dictionary<string, CoinHistory> _coinsBySymbol = new(StringComparer.Ordinal);
+
+    // The daily history of every feed-priced holding: the coins and the known stocks.
+    private Dictionary<string, CoinHistory> _feed = new(StringComparer.Ordinal);
     private string _alertSymbol = "";
     private AlertDirection _alertDirection = AlertDirection.Above;
     private AlertUnit _alertUnit = AlertUnit.Usd;
@@ -274,6 +279,7 @@ else
         var settings = await UserSettings.LoadAsync();
         _coins = PriceHistory.CoinsFrom(settings.DailySource).Where(coin => coin.Latest is not null).ToList();
         _coinsBySymbol = _coins.ToDictionary(coin => coin.Symbol, StringComparer.Ordinal);
+        _feed = PortfolioValue.Feed(_coins, StockMarket.Stocks);
         _loaded = true;
 
         Data.Changed += OnDataChanged;
@@ -360,7 +366,7 @@ else
 
     /// <summary>The value of the portfolio at the live prices, or the latest closes, for display; null when no holding has a price.</summary>
     private decimal? CurrentPortfolioValue() =>
-        PortfolioValue.Current(Data.Holdings, _coinsBySymbol, PriceFeed.Latest);
+        PortfolioValue.Current(Data.Holdings, _feed, PriceFeed.Latest);
 
     private async Task AddPortfolioAlertAsync()
     {
@@ -376,7 +382,7 @@ else
         if (_portfolioUnit == AlertUnit.Percent)
         {
             // Measured from the value at live prices only, the same basis the watcher checks it on.
-            if (PortfolioValue.AllLive(Data.Holdings, PriceFeed.Latest) is not { } current)
+            if (PortfolioValue.AllLive(Data.Holdings, _feed, PriceFeed.Latest) is not { } current)
             {
                 _portfolioError = T("The live price of every holding has not arrived yet, so a percentage portfolio alert cannot be set. It is measured from live prices only.");
                 return;

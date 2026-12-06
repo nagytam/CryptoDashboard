@@ -11,6 +11,7 @@
 @inject PersonalData Data
 @inject SettingsStore UserSettings
 @inject IPriceHistory PriceHistory
+@inject CryptoDashboard.Application.Stocks.IStockMarket StockMarket
 
 @if (_notices.Count > 0)
 {
@@ -50,12 +51,16 @@
         _coins = PriceHistory.CoinsFrom(settings.DailySource)
             .Where(coin => coin.Latest is not null)
             .ToDictionary(coin => coin.Symbol, StringComparer.Ordinal);
+        _feed = PortfolioValue.Feed(_coins.Values, StockMarket.Stocks);
         Data.Changed += OnDataChanged;
         PriceFeed.Changed += OnPriceChanged;
         await SubscribeAsync();
     }
 
     private void OnDataChanged() => _ = SubscribeAsync();
+
+    // The daily history of every feed-priced holding: the coins and the known stocks.
+    private Dictionary<string, CoinHistory> _feed = new(StringComparer.Ordinal);
 
     /// <summary>Keeps the streams of the alerts open, and nothing else. A portfolio alert needs every holding's price.</summary>
     private async Task SubscribeAsync()
@@ -64,7 +69,10 @@
         var symbols = Data.Alerts.Select(alert => alert.Symbol);
         if (Data.PortfolioAlerts.Count > 0)
         {
-            symbols = symbols.Concat(Data.Holdings.Select(holding => holding.Symbol));
+            // Only coins are streamed, so a stock or a custom holding is not subscribed.
+            symbols = symbols.Concat(Data.Holdings
+                .Where(holding => holding.Kind == CryptoDashboard.Domain.Portfolio.HoldingKind.Coin && !holding.IsCustom)
+                .Select(holding => holding.Symbol));
         }
 
         Subscriptions.Set(RealtimeOwners.Alerts, symbols.Distinct(StringComparer.Ordinal), [settings.RealtimeSource]);
@@ -91,7 +99,7 @@
         // the value the alert was set on, so it is not compared.
         var portfolioFired = new List<PortfolioAlert>();
         if (Data.PortfolioAlerts.Any(alert => alert.TriggeredAtUtc is null)
-            && PortfolioValue.AllLive(Data.Holdings, PriceFeed.Latest) is { } value)
+            && PortfolioValue.AllLive(Data.Holdings, _feed, PriceFeed.Latest) is { } value)
         {
             portfolioFired.AddRange(PortfolioAlerts.Check(Data.PortfolioAlerts, value, now).Fired);
         }

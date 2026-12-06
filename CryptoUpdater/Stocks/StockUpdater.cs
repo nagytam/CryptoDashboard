@@ -10,9 +10,14 @@ namespace CryptoUpdater;
 /// was taken for, the candidates are ranked again by market capitalization, the top companies are kept, and the list is
 /// written with the new day. So the list changes once a day at most, and a run without a new session writes nothing.
 /// </para>
+/// <para>
+/// The candidates are US and Swiss companies. Every figure and every candle is stored in US dollars: a Swiss company is
+/// converted at the exchange rates in <paramref name="fxDirectory"/>, so the companies can be ranked against each other.
+/// </para>
 /// </summary>
 internal sealed class StockUpdater(
     string directory,
+    string fxDirectory,
     YahooQuoteClient quotes,
     ICandleSource candleSource,
     SymbolHistoryUpdater historyUpdater)
@@ -28,11 +33,12 @@ internal sealed class StockUpdater(
         Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, StockFundamentalsFile.FileName);
         var (storedAsOf, storedSymbols) = StockFundamentalsFile.ReadSnapshot(path);
+        var rates = FxRates.Load(fxDirectory);
         var changed = false;
 
         if (storedSymbols.Count > 0)
         {
-            changed |= await UpdateCandlesAsync(storedSymbols, startDate, today);
+            changed |= await UpdateCandlesAsync(storedSymbols, startDate, today, rates);
         }
 
         var newest = NewestCandle(storedSymbols);
@@ -42,9 +48,9 @@ internal sealed class StockUpdater(
             return changed;
         }
 
-        var ranked = await RankAsync(today);
+        var ranked = await RankAsync(today, rates);
         var symbols = ranked.Select(company => company.Symbol).ToList();
-        changed |= await UpdateCandlesAsync(symbols, startDate, today);
+        changed |= await UpdateCandlesAsync(symbols, startDate, today, rates);
 
         // The list is dated by the last closed session that every listed company has a candle for.
         var asOf = NewestCandle(symbols) ?? throw new InvalidOperationException("No company has a candle, so the company list is not stored.");
@@ -63,14 +69,20 @@ internal sealed class StockUpdater(
     /// The candidates with the largest market capitalization, ranked 1 to <see cref="StockUniverse.TopCount"/>. A candidate
     /// Yahoo cannot quote is logged and left out. Fewer than the top count quoted is a failure, because the list would be short.
     /// </summary>
-    private async Task<List<StockFundamentals>> RankAsync(DateOnly today)
+    private async Task<List<StockFundamentals>> RankAsync(DateOnly today, FxRates rates)
     {
         var quoted = new List<StockFundamentals>();
         foreach (var symbol in StockUniverse.Candidates)
         {
+            if (!rates.Supports(StockUniverse.CurrencyOf(symbol)))
+            {
+                Console.Error.WriteLine($"[stocks {symbol}] skipped: no exchange rate for {StockUniverse.CurrencyOf(symbol)} yet.");
+                continue;
+            }
+
             try
             {
-                var company = await quotes.FetchFundamentalsAsync(symbol, today);
+                var company = await quotes.FetchFundamentalsAsync(symbol, today, rates);
                 if (company.MarketCap is null)
                 {
                     Console.Error.WriteLine($"[stocks {symbol}] skipped: no market capitalization.");
@@ -101,12 +113,22 @@ internal sealed class StockUpdater(
             .ToList();
     }
 
-    private async Task<bool> UpdateCandlesAsync(IEnumerable<string> symbols, DateOnly startDate, DateOnly today)
+    private async Task<bool> UpdateCandlesAsync(IEnumerable<string> symbols, DateOnly startDate, DateOnly today, FxRates rates)
     {
         var changed = false;
         foreach (var symbol in symbols)
         {
-            changed |= await historyUpdater.UpdateAsync(candleSource, symbol, directory, startDate, today);
+            var currency = StockUniverse.CurrencyOf(symbol);
+            if (!rates.Supports(currency))
+            {
+                Console.Error.WriteLine($"[stocks {symbol}] skipped: no exchange rate for {currency} yet.");
+                continue;
+            }
+
+            var source = currency == "USD"
+                ? candleSource
+                : new CurrencyConvertedCandleSource(candleSource, currency, rates);
+            changed |= await historyUpdater.UpdateAsync(source, symbol, directory, startDate, today);
         }
 
         return changed;

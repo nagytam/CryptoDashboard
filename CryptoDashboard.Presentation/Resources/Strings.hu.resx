@@ -472,9 +472,6 @@
   <data name="Choose a coin and a level above zero. A percentage fall must stay below 100." xml:space="preserve">
     <value>Válasszon coint, és 0-nál nagyobb szintet. A százalékos csökkenés 100 alatt maradjon.</value>
   </data>
-  <data name="Choose a coin with price history." xml:space="preserve">
-    <value>Válasszon olyan kriptovalutát, amelynek van árfolyamelőzménye.</value>
-  </data>
   <data name="Choose a coin." xml:space="preserve">
     <value>Válasszon kriptovalutát.</value>
   </data>
@@ -763,12 +760,6 @@
   <data name="ETF" xml:space="preserve">
     <value>ETF</value>
   </data>
-  <data name="Each coin is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out." xml:space="preserve">
-    <value>Minden kriptovaluta az adott napi záróárfolyamon, vagy az azt megelőző legutolsó záróárfolyamon számít. A megadott dátum után vásárolt pozíciók kimaradnak.</value>
-  </data>
-  <data name="Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close." xml:space="preserve">
-    <value>Minden kriptovaluta az élő árfolyamán számít, amíg a valós idejű adatfolyam közvetíti, egyébként a legutolsó napi záróárfolyamán.</value>
-  </data>
   <data name="Each figure is taken from the report named in its row, as of the date shown. The list is maintained by hand and is not live. Only figures with a stated date from a primary source are listed, so the list is not complete." xml:space="preserve">
     <value>Minden szám a sorban megnevezett jelentésből származik, a feltüntetett dátummal. A listát kézzel karbantartjuk, nem élő adat. Csak elsődleges forrásból származó, dátummal ellátott adatok szerepelnek, ezért a lista nem teljes.</value>
   </data>
@@ -978,9 +969,6 @@
   </data>
   <data name="Holders" xml:space="preserve">
     <value>Tulajdonosok</value>
-  </data>
-  <data name="Holding {0}: '{1}' is not a coin with price history." xml:space="preserve">
-    <value>{0}. pozíció: a(z) '{1}' nem olyan kriptovaluta, amelynek van árfolyamelőzménye.</value>
   </data>
   <data name="Holding {0}: '{1}' is not a date in the form yyyy-MM-dd." xml:space="preserve">
     <value>{0}. pozíció: a(z) '{1}' nem dátum éééé-hh-nn formában.</value>
@@ -1368,9 +1356,6 @@
   </data>
   <data name="No price history has been embedded in this build, so there are no coins to follow." xml:space="preserve">
     <value>Ebben a verzióban nincs beágyazott árfolyamelőzmény, ezért nincs követhető kriptovaluta.</value>
-  </data>
-  <data name="No price history has been embedded in this build, so there are no coins to hold." xml:space="preserve">
-    <value>Ebben a verzióban nincs beágyazott árfolyamelőzmény, ezért nincs tartható kriptovaluta.</value>
   </data>
   <data name="No price history has been embedded in this build, so there is nothing to forecast." xml:space="preserve">
     <value>Ebben a buildben nincs beágyazott árelőzmény, így nincs mit előrejelezni.</value>
@@ -2323,9 +2308,6 @@
   <data name="The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level." xml:space="preserve">
     <value>A jelzőszintek és százalékaik a legutóbbi záróáron alapulnak: {0}. Minden sor megnevezi a szintet adó stratégiát.</value>
   </data>
-  <data name="The {0} largest US-listed companies by market capitalization, with their daily prices and financial figures." xml:space="preserve">
-    <value>Az {0} legnagyobb, amerikai tőzsdén jegyzett vállalat piaci kapitalizáció szerint, napi árfolyamaikkal és pénzügyi adataikkal.</value>
-  </data>
   <data name="Theme" xml:space="preserve">
     <value>Téma</value>
   </data>
@@ -2565,9 +2547,6 @@
   </data>
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>A módosított paraméterei megmaradtak, ezért {0} nem kapta meg az optimális értékeit. Az alkalmazáshoz kattintson az „Optimális értékek visszaállítása” gombra.</value>
-  </data>
-  <data name="Your holdings, valued at the current price or at the price on a past date. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again." xml:space="preserve">
-    <value>Az Ön pozíciói, értékelve az aktuális árfolyamon vagy egy múltbeli napon. A pozíciók csak ebben a böngészőben vannak tárolva, a kiszolgálóra semmi sem kerül. XML-fájlba exportálhatók, és később újra importálhatók.</value>
   </data>
   <data name="at {0} USD" xml:space="preserve">
     <value>{0} USD áron</value>
@@ -4644,5 +4623,74 @@
   </data>
   <data name="{0} of the world total" xml:space="preserve">
     <value>A világ összesítésének {0} része</value>
+  </data>
+  <data name="Your holdings, valued at the current price or at the price on a past date. Coins and the known stocks are priced from the data feeds; a custom stock or fund is valued at the price you enter. The holdings are saved in this browser only, and nothing is sent to the server. You can export them as an XML file and import them again." xml:space="preserve">
+    <value>Az Ön állományai, az aktuális árfolyamon vagy egy múltbeli napon érvényes áron értékelve. Az érmék és az ismert részvények árát az adatforrások adják; az Ön által felvitt részvényt vagy alapot a megadott áron értékeljük. Az állományok csak ebben a böngészőben tárolódnak, a szerverre semmi sem kerül. XML-fájlba exportálhatja és újra importálhatja őket.</value>
+  </data>
+  <data name="Each holding is valued at its close on that day, or at the latest close before it. Holdings bought after the date are left out, and a custom holding has no price for a past day." xml:space="preserve">
+    <value>Minden állomány az adott nap záróárán, vagy az azt megelőző utolsó záróáron értékelődik. A dátum után vásárolt állományok kimaradnak; a kézzel felvitt állománynak múltbeli napra nincs ára.</value>
+  </data>
+  <data name="Each coin is valued at its live price while the realtime feed streams it, otherwise at its latest daily close. A stock is valued at its latest close, and a custom holding at the price you entered." xml:space="preserve">
+    <value>Minden érme az élő árfolyamán értékelődik, amíg a valós idejű adatfolyam közvetíti, egyébként az utolsó napi záróáron. Egy részvény az utolsó záróárán, a kézzel felvitt állomány pedig az Ön által megadott áron értékelődik.</value>
+  </data>
+  <data name="Choose a coin or stock with price history." xml:space="preserve">
+    <value>Válasszon olyan érmét vagy részvényt, amelynek van árfolyamtörténete.</value>
+  </data>
+  <data name="Choose a stock." xml:space="preserve">
+    <value>Válasszon részvényt.</value>
+  </data>
+  <data name="Asset type" xml:space="preserve">
+    <value>Eszköztípus</value>
+  </data>
+  <data name="Stock" xml:space="preserve">
+    <value>Részvény</value>
+  </data>
+  <data name="Known stock, priced from the data feed" xml:space="preserve">
+    <value>Ismert részvény, ára az adatforrásból</value>
+  </data>
+  <data name="Custom stock, price entered by hand" xml:space="preserve">
+    <value>Egyéni részvény, ára kézzel megadva</value>
+  </data>
+  <data name="Choose a stock" xml:space="preserve">
+    <value>Válasszon részvényt</value>
+  </data>
+  <data name="Price in USD" xml:space="preserve">
+    <value>Ár USD-ben</value>
+  </data>
+  <data name="The price you enter is used as it is; it is not updated from a data feed." xml:space="preserve">
+    <value>A megadott árat változtatás nélkül használjuk; nem frissül adatforrásból.</value>
+  </data>
+  <data name="custom" xml:space="preserve">
+    <value>egyéni</value>
+  </data>
+  <data name="Entered price" xml:space="preserve">
+    <value>Megadott ár</value>
+  </data>
+  <data name="Enter a name for the holding." xml:space="preserve">
+    <value>Adjon meg nevet az állománynak.</value>
+  </data>
+  <data name="The name can be at most {0} characters." xml:space="preserve">
+    <value>A név legfeljebb {0} karakter lehet.</value>
+  </data>
+  <data name="Enter the price of the holding." xml:space="preserve">
+    <value>Adja meg az állomány árát.</value>
+  </data>
+  <data name="The price cannot be negative." xml:space="preserve">
+    <value>Az ár nem lehet negatív.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a coin or stock with price history." xml:space="preserve">
+    <value>{0}. állomány: '{1}' nem árfolyamtörténettel rendelkező érme vagy részvény.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not an asset type; use coin, stock or fund." xml:space="preserve">
+    <value>{0}. állomány: '{1}' nem eszköztípus; használja a coin, stock vagy fund értéket.</value>
+  </data>
+  <data name="Holding {0}: the price cannot be negative." xml:space="preserve">
+    <value>{0}. állomány: az ár nem lehet negatív.</value>
+  </data>
+  <data name="Holding {0}: the name can be at most {1} characters." xml:space="preserve">
+    <value>{0}. állomány: a név legfeljebb {1} karakter lehet.</value>
+  </data>
+  <data name="The {0} largest listed companies, US, Swiss and Hungarian, with their daily prices and financial figures." xml:space="preserve">
+    <value>A {0} legnagyobb tőzsdei társaság az Egyesült Államokból, Svájcból és Magyarországról, napi árfolyamaikkal és pénzügyi adataikkal.</value>
   </data>
 </root>

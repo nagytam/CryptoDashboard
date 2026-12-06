@@ -43,8 +43,13 @@ public class YahooQuoteClientTests
         }
         """;
 
+    // One franc is 1.25 dollars and one euro is 1.10 dollars on the day of the figures.
+    private static readonly FxRates Rates = new(
+        [(AsOf, 0.8m)],
+        [(AsOf, 1.1m)]);
+
     private static StockFundamentals Parse(string json, string symbol = "EXMP") =>
-        YahooQuoteClient.Parse(symbol, JsonDocument.Parse(json).RootElement, AsOf);
+        YahooQuoteClient.Parse(symbol, JsonDocument.Parse(json).RootElement, AsOf, Rates);
 
     [TestMethod]
     public void Parse_ReadsTheProfileAndTheFigures()
@@ -100,10 +105,57 @@ public class YahooQuoteClientTests
     }
 
     [TestMethod]
-    public void Parse_AQuoteNotInUsDollars_IsRefused()
+    public void Parse_AQuoteNotInTheCurrencyOfItsSymbol_IsRefused()
     {
         var json = """{ "price": { "currency": "EUR", "marketCap": { "raw": 5 } } }""";
 
         Assert.ThrowsExactly<InvalidOperationException>(() => Parse(json, "SAP.DE"));
+    }
+
+    [TestMethod]
+    public void Parse_ASwissQuote_IsConvertedToUsDollars()
+    {
+        // The price and the market capitalization are in francs; 0.8 francs make one dollar, so a franc is 1.25 dollars.
+        var json = """
+            {
+              "price": { "longName": "Nestle", "currency": "CHF", "marketCap": { "raw": 200000 } },
+              "summaryDetail": { "fiftyTwoWeekHigh": { "raw": 80 } },
+              "defaultKeyStatistics": { "trailingEps": { "raw": 4 } },
+              "financialData": { "financialCurrency": "EUR", "totalRevenue": { "raw": 1000 }, "targetMeanPrice": { "raw": 90 } }
+            }
+            """;
+
+        var company = Parse(json, "NESN.SW");
+
+        Assert.AreEqual(250000m, company.MarketCap);
+        Assert.AreEqual(100m, company.Valuation.FiftyTwoWeekHigh);
+        Assert.AreEqual(112.5m, company.Valuation.AnalystTargetPrice);
+        Assert.AreEqual(4.4m, company.Valuation.TrailingEps, "earnings per share are in the currency of the financials");
+        Assert.AreEqual(1100m, company.Financials.Revenue);
+    }
+
+    [TestMethod]
+    public void Parse_AFinancialCurrencyWithoutARate_LeavesTheFiguresUnknown_AndKeepsTheCompany()
+    {
+        // An ADR that reports in yen: the market capitalization is still known, the yen figures are not stored as dollars.
+        var json = """
+            {
+              "price": { "currency": "USD", "marketCap": { "raw": 5000 } },
+              "financialData": { "financialCurrency": "JPY", "totalRevenue": { "raw": 1000000 } }
+            }
+            """;
+
+        var company = Parse(json, "TM");
+
+        Assert.AreEqual(5000m, company.MarketCap);
+        Assert.IsNull(company.Financials.Revenue);
+    }
+
+    [TestMethod]
+    public void Parse_ASwissSymbolQuotedInDollars_IsRefused()
+    {
+        var json = """{ "price": { "currency": "USD", "marketCap": { "raw": 5 } } }""";
+
+        Assert.ThrowsExactly<InvalidOperationException>(() => Parse(json, "ROG.SW"));
     }
 }

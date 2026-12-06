@@ -31,7 +31,7 @@ using CryptoUpdater.Market;
 //   Date;Value
 //   2026-10-01;337.476
 //
-// The stock market: the 20 largest of a list of large US-listed companies by market capitalization, from Yahoo Finance.
+// The stock market: the 20 largest of a list of large US-listed, Swiss and Hungarian (BUX) companies by market capitalization, in US dollars, from Yahoo Finance.
 // They are written to the "stocks" subdirectory: StockFundamentals.txt.gz (the company list, in rank order, with the
 // market capitalization, the valuation and the financial figures) and one candle file per company, e.g. stocks/AAPL.txt.gz,
 // in the same format as the coin files. The list is taken once per trading session, when the newest candle is new (see
@@ -171,7 +171,7 @@ foreach (var years in new[] { 1, 5, 10, 20 })
 }
 
 // FRED's daily exchange rate series (H.10). Each is stored in the "fx" subdirectory under the series id.
-string[] exchangeRateSeries = ["DEXUSEU", "DEXUSUK", "DEXUSAL", "DEXJPUS", "DEXCAUS", "DEXSZUS", "DEXCHUS", "DEXINUS", "DEXKOUS", "DEXMXUS"];
+string[] exchangeRateSeries = ["DEXUSEU", "DEXUSUK", "DEXUSAL", "DEXJPUS", "DEXCAUS", "DEXSZUS", "DEXCHUS", "DEXINUS", "DEXKOUS", "DEXMXUS", "DEXHUUS"];
 foreach (var seriesId in exchangeRateSeries)
 {
     fredTargets.Add(new FredTarget(seriesId, Path.Combine("fx", $"{seriesId}.txt.gz")));
@@ -191,6 +191,7 @@ var stockIndexUpdater = new StockIndexUpdater(
 
 var stockUpdater = new StockUpdater(
     Path.Combine(outputDir, "stocks"),
+    Path.Combine(outputDir, "fx"),
     new YahooQuoteClient(quotes),
     new YahooStockCandleSource(http),
     new SymbolHistoryUpdater());

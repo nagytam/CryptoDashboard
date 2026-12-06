@@ -10,11 +10,16 @@ namespace CryptoDashboard.Application.Portfolio;
 /// The XML file that carries the holdings in and out of the browser. Each holding is one element:
 /// <code>
 /// &lt;holdings version="1"&gt;
-///   &lt;holding symbol="BTCUSDT" amount="0.5" purchaseDate="2026-01-15" purchasePrice="42000.5" note="Cold storage" institute="Example Bank" account="Savings"/&gt;
+///   &lt;holding kind="coin" symbol="BTCUSDT" amount="0.5" purchaseDate="2026-01-15" purchasePrice="42000.5" note="Cold storage" institute="Example Bank" account="Savings"/&gt;
+///   &lt;holding kind="stock" symbol="NESN.SW" amount="10"/&gt;
+///   &lt;holding kind="fund" name="Example Index Fund" manualPrice="131.2" amount="40"/&gt;
 /// &lt;/holdings&gt;
 /// </code>
-/// Numbers use the invariant culture (a dot as the decimal separator) and dates are yyyy-MM-dd. Only
-/// <c>symbol</c> and <c>amount</c> are required; <c>institute</c> and <c>account</c> are optional.
+/// Numbers use the invariant culture (a dot as the decimal separator) and dates are yyyy-MM-dd. A holding with a
+/// <c>symbol</c> is priced from the feed, and <c>kind</c> (coin, stock or fund) is taken from the feed when it is
+/// missing; a holding without one is a custom stock or fund, which needs a <c>name</c> and a <c>manualPrice</c>. Only
+/// <c>amount</c> and the symbol or the name are required; <c>institute</c> and <c>account</c> are optional. A file
+/// without <c>kind</c> is read as coins, as before.
 /// </summary>
 public static class HoldingsXml
 {
@@ -30,9 +35,21 @@ public static class HoldingsXml
         var root = new XElement(RootName, new XAttribute("version", Version));
         foreach (var holding in holdings)
         {
-            var element = new XElement(HoldingName,
-                new XAttribute("symbol", holding.Symbol),
-                new XAttribute("amount", holding.Amount.ToString(CultureInfo.InvariantCulture)));
+            var element = new XElement(HoldingName, new XAttribute("kind", KindText(holding.Kind)));
+            if (holding.IsCustom)
+            {
+                element.Add(new XAttribute("name", holding.Name ?? ""));
+                if (holding.ManualPrice is { } manual)
+                {
+                    element.Add(new XAttribute("manualPrice", manual.ToString(CultureInfo.InvariantCulture)));
+                }
+            }
+            else
+            {
+                element.Add(new XAttribute("symbol", holding.Symbol));
+            }
+
+            element.Add(new XAttribute("amount", holding.Amount.ToString(CultureInfo.InvariantCulture)));
 
             if (holding.PurchaseDate is { } date)
             {
@@ -76,9 +93,10 @@ public static class HoldingsXml
     /// <summary>
     /// Reads holdings from XML text. Valid holdings are returned even when others are rejected, and every rejected
     /// one is reported with its position (1 for the first holding element). Symbols must be in
-    /// <paramref name="knownSymbols"/>. DTDs are refused, so the file cannot pull in external content.
+    /// <paramref name="knownSymbols"/>, with the kind the feed gives them. DTDs are refused, so the file cannot pull in
+    /// external content.
     /// </summary>
-    public static HoldingsImport Import(string xml, IReadOnlySet<string> knownSymbols)
+    public static HoldingsImport Import(string xml, IReadOnlyDictionary<string, HoldingKind> knownSymbols)
     {
         XDocument document;
         try
@@ -131,17 +149,60 @@ public static class HoldingsXml
     private static HoldingsImport Failed(ImportProblem problem, string detail) =>
         new([], [new ImportIssue(0, problem, detail)]);
 
-    private static (Holding? Holding, (ImportProblem Kind, string Detail)? Problem) ReadHolding(XElement element, IReadOnlySet<string> knownSymbols)
+    private static (Holding? Holding, (ImportProblem Kind, string Detail)? Problem) ReadHolding(XElement element, IReadOnlyDictionary<string, HoldingKind> knownSymbols)
     {
-        var symbol = Attribute(element, "symbol");
-        if (symbol is null || symbol.Length == 0)
+        var kindText = Attribute(element, "kind");
+        HoldingKind? stated = null;
+        if (kindText is not null)
         {
-            return (null, (ImportProblem.MissingAttribute, "symbol"));
+            if (!TryParseKind(kindText, out var parsed))
+            {
+                return (null, (ImportProblem.UnknownKind, kindText));
+            }
+
+            stated = parsed;
         }
 
-        if (!knownSymbols.Contains(symbol))
+        var symbol = Attribute(element, "symbol") ?? "";
+        HoldingKind kind;
+        string? name = null;
+        decimal? manualPrice = null;
+        if (symbol.Length > 0)
         {
-            return (null, (ImportProblem.UnknownSymbol, symbol));
+            if (!knownSymbols.TryGetValue(symbol, out var known) || (stated is { } claimed && claimed != known))
+            {
+                return (null, (ImportProblem.UnknownSymbol, symbol));
+            }
+
+            kind = known;
+        }
+        else
+        {
+            // A custom holding is a stock or a fund entered by hand: a coin is always priced from the feed.
+            if (stated is null or HoldingKind.Coin)
+            {
+                return (null, (ImportProblem.MissingAttribute, "symbol"));
+            }
+
+            kind = stated.Value;
+            name = Attribute(element, "name");
+            if (string.IsNullOrEmpty(name))
+            {
+                return (null, (ImportProblem.MissingAttribute, "name"));
+            }
+
+            var manualText = Attribute(element, "manualPrice");
+            if (manualText is null)
+            {
+                return (null, (ImportProblem.MissingAttribute, "manualPrice"));
+            }
+
+            if (!decimal.TryParse(manualText, NumberStyles.Number, CultureInfo.InvariantCulture, out var manual))
+            {
+                return (null, (ImportProblem.InvalidNumber, manualText));
+            }
+
+            manualPrice = manual;
         }
 
         var amountText = Attribute(element, "amount");
@@ -188,7 +249,10 @@ public static class HoldingsXml
             purchasePrice,
             string.IsNullOrEmpty(note) ? null : note,
             string.IsNullOrEmpty(institute) ? null : institute,
-            string.IsNullOrEmpty(account) ? null : account);
+            string.IsNullOrEmpty(account) ? null : account,
+            kind,
+            name,
+            manualPrice);
 
         var problems = HoldingRules.Check(holding);
         if (problems.Count > 0)
@@ -199,6 +263,8 @@ public static class HoldingsXml
                 HoldingProblem.PurchasePriceNegative => Attribute(element, "purchasePrice") ?? "",
                 HoldingProblem.InstituteTooLong => institute ?? "",
                 HoldingProblem.AccountTooLong => account ?? "",
+                HoldingProblem.NameTooLong => name ?? "",
+                HoldingProblem.ManualPriceNegative => Attribute(element, "manualPrice") ?? "",
                 _ => symbol,
             };
             return (null, (ToImportProblem(problems[0]), detail));
@@ -210,12 +276,43 @@ public static class HoldingsXml
     private static ImportProblem ToImportProblem(HoldingProblem problem) => problem switch
     {
         HoldingProblem.SymbolMissing => ImportProblem.MissingAttribute,
+        HoldingProblem.NameMissing => ImportProblem.MissingAttribute,
+        HoldingProblem.ManualPriceMissing => ImportProblem.MissingAttribute,
         HoldingProblem.AmountNotPositive => ImportProblem.AmountNotPositive,
         HoldingProblem.PurchasePriceNegative => ImportProblem.PurchasePriceNegative,
+        HoldingProblem.ManualPriceNegative => ImportProblem.ManualPriceNegative,
         HoldingProblem.InstituteTooLong => ImportProblem.InstituteTooLong,
         HoldingProblem.AccountTooLong => ImportProblem.AccountTooLong,
+        HoldingProblem.NameTooLong => ImportProblem.NameTooLong,
         _ => ImportProblem.NoteTooLong,
     };
+
+    /// <summary>The attribute value of a kind: coin, stock or fund.</summary>
+    public static string KindText(HoldingKind kind) => kind switch
+    {
+        HoldingKind.Stock => "stock",
+        HoldingKind.Fund => "fund",
+        _ => "coin",
+    };
+
+    private static bool TryParseKind(string text, out HoldingKind kind)
+    {
+        switch (text.ToLowerInvariant())
+        {
+            case "coin":
+                kind = HoldingKind.Coin;
+                return true;
+            case "stock":
+                kind = HoldingKind.Stock;
+                return true;
+            case "fund":
+                kind = HoldingKind.Fund;
+                return true;
+            default:
+                kind = HoldingKind.Coin;
+                return false;
+        }
+    }
 
     private static string? Attribute(XElement element, string name) =>
         element.Attribute(name)?.Value.Trim();
@@ -231,11 +328,14 @@ public enum ImportProblem
     InvalidNumber,
     InvalidDate,
     UnknownSymbol,
+    UnknownKind,
     AmountNotPositive,
     PurchasePriceNegative,
+    ManualPriceNegative,
     NoteTooLong,
     InstituteTooLong,
     AccountTooLong,
+    NameTooLong,
 }
 
 /// <summary>One rejected part of an import. <see cref="Position"/> is 1-based among the holding elements; 0 is the file as a whole.</summary>

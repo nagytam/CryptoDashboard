@@ -7,7 +7,12 @@ namespace CryptoDashboard.Application.Tests;
 [TestClass]
 public class HoldingsXmlTests
 {
-    private static readonly IReadOnlySet<string> Known = new HashSet<string>(["BTCUSDT", "ETHUSDT"], StringComparer.Ordinal);
+    private static readonly IReadOnlyDictionary<string, HoldingKind> Known = new Dictionary<string, HoldingKind>(StringComparer.Ordinal)
+    {
+        ["BTCUSDT"] = HoldingKind.Coin,
+        ["ETHUSDT"] = HoldingKind.Coin,
+        ["NESN.SW"] = HoldingKind.Stock,
+    };
 
     [TestMethod]
     public void ExportThenImport_KeepsEveryField()
@@ -158,5 +163,78 @@ public class HoldingsXmlTests
         Assert.AreEqual(1, result.Holdings.Count);
         Assert.AreEqual(ImportProblem.UnknownElement, result.Issues.Single().Problem);
         Assert.AreEqual("other", result.Issues.Single().Detail);
+    }
+
+    [TestMethod]
+    public void ExportThenImport_KeepsAStockAndACustomHolding()
+    {
+        var holdings = new[]
+        {
+            new Holding(Guid.NewGuid(), "NESN.SW", 10m, new DateOnly(2025, 3, 1), 90m, null, Kind: HoldingKind.Stock),
+            new Holding(Guid.NewGuid(), "", 40m, null, null, "Fund note", Kind: HoldingKind.Fund, Name: "Example Index Fund", ManualPrice: 131.2m),
+        };
+
+        var xml = HoldingsXml.Export(holdings);
+        var result = HoldingsXml.Import(xml, Known);
+
+        Assert.AreEqual(0, result.Issues.Count);
+        var stock = result.Holdings[0];
+        Assert.AreEqual(HoldingKind.Stock, stock.Kind);
+        Assert.AreEqual("NESN.SW", stock.Symbol);
+        Assert.IsFalse(stock.IsCustom);
+        var custom = result.Holdings[1];
+        Assert.AreEqual(HoldingKind.Fund, custom.Kind);
+        Assert.IsTrue(custom.IsCustom);
+        Assert.AreEqual("Example Index Fund", custom.Name);
+        Assert.AreEqual(131.2m, custom.ManualPrice);
+        Assert.AreEqual(40m, custom.Amount);
+        Assert.IsFalse(xml.Contains("symbol=\"\"", StringComparison.Ordinal), "a custom holding has no symbol attribute");
+    }
+
+    [TestMethod]
+    public void Import_WithoutAKind_ReadsAKnownSymbolWithItsFeedKind()
+    {
+        var result = HoldingsXml.Import("<holdings><holding symbol=\"NESN.SW\" amount=\"2\"/></holdings>", Known);
+
+        Assert.AreEqual(0, result.Issues.Count);
+        Assert.AreEqual(HoldingKind.Stock, result.Holdings.Single().Kind);
+    }
+
+    [TestMethod]
+    public void Import_AStatedKindThatDisagreesWithTheFeed_IsRefused()
+    {
+        var result = HoldingsXml.Import("<holdings><holding kind=\"coin\" symbol=\"NESN.SW\" amount=\"2\"/></holdings>", Known);
+
+        Assert.AreEqual(0, result.Holdings.Count);
+        Assert.AreEqual(ImportProblem.UnknownSymbol, result.Issues.Single().Problem);
+    }
+
+    [TestMethod]
+    public void Import_CustomHoldings_NeedANameAndAManualPrice()
+    {
+        var xml = """
+            <holdings>
+              <holding kind="stock" amount="1" manualPrice="5"/>
+              <holding kind="stock" name="Acme" amount="1"/>
+              <holding kind="stock" name="Acme" amount="1" manualPrice="-1"/>
+              <holding kind="coin" name="Acme" amount="1" manualPrice="5"/>
+              <holding kind="bond" name="Acme" amount="1" manualPrice="5"/>
+              <holding kind="fund" name="Index" amount="1" manualPrice="0"/>
+            </holdings>
+            """;
+
+        var result = HoldingsXml.Import(xml, Known);
+
+        CollectionAssert.AreEqual(
+            new[]
+            {
+                (1, ImportProblem.MissingAttribute),
+                (2, ImportProblem.MissingAttribute),
+                (3, ImportProblem.ManualPriceNegative),
+                (4, ImportProblem.MissingAttribute),
+                (5, ImportProblem.UnknownKind),
+            },
+            result.Issues.Select(issue => (issue.Position, issue.Problem)).ToArray());
+        Assert.AreEqual(0m, result.Holdings.Single().ManualPrice, "a fund worth nothing is valid");
     }
 }
