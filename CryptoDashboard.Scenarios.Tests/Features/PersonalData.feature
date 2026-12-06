@@ -21,6 +21,20 @@ Feature: Personal holdings and price alerts
     And I click the button "Add holding"
     Then I see the table row "AAPL"
 
+  Scenario: A stock is saved with its cost price, currency, ISIN and stock exchange
+    Given I open the page "portfolio"
+    When I choose "Stock" in the list with id "holding-kind"
+    And I choose "Known stock, priced from the data feed" in the list with id "holding-source"
+    And I choose "Apple Inc. (AAPL)" in the list with id "holding-stock"
+    And I enter "2" in the field labelled "Amount"
+    And I enter "150" in the field with id "holding-cost"
+    And I choose "EUR" in the list with id "holding-currency"
+    And I enter "US0378331005" in the field with id "holding-isin"
+    And I enter "NASDAQ" in the field with id "holding-exchange"
+    And I click the button "Add holding"
+    Then I see the table row "AAPL"
+    And I see the text "US0378331005 · NASDAQ"
+
   Scenario: A custom fund is added with a price typed in by hand
     Given I open the page "portfolio"
     When I choose "Fund" in the list with id "holding-kind"

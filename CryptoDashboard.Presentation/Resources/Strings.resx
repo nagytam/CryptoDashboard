@@ -244,9 +244,6 @@
   <data name="Amount per payment (CHF)" xml:space="preserve">
     <value>Amount per payment (CHF)</value>
   </data>
-  <data name="Amount times purchase price, for {0} of {1} priced holdings" xml:space="preserve">
-    <value>Amount times purchase price, for {0} of {1} priced holdings</value>
-  </data>
   <data name="An alert fires once, when the live price first reaches the level. It then shows as fired until you re-arm it. Alerts are checked against the live price, and a notice appears at the top of every page." xml:space="preserve">
     <value>An alert fires once, when the live price first reaches the level. It then shows as fired until you re-arm it. Alerts are checked against the live price, and a notice appears at the top of every page.</value>
   </data>
@@ -1024,9 +1021,6 @@
   <data name="Holding {0}: the note can be at most {1} characters." xml:space="preserve">
     <value>Holding {0}: the note can be at most {1} characters.</value>
   </data>
-  <data name="Holding {0}: the purchase price cannot be negative." xml:space="preserve">
-    <value>Holding {0}: the purchase price cannot be negative.</value>
-  </data>
   <data name="Holdings" xml:space="preserve">
     <value>Holdings</value>
   </data>
@@ -1696,9 +1690,6 @@
   <data name="Purchase date (optional)" xml:space="preserve">
     <value>Purchase date (optional)</value>
   </data>
-  <data name="Purchase price in USD (optional)" xml:space="preserve">
-    <value>Purchase price in USD (optional)</value>
-  </data>
   <data name="Quantity" xml:space="preserve">
     <value>Quantity</value>
   </data>
@@ -2362,9 +2353,6 @@
   <data name="The prices, market capitalizations and financial figures of the stock market page come from Yahoo Finance, which takes them from the stock exchanges. They are published with a delay, can be incomplete or revised, and are not live data. The list of companies is ranked by market capitalization once per trading session and is limited to the candidate companies CryptoUpdater tracks. The page does not recommend buying or selling any stock." xml:space="preserve">
     <value>The prices, market capitalizations and financial figures of the stock market page come from Yahoo Finance, which takes them from the stock exchanges. They are published with a delay, can be incomplete or revised, and are not live data. The list of companies is ranked by market capitalization once per trading session and is limited to the candidate companies CryptoUpdater tracks. The page does not recommend buying or selling any stock.</value>
   </data>
-  <data name="The purchase price cannot be negative." xml:space="preserve">
-    <value>The purchase price cannot be negative.</value>
-  </data>
   <data name="The rates are a snapshot from the comparison of VermögensZentrum, embedded in this build, not live data, and this page is not financial advice." xml:space="preserve">
     <value>The rates are a snapshot from the comparison of VermögensZentrum, embedded in this build, not live data, and this page is not financial advice.</value>
   </data>
@@ -2602,9 +2590,6 @@
   <data name="Value in {0}" xml:space="preserve">
     <value>Value in {0}</value>
   </data>
-  <data name="Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD." xml:space="preserve">
-    <value>Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD.</value>
-  </data>
   <data name="Variable rate" xml:space="preserve">
     <value>Variable rate</value>
   </data>
@@ -2691,9 +2676,6 @@
   </data>
   <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
     <value>Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them.</value>
-  </data>
-  <data name="at {0} USD" xml:space="preserve">
-    <value>at {0} USD</value>
   </data>
   <data name="complete" xml:space="preserve">
     <value>complete</value>
@@ -4056,5 +4038,50 @@
   </data>
   <data name="Not in the chart, for lack of a value: {0}" xml:space="preserve">
     <value>Not in the chart, for lack of a value: {0}</value>
+  </data>
+  <data name="Cost price (optional)" xml:space="preserve">
+    <value>Cost price (optional)</value>
+  </data>
+  <data name="ISIN (optional)" xml:space="preserve">
+    <value>ISIN (optional)</value>
+  </data>
+  <data name="Stock exchange (optional)" xml:space="preserve">
+    <value>Stock exchange (optional)</value>
+  </data>
+  <data name="Converted to USD at the exchange rate of the purchase date, or of the valuation day when there is no purchase date." xml:space="preserve">
+    <value>Converted to USD at the exchange rate of the purchase date, or of the valuation day when there is no purchase date.</value>
+  </data>
+  <data name="The cost price cannot be negative." xml:space="preserve">
+    <value>The cost price cannot be negative.</value>
+  </data>
+  <data name="Holding {0}: the cost price cannot be negative." xml:space="preserve">
+    <value>Holding {0}: the cost price cannot be negative.</value>
+  </data>
+  <data name="The currency must be a three-letter code, such as USD." xml:space="preserve">
+    <value>The currency must be a three-letter code, such as USD.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a three-letter currency code." xml:space="preserve">
+    <value>Holding {0}: '{1}' is not a three-letter currency code.</value>
+  </data>
+  <data name="The ISIN must be 12 letters and digits, with a valid check digit." xml:space="preserve">
+    <value>The ISIN must be 12 letters and digits, with a valid check digit.</value>
+  </data>
+  <data name="Holding {0}: '{1}' is not a valid ISIN." xml:space="preserve">
+    <value>Holding {0}: '{1}' is not a valid ISIN.</value>
+  </data>
+  <data name="The stock exchange can be at most {0} characters." xml:space="preserve">
+    <value>The stock exchange can be at most {0} characters.</value>
+  </data>
+  <data name="Holding {0}: the stock exchange can be at most {1} characters." xml:space="preserve">
+    <value>Holding {0}: the stock exchange can be at most {1} characters.</value>
+  </data>
+  <data name="Amount times cost price in USD, for {0} of {1} priced holdings" xml:space="preserve">
+    <value>Amount times cost price in USD, for {0} of {1} priced holdings</value>
+  </data>
+  <data name="at {0} {1}" xml:space="preserve">
+    <value>at {0} {1}</value>
+  </data>
+  <data name="Values are converted to {0} at the exchange rate of {1}." xml:space="preserve">
+    <value>Values are converted to {0} at the exchange rate of {1}.</value>
   </data>
 </root>

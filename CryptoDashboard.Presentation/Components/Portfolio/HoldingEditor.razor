@@ -75,8 +75,26 @@
                 <input id="holding-date" type="date" class="form-control" max="@MaxDate" @bind="_purchaseDate" />
             </div>
             <div class="col-md-6">
-                <label class="form-label" for="holding-price">@T("Purchase price in USD (optional)")</label>
-                <input id="holding-price" type="number" min="0" step="any" class="form-control" @bind="_purchasePrice" />
+                <label class="form-label" for="holding-cost">@T("Cost price (optional)")</label>
+                <input id="holding-cost" type="number" min="0" step="any" class="form-control" data-testid="holding-cost" @bind="_costPrice" />
+                <div class="form-text">@T("Converted to USD at the exchange rate of the purchase date, or of the valuation day when there is no purchase date.")</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-currency">@T("Currency")</label>
+                <select id="holding-currency" class="form-select" data-testid="holding-currency" @bind="_currency">
+                    @foreach (var currency in Currencies)
+                    {
+                        <option value="@currency">@currency</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-isin">@T("ISIN (optional)")</label>
+                <input id="holding-isin" type="text" maxlength="12" class="form-control" data-testid="holding-isin" @bind="_isin" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="holding-exchange">@T("Stock exchange (optional)")</label>
+                <input id="holding-exchange" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" data-testid="holding-exchange" @bind="_stockExchange" />
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="holding-institute">@T("Institute (optional)")</label>
@@ -127,7 +145,10 @@
     private decimal? _manualPrice;
     private decimal? _amount;
     private DateOnly? _purchaseDate;
-    private decimal? _purchasePrice;
+    private decimal? _costPrice;
+    private string _currency = "USD";
+    private string _isin = "";
+    private string _stockExchange = "";
     private string _note = "";
     private string _institute = "";
     private string _account = "";
@@ -150,6 +171,9 @@
     /// <summary>The problems with the last save attempt, in words.</summary>
     [Parameter] public IReadOnlyList<string> Errors { get; set; } = [];
 
+    /// <summary>The currency codes the cost price can be entered in.</summary>
+    [Parameter] public IReadOnlyList<string> Currencies { get; set; } = ["USD"];
+
     [Parameter] public EventCallback<HoldingDraft> OnSave { get; set; }
 
     [Parameter] public EventCallback OnCancel { get; set; }
@@ -169,7 +193,10 @@
         _manualPrice = Editing?.ManualPrice;
         _amount = Editing?.Amount;
         _purchaseDate = Editing?.PurchaseDate;
-        _purchasePrice = Editing?.PurchasePrice;
+        _costPrice = Editing?.CostPrice;
+        _currency = Editing?.Currency ?? "USD";
+        _isin = Editing?.Isin ?? "";
+        _stockExchange = Editing?.StockExchange ?? "";
         _note = Editing?.Note ?? "";
         _institute = Editing?.Institute ?? "";
         _account = Editing?.Account ?? "";
@@ -197,14 +224,17 @@
         IsCustom ? "" : _symbol,
         _amount,
         _purchaseDate,
-        _purchasePrice,
+        _costPrice,
         _note,
         _institute,
         _account,
         KindOf(_kind),
         IsCustom,
         IsCustom ? _name : "",
-        IsCustom ? _manualPrice : null));
+        IsCustom ? _manualPrice : null,
+        _currency,
+        _isin,
+        _stockExchange));
 
     private static string KindText(HoldingKind kind) => kind switch
     {

@@ -91,7 +91,7 @@ else
             }
             @if (_currency != CurrencyConversion.HubCurrency)
             {
-                <div>@F("Values are converted to {0} at the exchange rate of {1}. Purchase prices stay in USD.", _currency, PriceFormatting.Date(_rateDay))</div>
+                <div>@F("Values are converted to {0} at the exchange rate of {1}.", _currency, PriceFormatting.Date(_rateDay))</div>
             }
         </div>
     </div>
@@ -149,6 +149,7 @@ else
             <HoldingEditor @ref="_editor"
                            Coins="@_coins"
                            Stocks="@_stocks"
+                           Currencies="@_currencies"
                            Editing="@_editing"
                            MaxDate="@_maxDate"
                            Errors="@_formErrors"
@@ -328,7 +329,7 @@ else
             ? PriceOnDate(date)
             : PortfolioValue.Prices(Data.Holdings, _feed, PriceFeed.Latest);
 
-        _lines = PortfolioValuation.Value(Data.Holdings, prices, _asOf);
+        _lines = PortfolioValuation.Value(Data.Holdings, prices, _asOf, _series, _rateDay);
         _summary = PortfolioValuation.Summarise(_lines);
         _byInstitute = PortfolioBreakdown.ByInstitute(_lines);
         _byKind = PortfolioBreakdown.ByKind(_lines);
@@ -370,13 +371,16 @@ else
             draft.Custom ? "" : draft.Symbol,
             draft.Amount ?? 0m,
             draft.PurchaseDate,
-            draft.PurchasePrice,
+            draft.CostPrice,
             string.IsNullOrWhiteSpace(draft.Note) ? null : draft.Note.Trim(),
             string.IsNullOrWhiteSpace(draft.Institute) ? null : draft.Institute.Trim(),
             string.IsNullOrWhiteSpace(draft.Account) ? null : draft.Account.Trim(),
             draft.Kind,
             draft.Custom && !string.IsNullOrWhiteSpace(draft.Name) ? draft.Name.Trim() : null,
-            draft.Custom ? draft.ManualPrice : null);
+            draft.Custom ? draft.ManualPrice : null,
+            string.IsNullOrWhiteSpace(draft.Currency) ? CurrencyConversion.HubCurrency : draft.Currency.Trim().ToUpperInvariant(),
+            string.IsNullOrWhiteSpace(draft.Isin) ? null : draft.Isin.Trim().ToUpperInvariant(),
+            string.IsNullOrWhiteSpace(draft.StockExchange) ? null : draft.StockExchange.Trim());
         if (_formErrors.Count == 0)
         {
             _formErrors.AddRange(HoldingRules.Check(holding).Select(PersonalText.Problem));

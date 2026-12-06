@@ -1,3 +1,4 @@
+using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Portfolio;
 using CryptoDashboard.Domain.Prices;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -22,7 +23,7 @@ public class PortfolioTests
         var problems = HoldingRules.Check(new Holding(Guid.NewGuid(), " ", 0m, null, -1m, new string('x', HoldingRules.MaxNoteLength + 1)));
 
         CollectionAssert.AreEqual(
-            new[] { HoldingProblem.SymbolMissing, HoldingProblem.AmountNotPositive, HoldingProblem.PurchasePriceNegative, HoldingProblem.NoteTooLong },
+            new[] { HoldingProblem.SymbolMissing, HoldingProblem.AmountNotPositive, HoldingProblem.CostPriceNegative, HoldingProblem.NoteTooLong },
             problems.ToArray());
     }
 
@@ -35,12 +36,12 @@ public class PortfolioTests
 
         Assert.AreEqual(HoldingStatus.Priced, lines[0].Status);
         Assert.AreEqual(3000m, lines[0].Value);
-        Assert.IsNull(lines[0].Cost, "no purchase price, so no cost");
+        Assert.IsNull(lines[0].Cost, "no cost price, so no cost");
         Assert.IsNull(lines[0].ProfitLoss);
     }
 
     [TestMethod]
-    public void Value_WithAPurchasePrice_ComputesCostAndProfitOrLoss()
+    public void Value_WithACostPrice_ComputesCostAndProfitOrLoss()
     {
         var prices = new Dictionary<string, HoldingPrice> { ["BTCUSDT"] = new(50000m, new DateOnly(2024, 6, 1)) };
 
@@ -48,6 +49,70 @@ public class PortfolioTests
 
         Assert.AreEqual(80000m, line.Cost);
         Assert.AreEqual(20000m, line.ProfitLoss);
+    }
+
+    [TestMethod]
+    public void Value_CostInAnotherCurrency_IsConvertedAtThePurchaseDateRate()
+    {
+        var prices = new Dictionary<string, HoldingPrice> { ["NESN.SW"] = new(120m, new DateOnly(2024, 6, 1)) };
+        var euro = new ExchangeRateHistory("EUR", "USD", "Euro",
+        [
+            new ExchangeRatePoint(new DateOnly(2024, 1, 1), 1.00m),
+            new ExchangeRatePoint(new DateOnly(2024, 6, 1), 1.10m),
+        ]);
+        var holding = new Holding(Guid.NewGuid(), "NESN.SW", 2m, new DateOnly(2024, 6, 1), 100m, null, Kind: HoldingKind.Stock, Currency: "EUR");
+
+        var line = PortfolioValuation.Value([holding], prices, null, [euro], new DateOnly(2024, 6, 1))[0];
+
+        Assert.AreEqual(220m, line.Cost, "200 euros at 1.10 dollars");
+        Assert.AreEqual(20m, line.ProfitLoss);
+    }
+
+    [TestMethod]
+    public void Value_CostWithoutAPurchaseDate_IsConvertedAtTheValuationDayRate()
+    {
+        var prices = new Dictionary<string, HoldingPrice> { ["NESN.SW"] = new(120m, new DateOnly(2024, 6, 1)) };
+        var euro = new ExchangeRateHistory("EUR", "USD", "Euro",
+        [
+            new ExchangeRatePoint(new DateOnly(2024, 1, 1), 1.00m),
+            new ExchangeRatePoint(new DateOnly(2024, 6, 1), 1.10m),
+        ]);
+        var holding = new Holding(Guid.NewGuid(), "NESN.SW", 2m, null, 100m, null, Kind: HoldingKind.Stock, Currency: "EUR");
+
+        var line = PortfolioValuation.Value([holding], prices, null, [euro], new DateOnly(2024, 6, 1))[0];
+
+        Assert.AreEqual(220m, line.Cost);
+    }
+
+    [TestMethod]
+    public void Value_CostWithoutAnExchangeRate_HasNoCostOrProfitOrLoss()
+    {
+        var prices = new Dictionary<string, HoldingPrice> { ["NESN.SW"] = new(120m, new DateOnly(2024, 6, 1)) };
+        var holding = new Holding(Guid.NewGuid(), "NESN.SW", 2m, new DateOnly(2024, 6, 1), 100m, null, Kind: HoldingKind.Stock, Currency: "EUR");
+
+        var line = PortfolioValuation.Value([holding], prices, null, [], new DateOnly(2024, 6, 1))[0];
+
+        Assert.IsNull(line.Cost);
+        Assert.IsNull(line.ProfitLoss);
+    }
+
+    [TestMethod]
+    public void Check_AnIsinNeedsAValidCheckDigit()
+    {
+        var valid = new Holding(Guid.NewGuid(), "NESN.SW", 1m, null, null, null, Kind: HoldingKind.Stock, Isin: "US0378331005");
+        var typo = valid with { Isin = "US0378331006" };
+
+        Assert.AreEqual(0, HoldingRules.Check(valid).Count);
+        CollectionAssert.AreEqual(new[] { HoldingProblem.IsinInvalid }, HoldingRules.Check(typo).ToArray());
+    }
+
+    [TestMethod]
+    public void Check_ACurrencyIsAThreeLetterUpperCaseCode()
+    {
+        var lower = new Holding(Guid.NewGuid(), "BTCUSDT", 1m, null, 10m, null, Currency: "eur");
+
+        CollectionAssert.AreEqual(new[] { HoldingProblem.CurrencyInvalid }, HoldingRules.Check(lower).ToArray());
+        Assert.AreEqual(0, HoldingRules.Check(lower with { Currency = "EUR" }).Count);
     }
 
     [TestMethod]
@@ -89,7 +154,7 @@ public class PortfolioTests
         var summary = PortfolioValuation.Summarise(lines);
 
         Assert.AreEqual(70000m, summary.Value);
-        Assert.AreEqual(25000m, summary.Cost, "only the BTC holding has a purchase price");
+        Assert.AreEqual(25000m, summary.Cost, "only the BTC holding has a cost price");
         Assert.AreEqual(25000m, summary.ProfitLoss);
         Assert.AreEqual(2, summary.PricedCount);
         Assert.AreEqual(3, summary.Count);
@@ -118,7 +183,7 @@ public class PortfolioTests
         Assert.IsTrue(HoldingRules.IsSameHolding(first, copy));
         Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { Amount = 0.6m }));
         Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { Note = null }));
-        Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { PurchasePrice = null }));
+        Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { CostPrice = null }));
         Assert.IsFalse(HoldingRules.IsSameHolding(first, copy with { Account = "Savings" }));
     }
 
