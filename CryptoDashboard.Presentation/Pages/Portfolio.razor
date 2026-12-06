@@ -141,6 +141,7 @@ else
                    Amount="@Amount"
                    SignedAmount="@SignedAmount"
                    NameOf="@NameOf"
+                   OriginalPrice="@OriginalPrice"
                    OnEdit="@BeginEditAsync"
                    OnDelete="@DeleteAsync" />
 
@@ -149,6 +150,8 @@ else
             <HoldingEditor @ref="_editor"
                            Coins="@_coins"
                            Stocks="@_stocks"
+                           Exchanges="@_exchanges"
+                           Institutes="@_institutes"
                            Currencies="@_currencies"
                            Editing="@_editing"
                            MaxDate="@_maxDate"
@@ -187,6 +190,10 @@ else
     private string _minDate = "";
     private string _maxDate = "";
     private IReadOnlyList<HoldingLine> _lines = [];
+
+    // The stock exchanges and institutes already entered in the portfolio, offered by the holding form.
+    private IReadOnlyList<string> _exchanges = [];
+    private IReadOnlyList<string> _institutes = [];
     private PortfolioSummary _summary = new(0m, null, null, 0, 0);
 
     // The valuation: current prices, or the prices on a past date.
@@ -327,10 +334,12 @@ else
         _rateDay = _asOf ?? CurrencyConversion.LatestDate(_series) ?? DateOnly.FromDateTime(DateTime.UtcNow);
         var prices = _asOf is { } date
             ? PriceOnDate(date)
-            : PortfolioValue.Prices(Data.Holdings, _feed, PriceFeed.Latest);
+            : PortfolioValue.Prices(Data.Holdings, _feed, PriceFeed.Latest, _series);
 
         _lines = PortfolioValuation.Value(Data.Holdings, prices, _asOf, _series, _rateDay);
         _summary = PortfolioValuation.Summarise(_lines);
+        _exchanges = HoldingRules.Suggestions(Data.Holdings.Select(holding => holding.StockExchange));
+        _institutes = HoldingRules.Suggestions(Data.Holdings.Select(holding => holding.Institute));
         _byInstitute = PortfolioBreakdown.ByInstitute(_lines);
         _byKind = PortfolioBreakdown.ByKind(_lines);
     }
@@ -542,6 +551,29 @@ else
     /// <summary>An amount in the display currency for a table cell.</summary>
     private string Amount(decimal? usd) =>
         usd is { } value && Converted(value) is { } text ? text : T("n/a");
+
+    /// <summary>
+    /// A holding's price in the currency it is quoted in on its market, for a table cell, when that is not the valuation
+    /// currency. The price is converted back at the rate of its day, the day the feed converted it. Null when the two
+    /// currencies are the same, or when the rate is missing.
+    /// </summary>
+    private string? OriginalPrice(HoldingLine line)
+    {
+        if (line.Status != HoldingStatus.Priced || line.Price is not { } price)
+        {
+            return null;
+        }
+
+        var currency = HoldingRules.PriceCurrency(line.Holding);
+        if (currency == _currency)
+        {
+            return null;
+        }
+
+        var day = price.Date ?? _rateDay;
+        var original = CurrencyConversion.ConvertAmount(_series, price.Price, CurrencyConversion.HubCurrency, currency, day);
+        return original is { } value ? PriceFormatting.Price(value) + " " + currency : null;
+    }
 
     /// <summary>An amount in the display currency with its code, for the summary cards.</summary>
     private string Money(decimal? usd) =>

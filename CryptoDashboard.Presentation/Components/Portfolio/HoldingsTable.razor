@@ -64,6 +64,10 @@
                                 @if (line.Status == HoldingStatus.Priced && line.Price is { } price)
                                 {
                                     @Amount(price.Price)
+                                    @if (OriginalPrice(line) is { } original)
+                                    {
+                                        <div class="small" data-testid="holding-original-price">@original</div>
+                                    }
                                     <div class="small text-muted">
                                         @PriceLabel(price)
                                     </div>
@@ -128,6 +132,9 @@
 
     /// <summary>The name of a feed-priced coin or stock, for its symbol.</summary>
     [Parameter, EditorRequired] public Func<string, string> NameOf { get; set; } = symbol => symbol;
+
+    /// <summary>The price in the currency it is quoted in on its market, or null when that is the display currency.</summary>
+    [Parameter, EditorRequired] public Func<HoldingLine, string?> OriginalPrice { get; set; } = _ => null;
 
     [Parameter] public EventCallback<Holding> OnEdit { get; set; }
 

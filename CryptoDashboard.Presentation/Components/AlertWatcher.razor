@@ -1,6 +1,7 @@
 @* Checks the price alerts against the live prices on every page, and shows a notice when one fires.
    It keeps the realtime streams of the alerts open while the site is open. *@
 @implements IAsyncDisposable
+@using CryptoDashboard.Application.Economy
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Domain.Alerts
@@ -11,6 +12,7 @@
 @inject PersonalData Data
 @inject SettingsStore UserSettings
 @inject IPriceHistory PriceHistory
+@inject IExchangeRateHistory ExchangeRates
 @inject CryptoDashboard.Application.Stocks.IStockMarket StockMarket
 
 @if (_notices.Count > 0)
@@ -99,7 +101,7 @@
         // the value the alert was set on, so it is not compared.
         var portfolioFired = new List<PortfolioAlert>();
         if (Data.PortfolioAlerts.Any(alert => alert.TriggeredAtUtc is null)
-            && PortfolioValue.AllLive(Data.Holdings, _feed, PriceFeed.Latest) is { } value)
+            && PortfolioValue.AllLive(Data.Holdings, _feed, PriceFeed.Latest, ExchangeRates.Series) is { } value)
         {
             portfolioFired.AddRange(PortfolioAlerts.Check(Data.PortfolioAlerts, value, now).Fired);
         }

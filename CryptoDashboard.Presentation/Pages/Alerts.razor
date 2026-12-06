@@ -1,5 +1,6 @@
 @page "/alerts"
 @implements IAsyncDisposable
+@using CryptoDashboard.Application.Economy
 @using System.Globalization
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Prices
@@ -12,6 +13,7 @@
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
 @inject IStockMarket StockMarket
+@inject IExchangeRateHistory ExchangeRates
 @inject LivePriceService PriceFeed
 @inject PersonalData Data
 @inject SettingsStore UserSettings
@@ -366,7 +368,7 @@ else
 
     /// <summary>The value of the portfolio at the live prices, or the latest closes, for display; null when no holding has a price.</summary>
     private decimal? CurrentPortfolioValue() =>
-        PortfolioValue.Current(Data.Holdings, _feed, PriceFeed.Latest);
+        PortfolioValue.Current(Data.Holdings, _feed, PriceFeed.Latest, ExchangeRates.Series);
 
     private async Task AddPortfolioAlertAsync()
     {
@@ -382,7 +384,7 @@ else
         if (_portfolioUnit == AlertUnit.Percent)
         {
             // Measured from the value at live prices only, the same basis the watcher checks it on.
-            if (PortfolioValue.AllLive(Data.Holdings, _feed, PriceFeed.Latest) is not { } current)
+            if (PortfolioValue.AllLive(Data.Holdings, _feed, PriceFeed.Latest, ExchangeRates.Series) is not { } current)
             {
                 _portfolioError = T("The live price of every holding has not arrived yet, so a percentage portfolio alert cannot be set. It is measured from live prices only.");
                 return;

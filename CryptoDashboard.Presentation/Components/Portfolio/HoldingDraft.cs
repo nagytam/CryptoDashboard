@@ -5,7 +5,7 @@ namespace CryptoDashboard.Components;
 /// <summary>
 /// What the holding form holds when the user saves it. <see cref="EditingId"/> is the holding being edited, or null
 /// for a new holding. <see cref="Custom"/> is true for a holding the user types in (its name and manual price) rather
-/// than one priced from the data feed. <see cref="CostPrice"/> is in <see cref="Currency"/>.
+/// than one priced from the data feed. <see cref="CostPrice"/> and, for a custom holding, the manual price are in <see cref="Currency"/>.
 /// The page checks the values and stores them.
 /// </summary>
 public sealed record HoldingDraft(
