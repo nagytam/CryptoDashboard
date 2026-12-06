@@ -70,7 +70,7 @@ else
                        disabled="@(_mode != "date")" @bind="_asOfDate" @bind:after="OnValuationChangedAsync" />
             </div>
             <div class="col-md-6 col-lg-3">
-                <label class="form-label" for="portfolio-currency">@T("Show values in")</label>
+                <label class="form-label" for="portfolio-currency">@T("Valuation currency")</label>
                 <select id="portfolio-currency" class="form-select" data-testid="@TestIds.PortfolioCurrency"
                         @bind="_currency" @bind:after="OnCurrencyChangedAsync">
                     @foreach (var currency in _currencies)
@@ -95,6 +95,45 @@ else
             }
         </div>
     </div>
+
+    <section class="card mb-4" aria-labelledby="breakdown-heading">
+        <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <h2 class="h5 mb-0" id="breakdown-heading">@T("Breakdown")</h2>
+                <div class="form-check form-switch mb-0">
+                    <input id="portfolio-pie-toggle" class="form-check-input" type="checkbox" role="switch" @bind="_showPie" />
+                    <label class="form-check-label" for="portfolio-pie-toggle">@T("Show pie chart")</label>
+                </div>
+            </div>
+            @if (_showPie)
+            {
+                var slices = PieSlices();
+                var charted = slices.Sum(slice => slice.Count);
+                <div class="mt-3 mb-3">
+                    <label class="form-label" for="portfolio-pie-group">@T("Group by")</label>
+                    <select id="portfolio-pie-group" class="form-select form-select-sm w-auto" @bind="_pieGroup">
+                        <option value="institute">@T("Institute")</option>
+                        <option value="kind">@T("Investment type")</option>
+                    </select>
+                </div>
+                @if (slices.Count == 0)
+                {
+                    <p class="text-muted mb-0">@T("No holdings have a value to chart.")</p>
+                }
+                else
+                {
+                    <PortfolioPieChart Slices="@slices"
+                                       GroupHeader="@GroupHeader()"
+                                       Currency="@_currency"
+                                       AriaLabel="@T("Pie chart of the holdings' value")" />
+                }
+                @if (_lines.Count > charted)
+                {
+                    <p class="small text-muted mt-3 mb-0">@F("Not in the chart, for lack of a value: {0}", _lines.Count - charted)</p>
+                }
+            }
+        </div>
+    </section>
 
     <HoldingsTable Lines="@_lines"
                    HasHoldings="@(Data.Holdings.Count > 0)"
@@ -161,6 +200,15 @@ else
     private string _currency = CurrencyConversion.HubCurrency;
     private DateOnly _rateDay;
 
+    // The currency shown when the visitor has not chosen one, if the rates have it.
+    private const string DefaultValuationCurrency = "CHF";
+
+    // The optional pie chart: its grouping is "institute" or "kind", and both groupings are kept up to date.
+    private bool _showPie;
+    private string _pieGroup = "institute";
+    private IReadOnlyList<PortfolioSlice<string>> _byInstitute = [];
+    private IReadOnlyList<PortfolioSlice<HoldingKind>> _byKind = [];
+
     // The holding being edited, or null when the form adds a new one.
     private Holding? _editing;
     private HoldingEditor? _editor;
@@ -198,7 +246,8 @@ else
         _series = ExchangeRates.Series;
         _currencies = CurrencyConversion.Currencies(_series);
         var stored = await CurrencyPreference.LoadAsync();
-        _currency = stored is not null && _currencies.Contains(stored) ? stored : CurrencyConversion.HubCurrency;
+        var fallback = _currencies.Contains(DefaultValuationCurrency) ? DefaultValuationCurrency : CurrencyConversion.HubCurrency;
+        _currency = stored is not null && _currencies.Contains(stored) ? stored : fallback;
 
         SyncSubscription();
         Recalculate();
@@ -281,6 +330,8 @@ else
 
         _lines = PortfolioValuation.Value(Data.Holdings, prices, _asOf);
         _summary = PortfolioValuation.Summarise(_lines);
+        _byInstitute = PortfolioBreakdown.ByInstitute(_lines);
+        _byKind = PortfolioBreakdown.ByKind(_lines);
     }
 
     /// <summary>
@@ -491,6 +542,22 @@ else
     /// <summary>An amount in the display currency with its code, for the summary cards.</summary>
     private string Money(decimal? usd) =>
         usd is { } value && Converted(value) is { } text ? text + " " + _currency : T("n/a");
+
+    /// <summary>The pie slices of the chosen grouping, with their values in the valuation currency.</summary>
+    private List<PieSlice> PieSlices() =>
+        _pieGroup == "kind"
+            ? _byKind.Select(slice => new PieSlice(KindLabel(slice.Key), slice.Share, Amount(slice.Value), slice.Count)).ToList()
+            : _byInstitute.Select(slice => new PieSlice(
+                slice.Key.Length == 0 ? T("No institute") : slice.Key, slice.Share, Amount(slice.Value), slice.Count)).ToList();
+
+    private string GroupHeader() => _pieGroup == "kind" ? T("Investment type") : T("Institute");
+
+    private string KindLabel(HoldingKind kind) => kind switch
+    {
+        HoldingKind.Stock => T("Stock"),
+        HoldingKind.Fund => T("Fund"),
+        _ => T("Coin"),
+    };
 
     private string NameOf(string symbol) =>
         _feed.TryGetValue(symbol, out var history) ? history.Name : PersonalText.Ticker(symbol);

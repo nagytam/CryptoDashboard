@@ -1948,9 +1948,6 @@
   <data name="Show top correlations" xml:space="preserve">
     <value>Show top correlations</value>
   </data>
-  <data name="Show values in" xml:space="preserve">
-    <value>Show values in</value>
-  </data>
   <data name="Show {0} buy and sell signals" xml:space="preserve">
     <value>Show {0} buy and sell signals</value>
   </data>
@@ -4026,5 +4023,38 @@
   </data>
   <data name="The {0} largest listed companies, US, Swiss and Hungarian, with their daily prices and financial figures." xml:space="preserve">
     <value>The {0} largest listed companies, US, Swiss and Hungarian, with their daily prices and financial figures.</value>
+  </data>
+  <data name="Valuation currency" xml:space="preserve">
+    <value>Valuation currency</value>
+  </data>
+  <data name="Breakdown" xml:space="preserve">
+    <value>Breakdown</value>
+  </data>
+  <data name="Show pie chart" xml:space="preserve">
+    <value>Show pie chart</value>
+  </data>
+  <data name="Group by" xml:space="preserve">
+    <value>Group by</value>
+  </data>
+  <data name="Institute" xml:space="preserve">
+    <value>Institute</value>
+  </data>
+  <data name="Investment type" xml:space="preserve">
+    <value>Investment type</value>
+  </data>
+  <data name="No institute" xml:space="preserve">
+    <value>No institute</value>
+  </data>
+  <data name="Pie chart of the holdings' value" xml:space="preserve">
+    <value>Pie chart of the holdings' value</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="No holdings have a value to chart." xml:space="preserve">
+    <value>No holdings have a value to chart.</value>
+  </data>
+  <data name="Not in the chart, for lack of a value: {0}" xml:space="preserve">
+    <value>Not in the chart, for lack of a value: {0}</value>
   </data>
 </root>

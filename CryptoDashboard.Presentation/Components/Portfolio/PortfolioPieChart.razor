@@ -1,0 +1,77 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Services
+
+@* A pie chart of the holdings' value, with a legend table that gives the same figures as text. The page names and formats the slices. *@
+<div class="row g-4 align-items-center" data-testid="portfolio-pie">
+    <div class="col-12 col-md-5 col-lg-4">
+        <svg class="portfolio-pie" viewBox="0 0 100 100" role="img" aria-label="@AriaLabel">
+            @for (var index = 0; index < Slices.Count; index++)
+            {
+                var slice = Slices[index];
+                <path d="@_paths[index]" class="portfolio-pie-slice" style="fill: var(--cd-chart-@Shade(index))">
+                    <title>@slice.Label · @SharePercent(slice.Share)</title>
+                </path>
+            }
+        </svg>
+    </div>
+    <div class="col-12 col-md-7 col-lg-8">
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 portfolio-pie-legend">
+                <caption class="visually-hidden">@AriaLabel</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-3" aria-hidden="true"></th>
+                        <th scope="col">@GroupHeader</th>
+                        <th scope="col" class="text-end">@T("Holdings")</th>
+                        <th scope="col" class="text-end">@F("Value in {0}", Currency)</th>
+                        <th scope="col" class="text-end pe-3">@T("Share")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var index = 0; index < Slices.Count; index++)
+                    {
+                        var slice = Slices[index];
+                        <tr>
+                            <td class="ps-3"><span class="portfolio-pie-swatch" style="background: var(--cd-chart-@Shade(index))"></span></td>
+                            <th scope="row">@slice.Label</th>
+                            <td class="text-end">@slice.Count</td>
+                            <td class="text-end">@slice.AmountText</td>
+                            <td class="text-end pe-3">@SharePercent(slice.Share)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>How many shades the chart cycles through. The legend names each slice, so the shade is not the only cue.</summary>
+    private const int ShadeCount = 8;
+
+    private IReadOnlyList<string> _paths = [];
+
+    /// <summary>The slices, largest first. A slice with no share draws nothing.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<PieSlice> Slices { get; set; } = [];
+
+    /// <summary>The column heading of the group names, such as "Institute".</summary>
+    [Parameter, EditorRequired] public string GroupHeader { get; set; } = "";
+
+    /// <summary>The currency the slice values are shown in, for the column heading.</summary>
+    [Parameter, EditorRequired] public string Currency { get; set; } = "";
+
+    /// <summary>What the chart shows, read by screen readers.</summary>
+    [Parameter, EditorRequired] public string AriaLabel { get; set; } = "";
+
+    protected override void OnParametersSet()
+    {
+        _paths = PieChartPaths.Slices(Slices.Select(slice => slice.Share).ToList());
+    }
+
+    private static int Shade(int index) => index % ShadeCount + 1;
+
+    /// <summary>A share of the total as a percentage with one decimal, such as 33.3%.</summary>
+    private static string SharePercent(decimal share) =>
+        (share * 100m).ToString("0.0", CultureInfo.InvariantCulture) + "%";
+}

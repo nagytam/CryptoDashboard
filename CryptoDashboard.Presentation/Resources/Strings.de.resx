@@ -1864,9 +1864,6 @@
   <data name="Show top correlations" xml:space="preserve">
     <value>Top-Korrelationen anzeigen</value>
   </data>
-  <data name="Show values in" xml:space="preserve">
-    <value>Werte anzeigen in</value>
-  </data>
   <data name="Show {0} buy and sell signals" xml:space="preserve">
     <value>Kauf- und Verkaufssignale von {0} anzeigen</value>
   </data>
@@ -4710,5 +4707,35 @@
   </data>
   <data name="The {0} largest listed companies, US, Swiss and Hungarian, with their daily prices and financial figures." xml:space="preserve">
     <value>Die {0} größten börsennotierten Unternehmen aus den USA, der Schweiz und Ungarn, mit ihren täglichen Kursen und Finanzkennzahlen.</value>
+  </data>
+  <data name="Valuation currency" xml:space="preserve">
+    <value>Bewertungswährung</value>
+  </data>
+  <data name="Breakdown" xml:space="preserve">
+    <value>Aufteilung</value>
+  </data>
+  <data name="Show pie chart" xml:space="preserve">
+    <value>Kreisdiagramm anzeigen</value>
+  </data>
+  <data name="Group by" xml:space="preserve">
+    <value>Gruppieren nach</value>
+  </data>
+  <data name="Institute" xml:space="preserve">
+    <value>Institut</value>
+  </data>
+  <data name="Investment type" xml:space="preserve">
+    <value>Anlageart</value>
+  </data>
+  <data name="No institute" xml:space="preserve">
+    <value>Ohne Institut</value>
+  </data>
+  <data name="Pie chart of the holdings' value" xml:space="preserve">
+    <value>Kreisdiagramm des Werts der Bestände</value>
+  </data>
+  <data name="No holdings have a value to chart." xml:space="preserve">
+    <value>Keine Bestände mit einem Wert zum Darstellen.</value>
+  </data>
+  <data name="Not in the chart, for lack of a value: {0}" xml:space="preserve">
+    <value>Nicht im Diagramm, da ohne Wert: {0}</value>
   </data>
 </root>
