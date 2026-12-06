@@ -4,14 +4,7 @@
 @using CryptoDashboard.Services
 
 @* A stylised drawing of one side of a banknote, made from the bill's colours and motif. It is not a reproduction of
-   any real note: the portrait is a plain silhouette, and the artwork is simple shapes. A note with a photograph in
-   the catalog shows the photograph instead. *@
-@if (Note.Photo is { } photo)
-{
-    <img class="banknote-art" src="@(Back ? photo.Back : photo.Front)" alt="@AriaLabel" />
-}
-else
-{
+   any real note: the portrait is a plain silhouette, and the artwork is simple shapes. *@
 <svg class="banknote-art" viewBox="0 0 600 300" role="img" aria-label="@AriaLabel" focusable="false">
     <defs>
         <linearGradient id="@_gradientId" x1="0" y1="0" x2="1" y2="1">
@@ -44,7 +37,6 @@ else
     <text x="550" y="256" text-anchor="end" font-family="sans-serif" font-size="46" font-weight="800" fill="#ffffff">@Amount</text>
     <text x="50" y="268" font-family="sans-serif" font-size="16" font-weight="600" fill="#ffffff" fill-opacity="0.9">@Currency.Issuer</text>
 </svg>
-}
 
 @code {
     [Parameter, EditorRequired] public Currency Currency { get; set; } = null!;

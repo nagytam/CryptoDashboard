@@ -4240,8 +4240,8 @@
   <data name="Keyboard: the left and right arrow keys change the bill, and F turns it over when the card has focus." xml:space="preserve">
     <value>Teclado: las flechas izquierda y derecha cambian de billete, y F lo da la vuelta cuando la tarjeta tiene el foco.</value>
   </data>
-  <data name="Most notes are drawings made for this app, in the colours and shapes of each note's design. They are not copies of real banknotes, and the portraits in the drawings are plain silhouettes. Where a note is a photograph of a real banknote, its credit and license are shown under it." xml:space="preserve">
-    <value>La mayoría de los billetes son dibujos hechos para esta aplicación, con los colores y las formas del diseño de cada billete. No son copias de billetes reales, y los retratos de los dibujos son siluetas sencillas. Cuando un billete es una fotografía de uno real, su crédito y su licencia se muestran debajo.</value>
+  <data name="The notes are drawings made for this app, in the colours and shapes of each note's design. They are not photographs or copies of real banknotes, and the portraits are shown as plain silhouettes." xml:space="preserve">
+    <value>Los billetes son dibujos hechos para esta aplicación, con los colores y las formas del diseño de cada billete. No son fotografías ni copias de billetes reales, y los retratos se muestran como siluetas sencillas.</value>
   </data>
   <data name="The ten most traded currencies and the Hungarian forint, with the banknotes of each. Pick a currency, then browse its denominations, turn a note over, and read who is on it and what the back shows." xml:space="preserve">
     <value>Las diez monedas más negociadas y el florín húngaro, con los billetes de cada una. Elija una moneda, recorra sus denominaciones, dé la vuelta a un billete y lea quién aparece en él y qué muestra el reverso.</value>
@@ -4551,11 +4551,5 @@
   </data>
   <data name="{0} {1}" xml:space="preserve">
     <value>{0} {1}</value>
-  </data>
-  <data name="Photo: {0}" xml:space="preserve">
-    <value>Foto: {0}</value>
-  </data>
-  <data name="License" xml:space="preserve">
-    <value>Licencia</value>
   </data>
 </root>

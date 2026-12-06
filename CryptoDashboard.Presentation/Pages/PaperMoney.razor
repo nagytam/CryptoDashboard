@@ -17,7 +17,7 @@
 </header>
 
 <div class="alert alert-info">
-    @T("Most notes are drawings made for this app, in the colours and shapes of each note's design. They are not copies of real banknotes, and the portraits in the drawings are plain silhouettes. Where a note is a photograph of a real banknote, its credit and license are shown under it.")
+    @T("The notes are drawings made for this app, in the colours and shapes of each note's design. They are not photographs or copies of real banknotes, and the portraits are shown as plain silhouettes.")
 </div>
 
 <div class="paper-money-currencies mb-4" role="group" aria-label="@T("Currency")">
@@ -73,14 +73,6 @@
                 @T("Next") →
             </button>
         </div>
-        @if (Bill.Photo is { } photo)
-        {
-            <p class="small text-muted text-center mt-2 mb-0" data-testid="@TestIds.PaperMoneyCredit">
-                @F("Photo: {0}", photo.Credit) ·
-                <a href="@photo.Source" target="_blank" rel="noopener">@T("Source")</a> ·
-                @T("License"): <a href="@photo.LicenseUrl" target="_blank" rel="noopener">@photo.License</a>
-            </p>
-        }
         <p class="small text-muted text-center mt-2 mb-0">@T("Keyboard: the left and right arrow keys change the bill, and F turns it over when the card has focus.")</p>
 
         <div class="paper-money-thumbs mt-4" role="group" aria-label="@T("Denominations")">
