@@ -4576,4 +4576,73 @@
   <data name="A 1,000-yen note of a previous series, with Hideyo Noguchi on the front and cranes on the back. It is not the current 1,000-yen note, which is the one with Shibasaburō Kitasato shown above." xml:space="preserve">
     <value>Un billete de 1000 yenes de una serie anterior, con Hideyo Noguchi en el anverso y grullas en el reverso. No es el billete de 1000 yenes actual, el de Shibasaburō Kitasato que se muestra arriba.</value>
   </data>
+  <data name="All exchanges" xml:space="preserve">
+    <value>Todas las bolsas</value>
+  </data>
+  <data name="Americas" xml:space="preserve">
+    <value>América</value>
+  </data>
+  <data name="Asia-Pacific" xml:space="preserve">
+    <value>Asia-Pacífico</value>
+  </data>
+  <data name="Change on the day" xml:space="preserve">
+    <value>Variación del día</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Ciudad</value>
+  </data>
+  <data name="Each figure is the domestic market capitalization of the companies listed on the exchange, in US dollars. Exchanges that run several markets are shown once. The ranking is by this figure, not by trading volume." xml:space="preserve">
+    <value>Cada cifra es la capitalización bursátil nacional de las empresas cotizadas en la bolsa, en dólares estadounidenses. Las bolsas que operan varios mercados aparecen una sola vez. La clasificación se basa en esta cifra, no en el volumen negociado.</value>
+  </data>
+  <data name="Europe, Middle East and Africa" xml:space="preserve">
+    <value>Europa, Oriente Medio y África</value>
+  </data>
+  <data name="Exchange" xml:space="preserve">
+    <value>Bolsa</value>
+  </data>
+  <data name="Exchanges" xml:space="preserve">
+    <value>Bolsas</value>
+  </data>
+  <data name="Market" xml:space="preserve">
+    <value>Mercado</value>
+  </data>
+  <data name="Market capitalization at the end of {0}." xml:space="preserve">
+    <value>Capitalización bursátil a finales de {0}.</value>
+  </data>
+  <data name="Most important indices" xml:space="preserve">
+    <value>Índices más importantes</value>
+  </data>
+  <data name="Open the map of stock indices" xml:space="preserve">
+    <value>Abrir el mapa de índices bursátiles</value>
+  </data>
+  <data name="Region" xml:space="preserve">
+    <value>Región</value>
+  </data>
+  <data name="Share of the world" xml:space="preserve">
+    <value>Cuota del mundo</value>
+  </data>
+  <data name="Stock exchanges" xml:space="preserve">
+    <value>Bolsas de valores</value>
+  </data>
+  <data name="The figures come from the World Federation of Exchanges and may be revised." xml:space="preserve">
+    <value>Las cifras proceden de la World Federation of Exchanges y pueden revisarse.</value>
+  </data>
+  <data name="The index figures come from Yahoo Finance and may be late, incomplete or revised. This page is not investment advice." xml:space="preserve">
+    <value>Las cifras de los índices proceden de Yahoo Finance y pueden estar retrasadas, ser incompletas o revisarse. Esta página no es asesoramiento de inversión.</value>
+  </data>
+  <data name="The levels are the latest daily closes and are not converted, so each index is in its own currency." xml:space="preserve">
+    <value>Los niveles son los últimos cierres diarios y no se convierten, así que cada índice está en su propia moneda.</value>
+  </data>
+  <data name="The stock exchanges of the world, ranked by the market value of the domestic companies listed on them, and the most important stock market indices." xml:space="preserve">
+    <value>Las bolsas del mundo, ordenadas por el valor de mercado de las empresas nacionales cotizadas en ellas, y los principales índices bursátiles.</value>
+  </data>
+  <data name="World total" xml:space="preserve">
+    <value>Total mundial</value>
+  </data>
+  <data name="{0} exchanges" xml:space="preserve">
+    <value>{0} bolsas</value>
+  </data>
+  <data name="{0} of the world total" xml:space="preserve">
+    <value>{0} del total mundial</value>
+  </data>
 </root>

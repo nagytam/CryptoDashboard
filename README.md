@@ -271,6 +271,8 @@ sources are in `CryptoUpdater/Market/`, run by `MarketDataUpdater`). A failed so
   the first day of that file) with eight bands around it, and the band the latest price is in. The bands and their labels are this
   app's own approximation of the public idea, not the published values of another chart. It is computed in the browser.
 
+- **Stock exchanges** (`/stock-exchanges`): the stock exchanges of the world ranked by the domestic market capitalization of their listed companies, with the regional totals, and the latest levels of the most important indices from the stock indices feed. The exchange figures are a snapshot from the World Federation of Exchanges (end of May 2026) kept in `CryptoDashboard.Presentation/Services/StockExchangeCatalog.cs`, and must be updated by hand when the federation publishes a new month.
+
 Not built: the token unlock schedules (the DefiLlama emissions API needs a paid plan).
 
 ## Local development

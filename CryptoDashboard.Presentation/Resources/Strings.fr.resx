@@ -4576,4 +4576,73 @@
   <data name="A 1,000-yen note of a previous series, with Hideyo Noguchi on the front and cranes on the back. It is not the current 1,000-yen note, which is the one with Shibasaburō Kitasato shown above." xml:space="preserve">
     <value>Un billet de 1 000 yens d'une série précédente, avec Hideyo Noguchi au recto et des grues au verso. Ce n'est pas le billet de 1 000 yens actuel, celui de Shibasaburō Kitasato présenté ci-dessus.</value>
   </data>
+  <data name="All exchanges" xml:space="preserve">
+    <value>Toutes les bourses</value>
+  </data>
+  <data name="Americas" xml:space="preserve">
+    <value>Amériques</value>
+  </data>
+  <data name="Asia-Pacific" xml:space="preserve">
+    <value>Asie-Pacifique</value>
+  </data>
+  <data name="Change on the day" xml:space="preserve">
+    <value>Variation du jour</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Ville</value>
+  </data>
+  <data name="Each figure is the domestic market capitalization of the companies listed on the exchange, in US dollars. Exchanges that run several markets are shown once. The ranking is by this figure, not by trading volume." xml:space="preserve">
+    <value>Chaque chiffre est la capitalisation boursière nationale des sociétés cotées à la bourse, en dollars américains. Les bourses qui gèrent plusieurs marchés n'apparaissent qu'une fois. Le classement se fait sur ce chiffre, et non sur le volume échangé.</value>
+  </data>
+  <data name="Europe, Middle East and Africa" xml:space="preserve">
+    <value>Europe, Moyen-Orient et Afrique</value>
+  </data>
+  <data name="Exchange" xml:space="preserve">
+    <value>Bourse</value>
+  </data>
+  <data name="Exchanges" xml:space="preserve">
+    <value>Bourses</value>
+  </data>
+  <data name="Market" xml:space="preserve">
+    <value>Marché</value>
+  </data>
+  <data name="Market capitalization at the end of {0}." xml:space="preserve">
+    <value>Capitalisation boursière à la fin de {0}.</value>
+  </data>
+  <data name="Most important indices" xml:space="preserve">
+    <value>Principaux indices</value>
+  </data>
+  <data name="Open the map of stock indices" xml:space="preserve">
+    <value>Ouvrir la carte des indices boursiers</value>
+  </data>
+  <data name="Region" xml:space="preserve">
+    <value>Région</value>
+  </data>
+  <data name="Share of the world" xml:space="preserve">
+    <value>Part du monde</value>
+  </data>
+  <data name="Stock exchanges" xml:space="preserve">
+    <value>Bourses de valeurs</value>
+  </data>
+  <data name="The figures come from the World Federation of Exchanges and may be revised." xml:space="preserve">
+    <value>Les chiffres proviennent de la World Federation of Exchanges et peuvent être révisés.</value>
+  </data>
+  <data name="The index figures come from Yahoo Finance and may be late, incomplete or revised. This page is not investment advice." xml:space="preserve">
+    <value>Les chiffres des indices proviennent de Yahoo Finance et peuvent être en retard, incomplets ou révisés. Cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="The levels are the latest daily closes and are not converted, so each index is in its own currency." xml:space="preserve">
+    <value>Les niveaux sont les derniers cours de clôture journaliers et ne sont pas convertis : chaque indice est exprimé dans sa propre devise.</value>
+  </data>
+  <data name="The stock exchanges of the world, ranked by the market value of the domestic companies listed on them, and the most important stock market indices." xml:space="preserve">
+    <value>Les bourses du monde, classées par la valeur de marché des sociétés nationales qui y sont cotées, et les principaux indices boursiers.</value>
+  </data>
+  <data name="World total" xml:space="preserve">
+    <value>Total mondial</value>
+  </data>
+  <data name="{0} exchanges" xml:space="preserve">
+    <value>{0} bourses</value>
+  </data>
+  <data name="{0} of the world total" xml:space="preserve">
+    <value>{0} du total mondial</value>
+  </data>
 </root>

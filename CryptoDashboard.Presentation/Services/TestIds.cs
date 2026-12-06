@@ -319,4 +319,12 @@ public static class TestIds
     public const string PaperMoneyAmount = "paper-money-amount";
     public const string PaperMoneyChangeTotal = "paper-money-change-total";
     public const string PaperMoneyNoChange = "paper-money-no-change";
+
+    // Stock exchanges
+    public const string StockExchangesHeading = "stock-exchanges-heading";
+    public const string StockExchangesAsOf = "stock-exchanges-as-of";
+    public const string StockExchangesSummary = "stock-exchanges-summary";
+    public const string StockExchangesRegionButtons = "stock-exchanges-region-buttons";
+    public const string StockExchangesTable = "stock-exchanges-table";
+    public const string StockExchangesIndexTable = "stock-exchanges-index-table";
 }
