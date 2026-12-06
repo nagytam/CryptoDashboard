@@ -313,6 +313,7 @@ public static class TestIds
     public const string PaperMoneyBrowser = "paper-money-browser";
     public const string PaperMoneyFlip = "paper-money-flip";
     public const string PaperMoneyRandom = "paper-money-random";
+    public const string PaperMoneyCredit = "paper-money-credit";
     public const string PaperMoneyThumb = "paper-money-thumb";
     public const string PaperMoneyDetails = "paper-money-details";
     public const string PaperMoneyChangeCard = "paper-money-change-card";
