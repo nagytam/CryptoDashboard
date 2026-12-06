@@ -2473,8 +2473,8 @@
   <data name="Top {0} banks" xml:space="preserve">
     <value>Top {0} banks</value>
   </data>
-  <data name="Top 50 banks" xml:space="preserve">
-    <value>Top 50 banks</value>
+  <data name="Bank crypto policies" xml:space="preserve">
+    <value>Bank crypto policies</value>
   </data>
   <data name="Top {0} banks and their crypto policy" xml:space="preserve">
     <value>Top {0} banks and their crypto policy</value>
