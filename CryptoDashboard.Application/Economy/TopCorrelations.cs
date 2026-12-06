@@ -34,14 +34,24 @@ public static class TopCorrelations
             }
         }
 
-        var positive = pairs
+        return Leaders(pairs, count);
+    }
+
+    /// <summary>
+    /// The <paramref name="count"/> strongest positive and the <paramref name="count"/> strongest negative pairs of the given pairs,
+    /// strongest first. Ties are ordered by name, so the lists do not depend on the order of the pairs.
+    /// </summary>
+    public static CorrelationLeaders Leaders(IEnumerable<CorrelatedPair> pairs, int count)
+    {
+        var all = pairs.ToList();
+        var positive = all
             .Where(pair => pair.Coefficient > 0)
             .OrderByDescending(pair => pair.Coefficient)
             .ThenBy(pair => pair.First, StringComparer.Ordinal)
             .ThenBy(pair => pair.Second, StringComparer.Ordinal)
             .Take(count)
             .ToList();
-        var negative = pairs
+        var negative = all
             .Where(pair => pair.Coefficient < 0)
             .OrderBy(pair => pair.Coefficient)
             .ThenBy(pair => pair.First, StringComparer.Ordinal)

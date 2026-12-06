@@ -112,6 +112,12 @@ else
             }
         </div>
     </div>
+
+    @if (_matrixAssets.Count >= 2)
+    {
+        <TopCorrelationsCard Hint="@T("The ten strongest positive and the ten strongest negative pairs in the matrix above, for the groups and the period chosen. Each pair is listed with the number of shared dates. Correlation does not show cause and is not a forecast.")"
+                             Leaders="_leaders" />
+    }
 }
 
 @code {
@@ -136,6 +142,11 @@ else
     private List<Asset> _matrixAssets = [];
 
     private IReadOnlyList<IReadOnlyList<Correlation>> _matrix = [];
+
+    private CorrelationLeaders _leaders = new([], []);
+
+    /// <summary>How many pairs each of the two top-correlation lists shows.</summary>
+    private const int LeaderCount = 10;
 
     private WindowOption _window = Windows[2];
 
@@ -210,6 +221,7 @@ else
         if (_matrixAssets.Count < 2)
         {
             _matrix = [];
+            _leaders = new([], []);
             _lastDate = null;
             return;
         }
@@ -217,7 +229,9 @@ else
         var latest = _matrixAssets.Max(asset => asset.Changes[^1].Date);
         DateOnly? start = _window.Years is { } years ? latest.AddYears(-years) : null;
         _lastDate = latest;
-        _matrix = MarketCorrelationMatrix.Build(_matrixAssets.Select(asset => new MatrixAsset(asset.Name, asset.Group, asset.Changes)).ToList(), start);
+        var matrixAssets = _matrixAssets.Select(asset => new MatrixAsset(asset.Name, asset.Group, asset.Changes)).ToList();
+        _matrix = MarketCorrelationMatrix.Build(matrixAssets, start);
+        _leaders = MarketCorrelationMatrix.Leaders(matrixAssets, _matrix, LeaderCount);
     }
 
     private static string Text(Correlation correlation) =>
