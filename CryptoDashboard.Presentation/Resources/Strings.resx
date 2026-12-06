@@ -3553,9 +3553,6 @@
   <data name="Show the front" xml:space="preserve">
     <value>Show the front</value>
   </data>
-  <data name="Surprise me" xml:space="preserve">
-    <value>Surprise me</value>
-  </data>
   <data name="Keyboard: the left and right arrow keys change the bill, and F turns it over when the card has focus." xml:space="preserve">
     <value>Keyboard: the left and right arrow keys change the bill, and F turns it over when the card has focus.</value>
   </data>

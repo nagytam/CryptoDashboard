@@ -72,9 +72,6 @@
             <button type="button" class="btn btn-outline-secondary btn-sm" aria-label="@T("Next bill")" @onclick="Next" disabled="@(_bill == Current.Banknotes.Length - 1)">
                 @T("Next") →
             </button>
-            <button type="button" class="btn btn-outline-primary btn-sm" data-testid="@TestIds.PaperMoneyRandom" @onclick="SurpriseMe">
-                @T("Surprise me")
-            </button>
         </div>
         @if (Bill.Photo is { } photo)
         {
@@ -231,15 +228,6 @@
     }
 
     private void Flip() => _back = !_back;
-
-    private void SurpriseMe()
-    {
-        // A different currency from the current one, so the button always changes something.
-        var count = PaperMoneyCatalog.Currencies.Length;
-        _currency = (_currency + 1 + Random.Shared.Next(count - 1)) % count;
-        _bill = Random.Shared.Next(Current.Banknotes.Length);
-        _back = Random.Shared.Next(2) == 1;
-    }
 
     private void OnKeyDown(KeyboardEventArgs e)
     {

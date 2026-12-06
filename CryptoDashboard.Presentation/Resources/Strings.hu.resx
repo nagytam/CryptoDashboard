@@ -4237,9 +4237,6 @@
   <data name="Show the front" xml:space="preserve">
     <value>Előlap mutatása</value>
   </data>
-  <data name="Surprise me" xml:space="preserve">
-    <value>Lepj meg!</value>
-  </data>
   <data name="Keyboard: the left and right arrow keys change the bill, and F turns it over when the card has focus." xml:space="preserve">
     <value>Billentyűzet: a bal és jobb nyílbillentyűkkel váltja a bankjegyet, az F billentyűvel pedig megfordítja, ha a kártya fókuszban van.</value>
   </data>
