@@ -2371,8 +2371,8 @@
   <data name="Top {0} banks" xml:space="preserve">
     <value>Top {0} bank</value>
   </data>
-  <data name="Top 50 banks" xml:space="preserve">
-    <value>Top 50 bank</value>
+  <data name="Bank crypto policies" xml:space="preserve">
+    <value>Bankok kriptoszabályozása</value>
   </data>
   <data name="Top {0} banks and their crypto policy" xml:space="preserve">
     <value>A {0} legnagyobb bank és kriptoszabályzatuk</value>

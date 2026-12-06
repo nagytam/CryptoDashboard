@@ -2371,8 +2371,8 @@
   <data name="Top {0} banks" xml:space="preserve">
     <value>Top {0} bancos</value>
   </data>
-  <data name="Top 50 banks" xml:space="preserve">
-    <value>Top 50 bancos</value>
+  <data name="Bank crypto policies" xml:space="preserve">
+    <value>Políticas cripto de bancos</value>
   </data>
   <data name="Top {0} banks and their crypto policy" xml:space="preserve">
     <value>Los {0} mayores bancos y su política de criptoactivos</value>
