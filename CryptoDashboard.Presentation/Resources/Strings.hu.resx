@@ -4552,4 +4552,25 @@
   <data name="{0} {1}" xml:space="preserve">
     <value>{0} {1}</value>
   </data>
+  <data name="Historical notes" xml:space="preserve">
+    <value>Történeti bankjegyek</value>
+  </data>
+  <data name="These notes are no longer current money. They are shown for comparison and are not part of the browser above." xml:space="preserve">
+    <value>Ezek a bankjegyek már nem az aktuális pénz. Összehasonlításul látszanak, és nem részei a fenti böngészőnek.</value>
+  </data>
+  <data name="Not a current note" xml:space="preserve">
+    <value>Nem aktuális bankjegy</value>
+  </data>
+  <data name="{0} {1}, {2}" xml:space="preserve">
+    <value>{0} {1}, {2}</value>
+  </data>
+  <data name="{0}, back" xml:space="preserve">
+    <value>{0}, hátlap</value>
+  </data>
+  <data name="A five-yuan note of the Central Bank of China from 1936, printed by Waterlow &amp; Sons in London. The photograph shows the front and the back on one picture. The note is no longer issued." xml:space="preserve">
+    <value>Az 1936-os, a Kínai Központi Bank ötjuanos bankjegye, amelyet a londoni Waterlow &amp; Sons nyomtatott. A fénykép a bankjegy előlapját és hátlapját egy képen mutatja. Ma már nem bocsátják ki.</value>
+  </data>
+  <data name="A 1,000-yen note of a previous series, with Hideyo Noguchi on the front and cranes on the back. It is not the current 1,000-yen note, which is the one with Shibasaburō Kitasato shown above." xml:space="preserve">
+    <value>Egy 1000 jenes bankjegy egy korábbi sorozatból, Hideyo Noguchi képével az előlapon és darvakkal a hátlapon. Nem az aktuális 1000 jenes bankjegy, az a fenti, Shibasaburō Kitasato képével.</value>
+  </data>
 </root>

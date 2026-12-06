@@ -148,3 +148,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+9. Historical banknote photographs (images, not software)
+---------------------------------------------------------
+Files:     CryptoDashboard/wwwroot/banknotes/historical/ (three JPEG files: a
+           1936 five-yuan note of the Central Bank of China, and the front and
+           back of a 1,000-yen note of a previous Bank of Japan series). They
+           were resized for the site and are otherwise unaltered.
+License:   Public domain, as stated on the Wikimedia Commons file pages:
+           the 1936 note is marked public domain, and the Japanese note is
+           marked public domain in Japan under Article 13 of the Copyright
+           Act of Japan. These are the uploaders' statements; they have not
+           been checked against the issuers' terms.
+Sources:   https://commons.wikimedia.org/wiki/File:Central_Bank_of_China-1936-5_Yuan.jpg
+           https://commons.wikimedia.org/wiki/File:1000_Yen_banknotes_of_Japan_(Series_D)_-_A.JPG
+Use:       shown in the historical notes section of the paper money page, with a
+           label that the notes are not current.

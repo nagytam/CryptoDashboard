@@ -147,6 +147,34 @@
     </div>
 </div>
 
+<section class="card mt-4 paper-money-historical" data-testid="@TestIds.PaperMoneyHistorical" aria-labelledby="paper-money-historical-heading">
+    <div class="card-body">
+        <h2 class="h5" id="paper-money-historical-heading">@T("Historical notes")</h2>
+        <p class="small text-muted">@T("These notes are no longer current money. They are shown for comparison and are not part of the browser above.")</p>
+        @foreach (var note in PaperMoneyCatalog.HistoricalNotes)
+        {
+            var title = F("{0} {1}, {2}", note.Currency, Amount(note.Value), note.Date);
+            <figure class="paper-money-historical-note mb-4">
+                <span class="badge bg-secondary mb-2">@T("Not a current note")</span>
+                <figcaption class="mb-2">
+                    <strong>@title</strong> · @F("Issued by {0}", note.Issuer)
+                </figcaption>
+                <img class="paper-money-historical-image" src="@note.Front" alt="@T(note.Description)" />
+                @if (note.Back is not null)
+                {
+                    <img class="paper-money-historical-image mt-2" src="@note.Back" alt="@F("{0}, back", title)" />
+                }
+                <p class="mt-2 mb-1">@T(note.Description)</p>
+                <p class="small text-muted mb-0">
+                    @F("Photo: {0}", note.Credit) ·
+                    <a href="@note.Source" target="_blank" rel="noopener">@T("Source")</a> ·
+                    @T("License"): <a href="@note.LicenseUrl" target="_blank" rel="noopener">@note.License</a>
+                </p>
+            </figure>
+        }
+    </div>
+</section>
+
 @code {
     private int _currency;
     private int _bill;

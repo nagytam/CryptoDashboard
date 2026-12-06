@@ -4552,4 +4552,25 @@
   <data name="{0} {1}" xml:space="preserve">
     <value>{0} {1}</value>
   </data>
+  <data name="Historical notes" xml:space="preserve">
+    <value>Banconote storiche</value>
+  </data>
+  <data name="These notes are no longer current money. They are shown for comparison and are not part of the browser above." xml:space="preserve">
+    <value>Queste banconote non sono più la moneta in corso. Sono mostrate per confronto e non fanno parte del visualizzatore qui sopra.</value>
+  </data>
+  <data name="Not a current note" xml:space="preserve">
+    <value>Non è una banconota attuale</value>
+  </data>
+  <data name="{0} {1}, {2}" xml:space="preserve">
+    <value>{0} {1}, {2}</value>
+  </data>
+  <data name="{0}, back" xml:space="preserve">
+    <value>{0}, retro</value>
+  </data>
+  <data name="A five-yuan note of the Central Bank of China from 1936, printed by Waterlow &amp; Sons in London. The photograph shows the front and the back on one picture. The note is no longer issued." xml:space="preserve">
+    <value>Una banconota da cinque yuan della Banca Centrale della Cina del 1936, stampata da Waterlow &amp; Sons a Londra. La fotografia mostra fronte e retro in un'unica immagine. La banconota non è più emessa.</value>
+  </data>
+  <data name="A 1,000-yen note of a previous series, with Hideyo Noguchi on the front and cranes on the back. It is not the current 1,000-yen note, which is the one with Shibasaburō Kitasato shown above." xml:space="preserve">
+    <value>Una banconota da 1.000 yen di una serie precedente, con Hideyo Noguchi sul fronte e gru sul retro. Non è la banconota da 1.000 yen attuale, quella con Shibasaburō Kitasato mostrata sopra.</value>
+  </data>
 </root>
