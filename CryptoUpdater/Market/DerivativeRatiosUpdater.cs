@@ -19,12 +19,16 @@ internal sealed class DerivativeRatiosUpdater(HttpClient http)
     // The sources are polite: a short pause between the requests.
     private const int DelayMilliseconds = 250;
 
-    /// <summary>Returns true when the stored file changed. A market whose source fails keeps its stored rows, and the failures are counted.</summary>
+    /// <summary>
+    /// Returns true when the stored file changed. A market whose source fails keeps its stored rows, and the failures are counted.
+    /// When Binance refuses the address (HTTP 451), the run stops at the first refused market and is not counted as a failure: the stored rows are kept.
+    /// </summary>
     public async Task<(bool Changed, int Failures)> UpdateAsync(string path, DateOnly today)
     {
         var table = new TableFile(path, Header, keyColumns: 2, Columns);
         table.Load();
         var failures = 0;
+        var unavailable = false;
         foreach (var symbol in DerivativesUpdater.Symbols)
         {
             try
@@ -42,6 +46,13 @@ internal sealed class DerivativeRatiosUpdater(HttpClient http)
                     table.Merge(row);
                 }
             }
+            catch (SourceUnavailableException ex)
+            {
+                // Binance refuses every market from this address, so there is nothing more to try.
+                Console.Error.WriteLine($"[derivatives ratios] {ex.Message} Skipped; the stored rows are kept.");
+                unavailable = true;
+                break;
+            }
             catch (Exception ex)
             {
                 failures++;
@@ -52,6 +63,12 @@ internal sealed class DerivativeRatiosUpdater(HttpClient http)
         }
 
         var changed = await table.SaveAsync();
+        if (unavailable)
+        {
+            Console.WriteLine($"[derivatives ratios] source unavailable from this address, changed: {changed} -> {path}");
+            return (changed, failures);
+        }
+
         Console.WriteLine($"[derivatives ratios] {DerivativesUpdater.Symbols.Length - failures} of {DerivativesUpdater.Symbols.Length} market(s), changed: {changed} -> {path}");
         return (changed, failures);
     }

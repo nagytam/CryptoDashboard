@@ -195,4 +195,79 @@ public class MarketUpdaterTests
         Assert.AreEqual("a,b c", TableFile.Cell("a;b\nc"));
         Assert.AreEqual("", TableFile.Cell((string?)null));
     }
+
+    [TestMethod]
+    public async Task Derivatives_AnAddressRefusedWith451IsSkippedAndNotCountedAsAFailure()
+    {
+        // Binance answers 451 to the US addresses of GitHub-hosted runners. That must not fail the whole update.
+        var path = Path.Combine(Path.GetTempPath(), $"derivatives-{Guid.NewGuid():N}.txt.gz");
+        var ratiosPath = Path.Combine(Path.GetTempPath(), $"ratios-{Guid.NewGuid():N}.txt.gz");
+        try
+        {
+            var stored = new TableFile(path, DerivativesUpdater.Header, keyColumns: 2, columns: 5);
+            stored.Set(["2026-12-03", "BTCUSDT", "0.0001", "6000000000", "1.5"]);
+            await stored.SaveAsync();
+            var storedRatios = new TableFile(ratiosPath, DerivativeRatiosUpdater.Header, keyColumns: 2, columns: 4);
+            storedRatios.Set(["2026-12-03", "BTCUSDT", "1.2", "0.9"]);
+            await storedRatios.SaveAsync();
+
+            using var http = new HttpClient(new StatusHandler(System.Net.HttpStatusCode.UnavailableForLegalReasons));
+
+            var (changed, failures) = await new DerivativesUpdater(http).UpdateAsync(path, Today);
+            var (ratiosChanged, ratioFailures) = await new DerivativeRatiosUpdater(http).UpdateAsync(ratiosPath, Today);
+
+            Assert.IsFalse(changed);
+            Assert.AreEqual(0, failures);
+            Assert.IsFalse(ratiosChanged);
+            Assert.AreEqual(0, ratioFailures);
+            CollectionAssert.AreEqual(new[] { DerivativesUpdater.Header, "2026-12-03;BTCUSDT;0.0001;6000000000;1.5" }, GzipFile.ReadLines(path));
+            CollectionAssert.AreEqual(new[] { DerivativeRatiosUpdater.Header, "2026-12-03;BTCUSDT;1.2;0.9" }, GzipFile.ReadLines(ratiosPath));
+        }
+        finally
+        {
+            File.Delete(path);
+            File.Delete(ratiosPath);
+        }
+    }
+
+    [TestMethod]
+    public async Task MarketHttp_ASourceErrorIsStillAFailure()
+    {
+        using var http = new HttpClient(new StatusHandler(System.Net.HttpStatusCode.InternalServerError));
+
+        var error = await CaptureAsync(() => MarketHttp.GetJsonAsync(http, "https://example.invalid/data"));
+
+        Assert.IsInstanceOfType(error, typeof(HttpRequestException));
+        Assert.IsNotInstanceOfType(error, typeof(SourceUnavailableException));
+    }
+
+    [TestMethod]
+    public async Task MarketHttp_A451IsReportedAsUnavailable()
+    {
+        using var http = new HttpClient(new StatusHandler(System.Net.HttpStatusCode.UnavailableForLegalReasons));
+
+        var error = await CaptureAsync(() => MarketHttp.GetJsonAsync(http, "https://example.invalid/data"));
+
+        Assert.IsInstanceOfType(error, typeof(SourceUnavailableException));
+    }
+
+    private static async Task<Exception?> CaptureAsync(Func<Task> action)
+    {
+        try
+        {
+            await action();
+            return null;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+
+    // Answers every request with the given status and an empty JSON array.
+    private sealed class StatusHandler(System.Net.HttpStatusCode status) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent("[]") });
+    }
 }
