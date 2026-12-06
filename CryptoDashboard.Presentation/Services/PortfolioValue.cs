@@ -1,4 +1,5 @@
 using CryptoDashboard.Application.Prices;
+using CryptoDashboard.Domain.Economy;
 using CryptoDashboard.Domain.Portfolio;
 using CryptoDashboard.Domain.Prices;
 using CryptoDashboard.Domain.Stocks;
@@ -8,7 +9,8 @@ namespace CryptoDashboard.Services;
 /// <summary>
 /// The current value of the portfolio, as the Portfolio page totals it. A coin is valued at its live price while the
 /// realtime feed streams it, otherwise at its latest daily close. A known stock is valued at its latest close from the
-/// stock data feed, and a custom holding at the price the user typed in. Only the holdings with a price are counted.
+/// stock data feed, and a custom holding at the price the user typed in, converted to US dollars at the latest exchange
+/// rate. Only the holdings with a price are counted.
 /// Every place that prices a holding at the current prices goes through here, so the pages and the alerts cannot disagree.
 /// </summary>
 public static class PortfolioValue
@@ -52,17 +54,19 @@ public static class PortfolioValue
     }
 
     /// <summary>
-    /// The current price of one holding. A custom holding has its manual price; a coin has its live tick when one is
-    /// streamed; a stock has its latest close from the feed.
+    /// The current price of one holding, in US dollars. A custom holding has its manual price, converted from its
+    /// currency at the latest exchange rate in <paramref name="series"/>; a coin has its live tick when one is streamed;
+    /// a stock has its latest close from the feed.
     /// </summary>
     public static HoldingPrice? Price(
         Holding holding,
         IReadOnlyDictionary<string, CoinHistory> feed,
-        IReadOnlyDictionary<string, LiveTick> live)
+        IReadOnlyDictionary<string, LiveTick> live,
+        IReadOnlyList<ExchangeRateHistory> series)
     {
         if (holding.IsCustom)
         {
-            return holding.ManualPrice is { } manual ? new HoldingPrice(manual, null, IsManual: true) : null;
+            return CustomPrice(holding, series);
         }
 
         if (holding.Kind != HoldingKind.Coin)
@@ -74,16 +78,37 @@ public static class PortfolioValue
         return Price(holding.Symbol, feed, live);
     }
 
+    // The manual price in US dollars at the latest rate, or null when there is no price or no rate to convert it with.
+    private static HoldingPrice? CustomPrice(Holding holding, IReadOnlyList<ExchangeRateHistory> series)
+    {
+        if (holding.ManualPrice is not { } typed)
+        {
+            return null;
+        }
+
+        if (holding.Currency == CurrencyConversion.HubCurrency)
+        {
+            return new HoldingPrice(typed, null, IsManual: true);
+        }
+
+        var day = CurrencyConversion.LatestDate(series);
+        var dollars = day is { } latest
+            ? CurrencyConversion.ConvertAmount(series, typed, holding.Currency, CurrencyConversion.HubCurrency, latest)
+            : null;
+        return dollars is { } value ? new HoldingPrice(value, null, IsManual: true) : null;
+    }
+
     /// <summary>The current price of every holding that has one, under <see cref="HoldingRules.PriceKey"/>.</summary>
     public static Dictionary<string, HoldingPrice> Prices(
         IEnumerable<Holding> holdings,
         IReadOnlyDictionary<string, CoinHistory> feed,
-        IReadOnlyDictionary<string, LiveTick> live)
+        IReadOnlyDictionary<string, LiveTick> live,
+        IReadOnlyList<ExchangeRateHistory> series)
     {
         var prices = new Dictionary<string, HoldingPrice>(StringComparer.Ordinal);
         foreach (var holding in holdings)
         {
-            if (Price(holding, feed, live) is { } price)
+            if (Price(holding, feed, live, series) is { } price)
             {
                 prices[HoldingRules.PriceKey(holding)] = price;
             }
@@ -96,11 +121,12 @@ public static class PortfolioValue
     public static decimal? Current(
         IEnumerable<Holding> holdings,
         IReadOnlyDictionary<string, CoinHistory> feed,
-        IReadOnlyDictionary<string, LiveTick> live)
+        IReadOnlyDictionary<string, LiveTick> live,
+        IReadOnlyList<ExchangeRateHistory> series)
     {
         var list = holdings.ToList();
         var summary = PortfolioValuation.Summarise(
-            PortfolioValuation.Value(list, Prices(list, feed, live), null));
+            PortfolioValuation.Value(list, Prices(list, feed, live, series), null));
         return summary.PricedCount == 0 ? null : summary.Value;
     }
 
@@ -114,7 +140,8 @@ public static class PortfolioValue
     public static decimal? AllLive(
         IEnumerable<Holding> holdings,
         IReadOnlyDictionary<string, CoinHistory> feed,
-        IReadOnlyDictionary<string, LiveTick> live)
+        IReadOnlyDictionary<string, LiveTick> live,
+        IReadOnlyList<ExchangeRateHistory> series)
     {
         var list = holdings.ToList();
         if (list.Count == 0 || list.Any(holding => holding.Kind == HoldingKind.Coin && !live.ContainsKey(holding.Symbol)))
@@ -122,6 +149,6 @@ public static class PortfolioValue
             return null;
         }
 
-        return Current(list, feed, live);
+        return Current(list, feed, live, series);
     }
 }

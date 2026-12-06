@@ -60,7 +60,7 @@
                     <input id="holding-name" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" data-testid="holding-name" @bind="_name" />
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label" for="holding-manual-price">@T("Price in USD")</label>
+                    <label class="form-label" for="holding-manual-price">@F("Price in {0}", _currency)</label>
                     <input id="holding-manual-price" type="number" min="0" step="any" class="form-control" data-testid="holding-manual-price" @bind="_manualPrice" />
                     <div class="form-text">@T("The price you enter is used as it is; it is not updated from a data feed.")</div>
                 </div>
@@ -94,11 +94,23 @@
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="holding-exchange">@T("Stock exchange (optional)")</label>
-                <input id="holding-exchange" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" data-testid="holding-exchange" @bind="_stockExchange" />
+                <input id="holding-exchange" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" data-testid="holding-exchange" list="holding-exchange-options" autocomplete="off" @bind="_stockExchange" />
+                <datalist id="holding-exchange-options">
+                    @foreach (var exchange in Exchanges)
+                    {
+                        <option value="@exchange" />
+                    }
+                </datalist>
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="holding-institute">@T("Institute (optional)")</label>
-                <input id="holding-institute" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" @bind="_institute" />
+                <input id="holding-institute" type="text" maxlength="@HoldingRules.MaxLabelLength" class="form-control" list="holding-institute-options" autocomplete="off" @bind="_institute" />
+                <datalist id="holding-institute-options">
+                    @foreach (var institute in Institutes)
+                    {
+                        <option value="@institute" />
+                    }
+                </datalist>
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="holding-account">@T("Account (optional)")</label>
@@ -162,6 +174,12 @@
 
     /// <summary>The known stocks of the stock data feed, which a stock holding can be picked from.</summary>
     [Parameter] public IReadOnlyList<Stock> Stocks { get; set; } = [];
+
+    /// <summary>The stock exchanges already entered in the portfolio, which the stock exchange field suggests.</summary>
+    [Parameter] public IReadOnlyList<string> Exchanges { get; set; } = [];
+
+    /// <summary>The institutes already entered in the portfolio, which the institute field suggests.</summary>
+    [Parameter] public IReadOnlyList<string> Institutes { get; set; } = [];
 
     /// <summary>The holding being edited, or null to add a new one. Going from a holding to null clears the form.</summary>
     [Parameter] public Holding? Editing { get; set; }

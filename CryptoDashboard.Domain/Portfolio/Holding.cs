@@ -1,3 +1,6 @@
+using CryptoDashboard.Domain.Economy;
+using CryptoDashboard.Domain.Stocks;
+
 namespace CryptoDashboard.Domain.Portfolio;
 
 /// <summary>The kind of asset a holding is. A coin is always priced from the data feed.</summary>
@@ -14,7 +17,8 @@ public enum HoldingKind
 /// stock data feed (e.g. "NESN.SW"), which is priced from that feed. A custom holding has no symbol: it is a stock or a
 /// fund the feed does not know, with its <see cref="Name"/> and a <see cref="ManualPrice"/> the user typed in.
 /// The purchase fields are optional; without a <see cref="CostPrice"/> the holding is valued but its profit or loss is
-/// not computed. <see cref="CostPrice"/> is in <see cref="Currency"/>, an ISO 4217 code such as "USD" or "EUR".
+/// not computed. <see cref="CostPrice"/> and, for a custom holding, <see cref="ManualPrice"/> are in <see cref="Currency"/>,
+/// an ISO 4217 code such as "USD" or "EUR".
 /// <see cref="Institute"/> and <see cref="Account"/> are optional labels for where the position is held.
 /// <see cref="Isin"/> and <see cref="StockExchange"/> are optional identifiers of a stock.
 /// </summary>
@@ -70,6 +74,29 @@ public static class HoldingRules
     /// </summary>
     public static string PriceKey(Holding holding) =>
         holding.IsCustom ? "custom:" + holding.Id.ToString("N") : holding.Symbol;
+
+    /// <summary>
+    /// The currency the holding's price is quoted in: a custom holding's own currency, the exchange currency of a
+    /// feed-priced stock, and US dollars for a coin.
+    /// </summary>
+    public static string PriceCurrency(Holding holding) =>
+        holding.IsCustom
+            ? holding.Currency
+            : holding.Kind == HoldingKind.Stock
+                ? StockCurrencies.Of(holding.Symbol)
+                : CurrencyConversion.HubCurrency;
+
+    /// <summary>
+    /// The values an entry field suggests: the distinct non-blank ones, trimmed and in alphabetical order, so a name
+    /// typed once is offered again without its case or spacing repeating it.
+    /// </summary>
+    public static IReadOnlyList<string> Suggestions(IEnumerable<string?> values) =>
+        values
+            .Where(value => !string.IsNullOrWhiteSpace(value))
+            .Select(value => value!.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(value => value, StringComparer.OrdinalIgnoreCase)
+            .ToList();
 
     /// <summary>
     /// True when two holdings describe the same position, whatever their ids: the same coin, amount, dates, prices

@@ -120,6 +120,20 @@ public class HoldingsXmlTests
     }
 
     [TestMethod]
+    public void ExportThenImport_KeepsTheCurrencyOfACustomHoldingsManualPrice()
+    {
+        var holdings = new[]
+        {
+            new Holding(Guid.NewGuid(), "", 40m, null, null, null, Name: "Index fund", ManualPrice: 131.2m, Kind: HoldingKind.Fund, Currency: "CHF"),
+        };
+
+        var imported = HoldingsXml.Import(HoldingsXml.Export(holdings), Known).Holdings[0];
+
+        Assert.AreEqual(131.2m, imported.ManualPrice);
+        Assert.AreEqual("CHF", imported.Currency);
+    }
+
+    [TestMethod]
     public void Import_ReadsAnOmittedCurrencyAsUsDollars()
     {
         var xml = "<holdings><holding symbol=\"BTCUSDT\" amount=\"1\" costPrice=\"40000\"/></holdings>";

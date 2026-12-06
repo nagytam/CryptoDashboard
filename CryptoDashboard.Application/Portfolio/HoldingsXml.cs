@@ -20,8 +20,8 @@ namespace CryptoDashboard.Application.Portfolio;
 /// Numbers use the invariant culture (a dot as the decimal separator) and dates are yyyy-MM-dd. A holding with a
 /// <c>symbol</c> is priced from the feed, and <c>kind</c> (coin, stock or fund) is taken from the feed when it is
 /// missing; a holding without one is a custom stock or fund, which needs a <c>name</c> and a <c>manualPrice</c>. Only
-/// <c>amount</c> and the symbol or the name are required; the other attributes are optional. <c>costPrice</c> is in
-/// <c>currency</c>, a three-letter code that is USD when it is missing. A file that has <c>purchasePrice</c> instead
+/// <c>amount</c> and the symbol or the name are required; the other attributes are optional. <c>costPrice</c> and a
+/// custom holding's <c>manualPrice</c> are in <c>currency</c>, a three-letter code that is USD when it is missing. A file that has <c>purchasePrice</c> instead
 /// of <c>costPrice</c> is read as a cost price in USD. A file without <c>kind</c> is read as coins, as before.
 /// </summary>
 public static class HoldingsXml
@@ -62,6 +62,11 @@ public static class HoldingsXml
             if (holding.CostPrice is { } price)
             {
                 element.Add(new XAttribute("costPrice", price.ToString(CultureInfo.InvariantCulture)));
+            }
+
+            // A custom holding's manual price is in its currency too, so the currency is written for it even without a cost.
+            if (holding.CostPrice is not null || holding.IsCustom)
+            {
                 element.Add(new XAttribute("currency", holding.Currency));
             }
 
