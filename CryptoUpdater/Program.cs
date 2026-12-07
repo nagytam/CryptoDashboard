@@ -1,3 +1,4 @@
+using CryptoDashboard.Domain.RiskFree;
 using CryptoUpdater;
 using CryptoUpdater.Market;
 
@@ -168,6 +169,12 @@ List<FredTarget> fredTargets =
 foreach (var years in new[] { 1, 5, 10, 20 })
 {
     fredTargets.Add(new FredTarget($"DGS{years}", $"USDYield{years}Y.txt.gz"));
+}
+
+// The 10-year government bond yield of each country on the risk-free rate page (OECD series, see RiskFreeCountries).
+foreach (var country in RiskFreeCountries.All)
+{
+    fredTargets.Add(new FredTarget(country.SeriesId, country.FileName));
 }
 
 // FRED's daily exchange rate series (H.10). Each is stored in the "fx" subdirectory under the series id.

@@ -26,6 +26,7 @@ Feature: Navigation
       | Bitcoin rainbow chart | Bitcoin rainbow chart |
       | Liquidations | Liquidations |
       | Paper money | Paper money |
+      | Risk-free rate | Risk-free rate |
 
   Scenario Outline: A page opens directly at its address
     Given I open the page "<route>"
@@ -58,6 +59,7 @@ Feature: Navigation
       | solana         | Solana network     |
       | chain-tvl      | Value locked by chain |
       | spot-bitcoin-etfs | Spot Bitcoin ETFs |
+      | risk-free-rates | Risk-free rate |
 
   Scenario: An unknown address explains that the page was not found
     Given I open the page "no-such-page"

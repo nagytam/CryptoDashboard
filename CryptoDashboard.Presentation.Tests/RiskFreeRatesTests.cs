@@ -42,6 +42,15 @@ public class RiskFreeRatesTests
     }
 
     [TestMethod]
+    public void Rates_HaveAnEntryForEveryCountryInTheList()
+    {
+        // A country without a file in Data/riskfree is left out silently, so the page would show fewer countries.
+        CollectionAssert.AreEquivalent(
+            RiskFreeCountries.All.Select(c => c.Code).ToArray(),
+            Rates.Select(r => r.Code).ToArray());
+    }
+
+    [TestMethod]
     public void Rates_IncludeTheUnitedStates()
     {
         Assert.IsTrue(Rates.Any(r => r.Code == "USA"));
