@@ -135,6 +135,10 @@ else
         </div>
     </section>
 
+    <PortfolioCorrelationCard Instruments="@_instruments"
+                              Holdings="@_correlationHoldings"
+                              Excluded="@_correlationExcluded" />
+
     <HoldingsTable Lines="@_lines"
                    HasHoldings="@(Data.Holdings.Count > 0)"
                    Currency="@_currency"
@@ -218,6 +222,11 @@ else
     private IReadOnlyList<PortfolioSlice<string>> _byInstitute = [];
     private IReadOnlyList<PortfolioSlice<HoldingKind>> _byKind = [];
 
+    // The correlation with the portfolio: every coin and stock that can be picked, and the holdings that make up the portfolio.
+    private IReadOnlyList<CoinHistory> _instruments = [];
+    private IReadOnlyList<WeightedHistory> _correlationHoldings = [];
+    private int _correlationExcluded;
+
     // The holding being edited, or null when the form adds a new one.
     private Holding? _editing;
     private HoldingEditor? _editor;
@@ -241,6 +250,7 @@ else
         _coins = PriceHistory.CoinsFrom(settings.DailySource).Where(coin => coin.Latest is not null).ToList();
         _stocks = StockMarket.Stocks.Where(stock => stock.Latest is not null).ToList();
         _feed = PortfolioValue.Feed(_coins, _stocks);
+        _instruments = _feed.Values.ToList();
         if (_feed.Count > 0)
         {
             _minDate = DateFormatOf(_feed.Values.Min(history => history.Candles[0].Date));
@@ -343,6 +353,15 @@ else
         _institutes = HoldingRules.Suggestions(Data.Holdings.Select(holding => holding.Institute));
         _byInstitute = PortfolioBreakdown.ByInstitute(_lines);
         _byKind = PortfolioBreakdown.ByKind(_lines);
+
+        // The correlation basket is the holdings at their current prices, even when the valuation is on a past date, so the
+        // weights are the values now. A custom holding has no price history, so it is not in the basket.
+        var now = PortfolioValuation.Value(Data.Holdings, PortfolioValue.Prices(Data.Holdings, _feed, PriceFeed.Latest, _series), null);
+        _correlationHoldings = now
+            .Where(line => line.Status == HoldingStatus.Priced && line.Value is > 0m && !line.Holding.IsCustom && _feed.ContainsKey(line.Holding.Symbol))
+            .Select(line => new WeightedHistory(_feed[line.Holding.Symbol], line.Value!.Value))
+            .ToList();
+        _correlationExcluded = Data.Holdings.Count - _correlationHoldings.Count;
     }
 
     /// <summary>

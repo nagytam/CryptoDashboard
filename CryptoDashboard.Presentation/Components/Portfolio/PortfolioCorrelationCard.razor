@@ -1,0 +1,151 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Portfolio
+@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Services
+
+@* How closely a chosen coin or stock has followed the portfolio. The page supplies the holdings, weighted by their value now. *@
+<section class="card mb-4" aria-labelledby="correlation-heading" data-testid="@TestIds.PortfolioCorrelationSection">
+    <div class="card-body">
+        <h2 class="h5" id="correlation-heading">@T("Correlation with the portfolio")</h2>
+        <p class="small text-muted">
+            @T("Pick a coin or stock to see how closely its daily moves have followed the portfolio. The portfolio is taken as its current holdings, each weighted by its value now, over the days they all have a price history.")
+        </p>
+
+        <div class="row g-3 align-items-end mb-3">
+            <div class="col-md-6 col-lg-5">
+                <label class="form-label" for="correlation-instrument">@T("Instrument")</label>
+                <select id="correlation-instrument" class="form-select" data-testid="@TestIds.PortfolioCorrelationInstrument"
+                        @bind="_symbol" @bind:after="OnInstrumentChangedAsync">
+                    <option value="">@T("Choose a coin or stock")</option>
+                    @foreach (var instrument in _options)
+                    {
+                        <option value="@instrument.Symbol">@instrument.Name (@instrument.CoinSymbol)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6 col-lg-7">
+                <div class="stat-label mb-1">@T("Period")</div>
+                <div class="btn-group segmented" role="group" aria-label="@T("Period")">
+                    @foreach (var (days, label) in Periods)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(days == _days ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(days == _days)"
+                                @onclick="() => SelectPeriod(days)">@T(label)</button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @if (_symbol.Length == 0)
+        {
+            <p class="text-muted mb-0">@T("Choose an instrument to see its correlation with the portfolio.")</p>
+        }
+        else if (Holdings.Count == 0)
+        {
+            <div class="alert alert-info mb-0">@T("Add a holding with a price to compare it with the portfolio.")</div>
+        }
+        else if (_result is not { } result)
+        {
+            <p class="text-muted mb-0">@T("Choose an instrument to see its correlation with the portfolio.")</p>
+        }
+        else
+        {
+            <dl class="row mb-0" data-testid="@TestIds.PortfolioCorrelationResult">
+                <dt class="col-sm-4">@T("Correlation")</dt>
+                <dd class="col-sm-8 mb-2"><span class="h4 mb-0">@(result.Coefficient is { } value ? value.ToString("+0.00;-0.00;0.00") : T("n/a"))</span></dd>
+
+                @if (result.Coefficient is { } coefficient)
+                {
+                    <dt class="col-sm-4">@T("Strength")</dt>
+                    <dd class="col-sm-8 mb-2">@StrengthText(PortfolioCorrelation.Strength(coefficient))</dd>
+
+                    @if (coefficient != 0m)
+                    {
+                        <dt class="col-sm-4">@T("Direction")</dt>
+                        <dd class="col-sm-8 mb-2">@(coefficient > 0m ? T("Positive") : T("Negative"))</dd>
+                    }
+                }
+
+                <dt class="col-sm-4">@T("Shared days")</dt>
+                <dd class="col-sm-8 mb-0">@result.Observations</dd>
+            </dl>
+
+            @if (result.Coefficient is null)
+            {
+                <div class="alert alert-warning mt-3 mb-0">
+                    @T("Not enough shared days, or one series does not change over them, so no correlation can be measured.")
+                </div>
+            }
+
+            @if (Excluded > 0)
+            {
+                <p class="small text-muted mt-3 mb-0">@F("Not counted, for lack of a price history or a value: {0}", Excluded)</p>
+            }
+        }
+
+        <p class="chart-hint mt-3 mb-0">
+            @T("1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Strong is 0.7 or more either way, moderate 0.4, weak 0.2. A low correlation with the portfolio suggests the instrument may spread the risk. Correlation does not show cause, and it is not a forecast.")
+        </p>
+    </div>
+</section>
+
+@code {
+    /// <summary>The periods offered, in days; null is the whole history. The labels are the ones the risk page uses.</summary>
+    private static readonly (int? Days, string Label)[] Periods =
+    [
+        (90, "Last 90 days"),
+        (365, "Last year"),
+        (null, "All history"),
+    ];
+
+    /// <summary>Every coin and stock with a price history, which the visitor can pick from.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<CoinHistory> Instruments { get; set; } = [];
+
+    /// <summary>The holdings with a price history, each with its value in US dollars, which set their weights in the portfolio.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<WeightedHistory> Holdings { get; set; } = [];
+
+    /// <summary>How many holdings are left out of <see cref="Holdings"/>, for lack of a price history or a value.</summary>
+    [Parameter] public int Excluded { get; set; }
+
+    private IReadOnlyList<CoinHistory> _options = [];
+    private string _symbol = "";
+    private int? _days = 365;
+    private Correlation? _result;
+
+    protected override void OnParametersSet()
+    {
+        _options = Instruments.OrderBy(instrument => instrument.Name, StringComparer.OrdinalIgnoreCase).ToList();
+        Compute();
+    }
+
+    private Task OnInstrumentChangedAsync()
+    {
+        Compute();
+        return Task.CompletedTask;
+    }
+
+    private void SelectPeriod(int? days)
+    {
+        _days = days;
+        Compute();
+    }
+
+    /// <summary>Correlates the chosen instrument with the portfolio over the chosen period.</summary>
+    private void Compute()
+    {
+        var instrument = _symbol.Length == 0 ? null : _options.FirstOrDefault(option => option.Symbol == _symbol);
+        _result = instrument is null || Holdings.Count == 0
+            ? null
+            : PortfolioCorrelation.Correlate(Holdings, instrument, _days);
+    }
+
+    private string StrengthText(CorrelationStrength strength) => strength switch
+    {
+        CorrelationStrength.Strong => T("Strong"),
+        CorrelationStrength.Moderate => T("Moderate"),
+        CorrelationStrength.Weak => T("Weak"),
+        _ => T("Very weak"),
+    };
+}
