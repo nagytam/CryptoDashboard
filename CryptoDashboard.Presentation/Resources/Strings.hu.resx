@@ -4828,4 +4828,58 @@
   <data name="SARON mortgages follow the Swiss Average Rate Overnight, so their rate is variable. The rates are a snapshot from bonus.ch, not live data." xml:space="preserve">
     <value>A SARON-jelzáloghitelek a Swiss Average Rate Overnight-hoz igazodnak, ezért kamatuk változó. Az adatok a bonus.ch pillanatképe, nem élő adatok.</value>
   </data>
+  <data name="Correlation with the portfolio" xml:space="preserve">
+    <value>Korreláció a portfólióval</value>
+  </data>
+  <data name="Pick a coin or stock to see how closely its daily moves have followed the portfolio. The portfolio is taken as its current holdings, each weighted by its value now, over the days they all have a price history." xml:space="preserve">
+    <value>Válasszon egy kriptovalutát vagy részvényt, hogy lássa, mennyire követték napi mozgásai a portfóliót. A portfóliót a jelenlegi állományai alkotják, mindegyik a jelenlegi értékével súlyozva, azokon a napokon, amelyekre mindegyiknek van árfolyamtörténete.</value>
+  </data>
+  <data name="Instrument" xml:space="preserve">
+    <value>Instrumentum</value>
+  </data>
+  <data name="Choose a coin or stock" xml:space="preserve">
+    <value>Válasszon kriptovalutát vagy részvényt</value>
+  </data>
+  <data name="Choose an instrument to see its correlation with the portfolio." xml:space="preserve">
+    <value>Válasszon egy instrumentumot, hogy lássa a portfólióval való korrelációját.</value>
+  </data>
+  <data name="Add a holding with a price to compare it with the portfolio." xml:space="preserve">
+    <value>Adjon hozzá egy árfolyammal rendelkező állományt, hogy összehasonlíthassa a portfólióval.</value>
+  </data>
+  <data name="Not enough shared days, or one series does not change over them, so no correlation can be measured." xml:space="preserve">
+    <value>Nincs elég közös nap, vagy az egyik sorozat nem változik rajtuk, ezért nem mérhető korreláció.</value>
+  </data>
+  <data name="Strength" xml:space="preserve">
+    <value>Erősség</value>
+  </data>
+  <data name="Direction" xml:space="preserve">
+    <value>Irány</value>
+  </data>
+  <data name="Shared days" xml:space="preserve">
+    <value>Közös napok</value>
+  </data>
+  <data name="Strong" xml:space="preserve">
+    <value>Erős</value>
+  </data>
+  <data name="Moderate" xml:space="preserve">
+    <value>Közepes</value>
+  </data>
+  <data name="Weak" xml:space="preserve">
+    <value>Gyenge</value>
+  </data>
+  <data name="Very weak" xml:space="preserve">
+    <value>Nagyon gyenge</value>
+  </data>
+  <data name="Positive" xml:space="preserve">
+    <value>Pozitív</value>
+  </data>
+  <data name="Negative" xml:space="preserve">
+    <value>Negatív</value>
+  </data>
+  <data name="Not counted, for lack of a price history or a value: {0}" xml:space="preserve">
+    <value>Nem számít bele, mert nincs árfolyamtörténete vagy értéke: {0}</value>
+  </data>
+  <data name="1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Strong is 0.7 or more either way, moderate 0.4, weak 0.2. A low correlation with the portfolio suggests the instrument may spread the risk. Correlation does not show cause, and it is not a forecast." xml:space="preserve">
+    <value>Az 1 azt jelenti, hogy a kettő együtt mozog, a -1 azt, hogy ellentétes irányba, a 0 közeli értékek pedig csekély lineáris kapcsolatot. Erős a 0,7 vagy annál nagyobb abszolút érték, közepes a 0,4, gyenge a 0,2. A portfólióval való alacsony korreláció arra utal, hogy az instrumentum csökkentheti a kockázatot. A korreláció nem mutat okot, és nem előrejelzés.</value>
+  </data>
 </root>

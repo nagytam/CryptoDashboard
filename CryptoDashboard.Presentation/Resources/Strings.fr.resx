@@ -4828,4 +4828,58 @@
   <data name="SARON mortgages follow the Swiss Average Rate Overnight, so their rate is variable. The rates are a snapshot from bonus.ch, not live data." xml:space="preserve">
     <value>Les hypothèques SARON suivent le Swiss Average Rate Overnight, leur taux est donc variable. Les taux sont un instantané de bonus.ch, pas des données en direct.</value>
   </data>
+  <data name="Correlation with the portfolio" xml:space="preserve">
+    <value>Corrélation avec le portefeuille</value>
+  </data>
+  <data name="Pick a coin or stock to see how closely its daily moves have followed the portfolio. The portfolio is taken as its current holdings, each weighted by its value now, over the days they all have a price history." xml:space="preserve">
+    <value>Choisissez une crypto-monnaie ou une action pour voir à quel point ses variations quotidiennes ont suivi le portefeuille. Le portefeuille est pris comme ses avoirs actuels, chacun pondéré par sa valeur actuelle, sur les jours où tous ont un historique de cours.</value>
+  </data>
+  <data name="Instrument" xml:space="preserve">
+    <value>Instrument</value>
+  </data>
+  <data name="Choose a coin or stock" xml:space="preserve">
+    <value>Choisir une crypto-monnaie ou une action</value>
+  </data>
+  <data name="Choose an instrument to see its correlation with the portfolio." xml:space="preserve">
+    <value>Choisissez un instrument pour voir sa corrélation avec le portefeuille.</value>
+  </data>
+  <data name="Add a holding with a price to compare it with the portfolio." xml:space="preserve">
+    <value>Ajoutez un avoir avec un cours pour le comparer au portefeuille.</value>
+  </data>
+  <data name="Not enough shared days, or one series does not change over them, so no correlation can be measured." xml:space="preserve">
+    <value>Pas assez de jours communs, ou une série ne varie pas sur ces jours, donc aucune corrélation ne peut être mesurée.</value>
+  </data>
+  <data name="Strength" xml:space="preserve">
+    <value>Force</value>
+  </data>
+  <data name="Direction" xml:space="preserve">
+    <value>Sens</value>
+  </data>
+  <data name="Shared days" xml:space="preserve">
+    <value>Jours communs</value>
+  </data>
+  <data name="Strong" xml:space="preserve">
+    <value>Forte</value>
+  </data>
+  <data name="Moderate" xml:space="preserve">
+    <value>Moyenne</value>
+  </data>
+  <data name="Weak" xml:space="preserve">
+    <value>Faible</value>
+  </data>
+  <data name="Very weak" xml:space="preserve">
+    <value>Très faible</value>
+  </data>
+  <data name="Positive" xml:space="preserve">
+    <value>Positif</value>
+  </data>
+  <data name="Negative" xml:space="preserve">
+    <value>Négatif</value>
+  </data>
+  <data name="Not counted, for lack of a price history or a value: {0}" xml:space="preserve">
+    <value>Non comptés, faute d'historique de cours ou de valeur : {0}</value>
+  </data>
+  <data name="1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Strong is 0.7 or more either way, moderate 0.4, weak 0.2. A low correlation with the portfolio suggests the instrument may spread the risk. Correlation does not show cause, and it is not a forecast." xml:space="preserve">
+    <value>1 signifie que les deux évoluent ensemble, -1 qu'elles évoluent en sens opposé, et des valeurs proches de 0 un faible lien linéaire. Forte correspond à 0,7 ou plus dans un sens ou l'autre, moyenne à 0,4, faible à 0,2. Une faible corrélation avec le portefeuille suggère que l'instrument peut diversifier le risque. La corrélation ne montre pas de cause et n'est pas une prévision.</value>
+  </data>
 </root>
