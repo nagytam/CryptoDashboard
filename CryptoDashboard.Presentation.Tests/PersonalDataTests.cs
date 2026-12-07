@@ -54,20 +54,22 @@ public class PersonalDataTests
     {
         public Dictionary<string, string> Items { get; } = [];
 
-        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) => Invoke<TValue>(identifier, args);
+#pragma warning disable BL0016 // The fake answers in memory; no real JS interop call is made, so try/catch guarding does not apply.
+        public ValueTask<TValue> InvokeAsync<TValue>(string identifier, object?[]? args) => Answer<TValue>(Items, identifier, args);
 
         public ValueTask<TValue> InvokeAsync<TValue>(string identifier, CancellationToken cancellationToken, object?[]? args) =>
-            Invoke<TValue>(identifier, args);
+            Answer<TValue>(Items, identifier, args);
+#pragma warning restore BL0016
 
-        private ValueTask<TValue> Invoke<TValue>(string identifier, object?[]? args)
+        private static ValueTask<TValue> Answer<TValue>(Dictionary<string, string> items, string identifier, object?[]? args)
         {
             switch (identifier)
             {
                 case "localStorage.getItem":
                     var key = (string)args![0]!;
-                    return ValueTask.FromResult((TValue)(object?)(Items.TryGetValue(key, out var value) ? value : null)!);
+                    return ValueTask.FromResult((TValue)(object?)(items.TryGetValue(key, out var value) ? value : null)!);
                 case "localStorage.setItem":
-                    Items[(string)args![0]!] = (string)args[1]!;
+                    items[(string)args![0]!] = (string)args[1]!;
                     return ValueTask.FromResult((TValue)(object?)null!);
                 default:
                     throw new InvalidOperationException($"Unexpected JavaScript call: {identifier}");
