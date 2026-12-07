@@ -141,6 +141,9 @@ public static class TestIds
     public const string MortgageStats = "mortgage-rates-stats";
     public const string MortgageTable = "mortgage-rates-table";
     public const string MortgageRelatedRates = "mortgage-rates-related-rates";
+    public const string MortgageSaronCard = "mortgage-rates-saron-card";
+    public const string MortgageSaronAsOf = "mortgage-rates-saron-as-of";
+    public const string MortgageSaronTable = "mortgage-rates-saron-table";
     public const string PensionFundsHeading = "pension-funds-heading";
     public const string PensionFundsAsOf = "pension-funds-as-of";
     public const string PensionFundsStats = "pension-funds-stats";

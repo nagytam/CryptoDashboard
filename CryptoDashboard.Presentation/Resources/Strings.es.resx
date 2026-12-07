@@ -4813,4 +4813,19 @@
   <data name="How far each coin has moved and how far it has fallen, from its daily history. Volatility is the yearly spread of the daily returns. Max drawdown is the largest fall from an earlier peak. The Sharpe ratio is the yearly return above the 1-year US Treasury yield, divided by the volatility. A past record is not a forecast." xml:space="preserve">
     <value>Cuánto se ha movido cada moneda y cuánto ha caído, según su historial diario. La volatilidad es la dispersión anual de los rendimientos diarios. La caída máxima es la mayor bajada desde un máximo anterior. El ratio de Sharpe es el rendimiento anual por encima del rendimiento del Tesoro de EE. UU. a 1 año, dividido por la volatilidad. Un historial pasado no es una previsión.</value>
   </data>
+  <data name="SARON mortgages" xml:space="preserve">
+    <value>Hipotecas SARON</value>
+  </data>
+  <data name="No SARON mortgage rates are embedded in this build." xml:space="preserve">
+    <value>Esta versión no incluye tipos hipotecarios SARON.</value>
+  </data>
+  <data name="Ten best SARON rates from bonus.ch, shown on {0}." xml:space="preserve">
+    <value>Los diez mejores tipos SARON de bonus.ch, mostrados el {0}.</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Producto</value>
+  </data>
+  <data name="SARON mortgages follow the Swiss Average Rate Overnight, so their rate is variable. The rates are a snapshot from bonus.ch, not live data." xml:space="preserve">
+    <value>Las hipotecas SARON siguen el Swiss Average Rate Overnight, por lo que su tipo es variable. Los tipos son una instantánea de bonus.ch, no datos en directo.</value>
+  </data>
 </root>

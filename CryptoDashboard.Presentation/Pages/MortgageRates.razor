@@ -6,6 +6,7 @@
 @using CryptoDashboard.Domain.RiskFree
 @using CryptoDashboard.Services
 @inject IMortgageOfferings Offerings
+@inject ISaronMortgageOfferings SaronOfferings
 @inject IRiskFreeRates RiskFree
 
 <PageTitle>@T("Mortgage rates") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
@@ -118,6 +119,54 @@ else
         </div>
     </div>
 
+    <div class="card mb-4" data-testid="@TestIds.MortgageSaronCard">
+        <div class="card-body">
+            <h2 class="h5">@T("SARON mortgages")</h2>
+            @if (_saron.Count == 0)
+            {
+                <div class="alert alert-info mb-0">@T("No SARON mortgage rates are embedded in this build.")</div>
+            }
+            else
+            {
+                <p class="small text-muted mb-2" data-testid="@TestIds.MortgageSaronAsOf">@F("Ten best SARON rates from bonus.ch, shown on {0}.", _saronAsOf.ToString("d MMMM yyyy", CultureInfo.CurrentCulture))</p>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0" data-testid="@TestIds.MortgageSaronTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">@T("Provider")</th>
+                                <th scope="col">@T("Product")</th>
+                                <th scope="col" style="width: 30%;">@T("Rate")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var index = 0; index < _saron.Count; index++)
+                            {
+                                var entry = _saron[index];
+                                <tr>
+                                    <td class="text-muted">@(index + 1)</td>
+                                    <th scope="row" class="fw-normal">@entry.Provider</th>
+                                    <td class="text-muted">@entry.Product</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="text-nowrap" style="min-width: 4.5rem;">@Percent(entry.RatePercent)</span>
+                                            <div class="progress flex-grow-1" style="height: .5rem;" aria-hidden="true">
+                                                <div class="progress-bar" style="width: @SaronWidth(entry.RatePercent)%;"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            <p class="small text-muted mt-2 mb-0">
+                @T("SARON mortgages follow the Swiss Average Rate Overnight, so their rate is variable. The rates are a snapshot from bonus.ch, not live data.")
+            </p>
+        </div>
+    </div>
+
     <div class="card mb-4" data-testid="@TestIds.MortgageRelatedRates">
         <div class="card-body">
             <h2 class="h5">@T("Related rates")</h2>
@@ -161,6 +210,8 @@ else
     private IReadOnlyList<MortgageOffer> _offers = [];
     private IReadOnlyList<int> _fixedTerms = [];
     private DateOnly _asOf;
+    private IReadOnlyList<SaronMortgageOffer> _saron = [];
+    private DateOnly _saronAsOf;
     private CountryRiskFreeRate? _swissBond;
 
     // The term in years, or 0 for the variable rate.
@@ -180,7 +231,19 @@ else
             .Where(years => _offers.Any(offer => offer.FixedRatesPercent.ContainsKey(years)))
             .ToList();
         _swissBond = RiskFree.Latest.FirstOrDefault(rate => rate.Code == "CHE");
+        RankSaron();
         Rank();
+    }
+
+    /// <summary>Ranks the SARON offers, the lowest rate first.</summary>
+    private void RankSaron()
+    {
+        var saron = SaronOfferings.For(MortgageSources.Bonus.Name);
+        _saronAsOf = saron?.AsOf ?? default;
+        _saron = (saron?.Offers ?? [])
+            .OrderBy(offer => offer.RatePercent)
+            .ThenBy(offer => offer.Provider, StringComparer.CurrentCulture)
+            .ToList();
     }
 
     private void OnTermChanged(ChangeEventArgs args)
@@ -220,4 +283,10 @@ else
 
     private decimal Width(decimal ratePercent) =>
         _highest.RatePercent > 0m ? Math.Round(ratePercent / _highest.RatePercent * 100m, 1) : 0m;
+
+    private decimal SaronWidth(decimal ratePercent)
+    {
+        var highest = _saron.Count == 0 ? 0m : _saron[^1].RatePercent;
+        return highest > 0m ? Math.Round(ratePercent / highest * 100m, 1) : 0m;
+    }
 }

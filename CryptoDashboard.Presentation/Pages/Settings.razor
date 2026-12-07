@@ -304,7 +304,7 @@ else if (_tab == SettingsTab.DataSources)
 
             <p class="mb-0" data-testid="@TestIds.SettingsMortgageSourceList">
                 <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in MortgageOptions.Take(1))
+                @foreach (var source in MortgageOptions)
                 {
                     @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
                 }

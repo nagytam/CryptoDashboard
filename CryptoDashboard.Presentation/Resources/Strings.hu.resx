@@ -4813,4 +4813,19 @@
   <data name="How far each coin has moved and how far it has fallen, from its daily history. Volatility is the yearly spread of the daily returns. Max drawdown is the largest fall from an earlier peak. The Sharpe ratio is the yearly return above the 1-year US Treasury yield, divided by the volatility. A past record is not a forecast." xml:space="preserve">
     <value>Mennyit mozgott az egyes kriptovaluták, és mennyit estek vissza a napi előzményeik alapján. A volatilitás a napi hozamok éves szóródása. A maximális visszaesés a legnagyobb esés egy korábbi csúcsról. A Sharpe-mutató az éves hozam és az 1 éves amerikai állampapír hozamának különbsége, osztva a volatilitással. A múltbeli adat nem előrejelzés.</value>
   </data>
+  <data name="SARON mortgages" xml:space="preserve">
+    <value>SARON-jelzáloghitelek</value>
+  </data>
+  <data name="No SARON mortgage rates are embedded in this build." xml:space="preserve">
+    <value>Ebben a verzióban nincsenek beágyazott SARON jelzálogkamatok.</value>
+  </data>
+  <data name="Ten best SARON rates from bonus.ch, shown on {0}." xml:space="preserve">
+    <value>A bonus.ch tíz legjobb SARON kamata, {0} állapot szerint.</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Termék</value>
+  </data>
+  <data name="SARON mortgages follow the Swiss Average Rate Overnight, so their rate is variable. The rates are a snapshot from bonus.ch, not live data." xml:space="preserve">
+    <value>A SARON-jelzáloghitelek a Swiss Average Rate Overnight-hoz igazodnak, ezért kamatuk változó. Az adatok a bonus.ch pillanatképe, nem élő adatok.</value>
+  </data>
 </root>
