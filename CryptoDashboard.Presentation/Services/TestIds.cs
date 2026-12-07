@@ -112,6 +112,7 @@ public static class TestIds
     public const string RiskFreeLegend = "risk-free-legend";
     public const string RiskFreeTable = "risk-free-table";
     public const string RiskFreeAsOf = "risk-free-as-of";
+    public const string RiskFreeStale = "risk-free-stale";
     public const string PageError = "page-error";
 
     // Säule 3a page

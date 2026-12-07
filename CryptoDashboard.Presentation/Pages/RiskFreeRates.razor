@@ -26,6 +26,11 @@
 }
 else
 {
+    @if (_stale)
+    {
+        <div class="alert alert-warning mb-4" data-testid="@TestIds.RiskFreeStale">@T("These figures are more than two months old.")</div>
+    }
+
     <div class="card mb-4">
         <div class="card-body">
             <div class="d-flex flex-wrap gap-3 mb-3" data-testid="@TestIds.RiskFreeLegend">
@@ -94,6 +99,7 @@ else
     private Dictionary<string, CountryRiskFreeRate> _byCode = [];
     private IReadOnlyList<CountryRiskFreeRate> _byYield = [];
     private DateOnly _asOf;
+    private bool _stale;
 
     protected override void OnInitialized()
     {
@@ -104,6 +110,7 @@ else
             .ThenBy(r => r.Name, StringComparer.CurrentCulture)
             .ToList();
         _asOf = _rates.Count > 0 ? _rates.Max(r => r.Date) : default;
+        _stale = _rates.Count > 0 && RiskFreshness.IsStale(_asOf, DateOnly.FromDateTime(DateTime.UtcNow));
     }
 
     /// <summary>The colour band of a yield: 0 is under 2 %, then 2 % steps up to 8 % and over, which is band 4.</summary>

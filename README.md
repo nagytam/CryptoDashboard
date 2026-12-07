@@ -95,6 +95,8 @@ The run also downloads the US Treasury's constant maturity yields of 1, 5, 10 an
 `DGS10` and `DGS20`, percent per year) into `USDYield1Y.txt.gz`, `USDYield5Y.txt.gz`, `USDYield10Y.txt.gz` and
 `USDYield20Y.txt.gz`. They are the risk-free benchmark and are read through `IRiskFreeRateHistory`.
 
+The run also downloads the 10-year government bond yield of 32 countries (FRED series `IRLTLT01<country>M156N`, the OECD long-term government bond yields, monthly, percent per year) into `riskfree/<CODE>.txt.gz`, one file per country under `CryptoDashboard.Infrastructure/Data/riskfree`. The countries are listed in `RiskFreeCountries` (`CryptoDashboard.Domain/RiskFree`). The Risk-free rate page shows the latest observation of each, read through `IRiskFreeRates`, and warns when it is more than two months old.
+
 The run also keeps the **commodity futures** up to date, from Yahoo Finance: the 10 most common commodities, crude oil (WTI,
 `CL=F`), Brent crude (`BZ=F`), natural gas (`NG=F`), gold (`GC=F`), silver (`SI=F`), copper (`HG=F`), platinum (`PL=F`),
 palladium (`PA=F`), corn (`ZC=F`) and wheat (`ZW=F`). Each is the front-month contract, so the series rolls at each expiry and

@@ -25,6 +25,8 @@
     <EmbeddedResource Include="Data\coinbase\*.txt.gz" LogicalName="coinbase/%(Filename)%(Extension)" />
     <!-- Daily US dollar exchange rates from FRED, in the "fx" subdirectory, e.g. "fx/DEXUSEU.txt.gz". -->
     <EmbeddedResource Include="Data\fx\*.txt.gz" LogicalName="fx/%(Filename)%(Extension)" />
+    <!-- The 10-year government bond yield of each country, from FRED, in the "riskfree" folder (see RiskFreeCountries). -->
+    <EmbeddedResource Include="Data\riskfree\*.txt.gz" LogicalName="riskfree/%(Filename)%(Extension)" />
     <!-- Stock market files from Yahoo Finance, in the "stocks" folder: the company list and one candle file per company. -->
     <EmbeddedResource Include="Data\stocks\*.txt.gz" LogicalName="stocks/%(Filename)%(Extension)" />
     <!-- The largest holder of each coin, from XRPScan and Blockscout, in the "holders" folder. -->
