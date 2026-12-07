@@ -4840,6 +4840,12 @@
   <data name="Choose a coin or stock" xml:space="preserve">
     <value>Válasszon kriptovalutát vagy részvényt</value>
   </data>
+  <data name="Find the best instrument" xml:space="preserve">
+    <value>Legjobb instrumentum keresése</value>
+  </data>
+  <data name="No instrument has a measurable correlation with the portfolio over this period." xml:space="preserve">
+    <value>Egyetlen instrumentumnak sincs mérhető korrelációja a portfólióval ebben az időszakban.</value>
+  </data>
   <data name="Choose an instrument to see its correlation with the portfolio." xml:space="preserve">
     <value>Válasszon egy instrumentumot, hogy lássa a portfólióval való korrelációját.</value>
   </data>

@@ -27,6 +27,7 @@ public static class TestIds
     public const string PortfolioCorrelationSection = "portfolio-correlation-section";
     public const string PortfolioCorrelationInstrument = "portfolio-correlation-instrument";
     public const string PortfolioCorrelationResult = "portfolio-correlation-result";
+    public const string PortfolioCorrelationFindBest = "portfolio-correlation-find-best";
     public const string RiskStatisticsHeading = "risk-statistics-heading";
     public const string RiskStatisticsTable = "risk-statistics-table";
 

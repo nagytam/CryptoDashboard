@@ -54,6 +54,31 @@ public class PortfolioCorrelationTests
     }
 
     [TestMethod]
+    public void MostNegative_PicksTheInstrumentWithTheLowestCorrelation()
+    {
+        var holding = Coin("BTC", i => i % 2 == 0 ? 100m : 110m);
+        var same = Coin("ETH", i => i % 2 == 0 ? 100m : 111m);
+        var opposite = Coin("GLD", i => i % 2 == 0 ? 110m : 100m);
+        var unrelated = Coin("XAU", i => 100m + i * i);
+
+        var best = PortfolioCorrelation.MostNegative([new WeightedHistory(holding, 1000m)], [same, opposite, unrelated], null);
+
+        Assert.IsNotNull(best);
+        Assert.AreEqual("GLD", best.Value.Instrument.Symbol);
+        Assert.AreEqual(-1m, best.Value.Correlation.Coefficient!.Value, 1e-9m);
+    }
+
+    [TestMethod]
+    public void MostNegative_NoInstrumentCanBeMeasured_IsNull()
+    {
+        var holding = Coin("BTC", i => 100m + i);
+        var flat = Coin("USDT", _ => 1m);
+
+        Assert.IsNull(PortfolioCorrelation.MostNegative([new WeightedHistory(holding, 1000m)], [flat], null));
+        Assert.IsNull(PortfolioCorrelation.MostNegative([], [flat], null));
+    }
+
+    [TestMethod]
     public void BasketReturns_WeightsEachHoldingByItsValue()
     {
         // The first holding is worth three times the second, so its 10% a day counts three times as much as their 2%.
