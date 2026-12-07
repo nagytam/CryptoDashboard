@@ -10,7 +10,7 @@ internal sealed record CandleTarget(ICandleSource Source, string Directory);
 internal sealed record FredTarget(string SeriesId, string FileName);
 
 /// <summary>
-/// Runs one update: every coin from each candle source, the stock market, the stock indices, the largest holders, the Säule 3a account rates, the mortgage rates, then every FRED series. A failure in one item is logged and the
+/// Runs one update: every coin from each candle source, the stock market, the stock indices, the largest holders, the Säule 3a account rates, the mortgage rates, the SARON mortgage rates, then every FRED series. A failure in one item is logged and the
 /// run goes on with the next one. When any stored data changed, the UTC time of the run is written to updated.txt.
 /// </summary>
 internal sealed class UpdateRunner(
@@ -25,6 +25,7 @@ internal sealed class UpdateRunner(
     LargestHolderUpdater holderUpdater,
     Pillar3aRatesUpdater pillar3aUpdater,
     MortgageOfferingsUpdater mortgageUpdater,
+    SaronMortgageOfferingsUpdater saronUpdater,
     MarketDataUpdater marketUpdater)
 {
     private const string UpdatedFileName = "updated.txt";
@@ -160,6 +161,17 @@ internal sealed class UpdateRunner(
         {
             failures++;
             Console.Error.WriteLine($"[mortgages] failed: {ex.Message}");
+        }
+
+        // The SARON mortgage rates that bonus.ch lists. A failure leaves the stored file as it was.
+        try
+        {
+            anyChanged |= await saronUpdater.UpdateAsync(Path.Combine(outputDirectory, MortgagesDirectoryName));
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[saron] failed: {ex.Message}");
         }
 
         // The mempool, Ethereum, supply, derivatives, sentiment, stablecoin and security figures. A failed source keeps its stored file.

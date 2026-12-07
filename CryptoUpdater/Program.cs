@@ -108,6 +108,11 @@ using CryptoUpdater.Market;
 //   Provider;Fixed1Y;...;Fixed15Y;Variable;AsOf
 //   acrevis Bank;;1.85;1.90;...;2.10;;2.75;2026-12-04
 //
+// The SARON mortgage rates that bonus.ch lists (the ten best): one row per offer in mortgages/SaronMortgageOfferings.txt.gz:
+//
+//   Provider;Product;RatePercent;AsOf
+//   PostFinance;SARON 3 Jahre;1.000;2026-12-07
+//
 // The market sources (CryptoUpdater/Market, see MarketDataUpdater). Each is one file, gzip-compressed, with a header line:
 //   network/BitcoinMempool.txt.gz   mempool.space: one snapshot a day of the fee tiers, the mempool and the Lightning Network.
 //     Date;FastestFeeSatVb;HalfHourFeeSatVb;HourFeeSatVb;EconomyFeeSatVb;MempoolTransactions;MempoolVsizeMvb;LightningNodes;LightningChannels;LightningCapacityBtc
@@ -217,5 +222,5 @@ var commodityUpdater = new CommodityUpdater(
 // The Bitcoin network figures from blockchain.info, in network/BitcoinNetwork.txt.gz.
 var networkUpdater = new BitcoinNetworkUpdater(http);
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, commodityUpdater, networkUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http), new MarketDataUpdater(outputDir, http));
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, commodityUpdater, networkUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http), new SaronMortgageOfferingsUpdater(http), new MarketDataUpdater(outputDir, http));
 return await runner.RunAsync(symbols, candleTargets, fredTargets);

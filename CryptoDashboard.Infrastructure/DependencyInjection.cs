@@ -103,6 +103,7 @@ public static class DependencyInjection
         services.AddSingleton<IRiskFreeRates, EmbeddedCountryRiskFreeRates>();
         services.AddSingleton<IPillar3aAccounts, EmbeddedPillar3aAccounts>();
         services.AddSingleton<IMortgageOfferings, EmbeddedMortgageOfferings>();
+        services.AddSingleton<ISaronMortgageOfferings, EmbeddedSaronMortgageOfferings>();
         services.AddSingleton<IBankCryptoPolicies, EmbeddedBankCryptoPolicies>();
         services.AddSingleton<IPensionFundRates, EmbeddedPensionFundRates>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();

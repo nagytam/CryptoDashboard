@@ -14,5 +14,13 @@ public static class MortgageSources
         "VermögensZentrum",
         "https://www.vermoegenszentrum.ch/finanzrechner-und-vergleiche/aktuelle-hypothekarzinsen-im-vergleich");
 
-    public static readonly IReadOnlyList<MortgageSource> All = [VermogensZentrum];
+    /// <summary>
+    /// CryptoUpdater downloads the SARON mortgage rates that bonus.ch lists, and writes them to the mortgages folder.
+    /// The page lists the ten best SARON rates.
+    /// </summary>
+    public static readonly MortgageSource Bonus = new(
+        "bonus.ch",
+        "https://www.bonus.ch/Hypothek/Listen-Hypothekenzinsen-Vergleich-Zinssaetze.aspx");
+
+    public static readonly IReadOnlyList<MortgageSource> All = [VermogensZentrum, Bonus];
 }
