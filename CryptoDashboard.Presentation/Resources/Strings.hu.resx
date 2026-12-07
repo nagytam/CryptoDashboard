@@ -2143,8 +2143,8 @@
   <data name="The first answer is the slowest, because the model is loaded into memory." xml:space="preserve">
     <value>Az első válasz a leglassabb, mert a modell ekkor töltődik be a memóriába.</value>
   </data>
-  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
-    <value>Az előrejelzési oldal egy coin múltbeli napi záróárainak illesztett statisztikai modellt mutat. Nem ismeri a híreket, eseményeket és a piaci körülményeket. A sávja a közelmúltbeli volatilitás becslése, nem garancia a jövőbeli árra, és az oldal nem mutatja, mennyire volt pontos a modell a múltban.</value>
+  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy." xml:space="preserve">
+    <value>Az előrejelzési oldal egy statisztikai modellt mutat, amelyet egy coin múltbeli napi záróárainak illesztettek. Nem tud a hírekről, eseményekről vagy a piaci körülményekről. A sáv a közelmúltbeli volatilitás becslése, nem garancia arra, hol lesz az ár. Az oldal a modell múltbeli pontosságát is mutatja visszatesztekből; ez az előzmény korlátozott, és nem garantálja a jövőbeli pontosságot.</value>
   </data>
   <data name="The grid loads rows as you scroll." xml:space="preserve">
     <value>A táblázat görgetés közben tölti be a sorokat.</value>
@@ -2476,8 +2476,8 @@
   <data name="Versus latest close" xml:space="preserve">
     <value>Az utolsó záróárhoz képest</value>
   </data>
-  <data name="Volume (USDT)" xml:space="preserve">
-    <value>Forgalom (USDT)</value>
+  <data name="Volume (coins)" xml:space="preserve">
+    <value>Forgalom (coin)</value>
   </data>
   <data name="Vulnerable to quantum" xml:space="preserve">
     <value>Kvantum-sebezhető</value>
