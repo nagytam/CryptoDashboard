@@ -4888,4 +4888,190 @@
   <data name="1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Strong is 0.7 or more either way, moderate 0.4, weak 0.2. A low correlation with the portfolio suggests the instrument may spread the risk. Correlation does not show cause, and it is not a forecast." xml:space="preserve">
     <value>Az 1 azt jelenti, hogy a kettő együtt mozog, a -1 azt, hogy ellentétes irányba, a 0 közeli értékek pedig csekély lineáris kapcsolatot. Erős a 0,7 vagy annál nagyobb abszolút érték, közepes a 0,4, gyenge a 0,2. A portfólióval való alacsony korreláció arra utal, hogy az instrumentum csökkentheti a kockázatot. A korreláció nem mutat okot, és nem előrejelzés.</value>
   </data>
+  <data name="Above a risk-free rate of {0}% a year" xml:space="preserve">
+    <value>A kockázatmentes kamatláb ({0}% évente) felett</value>
+  </data>
+  <data name="Add a holding to record its income." xml:space="preserve">
+    <value>Adjon hozzá egy pozíciót, hogy rögzíthesse a hozamait.</value>
+  </data>
+  <data name="Add a holding with a price history to see its value over time." xml:space="preserve">
+    <value>Adjon hozzá egy árfolyamtörténettel rendelkező pozíciót, hogy lássa az értékét az idő függvényében.</value>
+  </data>
+  <data name="Add a holding with a price history to see the risk of the portfolio." xml:space="preserve">
+    <value>Adjon hozzá egy árfolyamtörténettel rendelkező pozíciót, hogy lássa a portfólió kockázatát.</value>
+  </data>
+  <data name="Annualised standard deviation of the daily returns" xml:space="preserve">
+    <value>A napi hozamok éves szórása</value>
+  </data>
+  <data name="Choose a holding" xml:space="preserve">
+    <value>Válasszon pozíciót</value>
+  </data>
+  <data name="Choose the holding that paid the income." xml:space="preserve">
+    <value>Válassza ki azt a pozíciót, amely a jövedelmet fizette.</value>
+  </data>
+  <data name="Concentration" xml:space="preserve">
+    <value>Koncentráció</value>
+  </data>
+  <data name="Covers {0} of {1} holdings. The others have no purchase date or cost price, so they are left out." xml:space="preserve">
+    <value>{1} pozícióból {0} szerepel. A többinek nincs vásárlási dátuma vagy költségára, ezért kimaradnak.</value>
+  </data>
+  <data name="Delete the payment of {0}" xml:space="preserve">
+    <value>A(z) {0}-i kifizetés törlése</value>
+  </data>
+  <data name="Delete this payment?" xml:space="preserve">
+    <value>Törli ezt a kifizetést?</value>
+  </data>
+  <data name="Dividend" xml:space="preserve">
+    <value>Osztalék</value>
+  </data>
+  <data name="Each day, the current holdings are valued at their close, as on the valuation page. A holding is left out of the days before it was bought, and a custom holding is left out of the whole line, since it has no past price." xml:space="preserve">
+    <value>Minden napon a jelenlegi pozíciókat a záróárfolyamukon értékeljük, ahogy az értékelési oldalon. Egy pozíció a vásárlása előtti napokból kimarad, az egyéni pozíció pedig az egész görbéből, mert nincs múltbeli ára.</value>
+  </data>
+  <data name="Each payment at the exchange rate of its day" xml:space="preserve">
+    <value>Minden kifizetés az adott napi árfolyamon</value>
+  </data>
+  <data name="Enter the amount of the payment." xml:space="preserve">
+    <value>Adja meg a kifizetés összegét.</value>
+  </data>
+  <data name="Enter the date of the payment." xml:space="preserve">
+    <value>Adja meg a kifizetés dátumát.</value>
+  </data>
+  <data name="From a peak to the lowest point after it" xml:space="preserve">
+    <value>A csúcstól a következő mélypontig</value>
+  </data>
+  <data name="From {0} to {1}, {2} days" xml:space="preserve">
+    <value>{0}-tól {1}-ig, {2} nap</value>
+  </data>
+  <data name="Give each holding you want to balance a target share. The targets must add up to 100%. The trades bring the holdings to those shares among themselves, so the total they make up stays the same. A holding without a target is left alone." xml:space="preserve">
+    <value>Adjon minden kiegyensúlyozni kívánt pozíciónak célarányt. A céloknak 100%-ot kell kitenniük. A tranzakciók ezekre az arányokra hozzák a pozíciókat egymás között, így az összérték nem változik. A cél nélküli pozíciót nem érinti.</value>
+  </data>
+  <data name="Income" xml:space="preserve">
+    <value>Hozamok</value>
+  </data>
+  <data name="Income by holding" xml:space="preserve">
+    <value>Hozamok pozíciónként</value>
+  </data>
+  <data name="Income in the last year" xml:space="preserve">
+    <value>Hozamok az elmúlt évben</value>
+  </data>
+  <data name="Income in {0}" xml:space="preserve">
+    <value>Hozamok ({0})</value>
+  </data>
+  <data name="Income of the last year as a share of the value now" xml:space="preserve">
+    <value>Az elmúlt év hozamai a jelenlegi érték arányában</value>
+  </data>
+  <data name="Income payments" xml:space="preserve">
+    <value>Kifizetések</value>
+  </data>
+  <data name="Interest" xml:space="preserve">
+    <value>Kamat</value>
+  </data>
+  <data name="Kind" xml:space="preserve">
+    <value>Típus</value>
+  </data>
+  <data name="Largest fall" xml:space="preserve">
+    <value>Legnagyobb esés</value>
+  </data>
+  <data name="Money-weighted return" xml:space="preserve">
+    <value>Pénzsúlyozott hozam</value>
+  </data>
+  <data name="No days are in the chosen period." xml:space="preserve">
+    <value>A kiválasztott időszakban nincs nap.</value>
+  </data>
+  <data name="No income recorded yet." xml:space="preserve">
+    <value>Még nincs rögzített hozam.</value>
+  </data>
+  <data name="Not enough data to compute it. Each holding needs a purchase date and a cost price, and the cash flows must include both money in and money back." xml:space="preserve">
+    <value>Nincs elég adat a számításhoz. Minden pozícióhoz vásárlási dátum és költségár kell, a pénzmozgásoknak pedig befektetést és visszafizetést is tartalmazniuk kell.</value>
+  </data>
+  <data name="Not enough days with a price history in the chosen period to measure the risk." xml:space="preserve">
+    <value>A kiválasztott időszakban nincs elég napi árfolyamadat a kockázat méréséhez.</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Megjegyzés</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Egyéb</value>
+  </data>
+  <data name="Per year, from {0}" xml:space="preserve">
+    <value>Évente, {0} óta</value>
+  </data>
+  <data name="Rebalancing" xml:space="preserve">
+    <value>Kiegyensúlyozás</value>
+  </data>
+  <data name="Record a payment" xml:space="preserve">
+    <value>Kifizetés rögzítése</value>
+  </data>
+  <data name="Record each dividend, interest payment or staking reward, in the currency it was paid in. They are kept in this browser only, and count towards the money-weighted return." xml:space="preserve">
+    <value>Rögzítse minden osztalékot, kamatfizetést és staking-jutalmat abban a pénznemben, amelyben kifizették. Csak ebben a böngészőben tárolódnak, és beleszámítanak a pénzsúlyozott hozamba.</value>
+  </data>
+  <data name="Record payment" xml:space="preserve">
+    <value>Kifizetés rögzítése</value>
+  </data>
+  <data name="Removed holding" xml:space="preserve">
+    <value>Törölt pozíció</value>
+  </data>
+  <data name="Risk and return" xml:space="preserve">
+    <value>Kockázat és hozam</value>
+  </data>
+  <data name="Set a target share for a holding to see the trades that rebalance the portfolio." xml:space="preserve">
+    <value>Állítson be célarányt egy pozícióhoz, hogy lássa a kiegyensúlyozó tranzakciókat.</value>
+  </data>
+  <data name="Share now" xml:space="preserve">
+    <value>Jelenlegi arány</value>
+  </data>
+  <data name="Staking reward" xml:space="preserve">
+    <value>Staking-jutalom</value>
+  </data>
+  <data name="Target share" xml:space="preserve">
+    <value>Célarány</value>
+  </data>
+  <data name="Target share of {0}" xml:space="preserve">
+    <value>{0} célaránya</value>
+  </data>
+  <data name="The annual return on the money you put in, with the timing of each purchase and of each income payment taken into account. Unlike the profit or loss, it is not thrown off by when you bought." xml:space="preserve">
+    <value>Az befektetett pénz éves hozama, figyelembe véve minden vásárlás és hozamfizetés időpontját. A nyereséggel vagy veszteséggel ellentétben nem attól függ, mikor vásárolt.</value>
+  </data>
+  <data name="The date cannot be in the future." xml:space="preserve">
+    <value>A dátum nem lehet a jövőben.</value>
+  </data>
+  <data name="The date is before the holding was bought." xml:space="preserve">
+    <value>A dátum a pozíció vásárlása előtti.</value>
+  </data>
+  <data name="The holdings at {0} are {1} of the portfolio, above {2}." xml:space="preserve">
+    <value>A(z) {0} intézménynél lévő pozíciók a portfólió {1}-át teszik ki, ami meghaladja a(z) {2} határt.</value>
+  </data>
+  <data name="The portfolio is taken as its current holdings, each weighted by its value now, over the days they all have a price history. Volatility and the Sharpe ratio are annualised; value at risk is the loss a day stayed within on 95% of the days." xml:space="preserve">
+    <value>A portfóliót a jelenlegi pozícióiként vesszük, mindegyiket a mostani értékével súlyozva, azokon a napokon, amelyekről mindegyiknek van árfolyamtörténete. A volatilitás és a Sharpe-mutató éves; a kockázatnak kitett érték (VaR) az egynapos veszteség, amelyet a napok 95%-ában nem haladt meg.</value>
+  </data>
+  <data name="The targets add up to {0}. They must add up to 100% before a rebalance can be worked out." xml:space="preserve">
+    <value>A célarányok összesen {0}. A kiegyensúlyozás előtt 100%-ot kell kitenniük.</value>
+  </data>
+  <data name="The worst daily change on 95% of the days" xml:space="preserve">
+    <value>A legrosszabb napi változás a napok 95%-ában</value>
+  </data>
+  <data name="Trade in units" xml:space="preserve">
+    <value>Tranzakció darabban</value>
+  </data>
+  <data name="Trade in {0}" xml:space="preserve">
+    <value>Tranzakció ({0})</value>
+  </data>
+  <data name="Value at risk, one day" xml:space="preserve">
+    <value>Egynapos kockázatnak kitett érték (VaR)</value>
+  </data>
+  <data name="Value of the portfolio over time" xml:space="preserve">
+    <value>A portfólió értéke az időben</value>
+  </data>
+  <data name="Value over time" xml:space="preserve">
+    <value>Érték az időben</value>
+  </data>
+  <data name="Volatility" xml:space="preserve">
+    <value>Volatilitás</value>
+  </data>
+  <data name="Yield" xml:space="preserve">
+    <value>Hozam</value>
+  </data>
+  <data name="{0} is {1} of the portfolio, above {2}." xml:space="preserve">
+    <value>{0} a portfólió {1}-a, ami meghaladja a(z) {2} határt.</value>
+  </data>
 </root>

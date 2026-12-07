@@ -87,7 +87,7 @@ public static class RiskMeasures
     }
 
     /// <summary>The sample standard deviation of the daily returns, scaled to a year, in percent. Null with fewer than two returns.</summary>
-    private static decimal? AnnualisedVolatility(IReadOnlyList<decimal> returns)
+    internal static decimal? AnnualisedVolatility(IReadOnlyList<decimal> returns)
     {
         if (returns.Count < 2)
         {
@@ -96,15 +96,16 @@ public static class RiskMeasures
 
         var mean = returns.Average(value => (double)value);
         var variance = returns.Sum(value => Math.Pow((double)value - mean, 2)) / (returns.Count - 1);
-        return (decimal)(Math.Sqrt(variance) * Math.Sqrt(DaysPerYear) * 100d);
+        // Rounded to eight decimals: a flat series has no volatility, and floating-point noise must not look like some.
+        return Math.Round((decimal)(Math.Sqrt(variance) * Math.Sqrt(DaysPerYear) * 100d), 8);
     }
 
     /// <summary>The average daily return, scaled to a year (arithmetic), in percent.</summary>
-    private static decimal AnnualisedMeanReturn(IReadOnlyList<decimal> returns) =>
+    internal static decimal AnnualisedMeanReturn(IReadOnlyList<decimal> returns) =>
         returns.Average(value => value) * DaysPerYear * 100m;
 
     /// <summary>The largest fall from a peak to a later low, in percent, zero or negative.</summary>
-    private static decimal MaxDrawdown(IReadOnlyList<decimal> closes)
+    internal static decimal MaxDrawdown(IReadOnlyList<decimal> closes)
     {
         var peak = closes[0];
         var worst = 0m;

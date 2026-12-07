@@ -6,12 +6,14 @@
 @using CryptoDashboard.Application.Formatting
 @using CryptoDashboard.Application.Portfolio
 @using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Application.Risk
 @using CryptoDashboard.Application.Settings
 @using CryptoDashboard.Application.Stocks
 @using CryptoDashboard.Components
 @using CryptoDashboard.Domain.Economy
 @using CryptoDashboard.Domain.Portfolio
 @using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.Domain.Risk
 @using CryptoDashboard.Domain.Stocks
 @using CryptoDashboard.Services
 @inject IPriceHistory PriceHistory
@@ -21,6 +23,7 @@
 @inject PersonalData Data
 @inject SettingsStore UserSettings
 @inject IExchangeRateHistory ExchangeRates
+@inject IRiskFreeRateHistory RiskFreeRates
 @inject CurrencyStore CurrencyPreference
 @inject IJSRuntime JS
 
@@ -54,6 +57,8 @@ else
                            HoldingCount="@_summary.Count"
                            CostedCount="@_summary.CostedCount"
                            PricedCount="@_summary.PricedCount" />
+
+    <PortfolioConcentrationNotice Warnings="@_concentration" DisplayName="@HoldingName" />
 
     <div class="card control-panel mb-4">
         <div class="row g-3 align-items-end">
@@ -135,6 +140,17 @@ else
         </div>
     </section>
 
+    <div class="row g-3">
+        <div class="col-12 col-lg-8">
+            <PortfolioValueCard Points="@_valueSeries" Currency="@_currency" />
+        </div>
+        <div class="col-12 col-lg-4">
+            <PortfolioReturnCard Result="@_moneyWeighted" />
+        </div>
+    </div>
+
+    <PortfolioRiskCard Returns="@_basketReturns" RiskFreePercent="@_riskFree" />
+
     <PortfolioCorrelationCard Instruments="@_instruments"
                               Holdings="@_correlationHoldings"
                               Excluded="@_correlationExcluded" />
@@ -148,6 +164,27 @@ else
                    OriginalPrice="@OriginalPrice"
                    OnEdit="@BeginEditAsync"
                    OnDelete="@DeleteAsync" />
+
+    <PortfolioRebalanceCard Lines="@_now"
+                            Targets="@_targets"
+                            Plan="@_rebalance"
+                            Currency="@_currency"
+                            DisplayName="@HoldingName"
+                            SignedAmount="@SignedAmount"
+                            OnTargetChanged="@SetTargetAsync" />
+
+    <PortfolioIncomeCard @ref="_incomeCard"
+                         Entries="@_incomeEntries"
+                         Summary="@_income"
+                         Holdings="@Data.Holdings"
+                         Currency="@_currency"
+                         DisplayName="@HoldingName"
+                         Amount="@Amount"
+                         ValueOf="@IncomeValueOf"
+                         Errors="@_incomeErrors"
+                         MaxDate="@_maxDate"
+                         OnAdd="@AddIncomeAsync"
+                         OnDelete="@DeleteIncomeAsync" />
 
     <div class="row g-3 mb-4">
         <div class="col-12 col-lg-7">
@@ -227,6 +264,21 @@ else
     private IReadOnlyList<WeightedHistory> _correlationHoldings = [];
     private int _correlationExcluded;
 
+    // The risk and return, the value over time, the rebalance, the income and the concentration, all from the current values.
+    private IReadOnlyList<HoldingLine> _now = [];
+    private IReadOnlyList<(DateOnly Date, decimal Return)> _basketReturns = [];
+    private IReadOnlyList<SeriesPoint> _valueSeries = [];
+    private decimal? _riskFree;
+    private bool _historyStale = true;
+    private IReadOnlyList<ConcentrationWarning> _concentration = [];
+    private IReadOnlyDictionary<Guid, decimal> _targets = new Dictionary<Guid, decimal>();
+    private RebalancePlan _rebalance = new([], 0m, 0m);
+    private MoneyWeightedResult _moneyWeighted = new(null, 0, 0, null);
+    private IReadOnlyList<IncomeEntry> _incomeEntries = [];
+    private IncomeSummary _income = new(0m, null, []);
+    private readonly List<string> _incomeErrors = [];
+    private PortfolioIncomeCard? _incomeCard;
+
     // The holding being edited, or null when the form adds a new one.
     private Holding? _editing;
     private HoldingEditor? _editor;
@@ -257,6 +309,7 @@ else
         }
 
         _maxDate = DateFormatOf(DateOnly.FromDateTime(DateTime.UtcNow));
+        _riskFree = RiskAnalysis.RiskFreePercent(RiskFreeRates);
         _loaded = true;
 
         Data.Changed += OnDataChanged;
@@ -278,6 +331,7 @@ else
 
     private void OnDataChanged()
     {
+        _historyStale = true;
         SyncSubscription();
         Recalculate();
         _ = InvokeAsync(StateHasChanged);
@@ -356,12 +410,48 @@ else
 
         // The correlation basket is the holdings at their current prices, even when the valuation is on a past date, so the
         // weights are the values now. A custom holding has no price history, so it is not in the basket.
-        var now = PortfolioValuation.Value(Data.Holdings, PortfolioValue.Prices(Data.Holdings, _feed, PriceFeed.Latest, _series), null);
+        // The cost of each holding is converted at the rate of its purchase date, so the rates and the latest rate day are passed.
+        var now = PortfolioValuation.Value(
+            Data.Holdings,
+            PortfolioValue.Prices(Data.Holdings, _feed, PriceFeed.Latest, _series),
+            null,
+            _series,
+            CurrencyConversion.LatestDate(_series) ?? DateOnly.FromDateTime(DateTime.UtcNow));
         _correlationHoldings = now
             .Where(line => line.Status == HoldingStatus.Priced && line.Value is > 0m && !line.Holding.IsCustom && _feed.ContainsKey(line.Holding.Symbol))
             .Select(line => new WeightedHistory(_feed[line.Holding.Symbol], line.Value!.Value))
             .ToList();
         _correlationExcluded = Data.Holdings.Count - _correlationHoldings.Count;
+
+        // The analysis of the holdings as they are now: the trades, the warnings, the return and the income.
+        _now = now;
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        _concentration = Concentration.Check(now);
+        _targets = Data.Targets.GroupBy(target => target.HoldingId).ToDictionary(group => group.Key, group => group.Last().Percent);
+        _rebalance = Rebalancing.Plan(now, Data.Targets);
+        _moneyWeighted = MoneyWeightedReturn.For(now, Data.Income, _series, today);
+        _income = IncomeTracking.Summarise(Data.Income, now, _series, today);
+        _incomeEntries = Data.Income.OrderByDescending(entry => entry.Date).ToList();
+        if (_historyStale)
+        {
+            RebuildHistory(today);
+        }
+    }
+
+    /// <summary>
+    /// The value over time and the daily returns of the basket. They depend on the holdings and the currency, not on the
+    /// live prices, so they are rebuilt only when those change.
+    /// </summary>
+    private void RebuildHistory(DateOnly today)
+    {
+        _historyStale = false;
+        _basketReturns = PortfolioCorrelation.BasketReturns(_correlationHoldings);
+
+        _valueSeries = PortfolioHistory.Build(Data.Holdings, _feed, _series, today)
+            .Select(point => (point.Date, Converted: CurrencyConversion.ConvertAmount(_series, point.Value, CurrencyConversion.HubCurrency, _currency, point.Date)))
+            .Where(point => point.Converted is not null)
+            .Select(point => new SeriesPoint(point.Date, point.Converted!.Value))
+            .ToList();
     }
 
     /// <summary>
@@ -466,11 +556,114 @@ else
         }
 
         _storeWarning = !await Data.SetHoldingsAsync(Data.Holdings.Where(holding => holding.Id != id).ToList());
+        await PruneAsync();
         if (_editing?.Id == id)
         {
             ResetForm();
         }
     }
+
+    /// <summary>Drops the targets and the income of holdings that are no longer held, so they do not pile up in storage.</summary>
+    private async Task PruneAsync()
+    {
+        var held = Data.Holdings.Select(holding => holding.Id).ToHashSet();
+        if (Data.Targets.Any(target => !held.Contains(target.HoldingId)))
+        {
+            await Data.SetTargetsAsync(Data.Targets.Where(target => held.Contains(target.HoldingId)).ToList());
+        }
+
+        if (Data.Income.Any(entry => !held.Contains(entry.HoldingId)))
+        {
+            await Data.SetIncomeAsync(Data.Income.Where(entry => held.Contains(entry.HoldingId)).ToList());
+        }
+    }
+
+    /// <summary>Sets the target share of a holding; a null target removes it, and a target is kept between 0 and 100.</summary>
+    private async Task SetTargetAsync((Guid Id, decimal? Percent) change)
+    {
+        var targets = Data.Targets.Where(target => target.HoldingId != change.Id).ToList();
+        if (change.Percent is { } percent)
+        {
+            targets.Add(new PortfolioTarget(change.Id, Math.Clamp(percent, 0m, 100m)));
+        }
+
+        _storeWarning = !await Data.SetTargetsAsync(targets);
+    }
+
+    /// <summary>Checks a payment the income form holds, and records it when it is valid.</summary>
+    private async Task AddIncomeAsync(IncomeDraft draft)
+    {
+        _incomeErrors.Clear();
+        if (draft.Date is null)
+        {
+            _incomeErrors.Add(T("Enter the date of the payment."));
+        }
+
+        if (draft.Amount is null)
+        {
+            _incomeErrors.Add(T("Enter the amount of the payment."));
+        }
+
+        if (_incomeErrors.Count > 0)
+        {
+            return;
+        }
+
+        var entry = new IncomeEntry(
+            Guid.NewGuid(),
+            draft.HoldingId,
+            draft.Date!.Value,
+            draft.Amount!.Value,
+            draft.Kind,
+            string.IsNullOrWhiteSpace(draft.Note) ? null : draft.Note.Trim());
+        var holding = Data.Holdings.FirstOrDefault(candidate => candidate.Id == draft.HoldingId);
+        _incomeErrors.AddRange(IncomeTracking.Check(entry, holding, DateOnly.FromDateTime(DateTime.UtcNow)).Select(IncomeProblemText));
+        if (_incomeErrors.Count > 0)
+        {
+            return;
+        }
+
+        _storeWarning = !await Data.SetIncomeAsync([.. Data.Income, entry]);
+        _incomeCard?.ResetFields();
+    }
+
+    private async Task DeleteIncomeAsync(Guid id)
+    {
+        bool confirmed;
+        try
+        {
+            confirmed = await JS.InvokeAsync<bool>("confirm", T("Delete this payment?"));
+        }
+        catch (JSException)
+        {
+            // Without a dialog nothing is deleted.
+            return;
+        }
+
+        if (confirmed)
+        {
+            _storeWarning = !await Data.SetIncomeAsync(Data.Income.Where(entry => entry.Id != id).ToList());
+        }
+    }
+
+    private string IncomeProblemText(IncomeProblem problem) => problem switch
+    {
+        IncomeProblem.HoldingMissing => T("Choose the holding that paid the income."),
+        IncomeProblem.AmountNotPositive => T("The amount must be more than zero."),
+        IncomeProblem.DateInFuture => T("The date cannot be in the future."),
+        IncomeProblem.DateBeforePurchase => T("The date is before the holding was bought."),
+        _ => F("The note can be at most {0} characters.", HoldingRules.MaxNoteLength),
+    };
+
+    /// <summary>The value of a payment in the valuation currency, at the rate of its day; "n/a" when the rate is missing.</summary>
+    private string IncomeValueOf(IncomeEntry entry)
+    {
+        var holding = Data.Holdings.FirstOrDefault(candidate => candidate.Id == entry.HoldingId);
+        return holding is null ? T("n/a") : Amount(IncomeTracking.ToUsd(entry, holding, _series));
+    }
+
+    /// <summary>A holding's name as the page shows it: the feed's name for a priced holding, the typed name for a custom one.</summary>
+    private string HoldingName(Holding holding) => holding.IsCustom ? holding.Name ?? "" : NameOf(holding.Symbol);
 
     private async Task ExportAsync()
     {
@@ -561,6 +754,7 @@ else
         }
 
         _storeWarning = !await Data.SetHoldingsAsync(merged);
+        await PruneAsync();
         _importIssues = result.Issues.Select(PersonalText.Issue).ToList();
         _importSummary = F("Imported {0}, {1} already held and skipped, {2} rejected.",
             HoldingCount(added), skipped, result.Issues.Count);
@@ -569,6 +763,7 @@ else
     private async Task OnCurrencyChangedAsync()
     {
         await CurrencyPreference.SaveAsync(_currency);
+        _historyStale = true;
         Recalculate();
     }
 

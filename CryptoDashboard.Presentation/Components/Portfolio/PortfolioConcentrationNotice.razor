@@ -1,0 +1,37 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Portfolio
+@using CryptoDashboard.Services
+
+@* Warnings for a holding or an institute that makes up too large a part of the portfolio. Nothing is shown when none is above its limit. *@
+@if (Warnings.Count > 0)
+{
+    <div class="alert alert-warning mb-4" role="status" data-testid="@TestIds.PortfolioConcentrationNotice">
+        <div class="fw-semibold mb-1">@T("Concentration")</div>
+        <ul class="mb-0 ps-3">
+            @foreach (var warning in Warnings)
+            {
+                <li>
+                    @if (warning.Kind == ConcentrationKind.Holding && warning.Holding is { } holding)
+                    {
+                        @F("{0} is {1} of the portfolio, above {2}.", DisplayName(holding), PriceFormatting.Percent(warning.Share * 100m).TrimStart('+'), PriceFormatting.Percent(Concentration.MaxHoldingShare * 100m).TrimStart('+'))
+                    }
+                    else
+                    {
+                        @F("The holdings at {0} are {1} of the portfolio, above {2}.", warning.Institute, PriceFormatting.Percent(warning.Share * 100m).TrimStart('+'), PriceFormatting.Percent(Concentration.MaxInstituteShare * 100m).TrimStart('+'))
+                    }
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+@code {
+    /// <summary>The warnings to show, holdings first.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ConcentrationWarning> Warnings { get; set; } = [];
+
+    /// <summary>The name of a holding as the page shows it.</summary>
+    [Parameter, EditorRequired]
+    public Func<Holding, string> DisplayName { get; set; } = holding => holding.Symbol;
+}

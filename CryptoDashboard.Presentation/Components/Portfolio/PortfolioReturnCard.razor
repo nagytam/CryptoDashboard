@@ -1,0 +1,36 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Portfolio
+@using CryptoDashboard.Services
+
+@* The money-weighted return: the annualised return on the money the user put in, with the income, when it is known. *@
+<section class="card mb-4 h-100" aria-labelledby="portfolio-return-heading" data-testid="@TestIds.PortfolioReturnSection">
+    <div class="card-body">
+        <h2 class="h5" id="portfolio-return-heading">@T("Money-weighted return")</h2>
+        <p class="small text-muted">
+            @T("The annual return on the money you put in, with the timing of each purchase and of each income payment taken into account. Unlike the profit or loss, it is not thrown off by when you bought.")
+        </p>
+        @if (Result.AnnualisedPercent is { } percent)
+        {
+            <div class="stat-value" data-testid="portfolio-money-weighted">@(percent >= 0 ? "+" : "")@percent.ToString("0.00", CultureInfo.InvariantCulture)%</div>
+            <div class="small text-muted mt-2">@F("Per year, from {0}", PriceFormatting.Date(Result.From!.Value))</div>
+        }
+        else
+        {
+            <p class="text-muted mb-0">@T("Not enough data to compute it. Each holding needs a purchase date and a cost price, and the cash flows must include both money in and money back.")</p>
+        }
+        @if (Result.Count > 0)
+        {
+            <div class="small text-muted mt-2">
+                @F("Covers {0} of {1} holdings. The others have no purchase date or cost price, so they are left out.", Result.CoveredCount, Result.Count)
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    /// <summary>The result computed by the page.</summary>
+    [Parameter, EditorRequired]
+    public MoneyWeightedResult Result { get; set; } = new(null, 0, 0, null);
+}

@@ -1,0 +1,35 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.Services
+
+@* The value of the current holdings over time, in the valuation currency. The page supplies the points. *@
+<section class="card mb-4 h-100" aria-labelledby="portfolio-value-heading" data-testid="@TestIds.PortfolioValueSection">
+    <div class="card-body">
+        <h2 class="h5" id="portfolio-value-heading">@T("Value over time")</h2>
+        <p class="small text-muted">
+            @T("Each day, the current holdings are valued at their close, as on the valuation page. A holding is left out of the days before it was bought, and a custom holding is left out of the whole line, since it has no past price.")
+        </p>
+        @if (Points.Count < 2)
+        {
+            <p class="text-muted mb-0">@T("Add a holding with a price history to see its value over time.")</p>
+        }
+        else
+        {
+            <SeriesLineChart Points="@Points" Format="@Format" AriaLabel="@T("Value of the portfolio over time")" />
+        }
+        <div class="small text-muted mt-2">@Currency</div>
+    </div>
+</section>
+
+@code {
+    /// <summary>The value on each day, oldest first, already in the valuation currency.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<SeriesPoint> Points { get; set; } = [];
+
+    /// <summary>The valuation currency code, shown under the chart.</summary>
+    [Parameter]
+    public string Currency { get; set; } = string.Empty;
+
+    /// <summary>Formats the amounts on the scale, in the valuation currency.</summary>
+    [Parameter]
+    public Func<decimal, string>? Format { get; set; }
+}

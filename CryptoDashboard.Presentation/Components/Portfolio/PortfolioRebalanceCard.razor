@@ -1,0 +1,118 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Portfolio
+@using CryptoDashboard.Services
+
+@* The target share of each holding, and the trades that would bring the holdings to those shares. *@
+<section class="card mb-4" aria-labelledby="portfolio-rebalance-heading" data-testid="@TestIds.PortfolioRebalanceSection">
+    <div class="card-body">
+        <h2 class="h5" id="portfolio-rebalance-heading">@T("Rebalancing")</h2>
+        <p class="small text-muted">
+            @T("Give each holding you want to balance a target share. The targets must add up to 100%. The trades bring the holdings to those shares among themselves, so the total they make up stays the same. A holding without a target is left alone.")
+        </p>
+
+        @if (Plan.Lines.Count == 0)
+        {
+            <div class="alert alert-info">@T("Set a target share for a holding to see the trades that rebalance the portfolio.")</div>
+        }
+        else if (!Plan.IsBalanced)
+        {
+            <div class="alert alert-warning" role="status">
+                @F("The targets add up to {0}. They must add up to 100% before a rebalance can be worked out.", Plain(Plan.TargetTotalPercent))
+            </div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0" data-testid="portfolio-rebalance-table">
+                <caption class="visually-hidden">@T("Rebalancing")</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="ps-3">@T("Instrument")</th>
+                        <th scope="col" class="text-end">@T("Target share")</th>
+                        <th scope="col" class="text-end">@T("Share now")</th>
+                        <th scope="col" class="text-end">@F("Trade in {0}", Currency)</th>
+                        <th scope="col" class="text-end pe-3">@T("Trade in units")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in Lines.Where(line => line.Status == HoldingStatus.Priced))
+                    {
+                        var id = line.Holding.Id;
+                        var row = Plan.Lines.FirstOrDefault(planned => planned.Holding.Id == id);
+                        var name = DisplayName(line.Holding);
+                        <tr>
+                            <th scope="row" class="ps-3">@name</th>
+                            <td class="text-end">
+                                <input type="number" class="form-control form-control-sm text-end ms-auto" style="max-width: 7rem"
+                                       min="0" max="100" step="0.1" aria-label="@F("Target share of {0}", name)"
+                                       value="@TargetText(id)"
+                                       @onchange="args => ChangeTargetAsync(id, args)" />
+                            </td>
+                            @if (row is not null)
+                            {
+                                <td class="text-end">@Plain(row.CurrentPercent)</td>
+                                <td class="text-end" data-testid="rebalance-trade">@SignedAmount(row.TradeValue)</td>
+                                <td class="text-end pe-3">@(row.TradeUnits is { } units ? SignedQuantity(units) : T("n/a"))</td>
+                            }
+                            else
+                            {
+                                <td class="text-end text-muted">@T("n/a")</td>
+                                <td class="text-end text-muted">@T("n/a")</td>
+                                <td class="text-end text-muted pe-3">@T("n/a")</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+@code {
+    /// <summary>Every holding of the portfolio, priced or not, in the order the table shows them.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<HoldingLine> Lines { get; set; } = [];
+
+    /// <summary>The target share of each holding, in percent, by holding id.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyDictionary<Guid, decimal> Targets { get; set; } = new Dictionary<Guid, decimal>();
+
+    /// <summary>The rebalance worked out from the targets.</summary>
+    [Parameter, EditorRequired]
+    public RebalancePlan Plan { get; set; } = new([], 0m, 0m);
+
+    /// <summary>The name of a holding as the page shows it.</summary>
+    [Parameter, EditorRequired]
+    public Func<Holding, string> DisplayName { get; set; } = holding => holding.Symbol;
+
+    /// <summary>The valuation currency code, shown in the trade column header.</summary>
+    [Parameter]
+    public string Currency { get; set; } = string.Empty;
+
+    /// <summary>Formats a trade in US dollars as a signed amount in the valuation currency.</summary>
+    [Parameter, EditorRequired]
+    public Func<decimal?, string> SignedAmount { get; set; } = _ => string.Empty;
+
+    /// <summary>Called with the holding and its new target in percent, or null when the target was cleared.</summary>
+    [Parameter]
+    public EventCallback<(Guid Id, decimal? Percent)> OnTargetChanged { get; set; }
+
+    private string TargetText(Guid id) =>
+        Targets.TryGetValue(id, out var percent) ? percent.ToString("0.##", CultureInfo.InvariantCulture) : "";
+
+    private async Task ChangeTargetAsync(Guid id, ChangeEventArgs args)
+    {
+        var text = Convert.ToString(args.Value, CultureInfo.InvariantCulture)?.Trim() ?? "";
+        decimal? percent = text.Length == 0
+            ? null
+            : decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out var parsed) ? parsed : null;
+        await OnTargetChanged.InvokeAsync((id, percent));
+    }
+
+    private static string Plain(decimal? percent) =>
+        percent is { } value ? value.ToString("0.##", CultureInfo.InvariantCulture) + "%" : T("n/a");
+
+    private static string SignedQuantity(decimal value) =>
+        (value >= 0 ? "+" : "") + PriceFormatting.Quantity(value);
+}
