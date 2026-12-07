@@ -52,7 +52,7 @@ public static class BankCryptoPolicySources
     /// announcements.
     /// </summary>
     public static readonly BankCryptoPolicySource TopBanks = new(
-        "Top 50 banks crypto policy",
+        "Top 100 banks crypto policy",
         "https://www.spglobal.com/market-intelligence/en/news-insights/topics/worlds-largest-banks");
 
     public static readonly IReadOnlyList<BankCryptoPolicySource> All = [TopBanks];

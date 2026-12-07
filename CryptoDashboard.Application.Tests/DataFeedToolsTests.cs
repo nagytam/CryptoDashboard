@@ -232,7 +232,7 @@ public class DataFeedToolsTests
     [TestMethod]
     public async Task BankCryptoPolicies_FiltersByStance()
     {
-        var list = new BankCryptoPolicyList("Top 50 banks crypto policy", Day,
+        var list = new BankCryptoPolicyList("Top 100 banks crypto policy", Day,
         [
             new BankCryptoPolicy(1, "Alpha Bank", "USA", "United States", 2500m, BankCryptoStance.Active, "Offers custody."),
             new BankCryptoPolicy(2, "Beta Bank", "JPN", "Japan", 1800m, BankCryptoStance.Exploring, "Pilot only."),
@@ -241,7 +241,7 @@ public class DataFeedToolsTests
         var text = await new GetBankCryptoPoliciesTool(new FakeBanks(list)).InvokeAsync(Args("{\"stance\":\"Active\"}"));
 
         Assert.AreEqual(
-            "Top 50 banks crypto policy as of 2024-06-01: 2 banks. By stance: Active 1, Exploring 1." + NL +
+            "Top 100 banks crypto policy as of 2024-06-01: 2 banks. By stance: Active 1, Exploring 1." + NL +
             "#1 Alpha Bank (United States), assets $2,500 billion, Active: Offers custody.",
             text);
     }
