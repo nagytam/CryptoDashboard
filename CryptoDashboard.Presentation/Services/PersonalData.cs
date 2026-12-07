@@ -16,6 +16,8 @@ public sealed class PersonalData(IJSRuntime js)
     private const string HoldingsKey = "cryptodashboard.holdings";
     private const string AlertsKey = "cryptodashboard.alerts";
     private const string PortfolioAlertsKey = "cryptodashboard.portfolio-alerts";
+    private const string TargetsKey = "cryptodashboard.targets";
+    private const string IncomeKey = "cryptodashboard.income";
     private const string BackupSuffix = ".backup";
 
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
@@ -30,6 +32,12 @@ public sealed class PersonalData(IJSRuntime js)
     public IReadOnlyList<PriceAlert> Alerts { get; private set; } = [];
 
     public IReadOnlyList<PortfolioAlert> PortfolioAlerts { get; private set; } = [];
+
+    /// <summary>The target share of each holding that a rebalance works towards.</summary>
+    public IReadOnlyList<PortfolioTarget> Targets { get; private set; } = [];
+
+    /// <summary>The income the holdings have paid.</summary>
+    public IReadOnlyList<IncomeEntry> Income { get; private set; } = [];
 
     /// <summary>Raised after any of the lists changes, whether or not the browser kept the change.</summary>
     public event Action? Changed;
@@ -50,6 +58,8 @@ public sealed class PersonalData(IJSRuntime js)
         Alerts = await LoadListAsync<PriceAlert>(AlertsKey, PriceAlerts.IsValid);
         PortfolioAlerts = await LoadListAsync<PortfolioAlert>(
             PortfolioAlertsKey, CryptoDashboard.Domain.Alerts.PortfolioAlerts.IsValid);
+        Targets = await LoadListAsync<PortfolioTarget>(TargetsKey, target => target.Percent is >= 0m and <= 100m);
+        Income = await LoadListAsync<IncomeEntry>(IncomeKey, entry => entry.Amount > 0m);
         Changed?.Invoke();
     }
 
@@ -106,6 +116,12 @@ public sealed class PersonalData(IJSRuntime js)
 
     public Task<bool> SetPortfolioAlertsAsync(IReadOnlyList<PortfolioAlert> alerts) =>
         SaveAsync(PortfolioAlertsKey, alerts, list => PortfolioAlerts = list);
+
+    public Task<bool> SetTargetsAsync(IReadOnlyList<PortfolioTarget> targets) =>
+        SaveAsync(TargetsKey, targets, list => Targets = list);
+
+    public Task<bool> SetIncomeAsync(IReadOnlyList<IncomeEntry> entries) =>
+        SaveAsync(IncomeKey, entries, list => Income = list);
 
     /// <summary>
     /// Sets the list in memory first, so the app shows the change at once, then stores it. A refused store is

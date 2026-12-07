@@ -4888,4 +4888,190 @@
   <data name="1 means the two move together, -1 means they move in opposite directions, and values near 0 mean little linear relation. Strong is 0.7 or more either way, moderate 0.4, weak 0.2. A low correlation with the portfolio suggests the instrument may spread the risk. Correlation does not show cause, and it is not a forecast." xml:space="preserve">
     <value>1 significa que ambas se mueven juntas, -1 que se mueven en direcciones opuestas, y valores cercanos a 0 indican poca relación lineal. Fuerte es 0,7 o más en cualquier sentido, moderada 0,4, débil 0,2. Una correlación baja con la cartera sugiere que el instrumento puede diversificar el riesgo. La correlación no muestra causa y no es una previsión.</value>
   </data>
+  <data name="Above a risk-free rate of {0}% a year" xml:space="preserve">
+    <value>Por encima de una tasa libre de riesgo del {0} % anual</value>
+  </data>
+  <data name="Add a holding to record its income." xml:space="preserve">
+    <value>Añada una posición para registrar sus ingresos.</value>
+  </data>
+  <data name="Add a holding with a price history to see its value over time." xml:space="preserve">
+    <value>Añada una posición con historial de precios para ver su valor a lo largo del tiempo.</value>
+  </data>
+  <data name="Add a holding with a price history to see the risk of the portfolio." xml:space="preserve">
+    <value>Añada una posición con historial de precios para ver el riesgo de la cartera.</value>
+  </data>
+  <data name="Annualised standard deviation of the daily returns" xml:space="preserve">
+    <value>Desviación estándar anualizada de los rendimientos diarios</value>
+  </data>
+  <data name="Choose a holding" xml:space="preserve">
+    <value>Elija una posición</value>
+  </data>
+  <data name="Choose the holding that paid the income." xml:space="preserve">
+    <value>Elija la posición que pagó el ingreso.</value>
+  </data>
+  <data name="Concentration" xml:space="preserve">
+    <value>Concentración</value>
+  </data>
+  <data name="Covers {0} of {1} holdings. The others have no purchase date or cost price, so they are left out." xml:space="preserve">
+    <value>Abarca {0} de {1} posiciones. Las demás no tienen fecha de compra ni precio de coste, así que quedan fuera.</value>
+  </data>
+  <data name="Delete the payment of {0}" xml:space="preserve">
+    <value>Eliminar el pago del {0}</value>
+  </data>
+  <data name="Delete this payment?" xml:space="preserve">
+    <value>¿Eliminar este pago?</value>
+  </data>
+  <data name="Dividend" xml:space="preserve">
+    <value>Dividendo</value>
+  </data>
+  <data name="Each day, the current holdings are valued at their close, as on the valuation page. A holding is left out of the days before it was bought, and a custom holding is left out of the whole line, since it has no past price." xml:space="preserve">
+    <value>Cada día, las posiciones actuales se valoran al precio de cierre, como en la página de valoración. Una posición queda fuera de los días anteriores a su compra, y una posición personalizada queda fuera de toda la línea, ya que no tiene precio pasado.</value>
+  </data>
+  <data name="Each payment at the exchange rate of its day" xml:space="preserve">
+    <value>Cada pago al tipo de cambio de su día</value>
+  </data>
+  <data name="Enter the amount of the payment." xml:space="preserve">
+    <value>Introduzca el importe del pago.</value>
+  </data>
+  <data name="Enter the date of the payment." xml:space="preserve">
+    <value>Introduzca la fecha del pago.</value>
+  </data>
+  <data name="From a peak to the lowest point after it" xml:space="preserve">
+    <value>Desde un máximo hasta el mínimo posterior</value>
+  </data>
+  <data name="From {0} to {1}, {2} days" xml:space="preserve">
+    <value>Del {0} al {1}, {2} días</value>
+  </data>
+  <data name="Give each holding you want to balance a target share. The targets must add up to 100%. The trades bring the holdings to those shares among themselves, so the total they make up stays the same. A holding without a target is left alone." xml:space="preserve">
+    <value>Asigne a cada posición que quiera equilibrar una cuota objetivo. Las cuotas deben sumar el 100 %. Las operaciones llevan las posiciones a esas cuotas entre ellas, así que el total se mantiene. Una posición sin objetivo no se modifica.</value>
+  </data>
+  <data name="Income" xml:space="preserve">
+    <value>Ingresos</value>
+  </data>
+  <data name="Income by holding" xml:space="preserve">
+    <value>Ingresos por posición</value>
+  </data>
+  <data name="Income in the last year" xml:space="preserve">
+    <value>Ingresos del último año</value>
+  </data>
+  <data name="Income in {0}" xml:space="preserve">
+    <value>Ingresos en {0}</value>
+  </data>
+  <data name="Income of the last year as a share of the value now" xml:space="preserve">
+    <value>Ingresos del último año como porcentaje del valor actual</value>
+  </data>
+  <data name="Income payments" xml:space="preserve">
+    <value>Pagos de ingresos</value>
+  </data>
+  <data name="Interest" xml:space="preserve">
+    <value>Intereses</value>
+  </data>
+  <data name="Kind" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Largest fall" xml:space="preserve">
+    <value>Mayor caída</value>
+  </data>
+  <data name="Money-weighted return" xml:space="preserve">
+    <value>Rentabilidad ponderada por el dinero</value>
+  </data>
+  <data name="No days are in the chosen period." xml:space="preserve">
+    <value>No hay días en el período elegido.</value>
+  </data>
+  <data name="No income recorded yet." xml:space="preserve">
+    <value>Todavía no hay ingresos registrados.</value>
+  </data>
+  <data name="Not enough data to compute it. Each holding needs a purchase date and a cost price, and the cash flows must include both money in and money back." xml:space="preserve">
+    <value>No hay datos suficientes para calcularlo. Cada posición necesita una fecha de compra y un precio de coste, y los flujos deben incluir dinero aportado y dinero recuperado.</value>
+  </data>
+  <data name="Not enough days with a price history in the chosen period to measure the risk." xml:space="preserve">
+    <value>No hay suficientes días con historial de precios en el período elegido para medir el riesgo.</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Otro</value>
+  </data>
+  <data name="Per year, from {0}" xml:space="preserve">
+    <value>Anual, desde el {0}</value>
+  </data>
+  <data name="Rebalancing" xml:space="preserve">
+    <value>Reequilibrio</value>
+  </data>
+  <data name="Record a payment" xml:space="preserve">
+    <value>Registrar un pago</value>
+  </data>
+  <data name="Record each dividend, interest payment or staking reward, in the currency it was paid in. They are kept in this browser only, and count towards the money-weighted return." xml:space="preserve">
+    <value>Registre cada dividendo, pago de intereses o recompensa de staking, en la moneda en que se pagó. Se guardan solo en este navegador y cuentan para la rentabilidad ponderada por el dinero.</value>
+  </data>
+  <data name="Record payment" xml:space="preserve">
+    <value>Registrar pago</value>
+  </data>
+  <data name="Removed holding" xml:space="preserve">
+    <value>Posición eliminada</value>
+  </data>
+  <data name="Risk and return" xml:space="preserve">
+    <value>Riesgo y rentabilidad</value>
+  </data>
+  <data name="Set a target share for a holding to see the trades that rebalance the portfolio." xml:space="preserve">
+    <value>Establezca una cuota objetivo para una posición y verá las operaciones de reequilibrio.</value>
+  </data>
+  <data name="Share now" xml:space="preserve">
+    <value>Cuota actual</value>
+  </data>
+  <data name="Staking reward" xml:space="preserve">
+    <value>Recompensa de staking</value>
+  </data>
+  <data name="Target share" xml:space="preserve">
+    <value>Cuota objetivo</value>
+  </data>
+  <data name="Target share of {0}" xml:space="preserve">
+    <value>Cuota objetivo de {0}</value>
+  </data>
+  <data name="The annual return on the money you put in, with the timing of each purchase and of each income payment taken into account. Unlike the profit or loss, it is not thrown off by when you bought." xml:space="preserve">
+    <value>La rentabilidad anual sobre el dinero aportado, teniendo en cuenta la fecha de cada compra y de cada ingreso. A diferencia de la ganancia o pérdida, no depende de cuándo compró.</value>
+  </data>
+  <data name="The date cannot be in the future." xml:space="preserve">
+    <value>La fecha no puede estar en el futuro.</value>
+  </data>
+  <data name="The date is before the holding was bought." xml:space="preserve">
+    <value>La fecha es anterior a la compra de la posición.</value>
+  </data>
+  <data name="The holdings at {0} are {1} of the portfolio, above {2}." xml:space="preserve">
+    <value>Las posiciones en {0} suponen el {1} de la cartera, por encima del {2}.</value>
+  </data>
+  <data name="The portfolio is taken as its current holdings, each weighted by its value now, over the days they all have a price history. Volatility and the Sharpe ratio are annualised; value at risk is the loss a day stayed within on 95% of the days." xml:space="preserve">
+    <value>La cartera se toma como sus posiciones actuales, cada una ponderada por su valor actual, en los días en que todas tienen historial de precios. La volatilidad y el ratio de Sharpe están anualizados; el valor en riesgo es la pérdida diaria que no se superó en el 95 % de los días.</value>
+  </data>
+  <data name="The targets add up to {0}. They must add up to 100% before a rebalance can be worked out." xml:space="preserve">
+    <value>Los objetivos suman {0}. Deben sumar el 100 % antes de poder calcular un reequilibrio.</value>
+  </data>
+  <data name="The worst daily change on 95% of the days" xml:space="preserve">
+    <value>El peor cambio diario en el 95 % de los días</value>
+  </data>
+  <data name="Trade in units" xml:space="preserve">
+    <value>Operación en unidades</value>
+  </data>
+  <data name="Trade in {0}" xml:space="preserve">
+    <value>Operación en {0}</value>
+  </data>
+  <data name="Value at risk, one day" xml:space="preserve">
+    <value>Valor en riesgo, un día</value>
+  </data>
+  <data name="Value of the portfolio over time" xml:space="preserve">
+    <value>Valor de la cartera a lo largo del tiempo</value>
+  </data>
+  <data name="Value over time" xml:space="preserve">
+    <value>Valor a lo largo del tiempo</value>
+  </data>
+  <data name="Volatility" xml:space="preserve">
+    <value>Volatilidad</value>
+  </data>
+  <data name="Yield" xml:space="preserve">
+    <value>Rentabilidad</value>
+  </data>
+  <data name="{0} is {1} of the portfolio, above {2}." xml:space="preserve">
+    <value>{0} supone el {1} de la cartera, por encima del {2}.</value>
+  </data>
 </root>

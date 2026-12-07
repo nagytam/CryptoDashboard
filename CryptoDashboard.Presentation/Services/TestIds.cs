@@ -28,6 +28,13 @@ public static class TestIds
     public const string PortfolioCorrelationInstrument = "portfolio-correlation-instrument";
     public const string PortfolioCorrelationResult = "portfolio-correlation-result";
     public const string PortfolioCorrelationFindBest = "portfolio-correlation-find-best";
+    public const string PortfolioConcentrationNotice = "portfolio-concentration-notice";
+    public const string PortfolioRiskSection = "portfolio-risk-section";
+    public const string PortfolioValueSection = "portfolio-value-section";
+    public const string PortfolioReturnSection = "portfolio-return-section";
+    public const string PortfolioRebalanceSection = "portfolio-rebalance-section";
+    public const string PortfolioIncomeSection = "portfolio-income-section";
+    public const string PortfolioIncomeForm = "portfolio-income-form";
     public const string RiskStatisticsHeading = "risk-statistics-heading";
     public const string RiskStatisticsTable = "risk-statistics-table";
 

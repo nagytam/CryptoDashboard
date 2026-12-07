@@ -1,0 +1,249 @@
+@namespace CryptoDashboard.Components
+@using System.Globalization
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Domain.Portfolio
+@using CryptoDashboard.Services
+
+@* The dividends, interest and staking rewards the holdings paid: a summary of the last year, the payments, and a form to record one. *@
+<section class="card mb-4" aria-labelledby="portfolio-income-heading" data-testid="@TestIds.PortfolioIncomeSection">
+    <div class="card-body">
+        <h2 class="h5" id="portfolio-income-heading">@T("Income")</h2>
+        <p class="small text-muted">
+            @T("Record each dividend, interest payment or staking reward, in the currency it was paid in. They are kept in this browser only, and count towards the money-weighted return.")
+        </p>
+
+        <div class="row g-3 mb-3">
+            <div class="col-6 col-lg-4">
+                <div class="card stat is-accent">
+                    <div class="stat-label">@T("Income in the last year")</div>
+                    <div class="stat-value" data-testid="portfolio-income-total">@Amount(Summary.Usd)</div>
+                    <div class="stat-sub">@T("Each payment at the exchange rate of its day")</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-4">
+                <div class="card stat">
+                    <div class="stat-label">@T("Yield")</div>
+                    <div class="stat-value">@(Summary.YieldPercent is { } yield ? yield.ToString("0.00", CultureInfo.InvariantCulture) + "%" : T("n/a"))</div>
+                    <div class="stat-sub">@T("Income of the last year as a share of the value now")</div>
+                </div>
+            </div>
+        </div>
+
+        @if (Summary.ByHolding.Count > 0)
+        {
+            <div class="table-responsive mb-3">
+                <table class="table table-sm align-middle mb-0" data-testid="portfolio-income-by-holding">
+                    <caption class="visually-hidden">@T("Income by holding")</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" class="ps-3">@T("Instrument")</th>
+                            <th scope="col" class="text-end">@T("Payments")</th>
+                            <th scope="col" class="text-end pe-3">@F("Income in {0}", Currency)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Summary.ByHolding)
+                        {
+                            <tr>
+                                <th scope="row" class="ps-3">@DisplayName(item.Holding)</th>
+                                <td class="text-end">@item.Count</td>
+                                <td class="text-end pe-3">@Amount(item.Usd)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        @if (Entries.Count == 0)
+        {
+            <p class="text-muted">@T("No income recorded yet.")</p>
+        }
+        else
+        {
+            <div class="table-responsive mb-3">
+                <table class="table table-sm align-middle mb-0" data-testid="portfolio-income-table">
+                    <caption class="visually-hidden">@T("Income payments")</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col" class="ps-3">@T("Date")</th>
+                            <th scope="col">@T("Instrument")</th>
+                            <th scope="col">@T("Kind")</th>
+                            <th scope="col" class="text-end">@T("Amount")</th>
+                            <th scope="col" class="text-end">@F("Value in {0}", Currency)</th>
+                            <th scope="col" class="pe-3"><span class="visually-hidden">@T("Actions")</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var entry in Entries)
+                        {
+                            var holding = Holdings.FirstOrDefault(candidate => candidate.Id == entry.HoldingId);
+                            <tr>
+                                <td class="ps-3">@entry.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                                <td>
+                                    @(holding is null ? T("Removed holding") : DisplayName(holding))
+                                    @if (!string.IsNullOrEmpty(entry.Note))
+                                    {
+                                        <div class="small text-muted">@entry.Note</div>
+                                    }
+                                </td>
+                                <td>@KindLabel(entry.Kind)</td>
+                                <td class="text-end">@(holding is null ? "" : PriceFormatting.Quantity(entry.Amount) + " " + HoldingRules.PriceCurrency(holding))</td>
+                                <td class="text-end">@ValueOf(entry)</td>
+                                <td class="text-end pe-3">
+                                    <button type="button" class="btn btn-sm btn-outline-danger" aria-label="@F("Delete the payment of {0}", entry.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))"
+                                            @onclick="() => OnDelete.InvokeAsync(entry.Id)">@T("Delete")</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        @if (Holdings.Count == 0)
+        {
+            <div class="alert alert-info mb-0">@T("Add a holding to record its income.")</div>
+        }
+        else
+        {
+            <form class="border-top pt-3" aria-labelledby="income-form-heading" @onsubmit="SubmitAsync" data-testid="@TestIds.PortfolioIncomeForm">
+                <h3 class="h6" id="income-form-heading">@T("Record a payment")</h3>
+                @if (Errors.Count > 0)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        <ul class="mb-0 ps-3">
+                            @foreach (var error in Errors)
+                            {
+                                <li>@error</li>
+                            }
+                        </ul>
+                    </div>
+                }
+                <div class="row g-3">
+                    <div class="col-md-6 col-lg-4">
+                        <label class="form-label" for="income-holding">@T("Instrument")</label>
+                        <select id="income-holding" class="form-select" @bind="_holdingId">
+                            <option value="">@T("Choose a holding")</option>
+                            @foreach (var holding in Holdings)
+                            {
+                                <option value="@holding.Id">@DisplayName(holding)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-2">
+                        <label class="form-label" for="income-date">@T("Date")</label>
+                        <input id="income-date" type="date" class="form-control" max="@MaxDate" @bind="_date" />
+                    </div>
+                    <div class="col-md-6 col-lg-2">
+                        <label class="form-label" for="income-amount">@T("Amount")</label>
+                        <input id="income-amount" type="number" class="form-control" min="0" step="any" @bind="_amount" />
+                    </div>
+                    <div class="col-md-6 col-lg-2">
+                        <label class="form-label" for="income-kind">@T("Kind")</label>
+                        <select id="income-kind" class="form-select" @bind="_kind">
+                            <option value="@IncomeKind.Dividend">@T("Dividend")</option>
+                            <option value="@IncomeKind.Interest">@T("Interest")</option>
+                            <option value="@IncomeKind.Staking">@T("Staking reward")</option>
+                            <option value="@IncomeKind.Other">@T("Other")</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 col-lg-2">
+                        <label class="form-label" for="income-note">@T("Note")</label>
+                        <input id="income-note" type="text" class="form-control" maxlength="@HoldingRules.MaxNoteLength" @bind="_note" />
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">@T("Record payment")</button>
+                </div>
+            </form>
+        }
+    </div>
+</section>
+
+@code {
+    /// <summary>The payments, newest first.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<IncomeEntry> Entries { get; set; } = [];
+
+    /// <summary>The income of the last year, as the page computed it.</summary>
+    [Parameter, EditorRequired]
+    public IncomeSummary Summary { get; set; } = new(0m, null, []);
+
+    /// <summary>The holdings the payments can belong to.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<Holding> Holdings { get; set; } = [];
+
+    /// <summary>The name of a holding as the page shows it.</summary>
+    [Parameter, EditorRequired]
+    public Func<Holding, string> DisplayName { get; set; } = holding => holding.Symbol;
+
+    /// <summary>Formats a US dollar amount in the valuation currency, without the code, for the tables.</summary>
+    [Parameter, EditorRequired]
+    public Func<decimal?, string> Amount { get; set; } = _ => string.Empty;
+
+    /// <summary>The value of a payment in the valuation currency, or "n/a" when its rate is missing.</summary>
+    [Parameter, EditorRequired]
+    public Func<IncomeEntry, string> ValueOf { get; set; } = _ => string.Empty;
+
+    /// <summary>The valuation currency code, shown in the column headers.</summary>
+    [Parameter]
+    public string Currency { get; set; } = string.Empty;
+
+    /// <summary>The problems with the last payment the user tried to record, if any.</summary>
+    [Parameter]
+    public IReadOnlyList<string> Errors { get; set; } = [];
+
+    /// <summary>The latest date a payment can have, as yyyy-MM-dd.</summary>
+    [Parameter]
+    public string MaxDate { get; set; } = string.Empty;
+
+    /// <summary>Called when the user records a payment.</summary>
+    [Parameter]
+    public EventCallback<IncomeDraft> OnAdd { get; set; }
+
+    /// <summary>Called with the id of a payment the user deletes.</summary>
+    [Parameter]
+    public EventCallback<Guid> OnDelete { get; set; }
+
+    private string _holdingId = "";
+    private DateOnly? _date;
+    private string _amount = "";
+    private string _kind = nameof(IncomeKind.Dividend);
+    private string _note = "";
+
+    protected override void OnParametersSet()
+    {
+        // The form starts with the latest allowed date, today.
+        _date ??= DateOnly.TryParseExact(MaxDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var today)
+            ? today
+            : null;
+    }
+
+    private async Task SubmitAsync()
+    {
+        var holdingId = Guid.TryParse(_holdingId, out var parsedId) ? parsedId : Guid.Empty;
+        var amount = decimal.TryParse(_amount, NumberStyles.Number, CultureInfo.InvariantCulture, out var parsedAmount)
+            ? parsedAmount
+            : (decimal?)null;
+        var kind = Enum.TryParse<IncomeKind>(_kind, out var parsedKind) ? parsedKind : IncomeKind.Other;
+
+        await OnAdd.InvokeAsync(new IncomeDraft(holdingId, _date, amount, kind, _note.Trim()));
+    }
+
+    /// <summary>Clears the amount and the note after a payment is recorded; the holding, date and kind stay for the next one.</summary>
+    public void ResetFields()
+    {
+        _amount = "";
+        _note = "";
+        StateHasChanged();
+    }
+
+    private string KindLabel(IncomeKind kind) => kind switch
+    {
+        IncomeKind.Dividend => T("Dividend"),
+        IncomeKind.Interest => T("Interest"),
+        IncomeKind.Staking => T("Staking reward"),
+        _ => T("Other"),
+    };
+}
