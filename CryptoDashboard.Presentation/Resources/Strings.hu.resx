@@ -4777,4 +4777,40 @@
   <data name="These figures are more than two months old." xml:space="preserve">
     <value>Ezek az adatok két hónapnál régebbiek.</value>
   </data>
+  <data name="Risk statistics" xml:space="preserve">
+    <value>Kockázati mutatók</value>
+  </data>
+  <data name="Last 90 days" xml:space="preserve">
+    <value>Elmúlt 90 nap</value>
+  </data>
+  <data name="Last year" xml:space="preserve">
+    <value>Elmúlt év</value>
+  </data>
+  <data name="All history" xml:space="preserve">
+    <value>Teljes előzmény</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Napok</value>
+  </data>
+  <data name="Annualised volatility" xml:space="preserve">
+    <value>Éves volatilitás</value>
+  </data>
+  <data name="Sharpe ratio" xml:space="preserve">
+    <value>Sharpe-mutató</value>
+  </data>
+  <data name="Not enough history: at least {0} days are needed." xml:space="preserve">
+    <value>Kevés az adat: legalább {0} nap szükséges.</value>
+  </data>
+  <data name="No price history is available to compute the statistics." xml:space="preserve">
+    <value>Nincs elérhető árfolyam-előzmény a statisztikákhoz.</value>
+  </data>
+  <data name="The Sharpe ratio uses a risk-free rate of {0}% a year (1-year US Treasury)." xml:space="preserve">
+    <value>A Sharpe-mutató {0}% éves kockázatmentes kamatlábbal számol (1 éves amerikai állampapír).</value>
+  </data>
+  <data name="No risk-free rate is available, so the Sharpe ratio is not shown." xml:space="preserve">
+    <value>Nincs elérhető kockázatmentes kamatláb, ezért a Sharpe-mutató nincs feltüntetve.</value>
+  </data>
+  <data name="How far each coin has moved and how far it has fallen, from its daily history. Volatility is the yearly spread of the daily returns. Max drawdown is the largest fall from an earlier peak. The Sharpe ratio is the yearly return above the 1-year US Treasury yield, divided by the volatility. A past record is not a forecast." xml:space="preserve">
+    <value>Mennyit mozgott az egyes kriptovaluták, és mennyit estek vissza a napi előzményeik alapján. A volatilitás a napi hozamok éves szóródása. A maximális visszaesés a legnagyobb esés egy korábbi csúcsról. A Sharpe-mutató az éves hozam és az 1 éves amerikai állampapír hozamának különbsége, osztva a volatilitással. A múltbeli adat nem előrejelzés.</value>
+  </data>
 </root>

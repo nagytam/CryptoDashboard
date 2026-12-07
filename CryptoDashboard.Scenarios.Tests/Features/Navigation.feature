@@ -23,6 +23,7 @@ Feature: Navigation
       | Block explorer | Block explorer |
       | Crypto tax  | Crypto tax         |
       | Correlation matrix | Correlation matrix |
+      | Risk statistics | Risk statistics |
       | Bitcoin rainbow chart | Bitcoin rainbow chart |
       | Liquidations | Liquidations |
       | Paper money | Paper money |

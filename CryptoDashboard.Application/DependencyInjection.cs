@@ -41,6 +41,9 @@ public static class DependencyInjection
         services.AddSingleton<IAiTool>(sp => new GetMoneySupplyTool(sp.GetRequiredService<IMoneySupplyHistory>()));
         services.AddSingleton<IAiTool>(sp => new GetNationalDebtTool(sp.GetRequiredService<INationalDebtHistory>()));
         services.AddSingleton<IAiTool>(sp => new GetTreasuryYieldsTool(sp.GetRequiredService<IRiskFreeRateHistory>()));
+        services.AddSingleton<IAiTool>(sp => new GetRiskStatisticsTool(
+            sp.GetRequiredService<SelectedDailyPriceHistory>(), sp.GetRequiredService<IRiskFreeRateHistory>()));
+        services.AddSingleton<IAiTool>(sp => new GetReturnCorrelationTool(sp.GetRequiredService<SelectedDailyPriceHistory>()));
         services.AddSingleton<IAiTool>(sp => new GetRateDecisionsTool(
             sp.GetRequiredService<IRateDecisionCalendar>(), sp.GetRequiredService<TimeProvider>()));
         services.AddSingleton<IAiTool>(sp => new GetCountryRiskFreeRatesTool(sp.GetRequiredService<IRiskFreeRates>()));

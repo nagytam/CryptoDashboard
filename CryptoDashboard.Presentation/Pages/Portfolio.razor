@@ -167,6 +167,7 @@ else
                               ImportIssues="@_importIssues"
                               @bind-ReplaceOnImport="_replaceOnImport"
                               OnExport="@ExportAsync"
+                              OnExportCsv="@ExportCsvAsync"
                               OnImport="@ImportAsync" />
         </div>
     </div>
@@ -455,12 +456,25 @@ else
     private async Task ExportAsync()
     {
         _exportError = null;
-        var bytes = Encoding.UTF8.GetBytes(HoldingsXml.Export(Data.Holdings));
-        var fileName = $"cryptodashboard-holdings-{DateFormatOf(DateOnly.FromDateTime(DateTime.UtcNow))}.xml";
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var fileName = $"cryptodashboard-holdings-{DateFormatOf(today)}.xml";
+        await SaveFileAsync(fileName, "application/xml", Encoding.UTF8.GetBytes(HoldingsXml.Export(Data.Holdings)));
+    }
+
+    /// <summary>Exports the holdings as they are valued on the page, in US dollars, for a spreadsheet.</summary>
+    private async Task ExportCsvAsync()
+    {
+        _exportError = null;
+        await SaveFileAsync(HoldingsCsv.FileName(DateOnly.FromDateTime(DateTime.UtcNow)), "text/csv",
+            HoldingsCsv.ToFileBytes(HoldingsCsv.ToCsv(_lines)));
+    }
+
+    private async Task SaveFileAsync(string fileName, string contentType, byte[] bytes)
+    {
         try
         {
             _download ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/download.js");
-            await _download.InvokeVoidAsync("saveFile", fileName, "application/xml", Convert.ToBase64String(bytes));
+            await _download.InvokeVoidAsync("saveFile", fileName, contentType, Convert.ToBase64String(bytes));
         }
         catch (JSException ex)
         {
