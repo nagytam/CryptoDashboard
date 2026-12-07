@@ -2245,8 +2245,8 @@
   <data name="The first answer is the slowest, because the model is loaded into memory." xml:space="preserve">
     <value>The first answer is the slowest, because the model is loaded into memory.</value>
   </data>
-  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
-    <value>The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past.</value>
+  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy." xml:space="preserve">
+    <value>The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy.</value>
   </data>
   <data name="The grid loads rows as you scroll." xml:space="preserve">
     <value>The grid loads rows as you scroll.</value>
@@ -2599,8 +2599,8 @@
   <data name="Versus latest close" xml:space="preserve">
     <value>Versus latest close</value>
   </data>
-  <data name="Volume (USDT)" xml:space="preserve">
-    <value>Volume (USDT)</value>
+  <data name="Volume (coins)" xml:space="preserve">
+    <value>Volume (coins)</value>
   </data>
   <data name="Vulnerable to quantum" xml:space="preserve">
     <value>Vulnerable to quantum</value>

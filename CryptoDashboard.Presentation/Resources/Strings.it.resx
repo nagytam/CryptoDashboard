@@ -2143,8 +2143,8 @@
   <data name="The first answer is the slowest, because the model is loaded into memory." xml:space="preserve">
     <value>La prima risposta è la più lenta, perché il modello viene caricato in memoria.</value>
   </data>
-  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
-    <value>La pagina delle previsioni mostra un modello statistico adattato alle chiusure giornaliere passate di una moneta. Non conosce notizie, eventi o condizioni di mercato. La sua fascia è una stima della volatilità recente, non una garanzia del prezzo futuro, e la pagina non mostra quanto il modello sia stato accurato in passato.</value>
+  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy." xml:space="preserve">
+    <value>La pagina delle previsioni mostra un modello statistico adattato alle chiusure giornaliere passate di una moneta. Non sa nulla di notizie, eventi o condizioni di mercato. La sua fascia è una stima della volatilità recente, non una garanzia di dove sarà il prezzo. La pagina mostra anche la precisione passata del modello, basata su test retrospettivi; questo storico è limitato e non garantisce la precisione futura.</value>
   </data>
   <data name="The grid loads rows as you scroll." xml:space="preserve">
     <value>La griglia carica le righe man mano che scorri.</value>
@@ -2476,8 +2476,8 @@
   <data name="Versus latest close" xml:space="preserve">
     <value>Rispetto all'ultima chiusura</value>
   </data>
-  <data name="Volume (USDT)" xml:space="preserve">
-    <value>Volume (USDT)</value>
+  <data name="Volume (coins)" xml:space="preserve">
+    <value>Volume (monete)</value>
   </data>
   <data name="Vulnerable to quantum" xml:space="preserve">
     <value>Vulnerabile ai quantistici</value>
