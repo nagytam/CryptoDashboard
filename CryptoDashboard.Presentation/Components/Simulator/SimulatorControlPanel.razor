@@ -9,7 +9,7 @@
         <div class="row g-3">
             <div class="col-md-6 col-lg-3">
                 <label class="form-label" for="sim-coin">@T("Coin")</label>
-                <select id="sim-coin" class="form-select" @bind="Form.Symbol" @bind:after="() => OnCoinChanged.InvokeAsync()">
+                <select id="sim-coin" class="form-select" disabled="@Optimizing" @bind="Form.Symbol" @bind:after="() => OnCoinChanged.InvokeAsync()">
                     @foreach (var coin in Coins)
                     {
                         <option value="@coin.Symbol">@coin.Name (@coin.CoinSymbol)</option>
@@ -18,7 +18,7 @@
             </div>
             <div class="col-md-6 col-lg-3">
                 <label class="form-label" for="sim-strategy">@T("Strategy")</label>
-                <select id="sim-strategy" class="form-select" @bind="Form.Strategy">
+                <select id="sim-strategy" class="form-select" disabled="@Optimizing" @bind="Form.Strategy">
                     <option value="@StrategyKind.BuyAndHold">@T("Buy and hold")</option>
                     <option value="@StrategyKind.SmaCrossover">@T("SMA crossover (trend following)")</option>
                     <option value="@StrategyKind.RsiMeanReversion">@T("RSI mean reversion")</option>
@@ -26,12 +26,12 @@
             </div>
             <div class="col-6 col-lg-3">
                 <label class="form-label" for="sim-investment">@T("Initial buy (USD)")</label>
-                <input id="sim-investment" type="number" min="1" step="any" class="@SimulatorFields.InputClass(Errors, "sim-investment", "form-control")" @bind="Form.Investment" />
+                <input id="sim-investment" type="number" min="1" step="any" class="@SimulatorFields.InputClass(Errors, "sim-investment", "form-control")" disabled="@Optimizing" @bind="Form.Investment" />
                 <SimulatorFieldError Errors="Errors" Id="sim-investment" />
             </div>
             <div class="col-6 col-lg-3">
                 <label class="form-label" for="sim-fee">@T("Fee per trade (%)")</label>
-                <input id="sim-fee" type="number" min="0" max="99" step="0.01" class="@SimulatorFields.InputClass(Errors, "sim-fee", "form-control")" @bind="Form.FeePercent" />
+                <input id="sim-fee" type="number" min="0" max="99" step="0.01" class="@SimulatorFields.InputClass(Errors, "sim-fee", "form-control")" disabled="@Optimizing" @bind="Form.FeePercent" />
                 <SimulatorFieldError Errors="Errors" Id="sim-fee" />
             </div>
         </div>
@@ -41,12 +41,12 @@
             <div class="row g-3 mt-0">
                 <div class="col-6 col-lg-3">
                     <label class="form-label" for="sim-fast">@T("Fast average (days)")</label>
-                    <input id="sim-fast" type="number" min="1" step="1" class="@SimulatorFields.InputClass(Errors, "sim-fast", "form-control")" @bind="Form.FastPeriod" />
+                    <input id="sim-fast" type="number" min="1" step="1" class="@SimulatorFields.InputClass(Errors, "sim-fast", "form-control")" disabled="@Optimizing" @bind="Form.FastPeriod" />
                     <SimulatorFieldError Errors="Errors" Id="sim-fast" />
                 </div>
                 <div class="col-6 col-lg-3">
                     <label class="form-label" for="sim-slow">@T("Slow average (days)")</label>
-                    <input id="sim-slow" type="number" min="2" step="1" class="@SimulatorFields.InputClass(Errors, "sim-slow", "form-control")" @bind="Form.SlowPeriod" />
+                    <input id="sim-slow" type="number" min="2" step="1" class="@SimulatorFields.InputClass(Errors, "sim-slow", "form-control")" disabled="@Optimizing" @bind="Form.SlowPeriod" />
                     <SimulatorFieldError Errors="Errors" Id="sim-slow" />
                 </div>
             </div>
@@ -56,17 +56,17 @@
             <div class="row g-3 mt-0">
                 <div class="col-6 col-lg-3">
                     <label class="form-label" for="sim-rsi-period">@T("RSI period (days)")</label>
-                    <input id="sim-rsi-period" type="number" min="2" step="1" class="@SimulatorFields.InputClass(Errors, "sim-rsi-period", "form-control")" @bind="Form.RsiPeriod" />
+                    <input id="sim-rsi-period" type="number" min="2" step="1" class="@SimulatorFields.InputClass(Errors, "sim-rsi-period", "form-control")" disabled="@Optimizing" @bind="Form.RsiPeriod" />
                     <SimulatorFieldError Errors="Errors" Id="sim-rsi-period" />
                 </div>
                 <div class="col-6 col-lg-3">
                     <label class="form-label" for="sim-oversold">@T("Buy below RSI")</label>
-                    <input id="sim-oversold" type="number" min="1" max="99" step="1" class="@SimulatorFields.InputClass(Errors, "sim-oversold", "form-control")" @bind="Form.Oversold" />
+                    <input id="sim-oversold" type="number" min="1" max="99" step="1" class="@SimulatorFields.InputClass(Errors, "sim-oversold", "form-control")" disabled="@Optimizing" @bind="Form.Oversold" />
                     <SimulatorFieldError Errors="Errors" Id="sim-oversold" />
                 </div>
                 <div class="col-6 col-lg-3">
                     <label class="form-label" for="sim-overbought">@T("Sell above RSI")</label>
-                    <input id="sim-overbought" type="number" min="1" max="99" step="1" class="@SimulatorFields.InputClass(Errors, "sim-overbought", "form-control")" @bind="Form.Overbought" />
+                    <input id="sim-overbought" type="number" min="1" max="99" step="1" class="@SimulatorFields.InputClass(Errors, "sim-overbought", "form-control")" disabled="@Optimizing" @bind="Form.Overbought" />
                     <SimulatorFieldError Errors="Errors" Id="sim-overbought" />
                 </div>
             </div>
@@ -96,6 +96,7 @@
                 {
                     <button type="button"
                             class="btn btn-sm @(range == Range ? "btn-primary" : "btn-outline-primary")"
+                            disabled="@Optimizing"
                             aria-pressed="@(range == Range)"
                             @onclick="() => OnRangeSelected.InvokeAsync(range)">@range.Label</button>
                 }

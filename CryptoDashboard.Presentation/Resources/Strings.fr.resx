@@ -2143,8 +2143,8 @@
   <data name="The first answer is the slowest, because the model is loaded into memory." xml:space="preserve">
     <value>La première réponse est la plus lente, car le modèle est chargé en mémoire.</value>
   </data>
-  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
-    <value>La page de prévision présente un modèle statistique ajusté aux clôtures quotidiennes passées d'une pièce. Il ignore l'actualité, les événements et les conditions du marché. Sa bande est une estimation de la volatilité récente, non une garantie du cours à venir, et la page n'indique pas la précision passée du modèle.</value>
+  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy." xml:space="preserve">
+    <value>La page de prévision affiche un modèle statistique ajusté aux clôtures quotidiennes passées d'une cryptomonnaie. Il ne connaît rien des actualités, des événements ni des conditions du marché. Sa bande est une estimation de la volatilité récente, et non une garantie du cours futur. La page affiche aussi la précision passée du modèle, issue de tests rétrospectifs ; cet historique est limité et ne garantit pas la précision future.</value>
   </data>
   <data name="The grid loads rows as you scroll." xml:space="preserve">
     <value>La grille charge les lignes au fil du défilement.</value>
@@ -2476,8 +2476,8 @@
   <data name="Versus latest close" xml:space="preserve">
     <value>Par rapport à la dernière clôture</value>
   </data>
-  <data name="Volume (USDT)" xml:space="preserve">
-    <value>Volume (USDT)</value>
+  <data name="Volume (coins)" xml:space="preserve">
+    <value>Volume (unités)</value>
   </data>
   <data name="Vulnerable to quantum" xml:space="preserve">
     <value>Vulnérable aux quantiques</value>
@@ -4764,5 +4764,20 @@
   </data>
   <data name="Values are converted to {0} at the exchange rate of {1}." xml:space="preserve">
     <value>Les valeurs sont converties en {0} au taux de change du {1}.</value>
+  </data>
+  <data name="..." xml:space="preserve">
+    <value>...</value>
+  </data>
+  <data name="... {0} ..." xml:space="preserve">
+    <value>... {0} ...</value>
+  </data>
+  <data name="License" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="Photo: {0}" xml:space="preserve">
+    <value>Photo : {0}</value>
+  </data>
+  <data name="The fit is a straight line on logarithmic axes, so it assumes that the growth of the price slows down in a regular way over time. The price can leave every band, and past fits do not show what comes next. Prices are the daily closes of the Bitcoin history the app embeds. This page is not investment advice." xml:space="preserve">
+    <value>L'ajustement est une droite sur des axes logarithmiques : il suppose que la croissance du cours ralentit de façon régulière dans le temps. Le cours peut sortir de chaque bande, et les ajustements passés ne montrent pas ce qui vient ensuite. Les cours sont les clôtures quotidiennes de l'historique du bitcoin intégré à l'application. Cette page ne constitue pas un conseil en investissement.</value>
   </data>
 </root>

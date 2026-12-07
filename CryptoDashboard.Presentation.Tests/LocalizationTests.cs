@@ -124,6 +124,63 @@ public class LocalizationTests
         }
     }
 
+    [TestMethod]
+    public void EveryTextInTheCode_IsInTheEnglishFileAndEveryTranslation()
+    {
+        // The texts are the literal arguments of T("...") and F("...") in the Presentation sources. Each one must be
+        // a key of the English file and have a translation in every language, so that no page shows untranslated text.
+        var texts = TextsUsedInTheSources();
+        Assert.IsTrue(texts.Count > 100, $"Only {texts.Count} texts were found; the source folder may not have been located.");
+
+        var english = new HashSet<string>(English());
+        CollectionAssert.AreEqual(
+            Array.Empty<string>(),
+            texts.Where(text => !english.Contains(text)).OrderBy(text => text, StringComparer.Ordinal).ToList(),
+            "Texts used in the code that are missing from Strings.resx");
+
+        foreach (var language in Languages.All.Where(language => language.Code != Languages.Default))
+        {
+            var translated = TranslationsOf(language.Code);
+            var missing = texts.Where(text => translated.GetString(text) is null).OrderBy(text => text, StringComparer.Ordinal).ToList();
+            CollectionAssert.AreEqual(Array.Empty<string>(), missing, $"{language.Code} misses texts used in the code");
+        }
+    }
+
+    /// <summary>The literal texts passed to T(...) and F(...) in the Presentation project's .razor and .cs files.</summary>
+    private static HashSet<string> TextsUsedInTheSources()
+    {
+        var presentation = Path.Combine(FindRepositoryRoot(), "CryptoDashboard.Presentation");
+        var call = new Regex(@"(?<![\w.])[TF]\(\s*""([^""\\]*)""");
+        var separator = Path.DirectorySeparatorChar;
+
+        var texts = new HashSet<string>();
+        foreach (var file in Directory.EnumerateFiles(presentation, "*.*", SearchOption.AllDirectories)
+                     .Where(path => path.EndsWith(".razor", StringComparison.Ordinal) || path.EndsWith(".cs", StringComparison.Ordinal))
+                     .Where(path => !path.Contains($"{separator}obj{separator}") && !path.Contains($"{separator}bin{separator}")))
+        {
+            foreach (Match match in call.Matches(File.ReadAllText(file)))
+            {
+                texts.Add(match.Groups[1].Value);
+            }
+        }
+
+        return texts;
+    }
+
+    /// <summary>Walks up from the test output folder to the folder that holds the solution.</summary>
+    private static string FindRepositoryRoot()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            if (File.Exists(Path.Combine(directory.FullName, "CryptoDashboard.slnx")))
+            {
+                return directory.FullName;
+            }
+        }
+
+        throw new InvalidOperationException("The solution folder was not found above the test output folder.");
+    }
+
     /// <summary>The translations of one language as embedded in the assembly; the empty code is the English file.</summary>
     private static ResourceSet TranslationsOf(string code)
     {

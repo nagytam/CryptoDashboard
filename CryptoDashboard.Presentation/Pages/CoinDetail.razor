@@ -147,7 +147,7 @@ else
                         <th scope="col" class="text-end">@T("Low")</th>
                         <th scope="col" class="text-end">@T("Close")</th>
                         <th scope="col" class="text-end">@T("Change")</th>
-                        <th scope="col" class="text-end d-none d-md-table-cell">@T("Volume (USDT)")</th>
+                        <th scope="col" class="text-end d-none d-md-table-cell">@T("Volume (coins)")</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -155,7 +155,7 @@ else
                     {
                         <tr>
                             <td class="fw-semibold">@PriceFormatting.Date(DateOnly.FromDateTime(row.Date))
-                                <span class="d-md-none d-block small fw-normal text-muted">@T("Volume (USDT)") @DisplayFormat.Volume(row.Volume)</span></td>
+                                <span class="d-md-none d-block small fw-normal text-muted">@T("Volume (coins)") @DisplayFormat.Volume(row.Volume)</span></td>
                             <td class="text-end">$@DisplayFormat.Price(row.Open)</td>
                             <td class="text-end">$@DisplayFormat.Price(row.High)</td>
                             <td class="text-end">$@DisplayFormat.Price(row.Low)</td>

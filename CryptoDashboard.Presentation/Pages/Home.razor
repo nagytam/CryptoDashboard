@@ -74,7 +74,7 @@ else
                         <th scope="col" class="text-end d-none d-lg-table-cell">@T("30d")</th>
                         <th scope="col" class="text-end d-none d-lg-table-cell">@T("Day high")</th>
                         <th scope="col" class="text-end d-none d-lg-table-cell">@T("Day low")</th>
-                        <th scope="col" class="text-end d-none d-xl-table-cell">@T("Volume (USDT)")</th>
+                        <th scope="col" class="text-end d-none d-xl-table-cell">@T("Volume (coins)")</th>
                         <th scope="col" class="text-end">@T("Next buy")</th>
                         <th scope="col" class="text-end">@T("Next sell")</th>
                         <th scope="col"><span class="visually-hidden">@T("Details")</span></th>
@@ -89,7 +89,7 @@ else
                                 <a href="@CoinPageUrl(coin.Symbol)" class="coin-link">@coin.Name</a>
                                 <span class="coin-symbol">@coin.CoinSymbol</span>
                                 <div class="d-lg-none cell-note">@T("30d") @DisplayFormat.Percent(coin.ChangePercent(30)) · @T("Day high") $@DisplayFormat.Price(latest.High) · @T("Day low") $@DisplayFormat.Price(latest.Low)</div>
-                                <div class="d-xl-none cell-note">@T("Volume (USDT)") @DisplayFormat.Volume(latest.Volume)</div>
+                                <div class="d-xl-none cell-note">@T("Volume (coins)") @DisplayFormat.Volume(latest.Volume)</div>
                             </td>
                             <td class="text-end fw-semibold">$@DisplayFormat.Price(latest.Close)</td>
                             <td class="text-end fw-semibold @PriceStyle.ChangeClass(coin.ChangePercent(1))">@DisplayFormat.Percent(coin.ChangePercent(1))</td>
