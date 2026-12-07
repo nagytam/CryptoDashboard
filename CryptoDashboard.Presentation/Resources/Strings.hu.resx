@@ -4765,4 +4765,13 @@
   <data name="Values are converted to {0} at the exchange rate of {1}." xml:space="preserve">
     <value>Az értékek {0} pénznemre vannak átszámítva a {1}-i árfolyamon.</value>
   </data>
+  <data name="License" xml:space="preserve">
+    <value>Licenc</value>
+  </data>
+  <data name="Photo: {0}" xml:space="preserve">
+    <value>Fotó: {0}</value>
+  </data>
+  <data name="The fit is a straight line on logarithmic axes, so it assumes that the growth of the price slows down in a regular way over time. The price can leave every band, and past fits do not show what comes next. Prices are the daily closes of the Bitcoin history the app embeds. This page is not investment advice." xml:space="preserve">
+    <value>Az illesztés logaritmikus tengelyeken egyenes, ezért feltételezi, hogy az ár növekedése idővel szabályosan lassul. Az ár kiléphet a sávok közül, a korábbi illesztések pedig nem mutatják, mi következik. Az árak az alkalmazásba ágyazott Bitcoin-történet napi záróárai. Ez az oldal nem befektetési tanácsadás.</value>
+  </data>
 </root>

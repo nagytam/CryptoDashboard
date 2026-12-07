@@ -2,7 +2,7 @@
 
 @if (Errors.TryGetValue(Id, out var message))
 {
-    <div class="invalid-feedback d-block">@message</div>
+    <div class="invalid-feedback d-block" id="@SimulatorFields.MessageId(Id)">@message</div>
 }
 
 @code {
