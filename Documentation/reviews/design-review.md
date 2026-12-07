@@ -1,526 +1,510 @@
-# Design review: CryptoDashboard
+# CryptoDashboard design review
 
-Basis: the tracked code at HEAD d8cf2bd on branch main (working tree clean at the start of the review). Paths are
-relative to the repository root and the line numbers refer to that commit. This version replaces the review based on
-5cb701b. IDs of findings that still hold are kept; the IDs of fixed findings (U-01, U-06) are retired, and the new findings
-take the next free numbers in their category.
+Reviewed revision: `main` at commit `202cccf` (worktree `CryptoDashboard-main`). Review date: 2026-12-07.
 
 ## Summary
 
-CryptoDashboard is a static Blazor WebAssembly site with a clear layer structure (Domain, Application, Infrastructure,
-Presentation, host) and a price pipeline that refuses to publish suspicious candles. Since the previous review the menu has grown
-to 25 links (the old header had 14): stock market, stock indices, holders, mortgage rates, pension funds, Säule 3a,
-payment costs, risk-free rates, bank policies, cryptography and a currency converter. The grouped site menu, the language
-switch without a reload, the menu's Escape handling, the reduced-motion and focus-visible rules, and the freshness notice
-were all improved. Careful financial wording is still the norm: the forecast, the simulator, the holders page and the
-stock indices all say that they describe the past and are not advice.
+CryptoDashboard is a well-structured Blazor WebAssembly app. The layering is clean: the Domain has no dependencies, the Application depends only on the Domain, the Infrastructure and Presentation projects depend only on the layers inside them, and the host is the only composition root. The financial pages carry disclaimers, the XML import is hardened against DTD and entity attacks, the localization is tested against the English keys, and the navigation and the error boundary are handled with care.
 
-The main risks are unchanged in kind. The Volume column is labelled USDT for sources that report base-coin units (D-01,
-high). The Gemini Nano HTTP transport reads an API key from the browser-side configuration (S-01, high, latent). Portfolio
-alerts can silently never fire (U-11), and the alert notices say USD while the default feed quotes USDT (U-02). Corrupt
-local data is silently replaced on the next save (C-05). Several of the newer data sets are hand-typed snapshots with no
-update procedure in the README, and their "compiled on" dates are the same day as the code (D-06). The Disclaimer does not
-cover most of the new pages (G-05). A second deployment to Azure Static Web Apps is in the repository but not in the README,
-and the hourly price update does not start it (T-09, G-06). Test coverage of the browser scenarios has not kept up: 10 of
-the 25 menu links are exercised (T-01).
+The main risks are on the user side and in the operations side. The two most important user-facing problems are on the Home page, where strategy "buy" and "sell" trigger prices with a Copy button sit above the not-advice caveat, which is in small print, and in the Simulator, where the parameters are called "optimal" although they were fitted in-sample on the full history. On the operations side, the hourly price updater stops on any daily move above 50% until a developer edits code, and the update pull request probably never receives CI checks; that last point depends on repository settings this review could not read. Security hardening is thin: there is no Content Security Policy, and the optional HTTP assistant transport puts an API key in client-side configuration.
 
-Positive controls that the review keeps in mind (not findings): the Syncfusion key is not in the repository file, the XML
-import disables DTD processing (`CryptoDashboard.Application/Portfolio/HoldingsXml.cs:86-92`), the forecast and the
-holders pages state their limits, and all six resource files have the same 949 keys.
+Findings by severity (72 in total; A-02 and T-02 are fixed, so 70 remain open):
 
-Nothing was built, run in a browser, or tested in this review. Findings are based on reading the code and on read-only
-searches.
-
-Counts of findings by severity: **high 2** (D-01, S-01), **medium 35**, **low 35**. Total 72.
-
-By category: Usability 13, Accessibility 7, Functionality 8, Architecture and code design 9, Data and price history 7,
-Performance 4, Security and privacy 8, Testing and CI 9, Documentation 7.
-
-Change since the previous review (5cb701b): 18 new findings; 3 retired (U-01 and U-06 are fixed, S-09 is a positive control
-and no longer counted); P-04 and G-05 raised from low to medium. Previous counts were high 2, medium 27, low 28.
+- high: 2
+- medium: 23
+- low: 45
 
 ## Method and scope
 
-Read: `README.md`; `.github/workflows/` (ci, deploy, deploy-azure, update-prices, dependabot);
-`CryptoDashboard/Program.cs`; `CryptoDashboard/wwwroot/appsettings.json` (key names only, no values); `index.html`;
-`staticwebapp.config.json`; `css/app.css` (rules for focus, motion and layout, by grep); `Presentation/Layout/MainLayout.razor`
-and `Components/MainMenu.razor`; `Components/AlertWatcher.razor`, `FreshnessNotice.razor`, `LanguageSelector.razor`;
-`Services/PersonalData.cs`; the pages that changed or are new (`Pages/*.razor`, by targeted reads and greps across all pages);
-the Domain `Prices/RealtimeSources.cs`, `Prices/CandleRules.cs`, `Simulation/StrategyOptimizer.cs`, `Payments/PaymentOptions.cs`;
-the Application `Formatting/DataFreshness.cs`, `Prices/LivePriceService.cs`; Infrastructure's manual data sets (pension,
-bank policies, institutions, regulation) by their `AsOf` values; the updater's candle sources, `Pillar3a` updater and the
-test projects in the solution; the browser scenario feature files (titles and the navigation examples); the test projects
-(by counting test attributes and checking for bUnit or axe references).
+What was read:
 
-Read-only commands used: `git log` and `git diff --stat` between 5cb701b and HEAD, `git ls-files`, `find`, `grep`, `wc`,
-`du`, `jq` for key paths only.
+- The root `README.md` in full.
+- The composition root `CryptoDashboard/Program.cs`, the host files in `CryptoDashboard/wwwroot/` (`index.html`, `appsettings.json`, `staticwebapp.config.json`, `js/analytics.js`), and `CryptoDashboard.Server/Program.cs`.
+- The layout and the menu (`Layout/MainLayout.razor`, `Components/MainMenu.razor`), the Disclaimer, Home, Simulator and Settings pages, the Simulator and assistant components, and the page text of many other Razor pages, mostly through targeted searches rather than full reads.
+- The Domain simulation code (`Domain/Simulation/*.cs`, including `OptimalDefaults.cs` and `StrategyOptimizer.cs`), the Application assistant and its ports, the Infrastructure adapters for the assistant, the live feeds and the embedded data, and the Presentation services for storage (`PersonalData.cs`, `SettingsStore.cs`, `AnalyticsConsent.cs`).
+- The updater entry point and the validator (`CryptoUpdater/Program.cs`, `History/CandleValidator.cs`).
+- All five workflows in `.github/workflows/`.
+- The browser feature files in `CryptoDashboard.Scenarios.Tests/Features/`, the step files, and the package references of the test projects.
+- The Presentation resource files (`Resources/*.resx`) and the project references of every project.
 
-Not run: no build, no `dotnet test` or `--list-tests`, no Playwright or browser session, no screen reader, no mobile device,
-no Lighthouse or axe run, no bundle-size measurement, no check of the GitHub branch protection settings, of the Azure
-Static Web Apps resource, or of the Actions run history. Anything that depends on these is marked `needs verification` or
-`needs measurement`. Not re-read in this pass: `js/analytics.js`, `Infrastructure/Forecasting/MlNetPriceForecaster.cs`
-and `CryptoUpdater/History/CandleValidator.cs`; findings that cite them keep the earlier evidence and say so.
+How the claims were checked: by reading the cited lines, by `grep` counts across the Razor and C# files, and by `git grep` and `git log` on the committed tree. Test counts are approximate, taken from attribute occurrences.
+
+What was not run:
+
+- No build, no unit test, no browser scenario and no run of the app. Claims about runtime behaviour (performance, focus handling, screen-reader output, auto-merge behaviour) are marked `needs verification` where they depend on running the app or on repository settings that are not in the repository.
+- No GitHub settings were read (branch protection, required checks, Pages source).
+- The Syncfusion license key was not read; the repository copy of `Syncfusion:LicenseKey` is empty.
+- The price data was not analysed beyond its size and file list.
+
+Environment notes: git reported `garbage found` warnings for the shared object store while the review ran. The review wrote two short-lived temporary files under the user profile to compare resource key lists, and removed them. Nothing in the source, the price data or the git state was changed. The file `Documentation/reviews/design-review.md` already existed in this worktree as a tracked file from an earlier review (commit `b786902`, based on `d8cf2bd`); this review replaces its content. The earlier version remains in git history.
 
 ## Findings
 
+Severity: `high` is broken or misleading for users, or a correctness or safety risk; `medium` is clear friction or gap; `low` is polish.
+
 ### Usability
 
-- **U-02** (medium). Evidence: `CryptoDashboard.Domain/Prices/RealtimeSources.cs:12` (Binance quotes USDT, and it is the
-  default realtime source); `CryptoDashboard.Presentation/Components/AlertWatcher.razor:123` and `:132` (the notices say
-  "USD"); `CryptoDashboard.Presentation/Pages/Alerts.razor:75`, `:91`, `:127`, `:176`, `:192`, `:226` ("USD level", "Current
-  price: {0} USD"). The live page names the quote currency of the feed (`Pages/LivePrices.razor:151`). Issue: the alert
-  form and its notices say USD even when the selected feed prices in USDT. Suggestion: take the label from the selected
-  source's `Quote`, as the live page does, and use the same quote in the notice.
+- **U-01**
+  - **Severity**: high
+  - **Evidence**: `CryptoDashboard.Presentation/Pages/Home.razor:131-146` (sell trigger with a Copy button), `Home.razor:160-161` (the explanation, in a `chart-hint` paragraph below the table), `Home.razor:165-167` (trading signals section).
+  - **Issue**: The home page shows exact buy and sell trigger prices, each with a Copy button, for strategies whose parameters were fitted to the full history. The sentence that they are not a forecast and not orders sits in small print below the table, after the actionable values.
+  - **Suggestion**: Smallest change: move the explanation above the table, at normal text size, and say that the levels come from past prices. Next: label the Copy action "Copy level" and put the fit period in the column header. Larger: show each trigger next to its out-of-sample result (see F-01).
 
-- **U-03** (medium). Evidence: `CryptoDashboard.Presentation/Pages/Home.razor:50-62` (the "Buy signals" card uses the green
-  `is-up` class and "Sell signals" the red `is-down` class; the sub-line says "Latest buy signals, all strategies"). The
-  trigger levels in the table have a "Copy" button for each buy and sell trigger (`Home.razor:108-113`, `:131`). Issue: the
-  colours make the counts read as a bullish or bearish call, and the copy buttons make the levels read like orders. The
-  page does not say that the parameters are fitted to the full history (search for "in-sample" or "full history" in
-  `Home.razor` found nothing; the limit is stated on the Simulator page, see F-03). Suggestion: use the neutral card style
-  for both counts, put "triggers, not orders" and the fitting limit in the card's sub-line, and name the copy action
-  "Copy trigger price".
+- **U-02**
+  - **Severity**: high
+  - **Evidence**: `CryptoDashboard.Domain/Simulation/OptimalDefaults.cs:9-17` (the parameters are called optimal and were fitted to the full history; the comment says they describe what would have worked in that history, not what will work next), `CryptoDashboard.Presentation/Pages/Simulator.razor:54` (the alert "Restore optimal values"), `Simulator.razor:135` (comment), `Simulator.razor:308` (`ApplyOptimalDefaults`).
+  - **Issue**: The word "optimal" tells a user that the parameters are the best choice. They are the best choice for the past data only, with no out-of-sample test. The caveat is in a code comment, and the UI label does not carry it.
+  - **Suggestion**: Change the UI label to something like "Best fit to past prices" in all six languages, and show the fitted date range next to the button. Next: see F-01 for an out-of-sample split.
 
-- **U-04** (medium). Evidence: `CryptoDashboard.Presentation/Pages/Simulator.razor:604-662` (the optimiser writes the
-  best fast and slow periods, or the RSI values, straight into `_form`; the optimiser does not keep the earlier values);
-  `:52-54` and `:445`, `:468` (an "edited parameters were kept" note exists, but only for the coin change case).
-  Issue: the parameters the user typed are replaced at once, with no undo. The earlier partial fix covers the other case
-  only. Suggestion: keep the previous values in a "Restore previous" action beside the optimiser results, or show the best
-  set as a suggestion that the user applies.
+- **U-03**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Presentation/Components/MainMenu.razor:50-137` (eleven groups and about 55 links).
+  - **Issue**: The menu is the only navigation, and it has no search, filter or list of recently opened pages. Finding a page depends on knowing which group it is in.
+  - **Suggestion**: Smallest: a text filter at the top of the panel that matches the labels, client side and with no new data. Next: a short list of recently opened pages in local storage.
 
-- **U-05** (medium). Evidence: `CryptoDashboard.Presentation/Components/Simulator/SimulatorControlPanel.razor:104-106` (the
-  Optimise button is disabled while the search runs, and there is no cancel control), `:114-122` (progress bar);
-  `CryptoDashboard.Domain/Simulation/StrategyOptimizer.cs:63-75` (no `CancellationToken` on `OptimizeSmaAsync` and
-  `OptimizeRsiAsync`). Issue: a search over the full grid cannot be stopped; the user waits or reloads the page.
-  Suggestion: add a Cancel button that passes a `CancellationToken` into the optimiser loop, which already yields every
-  100 evaluations (`StrategyOptimizer.cs:27`, `:95`).
+- **U-04**
+  - **Severity**: low
+  - **Evidence**: `Pages/Commodities.razor:90` ("not investment advice"), `Pages/MortgageRates.razor:152` ("not financial advice"), `Pages/EthereumNetwork.razor:109`, `Pages/ForecastPage.razor:211`, `Pages/RiskFreeRates.razor:80`, `Pages/CryptoTax.razor:17` (a "first draft" banner), `Pages/Disclaimer.razor:19`.
+  - **Issue**: About 30 pages carry their own disclaimer with different wording ("investment advice", "financial advice", "not a forecast") and different placement (some at the top, most at the bottom in small text). The meaning is largely the same, but the reader sees no standard.
+  - **Suggestion**: One shared `DisclaimerNote` component with a standard sentence for each kind (not advice, snapshot, historical), placed at the top of each page. The translations are then maintained once.
 
-- **U-10** (medium). Evidence: `CryptoDashboard.Presentation/Pages/CurrencyConverter.razor:46-50` (amount field, with the
-  error text "Enter an amount of zero or more."), `:373-385` and `:376` (the amount is parsed with
-  `CultureInfo.InvariantCulture`). Issue: a user with a German or Hungarian number format who types "1.000,50" gets an
-  error, and the message does not say which format is expected. The other number fields (`PaymentCosts.razor:192`,
-  `MortgageRates.razor:188`) use the same invariant parse. Suggestion: state the expected format in the help text
-  ("Use a point for decimals, for example 1000.50") and accept the UI culture's separator as well.
+- **U-05**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Presentation/Components/AlertWatcher.razor:1-2` (the watcher works while the site is open), `AlertWatcher.razor:29` (in-app toast container). The alerts page (`Pages/Alerts.razor`) was checked by search and contains no such statement.
+  - **Issue**: A price alert fires only while the site is open in a tab, and it appears as a toast. The alerts page does not say so, so a user may expect a notification when the tab is closed.
+  - **Suggestion**: Add one visible sentence on the alerts page stating that alerts are checked while the site is open. The notifications change is in F-03.
 
-- **U-11** (medium). Evidence: `CryptoDashboard.Presentation/Components/AlertWatcher.razor:90-94` (a portfolio alert is
-  checked only when every holding has a live tick); `:70` (the watcher subscribes to the selected realtime source only);
-  `CryptoDashboard.Presentation/Pages/Alerts.razor:158` (the text says the value uses the live prices), `:381` (an error is
-  shown only when the alert is set). Issue: if one holding's coin is not streamed by the selected source, the portfolio
-  alert never fires and nothing on the page says so. Needs verification of which coins each feed streams.
-  Suggestion: show a line on the portfolio alert card that lists the holdings without a live price, and offer the feed
-  that streams them.
+- **U-06**
+  - **Severity**: low
+  - **Evidence**: `Pages/Home.razor:160` ("the RSI strategy with the stored fitted parameters"), `Home.razor:165` ("the latest buy or sell signal of each known strategy").
+  - **Issue**: Technical terms (RSI, strategy, fitted parameters) appear in the main text of the home page. Most visitors will not know them.
+  - **Suggestion**: Keep the terms, but put one plain sentence before them, for example: "A relative strength index (RSI) rule buys when a price has fallen a lot and sells when it has risen a lot."
 
-- **U-07** (low). Evidence: `CryptoDashboard.Presentation/Components/AlertWatcher.razor:15-37` (every notice is rendered
-  as an inline alert and as a toast, with no cap on their number). Issue: many alerts firing at once fill the page with
-  duplicate messages. Suggestion: show one toast per notice, keep the inline list to the latest few, and add "Clear all".
+- **U-07**
+  - **Severity**: low
+  - **Evidence**: `Pages/AiModel.razor` (the only page found by search with a `<table>` and no `table-responsive` wrapper; the other tables use one).
+  - **Issue**: A wide table on a narrow screen can force horizontal scrolling of the whole page. Verified only by the absence of the wrapper; the width was not measured. Needs verification on a narrow viewport.
+  - **Suggestion**: Wrap the table in the same `table-responsive` div the other tables use.
 
-- **U-08** (low). Evidence: `CryptoDashboard.Presentation/Pages/Alerts.razor:40` and `Pages/Portfolio.razor:46` ("This
-  browser did not keep the change. It stays until the page is reloaded."). Issue: accurate but reads as a warning about a
-  change that was made. Suggestion: "The change is shown now, but this browser could not save it. It will be lost on
-  reload." Polish only.
+- **U-08**
+  - **Severity**: low
+  - **Evidence**: 43 occurrences of a hard-coded `$` before a value in 12 Razor files, for example `Pages/Home.razor`, `Pages/CoinDetail.razor`, `Pages/MarketCap.razor`, `Pages/PriceHistoryPage.razor`, `Pages/StockMarket.razor` (found by search). The chosen currency is held in `Services/CurrencyStore.cs` and used by the converter and the portfolio.
+  - **Issue**: Coin prices always show `$`, while the converter and the portfolio let the visitor choose a currency. It is not clear whether coin prices are meant to stay in US dollars. Needs verification of the intended behaviour.
+  - **Suggestion**: State on the price pages that the prices are in US dollars, or convert them with the selected rate.
 
-- **U-09** (low). Evidence: `CryptoDashboard.Presentation/Components/AlertWatcher.razor:125` and `:133` use
-  `PriceFormatting.Price` (invariant culture), while the rest of the UI uses `DisplayFormat` in the UI culture
-  (`CryptoDashboard.Presentation/Localization/DisplayFormat.cs:14-27`). Issue: in German the notice shows "64,123.45" and the
-  page shows "64.123,45". Suggestion: format the notice with the UI culture, as the page does. See C-01.
+- **U-09**
+  - **Severity**: low
+  - **Evidence**: `Pages/Disclaimer.razor:37` ("capitalization"), `Disclaimer.razor:42` ("capitalisation"), `Disclaimer.razor:47` ("licences").
+  - **Issue**: British and American spellings are mixed on the same page.
+  - **Suggestion**: Choose one spelling for the English text and apply it to every resource file.
 
-- **U-12** (low). Evidence: `CryptoDashboard.Presentation/Components/MainMenu.razor:13-16` (the panel is rendered when
-  open), `:93` (`Toggle` only flips the flag). Issue: opening the menu does not move focus into the panel, so a keyboard
-  user has to tab from the toggle to find the first link. Escape and the backdrop are handled (`:107-115`). Needs
-  verification with a keyboard and a screen reader. Suggestion: focus the first link in the panel when it opens, and
-  return focus to the toggle when it closes.
-
-- **U-13** (low). Evidence: the currency sign is typed into the markup, not formatted from the currency:
-  `CryptoDashboard.Presentation/Pages/Home.razor:94-99`, `Pages/StockMarket.razor:38`, `:46`,
-  `Pages/MarketCap.razor:32`, `Components/Simulator/SimulatorTradesTable.razor:40-44`, `Components/Economy/EconomyLatestCards.razor:13`,
-  `Pages/PaymentCosts.razor:270` (a "CHF " string), `Pages/Economy.razor:269` (a "$" prefix). About twenty places. Issue:
-  the sign is a fixed literal, so a figure that is not in USD (the payment costs are in CHF) would be labelled wrongly if it
-  were reused on a page that uses the same pattern. Suggestion: add one currency formatter that takes the code, and use it
-  for every money figure.
-
-- **U-14** (low). Evidence: `CryptoDashboard.Presentation/Pages/StockIndices.razor:19` (ISO date, `yyyy-MM-dd`, invariant
-  culture), against `Pages/MortgageRates.razor:21`, `Pages/PensionFunds.razor:20` and `Pages/PaymentCosts.razor:14` (the
-  "d MMMM yyyy" format in the current culture). Issue: the "as of" dates use two formats on different pages. Suggestion:
-  use one date helper for the "as of" lines.
-
-- **U-15** (low). Evidence: `CryptoDashboard.Presentation/Pages/AiModel.razor` (its one table has no `table-responsive`
-  wrapper; the other 29 table tags in the presentation layer have one). Issue: on a narrow screen the table may overflow the
-  page (needs verification in a browser). Suggestion: wrap it like the others.
+- **U-10**
+  - **Severity**: low
+  - **Evidence**: `Components/MainMenu.razor:113` ("Staking yields and Treasury yields" under Economy), `MainMenu.razor:120` ("Säule 3a accounts") against the page name "Pillar 3a" (`Pages/Pillar3a.razor`).
+  - **Issue**: Some menu labels do not match the page titles, and one label joins two topics.
+  - **Suggestion**: Use the page title as the menu label, and split the staking and Treasury entries.
 
 ### Accessibility
 
-- **A-01** (medium). Evidence: the charts in `Components/Simulator/SimulatorChartCard.razor`,
-  `Components/LivePrices/LiveChartCard.razor`, `Components/Economy/EconomyChartCard.razor`, and the new rate chart in
-  `Pages/CurrencyConverter.razor:130-176`; `Pages/ForecastPage.razor` has a data table, which is the pattern to copy.
-  Issue: the charts are readable by sight only; the new charts have no text alternative either (needs verification of each
-  chart's own labels). Suggestion: add a visually hidden summary (start, end, high, low) per chart, and a "Show data as a
-  table" toggle where the data is a series.
+- **A-01**
+  - **Severity**: low
+  - **Evidence**: `Components/MainMenu.razor:141` (`Toggle` only flips the flag), `MainMenu.razor:146-153` (closes on navigation), `MainMenu.razor:155-163` (Escape returns focus to the toggle).
+  - **Issue**: The open menu panel is a `nav` with no dialog role, no `aria-modal` and no focus movement when it opens. The backdrop is not focusable, so Tab can leave the panel into the page behind it. The Escape handling is good. Needs verification with a screen reader.
+  - **Suggestion**: Move focus to the first link when the panel opens, and keep focus inside the panel until it closes.
 
-- **A-02** (medium). Evidence: `Components/AlertWatcher.razor:17` (wrapper with `role="status"` and `aria-live="polite"`),
-  `:20` (inline notice with `role="alert"`), `:29` (toast with `role="alert"` and `aria-live="assertive"`). Issue: each
-  alert may be read out twice by a screen reader (needs verification). Suggestion: keep one live region (the toast, or the
-  wrapper) and remove `role="alert"` from the duplicate.
+- **A-02** (fixed)
+  - **Severity**: medium
+  - **Status**: fixed. The simulator inputs set `aria-invalid` and `aria-describedby`, and the message element has the matching id (`SimulatorFields`, `SimulatorFieldError`).
+  - **Evidence**: `Components/Simulator/SimulatorControlPanel.razor:29-30` (input and field error), `Components/Simulator/SimulatorFieldError.razor:5` (the error is a `div` with class `invalid-feedback`). `aria-invalid` and `aria-describedby` appear only twice in the Presentation markup (found by search), and the simulator inputs use neither.
+  - **Issue**: A screen reader user is not told that an input is invalid, and the message is not linked to its input.
+  - **Suggestion**: Add `aria-invalid="true"` and `aria-describedby` pointing at the message id when `Errors` contains the field. Use the same pattern on every form.
 
-- **A-03** (medium). Evidence: `Pages/Alerts.razor:241-242` (the portfolio alert "Delete" button has no visually hidden
-  name), against `:142-143` (the price alert button has the ticker in a visually hidden span). Issue: a list of identical
-  "Delete" buttons does not tell a screen reader user which alert each one removes. Suggestion: add a visually hidden
-  description to the portfolio alert button (the direction and the level), as the price alert button does.
+- **A-03**
+  - **Severity**: medium
+  - **Evidence**: `Pages/Holders.razor:19-28` (a `tablist` with two `tab` buttons and no key handler). `Pages/Settings.razor:457-458` implements arrow-key navigation for its tabs.
+  - **Issue**: The holders tabs do not follow the WAI-ARIA tab pattern: the arrow keys do nothing, so keyboard users must Tab through each tab. The settings page has the behaviour, so the two pages differ.
+  - **Suggestion**: Move the key handler from the settings page into a small shared component and use it in both places.
 
-- **A-04** (low). Evidence: 18 tables in 16 files have no `<caption>`, for example `Pages/StockIndices.razor`,
-  `Pages/RiskFreeRates.razor`, `Pages/MortgageRates.razor`, `Pages/PaymentCosts.razor`, `Pages/PensionFunds.razor` (2),
-  `Pages/CryptoAlgorithms.razor` (2), `Pages/BankCryptoPolicies.razor`, `Pages/LargestHolders.razor`,
-  `Pages/InstitutionalHolders.razor`, `Pages/Regulation.razor`, `Pages/Pillar3a.razor`, `Pages/CurrencyConverter.razor`,
-  `Pages/CoinDetail.razor`, `Pages/ForecastPage.razor`, `Pages/AiModel.razor`, `Components/Economy/EconomyCorrelationCard.razor`.
-  Issue: a table without a caption is announced without a name. Suggestion: add a `<caption class="visually-hidden">` to each,
-  or give the table an `aria-label`.
+- **A-04**
+  - **Severity**: medium
+  - **Evidence**: `Components/LivePrices/LiveChartCard.razor:33`, `Components/Economy/EconomyChartCard.razor:82`, `Components/Simulator/SimulatorChartCard.razor:30` (three of the ten files that render `SfChart`). The simulator also has a table (`Components/Simulator/SimulatorCompareTable.razor`); no comparable text alternative was found for the economy and live charts.
+  - **Issue**: The charts are drawn by Syncfusion. Whether a screen reader announces them meaningfully needs verification.
+  - **Suggestion**: Add a "Show as table" toggle to each chart card that renders the same series, following the table pattern of the simulator.
 
-- **A-05** (low). Evidence: `Pages/Settings.razor:89`, `:351`, `:394` (three "Reset to defaults" buttons with the same text).
-  Issue: identical names are not distinguishable out of context. Suggestion: add a visually hidden suffix ("coins",
-  "sources", "theme").
+- **A-05**
+  - **Severity**: low
+  - **Evidence**: `Pages/PaperMoney.razor:170-171` (two external links with `target="_blank"` and no notice), `Pages/PaymentCosts.razor:155-156` and the other external links in that file (nine links with `target="_blank"`). Each has a `rel` attribute, but no "(opens in a new tab)" text, which the Disclaimer page provides at `Pages/Disclaimer.razor:87`.
+  - **Issue**: Links that open a new tab are not announced as such.
+  - **Suggestion**: Add the same visually hidden text used on the Disclaimer page.
 
-- **A-06** (low). Evidence: the world maps are `aria-hidden="true"` SVGs: `Pages/Regulation.razor:50` (countries clickable),
-  `Pages/StockIndices.razor:51` (countries with a hover tip, and the text at `:15` says "Hover over a country"),
-  `Pages/RiskFreeRates.razor:40`. The tables with the same data are `Pages/Regulation.razor:72` and the indices table in
-  `Pages/StockIndices.razor:66-73`. Issue: the maps cannot be used with a keyboard or a touch-only device, and the hover
-  tip has no keyboard equivalent. The tables cover the same information. Suggestion: say on each page that the table is the
-  keyboard route, and make the hover text also available as a focusable list.
+- **A-06**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard/wwwroot/css/app.css` has `prefers-reduced-motion` rules (lines 1301, 1746, 2197) and about 20 focus rules, but no `forced-colors` rule.
+  - **Issue**: Windows high-contrast users get no adjustment for the custom cards, badges and chart colours.
+  - **Suggestion**: Add a `@media (forced-colors: active)` block for the cards, the badges and the focus outline.
 
-- **A-07** (low). Evidence: `Pages/LivePrices.razor:30` (the status line has `role="status"`); no price announcement exists
-  in the tiles or the tick table (no `aria-live` in `Components/LivePrices/*.razor`). Issue: updates are silent for a
-  screen reader, which may be right for a stream that changes many times a second. Suggestion: announce a coin's price on a
-  user action, not on every tick. Needs verification of the intended behaviour.
+- **A-07**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard/wwwroot/css/app.css:2018` (`[data-theme="dark"]`) and `app.css:2063` (`[data-theme="terminal"]`).
+  - **Issue**: The dark and terminal themes were not checked for text contrast. Needs verification of the badge colours (Safe, Deprecated, Broken) and the chart labels.
+  - **Suggestion**: Run an automated contrast check on each theme and fix the pairs that fail.
 
 ### Functionality (missing or possible features)
 
-- **F-01** (medium). Evidence: `Components/AlertWatcher.razor:1-2` (checks alerts while the site is open),
-  `Pages/Alerts.razor:24` ("They do not run when the site is closed."). `CryptoDashboard/wwwroot/index.html:16` links a
-  manifest; no service worker and no notification code exists (search of `wwwroot` and the .NET code found none). Issue: a
-  price alert only works while a tab is open. Suggestion: first, ask for notification permission and show a browser
-  notification when an alert fires while the page is in the background. A service worker cannot run alerts with the browser
-  closed, which needs a server.
+- **F-01**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Domain/Simulation/StrategyOptimizer.cs:79-100` (the search runs over one range), `OptimalDefaults.cs:9-17` (the optimum is over the full history), `Components/Simulator/SimulatorControlPanel.razor:29-44` (the form fields seen; none is a split date).
+  - **Issue**: The trade simulator and its optimizer have no out-of-sample evaluation, so the best parameters always look good in the period they were chosen on.
+  - **Suggestion**: Smallest: let the optimizer search on the first part of the period and show the result on the last part as a second line in the results table. Next: a walk-forward option.
 
-- **F-02** (low). Evidence: `Pages/Portfolio.razor` has XML export and import of holdings; `Pages/Alerts.razor` has no
-  export. Issue: alerts cannot be backed up or moved to another browser. Suggestion: add the same XML export and import for
-  alerts, reusing the pattern in `CryptoDashboard.Application/Portfolio/HoldingsXml.cs`.
+- **F-02**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Domain/Simulation/TradeSimulator.cs` (the cost is a fee rate only), `CryptoDashboard.Domain/Simulation/SimulationMetrics.cs:11-15` (time in market, annualised return and trade counts; no Sharpe ratio). Drawdown is shown in `Components/Simulator/SimulatorSummaryCards.razor`.
+  - **Issue**: A backtest without slippage or taxes overstates the result, and the page does not say which costs are left out.
+  - **Suggestion**: Say in the simulator introduction which costs are not modelled. Next: an optional slippage percentage in the form and in `TradeSimulator`.
 
-- **F-03** (medium). Evidence: `CryptoDashboard.Domain/Simulation/StrategyOptimizer.cs:12-18` (the grid is ranked on the same
-  history it is judged on; the doc comment says the result is in-sample). Issue: the simulator shows the best of several
-  thousand fitted results, which looks like evidence. The page states the limit, but the result table has no out-of-sample
-  check. Suggestion: add an option to fit on the first part of the period and report the rest (walk-forward), with the two
-  numbers side by side.
+- **F-03**
+  - **Severity**: medium
+  - **Evidence**: `Components/AlertWatcher.razor:29` (in-app toast). A search of the code found no use of the browser Notification API.
+  - **Issue**: Price alerts cannot reach the visitor when the site is not open, which is the usual case for an alert.
+  - **Suggestion**: Add an opt-in button that asks for notification permission and calls the Notification API when an alert fires while the site is open. Email or push would need a server, which the site does not have.
 
-- **F-04** (low). Evidence: `CryptoDashboard.Infrastructure/Assistant/BrowserGeminiNano/GeminiNanoPrompt.cs` (the prompt does
-  not state a reply language, and the UI language is not passed in; the search for "language" in that folder found nothing).
-  Issue: the assistant may answer in English in a German or Hungarian UI. Needs verification of the model's behaviour.
-  Suggestion: add the UI language to the prompt, for example "Reply in {language}".
+- **F-04**
+  - **Severity**: low
+  - **Evidence**: `Pages/Disclaimer.razor:52` (the page says it "does not show how accurate the model has been in the past"); `Pages/ForecastPage.razor:211`.
+  - **Issue**: The forecast could be checked against the last 30 days of known closes, but the page does not offer this.
+  - **Suggestion**: Add a backtest over the last 30 days for the selected horizon, with the mean error, and show it on the page.
 
-- **F-05** (low). Evidence: `Pages/Alerts.razor:52-56` (the alert coin list comes from the price history), and the coin
-  checkboxes in `Pages/Settings.razor`. Issue: a user cannot add a coin without a rebuild and an updater change. Suggestion:
-  document this on the Settings page, and treat adding a coin as a documented maintainer task (see G-07).
+- **F-05**
+  - **Severity**: medium
+  - **Evidence**: `Pages/PriceHistoryPage.razor:94-95` (CSV and Excel export), the simulator trade export (`CryptoDashboard.Application.Tests/SimulatedTradesExportTests.cs`), and the portfolio XML export. A search found no export control on the other data pages, for example the stock market, derivatives, economy and holders pages.
+  - **Issue**: Users who want the data behind a table have to copy it by hand from most pages.
+  - **Suggestion**: A shared export button that writes the rows of any table to CSV, reusing the existing export code.
 
-- **F-06** (low). Evidence: export and download actions exist only on `Pages/Portfolio.razor`, `Pages/PriceHistoryPage.razor`,
-  `Pages/Simulator.razor` and `Pages/AiModel.razor` (search for "Export" and "Download"). None of the newer data pages
-  (stock market, stock indices, largest and institutional holders, risk-free rates, mortgage rates, pension funds, Säule 3a)
-  has a CSV export. Issue: the figures cannot be taken out of the site for a spreadsheet. Suggestion: add a CSV download
-  for each table, reusing the export helper of the price history page.
+- **F-06**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard/wwwroot/manifest.json` exists; `git grep serviceWorker` finds no reference in the tracked files.
+  - **Issue**: The site can be installed as a home-screen app, but it does not work offline, although the price and economy data is embedded in the application and could be cached.
+  - **Suggestion**: Add a service worker that caches the published files. Check how it interacts with the Blazor update mechanism first.
 
-- **F-07** (low). Evidence: `Pages/Alerts.razor:52-56` (coins only). Issue: alerts cannot be set on a stock or an index,
-  although the stock market and index pages stream daily figures and the alert design (`PriceAlerts.Check`) is generic.
-  Needs verification of whether stock prices have a realtime feed (`RealtimeSources.cs` lists three crypto exchanges only).
-  Suggestion: document the limit on the Alerts page, and do not add stock alerts until a realtime source exists.
+- **F-07**
+  - **Severity**: low
+  - **Evidence**: `README.md:279` ("Not built: the token unlock schedules").
+  - **Issue**: A known gap that the README documents. Listed for completeness.
+  - **Suggestion**: Keep the note, and decide whether another free source is acceptable.
 
-- **F-08** (low). Evidence: `Pages/Pillar3a.razor` and `Pages/PensionFunds.razor` show rates only, while
-  `Pages/PaymentCosts.razor` has a working calculator with the same kind of inputs. Issue: a user cannot estimate what a
-  contribution or a fund fee would cost over a period. This is a possible feature, not a defect. Suggestion: a small
-  calculator on each page that uses the figures on the page and states the assumptions.
+- **F-08**
+  - **Severity**: low
+  - **Evidence**: `Components/AssistantChat.razor:20-26` (the "Price assistant unavailable" notice with a link to the AI model page).
+  - **Issue**: The assistant is unavailable in browsers without the built-in AI, and the only fallback is the notice. The same data is in the tables, but the notice does not point to them.
+  - **Suggestion**: Link the notice to the data tables for the common questions, such as the latest price and the price change.
 
 ### Architecture and code design
 
-- **C-01** (medium). Evidence: two formatters with overlapping methods: `CryptoDashboard.Application/Formatting/PriceFormatting.cs:11-19`
-  (invariant culture) and `CryptoDashboard.Presentation/Localization/DisplayFormat.cs:14-27` (UI culture). Issue: a caller
-  must know which one is right; the notices picked the wrong one (U-09). Suggestion: keep the invariant one for the
-  assistant and the inputs, and make the presentation one the only formatter for user-facing text, notices included.
+- **D-01**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Presentation/Pages/Simulator.razor` (690 lines), `Pages/Settings.razor` (667), `Pages/Portfolio.razor` (633), `Pages/Alerts.razor` (443), `Pages/CurrencyConverter.razor` (433). Commits `9f7c0ef` and `4841548` show that extraction of components is in progress.
+  - **Issue**: Several pages still hold markup, state and calculations in one file, which makes them hard to test and to change.
+  - **Suggestion**: Continue the extraction. Move the calculations into Application use cases, so that each page keeps only its state and layout.
 
-- **C-02** (medium). Evidence: `Components/AlertWatcher.razor:58` (`_ = SubscribeAsync();`) and `:104`
-  (`_ = AnnounceAsync(fired, portfolioFired);`); `Pages/LivePrices.razor:265-269` (`_ = InvokeAsync(...)`) and `:273`
-  (`_ = RunClockAsync(_clock);`). Issue: fire-and-forget tasks swallow exceptions, so a failed save or subscription is silent.
-  Suggestion: await these in an event handler that catches and logs, or route them through one helper that reports failures
-  to the page's warning banner.
+- **D-02**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Presentation/Services/StockExchangeCatalog.cs` (a snapshot dataset, which `README.md:277` says is maintained by hand), `Services/PaperMoneyCatalog.cs`, `Services/PortfolioValue.cs`.
+  - **Issue**: Data and calculations sit in the Presentation layer, which the README describes as the UI layer. The catalogs cannot be reused or tested without the UI.
+  - **Suggestion**: Move the catalogs to the Domain or the Infrastructure data layer, and keep only the formatting in Presentation.
 
-- **C-03** (low). Evidence: `Components/AlertWatcher.razor:41` and `:50-52`. Issue: `_coins` is built at start-up from every
-  coin's history and is never read (search found no other use). Suggestion: remove it.
+- **D-03**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Presentation/Services/TestIds.cs` (330 lines) and about 294 `data-testid` attributes in the Razor files.
+  - **Issue**: Test identifiers are part of the production markup. They are harmless, but they add noise to every page.
+  - **Suggestion**: Keep them, and document the convention in the README so that new pages follow it.
 
-- **C-04** (medium). Evidence: `Pages/Simulator.razor` is 690 lines (was 645); the optimiser orchestration sits in the page
-  (`AutoOptimizeAsync`, `:604-662`) with the run state and the form. Issue: the page mixes state, orchestration and display,
-  which makes U-04 and U-05 hard to change safely. Suggestion: move the optimiser call and its result mapping into a view
-  model or an Application service.
+- **D-04**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard/wwwroot/index.html:49-78` (six languages of the loading and error texts, typed by hand in a script).
+  - **Issue**: These texts are translated outside the resource system. A change of wording needs an edit in two places.
+  - **Suggestion**: Generate the script block from the resource files at build time. As a smaller step, add a comment that names the resource source.
 
-- **C-05** (medium). Evidence: `CryptoDashboard.Presentation/Services/PersonalData.cs:95-103` (unreadable stored JSON becomes
-  an empty list, and the comment says the next change replaces it); `:45-53` (entries that fail validation are dropped on
-  load, so the next save removes them too); `:79` (the save writes the in-memory list). Issue: after a corrupt or
-  incompatible value is read, the next change overwrites it, and the original data is lost with no message. Suggestion:
-  before the first save over unreadable or partly invalid data, copy the raw value to a backup key (for example
-  `cryptodashboard.holdings.backup`) and show a warning on the page.
+- **D-05**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Domain/Simulation/StrategyOptimizer.cs:79-100` (no `CancellationToken`), `Pages/Simulator.razor:630-646` (the optimizer call and the progress callback).
+  - **Issue**: The optimizer runs for up to about 35 seconds in the browser (`OptimalDefaults.cs:14-16`) and cannot be cancelled. A busy flag prevents a second run, but the user cannot stop the first.
+  - **Suggestion**: Add a `CancellationToken` parameter and a cancel button next to the progress bar.
 
-- **C-06** (low). Evidence: two translation mechanisms: `CryptoDashboard.Presentation/Localization/Loc.cs:6-21` (resource
-  strings for pages) and `CryptoDashboard.Application/Localization/Messages.cs` (used in five files). Issue: two places hold
-  user-facing text, and they can drift apart. The six resource files have the same 949 keys, but whether the translated
-  values are real translations is not checked (needs verification). Suggestion: move the Application messages behind a port
-  that the presentation layer implements with the same resource file, and add a test that no value equals its English text
-  without an entry on a list.
+- **D-06**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Presentation/Services/PersonalData.cs:95-103` (stored data that cannot be read is treated as an empty list, with the comment "the next change replaces it"), `PersonalData.cs:60-75` (holdings and alerts are saved as a whole).
+  - **Issue**: If the stored JSON is damaged, the visitor sees an empty portfolio, and the next save overwrites the damaged value, so the holdings cannot be recovered from the browser. The damage can also come from a change of the stored model.
+  - **Suggestion**: Keep the damaged value under a second key before the first save, and show a notice that the stored data could not be read. Then add a version field to the stored document.
 
-- **C-07** (low). Evidence: `CryptoDashboard.Infrastructure/DependencyInjection.cs:75`
-  (`new OpenAiChatClient(new HttpClient(), settings)`; no timeout, no retry, and the chat's cancellation is not passed in
-  (needs verification of the chat component)). Issue: a stalled endpoint keeps the chat waiting until the browser's own
-  limit. Suggestion: set a timeout on the client and pass the chat's cancellation token through.
+- **D-07**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Presentation/Services/SettingsStore.cs:27` (the stored settings are deserialized with no version check). Needs verification of whether an older format is ever read.
+  - **Issue**: The stored documents have no version field, so a change in the model can silently drop values.
+  - **Suggestion**: Add a version property to each stored document, starting at 1.
 
-- **C-08** (low). Evidence: `Components/MainMenu.razor:50-89` (the 25 links are written out by hand) against the `@page`
-  directives in `Pages/*.razor`; the navigation scenario covers 10 of them (`Features/Navigation.feature:4-20`). Issue: a new
-  page can be left out of the menu, or a menu link can point to a missing page, and no test catches either. Suggestion: add a
-  test that every top-level `@page` is in the menu or on a list of hidden pages, and that every menu link has a route.
+- **D-08**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Infrastructure/Assistant/BrowserGeminiNano/GeminiNanoPrompt.cs:22` and `:98` (tool results are cut to 1,500 characters), `CryptoDashboard.Infrastructure/Assistant/OpenAi/OpenAiChatClient.cs:49` (no cut on the HTTP path), `CryptoDashboard.Application/Assistant/AssistantService.cs:75-80` (an exception message is returned to the model as text).
+  - **Issue**: The size limit exists only in the browser adapter, so the HTTP transport sends unbounded tool results. Exception text is passed into the conversation.
+  - **Suggestion**: Move the size limit into `AssistantService`, so that it applies to both transports, and return a generic message to the model while logging the detail.
 
-- **C-09** (low). Evidence: reference data written in code: `CryptoDashboard.Domain/Payments/PaymentOptions.cs:31` (fees, with
-  `AsOf`), `CryptoDashboard.Infrastructure/PensionFunds/PensionFundRateData.cs:16`, `CryptoDashboard.Infrastructure/Banks/BankCryptoPolicyData.cs:17`,
-  `CryptoDashboard.Infrastructure/Regulation/CryptoRegulationData.cs:14`, `CryptoDashboard.Domain/Cryptography/CryptoAlgorithmCatalog.cs:12`.
-  Other reference data comes from files (`CryptoDashboard.Infrastructure/Data/`) through the updater. Issue: two conventions
-  for the same kind of data, and only the file-based one has a refresh path. Suggestion: one written convention (an `AsOf`
-  date, a source line and an update checklist) for every hand-kept data set, and a note in the README (see G-07).
+- **D-09**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Presentation/Pages/Home.razor:256-265` (the page calls the trading-signal functions in the Domain and fits the result to the view), `Pages/Simulator.razor:517` (date parsing in the page).
+  - **Issue**: Small pieces of logic sit in pages, where they cannot be unit tested without the UI.
+  - **Suggestion**: Move the calls into Application services with tests, and keep the page as a view.
 
 ### Data and price history
 
-- **D-01** (high). Evidence: the column header "Volume (USDT)" is on `Pages/Home.razor:77`, `:92`, `:100`,
-  `Pages/CoinDetail.razor:139`, `:147`, `:153`, and `Pages/PriceHistoryPage.razor:132`. The values come from the updater:
-  `CryptoUpdater/Candles/BinanceCandleSource.cs:26` (kline array, volume at index 5), `CryptoUpdater/Candles/CoinbaseCandleSource.cs:34`
-  (candle volume), `CryptoUpdater/Candles/YahooCandleSource.cs:77-103`. Issue: the label says USDT, but the values are a
-  quantity of the coin (for example BTC), so a reader can take them for a dollar turnover. Needs verification against the
-  vendors' documentation (Binance's kline volume is base-asset volume as far as I know; the Yahoo unit is not checked here).
-  Suggestion: rename the column to "Volume (coin units)" everywhere the label appears, including the export header in
-  `CryptoDashboard.Application/History/PriceHistoryExport.cs`. If a dollar turnover is wanted, store the quote volume, which the
-  updater does not keep today.
+- **P-01**
+  - **Severity**: medium
+  - **Evidence**: `CryptoUpdater/History/CandleValidator.cs:16` (the confirmed-move list), `CandleValidator.cs:26` (an example entry), `README.md:108-111` (the rule and the instruction to add a day only after a hand check), `CryptoUpdater/History/SymbolHistoryUpdater.cs:30`.
+  - **Issue**: Any daily move above 50% stops the hourly run with an error until a developer edits the code list. There is no documented override for an operator, so the price update stays stopped until someone changes the code.
+  - **Suggestion**: Document the recovery steps in the README: who checks the move, how to add it, and how to confirm the run. Next: a reviewed override file in the repository, changed through a pull request, that the validator reads.
 
-- **D-02** (medium). Evidence: `CryptoDashboard.Domain/Prices/CandleRules.cs:7` (`MaxDailyMove = 0.5m`) and `:60-62` (a move
-  above the limit is rejected); the updater's validator stops the run for that coin (`CryptoUpdater/History/CandleValidator.cs`,
-  not re-read). Issue: a genuine move of more than 50% in a day stops the update for every symbol in the run until someone
-  reviews the data by hand, and the only signal is a failed Actions run. Suggestion: name the rejected candle in the job
-  summary and the pull request body, and allow a reviewed override listed by date, rather than halting.
+- **P-02**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Application/Prices/CirculatingSupply.cs:60` (a freshness check with `MaxAgeDays`), `README.md:136-138` (the rate decision calendar, updated by hand), `README.md:277` (the stock exchange snapshot, "end of May 2026"), `Domain/Simulation/OptimalDefaults.cs:14-16` (the optima "must be recalculated").
+  - **Issue**: Only the circulating supply has an age check. The rate calendar, the stock exchange snapshot, the optimal parameters and the regulation and algorithm catalogs are hand-maintained with no check that fails when they become old. Needs verification for the catalogs.
+  - **Suggestion**: Add a unit test per hand-maintained dataset that fails when its `AsOf` date is older than an agreed number of months, following the pattern of `CirculatingSupply`.
 
-- **D-05** (low). Evidence: `CryptoDashboard.Infrastructure/Regulation/CryptoRegulationData.cs:14` (`AsOf` is 2026-12-01) and
-  `Pages/Regulation.razor:23` (the date is shown). Issue: the date is shown, but nothing marks the snapshot as old. Suggestion:
-  show a warning when the snapshot is older than a set number of months, computed from `AsOf`.
+- **P-03**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Domain/Simulation/OptimalDefaults.cs:14-16` ("no test checks this yet: a full grid search takes about 35 seconds").
+  - **Issue**: The stored optimal parameters are not checked against the embedded history, so when the history changes the parameters can silently stop matching it. The comment says no test checks this; `CryptoDashboard.Domain.Tests/OptimalDefaultsTests.cs` was not read in full, so this needs verification.
+  - **Suggestion**: Add a scheduled check, or a test on a small subset of coins, that recomputes the optimum and compares it to the stored value.
 
-- **D-06** (medium). Evidence: the `AsOf` dates of the hand-kept sets are all 2026-12-04, the date of the current code:
-  `CryptoDashboard.Infrastructure/PensionFunds/PensionFundRateData.cs:16`, `CryptoDashboard.Infrastructure/Banks/BankCryptoPolicyData.cs:17`,
-  `CryptoDashboard.Domain/Payments/PaymentOptions.cs:31`, `CryptoDashboard.Domain/Cryptography/CryptoAlgorithmCatalog.cs:12`.
-  The pages print "compiled on" and "Latest" dates from these (`Pages/PensionFunds.razor:20`, `Pages/PaymentCosts.razor:14`).
-  Issue: if the value is the day the code was written rather than the publication date of the source, the page overstates
-  how fresh the figures are, and no check flags them. Needs verification against each source's own date. Suggestion: store
-  the source's publication date and the day it was read as separate fields, and show a warning when the first is older than
-  a set period.
+- **P-04**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Application/Prices/CirculatingSupply.cs` (hand-typed supply figures with `AsOf`), `CryptoDashboard.Infrastructure/Supply/EmbeddedCoinSupply.cs` (CoinGecko supply figures), `README.md:231` (the supply page), `CryptoDashboard.Presentation/Pages/Disclaimer.razor:42`. Needs verification of whether the two sets of figures differ.
+  - **Issue**: Two supply sources exist for the same coins: one typed by hand for the market capitalisation page and one from CoinGecko for the supply page. They can disagree, and the pages do not say how they relate.
+  - **Suggestion**: Use one source for both pages, or state on each page which figure is used and why.
 
-- **D-07** (medium). Evidence: `CryptoDashboard.Application/Formatting/DataFreshness.cs:6-13` (a candle more than 3 calendar
-  days old is stale, and the comment assumes "normally one day old"); `CryptoDashboard.Presentation/Pages/StockMarket.razor:32`
-  (the notice is used on the stock market page). Issue: the rule was written for daily crypto candles. A stock market is
-  closed on weekends and holidays (the README says so, `README.md:104-105`), so after a long weekend or a holiday the
-  notice can say "may be out of date" while the update is fine. Needs verification with a holiday example in the stock data.
-  Suggestion: count trading days for the stock market, using the dates in its own files, or give the stock page its own
-  threshold.
+- **P-05**
+  - **Severity**: low
+  - **Evidence**: `README.md:24-30` (Yahoo Finance, Binance, Coinbase, blockchain.info, FRED, DefiLlama, Deribit, OKX, StockAnalysis and others), `Pages/Disclaimer.razor:24` ("subject to the terms of use of the selected source").
+  - **Issue**: The site relies on many third-party sources, several of them unofficial endpoints, and their terms of use are not listed in one place. Needs verification of each source's current terms.
+  - **Suggestion**: Add a table of sources with their terms link, licence and attribution requirement, and review it at each release.
 
-- **D-08** (low). Evidence: the `FreshnessNotice` is used on 8 pages (`Pages/Home.razor:25`, `MarketCap.razor:26`,
-  `Simulator.razor:29`, `ForecastPage.razor:24`, `StockMarket.razor:32`, `PriceHistoryPage.razor:26`, `CoinDetail.razor:167`,
-  and the components). `Pages/StockIndices.razor`, `Pages/RiskFreeRates.razor` and `Pages/CurrencyConverter.razor` show daily
-  figures and have no notice. Issue: a stalled update would go unnoticed on those pages. Suggestion: add the notice, or the
-  same "as of" warning, to each daily-data page.
-
-- **D-09** (low). Evidence: `CryptoUpdater/Pillar3a/Pillar3aRatesUpdater.cs:13` (the page URL of a third-party comparison) and
-  `:17` (`MinimumProviders = 20`, a guard for a layout change). The mortgage updater reads the same comparison site (README
-  `README.md:113-116`). Issue: the data depends on the layout of a third-party HTML page, and the terms of use of that site
-  are not checked in the repository (needs verification). The guard and the fixture tests (`CryptoUpdater.Tests/Pillar3aRatesUpdaterTests.cs`,
-  `CryptoUpdater.Tests/MortgageOfferingsUpdaterTests.cs`) reduce, but do not remove, the risk. Suggestion: record the terms
-  check in the README, and add an alert to the workflow when the guard fails.
+- **P-06**
+  - **Severity**: medium
+  - **Evidence**: `CryptoUpdater/Program.cs:140-145` and `:183-185` (30-second timeouts), `CryptoUpdater/Candles/CoinbaseCandleSource.cs:60` and `CryptoUpdater/UpdateRunner.cs:78` (fixed delays between requests). No retry or backoff was found in the updater.
+  - **Issue**: A single transient error from a source fails that symbol for the hour, and the next run retries only after an hour.
+  - **Suggestion**: Add a retry with exponential backoff for each HTTP call (three attempts is typical), and log each retry. The .NET standard resilience handler can be used.
 
 ### Performance
 
-- **P-01** (medium). Evidence: `CryptoDashboard.Domain/Simulation/StrategyOptimizer.cs:27` (`YieldEvery = 100`), `:88-101`
-  (each parameter set runs a full trade simulation; the SMA grid is fast periods 2-60 and slow periods 10-250 in steps of 5,
-  and the RSI grid is separate). Issue: the search runs on the browser's thread and takes time that grows with the grid
-  (needs measurement in the browser). Suggestion: measure the time per coin and period first; if it is slow, precompute the
-  moving averages once per period and reuse them across the grid.
+- **PF-01**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Infrastructure/CryptoDashboard.Infrastructure.csproj:23-39` (`EmbeddedResource` for each data folder), `CryptoDashboard.Infrastructure/Data` (126 `.txt.gz` files, about 5.0 MB), `CryptoDashboard.Infrastructure/Common/EmbeddedTable.cs:20` (the data is read from the assembly).
+  - **Issue**: All the data is compiled into the WebAssembly assembly, so every visitor downloads all of it on the first visit, including visitors who open one page. Every data update also needs a full rebuild and redeploy of the app.
+  - **Suggestion**: Smallest change: keep the same files, but serve them from `wwwroot` and load each feed on demand with `HttpClient`. The CI check that greps the WebAssembly file for the symbol files (`.github/workflows/ci.yml`) would then check the published folder instead. Measure the download size before and after.
 
-- **P-02** (medium). Evidence: `Pages/LivePrices.razor:265-269` (every tick calls `ReadLatest` and `StateHasChanged` for the
-  whole page); `Application/Prices/LivePriceService.cs:27` (300-tick history), `:73-77` (`History` copies the whole list on
-  each call, and `ReadLatest` calls it on every tick); `Components/AlertWatcher.razor:54` and `:78-105` (every tick checks
-  every armed alert). Issue: the page re-renders and copies the history on every tick, which can be many times a second for
-  busy symbols (needs measurement). Suggestion: throttle the render to a fixed rate (for example 4 per second) and keep the
-  state update on every tick; read the newest tick without copying the list.
+- **PF-02**
+  - **Severity**: medium
+  - **Evidence**: `Pages/Home.razor:256-265` (trading signals for all coins on load), `Pages/CorrelationMatrix.razor` and `Pages/RainbowChart.razor` (computed in the browser, as `README.md:270-275` says).
+  - **Issue**: These calculations run on the UI thread when the page opens. The cost was not measured, so the effect on a slow device is unknown. Needs verification.
+  - **Suggestion**: Measure the time on a mid-range device. If it is above about 100 ms, move the calculation to a Web Worker or precompute it in the updater.
 
-- **P-03** (low). Evidence: `Pages/ForecastPage.razor:37` and `:47` (`@bind:after="Recalculate"`), with `Recalculate` at
-  `:258`, which trains the ML.NET model over the last 365 days (`Infrastructure/Forecasting/MlNetPriceForecaster.cs:37`,
-  from the previous review, not re-read). Issue: each change of coin or horizon retrains the model (needs measurement).
-  Suggestion: cache the trained model per coin, or train once per coin and reuse it for each horizon.
+- **PF-03**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Infrastructure/Forecasting/MlNetPriceForecaster.cs` (318 lines; trains in the browser, per `README.md:181-183`).
+  - **Issue**: Training a model on the UI thread can freeze the page for the length of the training. Needs verification of the time taken.
+  - **Suggestion**: Measure the training time, and show a busy state. Consider training once and caching the coefficients.
 
-- **P-04** (medium). Evidence: the embedded history is now 3.6 MB in 92 files under `CryptoDashboard.Infrastructure/Data/`
-  (measured with `du` and `find` on the working tree; the previous review counted 1.6 MB in 31 files), and it is compiled into
-  the WebAssembly app. The ML.NET package is referenced by `CryptoDashboard.Infrastructure/CryptoDashboard.Infrastructure.csproj`.
-  Issue: all of the data is part of the first download, including the stock, holder, mortgage and FX files, whether or not
-  the visitor opens those pages. Needs measurement of the published download size. Suggestion: measure the published size; if
-  the data dominates, serve the stock, holder and rate files as separate static JSON or compressed assets that load on the
-  first visit to their page.
+- **PF-04**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard/wwwroot/index.html:48` (the Syncfusion chart script is loaded before the app, on every page).
+  - **Issue**: The chart library is loaded on pages without charts. Its size and cost were not measured. Needs verification.
+  - **Suggestion**: Load the chart script on the first page that needs it.
+
+- **PF-05**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Domain/Simulation/OptimalDefaults.cs:14-16` (about 35 seconds for a full grid search).
+  - **Issue**: The optimizer runs in the browser for each coin and period the user picks, and the default is the full grid. Cancellation is covered by D-05.
+  - **Suggestion**: Offer a coarser grid as the default, and keep the full grid behind an explicit choice.
 
 ### Security and privacy
 
-- **S-01** (high, latent). Evidence: `CryptoDashboard/Configuration/GeminiNanoConfiguration.cs:21` (reads `ApiKey` from the
-  same configuration that the browser downloads); `README.md:150-156` (the settings file is public, and says to keep real
-  keys out of it). The current `appsettings.json` has no `ApiKey` key (checked by key names). Issue: the design reads a
-  secret from configuration that every visitor downloads, so an operator who follows the HTTP option with a real key exposes
-  it to anyone who opens the site. The README warns, but the code cannot prevent it. Suggestion: the smallest change is to
-  refuse to start with `Transport = Http` and a non-empty `ApiKey` in a published build. The correct option is a
-  server-side proxy that holds the key, so the browser never sees it.
+- **S-01**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard/wwwroot/staticwebapp.config.json` (only `X-Content-Type-Options: nosniff` in `globalHeaders`), `CryptoDashboard/wwwroot/index.html` (no CSP `meta` element; inline scripts at lines 18-26 and 49-78), `CryptoDashboard/wwwroot/js/analytics.js:17` (loads a script from `googletagmanager.com`).
+  - **Issue**: There is no Content Security Policy, so any script injected into the page would run without restriction. GitHub Pages cannot set response headers, so a `meta` element is the only option there.
+  - **Suggestion**: Add a `meta http-equiv="Content-Security-Policy"` with a hash for each inline script, and allow `googletagmanager.com` only after consent. Add the header in `staticwebapp.config.json` for the Azure deployment.
 
-- **S-02** (medium). Evidence: the Syncfusion key is written into the published `appsettings.json` from a secret in three
-  workflows: `.github/workflows/deploy.yml:10-18`, `.github/workflows/deploy-azure.yml:33-41` and `.github/workflows/ci.yml:23-31`;
-  `CryptoDashboard/Program.cs:40-46` registers it. Issue: the key is visible to every visitor of each published site. This is
-  normal for a client-side Syncfusion licence, but the terms need checking (needs verification of the Syncfusion licence
-  terms). Suggestion: confirm the terms; if they require the key to stay private, use a licence that needs no key for the
-  charts, or accept the exposure in writing. Do not commit the key itself.
+- **S-02**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Infrastructure/Assistant/GeminiNanoSettings.cs:33` (the `ApiKey` setting), `CryptoDashboard.Infrastructure/Assistant/OpenAi/OpenAiChatClient.cs:34-36` (the key is sent as a bearer token from the browser). The shipped `appsettings.json` has no key, but `README.md:168-172` says the file is public.
+  - **Issue**: The HTTP transport runs in the browser, so any key set in configuration is delivered to every visitor. The README warns about this, but the code does not prevent it.
+  - **Suggestion**: Document the HTTP transport as development-only. Next: a small server-side proxy that holds the key and is the only endpoint the browser calls.
 
-- **S-03** (medium). Evidence: `.github/workflows/update-prices.yml:14-17` (`contents: write`, `pull-requests: write`,
-  `actions: write`), `:39-40` (the updater runs in the same job with the token available), `:78-79` (the same job merges the
-  pull request). Issue: a compromised dependency in the updater would have write access to the repository and the Actions
-  permission. Suggestion: split the job so that the updater runs with read-only permissions and a second job, with the write
-  permissions, only commits and merges the files it received as an artefact.
+- **S-03**
+  - **Severity**: medium
+  - **Evidence**: `CryptoDashboard.Presentation/Services/PersonalData.cs:10-11` (holdings and alerts are kept in local storage), `Presentation/Pages/Disclaimer.razor:60-63` (the analytics section is the only storage described), `CryptoDashboard.Infrastructure/Prices/Binance/BinanceRealtimeFeed.cs:9` (the live feeds are opened from the visitor's browser).
+  - **Issue**: The Disclaimer describes the analytics choice but not the holdings and alerts kept in the browser, nor the direct connections of the browser to third-party live feeds, which show the visitor's address to those services.
+  - **Suggestion**: Add a short privacy section to the Disclaimer page: what is stored in local storage, that nothing is sent to the site's server, and that the live feeds are opened by the browser.
 
-- **S-04** (medium). Evidence: `.github/workflows/update-prices.yml:78-79` (`gh pr merge --auto --squash --delete-branch ||
-  gh pr merge --squash --delete-branch`). Issue: if the auto-merge command fails for any reason, the second command merges the
-  pull request at once, which skips the required checks if branch protection does not require them (needs verification of
-  the protection rules on `main`). Suggestion: run the direct merge only when the pull request status is clean, and fail
-  otherwise.
+- **S-04**
+  - **Severity**: low
+  - **Evidence**: `.github/workflows/ci.yml:24-31` and `.github/workflows/deploy.yml:40-47` (the Syncfusion key is written from a secret into the published `appsettings.json`), `CryptoDashboard/wwwroot/appsettings.json` (the repository copy is empty).
+  - **Issue**: The key is delivered to browsers by design, so it is not a secret in the strict sense. The repository copy is correctly empty. Documenting this avoids a future mistake.
+  - **Suggestion**: Add one README sentence that the key is visible to visitors and must be a Syncfusion key that suits a public site. Do not copy the key into any file.
 
-- **S-05** (medium). Evidence: `CryptoDashboard.Presentation/Services/PersonalData.cs:16-18` (holdings, price alerts and
-  portfolio alerts in `localStorage`). The holding editor takes free-text "Institute" and "Account" labels
-  (`Components/Portfolio/HoldingEditor.razor:32-37`). Searches of `Pages` and `Components` for "delete all", "clear all" or
-  `localStorage.clear` found nothing. Issue: the holdings, their dates and amounts, and the free-text labels are stored in
-  plain text, and there is no single control to delete them. Suggestion: add "Delete all data stored in this browser" to
-  Settings, which removes the three keys, and say on the Disclaimer that labels should not contain full account numbers.
+- **S-05**
+  - **Severity**: low
+  - **Evidence**: `.github/workflows/ci.yml:16` (`actions/checkout@v7`), and the same tag pattern in every workflow. `.github/dependabot.yml` covers the github-actions ecosystem.
+  - **Issue**: Actions are pinned to tags, not to commit SHAs, so a moved tag would change the code that runs with the repository's permissions.
+  - **Suggestion**: Pin each action to a full commit SHA with a version comment. Dependabot can keep the SHAs current.
 
-- **S-06** (low). Evidence: `CryptoDashboard.Presentation/Components/AssistantChat.razor:125` (`exception.Message` is shown
-  in the chat). Issue: an internal exception message reaches the visitor and may include the endpoint address. Suggestion:
-  show a generic message to the visitor and log the detail to the console.
+- **S-06**
+  - **Severity**: low
+  - **Evidence**: `.github/workflows/update-prices.yml:14-17` (`contents: write`, `pull-requests: write`, `actions: write`).
+  - **Issue**: The price job can write to the repository, open and merge pull requests, and start other workflows. This is needed for its job, but it is broad for a scheduled job that runs third-party code.
+  - **Suggestion**: Keep the permissions, and add a comment on why each one is needed. Review whether `actions: write` can be avoided.
 
-- **S-07** (low). Evidence: `CryptoDashboard/wwwroot/index.html:18` and `:45` (inline scripts), no Content-Security-Policy.
-  `CryptoDashboard/wwwroot/staticwebapp.config.json:18-20` sets only `X-Content-Type-Options` in `globalHeaders`. Issue: the
-  app runs without a CSP. GitHub Pages does not let the site set response headers, so there a CSP could only be a `<meta>` tag,
-  with hashes for the inline scripts. The Azure Static Web Apps configuration can carry a `Content-Security-Policy` header in
-  `globalHeaders`, which the Pages site cannot. Suggestion: move the inline scripts into files, then add a CSP in
-  `staticwebapp.config.json` (and a meta tag for the Pages site). Low risk for a static site with no server-side input.
+- **S-07**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Server/Program.cs:14-21` (`ServeUnknownFileTypes = true`).
+  - **Issue**: The local host serves any file in the client folder. It is intended for local runs and the scenario tests, so the risk is small.
+  - **Suggestion**: Limit the served types to the ones the client publishes.
 
-- **S-08** (low). Evidence: `CryptoDashboard/wwwroot/js/analytics.js` (loads Google Tag Manager only after the visitor allows
-  it; not re-read in this pass). Issue: the consent is a simple switch, and Google Consent Mode is not used (needs
-  verification of whether the tag container configures it). Suggestion: set the consent defaults to denied in the container.
-  The current behaviour is right for the stated design; this is a refinement.
+- **S-08**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Application/Assistant/AssistantService.cs:37-60` (tool results are added to the prompt) and the price tools in `CryptoDashboard.Application`. Needs verification that all tools are read-only.
+  - **Issue**: Tool output is text that goes back into the model's prompt. A tool that returned attacker-controlled text (for example a holder label) could try to steer the model. The impact is limited if the tools only read data.
+  - **Suggestion**: State in the code that the tools are read-only, and mark labels from external sources as quoted data in the prompt.
+
+- **S-09**
+  - **Severity**: low
+  - **Evidence**: `CryptoUpdater/Program.cs:141` (a browser-like User-Agent string, `Mozilla/5.0 (compatible; CryptoUpdater/1.0)`), `CryptoUpdater/Program.cs:145` (a project User-Agent for FRED). Needs verification of each source's terms.
+  - **Issue**: The updater presents itself as a browser to some sources. This can conflict with the terms of those sources.
+  - **Suggestion**: Use the project's own User-Agent with a contact URL for every source, and check each source's terms.
 
 ### Testing and CI
 
-- **T-01** (medium). Evidence: `CryptoDashboard.Scenarios.Tests/Features/Navigation.feature:4-38` (the menu outline covers 10
-  of the 25 menu links; the direct-address outline covers 11 routes); 25 scenario blocks in 12 feature files. Issue: no
-  scenario covers the percentage or portfolio alerts, the live prices, stock indices, largest and institutional holders,
-  mortgage rates, pension funds, Säule 3a, payment costs, risk-free rates, bank policies, the cryptography pages, the theme,
-  or the export of the price history. Suggestion: add one scenario per page for its core action, starting with the
-  percentage alert and the portfolio alert, which are the newest and least covered.
+- **T-01**
+  - **Severity**: medium
+  - **Evidence**: The test project `CryptoDashboard.Presentation.Tests` references MSTest only (see its `.csproj`); no bUnit reference exists in any test project (found by search). It has 15 files with about 72 tests, mostly for helpers.
+  - **Issue**: No Razor component is tested in isolation. The logic that lives in pages (D-09) is covered only by the browser scenarios.
+  - **Suggestion**: Add bUnit for the components with logic: the home trigger table, the simulator form validation and the holders tabs.
 
-- **T-02** (medium). Evidence: no accessibility checker is referenced in `CryptoDashboard.Scenarios.Tests` (search for "axe"
-  and "accessibility" found none). Issue: the accessibility findings above would not be caught by the tests. Suggestion: run
-  an automated checker (for example axe-core) through Playwright on each page, with the known exceptions listed.
+- **T-02** (fixed)
+  - **Severity**: medium
+  - **Status**: fixed. `EveryTextInTheUi_HasAnEntryInEveryLanguage` fails when a `T("...")` or `F("...")` literal has no entry in any language file. Resource entries that were missing from `Strings.resx` are added, and three texts that had no translation in any language are translated.
+  - **Evidence**: `CryptoDashboard.Presentation.Tests/LocalizationTests.cs:99-109` (checks that each resource key has a translation), `CryptoDashboard.Presentation/Localization/Loc.cs:18-19` (a text without a translation is shown as written, in English).
+  - **Issue**: A new `T("...")` literal in a page that has no entry in `Strings.resx` passes the tests, and the text shows in English in every language. The test checks only the keys that already exist.
+  - **Suggestion**: Add a test that scans the Razor and C# files for `T("...")` and `F("...")` literals and fails when a literal has no entry in `Strings.resx`.
 
-- **T-03** (medium). Evidence: `CryptoUpdater.Tests/` now has five test files with 25 tests, and the project is in
-  `CryptoDashboard.slnx:18`, so CI runs them. The hourly job runs four test projects only (`.github/workflows/update-prices.yml:58-61`).
-  No test file covers `CryptoUpdater/History/CandleValidator.cs` or `CandleGapChecker.cs`, the rules that stop a bad candle
-  from being published. Issue: the job that writes the data does not run the updater tests, and the validator has no test.
-  Suggestion: add the validator and gap rules to the tests, and add `CryptoUpdater.Tests` to the loop in `update-prices.yml`.
+- **T-03**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Presentation/Resources/Strings.resx` (1,342 keys), and `Strings.de.resx`, `Strings.fr.resx`, `Strings.es.resx`, `Strings.it.resx`, `Strings.hu.resx` (1,569 keys each). About 227 keys exist in the German file but not in the English file (compared by key list); the other translation files were not compared key by key.
+  - **Issue**: Old translations are left behind when an English text changes. They are harmless, but they grow the files and can hide missing translations.
+  - **Suggestion**: Add a test that lists orphan keys in every translation file, and remove them.
 
-- **T-04** (medium). Evidence: `.github/workflows/update-prices.yml:55-61` (the price pull request is tested with unit tests
-  only; the browser scenarios are left out on purpose), `:83-85` (the deploy is started by hand after the merge),
-  `.github/workflows/deploy.yml:23` (manual runs deploy without a CI run on the merged commit). Issue: the price data that
-  reaches the live site has not been through the browser scenarios or the CI workflow. Suggestion: run the scenario project
-  on the price branch before the merge, or have the deploy job wait for a CI run on the new commit.
+- **T-04**
+  - **Severity**: medium
+  - **Evidence**: The test packages (`Microsoft.Playwright`, `Reqnroll.MSTest`, `Microsoft.AspNetCore.Mvc.Testing`) and the feature files in `CryptoDashboard.Scenarios.Tests/Features/`. No accessibility scanner is referenced.
+  - **Issue**: Accessibility problems such as A-02, A-03 and A-05 are not caught by any test.
+  - **Suggestion**: Add an automated accessibility scan (for example axe-core through Playwright) on the main pages, and fail the build on serious violations.
 
-- **T-05** (medium). Evidence: `CryptoDashboard.Presentation.Tests` has 42 test methods, and its project file does not
-  reference bUnit (search found none). Issue: the components with logic (the alert forms, the holding editor, the simulator
-  validation, the converter's amount rule) are tested only through the browser. Suggestion: add bUnit tests for the forms and
-  for the alert and portfolio state changes.
+- **T-05**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Scenarios.Tests/Features/*.feature` (29 scenarios in 13 files; `Navigation.feature` uses an outline over the menu entries).
+  - **Issue**: No scenario covers the holders, cryptography, consensus, derivatives, liquidations, Bitcoin network, alerts firing, the theme and analytics choices, or the assistant chat in use.
+  - **Suggestion**: Add one scenario per area, starting with the holders tabs (A-03), the analytics choice and the assistant chat.
 
-- **T-06** (low). Evidence: `.github/workflows/ci.yml:53` (the embedded-data check uses six hard-coded symbols and greps the
-  wasm for the file names only). Issue: a new coin, or a file that is present but empty, passes the check. Suggestion: read the
-  list from the `Data` folder, and check that each file is non-empty and parses.
+- **T-06**
+  - **Severity**: medium
+  - **Evidence**: `.github/workflows/update-prices.yml:55-58` (the comment says that pushes and pull requests made with `GITHUB_TOKEN` do not start CI), `.github/workflows/ci.yml:3-8` (CI runs on `pull_request`), `.github/workflows/update-prices.yml:78-79` (`gh pr merge --auto ... || gh pr merge` with no `--auto` in the fallback). Branch protection settings are not in the repository.
+  - **Issue**: The updater's pull request probably never receives CI checks. If CI is a required check, auto-merge will wait for a check that never runs. The fallback merges directly whenever the `--auto` call fails for any reason, so it could merge with checks still pending if the repository allows it. Needs verification in the repository settings.
+  - **Suggestion**: Check the branch protection rules and a recent `price-update-*` pull request. Next: create the pull request with a GitHub App token or another token that can trigger CI, and limit the fallback merge to the "clean status" case that the comment describes.
 
-- **T-07** (low). Evidence: `.github/workflows/update-prices.yml:27` and `:32` (`checkout@v5`, `setup-dotnet@v5`),
-  `.github/workflows/ci.yml:16` and `:19` (`checkout@v7`, `setup-dotnet@v6`), `.github/workflows/deploy-azure.yml:24` and `:29`
-  (`checkout@v7`, `setup-dotnet@v6`). Issue: the workflows use different action versions, and the actions are pinned by major
-  version only. Suggestion: align the versions, and pin by commit SHA; Dependabot already watches the GitHub Actions ecosystem.
+- **T-07**
+  - **Severity**: low
+  - **Evidence**: `.github/workflows/update-prices.yml:58-60` (the loop runs four test projects, not `CryptoUpdater.Tests`), `README.md:60-61` (the tests the update run runs).
+  - **Issue**: The updater's own tests do not gate the price update. This may be a deliberate choice, but the workflow does not explain it.
+  - **Suggestion**: Add `CryptoUpdater.Tests` to the loop, since it is fast, or explain the exclusion in the workflow comment.
 
-- **T-08** (low). Evidence: `.github/workflows/ci.yml:37` (`-warnaserror`) is good; no `.editorconfig` and no analyzer
-  package appear in the tracked files (search found none). Issue: style and coverage are not checked. Suggestion: add
-  `dotnet format --verify-no-changes` and a coverage report as an informational step.
+- **T-08**
+  - **Severity**: low
+  - **Evidence**: `.github/workflows/ci.yml` (the Playwright install step runs in each job with `--with-deps`).
+  - **Issue**: Chromium is downloaded on each run. The cost is not measured.
+  - **Suggestion**: Cache the Playwright browser folder, keyed on the Playwright version.
 
-- **T-09** (medium). Evidence: `.github/workflows/deploy-azure.yml:4-9` (the Azure Static Web Apps deploy runs after a
-  successful CI run on a push to `main`, or by hand); `.github/workflows/update-prices.yml:83-85` (after a price merge the job
-  starts only `deploy.yml`, the GitHub Pages deploy). The README says that pushes and merges made with the workflow token do not
-  start other workflows (`README.md:64-65`). Issue: after an hourly price update, the Azure copy of the site is not redeployed
-  and stays on the older data until the next human push to `main`. Needs verification that the Azure site is live and in use.
-  Suggestion: either start the Azure deploy from the price update as well, or remove the Azure workflow if the site is not used,
-  and document the decision (see G-06).
+- **T-09**
+  - **Severity**: low
+  - **Evidence**: `.github/workflows/ci.yml:45` (the test step has no coverage option); no coverage configuration was found in the tracked files.
+  - **Issue**: Coverage is not measured, so the gaps in T-01 and T-05 cannot be seen in numbers.
+  - **Suggestion**: Collect coverage in the CI test step and publish it as an artifact, without a threshold at first.
+
+- **T-10**
+  - **Severity**: low
+  - **Evidence**: `.github/workflows/deploy.yml:77-89` (a 60-second sleep and a second attempt when the Pages deployment fails).
+  - **Issue**: The retry is a reasonable workaround for a known race, but it hides a flaky step rather than fixing its cause.
+  - **Suggestion**: Keep the retry, and record how often it runs, so that repeated failures are noticed.
 
 ### Documentation
 
-- **G-01** (medium). Evidence: `README.md` has an "Analytics" section (`:203-214`) and mentions `localStorage` only for the
-  analytics choice (`:207`); no section covers the data kept in the browser (holdings, alerts and settings). The Portfolio and
-  Alerts pages explain it (`Pages/Portfolio.razor:30`, `Pages/Alerts.razor:21`). Issue: the README does not state what is stored
-  locally or how to remove it. Suggestion: add a "Data kept in this browser" section that lists the `localStorage` keys and the
-  reset path (see S-05).
+- **DOC-01**
+  - **Severity**: medium
+  - **Evidence**: `README.md:287-292` (the deployment section names only GitHub Pages), `.github/workflows/deploy-azure.yml:1-53` (deploys to Azure Static Web Apps after a successful CI run on `main`, with the root base href).
+  - **Issue**: The README does not mention the Azure deployment, so a reader cannot tell which target is live or whether both are. Needs verification of whether the Azure target is in use.
+  - **Suggestion**: Either document the Azure workflow, with its secret names and when it runs, or remove it.
 
-- **G-02** (low). Evidence: `README.md:190-194` ("Local development" is one command). The Chromium install is described in
-  the tests section (`README.md:42-50`), and the README does not state the .NET SDK version, although the repository has a
-  `global.json` that CI reads (`.github/workflows/ci.yml:21`). Issue: the prerequisites are spread out and the SDK is not
-  named. Suggestion: add a short "Prerequisites" list at the top of "Local development" with the SDK version, the Chromium
-  install and the Syncfusion key (which is optional for local runs, `CryptoDashboard/Program.cs:40-41`).
+- **DOC-02**
+  - **Severity**: medium
+  - **Evidence**: `README.md:60-61` ("The browser scenarios are not run here; CI runs them on every push to `main`"), `.github/workflows/ci.yml:4` (CI also runs on `pull_request`).
+  - **Issue**: The documented trigger for the browser scenarios does not match the configuration. The README is also silent on the fact that the update pull request does not start CI (T-06).
+  - **Suggestion**: Correct the README to match `ci.yml`, and document the update pull request behaviour.
 
-- **G-03** (low). Evidence: `README.md:128-129` ("Chrome downloads the model once, from a button on the panel"). The download
-  control is on the AI model page (`Pages/AiModel.razor`), and `Components/AssistantChat.razor` has no download control (search
-  found none). Issue: the instruction points to the wrong place. Suggestion: correct the sentence.
+- **DOC-03**
+  - **Severity**: low
+  - **Evidence**: `Pages/Disclaimer.razor:42` ("typed in by hand as approximate values"), `README.md:231` (the supply page, from CoinGecko).
+  - **Issue**: The two supply sources (P-04) are described separately, and the relationship is not explained.
+  - **Suggestion**: One sentence in the README that says which page uses which source.
 
-- **G-04** (low). Evidence: the README does not mention price alerts at all (search for "alert" in `README.md` found nothing),
-  while `Pages/Alerts.razor:24` states that alerts run only while the site is open. Issue: a maintainer reading the README
-  would not know that alerts exist or how they work. Suggestion: add a short section on alerts and their limit.
+- **DOC-04**
+  - **Severity**: low
+  - **Evidence**: `README.md` (315 lines, covering architecture, the update runbook, the feature catalogue, analytics and licensing).
+  - **Issue**: The README mixes the developer guide, the operations runbook and the feature catalogue, so each reader has to scan it for their part.
+  - **Suggestion**: Move the update runbook (`README.md:53-111`) into an operations document and the page catalogue into a features document, and link both from the README.
 
-- **G-05** (medium). Evidence: `Pages/Disclaimer.razor:17-62` (sections for data, economy, stock market, circulating supply,
-  regulation, the forecast, the assistant and analytics). The Disclaimer does not mention the mortgage rates, the pension fund
-  rates, the Säule 3a rates, the payment costs, the largest and institutional holders, the bank crypto policies, the currency
-  converter, or the cryptography pages (search found none), and it does not mention the optimiser's in-sample limit (see F-03,
-  explained on `Pages/Simulator.razor` and `Pages/Home.razor`). Issue: the Disclaimer is where a reader looks for the limits of
-  each tool, and the newest tools are not there. Suggestion: add one short paragraph for each new data set in the style of the
-  existing ones, and one for the optimiser and the trigger viewer.
+- **DOC-05**
+  - **Severity**: low
+  - **Evidence**: `README.md:108-111` (the validator rule); `.github/workflows/update-prices.yml` has no link to a runbook.
+  - **Issue**: There is no runbook for a stopped update run: what the error means, who reviews the move, and how to confirm and resume. This is the gap behind P-01.
+  - **Suggestion**: Add a short runbook with the steps and an example of a confirmed move.
 
-- **G-06** (medium). Evidence: `README.md:196-201` ("Deployment" describes GitHub Pages only); `.github/workflows/deploy-azure.yml:1-54`
-  (a second deployment to Azure Static Web Apps, with its own Syncfusion key step); `CryptoDashboard/wwwroot/staticwebapp.config.json`.
-  Issue: a reader would not know that two hosts are published or which one is the public address. Suggestion: document both
-  deployments and the public address of each, or remove the one that is not used (see T-09).
+- **DOC-06**
+  - **Severity**: low
+  - **Evidence**: `Components/MainMenu.razor:49` (the comment says a new page must be added to the menu and to the translations); no checklist or test enforces this.
+  - **Issue**: Adding a page involves several places (the route, the menu, the resources and the scenarios), and the steps are only in a code comment.
+  - **Suggestion**: Add a "new page" checklist to the README, and a test that every menu route has a page.
 
-- **G-07** (medium). Evidence: the "Updating the prices" section (`README.md:53-123`) covers the candles, FRED, FX, yields, stocks,
-  holders and mortgages, but not the stock index feed (`CryptoUpdater/Indices/StockIndexUpdater.cs`, not mentioned), the
-  Säule 3a rates (`CryptoUpdater/Pillar3a/Pillar3aRatesUpdater.cs`), or the institutional holders and the hand-kept sets
-  (pension funds, bank policies, payment costs, regulation, cryptography). The README mentions the pension and institutional
-  feeds only in the list of assistant tools (`README.md:139-143`). Issue: a maintainer has no written procedure for the
-  hand-kept sets, and no list of what each feed needs. Suggestion: add one paragraph per feed, and a checklist for the
-  hand-kept sets (see C-09 and D-06).
+- **DOC-07**
+  - **Severity**: low
+  - **Evidence**: `Pages/Disclaimer.razor:84` (the copyright year is written as text), `Layout/MainLayout.razor:39` (the footer uses `DateTime.Now.Year`).
+  - **Issue**: The copyright year is produced two ways. The footer changes with the year, and the licence text does not.
+  - **Suggestion**: Take the year from the same source in both places, or state the year of first publication in the licence text only.
+
+- **DOC-08**
+  - **Severity**: low
+  - **Evidence**: `CryptoDashboard.Presentation/Resources/*.resx` (the English text is the resource key); no document describes this.
+  - **Issue**: A contributor does not know that the English text is the key, that a missing translation shows English, or how to add a language.
+  - **Suggestion**: Add a short translation guide to the README.
 
 ## Prioritised next steps
 
-1. **D-01** Rename the Volume column to coin units, or store the quote volume (high; misleading label on every price table).
-2. **S-01** Stop the HTTP transport from shipping an API key to the browser, or route it through a proxy (high, latent).
-3. **U-11** Show which holdings lack a live price on the portfolio alert card, and offer a feed that streams them (medium; alerts can silently never fire).
-4. **U-02** Name the quote currency of the selected feed in alerts and notices (medium; wrong unit in alert messages).
-5. **C-05** Back up unreadable or partly invalid local data before the next save, and warn the user (medium; silent data loss).
-6. **T-09** and **G-06** Decide whether the Azure deploy is live; if so, have the price update start it and document both hosts (medium; the Azure copy can stay on old prices).
-7. **D-07** and **D-06** Use trading days for the stock freshness notice, and check the source dates of the hand-kept data sets (medium; misleading freshness dates).
-8. **T-03** Add validator tests for the updater and run the updater tests in the hourly job (medium; the job that writes the data has no validator tests).
-9. **A-02** and **A-03** Remove the duplicate live announcements and name the portfolio alert delete buttons (medium; screen reader users).
-10. **S-04** Remove the fallback direct merge, or make it run only when the checks have passed (medium; it can skip the required checks).
+1. **U-01** Move the caveat on the home page trigger table above the table, and rename the Copy action so the levels are not read as orders.
+2. **U-02** Rename "optimal" in the simulator and on the home page to a wording that says the values are a best fit to past prices, in all six languages.
+3. **D-06** Stop a damaged local-storage document from being overwritten silently; keep a copy and show a notice.
+4. **T-06** Check the branch protection rules and the most recent update pull request; if CI does not run on it, give the update a token that can trigger CI, and limit the fallback merge.
+5. **P-01** Document the recovery steps for a stopped price update and add a reviewed override file, so the hourly job does not wait for a code change.
+6. **S-01** Add a Content Security Policy with hashes for the inline scripts, and allow the analytics host only after consent.
+7. **S-02** Document the HTTP assistant transport as development-only, and plan a server-side proxy for any key.
+8. **PF-01** Measure the download size of the embedded data, then move the feeds to lazily loaded static files.
+9. **A-02** Fixed: simulator field errors are linked to their inputs. Reuse the pattern on the other forms.
+10. **T-02** Fixed: a test fails when a `T("...")` or `F("...")` literal has no entry in every language file.
+
+Items marked `needs verification` in their findings, which should be checked on the running app or in the repository settings before any change: A-01, A-04, A-07, D-07, P-02, P-03, P-04, P-05, PF-02, PF-03, PF-04, S-08, S-09, T-06, U-07, U-08 and DOC-01.

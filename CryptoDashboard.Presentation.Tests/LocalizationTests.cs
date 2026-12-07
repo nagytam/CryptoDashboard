@@ -124,61 +124,38 @@ public class LocalizationTests
         }
     }
 
+    /// <summary>A <c>T("...")</c> or <c>F("...", ...)</c> call; group 1 is the English text, still in C# escapes.</summary>
+    private static readonly Regex UiTextCall = new(@"(?<!\w)[TF]\(\s*""((?:[^""\\]|\\.)*)""");
+
     [TestMethod]
-    public void EveryTextInTheCode_IsInTheEnglishFileAndEveryTranslation()
+    public void EveryTextInTheUi_HasAnEntryInEveryLanguage()
     {
-        // The texts are the literal arguments of T("...") and F("...") in the Presentation sources. Each one must be
-        // a key of the English file and have a translation in every language, so that no page shows untranslated text.
-        var texts = TextsUsedInTheSources();
-        Assert.IsTrue(texts.Count > 100, $"Only {texts.Count} texts were found; the source folder may not have been located.");
-
-        var english = new HashSet<string>(English());
-        CollectionAssert.AreEqual(
-            Array.Empty<string>(),
-            texts.Where(text => !english.Contains(text)).OrderBy(text => text, StringComparer.Ordinal).ToList(),
-            "Texts used in the code that are missing from Strings.resx");
-
-        foreach (var language in Languages.All.Where(language => language.Code != Languages.Default))
+        var sets = Languages.All.Select(language => (language.Code, Set: TranslationsOf(language.Code == Languages.Default ? "" : language.Code))).ToList();
+        var missing = new SortedSet<string>(StringComparer.Ordinal);
+        foreach (var file in UiSourceFiles())
         {
-            var translated = TranslationsOf(language.Code);
-            var missing = texts.Where(text => translated.GetString(text) is null).OrderBy(text => text, StringComparer.Ordinal).ToList();
-            CollectionAssert.AreEqual(Array.Empty<string>(), missing, $"{language.Code} misses texts used in the code");
-        }
-    }
-
-    /// <summary>The literal texts passed to T(...) and F(...) in the Presentation project's .razor and .cs files.</summary>
-    private static HashSet<string> TextsUsedInTheSources()
-    {
-        var presentation = Path.Combine(FindRepositoryRoot(), "CryptoDashboard.Presentation");
-        var call = new Regex(@"(?<![\w.])[TF]\(\s*""([^""\\]*)""");
-        var separator = Path.DirectorySeparatorChar;
-
-        var texts = new HashSet<string>();
-        foreach (var file in Directory.EnumerateFiles(presentation, "*.*", SearchOption.AllDirectories)
-                     .Where(path => path.EndsWith(".razor", StringComparison.Ordinal) || path.EndsWith(".cs", StringComparison.Ordinal))
-                     .Where(path => !path.Contains($"{separator}obj{separator}") && !path.Contains($"{separator}bin{separator}")))
-        {
-            foreach (Match match in call.Matches(File.ReadAllText(file)))
+            // Skip comment lines, which may quote the calls as examples.
+            var code = string.Join('\n', File.ReadLines(file).Where(line => !line.TrimStart().StartsWith("///", StringComparison.Ordinal)));
+            foreach (Match call in UiTextCall.Matches(code))
             {
-                texts.Add(match.Groups[1].Value);
+                var text = call.Groups[1].Value.Replace("\\\"", "\"", StringComparison.Ordinal).Replace("\\\\", "\\", StringComparison.Ordinal);
+                foreach (var (language, set) in sets)
+                {
+                    if (set.GetString(text) is null) missing.Add($"{language}: {Path.GetFileName(file)} \"{text}\"");
+                }
             }
         }
-
-        return texts;
+        CollectionAssert.AreEqual(Array.Empty<string>(), missing.ToList(),
+            "Texts shown through T or F have no entry in every Resources/Strings*.resx file, so they would show in English");
     }
 
-    /// <summary>Walks up from the test output folder to the folder that holds the solution.</summary>
-    private static string FindRepositoryRoot()
+    /// <summary>The Razor and C# sources of the presentation project, found from this test file's location.</summary>
+    private static IEnumerable<string> UiSourceFiles([System.Runtime.CompilerServices.CallerFilePath] string thisFile = "")
     {
-        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
-        {
-            if (File.Exists(Path.Combine(directory.FullName, "CryptoDashboard.slnx")))
-            {
-                return directory.FullName;
-            }
-        }
-
-        throw new InvalidOperationException("The solution folder was not found above the test output folder.");
+        var presentation = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(thisFile)!, "..", "CryptoDashboard.Presentation"));
+        return Directory.EnumerateFiles(presentation, "*.*", SearchOption.AllDirectories)
+            .Where(file => file.EndsWith(".razor", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))
+            .Where(file => !file.Split(Path.DirectorySeparatorChar).Any(part => part is "obj" or "bin"));
     }
 
     /// <summary>The translations of one language as embedded in the assembly; the empty code is the English file.</summary>

@@ -11,10 +11,10 @@ on:
         required: false
         default: 'main'
 
+# The job that downloads the data only reads the repository. The write permissions are granted to the publish job
+# alone, so the download step, which calls external APIs, cannot push or open pull requests.
 permissions:
-  contents: write       # push the update branch
-  pull-requests: write  # open and merge the PR
-  actions: write        # trigger the deploy workflow after a merge to main
+  contents: read
 
 concurrency:
   group: update-prices
@@ -23,6 +23,10 @@ concurrency:
 jobs:
   update-prices:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.changes.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -39,10 +43,62 @@ jobs:
       - name: Download price history
         run: dotnet run --project CryptoUpdater/CryptoUpdater.csproj -c Release
 
+      - name: Check for changes
+        id: changes
+        run: |
+          set -euo pipefail
+          changes="$(git status --porcelain -- CryptoDashboard.Infrastructure/Data)"
+          if [ -n "$changes" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No price changes."
+          fi
+
+      # Run the unit tests on the new data before the pull request is merged. Pushes and pull requests made with
+      # GITHUB_TOKEN do not start the CI workflow, so this is the only test run for the update. The browser
+      # scenarios are left out: they need Chromium and the Syncfusion key, and CI runs them on every push to main.
+      - name: Run the unit tests on the new data
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          for project in CryptoDashboard.Domain.Tests CryptoDashboard.Application.Tests \
+                         CryptoDashboard.Infrastructure.Tests CryptoDashboard.Presentation.Tests; do
+            dotnet test "$project/$project.csproj" -c Release --nologo
+          done
+
+      # Hands the price files to the publish job, which runs with the write permissions.
+      - name: Upload the price files
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-data
+          path: CryptoDashboard.Infrastructure/Data
+          retention-days: 1
+
+  publish:
+    needs: update-prices
+    if: needs.update-prices.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # push the update branch
+      pull-requests: write  # open and merge the PR
+      actions: write        # trigger the deploy workflow after a merge to main
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_BRANCH: ${{ inputs.base_branch || 'main' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.base_branch || 'main' }}
+
+      - name: Download the price files
+        uses: actions/download-artifact@v4
+        with:
+          name: price-data
+          path: CryptoDashboard.Infrastructure/Data
+
       - name: Open PR, merge it, and redeploy
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BASE_BRANCH: ${{ inputs.base_branch || 'main' }}
         run: |
           set -euo pipefail
 
@@ -51,14 +107,6 @@ jobs:
             echo "No price changes."
             exit 0
           fi
-
-          # Run the unit tests on the new data before the pull request is merged. Pushes and pull requests made with
-          # GITHUB_TOKEN do not start the CI workflow, so this is the only test run for the update. The browser
-          # scenarios are left out: they need Chromium and the Syncfusion key, and CI runs them on every push to main.
-          for project in CryptoDashboard.Domain.Tests CryptoDashboard.Application.Tests \
-                         CryptoDashboard.Infrastructure.Tests CryptoDashboard.Presentation.Tests; do
-            dotnet test "$project/$project.csproj" -c Release --nologo
-          done
 
           BRANCH="price-update-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"

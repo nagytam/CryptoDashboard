@@ -2245,8 +2245,8 @@
   <data name="The first answer is the slowest, because the model is loaded into memory." xml:space="preserve">
     <value>The first answer is the slowest, because the model is loaded into memory.</value>
   </data>
-  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy." xml:space="preserve">
-    <value>The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy.</value>
+  <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past." xml:space="preserve">
+    <value>The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be, and the page does not show how accurate the model has been in the past.</value>
   </data>
   <data name="The grid loads rows as you scroll." xml:space="preserve">
     <value>The grid loads rows as you scroll.</value>
@@ -2599,8 +2599,8 @@
   <data name="Versus latest close" xml:space="preserve">
     <value>Versus latest close</value>
   </data>
-  <data name="Volume (coins)" xml:space="preserve">
-    <value>Volume (coins)</value>
+  <data name="Volume (USDT)" xml:space="preserve">
+    <value>Volume (USDT)</value>
   </data>
   <data name="Vulnerable to quantum" xml:space="preserve">
     <value>Vulnerable to quantum</value>
@@ -4084,11 +4084,17 @@
   <data name="Values are converted to {0} at the exchange rate of {1}." xml:space="preserve">
     <value>Values are converted to {0} at the exchange rate of {1}.</value>
   </data>
-  <data name="..." xml:space="preserve">
-    <value>...</value>
+  <data name="This page could not be shown. The other pages still work." xml:space="preserve">
+    <value>This page could not be shown. The other pages still work.</value>
   </data>
-  <data name="... {0} ..." xml:space="preserve">
-    <value>... {0} ...</value>
+  <data name="Try again" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
+    <value>Still answering the previous question. Press Stop to cancel it, or wait for the answer.</value>
+  </data>
+  <data name="{0}%" xml:space="preserve">
+    <value>{0}%</value>
   </data>
   <data name="10-year yield" xml:space="preserve">
     <value>10-year yield</value>
@@ -4291,9 +4297,6 @@
   <data name="Latest: {0} on {1}." xml:space="preserve">
     <value>Latest: {0} on {1}.</value>
   </data>
-  <data name="License" xml:space="preserve">
-    <value>License</value>
-  </data>
   <data name="Liquidated each day, {0}" xml:space="preserve">
     <value>Liquidated each day, {0}</value>
   </data>
@@ -4387,9 +4390,6 @@
   <data name="Period" xml:space="preserve">
     <value>Period</value>
   </data>
-  <data name="Photo: {0}" xml:space="preserve">
-    <value>Photo: {0}</value>
-  </data>
   <data name="Pool fee, %" xml:space="preserve">
     <value>Pool fee, %</value>
   </data>
@@ -4443,9 +4443,6 @@
   </data>
   <data name="Staking and mining" xml:space="preserve">
     <value>Staking and mining</value>
-  </data>
-  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
-    <value>Still answering the previous question. Press Stop to cancel it, or wait for the answer.</value>
   </data>
   <data name="Säule 3a account data source" xml:space="preserve">
     <value>Säule 3a account data source</value>
@@ -4524,9 +4521,6 @@
   </data>
   <data name="The figures come from the public liquidation feed of OKX, read by the updater once an hour. The liquidation of a position is a forced closing by the exchange, so a large figure means that many leveraged positions were closed together, and says nothing on its own about the cause of the move. This page is not investment advice." xml:space="preserve">
     <value>The figures come from the public liquidation feed of OKX, read by the updater once an hour. The liquidation of a position is a forced closing by the exchange, so a large figure means that many leveraged positions were closed together, and says nothing on its own about the cause of the move. This page is not investment advice.</value>
-  </data>
-  <data name="The fit is a straight line on logarithmic axes, so it assumes that the growth of the price slows down in a regular way over time. The price can leave every band, and past fits do not show what comes next. Prices are the daily closes of the Bitcoin history the app embeds. This page is not investment advice." xml:space="preserve">
-    <value>The fit is a straight line on logarithmic axes, so it assumes that the growth of the price slows down in a regular way over time. The price can leave every band, and past fits do not show what comes next. Prices are the daily closes of the Bitcoin history the app embeds. This page is not investment advice.</value>
   </data>
   <data name="The futures contract is the front month, and it changes at each expiry, so the line can jump where one contract ends and the next begins." xml:space="preserve">
     <value>The futures contract is the front month, and it changes at each expiry, so the line can jump where one contract ends and the next begins.</value>
@@ -4609,9 +4603,6 @@
   <data name="This chart is on a logarithmic scale, because the hash rate and the difficulty have grown by many times over the years." xml:space="preserve">
     <value>This chart is on a logarithmic scale, because the hash rate and the difficulty have grown by many times over the years.</value>
   </data>
-  <data name="This page could not be shown. The other pages still work." xml:space="preserve">
-    <value>This page could not be shown. The other pages still work.</value>
-  </data>
   <data name="This page is a snapshot embedded in the app, not live data, and is not investment advice." xml:space="preserve">
     <value>This page is a snapshot embedded in the app, not live data, and is not investment advice.</value>
   </data>
@@ -4641,9 +4632,6 @@
   </data>
   <data name="Trend price today" xml:space="preserve">
     <value>Trend price today</value>
-  </data>
-  <data name="Try again" xml:space="preserve">
-    <value>Try again</value>
   </data>
   <data name="Under 2%" xml:space="preserve">
     <value>Under 2%</value>
@@ -4741,7 +4729,16 @@
   <data name="{0} shared days" xml:space="preserve">
     <value>{0} shared days</value>
   </data>
-  <data name="{0}%" xml:space="preserve">
-    <value>{0}%</value>
+  <data name="License" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="Photo: {0}" xml:space="preserve">
+    <value>Photo: {0}</value>
+  </data>
+  <data name="The fit is a straight line on logarithmic axes, so it assumes that the growth of the price slows down in a regular way over time. The price can leave every band, and past fits do not show what comes next. Prices are the daily closes of the Bitcoin history the app embeds. This page is not investment advice." xml:space="preserve">
+    <value>The fit is a straight line on logarithmic axes, so it assumes that the growth of the price slows down in a regular way over time. The price can leave every band, and past fits do not show what comes next. Prices are the daily closes of the Bitcoin history the app embeds. This page is not investment advice.</value>
+  </data>
+  <data name="These figures are more than two months old." xml:space="preserve">
+    <value>These figures are more than two months old.</value>
   </data>
 </root>
