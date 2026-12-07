@@ -154,4 +154,15 @@ public static class SimulatorFields
 {
     public static string InputClass(IReadOnlyDictionary<string, string> errors, string id, string baseClass) =>
         errors.ContainsKey(id) ? $"{baseClass} is-invalid" : baseClass;
+
+    /// <summary>"true" when the input has a problem, so assistive technology announces it; otherwise null (no attribute).</summary>
+    public static string? Invalid(IReadOnlyDictionary<string, string> errors, string id) =>
+        errors.ContainsKey(id) ? "true" : null;
+
+    /// <summary>The id of the message under an input, which the input refers to with aria-describedby; null when there is no message.</summary>
+    public static string? ErrorId(IReadOnlyDictionary<string, string> errors, string id) =>
+        errors.ContainsKey(id) ? MessageId(id) : null;
+
+    /// <summary>The id of the message element under an input.</summary>
+    public static string MessageId(string id) => $"{id}-error";
 }

@@ -4765,4 +4765,13 @@
   <data name="Values are converted to {0} at the exchange rate of {1}." xml:space="preserve">
     <value>Los valores se convierten a {0} con el tipo de cambio del {1}.</value>
   </data>
+  <data name="License" xml:space="preserve">
+    <value>Licencia</value>
+  </data>
+  <data name="Photo: {0}" xml:space="preserve">
+    <value>Foto: {0}</value>
+  </data>
+  <data name="The fit is a straight line on logarithmic axes, so it assumes that the growth of the price slows down in a regular way over time. The price can leave every band, and past fits do not show what comes next. Prices are the daily closes of the Bitcoin history the app embeds. This page is not investment advice." xml:space="preserve">
+    <value>El ajuste es una recta en ejes logarítmicos, así que supone que el crecimiento del precio se frena de forma regular con el tiempo. El precio puede salir de cualquier banda, y los ajustes pasados no muestran lo que viene después. Los precios son los cierres diarios del historial de Bitcoin que incluye la aplicación. Esta página no es asesoramiento de inversión.</value>
+  </data>
 </root>

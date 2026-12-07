@@ -10,14 +10,14 @@
         <div class="d-flex flex-wrap align-items-end gap-2 px-2 pt-2">
             <div>
                 <label class="form-label small mb-0" for="sim-from">@T("From")</label>
-                <input id="sim-from" type="date" class="@SimulatorFields.InputClass(Errors, "sim-from", "form-control form-control-sm")"
+                <input id="sim-from" type="date" class="@SimulatorFields.InputClass(Errors, "sim-from", "form-control form-control-sm")" aria-invalid="@SimulatorFields.Invalid(Errors, "sim-from")" aria-describedby="@SimulatorFields.ErrorId(Errors, "sim-from")"
                        value="@FromDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
                        @onchange="e => OnFromChanged.InvokeAsync(e)" />
                 <SimulatorFieldError Errors="Errors" Id="sim-from" />
             </div>
             <div>
                 <label class="form-label small mb-0" for="sim-to">@T("To")</label>
-                <input id="sim-to" type="date" class="@SimulatorFields.InputClass(Errors, "sim-to", "form-control form-control-sm")"
+                <input id="sim-to" type="date" class="@SimulatorFields.InputClass(Errors, "sim-to", "form-control form-control-sm")" aria-invalid="@SimulatorFields.Invalid(Errors, "sim-to")" aria-describedby="@SimulatorFields.ErrorId(Errors, "sim-to")"
                        value="@ToDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)"
                        @onchange="e => OnToChanged.InvokeAsync(e)" />
                 <SimulatorFieldError Errors="Errors" Id="sim-to" />

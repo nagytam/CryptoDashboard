@@ -124,6 +124,40 @@ public class LocalizationTests
         }
     }
 
+    /// <summary>A <c>T("...")</c> or <c>F("...", ...)</c> call; group 1 is the English text, still in C# escapes.</summary>
+    private static readonly Regex UiTextCall = new(@"(?<!\w)[TF]\(\s*""((?:[^""\\]|\\.)*)""");
+
+    [TestMethod]
+    public void EveryTextInTheUi_HasAnEntryInEveryLanguage()
+    {
+        var sets = Languages.All.Select(language => (language.Code, Set: TranslationsOf(language.Code == Languages.Default ? "" : language.Code))).ToList();
+        var missing = new SortedSet<string>(StringComparer.Ordinal);
+        foreach (var file in UiSourceFiles())
+        {
+            // Skip comment lines, which may quote the calls as examples.
+            var code = string.Join('\n', File.ReadLines(file).Where(line => !line.TrimStart().StartsWith("///", StringComparison.Ordinal)));
+            foreach (Match call in UiTextCall.Matches(code))
+            {
+                var text = call.Groups[1].Value.Replace("\\\"", "\"", StringComparison.Ordinal).Replace("\\\\", "\\", StringComparison.Ordinal);
+                foreach (var (language, set) in sets)
+                {
+                    if (set.GetString(text) is null) missing.Add($"{language}: {Path.GetFileName(file)} \"{text}\"");
+                }
+            }
+        }
+        CollectionAssert.AreEqual(Array.Empty<string>(), missing.ToList(),
+            "Texts shown through T or F have no entry in every Resources/Strings*.resx file, so they would show in English");
+    }
+
+    /// <summary>The Razor and C# sources of the presentation project, found from this test file's location.</summary>
+    private static IEnumerable<string> UiSourceFiles([System.Runtime.CompilerServices.CallerFilePath] string thisFile = "")
+    {
+        var presentation = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(thisFile)!, "..", "CryptoDashboard.Presentation"));
+        return Directory.EnumerateFiles(presentation, "*.*", SearchOption.AllDirectories)
+            .Where(file => file.EndsWith(".razor", StringComparison.OrdinalIgnoreCase) || file.EndsWith(".cs", StringComparison.OrdinalIgnoreCase))
+            .Where(file => !file.Split(Path.DirectorySeparatorChar).Any(part => part is "obj" or "bin"));
+    }
+
     /// <summary>The translations of one language as embedded in the assembly; the empty code is the English file.</summary>
     private static ResourceSet TranslationsOf(string code)
     {
