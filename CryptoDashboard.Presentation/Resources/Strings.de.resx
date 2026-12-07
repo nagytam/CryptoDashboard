@@ -4777,4 +4777,40 @@
   <data name="These figures are more than two months old." xml:space="preserve">
     <value>Diese Werte sind mehr als zwei Monate alt.</value>
   </data>
+  <data name="Risk statistics" xml:space="preserve">
+    <value>Risikokennzahlen</value>
+  </data>
+  <data name="Last 90 days" xml:space="preserve">
+    <value>Letzte 90 Tage</value>
+  </data>
+  <data name="Last year" xml:space="preserve">
+    <value>Letztes Jahr</value>
+  </data>
+  <data name="All history" xml:space="preserve">
+    <value>Gesamter Verlauf</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Tage</value>
+  </data>
+  <data name="Annualised volatility" xml:space="preserve">
+    <value>Annualisierte Volatilität</value>
+  </data>
+  <data name="Sharpe ratio" xml:space="preserve">
+    <value>Sharpe-Ratio</value>
+  </data>
+  <data name="Not enough history: at least {0} days are needed." xml:space="preserve">
+    <value>Zu wenig Verlauf: mindestens {0} Tage sind nötig.</value>
+  </data>
+  <data name="No price history is available to compute the statistics." xml:space="preserve">
+    <value>Für die Kennzahlen ist kein Kursverlauf verfügbar.</value>
+  </data>
+  <data name="The Sharpe ratio uses a risk-free rate of {0}% a year (1-year US Treasury)." xml:space="preserve">
+    <value>Die Sharpe-Ratio verwendet einen risikofreien Zins von {0} % pro Jahr (1-jährige US-Staatsanleihe).</value>
+  </data>
+  <data name="No risk-free rate is available, so the Sharpe ratio is not shown." xml:space="preserve">
+    <value>Es ist kein risikofreier Zins verfügbar, daher wird die Sharpe-Ratio nicht angezeigt.</value>
+  </data>
+  <data name="How far each coin has moved and how far it has fallen, from its daily history. Volatility is the yearly spread of the daily returns. Max drawdown is the largest fall from an earlier peak. The Sharpe ratio is the yearly return above the 1-year US Treasury yield, divided by the volatility. A past record is not a forecast." xml:space="preserve">
+    <value>Wie stark sich jede Kryptowährung bewegt hat und wie tief sie gefallen ist, aus dem täglichen Kursverlauf. Die Volatilität ist die jährliche Streuung der täglichen Renditen. Der maximale Rückgang ist der größte Fall von einem früheren Höchststand. Die Sharpe-Ratio ist die jährliche Rendite über der Rendite der 1-jährigen US-Staatsanleihe, geteilt durch die Volatilität. Eine frühere Entwicklung ist keine Prognose.</value>
+  </data>
 </root>

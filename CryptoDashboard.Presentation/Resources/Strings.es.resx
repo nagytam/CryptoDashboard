@@ -4777,4 +4777,40 @@
   <data name="These figures are more than two months old." xml:space="preserve">
     <value>Estos datos tienen más de dos meses.</value>
   </data>
+  <data name="Risk statistics" xml:space="preserve">
+    <value>Estadísticas de riesgo</value>
+  </data>
+  <data name="Last 90 days" xml:space="preserve">
+    <value>Últimos 90 días</value>
+  </data>
+  <data name="Last year" xml:space="preserve">
+    <value>Último año</value>
+  </data>
+  <data name="All history" xml:space="preserve">
+    <value>Todo el historial</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Días</value>
+  </data>
+  <data name="Annualised volatility" xml:space="preserve">
+    <value>Volatilidad anualizada</value>
+  </data>
+  <data name="Sharpe ratio" xml:space="preserve">
+    <value>Ratio de Sharpe</value>
+  </data>
+  <data name="Not enough history: at least {0} days are needed." xml:space="preserve">
+    <value>Historial insuficiente: se necesitan al menos {0} días.</value>
+  </data>
+  <data name="No price history is available to compute the statistics." xml:space="preserve">
+    <value>No hay historial de precios para calcular las estadísticas.</value>
+  </data>
+  <data name="The Sharpe ratio uses a risk-free rate of {0}% a year (1-year US Treasury)." xml:space="preserve">
+    <value>El ratio de Sharpe usa una tasa libre de riesgo del {0} % anual (Tesoro de EE. UU. a 1 año).</value>
+  </data>
+  <data name="No risk-free rate is available, so the Sharpe ratio is not shown." xml:space="preserve">
+    <value>No hay tasa libre de riesgo disponible, así que no se muestra el ratio de Sharpe.</value>
+  </data>
+  <data name="How far each coin has moved and how far it has fallen, from its daily history. Volatility is the yearly spread of the daily returns. Max drawdown is the largest fall from an earlier peak. The Sharpe ratio is the yearly return above the 1-year US Treasury yield, divided by the volatility. A past record is not a forecast." xml:space="preserve">
+    <value>Cuánto se ha movido cada moneda y cuánto ha caído, según su historial diario. La volatilidad es la dispersión anual de los rendimientos diarios. La caída máxima es la mayor bajada desde un máximo anterior. El ratio de Sharpe es el rendimiento anual por encima del rendimiento del Tesoro de EE. UU. a 1 año, dividido por la volatilidad. Un historial pasado no es una previsión.</value>
+  </data>
 </root>

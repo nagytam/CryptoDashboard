@@ -4777,4 +4777,40 @@
   <data name="These figures are more than two months old." xml:space="preserve">
     <value>Questi dati hanno più di due mesi.</value>
   </data>
+  <data name="Risk statistics" xml:space="preserve">
+    <value>Statistiche di rischio</value>
+  </data>
+  <data name="Last 90 days" xml:space="preserve">
+    <value>Ultimi 90 giorni</value>
+  </data>
+  <data name="Last year" xml:space="preserve">
+    <value>Ultimo anno</value>
+  </data>
+  <data name="All history" xml:space="preserve">
+    <value>Tutto lo storico</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Giorni</value>
+  </data>
+  <data name="Annualised volatility" xml:space="preserve">
+    <value>Volatilità annualizzata</value>
+  </data>
+  <data name="Sharpe ratio" xml:space="preserve">
+    <value>Indice di Sharpe</value>
+  </data>
+  <data name="Not enough history: at least {0} days are needed." xml:space="preserve">
+    <value>Storico insufficiente: servono almeno {0} giorni.</value>
+  </data>
+  <data name="No price history is available to compute the statistics." xml:space="preserve">
+    <value>Non c'è uno storico dei prezzi per calcolare le statistiche.</value>
+  </data>
+  <data name="The Sharpe ratio uses a risk-free rate of {0}% a year (1-year US Treasury)." xml:space="preserve">
+    <value>L'indice di Sharpe usa un tasso privo di rischio del {0}% annuo (titolo del Tesoro USA a 1 anno).</value>
+  </data>
+  <data name="No risk-free rate is available, so the Sharpe ratio is not shown." xml:space="preserve">
+    <value>Non è disponibile un tasso privo di rischio, quindi l'indice di Sharpe non è mostrato.</value>
+  </data>
+  <data name="How far each coin has moved and how far it has fallen, from its daily history. Volatility is the yearly spread of the daily returns. Max drawdown is the largest fall from an earlier peak. The Sharpe ratio is the yearly return above the 1-year US Treasury yield, divided by the volatility. A past record is not a forecast." xml:space="preserve">
+    <value>Quanto si è mosso ogni criptovaluta e quanto è scesa, dallo storico giornaliero. La volatilità è la dispersione annua dei rendimenti giornalieri. Il drawdown massimo è la discesa più ampia da un picco precedente. L'indice di Sharpe è il rendimento annuo al di sopra del rendimento del titolo del Tesoro USA a 1 anno, diviso per la volatilità. Un andamento passato non è una previsione.</value>
+  </data>
 </root>

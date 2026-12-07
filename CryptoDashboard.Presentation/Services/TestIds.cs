@@ -23,6 +23,9 @@ public static class TestIds
     public const string AlertNotices = "alert-notices";
     public const string AlertToasts = "alert-toasts";
     public const string PortfolioAlertsSection = "portfolio-alerts-section";
+    public const string PortfolioExportCsv = "portfolio-export-csv";
+    public const string RiskStatisticsHeading = "risk-statistics-heading";
+    public const string RiskStatisticsTable = "risk-statistics-table";
 
     // AI model page
     public const string AiModelChecklistProgress = "ai-model-checklist-progress";

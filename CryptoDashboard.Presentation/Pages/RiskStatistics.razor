@@ -1,0 +1,124 @@
+@page "/risk-statistics"
+@using System.Globalization
+@using CryptoDashboard.Application.Economy
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Application.Risk
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Risk
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IPriceHistory PriceHistory
+@inject IRiskFreeRateHistory RiskFreeRates
+
+<PageTitle>@T("Risk statistics") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Markets")</span>
+    <h1 data-testid="@TestIds.RiskStatisticsHeading"><Icon Name="market" Class="page-icon" Size="28" />@T("Risk statistics")</h1>
+    <p class="page-lead">
+        @T("How far each coin has moved and how far it has fallen, from its daily history. Volatility is the yearly spread of the daily returns. Max drawdown is the largest fall from an earlier peak. The Sharpe ratio is the yearly return above the 1-year US Treasury yield, divided by the volatility. A past record is not a forecast.")
+    </p>
+</header>
+
+<div class="mb-3">
+    <div class="stat-label mb-1">@T("Period")</div>
+    <div class="btn-group segmented" role="group" aria-label="@T("Period")">
+        @foreach (var (days, label) in Periods)
+        {
+            <button type="button"
+                    class="btn btn-sm @(days == _days ? "btn-primary" : "btn-outline-primary")"
+                    aria-pressed="@(days == _days)"
+                    @onclick="() => SelectPeriod(days)">@T(label)</button>
+        }
+    </div>
+</div>
+
+<p class="small text-muted mb-3">
+    @if (_riskFree is { } rate)
+    {
+        @F("The Sharpe ratio uses a risk-free rate of {0}% a year (1-year US Treasury).", rate.ToString("0.00", CultureInfo.InvariantCulture))
+    }
+    else
+    {
+        @T("No risk-free rate is available, so the Sharpe ratio is not shown.")
+    }
+</p>
+
+@if (_rows.Count == 0)
+{
+    <div class="alert alert-warning">@T("No price history is available to compute the statistics.")</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm align-middle" data-testid="@TestIds.RiskStatisticsTable">
+            <thead>
+                <tr>
+                    <th scope="col">@T("Coin")</th>
+                    <th scope="col" class="text-end">@T("Days")</th>
+                    <th scope="col" class="text-end">@T("Total return")</th>
+                    <th scope="col" class="text-end">@T("Annualised volatility")</th>
+                    <th scope="col" class="text-end">@T("Max drawdown")</th>
+                    <th scope="col" class="text-end">@T("Sharpe ratio")</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in _rows)
+                {
+                    var coin = row.Symbol.Replace("USDT", "", StringComparison.Ordinal);
+                    @if (row.Days < RiskMeasures.MinCandles)
+                    {
+                        <tr>
+                            <th scope="row">@coin</th>
+                            <td colspan="5" class="text-muted small">@F("Not enough history: at least {0} days are needed.", RiskMeasures.MinCandles)</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+                            <th scope="row">@coin</th>
+                            <td class="text-end">@row.Days</td>
+                            <td class="text-end">@Signed(row.TotalReturnPercent)</td>
+                            <td class="text-end">@Plain(row.AnnualisedVolatilityPercent)%</td>
+                            <td class="text-end">@Plain(row.MaxDrawdownPercent)%</td>
+                            <td class="text-end">@Plain(row.SharpeRatio)</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private static readonly (int? Days, string Label)[] Periods =
+    [
+        (90, "Last 90 days"),
+        (365, "Last year"),
+        (null, "All history"),
+    ];
+
+    private int? _days = 365;
+    private decimal? _riskFree;
+    private IReadOnlyList<CoinRiskStatistics> _rows = [];
+
+    protected override void OnInitialized() => Recalculate();
+
+    private void SelectPeriod(int? days)
+    {
+        _days = days;
+        Recalculate();
+    }
+
+    private void Recalculate()
+    {
+        _riskFree = RiskAnalysis.RiskFreePercent(RiskFreeRates);
+        _rows = PriceHistory.Coins.Select(coin => RiskMeasures.For(coin, _days, _riskFree)).ToList();
+    }
+
+    private static string Plain(decimal? value) =>
+        value is { } number ? number.ToString("0.00", CultureInfo.InvariantCulture) : "n/a";
+
+    private static string Signed(decimal? value) =>
+        value is { } number ? number.ToString("+0.00;-0.00", CultureInfo.InvariantCulture) + "%" : "n/a";
+}
