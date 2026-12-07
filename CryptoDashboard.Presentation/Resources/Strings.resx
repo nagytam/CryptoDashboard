@@ -4804,6 +4804,12 @@
   <data name="Choose a coin or stock" xml:space="preserve">
     <value>Choose a coin or stock</value>
   </data>
+  <data name="Find the best instrument" xml:space="preserve">
+    <value>Find the best instrument</value>
+  </data>
+  <data name="No instrument has a measurable correlation with the portfolio over this period." xml:space="preserve">
+    <value>No instrument has a measurable correlation with the portfolio over this period.</value>
+  </data>
   <data name="Choose an instrument to see its correlation with the portfolio." xml:space="preserve">
     <value>Choose an instrument to see its correlation with the portfolio.</value>
   </data>

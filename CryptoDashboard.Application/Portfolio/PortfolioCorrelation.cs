@@ -62,6 +62,33 @@ public static class PortfolioCorrelation
     }
 
     /// <summary>
+    /// The instrument whose correlation with the portfolio is the lowest, that is the most negative, over the chosen period,
+    /// and that correlation. Instruments whose correlation cannot be measured are skipped; null when none can be measured.
+    /// When several are equally low, the first one in <paramref name="instruments"/> is taken.
+    /// </summary>
+    public static (CoinHistory Instrument, Correlation Correlation)? MostNegative(
+        IEnumerable<WeightedHistory> holdings, IEnumerable<CoinHistory> instruments, int? windowDays)
+    {
+        var weighted = holdings.Where(holding => holding.Value > 0m).ToList();
+        (CoinHistory Instrument, Correlation Correlation)? best = null;
+        foreach (var instrument in instruments)
+        {
+            var correlation = Correlate(weighted, instrument, windowDays);
+            if (correlation.Coefficient is not { } coefficient)
+            {
+                continue;
+            }
+
+            if (best is not { } current || coefficient < current.Correlation.Coefficient!.Value)
+            {
+                best = (instrument, correlation);
+            }
+        }
+
+        return best;
+    }
+
+    /// <summary>
     /// The daily return of the basket: on each day, the value-weighted average of the returns of the holdings that have a
     /// return that day. A stock is only in the basket on its trading days, as it is in the correlation matrix.
     /// </summary>

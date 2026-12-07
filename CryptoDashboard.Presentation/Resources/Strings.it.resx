@@ -4840,6 +4840,12 @@
   <data name="Choose a coin or stock" xml:space="preserve">
     <value>Scegli una criptovaluta o un titolo</value>
   </data>
+  <data name="Find the best instrument" xml:space="preserve">
+    <value>Trova lo strumento migliore</value>
+  </data>
+  <data name="No instrument has a measurable correlation with the portfolio over this period." xml:space="preserve">
+    <value>Nessuno strumento ha una correlazione misurabile con il portafoglio in questo periodo.</value>
+  </data>
   <data name="Choose an instrument to see its correlation with the portfolio." xml:space="preserve">
     <value>Scegli uno strumento per vedere la sua correlazione con il portafoglio.</value>
   </data>
