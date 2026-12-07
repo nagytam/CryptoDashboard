@@ -2008,7 +2008,7 @@
   <data name="The To date is before the From date." xml:space="preserve">
     <value>La fecha final es anterior a la inicial.</value>
   </data>
-  <data name="The Top 50 banks page shows the largest banks and their crypto policy from the one source selected here. The list is compiled ahead of time and embedded in the app." xml:space="preserve">
+  <data name="The Top 100 banks page shows the largest banks and their crypto policy from the one source selected here. The list is compiled ahead of time and embedded in the app." xml:space="preserve">
     <value>La página de los 50 mayores bancos muestra los bancos más grandes y su política de criptoactivos, desde la fuente elegida aquí. La lista se compila de antemano e se incluye en la aplicación.</value>
   </data>
   <data name="The US M2 money stock: cash, checking and savings deposits, small time deposits and retail money market funds." xml:space="preserve">
@@ -2347,7 +2347,7 @@
   <data name="Top {0} banks and their crypto policy" xml:space="preserve">
     <value>Los {0} mayores bancos y su política de criptoactivos</value>
   </data>
-  <data name="Top 50 banks data source" xml:space="preserve">
+  <data name="Top 100 banks data source" xml:space="preserve">
     <value>Fuente de datos de los 50 mayores bancos</value>
   </data>
   <data name="Top correlations" xml:space="preserve">
