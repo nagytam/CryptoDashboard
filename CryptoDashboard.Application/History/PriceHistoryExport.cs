@@ -8,7 +8,7 @@ public static class PriceHistoryExport
 {
     public static readonly IReadOnlyList<string> Headers =
     [
-        "Date", "Coin", "Source", "Open", "High", "Low", "Close", "Change (%)", "Volume (USDT)",
+        "Date", "Coin", "Source", "Open", "High", "Low", "Close", "Change (%)", "Volume (coins)",
     ];
 
     /// <summary>

@@ -73,7 +73,7 @@ public class PriceHistoryExportTests
         var csv = PriceHistoryExport.ToCsv(rows);
 
         Assert.AreEqual(
-            "Date,Coin,Source,Open,High,Low,Close,Change (%),Volume (USDT)\r\n" +
+            "Date,Coin,Source,Open,High,Low,Close,Change (%),Volume (coins)\r\n" +
             "2024-01-01,BTC,Yahoo Finance,100.5,110,99,105,,1234.5\r\n" +
             "2024-01-02,BTC,Yahoo Finance,105,111,104,110.25,4.7619,1000\r\n",
             csv);
@@ -95,7 +95,7 @@ public class PriceHistoryExportTests
     [TestMethod]
     public void ToCsv_WithoutRowsWritesOnlyTheHeader()
     {
-        Assert.AreEqual("Date,Coin,Source,Open,High,Low,Close,Change (%),Volume (USDT)\r\n", PriceHistoryExport.ToCsv([]));
+        Assert.AreEqual("Date,Coin,Source,Open,High,Low,Close,Change (%),Volume (coins)\r\n", PriceHistoryExport.ToCsv([]));
     }
 
     [TestMethod]

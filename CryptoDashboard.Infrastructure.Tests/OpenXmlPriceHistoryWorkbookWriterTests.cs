@@ -40,7 +40,7 @@ public class OpenXmlPriceHistoryWorkbookWriterTests
         var worksheet = document.WorkbookPart!.WorksheetParts.Single().Worksheet!;
         Assert.AreEqual(3, worksheet.Descendants<Row>().Count());
         Assert.AreEqual("Date", CellAt(document, "A1").InnerText);
-        Assert.AreEqual("Volume (USDT)", CellAt(document, "I1").InnerText);
+        Assert.AreEqual("Volume (coins)", CellAt(document, "I1").InnerText);
         Assert.AreEqual("BTC", CellAt(document, "B2").InnerText);
         Assert.AreEqual("Yahoo Finance", CellAt(document, "C3").InnerText);
     }
