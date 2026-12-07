@@ -193,6 +193,11 @@ internal sealed class UpdateRunner(
             {
                 anyChanged |= await fredUpdater.UpdateAsync(outputDirectory, target.SeriesId, target.FileName);
             }
+            catch (FredSeriesWithdrawnException ex)
+            {
+                // The series is gone from FRED, so there is nothing to download. The stored rows are kept.
+                Console.Error.WriteLine($"[{target.SeriesId}] {ex.Message} Skipped; the stored rows are kept.");
+            }
             catch (Exception ex)
             {
                 failures++;

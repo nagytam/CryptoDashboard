@@ -1,6 +1,10 @@
 using System.Globalization;
+using System.Net;
 
 namespace CryptoUpdater;
+
+/// <summary>A FRED series that no longer exists (HTTP 404). The run logs it and keeps the stored rows, so it is not a failure of the run.</summary>
+internal sealed class FredSeriesWithdrawnException(string message) : Exception(message);
 
 /// <summary>Downloads a FRED series and writes it as "Date;Value" rows.</summary>
 internal sealed class FredSeriesUpdater(HttpClient http)
@@ -18,6 +22,12 @@ internal sealed class FredSeriesUpdater(HttpClient http)
         // The series is short and FRED returns all of it, so the file is rebuilt from each download.
         var url = $"{CsvUrl}?id={Uri.EscapeDataString(seriesId)}";
         using var response = await http.GetAsync(url);
+        if (response.StatusCode == HttpStatusCode.NotFound)
+        {
+            // FRED withdraws some series (DEXHUUS, the forint rate, was withdrawn). The stored rows are kept.
+            throw new FredSeriesWithdrawnException($"FRED has no series {seriesId} (HTTP 404).");
+        }
+
         response.EnsureSuccessStatusCode();
 
         // Rows look like "2026-10-01,23532.8". The header and rows without a value (FRED writes "." for those) are skipped.
