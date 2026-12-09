@@ -2,6 +2,8 @@
    The panel is only in the page while it is open, so the links are not read or tabbed to while it is closed. *@
 @implements IDisposable
 @inject NavigationManager Navigation
+@using CryptoDashboard.Services
+@inject FeatureFlags Features
 
 <div class="main-menu" @onkeydown="OnKeyDown">
     <button type="button" class="main-menu-toggle" aria-expanded="@_open.ToString().ToLowerInvariant()"
@@ -20,7 +22,7 @@
                     <section class="main-menu-group" aria-labelledby="@group.Id">
                         <h2 id="@group.Id" class="main-menu-group-title">@T(group.Title)</h2>
                         <ul class="main-menu-list">
-                            @foreach (var item in group.Items)
+                            @foreach (var item in group.Items.Where(IsVisible))
                             {
                                 <li>
                                     <NavLink href="@item.Href" Match="@(item.Href.Length == 0 ? NavLinkMatch.All : NavLinkMatch.Prefix)"
@@ -138,6 +140,13 @@
     ];
 
     protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    // A page whose feature switch is off is left out of the menu, as if it did not exist.
+    private bool IsVisible(MenuItem item) => item.Href switch
+    {
+        "payment-costs" => Features.CreditCardPage,
+        _ => true,
+    };
 
     private void Toggle() => _open = !_open;
 
