@@ -5074,4 +5074,184 @@
   <data name="{0} is {1} of the portfolio, above {2}." xml:space="preserve">
     <value>{0} a portfólió {1}-a, ami meghaladja a(z) {2} határt.</value>
   </data>
+  <data name="A high share means few pools find most of the blocks. The chart starts with the first snapshot that was stored, so a short history is expected." xml:space="preserve">
+    <value>A magas részesedés azt jelenti, hogy kevés pool találja meg a blokkok nagy részét. A diagram a tárolt első pillanatképpel indul, ezért rövid előzmény várható.</value>
+  </data>
+  <data name="Alerts also appear as browser notifications while this site is open. You can turn them off in the site settings of your browser." xml:space="preserve">
+    <value>Az riasztások böngészőértesítésként is megjelennek, amíg ez az oldal nyitva van. A böngésző webhelybeállításaiban ki lehet kapcsolni őket.</value>
+  </data>
+  <data name="Bitcoin held" xml:space="preserve">
+    <value>Tartott bitcoin</value>
+  </data>
+  <data name="Bitcoin in or out" xml:space="preserve">
+    <value>Be- vagy kiáramló bitcoin</value>
+  </data>
+  <data name="Bitcoin in or out, latest" xml:space="preserve">
+    <value>Be-/kiáramló bitcoin, legutóbbi</value>
+  </data>
+  <data name="Bitcoin in or out, latest report" xml:space="preserve">
+    <value>Be- vagy kiáramló bitcoin, legutóbbi jelentés</value>
+  </data>
+  <data name="Blocks" xml:space="preserve">
+    <value>Blokk</value>
+  </data>
+  <data name="Blocks by pool, last seven days" xml:space="preserve">
+    <value>Blokkok poolonként, az elmúlt hét napban</value>
+  </data>
+  <data name="Blocks left until the retarget" xml:space="preserve">
+    <value>Hátralévő blokkok a kiigazításig</value>
+  </data>
+  <data name="Browser notifications" xml:space="preserve">
+    <value>Böngészőértesítések</value>
+  </data>
+  <data name="Browser notifications are on." xml:space="preserve">
+    <value>A böngészőértesítések be vannak kapcsolva.</value>
+  </data>
+  <data name="Change at the last retarget" xml:space="preserve">
+    <value>Változás az előző kiigazításkor</value>
+  </data>
+  <data name="Change from the report before, to {0}" xml:space="preserve">
+    <value>Változás az előző jelentéshez képest, eddig: {0}</value>
+  </data>
+  <data name="CryptoDashboard alert" xml:space="preserve">
+    <value>CryptoDashboard riasztás</value>
+  </data>
+  <data name="Difficulty adjustment in progress" xml:space="preserve">
+    <value>Folyamatban lévő nehézségi kiigazítás</value>
+  </data>
+  <data name="Expected change" xml:space="preserve">
+    <value>Várható változás</value>
+  </data>
+  <data name="Expected difficulty change" xml:space="preserve">
+    <value>Várható nehézségváltozás</value>
+  </data>
+  <data name="Expected retarget date" xml:space="preserve">
+    <value>Várható kiigazítási dátum</value>
+  </data>
+  <data name="Flows, newest first" xml:space="preserve">
+    <value>Áramlások, a legfrissebbtől</value>
+  </data>
+  <data name="Funds with a holdings report" xml:space="preserve">
+    <value>Állományjelentéssel rendelkező alapok</value>
+  </data>
+  <data name="Latest holdings report: {0}." xml:space="preserve">
+    <value>Legutóbbi állományjelentés: {0}.</value>
+  </data>
+  <data name="Mining pools and difficulty" xml:space="preserve">
+    <value>Bányászati poolok és nehézség</value>
+  </data>
+  <data name="Nakamoto coefficient" xml:space="preserve">
+    <value>Nakamoto-együttható</value>
+  </data>
+  <data name="Net flow" xml:space="preserve">
+    <value>Nettó áramlás</value>
+  </data>
+  <data name="Net flow of all funds over the chosen range" xml:space="preserve">
+    <value>Az összes alap nettó áramlása a kiválasztott időszakban</value>
+  </data>
+  <data name="Net flow of all funds, by report" xml:space="preserve">
+    <value>Az összes alap nettó áramlása jelentésenként</value>
+  </data>
+  <data name="Net flow, all reports" xml:space="preserve">
+    <value>Nettó áramlás, összes jelentés</value>
+  </data>
+  <data name="Net flow, latest" xml:space="preserve">
+    <value>Nettó áramlás, legutóbbi</value>
+  </data>
+  <data name="Net flow, latest report" xml:space="preserve">
+    <value>Nettó áramlás, legutóbbi jelentés</value>
+  </data>
+  <data name="No ETF holdings are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek ETF-állománysorok.</value>
+  </data>
+  <data name="No flow yet: the first holdings report is the starting point. Flows appear once a second report has been stored." xml:space="preserve">
+    <value>Még nincs áramlás: az első állományjelentés a kiindulópont. Az áramlások a második jelentés mentése után jelennek meg.</value>
+  </data>
+  <data name="No mining snapshots are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek bányászati pillanatképek.</value>
+  </data>
+  <data name="Period mined" xml:space="preserve">
+    <value>Bányászott időszak</value>
+  </data>
+  <data name="Pool" xml:space="preserve">
+    <value>Pool</value>
+  </data>
+  <data name="Pools with blocks" xml:space="preserve">
+    <value>Blokkot találó poolok</value>
+  </data>
+  <data name="Progress of the difficulty period" xml:space="preserve">
+    <value>A nehézségi időszak előrehaladása</value>
+  </data>
+  <data name="Report day" xml:space="preserve">
+    <value>Jelentés napja</value>
+  </data>
+  <data name="Send a test notification" xml:space="preserve">
+    <value>Próbaértesítés küldése</value>
+  </data>
+  <data name="Share of the three largest pools" xml:space="preserve">
+    <value>A három legnagyobb pool részesedése</value>
+  </data>
+  <data name="Share of the three largest pools over the chosen range" xml:space="preserve">
+    <value>A három legnagyobb pool részesedése a kiválasztott időszakban</value>
+  </data>
+  <data name="Shares created or redeemed" xml:space="preserve">
+    <value>Létrehozott vagy visszaváltott részvények</value>
+  </data>
+  <data name="Spot Bitcoin ETF flows" xml:space="preserve">
+    <value>Spot bitcoin ETF-ek áramlásai</value>
+  </data>
+  <data name="The browser blocks notifications for this site. Allow them in the site settings of your browser to receive alerts this way." xml:space="preserve">
+    <value>A böngésző letiltja az értesítéseket ehhez a webhelyhez. A riasztások így történő fogadásához engedélyezd őket a böngésző webhelybeállításaiban.</value>
+  </data>
+  <data name="The chart starts with the first pair of reports, so a short history is expected for a new fund." xml:space="preserve">
+    <value>A diagram az első jelentéspárral indul, ezért új alapnál rövid előzmény várható.</value>
+  </data>
+  <data name="The expected change is the network's own estimate from the blocks found so far in the period. It moves until the retarget happens." xml:space="preserve">
+    <value>A várható változás a hálózat saját becslése a periódusban eddig talált blokkok alapján. A kiigazításig változik.</value>
+  </data>
+  <data name="The money that went into and out of the spot Bitcoin ETFs. A fund creates shares when money comes in and redeems them when money goes out, so the change in the bitcoin a fund holds is its net flow. It is valued at that day's bitcoin close." xml:space="preserve">
+    <value>A spot bitcoin ETF-ekbe be- és onnan kiáramló pénz. Egy alap pénz beérkezésekor részvényeket hoz létre, kiáramláskor visszaváltja őket, ezért az alap által tartott bitcoin változása a nettó áramlása. Az adott napi bitcoin-záróárfolyamon értékeljük.</value>
+  </data>
+  <data name="These flows are estimates. The bitcoin a fund holds comes from its issuer's holdings report, and the bitcoin is valued at one daily close rather than at the price of each creation or redemption. The first report is the starting point, so the first flow appears with the second report. Only the funds whose issuers publish a holdings file are listed; the others are on the Spot Bitcoin ETFs page, which shows their trading volume." xml:space="preserve">
+    <value>Ezek az áramlások becslések. Az alap által tartott bitcoint a kibocsátó állományjelentése adja, és a bitcoint napi záróárfolyamon értékeljük, nem minden létrehozás vagy visszaváltás árfolyamán. Az első jelentés a kiindulópont, ezért az első áramlás a második jelentéssel jelenik meg. Csak azok az alapok szerepelnek, amelyek kibocsátója állományfájlt tesz közzé; a többi a spot bitcoin ETF-ek oldalán látható, amely a forgalmukat mutatja.</value>
+  </data>
+  <data name="This browser does not offer notifications, so alerts appear only on the page." xml:space="preserve">
+    <value>Ez a böngésző nem támogatja az értesítéseket, ezért a riasztások csak az oldalon jelennek meg.</value>
+  </data>
+  <data name="This page shows trading volume, not flows. A net flow is the money that went into or out of a fund, and it needs the shares the fund has outstanding each day. The free sources the app can reach do not publish those, so the dollar volume here is the shares traded times the closing price. It measures trading activity and says nothing about whether money came in or went out. For the net flows of the funds whose issuers publish holdings, see Spot Bitcoin ETF flows." xml:space="preserve">
+    <value>Ez az oldal a kereskedési volument mutatja, nem az áramlásokat. A nettó áramlás az alapba be- vagy onnan kiáramló pénz, és ehhez az alap napi forgalomban lévő részvényei kellenek. Az alkalmazás által elérhető források ezt nem teszik közzé, ezért a dollárban kifejezett volumen a forgalmazott részvények és a záróárfolyam szorzata. A kereskedési aktivitást méri, és nem mond semmit arról, hogy érkezett-e vagy távozott-e pénz. A kibocsátóik állományokat közzétevő alapok nettó áramlásaihoz lásd: Spot bitcoin ETF-ek áramlásai.</value>
+  </data>
+  <data name="Top 3 pools' share" xml:space="preserve">
+    <value>A 3 legnagyobb pool részesedése</value>
+  </data>
+  <data name="Turn on browser notifications" xml:space="preserve">
+    <value>Böngészőértesítések bekapcsolása</value>
+  </data>
+  <data name="Turn these on to receive an alert as a browser notification, for example while you work in another window." xml:space="preserve">
+    <value>Kapcsold be, hogy riasztást böngészőértesítésként kapj, például miközben egy másik ablakban dolgozol.</value>
+  </data>
+  <data name="Which mining pools find the Bitcoin blocks, and how hard it is to find them. Each pool's share is its blocks over the last seven days, how concentrated those blocks are, and the difficulty adjustment in progress. Each day is a snapshot taken when the data was last updated." xml:space="preserve">
+    <value>Mely bányászpoolok találják meg a Bitcoin-blokkokat, és mennyire nehéz megtalálni őket. Egy pool részesedése az elmúlt hét napban talált blokkjai, a blokkok koncentrációja és a folyamatban lévő nehézségi kiigazítás. Minden nap az adatok utolsó frissítésekor készített pillanatkép.</value>
+  </data>
+  <data name="at the next retarget" xml:space="preserve">
+    <value>a következő kiigazításkor</value>
+  </data>
+  <data name="fewest pools that together found more than half the blocks" xml:space="preserve">
+    <value>legkevesebb pool, amelyek együtt a blokkok több mint felét találták meg</value>
+  </data>
+  <data name="in the last seven days" xml:space="preserve">
+    <value>az elmúlt hét napban</value>
+  </data>
+  <data name="of the blocks of the last seven days" xml:space="preserve">
+    <value>az elmúlt hét nap blokkjainak</value>
+  </data>
+  <data name="positive is money in, negative is money out" xml:space="preserve">
+    <value>a pozitív pénzbeáramlást, a negatív kiáramlást jelent</value>
+  </data>
+  <data name="sum of the flows since the first report" xml:space="preserve">
+    <value>az első jelentés óta mért áramlások összege</value>
+  </data>
+  <data name="the funds with a file from their issuer" xml:space="preserve">
+    <value>az alapok, amelyekhez kibocsátójuk fájlt ad</value>
+  </data>
 </root>

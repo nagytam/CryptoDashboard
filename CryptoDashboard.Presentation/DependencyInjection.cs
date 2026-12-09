@@ -17,6 +17,7 @@ public static class DependencyInjection
         services.AddScoped<CurrencyStore>();
         services.AddScoped<AnalyticsConsent>();
         services.AddScoped<PersonalData>();
+        services.AddScoped<BrowserNotifications>();
         services.AddSingleton(new FeatureFlags());
         return services;
     }

@@ -323,6 +323,11 @@ public static class TestIds
     public const string EtfHeading = "etf-heading";
     public const string EtfTable = "etf-table";
     public const string EtfFundDetail = "etf-fund-detail";
+    public const string EtfFlowsHeading = "etf-flows-heading";
+    public const string EtfFlowsTable = "etf-flows-table";
+    public const string MiningHeading = "mining-heading";
+    public const string BrowserNotifications = "browser-notifications";
+    public const string MiningTable = "mining-table";
 
     // Paper money
     public const string PaperMoneyHeading = "paper-money-heading";

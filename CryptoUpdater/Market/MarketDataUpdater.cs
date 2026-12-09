@@ -1,7 +1,7 @@
 namespace CryptoUpdater.Market;
 
 /// <summary>
-/// Runs the market sources of the mempool, Ethereum, Solana, chain value, supply, derivatives (funding, ratios and liquidations), options, ETF, sentiment, stablecoins and security pages. Each source
+/// Runs the market sources of the mempool, mining, Ethereum, Solana, chain value, supply, derivatives (funding, ratios and liquidations), options, ETF (prices, volume and holdings), sentiment, stablecoins and security pages. Each source
 /// writes its own file under the output directory; a failed source is logged and counted, and it keeps its stored file.
 /// </summary>
 internal sealed class MarketDataUpdater(string outputDirectory, HttpClient http)
@@ -19,6 +19,8 @@ internal sealed class MarketDataUpdater(string outputDirectory, HttpClient http)
     private readonly SolanaUpdater _solana = new(http);
     private readonly ChainTvlUpdater _chains = new(http);
     private readonly EtfUpdater _etf = new(http);
+    private readonly EtfHoldingsUpdater _etfHoldings = new(http);
+    private readonly MiningUpdater _mining = new(http);
 
     /// <summary>Returns whether any file changed, and how many sources failed.</summary>
     public async Task<(bool Changed, int Failures)> UpdateAsync(DateOnly today)
@@ -48,6 +50,11 @@ internal sealed class MarketDataUpdater(string outputDirectory, HttpClient http)
         Add(await Run("solana", () => _solana.UpdateAsync(Path.Combine(outputDirectory, "network", "Solana.txt.gz"), today)));
         Add(await RunCounted("chains", () => _chains.UpdateAsync(Path.Combine(outputDirectory, "chains", "ChainTvl.txt.gz"), today)));
         Add(await RunCounted("etf", () => _etf.UpdateAsync(Path.Combine(outputDirectory, "etf", "SpotBitcoinEtfs.txt.gz"), today)));
+        Add(await RunCounted("etf holdings", () => _etfHoldings.UpdateAsync(Path.Combine(outputDirectory, "etf", "SpotBitcoinEtfHoldings.txt.gz"))));
+        Add(await Run("mining", () => _mining.UpdateAsync(
+            Path.Combine(outputDirectory, "mining", "MiningPools.txt.gz"),
+            Path.Combine(outputDirectory, "mining", "DifficultyAdjustment.txt.gz"),
+            today)));
 
         return (changed, failures);
     }
