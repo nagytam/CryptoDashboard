@@ -5,8 +5,9 @@ namespace CryptoDashboard.Domain.Simulation;
 /// <summary>
 /// Simulates a portfolio that holds either all of its value in USD or all of it in the coin.
 /// <list type="bullet">
-/// <item>On the first day of the window the whole initial investment is bought at the open ("initial buy").</item>
-/// <item>From the next day on, the strategy decides at each close whether to hold the coin. A change of
+/// <item>On the first day of the window the whole initial investment is bought at the open ("initial buy"), but only when
+/// the strategy was invested before the window (its decision at the previous close). Otherwise the portfolio starts in USD.</item>
+/// <item>From the first day on, the strategy decides at each close whether to hold the coin. A change of
 /// decision is executed at the next day's open: "buy all" when flat and the strategy wants the coin,
 /// "sell all" when holding and the strategy no longer wants it.</item>
 /// <item>Every trade pays the fee on the traded value. Every value is the liquidation value: the portfolio marked at the
@@ -50,13 +51,21 @@ public static class TradeSimulator
         decimal cash = initialInvestment;
         decimal quantity = 0m;
 
+        // The initial position is the strategy's decision at the close before the window, which is known at its open.
+        // With no earlier candle (the window starts at the first one), the first candle's decision is used: the
+        // indicator strategies are flat there while warming up, and buy-and-hold is invested from the start.
+        var investedAtStart = start > 0 ? desired[start - 1] : desired[start];
+
         for (var i = start; i < candles.Count; i++)
         {
             var candle = candles[i];
 
             if (i == start)
             {
-                (cash, quantity) = Buy(cash, candle.Open, feeRate, quantity, candle.Date, trades);
+                if (investedAtStart)
+                {
+                    (cash, quantity) = Buy(cash, candle.Open, feeRate, quantity, candle.Date, trades);
+                }
             }
             else if (desired[i - 1])
             {
