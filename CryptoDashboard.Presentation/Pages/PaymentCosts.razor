@@ -2,6 +2,8 @@
 @using System.Globalization
 @using CryptoDashboard.Domain.Payments
 @using CryptoDashboard.Services
+@inject FeatureFlags Features
+@inject NavigationManager Navigation
 
 <PageTitle>@T("Payment costs") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -178,7 +180,17 @@
     private decimal _foreignPercent;
     private decimal _annual;
 
-    protected override void OnInitialized() => ResetFees();
+    protected override void OnInitialized()
+    {
+        // The page is hidden while its feature switch is off: a direct visit shows the not-found page.
+        if (!Features.CreditCardPage)
+        {
+            Navigation.NavigateTo("not-found", replace: true);
+            return;
+        }
+
+        ResetFees();
+    }
 
     private bool Valid =>
         _amount >= 0m && _count >= 0 && _fixed >= 0m && _percent >= 0m && _foreignPercent >= 0m && _annual >= 0m;
