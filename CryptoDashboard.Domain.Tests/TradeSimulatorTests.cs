@@ -37,6 +37,27 @@ public class TradeSimulatorTests
     }
 
     [TestMethod]
+    public void StrategyFlatAtTheStart_BuysOnlyWhenItBecomesInvested()
+    {
+        // Flat on day 0 (warm-up), invested from the close of day 1. The first trade is the buy at day 2's open,
+        // not a buy on day 0 that is sold again on day 1.
+        var candles = new[]
+        {
+            Candles.Day(0, 100m, 100m),
+            Candles.Day(1, 100m, 100m),
+            Candles.Day(2, 90m, 90m),
+            Candles.Day(3, 80m, 80m),
+        };
+
+        var result = TradeSimulator.Run(candles, null, 1000m, 0m, new FixedStrategy(false, true, true, false));
+
+        Assert.AreEqual(1, result.Trades.Count);
+        Assert.AreEqual(TradeSide.Buy, result.Trades[0].Side);
+        Assert.AreEqual(new DateOnly(2024, 1, 3), result.Trades[0].Date);
+        Assert.AreEqual(90m, result.Trades[0].Price);
+    }
+
+    [TestMethod]
     public void StrategyChanges_ExecuteAtTheNextOpen_SellingAndBuyingAgain()
     {
         // Day 0 buys. The strategy stops wanting the coin after day 1, so day 2 sells at its open.
@@ -73,15 +94,18 @@ public class TradeSimulatorTests
     [TestMethod]
     public void WarmedUpStrategy_KeepsItsPositionAcrossTheWindowStart()
     {
-        // Decided on the whole history, the SMA strategy is already invested on the window's first day (close 20),
-        // so the only trade is that initial buy. A history cut to the window would leave the averages unready and sell on day 2.
+        // The SMA strategy turns invested at the close of 2024-01-04 (close 20). The window starts the next day, so the
+        // initial buy is at that day's open (30), the first price known to be after the decision. The decision is made on
+        // the whole history: a history cut to the window would leave the averages unready and sell on the next day.
         var candles = Candles.Closes(10m, 10m, 10m, 20m, 30m, 40m);
 
-        var result = TradeSimulator.Run(candles, new DateOnly(2024, 1, 4), 1000m, 0m, new SmaCrossoverStrategy(2, 3));
+        var result = TradeSimulator.Run(candles, new DateOnly(2024, 1, 5), 1000m, 0m, new SmaCrossoverStrategy(2, 3));
 
         var trade = Assert.ContainsSingle(result.Trades);
         Assert.AreEqual(TradeSide.Buy, trade.Side);
-        Assert.AreEqual(2000m, result.FinalValue);
+        Assert.AreEqual(new DateOnly(2024, 1, 5), trade.Date);
+        Assert.AreEqual(30m, trade.Price);
+        Assert.AreEqual(1333.33m, Math.Round(result.FinalValue, 2));
     }
 
     [TestMethod]

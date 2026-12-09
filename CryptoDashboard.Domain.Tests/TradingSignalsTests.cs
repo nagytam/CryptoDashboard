@@ -59,7 +59,8 @@ public class TradingSignalsTests
         var levels = TradingSignals.NextLevelsForOptimalDefaults(coin);
 
         // The holding state is the strategy's position at the latest close, so the levels follow from it.
-        var holding = new RsiMeanReversionStrategy(29, 30m, 85m).DesiredPositions(coin.Candles)[^1];
+        var rsi = OptimalDefaults.For("BTCUSDT")!.RsiMeanReversion;
+        var holding = new RsiMeanReversionStrategy(rsi.Period, rsi.Oversold, rsi.Overbought).DesiredPositions(coin.Candles)[^1];
         Assert.AreEqual(holding, levels.Holding);
         if (holding)
         {
@@ -86,11 +87,13 @@ public class TradingSignalsTests
 
         var levels = TradingSignals.NextLevelsForOptimalDefaults(coin);
 
-        // BTCUSDT's stored RSI: period 29, oversold 30, overbought 85.
+        var rsi = OptimalDefaults.For("BTCUSDT")!.RsiMeanReversion;
         double RsiAt(decimal close) =>
-            Indicators.Rsi([.. closes.Select(c => (double)c), (double)close], 29)[^1];
+            Indicators.Rsi([.. closes.Select(c => (double)c), (double)close], rsi.Period)[^1];
         Assert.IsTrue(levels.Holding);
-        Assert.IsTrue(RsiAt(levels.Sell!.TriggerClose) > 85);
+        Assert.IsTrue(RsiAt(levels.Sell!.TriggerClose) > (double)rsi.Overbought);
+        // The level is the crossing itself: a close just below it leaves RSI at or under the overbought level.
+        Assert.IsTrue(RsiAt(levels.Sell.TriggerClose - 0.01m) <= (double)rsi.Overbought);
     }
 
     [TestMethod]

@@ -10,7 +10,8 @@ public sealed record StrategyDefaults(SmaParameters SmaCrossover, RsiParameters 
 /// part of the objective, so a different fee can give different optima.
 /// <para>
 /// These were calculated on the Yahoo Finance history embedded in this build: every candle from each coin's
-/// first day to 2026-11-30 (2,426 to 4,458 candles per coin). BCH, DOT, TRX and LTC were added on 2026-12-04 with the same search.
+/// first day to 2026-12-07 (2,301 to 4,465 candles per coin). BCH, DOT, TRX and LTC were added on 2026-12-04 with the same search.
+/// On 2026-12-09 every set was rechecked against the simulator's corrected initial buy: only LTC's RSI set changed, because the history had been extended.
 /// They are stored here rather than computed on each run, and they must be recalculated whenever the embedded history changes (no test checks this yet: a full
 /// grid search takes about 35 seconds). The optimum is fitted to past prices, so it describes what would have worked
 /// in that history, not what will work next.
@@ -29,7 +30,7 @@ public static class OptimalDefaults
         ["BCHUSDT"] = new(new SmaParameters(3, 20), new RsiParameters(12, 25m, 80m)),
         ["DOTUSDT"] = new(new SmaParameters(13, 20), new RsiParameters(3, 25m, 65m)),
         ["TRXUSDT"] = new(new SmaParameters(11, 25), new RsiParameters(21, 40m, 80m)),
-        ["LTCUSDT"] = new(new SmaParameters(16, 50), new RsiParameters(27, 20m, 90m)),
+        ["LTCUSDT"] = new(new SmaParameters(16, 50), new RsiParameters(8, 15m, 80m)),
     };
 
     /// <summary>The optimal defaults for a coin, identified by its trading pair (for example "BTCUSDT"), or null when none are stored.</summary>
