@@ -18,6 +18,7 @@
 @inject PersonalData Data
 @inject SettingsStore UserSettings
 @inject IJSRuntime JS
+@inject BrowserNotifications Notifications
 
 <PageTitle>@T("Price alerts") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -28,6 +29,23 @@
         @T("Price alerts tell you when a coin reaches a level you chose. Alerts use the live prices, so they fire while this site is open in a browser tab, on any page. They do not run when the site is closed.")
     </p>
 </header>
+
+<div class="card mb-4" data-testid="@TestIds.BrowserNotifications">
+    <div class="card-body d-flex flex-wrap align-items-center gap-3">
+        <div class="flex-grow-1">
+            <h2 class="h6 mb-1">@T("Browser notifications")</h2>
+            <p class="small text-muted mb-0">@NotificationText()</p>
+        </div>
+        @if (_permission == BrowserNotifications.Default)
+        {
+            <button type="button" class="btn btn-primary btn-sm" @onclick="EnableNotificationsAsync">@T("Turn on browser notifications")</button>
+        }
+        else if (_permission == BrowserNotifications.Granted)
+        {
+            <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="SendTestNotificationAsync">@T("Send a test notification")</button>
+        }
+    </div>
+</div>
 
 @if (!_loaded)
 {
@@ -257,6 +275,7 @@ else
 
 @code {
     private bool _loaded;
+    private string _permission = BrowserNotifications.Default;
     private bool _storeWarning;
     private bool _dirty;
     private IReadOnlyList<CoinHistory> _coins = [];
@@ -275,6 +294,20 @@ else
     private string? _portfolioError;
     private PeriodicTimer? _clock;
 
+    // The browser asks for permission only from this click; the answer is kept by the browser, not by the site.
+    private async Task EnableNotificationsAsync() => _permission = await Notifications.RequestPermissionAsync();
+
+    private Task SendTestNotificationAsync() =>
+        Notifications.ShowAsync(T("CryptoDashboard alert"), T("Browser notifications are on."));
+
+    private string NotificationText() => _permission switch
+    {
+        BrowserNotifications.Granted => T("Alerts also appear as browser notifications while this site is open. You can turn them off in the site settings of your browser."),
+        BrowserNotifications.Denied => T("The browser blocks notifications for this site. Allow them in the site settings of your browser to receive alerts this way."),
+        BrowserNotifications.Unsupported => T("This browser does not offer notifications, so alerts appear only on the page."),
+        _ => T("Turn these on to receive an alert as a browser notification, for example while you work in another window."),
+    };
+
     protected override async Task OnInitializedAsync()
     {
         await Data.LoadAsync();
@@ -283,6 +316,7 @@ else
         _coinsBySymbol = _coins.ToDictionary(coin => coin.Symbol, StringComparer.Ordinal);
         _feed = PortfolioValue.Feed(_coins, StockMarket.Stocks);
         _loaded = true;
+        _permission = await Notifications.PermissionAsync();
 
         Data.Changed += OnDataChanged;
         PriceFeed.Changed += OnLiveChanged;

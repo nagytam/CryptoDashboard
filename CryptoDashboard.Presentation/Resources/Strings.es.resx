@@ -5074,4 +5074,184 @@
   <data name="{0} is {1} of the portfolio, above {2}." xml:space="preserve">
     <value>{0} supone el {1} de la cartera, por encima del {2}.</value>
   </data>
+  <data name="A high share means few pools find most of the blocks. The chart starts with the first snapshot that was stored, so a short history is expected." xml:space="preserve">
+    <value>Una cuota alta significa que pocos pools encuentran la mayoría de los bloques. El gráfico empieza con la primera instantánea guardada, así que es normal un historial corto.</value>
+  </data>
+  <data name="Alerts also appear as browser notifications while this site is open. You can turn them off in the site settings of your browser." xml:space="preserve">
+    <value>Las alertas también aparecen como notificaciones del navegador mientras este sitio está abierto. Puedes desactivarlas en la configuración del sitio de tu navegador.</value>
+  </data>
+  <data name="Bitcoin held" xml:space="preserve">
+    <value>Bitcoin en cartera</value>
+  </data>
+  <data name="Bitcoin in or out" xml:space="preserve">
+    <value>Bitcoin que entran o salen</value>
+  </data>
+  <data name="Bitcoin in or out, latest" xml:space="preserve">
+    <value>Bitcoin entrados/salidos, último</value>
+  </data>
+  <data name="Bitcoin in or out, latest report" xml:space="preserve">
+    <value>Bitcoin que entran o salen, último informe</value>
+  </data>
+  <data name="Blocks" xml:space="preserve">
+    <value>Bloques</value>
+  </data>
+  <data name="Blocks by pool, last seven days" xml:space="preserve">
+    <value>Bloques por pool, últimos siete días</value>
+  </data>
+  <data name="Blocks left until the retarget" xml:space="preserve">
+    <value>Bloques que faltan para el reajuste</value>
+  </data>
+  <data name="Browser notifications" xml:space="preserve">
+    <value>Notificaciones del navegador</value>
+  </data>
+  <data name="Browser notifications are on." xml:space="preserve">
+    <value>Las notificaciones del navegador están activadas.</value>
+  </data>
+  <data name="Change at the last retarget" xml:space="preserve">
+    <value>Cambio en el último reajuste</value>
+  </data>
+  <data name="Change from the report before, to {0}" xml:space="preserve">
+    <value>Cambio desde el informe anterior, hasta el {0}</value>
+  </data>
+  <data name="CryptoDashboard alert" xml:space="preserve">
+    <value>Alerta de CryptoDashboard</value>
+  </data>
+  <data name="Difficulty adjustment in progress" xml:space="preserve">
+    <value>Reajuste de dificultad en curso</value>
+  </data>
+  <data name="Expected change" xml:space="preserve">
+    <value>Cambio previsto</value>
+  </data>
+  <data name="Expected difficulty change" xml:space="preserve">
+    <value>Cambio de dificultad previsto</value>
+  </data>
+  <data name="Expected retarget date" xml:space="preserve">
+    <value>Fecha prevista del reajuste</value>
+  </data>
+  <data name="Flows, newest first" xml:space="preserve">
+    <value>Flujos, del más reciente</value>
+  </data>
+  <data name="Funds with a holdings report" xml:space="preserve">
+    <value>Fondos con informe de tenencias</value>
+  </data>
+  <data name="Latest holdings report: {0}." xml:space="preserve">
+    <value>Último informe de tenencias: {0}.</value>
+  </data>
+  <data name="Mining pools and difficulty" xml:space="preserve">
+    <value>Pools de minería y dificultad</value>
+  </data>
+  <data name="Nakamoto coefficient" xml:space="preserve">
+    <value>Coeficiente de Nakamoto</value>
+  </data>
+  <data name="Net flow" xml:space="preserve">
+    <value>Flujo neto</value>
+  </data>
+  <data name="Net flow of all funds over the chosen range" xml:space="preserve">
+    <value>Flujo neto de todos los fondos en el periodo elegido</value>
+  </data>
+  <data name="Net flow of all funds, by report" xml:space="preserve">
+    <value>Flujo neto de todos los fondos, por informe</value>
+  </data>
+  <data name="Net flow, all reports" xml:space="preserve">
+    <value>Flujo neto, todos los informes</value>
+  </data>
+  <data name="Net flow, latest" xml:space="preserve">
+    <value>Flujo neto, último informe</value>
+  </data>
+  <data name="Net flow, latest report" xml:space="preserve">
+    <value>Flujo neto, último informe</value>
+  </data>
+  <data name="No ETF holdings are embedded in this build." xml:space="preserve">
+    <value>Esta versión no incluye datos de tenencias de ETF.</value>
+  </data>
+  <data name="No flow yet: the first holdings report is the starting point. Flows appear once a second report has been stored." xml:space="preserve">
+    <value>Aún no hay flujo: el primer informe de tenencias es el punto de partida. Los flujos aparecen cuando se guarda un segundo informe.</value>
+  </data>
+  <data name="No mining snapshots are embedded in this build." xml:space="preserve">
+    <value>Esta versión no incluye instantáneas de minería.</value>
+  </data>
+  <data name="Period mined" xml:space="preserve">
+    <value>Periodo minado</value>
+  </data>
+  <data name="Pool" xml:space="preserve">
+    <value>Pool</value>
+  </data>
+  <data name="Pools with blocks" xml:space="preserve">
+    <value>Pools con bloques</value>
+  </data>
+  <data name="Progress of the difficulty period" xml:space="preserve">
+    <value>Progreso del periodo de dificultad</value>
+  </data>
+  <data name="Report day" xml:space="preserve">
+    <value>Día del informe</value>
+  </data>
+  <data name="Send a test notification" xml:space="preserve">
+    <value>Enviar una notificación de prueba</value>
+  </data>
+  <data name="Share of the three largest pools" xml:space="preserve">
+    <value>Cuota de los tres pools más grandes</value>
+  </data>
+  <data name="Share of the three largest pools over the chosen range" xml:space="preserve">
+    <value>Cuota de los tres pools más grandes en el periodo elegido</value>
+  </data>
+  <data name="Shares created or redeemed" xml:space="preserve">
+    <value>Participaciones creadas o reembolsadas</value>
+  </data>
+  <data name="Spot Bitcoin ETF flows" xml:space="preserve">
+    <value>Flujos de los ETF de Bitcoin al contado</value>
+  </data>
+  <data name="The browser blocks notifications for this site. Allow them in the site settings of your browser to receive alerts this way." xml:space="preserve">
+    <value>El navegador bloquea las notificaciones de este sitio. Permítelas en la configuración del sitio de tu navegador para recibir así las alertas.</value>
+  </data>
+  <data name="The chart starts with the first pair of reports, so a short history is expected for a new fund." xml:space="preserve">
+    <value>El gráfico empieza con el primer par de informes, así que es normal un historial corto para un fondo nuevo.</value>
+  </data>
+  <data name="The expected change is the network's own estimate from the blocks found so far in the period. It moves until the retarget happens." xml:space="preserve">
+    <value>El cambio previsto es la estimación de la propia red a partir de los bloques encontrados hasta ahora en el periodo. Varía hasta que se produce el reajuste.</value>
+  </data>
+  <data name="The money that went into and out of the spot Bitcoin ETFs. A fund creates shares when money comes in and redeems them when money goes out, so the change in the bitcoin a fund holds is its net flow. It is valued at that day's bitcoin close." xml:space="preserve">
+    <value>El dinero que entró y salió de los ETF de Bitcoin al contado. Un fondo crea participaciones cuando entra dinero y las reembolsa cuando sale, así que el cambio de los bitcoin que tiene el fondo es su flujo neto. Se valora al cierre diario del bitcoin.</value>
+  </data>
+  <data name="These flows are estimates. The bitcoin a fund holds comes from its issuer's holdings report, and the bitcoin is valued at one daily close rather than at the price of each creation or redemption. The first report is the starting point, so the first flow appears with the second report. Only the funds whose issuers publish a holdings file are listed; the others are on the Spot Bitcoin ETFs page, which shows their trading volume." xml:space="preserve">
+    <value>Estos flujos son estimaciones. Los bitcoin que tiene un fondo proceden del informe de tenencias de su emisor, y se valoran al cierre diario, no al precio de cada creación o reembolso. El primer informe es el punto de partida, así que el primer flujo aparece con el segundo informe. Solo se listan los fondos cuyo emisor publica un archivo de tenencias; los demás están en la página de los ETF de Bitcoin al contado, que muestra su volumen de negociación.</value>
+  </data>
+  <data name="This browser does not offer notifications, so alerts appear only on the page." xml:space="preserve">
+    <value>Este navegador no ofrece notificaciones, así que las alertas solo aparecen en la página.</value>
+  </data>
+  <data name="This page shows trading volume, not flows. A net flow is the money that went into or out of a fund, and it needs the shares the fund has outstanding each day. The free sources the app can reach do not publish those, so the dollar volume here is the shares traded times the closing price. It measures trading activity and says nothing about whether money came in or went out. For the net flows of the funds whose issuers publish holdings, see Spot Bitcoin ETF flows." xml:space="preserve">
+    <value>Esta página muestra el volumen negociado, no los flujos. Un flujo neto es el dinero que entra en un fondo o sale de él, y necesita las participaciones en circulación del fondo cada día. Las fuentes accesibles para la aplicación no las publican, así que el volumen en dólares son las participaciones negociadas por el precio de cierre. Mide la actividad de negociación y no dice nada sobre si entró o salió dinero. Para los flujos netos de los fondos cuyos emisores publican sus tenencias, véase Flujos de los ETF de Bitcoin al contado.</value>
+  </data>
+  <data name="Top 3 pools' share" xml:space="preserve">
+    <value>Cuota de los 3 primeros pools</value>
+  </data>
+  <data name="Turn on browser notifications" xml:space="preserve">
+    <value>Activar las notificaciones del navegador</value>
+  </data>
+  <data name="Turn these on to receive an alert as a browser notification, for example while you work in another window." xml:space="preserve">
+    <value>Actívalas para recibir una alerta como notificación del navegador, por ejemplo mientras trabajas en otra ventana.</value>
+  </data>
+  <data name="Which mining pools find the Bitcoin blocks, and how hard it is to find them. Each pool's share is its blocks over the last seven days, how concentrated those blocks are, and the difficulty adjustment in progress. Each day is a snapshot taken when the data was last updated." xml:space="preserve">
+    <value>Qué pools de minería encuentran los bloques de Bitcoin y lo difícil que es encontrarlos. La cuota de cada pool son sus bloques de los últimos siete días, junto con la concentración de esos bloques y el reajuste de dificultad en curso. Cada día es una instantánea tomada en la última actualización de datos.</value>
+  </data>
+  <data name="at the next retarget" xml:space="preserve">
+    <value>en el próximo reajuste</value>
+  </data>
+  <data name="fewest pools that together found more than half the blocks" xml:space="preserve">
+    <value>mínimo de pools que juntos encontraron más de la mitad de los bloques</value>
+  </data>
+  <data name="in the last seven days" xml:space="preserve">
+    <value>en los últimos siete días</value>
+  </data>
+  <data name="of the blocks of the last seven days" xml:space="preserve">
+    <value>de los bloques de los últimos siete días</value>
+  </data>
+  <data name="positive is money in, negative is money out" xml:space="preserve">
+    <value>positivo es dinero que entra, negativo dinero que sale</value>
+  </data>
+  <data name="sum of the flows since the first report" xml:space="preserve">
+    <value>suma de los flujos desde el primer informe</value>
+  </data>
+  <data name="the funds with a file from their issuer" xml:space="preserve">
+    <value>los fondos con un archivo de su emisor</value>
+  </data>
 </root>

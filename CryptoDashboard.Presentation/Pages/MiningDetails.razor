@@ -1,0 +1,179 @@
+@page "/mining"
+@using System.Globalization
+@using CryptoDashboard.Application.Mining
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Mining
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject IMiningPools Pools
+@inject IDifficultyAdjustments Difficulty
+
+<PageTitle>@T("Mining pools and difficulty") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Bitcoin")</span>
+    <h1 data-testid="@TestIds.MiningHeading">@T("Mining pools and difficulty")</h1>
+    <p class="page-lead">
+        @T("Which mining pools find the Bitcoin blocks, and how hard it is to find them. Each pool's share is its blocks over the last seven days, how concentrated those blocks are, and the difficulty adjustment in progress. Each day is a snapshot taken when the data was last updated.")
+    </p>
+    @if (_latestDate is { } latest)
+    {
+        <p class="small text-muted">@F("Latest snapshot: {0}.", latest.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_shares.Count == 0)
+{
+    <div class="alert alert-warning">@T("No mining snapshots are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Top 3 pools' share")</div>
+                <div class="stat-value">@Percent(MiningPoolMetrics.TopShare(_shares, 3))</div>
+                <div class="small text-muted">@T("of the blocks of the last seven days")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Nakamoto coefficient")</div>
+                <div class="stat-value">@MiningPoolMetrics.NakamotoCoefficient(_shares)</div>
+                <div class="small text-muted">@T("fewest pools that together found more than half the blocks")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Pools with blocks")</div>
+                <div class="stat-value">@_shares.Count</div>
+                <div class="small text-muted">@T("in the last seven days")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Expected difficulty change")</div>
+                <div class="stat-value">@Percent(_difficulty?.EstimatedChangePercent)</div>
+                <div class="small text-muted">@T("at the next retarget")</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body table-responsive">
+            <h2 class="h5">@T("Blocks by pool, last seven days")</h2>
+            <table class="table table-sm align-middle mb-0" data-testid="@TestIds.MiningTable">
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Rank")</th>
+                        <th scope="col">@T("Pool")</th>
+                        <th scope="col" class="text-end">@T("Blocks")</th>
+                        <th scope="col" style="min-width: 10rem;">@T("Share")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var i = 0; i < _shares.Count; i++)
+                    {
+                        var share = _shares[i];
+                        <tr>
+                            <td>@(i + 1)</td>
+                            <td class="fw-semibold">@share.Pool</td>
+                            <td class="text-end">@share.Blocks.ToString("#,##0", CultureInfo.CurrentCulture)</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="progress flex-grow-1" style="height: 6px;" role="progressbar"
+                                         aria-label="@share.Pool" aria-valuemin="0" aria-valuemax="100"
+                                         aria-valuenow="@share.SharePercent.ToString("0", CultureInfo.InvariantCulture)">
+                                        <div class="progress-bar" style="width: @share.SharePercent.ToString("0.00", CultureInfo.InvariantCulture)%;"></div>
+                                    </div>
+                                    <span class="small text-nowrap">@Percent(share.SharePercent)</span>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="btn-group segmented mb-3" role="group" aria-label="@T("Chart range")">
+                @foreach (var range in SeriesRange.Options)
+                {
+                    <button type="button"
+                            class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                            aria-pressed="@(range == _range)"
+                            @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                }
+            </div>
+            <h2 class="h5">@T("Share of the three largest pools")</h2>
+            <SeriesLineChart Points="_topSharePoints" Format="v => Percent(v)" AriaLabel="@T("Share of the three largest pools over the chosen range")" />
+            <p class="small text-muted mt-2 mb-0">
+                @T("A high share means few pools find most of the blocks. The chart starts with the first snapshot that was stored, so a short history is expected.")
+            </p>
+        </div>
+    </div>
+
+    @if (_difficulty is { } adjustment)
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="h5">@T("Difficulty adjustment in progress")</h2>
+                <div class="progress mb-2" style="height: 10px;" role="progressbar" aria-label="@T("Progress of the difficulty period")"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="@adjustment.ProgressPercent.ToString("0", CultureInfo.InvariantCulture)">
+                    <div class="progress-bar" style="width: @adjustment.ProgressPercent.ToString("0.0", CultureInfo.InvariantCulture)%;"></div>
+                </div>
+                <dl class="row small mb-0">
+                    <dt class="col-sm-4">@T("Period mined")</dt>
+                    <dd class="col-sm-8">@Percent(adjustment.ProgressPercent)</dd>
+                    <dt class="col-sm-4">@T("Blocks left until the retarget")</dt>
+                    <dd class="col-sm-8">@adjustment.RemainingBlocks.ToString("#,##0", CultureInfo.CurrentCulture)</dd>
+                    <dt class="col-sm-4">@T("Expected retarget date")</dt>
+                    <dd class="col-sm-8">@adjustment.EstimatedRetargetDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</dd>
+                    <dt class="col-sm-4">@T("Expected change")</dt>
+                    <dd class="col-sm-8">@Percent(adjustment.EstimatedChangePercent)</dd>
+                    <dt class="col-sm-4">@T("Change at the last retarget")</dt>
+                    <dd class="col-sm-8">@Percent(adjustment.PreviousChangePercent)</dd>
+                </dl>
+                <p class="small text-muted mt-2 mb-0">
+                    @T("The expected change is the network's own estimate from the blocks found so far in the period. It moves until the retarget happens.")
+                </p>
+            </div>
+        </div>
+    }
+}
+
+@code {
+    private IReadOnlyList<MiningPoolDay> _rows = [];
+    private IReadOnlyList<MiningPoolShare> _shares = [];
+    private IReadOnlyList<DifficultyAdjustmentDay> _difficultyRows = [];
+    private DifficultyAdjustmentDay? _difficulty;
+    private DateOnly? _latestDate;
+    private IReadOnlyList<ConcentrationDay> _concentration = [];
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    private sealed record ConcentrationDay(DateOnly Date, decimal TopThreeShare);
+
+    protected override void OnInitialized()
+    {
+        _rows = Pools.History;
+        _difficultyRows = Difficulty.History;
+        _latestDate = _rows.Count > 0 ? _rows.Max(row => row.Date) : null;
+        _shares = _latestDate is { } latest ? MiningPoolMetrics.Shares(_rows, latest) : [];
+        _difficulty = _difficultyRows.Count > 0 ? _difficultyRows[^1] : null;
+        _concentration = _rows
+            .Select(row => row.Date)
+            .Distinct()
+            .OrderBy(date => date)
+            .Select(date => new ConcentrationDay(date, MiningPoolMetrics.TopShare(MiningPoolMetrics.Shares(_rows, date), 3)))
+            .ToList();
+    }
+
+    private IReadOnlyList<SeriesPoint> _topSharePoints =>
+        SeriesRange.Points(_concentration, day => day.Date, day => day.TopThreeShare, _range);
+
+    private static string Percent(decimal? value) =>
+        value is { } number ? number.ToString("0.0", CultureInfo.CurrentCulture) + " %" : "–";
+}

@@ -123,6 +123,12 @@ using CryptoUpdater.Market;
 //   derivatives/Derivatives.txt.gz  Binance futures: the daily average funding rate, the open interest in USD and the long/short ratio.
 //     Date;Symbol;FundingRate;OpenInterestUsd;LongShortRatio
 //   sentiment/FearGreed.txt.gz      alternative.me: the Crypto Fear and Greed Index, the whole history.
+//   mining/MiningPools.txt.gz       mempool.space: the blocks each mining pool found in the last seven days, one snapshot a day.
+//     Date;Pool;Blocks
+//   mining/DifficultyAdjustment.txt.gz  mempool.space: the difficulty adjustment in progress and the expected change.
+//     Date;ProgressPercent;EstimatedChangePercent;RemainingBlocks;EstimatedRetargetDate;PreviousChangePercent
+//   etf/SpotBitcoinEtfHoldings.txt.gz  issuers' holdings files (iShares IBIT): the shares outstanding and the bitcoin held, per report day.
+//     Date;Ticker;SharesOutstanding;BitcoinHeld
 //     Date;Value
 //   stablecoins/TotalStablecoins.txt.gz  DefiLlama: the total value of the stablecoins by day, in US dollars.
 //     Date;TotalUsd
@@ -133,7 +139,7 @@ using CryptoUpdater.Market;
 //
 // The code is split by responsibility: UpdaterOptions (arguments), UpdateRunner (the run and its failure handling),
 // Candles/ (one ICandleSource per provider), History/ (reading, checking and writing a coin's history file),
-// Fred/ (the FRED series), Market/ (the mempool, Ethereum, supply, derivatives, sentiment, stablecoin and security sources), Stocks/ (the stock market: the company list, its quotes and its candles), Holders/ (the largest
+// Fred/ (the FRED series), Market/ (the mempool, mining, ETF holdings, Ethereum, supply, derivatives, sentiment, stablecoin and security sources), Stocks/ (the stock market: the company list, its quotes and its candles), Holders/ (the largest
 // holder of each coin, one IHolderSource per coin) and GzipFile (the compressed files).
 
 if (!UpdaterOptions.TryParse(args, out var options, out var error))

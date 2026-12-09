@@ -56,6 +56,15 @@ internal sealed class TableFile(string path, string header, int keyColumns, int 
         }
     }
 
+    /// <summary>Removes the rows that match the predicate, so that a day's rows can be replaced in full.</summary>
+    public void Remove(Func<string[], bool> match)
+    {
+        foreach (var key in _rows.Where(pair => match(pair.Value)).Select(pair => pair.Key).ToList())
+        {
+            _rows.Remove(key);
+        }
+    }
+
     /// <summary>True when a stored or added row matches the predicate.</summary>
     public bool Any(Func<string[], bool> match) => _rows.Values.Any(match);
 

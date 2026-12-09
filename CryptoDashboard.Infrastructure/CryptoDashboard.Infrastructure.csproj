@@ -41,6 +41,7 @@
     <EmbeddedResource Include="Data\indices\*.txt.gz" LogicalName="indices/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\commodities\*.txt.gz" LogicalName="commodities/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Data\network\*.txt.gz" LogicalName="network/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Data\mining\*.txt.gz" LogicalName="mining/%(Filename)%(Extension)" />
     <!-- The Bitcoin mempool and Lightning snapshots, and the Ethereum network figures, are in the "network" folder too. -->
     <!-- The circulating, total and maximum supply of each coin, from CoinGecko, in the "supply" folder. -->
     <EmbeddedResource Include="Data\supply\*.txt.gz" LogicalName="supply/%(Filename)%(Extension)" />

@@ -1,0 +1,222 @@
+@page "/etf-flows"
+@using System.Globalization
+@using CryptoDashboard.Application.Etf
+@using CryptoDashboard.Application.Prices
+@using CryptoDashboard.Components
+@using CryptoDashboard.Domain.Etf
+@using CryptoDashboard.Domain.StockIndices
+@using CryptoDashboard.Localization
+@using CryptoDashboard.Services
+@inject ISpotBitcoinEtfHoldings Holdings
+@inject IPriceHistory PriceHistory
+
+<PageTitle>@T("Spot Bitcoin ETF flows") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Derivatives and ETFs")</span>
+    <h1 data-testid="@TestIds.EtfFlowsHeading">@T("Spot Bitcoin ETF flows")</h1>
+    <p class="page-lead">
+        @T("The money that went into and out of the spot Bitcoin ETFs. A fund creates shares when money comes in and redeems them when money goes out, so the change in the bitcoin a fund holds is its net flow. It is valued at that day's bitcoin close.")
+    </p>
+    @if (_latest is { } latest)
+    {
+        <p class="small text-muted">@F("Latest holdings report: {0}.", latest.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+<div class="alert alert-info">
+    @T("These flows are estimates. The bitcoin a fund holds comes from its issuer's holdings report, and the bitcoin is valued at one daily close rather than at the price of each creation or redemption. The first report is the starting point, so the first flow appears with the second report. Only the funds whose issuers publish a holdings file are listed; the others are on the Spot Bitcoin ETFs page, which shows their trading volume.")
+</div>
+
+@if (_holdings.Count == 0)
+{
+    <div class="alert alert-warning">@T("No ETF holdings are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Net flow, latest report")</div>
+                <div class="stat-value">@Usd(_latestTotal)</div>
+                <div class="small text-muted">@(_latest is { } day ? F("Change from the report before, to {0}", day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)) : "–")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Bitcoin in or out, latest report")</div>
+                <div class="stat-value">@Bitcoin(_latestBitcoin)</div>
+                <div class="small text-muted">@T("positive is money in, negative is money out")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Net flow, all reports")</div>
+                <div class="stat-value">@Usd(_allTotal)</div>
+                <div class="small text-muted">@T("sum of the flows since the first report")</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card h-100"><div class="card-body">
+                <div class="stat-label">@T("Funds with a holdings report")</div>
+                <div class="stat-value">@_funds.Count</div>
+                <div class="small text-muted">@T("the funds with a file from their issuer")</div>
+            </div></div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body table-responsive">
+            <table class="table table-sm align-middle mb-0" data-testid="@TestIds.EtfFlowsTable">
+                <thead>
+                    <tr>
+                        <th scope="col">@T("Fund")</th>
+                        <th scope="col" class="text-end">@T("Bitcoin held")</th>
+                        <th scope="col" class="text-end">@T("Shares outstanding")</th>
+                        <th scope="col" class="text-end">@T("Bitcoin in or out, latest")</th>
+                        <th scope="col" class="text-end">@T("Net flow, latest")</th>
+                        <th scope="col" class="text-end">@T("Net flow, all reports")</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var fund in _funds)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@fund.Ticker</td>
+                            <td class="text-end">@Bitcoin(fund.Last.BitcoinHeld)</td>
+                            <td class="text-end">@MarketFormat.Number(fund.Last.SharesOutstanding)</td>
+                            <td class="text-end">@Bitcoin(fund.Latest?.BitcoinChange)</td>
+                            <td class="text-end @Tone(fund.Latest?.NetFlowUsd)">@Usd(fund.Latest?.NetFlowUsd)</td>
+                            <td class="text-end @Tone(fund.CumulativeUsd)">@Usd(fund.CumulativeUsd)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (_dailyTotals.Count > 0)
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="btn-group segmented mb-3" role="group" aria-label="@T("Chart range")">
+                    @foreach (var range in SeriesRange.Options)
+                    {
+                        <button type="button"
+                                class="btn btn-sm @(range == _range ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(range == _range)"
+                                @onclick="() => _range = range">@SeriesRange.Label(range)</button>
+                    }
+                </div>
+                <h2 class="h5">@T("Net flow of all funds, by report")</h2>
+                <SeriesLineChart Points="_totalPoints" Format="v => Usd(v)" AriaLabel="@T("Net flow of all funds over the chosen range")" />
+                <p class="small text-muted mt-2 mb-0">
+                    @T("The chart starts with the first pair of reports, so a short history is expected for a new fund.")
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body table-responsive">
+                <h2 class="h5">@T("Flows, newest first")</h2>
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Report day")</th>
+                            <th scope="col">@T("Fund")</th>
+                            <th scope="col" class="text-end">@T("Bitcoin in or out")</th>
+                            <th scope="col" class="text-end">@T("Net flow")</th>
+                            <th scope="col" class="text-end">@T("Shares created or redeemed")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var flow in _flows.Reverse().Take(60))
+                        {
+                            <tr>
+                                <td>@flow.To.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)</td>
+                                <td class="fw-semibold">@flow.Ticker</td>
+                                <td class="text-end">@Bitcoin(flow.BitcoinChange)</td>
+                                <td class="text-end @Tone(flow.NetFlowUsd)">@Usd(flow.NetFlowUsd)</td>
+                                <td class="text-end">@MarketFormat.Number(flow.SharesChange)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-secondary">@T("No flow yet: the first holdings report is the starting point. Flows appear once a second report has been stored.")</div>
+    }
+}
+
+@code {
+    private IReadOnlyList<SpotBitcoinEtfHolding> _holdings = [];
+    private IReadOnlyList<SpotBitcoinEtfFlow> _flows = [];
+    private IReadOnlyList<FundRow> _funds = [];
+    private IReadOnlyList<DayTotal> _dailyTotals = [];
+    private DateOnly? _latest;
+    private decimal? _latestTotal;
+    private decimal? _allTotal;
+    private decimal? _latestBitcoin;
+    private StockIndexTimeframe _range = StockIndexTimeframe.Year;
+
+    /// <summary>One fund: its last report, and its flow over the latest pair of reports and over all of them.</summary>
+    private sealed record FundRow(string Ticker, SpotBitcoinEtfHolding Last, SpotBitcoinEtfFlow? Latest, decimal? CumulativeUsd);
+
+    private sealed record DayTotal(DateOnly Date, decimal? Usd);
+
+    protected override void OnInitialized()
+    {
+        _holdings = Holdings.History;
+        _latest = _holdings.Count > 0 ? _holdings.Max(holding => holding.Date) : null;
+
+        var bitcoin = PriceHistory.Coins.FirstOrDefault(coin => coin.CoinSymbol == "BTC");
+        var closes = bitcoin is null
+            ? new Dictionary<DateOnly, decimal>()
+            : bitcoin.Candles.GroupBy(candle => candle.Date).ToDictionary(group => group.Key, group => group.Last().Close);
+        _flows = SpotBitcoinEtfFlows.Compute(_holdings, closes);
+
+        var latestFlows = _latest is { } latest ? _flows.Where(flow => flow.To == latest).ToList() : [];
+        _latestTotal = SpotBitcoinEtfFlows.TotalUsd(latestFlows);
+        _latestBitcoin = latestFlows.Count > 0 ? latestFlows.Sum(flow => flow.BitcoinChange) : null;
+        _allTotal = SpotBitcoinEtfFlows.TotalUsd(_flows);
+
+        _funds = _holdings
+            .GroupBy(holding => holding.Ticker, StringComparer.Ordinal)
+            .OrderBy(group => group.Key, StringComparer.Ordinal)
+            .Select(group =>
+            {
+                var last = group.OrderBy(holding => holding.Date).Last();
+                var fundFlows = _flows.Where(flow => flow.Ticker == group.Key).ToList();
+                return new FundRow(
+                    group.Key,
+                    last,
+                    fundFlows.FirstOrDefault(flow => flow.To == last.Date),
+                    SpotBitcoinEtfFlows.TotalUsd(fundFlows));
+            })
+            .ToList();
+
+        _dailyTotals = _flows
+            .GroupBy(flow => flow.To)
+            .OrderBy(group => group.Key)
+            .Select(group => new DayTotal(group.Key, SpotBitcoinEtfFlows.TotalUsd(group)))
+            .ToList();
+    }
+
+    private IReadOnlyList<SeriesPoint> _totalPoints =>
+        SeriesRange.Points(_dailyTotals, day => day.Date, day => day.Usd, _range);
+
+    private static string Usd(decimal? value) => value is { } number ? MarketFormat.Billions(number) : "–";
+
+    private static string Bitcoin(decimal? value) =>
+        value is { } number ? number.ToString("+#,##0.00;-#,##0.00;0.00", CultureInfo.CurrentCulture) + " BTC" : "–";
+
+    private static string Tone(decimal? value) => value switch
+    {
+        > 0m => "text-success",
+        < 0m => "text-danger",
+        _ => string.Empty,
+    };
+}

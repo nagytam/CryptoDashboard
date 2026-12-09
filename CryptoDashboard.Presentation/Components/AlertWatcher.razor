@@ -14,6 +14,7 @@
 @inject IPriceHistory PriceHistory
 @inject IExchangeRateHistory ExchangeRates
 @inject CryptoDashboard.Application.Stocks.IStockMarket StockMarket
+@inject BrowserNotifications Notifications
 
 @if (_notices.Count > 0)
 {
@@ -128,12 +129,14 @@
             .Select(alert => portfolioFiredById.TryGetValue(alert.Id, out var triggered) && alert.TriggeredAtUtc is null ? triggered : alert)
             .ToList());
 
+        var texts = new List<string>();
         foreach (var alert in fired)
         {
             var text = F("Price alert: {0} is at {1} USD. Your alert: {2}.",
                 PersonalText.Ticker(alert.Symbol),
                 PriceFormatting.Price(alert.TriggeredPrice ?? alert.Threshold),
                 PersonalText.Condition(alert));
+            texts.Add(text);
             _notices.Add(new AlertNotice(Guid.NewGuid(), text, alert.Direction));
         }
 
@@ -142,10 +145,17 @@
             var text = F("Portfolio alert: the portfolio is worth {0} USD. Your alert: {1}.",
                 PriceFormatting.Price(alert.TriggeredValue ?? alert.Threshold),
                 PersonalText.PortfolioCondition(alert));
+            texts.Add(text);
             _notices.Add(new AlertNotice(Guid.NewGuid(), text, alert.Direction));
         }
 
         await InvokeAsync(StateHasChanged);
+
+        // The page notice is always shown; a browser notification is added when the visitor has allowed them.
+        foreach (var text in texts)
+        {
+            await Notifications.ShowAsync(T("CryptoDashboard alert"), text);
+        }
     }
 
     private void Dismiss(Guid id)

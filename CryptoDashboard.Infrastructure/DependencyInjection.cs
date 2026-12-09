@@ -57,9 +57,11 @@ using CryptoDashboard.Infrastructure.Stocks;
 using Microsoft.Extensions.DependencyInjection;
 using CryptoDashboard.Application.Chains;
 using CryptoDashboard.Application.Etf;
+using CryptoDashboard.Application.Mining;
 using CryptoDashboard.Application.Solana;
 using CryptoDashboard.Infrastructure.Chains;
 using CryptoDashboard.Infrastructure.Etf;
+using CryptoDashboard.Infrastructure.Mining;
 using CryptoDashboard.Infrastructure.Solana;
 
 namespace CryptoDashboard.Infrastructure;
@@ -88,6 +90,9 @@ public static class DependencyInjection
         services.AddSingleton<IChainTvl, EmbeddedChainTvl>();
         services.AddSingleton<IOptionsMarket, EmbeddedOptionsMarket>();
         services.AddSingleton<ISpotBitcoinEtfs, EmbeddedSpotBitcoinEtfs>();
+        services.AddSingleton<ISpotBitcoinEtfHoldings, EmbeddedSpotBitcoinEtfHoldings>();
+        services.AddSingleton<IMiningPools, EmbeddedMiningPools>();
+        services.AddSingleton<IDifficultyAdjustments, EmbeddedDifficultyAdjustments>();
         services.AddSingleton<ICoinSupply, EmbeddedCoinSupply>();
         services.AddSingleton<IDerivatives, EmbeddedDerivatives>();
         services.AddSingleton<IDerivativeRatios, EmbeddedDerivativeRatios>();

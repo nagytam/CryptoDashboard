@@ -28,6 +28,8 @@ Feature: Navigation
       | Liquidations | Liquidations |
       | Paper money | Paper money |
       | Risk-free rate | Risk-free rate |
+      | Mining pools and difficulty | Mining pools and difficulty |
+      | Spot Bitcoin ETF flows | Spot Bitcoin ETF flows |
 
   Scenario Outline: A page opens directly at its address
     Given I open the page "<route>"
@@ -60,6 +62,8 @@ Feature: Navigation
       | solana         | Solana network     |
       | chain-tvl      | Value locked by chain |
       | spot-bitcoin-etfs | Spot Bitcoin ETFs |
+      | etf-flows | Spot Bitcoin ETF flows |
+      | mining | Mining pools and difficulty |
       | risk-free-rates | Risk-free rate |
 
   Scenario: An unknown address explains that the page was not found

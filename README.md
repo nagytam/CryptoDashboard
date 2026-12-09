@@ -142,6 +142,14 @@ bank's published calendar, and must be updated by hand when a bank publishes new
 Options: `--output <dir>` (default `CryptoDashboard.Infrastructure/Data`), `--start <yyyy-MM-dd>` (first day
 for new files, default `2020-01-01`).
 
+## Browser notifications
+
+The **Price alerts** page has a button that asks the browser for permission to show alerts as browser notifications
+(`CryptoDashboard/wwwroot/js/notifications.js`). The browser allows the request only from a click, and it keeps the answer;
+the site cannot change it, and the visitor can turn it off in the browser's site settings. A notification is shown in
+addition to the notice on the page, and only while the site is open, since the alerts are checked by the live price
+stream of an open tab.
+
 ## Asking the assistant
 
 The dashboard has an "Ask about the prices" chat below the table (Syncfusion AI AssistView). By default
@@ -275,6 +283,10 @@ sources are in `CryptoUpdater/Market/`, run by `MarketDataUpdater`). A failed so
 - **Bitcoin rainbow chart** (`/bitcoin-rainbow`): a log-regression trend of the Bitcoin price from the embedded history (from 2014,
   the first day of that file) with eight bands around it, and the band the latest price is in. The bands and their labels are this
   app's own approximation of the public idea, not the published values of another chart. It is computed in the browser.
+
+- **Spot Bitcoin ETF flows** (`/etf-flows`): the net flow of a fund, the money that went into it or out of it. A fund creates shares when money comes in and redeems them when money goes out, so the change in the bitcoin it holds is the net flow, valued at that day's bitcoin close. The bitcoin held and the shares outstanding come from each issuer's holdings report, kept in `etf/SpotBitcoinEtfHoldings.txt.gz` (one row per fund and report day). Only the funds whose issuers publish such a file are included: iShares Bitcoin Trust (IBIT) for now, through `EtfHoldingsUpdater.Issuers`. The issuers' files give only the latest report, so the history starts with the first run, and the first flow appears with the second report. The flows are estimates: the sponsor fee lowers the bitcoin held each day, and the bitcoin is valued at one daily close.
+
+- **Mining pools and difficulty** (`/mining`): each pool's share of the blocks of the last seven days, the Nakamoto coefficient and the share of the three largest pools, and the difficulty adjustment in progress (progress, expected change and retarget date), from mempool.space. The files are `mining/MiningPools.txt.gz` (one row per pool and day, replaced in full each run) and `mining/DifficultyAdjustment.txt.gz`. The Nakamoto coefficient is the fewest pools that together found more than half the blocks.
 
 - **Stock exchanges** (`/stock-exchanges`): the stock exchanges of the world ranked by the domestic market capitalization of their listed companies, with the regional totals, and the latest levels of the most important indices from the stock indices feed. The exchange figures are a snapshot from the World Federation of Exchanges (end of May 2026) kept in `CryptoDashboard.Presentation/Services/StockExchangeCatalog.cs`, and must be updated by hand when the federation publishes a new month.
 
