@@ -1,7 +1,11 @@
 name: CI
 
 on:
+  # Hourly price-history PRs only change the data files. The update workflow runs the unit tests on that data before
+  # it opens the PR, and these PRs made the CI run fail at startup with no jobs, so they do not start this workflow.
   pull_request:
+    paths-ignore:
+      - 'CryptoDashboard.Infrastructure/Data/**'
   push:
     branches: ["main"]
   workflow_dispatch:
