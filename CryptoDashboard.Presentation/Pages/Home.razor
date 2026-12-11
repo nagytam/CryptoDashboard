@@ -46,14 +46,14 @@ else
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="card stat is-up">
+            <div class="card stat">
                 <div class="stat-label">@T("Buy signals")</div>
                 <div class="stat-value">@(_fitted ? _signals.Count(s => s.Side == TradeSide.Buy).ToString() : T("n/a"))</div>
                 <div class="stat-sub">@T("Latest buy signals, all strategies")</div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="card stat is-down">
+            <div class="card stat">
                 <div class="stat-label">@T("Sell signals")</div>
                 <div class="stat-value">@(_fitted ? _signals.Count(s => s.Side == TradeSide.Sell).ToString() : T("n/a"))</div>
                 <div class="stat-sub">@T("Latest sell signals, all strategies")</div>
@@ -105,7 +105,7 @@ else
                                 }
                                 else if (_nextSignals[coin.Symbol].Buy is { } level)
                                 {
-                                    <div class="fw-semibold text-success"><span class="visually-hidden">@T("Buy trigger:") </span>$@DisplayFormat.Price(level.TriggerClose)</div>
+                                    <div class="fw-semibold"><span class="visually-hidden">@T("Buy trigger:")</span>$@DisplayFormat.Price(level.TriggerClose)</div>
                                     <div class="cell-note">
                                         @DisplayFormat.Percent(level.PercentFromCurrent) · @level.StrategyName
                                     </div>
@@ -128,7 +128,7 @@ else
                                 }
                                 else if (_nextSignals[coin.Symbol].Sell is { } sellLevel)
                                 {
-                                    <div class="fw-semibold text-danger"><span class="visually-hidden">@T("Sell trigger:") </span>$@DisplayFormat.Price(sellLevel.TriggerClose)</div>
+                                    <div class="fw-semibold"><span class="visually-hidden">@T("Sell trigger:")</span>$@DisplayFormat.Price(sellLevel.TriggerClose)</div>
                                     <div class="cell-note">
                                         @DisplayFormat.Percent(sellLevel.PercentFromCurrent) · @sellLevel.StrategyName
                                     </div>
