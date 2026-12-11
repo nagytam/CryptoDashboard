@@ -180,96 +180,21 @@ else
     /// <summary>The problem with each input, keyed by the input's id. Empty when the simulation can run.</summary>
     private Dictionary<string, string> FieldErrors
     {
-        get
-        {
-            var errors = new Dictionary<string, string>();
-
-            if (_form.Investment <= 0)
-            {
-                errors["sim-investment"] = T("Enter an amount above zero.");
-            }
-
-            if (_form.FeePercent < 0 || _form.FeePercent > 99)
-            {
-                errors["sim-fee"] = T("Enter a fee from 0 to 99.");
-            }
-
-            if (_form.Strategy == StrategyKind.SmaCrossover)
-            {
-                if (_form.FastPeriod < 1)
-                {
-                    errors["sim-fast"] = T("Enter at least 1 day.");
-                }
-
-                if (_form.SlowPeriod < 2)
-                {
-                    errors["sim-slow"] = T("Enter at least 2 days.");
-                }
-                else if (_form.FastPeriod >= 1 && _form.FastPeriod >= _form.SlowPeriod)
-                {
-                    errors["sim-slow"] = T("The slow average must be longer than the fast average.");
-                }
-            }
-            else if (_form.Strategy == StrategyKind.RsiMeanReversion)
-            {
-                if (_form.RsiPeriod < 2)
-                {
-                    errors["sim-rsi-period"] = T("Enter at least 2 days.");
-                }
-
-                if (_form.Oversold < 1 || _form.Oversold > 99)
-                {
-                    errors["sim-oversold"] = T("Enter a value from 1 to 99.");
-                }
-
-                if (_form.Overbought < 1 || _form.Overbought > 99)
-                {
-                    errors["sim-overbought"] = T("Enter a value from 1 to 99.");
-                }
-                else if (!errors.ContainsKey("sim-oversold") && _form.Oversold >= _form.Overbought)
-                {
-                    errors["sim-overbought"] = T("Sell above RSI must be higher than buy below RSI.");
-                }
-            }
-
-            if (_unreadableDates.Contains("sim-from"))
-            {
-                errors["sim-from"] = T("Enter a complete date.");
-            }
-
-            if (_unreadableDates.Contains("sim-to"))
-            {
-                errors["sim-to"] = T("Enter a complete date.");
-            }
-
-            if (SelectedCoin?.Latest is { } latest && SelectedCoin.Candles.Count > 0)
-            {
-                var first = SelectedCoin.Candles[0].Date;
-                var rangeText = F("Choose a date from {0} to {1}.", PriceFormatting.Date(first), PriceFormatting.Date(latest.Date));
-
-                if (_fromDate is { } from)
-                {
-                    if (from < first || from > latest.Date)
-                    {
-                        errors.TryAdd("sim-from", rangeText);
-                    }
-                }
-
-                if (_toDate is { } to)
-                {
-                    if (to < first || to > latest.Date)
-                    {
-                        errors.TryAdd("sim-to", rangeText);
-                    }
-                    else if (_fromDate is { } start && start > to)
-                    {
-                        errors.TryAdd("sim-to", T("The To date is before the From date."));
-                    }
-                }
-            }
-
-            return errors;
-        }
+        get => SimulatorValidation.FieldErrors(new SimulatorFieldValues(
+            _form.Investment,
+            _form.FeePercent,
+            _form.Strategy,
+            _form.FastPeriod,
+            _form.SlowPeriod,
+            _form.RsiPeriod,
+            _form.Oversold,
+            _form.Overbought,
+            _unreadableDates.Contains("sim-from"),
+            _unreadableDates.Contains("sim-to"),
+            _fromDate,
+            _toDate,
+            SelectedCoin?.Candles.Count > 0 ? SelectedCoin.Candles[0].Date : null,
+            SelectedCoin?.Latest?.Date));
     }
 
     private string _strategyLabel => _form.Strategy == StrategyKind.SmaCrossover ? T("SMA crossover") : T("RSI mean reversion");

@@ -759,27 +759,12 @@ else
             }
         }
 
-        // A holding already held is skipped, so importing the same file twice does not double the holdings.
-        var merged = _replaceOnImport ? new List<Holding>() : Data.Holdings.ToList();
-        var added = 0;
-        var skipped = 0;
-        foreach (var incoming in result.Holdings)
-        {
-            if (merged.Any(existing => HoldingRules.IsSameHolding(existing, incoming)))
-            {
-                skipped++;
-                continue;
-            }
-
-            merged.Add(incoming);
-            added++;
-        }
-
-        _storeWarning = !await Data.SetHoldingsAsync(merged);
+        var merge = HoldingsMerge.Merge(Data.Holdings, result.Holdings, _replaceOnImport);
+        _storeWarning = !await Data.SetHoldingsAsync(merge.Holdings);
         await PruneAsync();
         _importIssues = result.Issues.Select(PersonalText.Issue).ToList();
         _importSummary = F("Imported {0}, {1} already held and skipped, {2} rejected.",
-            HoldingCount(added), skipped, result.Issues.Count);
+            HoldingCount(merge.Added), merge.Skipped, result.Issues.Count);
     }
 
     private async Task OnCurrencyChangedAsync()

@@ -5260,4 +5260,10 @@
   <data name="the funds with a file from their issuer" xml:space="preserve">
     <value>az alapok, amelyekhez kibocsátójuk fájlt ad</value>
   </data>
+  <data name="Data stored in this browser" xml:space="preserve">
+    <value>A böngészőben tárolt adatok</value>
+  </data>
+  <data name="Some of your data is kept in this browser's local storage: your holdings in the portfolio, your watchlist and price alerts, your settings, your chosen language and your analytics choice. This data is not sent to the server or to any other service. Clearing this site's data in your browser's settings removes it." xml:space="preserve">
+    <value>Egyes adatait ez a böngésző helyi tárolójában őrizzük: a portfólió pozícióit, a figyelőlistát és az árriasztásokat, a beállításokat, a kiválasztott nyelvet és az elemzési döntését. Ezeket az adatokat nem küldjük el a szervernek és más szolgáltatásnak sem. A böngésző beállításaiban az oldal adatainak törlésével ezek is eltávolíthatók.</value>
+  </data>
 </root>
