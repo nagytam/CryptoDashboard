@@ -283,36 +283,8 @@ else
         }
     }
 
-    private (string Kind, string Text) Status()
-    {
-        // The lowercase state words are shared with the source list. The pill sets them in capitals.
-        if (PriceFeed.State == LiveFeedState.Failed)
-        {
-            return ("failed", T("connection failed"));
-        }
-
-        if (PriceFeed.State == LiveFeedState.Reconnecting)
-        {
-            return ("connecting", T("Reconnecting"));
-        }
-
-        if (PriceFeed.State == LiveFeedState.Connecting)
-        {
-            return ("connecting", T("Connecting"));
-        }
-
-        if (_symbol.Length == 0 || _sources.Count == 0 || PriceFeed.State == LiveFeedState.Stopped)
-        {
-            return ("idle", T("Not streaming"));
-        }
-
-        if (_tick is null)
-        {
-            return ("connecting", T("Waiting for ticks"));
-        }
-
-        return AgeSeconds() > StaleAfterSeconds ? ("stale", T("Stale")) : ("live", T("live"));
-    }
+    private (string Kind, string Text) Status() => LiveStatusRule.Describe(
+        PriceFeed.State, _symbol.Length > 0 && _sources.Count > 0, _tick is not null, AgeSeconds(), StaleAfterSeconds);
 
     private (string Kind, string Text) StateOf(string sourceName) =>
         PriceFeed.SourceStates.TryGetValue(sourceName, out var state)

@@ -5260,4 +5260,10 @@
   <data name="the funds with a file from their issuer" xml:space="preserve">
     <value>i fondi con un file del loro emittente</value>
   </data>
+  <data name="Data stored in this browser" xml:space="preserve">
+    <value>Dati memorizzati in questo browser</value>
+  </data>
+  <data name="Some of your data is kept in this browser's local storage: your holdings in the portfolio, your watchlist and price alerts, your settings, your chosen language and your analytics choice. This data is not sent to the server or to any other service. Clearing this site's data in your browser's settings removes it." xml:space="preserve">
+    <value>Alcuni dati sono conservati nella memoria locale di questo browser: le posizioni del portafoglio, la lista dei seguiti e gli avvisi di prezzo, le impostazioni, la lingua scelta e la scelta sulle analisi. Questi dati non vengono inviati al server né ad altri servizi. Cancellando i dati di questo sito nelle impostazioni del browser, vengono rimossi.</value>
+  </data>
 </root>
