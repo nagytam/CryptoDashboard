@@ -1,3 +1,4 @@
+#pragma warning disable BL0016 // The fakes below throw JSException on purpose to simulate blocked storage; they are not real JS interop calls.
 using CryptoDashboard.Application.Settings;
 using CryptoDashboard.Domain.Alerts;
 using CryptoDashboard.Domain.Portfolio;
@@ -481,3 +482,4 @@ public class LanguageStoreTests
         Assert.IsFalse(await new LanguageStore(_browser).SaveAsync("fr"));
     }
 }
+#pragma warning restore BL0016
