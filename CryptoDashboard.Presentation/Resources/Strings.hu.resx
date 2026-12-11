@@ -706,6 +706,12 @@
   <data name="Delete this holding?" xml:space="preserve">
     <value>Törli ezt a pozíciót?</value>
   </data>
+  <data name="Replace the current holdings? {0} will be removed and cannot be restored. Export them first to keep a copy." xml:space="preserve">
+    <value>Lecseréli a jelenlegi pozíciókat? A(z) {0} törlődik, és nem állítható vissza. Előtte exportáljon egy másolatot.</value>
+  </data>
+  <data name="Import cancelled. The holdings were not changed." xml:space="preserve">
+    <value>Az importálás megszakítva. A pozíciók nem változtak.</value>
+  </data>
   <data name="Deprecated" xml:space="preserve">
     <value>Elavult</value>
   </data>

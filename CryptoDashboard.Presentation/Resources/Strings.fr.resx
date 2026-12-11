@@ -706,6 +706,12 @@
   <data name="Delete this holding?" xml:space="preserve">
     <value>Supprimer cet avoir ?</value>
   </data>
+  <data name="Replace the current holdings? {0} will be removed and cannot be restored. Export them first to keep a copy." xml:space="preserve">
+    <value>Remplacer les avoirs actuels ? Tout ce qui est enregistré ({0}) sera supprimé et ne pourra pas être restauré. Exportez-les d'abord pour garder une copie.</value>
+  </data>
+  <data name="Import cancelled. The holdings were not changed." xml:space="preserve">
+    <value>Import annulé. Les avoirs n'ont pas été modifiés.</value>
+  </data>
   <data name="Deprecated" xml:space="preserve">
     <value>Déprécié</value>
   </data>

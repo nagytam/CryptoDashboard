@@ -737,6 +737,28 @@ else
             return;
         }
 
+        // Replacing removes every stored holding, so the user confirms first; a cancelled dialog changes nothing.
+        if (_replaceOnImport && Data.Holdings.Count > 0)
+        {
+            bool confirmed;
+            try
+            {
+                confirmed = await JS.InvokeAsync<bool>("confirm",
+                    F("Replace the current holdings? {0} will be removed and cannot be restored. Export them first to keep a copy.",
+                        HoldingCount(Data.Holdings.Count)));
+            }
+            catch (JSException)
+            {
+                confirmed = false;
+            }
+
+            if (!confirmed)
+            {
+                _importSummary = T("Import cancelled. The holdings were not changed.");
+                return;
+            }
+        }
+
         // A holding already held is skipped, so importing the same file twice does not double the holdings.
         var merged = _replaceOnImport ? new List<Holding>() : Data.Holdings.ToList();
         var added = 0;

@@ -706,6 +706,12 @@
   <data name="Delete this holding?" xml:space="preserve">
     <value>Diesen Bestand löschen?</value>
   </data>
+  <data name="Replace the current holdings? {0} will be removed and cannot be restored. Export them first to keep a copy." xml:space="preserve">
+    <value>Aktuelle Bestände ersetzen? Es wird {0} gelöscht, ohne Wiederherstellungsmöglichkeit. Vorher exportieren, um eine Kopie zu behalten.</value>
+  </data>
+  <data name="Import cancelled. The holdings were not changed." xml:space="preserve">
+    <value>Import abgebrochen. Die Bestände wurden nicht geändert.</value>
+  </data>
   <data name="Deprecated" xml:space="preserve">
     <value>Veraltet</value>
   </data>
