@@ -70,7 +70,7 @@ jobs:
       # Hands the price files to the publish job, which runs with the write permissions.
       - name: Upload the price files
         if: steps.changes.outputs.changed == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: price-data
           path: CryptoDashboard.Infrastructure/Data
@@ -93,7 +93,7 @@ jobs:
           ref: ${{ inputs.base_branch || 'main' }}
 
       - name: Download the price files
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: price-data
           path: CryptoDashboard.Infrastructure/Data
