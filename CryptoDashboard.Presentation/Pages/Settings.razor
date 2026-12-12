@@ -1,13 +1,8 @@
 @page "/settings"
 @using CryptoDashboard.Components
-@using CryptoDashboard.Application.Prices
-@using CryptoDashboard.Application.Settings
-@using CryptoDashboard.Domain.Network
-@using CryptoDashboard.Domain.Prices
+@using CryptoDashboard.PageModels
 @using CryptoDashboard.Services
-@inject IPriceHistory PriceHistory
-@inject SettingsStore UserSettings
-@inject ThemeStore ThemeStore
+@inject SettingsPageModel Model
 
 <PageTitle>@T("Settings") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
 
@@ -21,425 +16,45 @@
 <ul class="nav nav-tabs mb-4" role="tablist" aria-label="@(T("Setting categories"))" @onkeydown="OnTabKeyAsync">
     <li class="nav-item" role="presentation">
         <button type="button" role="tab" id="tab-coins" aria-controls="panel-coins" @ref="_coinsTab"
-                tabindex="@(_tab == SettingsTab.Coins ? "0" : "-1")"
-                class="nav-link @(_tab == SettingsTab.Coins ? "active" : "")"
-                aria-selected="@(_tab == SettingsTab.Coins ? "true" : "false")"
+                tabindex="@(Model.Tab == SettingsTab.Coins ? "0" : "-1")"
+                class="nav-link @(Model.Tab == SettingsTab.Coins ? "active" : "")"
+                aria-selected="@(Model.Tab == SettingsTab.Coins ? "true" : "false")"
                 data-testid="@TestIds.SettingsCoinsTab"
-                @onclick="() => _tab = SettingsTab.Coins"><Icon Name="coins" Class="tab-icon" Size="16" />@T("Coins")</button>
+                @onclick="() => Model.Tab = SettingsTab.Coins"><Icon Name="coins" Class="tab-icon" Size="16" />@T("Coins")</button>
     </li>
     <li class="nav-item" role="presentation">
         <button type="button" role="tab" id="tab-data-sources" aria-controls="panel-data-sources" @ref="_dataSourcesTab"
-                tabindex="@(_tab == SettingsTab.DataSources ? "0" : "-1")"
-                class="nav-link @(_tab == SettingsTab.DataSources ? "active" : "")"
-                aria-selected="@(_tab == SettingsTab.DataSources ? "true" : "false")"
+                tabindex="@(Model.Tab == SettingsTab.DataSources ? "0" : "-1")"
+                class="nav-link @(Model.Tab == SettingsTab.DataSources ? "active" : "")"
+                aria-selected="@(Model.Tab == SettingsTab.DataSources ? "true" : "false")"
                 data-testid="@TestIds.SettingsDataSourcesTab"
-                @onclick="() => _tab = SettingsTab.DataSources"><Icon Name="sources" Class="tab-icon" Size="16" />@T("Data sources")</button>
+                @onclick="() => Model.Tab = SettingsTab.DataSources"><Icon Name="sources" Class="tab-icon" Size="16" />@T("Data sources")</button>
     </li>
     <li class="nav-item" role="presentation">
         <button type="button" role="tab" id="tab-appearance" aria-controls="panel-appearance" @ref="_appearanceTab"
-                tabindex="@(_tab == SettingsTab.Appearance ? "0" : "-1")"
-                class="nav-link @(_tab == SettingsTab.Appearance ? "active" : "")"
-                aria-selected="@(_tab == SettingsTab.Appearance ? "true" : "false")"
+                tabindex="@(Model.Tab == SettingsTab.Appearance ? "0" : "-1")"
+                class="nav-link @(Model.Tab == SettingsTab.Appearance ? "active" : "")"
+                aria-selected="@(Model.Tab == SettingsTab.Appearance ? "true" : "false")"
                 data-testid="@TestIds.SettingsAppearanceTab"
-                @onclick="() => _tab = SettingsTab.Appearance"><Icon Name="appearance" Class="tab-icon" Size="16" />@T("Appearance")</button>
+                @onclick="() => Model.Tab = SettingsTab.Appearance"><Icon Name="appearance" Class="tab-icon" Size="16" />@T("Appearance")</button>
     </li>
 </ul>
 
-@if (!_loaded)
+@if (!Model.Loaded)
 {
     <p class="text-muted">@T("Loading settings…")</p>
 }
-else if (_tab == SettingsTab.Coins)
+else if (Model.Tab == SettingsTab.Coins)
 {
-    <section id="panel-coins" role="tabpanel" aria-labelledby="tab-coins" class="card">
-        <div class="card-body">
-            <h2 class="h5">@T("Coins shown")</h2>
-            <p class="text-muted">
-                @T("The prices, market cap, price history, forecast and trade simulator pages list only the coins you select here. At least one coin stays selected. The default selection is BTC, ETH and SOL.")
-            </p>
-
-            @if (_available.Count == 0)
-            {
-                <div class="alert alert-warning">@T("No price history has been embedded in this build, so there are no coins to choose from.")</div>
-            }
-            else
-            {
-                <fieldset>
-                    <legend class="visually-hidden">@T("Coins shown")</legend>
-                    <div class="row" data-testid="@TestIds.SettingsCoinList">
-                        @foreach (var coin in _available)
-                        {
-                            var isSelected = _selected.Contains(coin.Symbol);
-                            var isLastSelected = isSelected && _selected.Count == 1;
-                            <div class="col-12 col-sm-6 col-lg-4">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="coin-@coin.Symbol"
-                                           checked="@isSelected" disabled="@isLastSelected"
-                                           @onchange="e => ToggleCoinAsync(coin.Symbol, (bool)(e.Value ?? false))" />
-                                    <label class="form-check-label" for="coin-@coin.Symbol">
-                                        @coin.Name <span class="text-muted">@coin.CoinSymbol</span>
-                                    </label>
-                                </div>
-                            </div>
-                        }
-                    </div>
-                </fieldset>
-
-                <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-                    <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetCoins"
-                            disabled="@_isDefault" @onclick="ResetCoinsAsync">@T("Reset to defaults")</button>
-                    <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
-                </div>
-            }
-
-            @if (_error is not null)
-            {
-                <div class="alert alert-danger mt-3" role="alert">@_error</div>
-            }
-        </div>
-    </section>
+    <SettingsCoinsPanel Model="Model" />
 }
-else if (_tab == SettingsTab.DataSources)
+else if (Model.Tab == SettingsTab.DataSources)
 {
-    <section id="panel-data-sources" role="tabpanel" aria-labelledby="tab-data-sources" class="card">
-        <div class="card-body">
-            <h2 class="h5">@T("Daily data source")</h2>
-            <p class="text-muted">
-                @T("The daily prices on the home, coin, market cap, simulator and forecast pages, and on the price history page, come from the one daily source selected here. Its daily candles are retrieved ahead of time and embedded in the app. The default is Yahoo Finance.")
-            </p>
-
-            <fieldset>
-                <legend class="visually-hidden">@T("Daily data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsDailySourceList">
-                    @foreach (var source in DailySources)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="daily-source" id="@inputId"
-                                       checked="@(_settings.DailySource == source.Name)"
-                                       @onchange="() => SelectDailySourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
-
-            <h2 class="h5 mt-4">@T("Realtime data source")</h2>
-            <p class="text-muted">
-                @T("The live prices are streamed from the one realtime source selected here. A coin that the source does not list is not sent. The default is Binance.")
-            </p>
-
-            <fieldset>
-                <legend class="visually-hidden">@T("Realtime data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsRealtimeSourceList">
-                    @foreach (var source in RealtimeOptions)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="realtime-source" id="@inputId"
-                                       checked="@(_settings.RealtimeSource == source.Name)"
-                                       @onchange="() => SelectRealtimeSourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
-
-            <h2 class="h5 mt-4">@T("Live Bitcoin block data source")</h2>
-            <p class="text-muted">
-                @T("The Block explorer page streams the newest Bitcoin blocks from the source below. It is not used for prices, and it has no setting to choose.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsBlockSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in BlockStreamSources.All.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("Network and market data sources")</h2>
-            <p class="text-muted">
-                @T("The network, supply, futures, sentiment, stablecoin and security pages show figures from the sources below. Their figures are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <ul class="mb-0" data-testid="@TestIds.SettingsMarketDataSourceList">
-                @foreach (var source in MarketDataOptions)
-                {
-                    <li>
-                        <span class="fw-semibold">@source.Name</span>
-                        <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                    </li>
-                }
-            </ul>
-
-            <h2 class="h5 mt-4">@T("US money supply data source")</h2>
-            <p class="text-muted">
-                @T("The Economy page shows the US money supply series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsMoneySupplySourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in MoneySupplyOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("US national debt data source")</h2>
-            <p class="text-muted">
-                @T("The Economy page shows the US national debt series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsNationalDebtSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in NationalDebtOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("US inflation data source")</h2>
-            <p class="text-muted">
-                @T("The Economy page shows the US inflation series from the source below. Its figures are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsInflationSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in InflationOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("US Treasury yield data source")</h2>
-            <p class="text-muted">
-                @T("The Economy page shows the US Treasury yields of the risk-free benchmark from the source below. Its figures are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsRiskFreeRateSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in RiskFreeRateOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("Stock market data source")</h2>
-            <p class="text-muted">
-                @T("The Stock market page shows the largest companies by market capitalization and their figures from the source below. Their prices and figures are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsStockMarketSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in StockMarketOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("Commodity and Bitcoin network data sources")</h2>
-            <p class="text-muted">
-                @T("The Commodities page shows the daily closes of the front-month futures contracts from Yahoo Finance. The Bitcoin network page shows the daily figures of the network from blockchain.info. Both are retrieved ahead of time and embedded in the app.")
-            </p>
-            <p class="mb-0">
-                <span class="fw-semibold">@T("Source"):</span>
-                Yahoo Finance <a class="small" href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">https://finance.yahoo.com/</a><span class="visually-hidden">@T("(opens in a new tab)")</span>,
-                blockchain.info <a class="small" href="https://www.blockchain.com/explorer/charts" target="_blank" rel="noopener noreferrer">https://www.blockchain.com/explorer/charts</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-            </p>
-
-            <h2 class="h5 mt-4">@T("Stock indices data source")</h2>
-            <p class="text-muted">
-                @T("The Stock indices page shows the major stock market indices of the world from the source below. Their daily prices are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsStockIndicesSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in StockIndexOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("Largest holders data source")</h2>
-            <p class="text-muted">
-                @T("The Largest holders page shows the account with the largest balance of each coin from the sources below. Their accounts are retrieved ahead of time and embedded in the app.")
-            </p>
-
-            <div class="mb-0" data-testid="@TestIds.SettingsLargestHoldersSourceList">
-                <span class="fw-semibold">@T("Sources"):</span>
-                <ul class="list-unstyled mb-0">
-                    @foreach (var source in LargestHolderOptions)
-                    {
-                        <li>@source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span></li>
-                    }
-                </ul>
-            </div>
-
-            <h2 class="h5 mt-4">@T("Säule 3a account data source")</h2>
-            <p class="text-muted">
-                @T("The Säule 3a accounts page shows the account rates of the Swiss providers from the source below. They are retrieved ahead of time and embedded in the app, and CryptoUpdater refreshes them with the other data.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsPillar3aSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in Pillar3aOptions.Take(1))
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("Mortgage rates data source")</h2>
-            <p class="text-muted">
-                @T("The Mortgage rates page shows the fixed and variable mortgage rates of the Swiss providers from the source below. They are retrieved ahead of time and embedded in the app, and CryptoUpdater refreshes them with the other data.")
-            </p>
-
-            <p class="mb-0" data-testid="@TestIds.SettingsMortgageSourceList">
-                <span class="fw-semibold">@T("Source"):</span>
-                @foreach (var source in MortgageOptions)
-                {
-                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                }
-            </p>
-
-            <h2 class="h5 mt-4">@T("Crypto regulation data source")</h2>
-            <p class="text-muted">
-                @T("The Regulation page shows the crypto rules of each country from the one source selected here. Its summaries are compiled ahead of time and embedded in the app. The default is the crypto regulation survey.")
-            </p>
-
-            <fieldset>
-                <legend class="visually-hidden">@T("Crypto regulation data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsRegulationSourceList">
-                    @foreach (var source in RegulationOptions)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="regulation-source" id="@inputId"
-                                       checked="@(_settings.RegulationSource == source.Name)"
-                                       @onchange="() => SelectRegulationSourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
-
-            <h2 class="h5 mt-4">@T("Top 100 banks data source")</h2>
-            <p class="text-muted">
-                @T("The Top 100 banks page shows the largest banks and their crypto policy from the one source selected here. The list is compiled ahead of time and embedded in the app.")
-            </p>
-
-            <fieldset>
-                <legend class="visually-hidden">@T("Top 100 banks data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsBankCryptoPolicySourceList">
-                    @foreach (var source in BankCryptoPolicyOptions)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="bank-crypto-policy-source" id="@inputId"
-                                       checked="@(_settings.BankCryptoPolicySource == source.Name)"
-                                       @onchange="() => SelectBankCryptoPolicySourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
-
-            <h2 class="h5 mt-4">@T("Pension fund rates data source")</h2>
-            <p class="text-muted">
-                @T("The Pension funds page shows the BVG minimum interest rates and the average rates of the Swiss pension funds from the one source selected here. The figures are compiled ahead of time and embedded in the app.")
-            </p>
-
-            <fieldset>
-                <legend class="visually-hidden">@T("Pension fund rates data source")</legend>
-                <div class="row" data-testid="@TestIds.SettingsPensionFundRateSourceList">
-                    @foreach (var source in PensionFundRateOptions)
-                    {
-                        var inputId = InputId(source);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="pension-fund-rate-source" id="@inputId"
-                                       checked="@(_settings.PensionFundRateSource == source.Name)"
-                                       @onchange="() => SelectPensionFundRateSourceAsync(source.Name)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @source.Name <a class="small" href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Url</a><span class="visually-hidden">@T("(opens in a new tab)")</span>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
-
-            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-                <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetSources"
-                        disabled="@_sourcesAreDefault" @onclick="ResetSourcesAsync">@T("Reset to defaults")</button>
-                <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
-            </div>
-
-            @if (_error is not null)
-            {
-                <div class="alert alert-danger mt-3" role="alert">@_error</div>
-            }
-        </div>
-    </section>
+    <SettingsDataSourcesPanel Model="Model" />
 }
-else if (_tab == SettingsTab.Appearance)
+else if (Model.Tab == SettingsTab.Appearance)
 {
-    <section id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" class="card">
-        <div class="card-body">
-            <h2 class="h5">@T("Theme")</h2>
-            <p class="text-muted">
-                @T("The colours of the whole app. The theme applies to every page at once and is kept in this browser. The default is the light look the app has always had.")
-            </p>
-
-            <fieldset>
-                <legend class="visually-hidden">@T("Theme")</legend>
-                <div class="row" data-testid="@TestIds.SettingsThemeList">
-                    @foreach (var option in ThemeOptions)
-                    {
-                        var inputId = "theme-" + Themes.CodeOf(option);
-                        <div class="col-12 col-sm-6 col-lg-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="theme" id="@inputId"
-                                       checked="@(_theme == option)"
-                                       @onchange="() => SelectThemeAsync(option)" />
-                                <label class="form-check-label" for="@inputId">
-                                    @ThemeName(option)
-                                    <span class="d-block small text-muted">@ThemeDescription(option)</span>
-                                </label>
-                            </div>
-                        </div>
-                    }
-                </div>
-            </fieldset>
-
-            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-                <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetTheme"
-                        disabled="@(_theme == AppTheme.Default)" @onclick="() => SelectThemeAsync(AppTheme.Default)">@T("Reset to defaults")</button>
-                <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@_status</span>
-            </div>
-
-            @if (_error is not null)
-            {
-                <div class="alert alert-danger mt-3" role="alert">@_error</div>
-            }
-        </div>
-    </section>
+    <SettingsAppearancePanel Model="Model" />
 }
 
 @code {
@@ -447,26 +62,20 @@ else if (_tab == SettingsTab.Appearance)
     private ElementReference _dataSourcesTab;
     private ElementReference _appearanceTab;
 
-    /// <summary>The arrow keys, Home and End move between the tabs, as the ARIA tab pattern asks. Focus follows the tab.</summary>
+    protected override async Task OnInitializedAsync()
+    {
+        await Model.LoadAsync();
+    }
+
+    /// <summary>Moves between the tabs with the arrow keys, Home and End. Focus follows the tab.</summary>
     private async Task OnTabKeyAsync(KeyboardEventArgs e)
     {
-        SettingsTab[] tabs = [SettingsTab.Coins, SettingsTab.DataSources, SettingsTab.Appearance];
-        var index = Array.IndexOf(tabs, _tab);
-        var next = e.Key switch
-        {
-            "ArrowRight" => (index + 1) % tabs.Length,
-            "ArrowLeft" => (index + tabs.Length - 1) % tabs.Length,
-            "Home" => 0,
-            "End" => tabs.Length - 1,
-            _ => -1,
-        };
-        if (next < 0 || next == index)
+        if (Model.TabForKey(e.Key) is not { } tab)
         {
             return;
         }
 
-        _tab = tabs[next];
-        await (_tab switch
+        await (tab switch
         {
             SettingsTab.Coins => _coinsTab,
             SettingsTab.DataSources => _dataSourcesTab,
@@ -474,194 +83,4 @@ else if (_tab == SettingsTab.Appearance)
         }).FocusAsync();
     }
 
-    private enum SettingsTab
-    {
-        Coins,
-        DataSources,
-        Appearance,
-    }
-
-    private static readonly IReadOnlyList<AppTheme> ThemeOptions = [AppTheme.Default, AppTheme.Dark, AppTheme.Terminal];
-
-    private string ThemeName(AppTheme theme) => theme switch
-    {
-        AppTheme.Dark => T("Dark"),
-        AppTheme.Terminal => T("Terminal (green)"),
-        _ => T("Default"),
-    };
-
-    private string ThemeDescription(AppTheme theme) => theme switch
-    {
-        AppTheme.Dark => T("A dark background with light text."),
-        AppTheme.Terminal => T("A black background with green text, in a monospace font."),
-        _ => T("Light background with blue accents."),
-    };
-
-    private static readonly IReadOnlyList<DataSource> DailySources = DataSources.Of(DataSourceKind.Daily);
-    private static readonly IReadOnlyList<DataSource> RealtimeOptions = DataSources.Of(DataSourceKind.Realtime);
-    private static readonly IReadOnlyList<DataSource> MoneySupplyOptions = DataSources.Of(DataSourceKind.MoneySupply);
-    private static readonly IReadOnlyList<DataSource> NationalDebtOptions = DataSources.Of(DataSourceKind.NationalDebt);
-    private static readonly IReadOnlyList<DataSource> InflationOptions = DataSources.Of(DataSourceKind.Inflation);
-    private static readonly IReadOnlyList<DataSource> RiskFreeRateOptions = DataSources.Of(DataSourceKind.RiskFreeRate);
-    private static readonly IReadOnlyList<DataSource> RegulationOptions = DataSources.Of(DataSourceKind.Regulation);
-    private static readonly IReadOnlyList<DataSource> StockMarketOptions = DataSources.Of(DataSourceKind.StockMarket);
-    private static readonly IReadOnlyList<DataSource> StockIndexOptions = DataSources.Of(DataSourceKind.StockIndices);
-    private static readonly IReadOnlyList<DataSource> LargestHolderOptions = DataSources.Of(DataSourceKind.LargestHolders);
-    private static readonly IReadOnlyList<DataSource> Pillar3aOptions = DataSources.Of(DataSourceKind.Pillar3a);
-    private static readonly IReadOnlyList<DataSource> MortgageOptions = DataSources.Of(DataSourceKind.MortgageOfferings);
-    private static readonly IReadOnlyList<DataSource> BankCryptoPolicyOptions = DataSources.Of(DataSourceKind.BankCryptoPolicy);
-    private static readonly IReadOnlyList<DataSource> PensionFundRateOptions = DataSources.Of(DataSourceKind.PensionFundRates);
-    private static readonly IReadOnlyList<DataSource> MarketDataOptions = DataSources.Of(DataSourceKind.MarketData);
-
-    private SettingsTab _tab = SettingsTab.Coins;
-    private bool _loaded;
-    private AppTheme _theme = AppTheme.Default;
-    private IReadOnlyList<CoinHistory> _available = [];
-    private HashSet<string> _selected = [];
-    private AppSettings _settings = AppSettings.Defaults;
-    private bool _isDefault;
-    private bool _sourcesAreDefault;
-    private string _status = "";
-    private string? _error;
-
-    private static string InputId(DataSource source) =>
-        KindPrefix(source.Kind) + source.Name.Replace(' ', '-');
-
-    private static string KindPrefix(DataSourceKind kind) => kind switch
-    {
-        DataSourceKind.Daily => "daily-",
-        DataSourceKind.Realtime => "realtime-",
-        DataSourceKind.MoneySupply => "money-supply-",
-        DataSourceKind.Inflation => "inflation-",
-        DataSourceKind.Regulation => "regulation-",
-        DataSourceKind.BankCryptoPolicy => "bank-crypto-policy-",
-        DataSourceKind.PensionFundRates => "pension-fund-rates-",
-        DataSourceKind.StockMarket => "stock-market-",
-        _ => "national-debt-",
-    };
-
-    protected override async Task OnInitializedAsync()
-    {
-        await LoadSettingsAsync();
-        _loaded = true;
-    }
-
-    private async Task LoadSettingsAsync()
-    {
-        var settings = await UserSettings.LoadAsync();
-        ApplySettings(settings);
-        _theme = await ThemeStore.LoadAsync();
-    }
-
-    private async Task SelectThemeAsync(AppTheme theme)
-    {
-        _error = null;
-        if (!await ThemeStore.SaveAsync(theme))
-        {
-            _error = T("The browser would not store the setting, so it was not saved.");
-            _status = "";
-            return;
-        }
-
-        _theme = theme;
-        _status = T("Saved in this browser.");
-    }
-
-    private async Task ToggleCoinAsync(string symbol, bool isSelected)
-    {
-        var symbols = isSelected
-            ? _selected.Append(symbol)
-            : _selected.Where(s => s != symbol);
-        await SaveCoinsAsync(symbols);
-    }
-
-    private async Task SelectDailySourceAsync(string name) =>
-        await SaveAsync(_settings with { DailySource = name });
-
-    private async Task SelectRealtimeSourceAsync(string name) =>
-        await SaveAsync(_settings with { RealtimeSource = name });
-
-    private async Task SelectMoneySupplySourceAsync(string name) =>
-        await SaveAsync(_settings with { MoneySupplySource = name });
-
-    private async Task SelectNationalDebtSourceAsync(string name) =>
-        await SaveAsync(_settings with { NationalDebtSource = name });
-
-    private async Task SelectInflationSourceAsync(string name) =>
-        await SaveAsync(_settings with { InflationSource = name });
-
-    private async Task SelectRegulationSourceAsync(string name) =>
-        await SaveAsync(_settings with { RegulationSource = name });
-
-    private async Task SelectBankCryptoPolicySourceAsync(string name) =>
-        await SaveAsync(_settings with { BankCryptoPolicySource = name });
-
-    private async Task SelectPensionFundRateSourceAsync(string name) =>
-        await SaveAsync(_settings with { PensionFundRateSource = name });
-
-    private async Task ResetCoinsAsync() =>
-        await SaveCoinsAsync(AppSettings.Defaults.Coins);
-
-    private async Task ResetSourcesAsync() =>
-        await SaveAsync(_settings with
-        {
-            DailySource = AppSettings.Defaults.DailySource,
-            RealtimeSource = AppSettings.Defaults.RealtimeSource,
-            MoneySupplySource = AppSettings.Defaults.MoneySupplySource,
-            NationalDebtSource = AppSettings.Defaults.NationalDebtSource,
-            InflationSource = AppSettings.Defaults.InflationSource,
-            RegulationSource = AppSettings.Defaults.RegulationSource,
-            RiskFreeRateSource = AppSettings.Defaults.RiskFreeRateSource,
-            Pillar3aSource = AppSettings.Defaults.Pillar3aSource,
-            BankCryptoPolicySource = AppSettings.Defaults.BankCryptoPolicySource,
-            PensionFundRateSource = AppSettings.Defaults.PensionFundRateSource,
-        });
-
-    /// <summary>Saves the given coins with the sources as they are now, after the usual cleaning up.</summary>
-    private async Task SaveCoinsAsync(IEnumerable<string> coins) =>
-        await SaveAsync(AppSettings.Normalize(
-            coins,
-            _settings.DailySource,
-            _settings.RealtimeSource,
-            _settings.MoneySupplySource,
-            _settings.NationalDebtSource,
-            _settings.InflationSource,
-            _settings.RegulationSource,
-            _settings.RiskFreeRateSource,
-            _settings.Pillar3aSource,
-            _settings.BankCryptoPolicySource,
-            _settings.PensionFundRateSource));
-
-    private async Task SaveAsync(AppSettings settings)
-    {
-        _error = null;
-        if (!await UserSettings.SaveAsync(settings))
-        {
-            _error = T("The browser would not store the setting, so it was not saved.");
-            _status = "";
-            return;
-        }
-
-        ApplySettings(settings);
-        _status = T("Saved in this browser.");
-    }
-
-    private void ApplySettings(AppSettings settings)
-    {
-        _settings = settings;
-        // The coins offered are those of the chosen daily source, so the list follows that choice.
-        _available = PriceHistory.CoinsFrom(settings.DailySource).Where(c => c.Latest is not null).ToList();
-        _selected = settings.Coins.ToHashSet();
-        _isDefault = _selected.SetEquals(AppSettings.Defaults.Coins);
-        _sourcesAreDefault = settings.DailySource == AppSettings.Defaults.DailySource
-            && settings.RealtimeSource == AppSettings.Defaults.RealtimeSource
-            && settings.MoneySupplySource == AppSettings.Defaults.MoneySupplySource
-            && settings.NationalDebtSource == AppSettings.Defaults.NationalDebtSource
-            && settings.InflationSource == AppSettings.Defaults.InflationSource
-            && settings.RegulationSource == AppSettings.Defaults.RegulationSource
-            && settings.RiskFreeRateSource == AppSettings.Defaults.RiskFreeRateSource
-            && settings.Pillar3aSource == AppSettings.Defaults.Pillar3aSource
-            && settings.BankCryptoPolicySource == AppSettings.Defaults.BankCryptoPolicySource
-            && settings.PensionFundRateSource == AppSettings.Defaults.PensionFundRateSource;
-    }
 }

@@ -1,0 +1,49 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.PageModels
+@using CryptoDashboard.Services
+@using static CryptoDashboard.Localization.Loc
+
+<section id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" class="card">
+    <div class="card-body">
+        <h2 class="h5">@T("Theme")</h2>
+        <p class="text-muted">
+            @T("The colours of the whole app. The theme applies to every page at once and is kept in this browser. The default is the light look the app has always had.")
+        </p>
+
+        <fieldset>
+            <legend class="visually-hidden">@T("Theme")</legend>
+            <div class="row" data-testid="@TestIds.SettingsThemeList">
+                @foreach (var option in SettingsPageModel.ThemeOptions)
+                {
+                    var inputId = "theme-" + Themes.CodeOf(option);
+                    <div class="col-12 col-sm-6 col-lg-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="theme" id="@inputId"
+                                   checked="@(Model.Theme == option)"
+                                   @onchange="() => Model.SelectThemeAsync(option)" />
+                            <label class="form-check-label" for="@inputId">
+                                @SettingsPageModel.ThemeName(option)
+                                <span class="d-block small text-muted">@SettingsPageModel.ThemeDescription(option)</span>
+                            </label>
+                        </div>
+                    </div>
+                }
+            </div>
+        </fieldset>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+            <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetTheme"
+                    disabled="@(Model.Theme == AppTheme.Default)" @onclick="() => Model.SelectThemeAsync(AppTheme.Default)">@T("Reset to defaults")</button>
+            <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@Model.Status</span>
+        </div>
+
+        @if (Model.Error is not null)
+        {
+            <div class="alert alert-danger mt-3" role="alert">@Model.Error</div>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public SettingsPageModel Model { get; set; } = null!;
+}

@@ -1,0 +1,54 @@
+@namespace CryptoDashboard.Components
+@using CryptoDashboard.PageModels
+@using CryptoDashboard.Services
+@using static CryptoDashboard.Localization.Loc
+
+<section id="panel-coins" role="tabpanel" aria-labelledby="tab-coins" class="card">
+    <div class="card-body">
+        <h2 class="h5">@T("Coins shown")</h2>
+        <p class="text-muted">
+            @T("The prices, market cap, price history, forecast and trade simulator pages list only the coins you select here. At least one coin stays selected. The default selection is BTC, ETH and SOL.")
+        </p>
+
+        @if (Model.Available.Count == 0)
+        {
+            <div class="alert alert-warning">@T("No price history has been embedded in this build, so there are no coins to choose from.")</div>
+        }
+        else
+        {
+            <fieldset>
+                <legend class="visually-hidden">@T("Coins shown")</legend>
+                <div class="row" data-testid="@TestIds.SettingsCoinList">
+                    @foreach (var coin in Model.Available)
+                    {
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="coin-@coin.Symbol"
+                                       checked="@Model.IsSelected(coin.Symbol)" disabled="@Model.IsLastSelected(coin.Symbol)"
+                                       @onchange="e => Model.ToggleCoinAsync(coin.Symbol, (bool)(e.Value ?? false))" />
+                                <label class="form-check-label" for="coin-@coin.Symbol">
+                                    @coin.Name <span class="text-muted">@coin.CoinSymbol</span>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </fieldset>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+                <button type="button" class="btn btn-outline-secondary" data-testid="@TestIds.SettingsResetCoins"
+                        disabled="@Model.IsDefaultCoins" @onclick="Model.ResetCoinsAsync">@T("Reset to defaults")</button>
+                <span class="small text-muted" role="status" aria-live="polite" data-testid="@TestIds.SettingsStatus">@Model.Status</span>
+            </div>
+        }
+
+        @if (Model.Error is not null)
+        {
+            <div class="alert alert-danger mt-3" role="alert">@Model.Error</div>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public SettingsPageModel Model { get; set; } = null!;
+}
