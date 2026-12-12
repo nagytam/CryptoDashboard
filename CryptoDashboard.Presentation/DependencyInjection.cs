@@ -1,3 +1,4 @@
+using CryptoDashboard.PageModels;
 using CryptoDashboard.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Syncfusion.Blazor;
@@ -18,6 +19,12 @@ public static class DependencyInjection
         services.AddScoped<AnalyticsConsent>();
         services.AddScoped<PersonalData>();
         services.AddScoped<BrowserNotifications>();
+        services.AddScoped<BrowserFiles>();
+
+        // The page models hold the state of one visit to a page, so each visit gets a new one (see PageModels).
+        services.AddTransient<PortfolioPageModel>();
+        services.AddTransient<SimulatorPageModel>();
+        services.AddTransient<SettingsPageModel>();
         services.AddSingleton(new FeatureFlags());
         return services;
     }
