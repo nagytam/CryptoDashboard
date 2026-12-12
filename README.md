@@ -31,7 +31,8 @@ inside it, never the ones outside it.
 - `CryptoDashboard.Server/` – serves the published client, for local runs and the scenario tests.
 
 Unit tests sit next to each layer (`CryptoDashboard.*.Tests/`), and `CryptoDashboard.Scenarios.Tests/` holds
-the browser scenario tests. They are written in Gherkin with [Reqnroll](https://reqnroll.net/): the
+the browser scenario tests. `CryptoDashboard.Architecture.Tests/` checks that the layers depend only inward (Domain, then
+Application, then Infrastructure and Presentation): it reads the project references and the imports with ArchUnitNET. They are written in Gherkin with [Reqnroll](https://reqnroll.net/): the
 `Features/*.feature` files describe what the site does, and the steps in `Steps/` drive Chromium through
 Playwright:
 

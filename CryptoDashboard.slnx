@@ -13,6 +13,7 @@
   <Folder Name="/Tests/">
     <Project Path="CryptoDashboard.Domain.Tests/CryptoDashboard.Domain.Tests.csproj" />
     <Project Path="CryptoDashboard.Application.Tests/CryptoDashboard.Application.Tests.csproj" />
+    <Project Path="CryptoDashboard.Architecture.Tests/CryptoDashboard.Architecture.Tests.csproj" />
     <Project Path="CryptoDashboard.Infrastructure.Tests/CryptoDashboard.Infrastructure.Tests.csproj" />
     <Project Path="CryptoDashboard.Presentation.Tests/CryptoDashboard.Presentation.Tests.csproj" />
     <Project Path="CryptoUpdater.Tests/CryptoUpdater.Tests.csproj" />
