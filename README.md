@@ -30,11 +30,13 @@ inside it, never the ones outside it.
   US-listed companies, of the Swiss Market Index companies and of the BUX companies of the Budapest Stock Exchange, from Yahoo Finance, in US dollars (see *Stock market* below).
 - `CryptoDashboard.Server/` – serves the published client, for local runs and the scenario tests.
 
-Unit tests sit next to each layer (`CryptoDashboard.*.Tests/`), and `CryptoDashboard.Scenarios.Tests/` holds
-the browser scenario tests. `CryptoDashboard.Architecture.Tests/` checks that the layers depend only inward (Domain, then
-Application, then Infrastructure and Presentation): it reads the project references and the imports with ArchUnitNET. They are written in Gherkin with [Reqnroll](https://reqnroll.net/): the
-`Features/*.feature` files describe what the site does, and the steps in `Steps/` drive Chromium through
-Playwright:
+Unit tests sit next to each layer (`CryptoDashboard.*.Tests/`), and `CryptoUpdater.Tests/` covers the updater.
+`CryptoDashboard.Architecture.Tests/` checks that the layers depend only inward (Domain, then Application, then
+Infrastructure and Presentation): it reads the project references and the imports with ArchUnitNET.
+
+`CryptoDashboard.Scenarios.Tests/` holds the browser scenario tests. They are written in Gherkin with
+[Reqnroll](https://reqnroll.net/): the `Features/*.feature` files describe what the site does, and the steps in `Steps/`
+drive Chromium through Playwright. The whole solution is tested with:
 
 ```bash
 dotnet test CryptoDashboard.slnx
@@ -170,6 +172,7 @@ The browser client speaks the OpenAI chat shape (messages and tools in, a messag
 - Crypto policy: `get_crypto_regulation`, `get_bank_crypto_policies`.
 - Pillar 3a: `get_pillar3a_rates`.
 - Pension funds: `get_pension_fund_rates`.
+- Risk: `get_risk_statistics`, `get_return_correlation`.
 
 A tool that lists rows takes an optional filter and a `limit` (default 10, at most 50). Gemini Nano has no
 native function calling, so the tools are described in the prompt and the tool calls are read back from its
@@ -295,9 +298,15 @@ Not built: the token unlock schedules (the DefiLlama emissions API needs a paid 
 
 ## Local development
 
+Prerequisites: the .NET SDK named in `global.json` (version 11.0, rolling forward to the latest feature band).
+The Syncfusion license key is read from `Syncfusion:LicenseKey` in `CryptoDashboard/wwwroot/appsettings.json`. The file
+in the repository leaves it empty; the CI and deploy workflows write it from a repository secret.
+
 ```bash
 dotnet run --project CryptoDashboard
 ```
+
+The tests are described in the Architecture section above.
 
 ## Deployment
 
@@ -305,6 +314,10 @@ dotnet run --project CryptoDashboard
 passes for a push to `main`. It also runs when started by hand, and when the hourly price update merges new data.
 In the repository settings, set **Pages → Source** to **GitHub Actions**. To make the deploy wait for CI in every case,
 require the CI check on `main` in the branch protection rules.
+
+`.github/workflows/deploy-azure.yml` publishes the same client to Azure Static Web Apps. It runs after a successful CI run
+for a push to `main`, or when started by hand. Its Syncfusion license key is written from the same kind of repository secret
+as the GitHub Pages build.
 
 ## Analytics
 
