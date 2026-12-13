@@ -19,10 +19,16 @@ public static class DisplayFormat
             ? value.ToString("#,##0.00", Numbers)
             : value.ToString("0.0000##", Numbers);
 
-    public static string Percent(decimal? percent) =>
-        percent is null
-            ? Loc.T("n/a")
-            : (percent >= 0 ? "+" : "") + percent.Value.ToString("0.00", Numbers) + "%";
+    public static string Percent(decimal? percent)
+    {
+        if (percent is not { } value)
+        {
+            return Loc.T("n/a");
+        }
+
+        var sign = value >= 0 ? "+" : "";
+        return sign + value.ToString("0.00", Numbers) + "%";
+    }
 
     public static string Volume(decimal value) => value.ToString("N0", Numbers);
 

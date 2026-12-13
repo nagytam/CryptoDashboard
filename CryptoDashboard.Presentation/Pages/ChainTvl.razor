@@ -62,9 +62,9 @@ else
                 <div class="col-md-4">
                     <label for="chain-select" class="form-label">@T("Chain")</label>
                     <select id="chain-select" class="form-select" @onchange="OnChainChanged">
-                        @foreach (var row in _ranking)
+                        @foreach (var chain in _ranking.Select(row => row.Chain))
                         {
-                            <option value="@row.Chain" selected="@(row.Chain == _chain)">@row.Chain</option>
+                            <option value="@chain" selected="@(chain == _chain)">@chain</option>
                         }
                     </select>
                 </div>

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using CryptoDashboard.Application.Forecasting;
 using CryptoDashboard.Domain.Forecasting;
 using CryptoDashboard.Domain.Prices;
@@ -313,6 +314,7 @@ public sealed class MlNetPriceForecaster : IPriceForecaster
     /// <summary>The model output: the predicted next log return.</summary>
     private sealed class RegressionOutput
     {
+        [SuppressMessage("Major Code Smell", "S1144", Justification = "ML.NET sets the property by reflection.")]
         public float Score { get; set; }
     }
 }

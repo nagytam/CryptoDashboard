@@ -22,7 +22,7 @@ public sealed class OpenXmlPriceHistoryWorkbookWriter : IPriceHistoryWorkbookWri
     private const uint DateFormatId = 164;
     private const uint PriceFormatId = 165;
 
-    private static readonly DateTime ExcelEpoch = new(1899, 12, 30);
+    private static readonly DateTime ExcelEpoch = new(1899, 12, 30, 0, 0, 0, DateTimeKind.Unspecified);
 
     public byte[] Write(string sheetName, IReadOnlyList<PriceHistoryRow> rows)
     {

@@ -80,9 +80,9 @@ internal static class GeminiNanoPrompt
                         lines.Add($"Assistant: {message.Content}");
                     }
 
-                    foreach (var call in calls)
+                    foreach (var function in calls.Select(call => call.Function))
                     {
-                        lines.Add($"Assistant called tool {call.Function.Name} with arguments {call.Function.Arguments}");
+                        lines.Add($"Assistant called tool {function.Name} with arguments {function.Arguments}");
                     }
 
                     break;
@@ -150,9 +150,7 @@ internal static class GeminiNanoPrompt
                         var argumentsText = !call.TryGetProperty("arguments", out var arguments)
                             || arguments.ValueKind is JsonValueKind.Undefined or JsonValueKind.Null
                                 ? "{}"
-                                : arguments.ValueKind == JsonValueKind.String
-                                    ? arguments.GetString() ?? "{}"
-                                    : arguments.GetRawText();
+                                : ArgumentsText(arguments);
 
                         toolCalls.Add(new ToolCall(
                             $"call_{Guid.NewGuid():N}",
@@ -173,6 +171,9 @@ internal static class GeminiNanoPrompt
 
         return new ChatMessage("assistant", text.Trim());
     }
+
+    private static string ArgumentsText(JsonElement arguments) =>
+        arguments.ValueKind == JsonValueKind.String ? arguments.GetString() ?? "{}" : arguments.GetRawText();
 
     private static string Truncate(string text, int limit) =>
         text.Length <= limit ? text : text[..limit] + "…";

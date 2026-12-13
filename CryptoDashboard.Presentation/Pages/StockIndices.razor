@@ -185,7 +185,17 @@ else
         }
 
         var threshold = Threshold(_timeframe);
-        return value < -threshold ? 0 : value < 0m ? 1 : value < threshold ? 2 : 3;
+        if (value < -threshold)
+        {
+            return 0;
+        }
+
+        if (value < 0m)
+        {
+            return 1;
+        }
+
+        return value < threshold ? 2 : 3;
     }
 
     private string BandLabel(int band)
@@ -230,7 +240,7 @@ else
         return $"{shape.Name}: {indices}";
     }
 
-    private string CountryName(string? countryCode)
+    private static string CountryName(string? countryCode)
     {
         if (countryCode is null)
         {

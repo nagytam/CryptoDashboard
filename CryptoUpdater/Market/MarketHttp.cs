@@ -7,7 +7,7 @@ namespace CryptoUpdater.Market;
 /// A source that refuses the requests from this machine for legal reasons (HTTP 451). Binance does this to the US addresses
 /// of the GitHub-hosted runners, so the market updaters treat it as "not available here", not as a failure of the run.
 /// </summary>
-internal sealed class SourceUnavailableException(string message) : Exception(message);
+public sealed class SourceUnavailableException(string message) : Exception(message);
 
 /// <summary>Reads the JSON of the market sources.</summary>
 internal static class MarketHttp

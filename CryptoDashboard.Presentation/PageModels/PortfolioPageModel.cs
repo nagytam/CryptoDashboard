@@ -467,9 +467,11 @@ public sealed class PortfolioPageModel(
     public string Amount(decimal? usd) =>
         usd is { } value && Converted(value) is { } text ? text : T("n/a");
 
+    private static string PlusSign(decimal value) => value >= 0 ? "+" : "";
+
     /// <summary>A profit or loss in the display currency, with a sign, for a table cell.</summary>
     public string SignedAmount(decimal? usd) =>
-        usd is { } value && Converted(value) is { } text ? (value >= 0 ? "+" : "") + text : T("n/a");
+        usd is { } value && Converted(value) is { } text ? PlusSign(value) + text : T("n/a");
 
     /// <summary>An amount in the display currency with its code, for the summary cards.</summary>
     public string Money(decimal? usd) =>
@@ -477,7 +479,7 @@ public sealed class PortfolioPageModel(
 
     /// <summary>A profit or loss in the display currency, with a sign and the code, for the summary cards.</summary>
     public string SignedMoney(decimal? usd) =>
-        usd is { } value && Converted(value) is { } text ? (value >= 0 ? "+" : "") + text + " " + Currency : T("n/a");
+        usd is { } value && Converted(value) is { } text ? PlusSign(value) + text + " " + Currency : T("n/a");
 
     /// <summary>
     /// A holding's price in the currency it is quoted in on its market, for a table cell, when that is not the valuation
@@ -504,7 +506,12 @@ public sealed class PortfolioPageModel(
     public string ValuationLabel() =>
         _asOf is { } date ? F("Prices on {0}", PriceFormatting.Date(date)) : T("Current prices, live where streamed");
 
-    public string ProfitClass() => _summary.ProfitLoss is null ? "" : _summary.ProfitLoss >= 0 ? "is-up" : "is-down";
+    public string ProfitClass() => _summary.ProfitLoss switch
+    {
+        null => "",
+        >= 0 => "is-up",
+        _ => "is-down",
+    };
 
     public string PercentOfCost() =>
         _summary.Cost is { } cost && cost > 0 && _summary.ProfitLoss is { } profit
@@ -520,7 +527,7 @@ public sealed class PortfolioPageModel(
 
     public string GroupHeader() => PieGroup == "kind" ? T("Investment type") : T("Institute");
 
-    public string KindLabel(HoldingKind kind) => kind switch
+    public static string KindLabel(HoldingKind kind) => kind switch
     {
         HoldingKind.Stock => T("Stock"),
         HoldingKind.Fund => T("Fund"),
@@ -534,7 +541,7 @@ public sealed class PortfolioPageModel(
         return holding is null ? T("n/a") : Amount(IncomeTracking.ToUsd(entry, holding, _series));
     }
 
-    public string HoldingCount(int count) => count == 1 ? T("1 holding") : F("{0} holdings", count);
+    public static string HoldingCount(int count) => count == 1 ? T("1 holding") : F("{0} holdings", count);
 
     /// <summary>Stops the feeds and the refresh. The page calls it when it is left.</summary>
     public void Dispose()
@@ -688,7 +695,7 @@ public sealed class PortfolioPageModel(
         }
     }
 
-    private string IncomeProblemText(IncomeProblem problem) => problem switch
+    private static string IncomeProblemText(IncomeProblem problem) => problem switch
     {
         IncomeProblem.HoldingMissing => T("Choose the holding that paid the income."),
         IncomeProblem.AmountNotPositive => T("The amount must be more than zero."),

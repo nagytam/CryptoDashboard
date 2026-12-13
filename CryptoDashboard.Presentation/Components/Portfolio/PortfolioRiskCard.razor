@@ -118,8 +118,16 @@
         _stats = PortfolioRisk.For(Returns, _window, RiskFreePercent);
     }
 
-    private static string Signed(decimal? percent) =>
-        percent is { } value ? (value >= 0 ? "+" : "") + value.ToString("0.00", CultureInfo.InvariantCulture) + "%" : T("n/a");
+    private static string Signed(decimal? percent)
+    {
+        if (percent is not { } value)
+        {
+            return T("n/a");
+        }
+
+        var sign = value >= 0 ? "+" : "";
+        return sign + value.ToString("0.00", CultureInfo.InvariantCulture) + "%";
+    }
 
     private static string Plain(decimal? percent) =>
         percent is { } value ? value.ToString("0.00", CultureInfo.InvariantCulture) + "%" : T("n/a");

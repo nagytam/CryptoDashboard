@@ -76,9 +76,9 @@ else
             <div class="col-md-6 col-lg-3">
                 <label class="form-label" for="history-source">@T("Source")</label>
                 <select id="history-source" class="form-select" @bind="_sourceName" @bind:after="Refresh">
-                    @foreach (var source in _historySources)
+                    @foreach (var name in _historySources.Select(source => source.Name))
                     {
-                        <option value="@source.Name">@source.Name</option>
+                        <option value="@name">@name</option>
                     }
                 </select>
             </div>
@@ -169,12 +169,18 @@ else
     private DateOnly? _newest;
 
     /// <summary>Why the export buttons are disabled, or null when they can be used.</summary>
-    private string? ExportUnavailableReason =>
-        _source is null
-            ? T("Choose a daily source in Settings to export its prices.")
-            : _rows.Count == 0
-                ? T("This coin has no daily candles in this source, so there is nothing to export.")
-                : null;
+    private string? ExportUnavailableReason
+    {
+        get
+        {
+            if (_source is null)
+            {
+                return T("Choose a daily source in Settings to export its prices.");
+            }
+
+            return _rows.Count == 0 ? T("This coin has no daily candles in this source, so there is nothing to export.") : null;
+        }
+    }
 
     private IJSObjectReference? _download;
 

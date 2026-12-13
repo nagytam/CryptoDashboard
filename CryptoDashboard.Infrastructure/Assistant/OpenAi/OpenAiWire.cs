@@ -64,14 +64,6 @@ internal static class OpenAiMapping
             new OpenAiFunctionCall(call.Function.Name, call.Function.Arguments))).ToList(),
         message.ToolCallId);
 
-    public static ChatMessage FromWire(OpenAiMessage message) => new(
-        message.Role ?? "assistant",
-        message.Content,
-        message.ToolCalls?.Select(call => new ToolCall(
-            call.Id,
-            new ToolCallFunction(call.Function.Name, call.Function.Arguments))).ToList(),
-        message.ToolCallId);
-
     /// <summary>Describes a tool in the function-calling shape of the OpenAI API, with a JSON schema for its arguments.</summary>
     public static OpenAiTool ToWire(ToolDefinition tool)
     {
@@ -101,4 +93,12 @@ internal static class OpenAiMapping
 
         return new OpenAiTool("function", new OpenAiFunction(tool.Name, tool.Description, schema));
     }
+
+    public static ChatMessage FromWire(OpenAiMessage message) => new(
+        message.Role ?? "assistant",
+        message.Content,
+        message.ToolCalls?.Select(call => new ToolCall(
+            call.Id,
+            new ToolCallFunction(call.Function.Name, call.Function.Arguments))).ToList(),
+        message.ToolCallId);
 }

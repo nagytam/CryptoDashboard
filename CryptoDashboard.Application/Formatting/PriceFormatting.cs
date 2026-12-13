@@ -11,10 +11,16 @@ public static class PriceFormatting
             ? value.ToString("#,##0.00", CultureInfo.InvariantCulture)
             : value.ToString("0.0000##", CultureInfo.InvariantCulture);
 
-    public static string Percent(decimal? percent) =>
-        percent is null
-            ? "n/a"
-            : (percent >= 0 ? "+" : "") + percent.Value.ToString("0.00", CultureInfo.InvariantCulture) + "%";
+    public static string Percent(decimal? percent)
+    {
+        if (percent is not { } value)
+        {
+            return "n/a";
+        }
+
+        var sign = value >= 0 ? "+" : "";
+        return sign + value.ToString("0.00", CultureInfo.InvariantCulture) + "%";
+    }
 
     public static string Volume(decimal value) => value.ToString("N0", CultureInfo.InvariantCulture);
 

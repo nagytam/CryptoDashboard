@@ -4,7 +4,7 @@ using System.Net;
 namespace CryptoUpdater;
 
 /// <summary>A FRED series that no longer exists (HTTP 404). The run logs it and keeps the stored rows, so it is not a failure of the run.</summary>
-internal sealed class FredSeriesWithdrawnException(string message) : Exception(message);
+public sealed class FredSeriesWithdrawnException(string message) : Exception(message);
 
 /// <summary>Downloads a FRED series and writes it as "Date;Value" rows.</summary>
 internal sealed class FredSeriesUpdater(HttpClient http)

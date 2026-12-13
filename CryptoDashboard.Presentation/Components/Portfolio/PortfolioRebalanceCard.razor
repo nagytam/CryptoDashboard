@@ -36,11 +36,11 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var line in Lines.Where(line => line.Status == HoldingStatus.Priced))
+                    @foreach (var holding in Lines.Where(line => line.Status == HoldingStatus.Priced).Select(line => line.Holding))
                     {
-                        var id = line.Holding.Id;
+                        var id = holding.Id;
                         var row = Plan.Lines.FirstOrDefault(planned => planned.Holding.Id == id);
-                        var name = DisplayName(line.Holding);
+                        var name = DisplayName(holding);
                         <tr>
                             <th scope="row" class="ps-3">@name</th>
                             <td class="text-end">
@@ -104,9 +104,12 @@
     private async Task ChangeTargetAsync(Guid id, ChangeEventArgs args)
     {
         var text = Convert.ToString(args.Value, CultureInfo.InvariantCulture)?.Trim() ?? "";
-        decimal? percent = text.Length == 0
-            ? null
-            : decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out var parsed) ? parsed : null;
+        decimal? percent = null;
+        if (decimal.TryParse(text, NumberStyles.Number, CultureInfo.InvariantCulture, out var parsed))
+        {
+            percent = parsed;
+        }
+
         await OnTargetChanged.InvokeAsync((id, percent));
     }
 

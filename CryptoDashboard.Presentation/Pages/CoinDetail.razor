@@ -64,7 +64,7 @@ else
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="card stat @(_rangeChange is null ? "" : _rangeChange >= 0 ? "is-up" : "is-down")">
+            <div class="card stat @(_rangeChange switch { null => "", >= 0 => "is-up", _ => "is-down" })">
                 <div class="stat-label">@F("Change over {0}", _selectedRange.Label)</div>
                 <div class="stat-value @PriceStyle.ChangeClass(_rangeChange)">@DisplayFormat.Percent(_rangeChange)</div>
                 <div class="stat-sub">@F("{0} daily candles", _windowRows.Count)</div>

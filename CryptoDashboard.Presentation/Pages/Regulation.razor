@@ -52,7 +52,6 @@ else
                 @foreach (var shape in WorldCountries.All)
                 {
                     var countryCode = shape.Code;
-                    var name = NameOf(shape);
                     <path d="@shape.Path" class="@PathClass(shape)" data-code="@countryCode"
                           @onclick="() => Select(countryCode)">
                         <title>@Tooltip(shape)</title>
@@ -126,8 +125,6 @@ else
 
     private CountryRegulation? RegulationOf(string code) =>
         _byCode.TryGetValue(code, out var country) ? country : null;
-
-    private string NameOf(WorldCountryShape shape) => RegulationOf(shape.Code)?.Name ?? shape.Name;
 
     private string PathClass(WorldCountryShape shape)
     {

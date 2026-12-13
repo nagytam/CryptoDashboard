@@ -99,12 +99,12 @@ else
             </p>
             <div class="d-flex flex-wrap gap-2 mb-3">
                 <div class="btn-group segmented" role="group" aria-label="@T("Fund")">
-                    @foreach (var fund in _latestFunds)
+                    @foreach (var ticker in _latestFunds.Select(fund => fund.Ticker))
                     {
                         <button type="button"
-                                class="btn btn-sm @(fund.Ticker == _fund ? "btn-primary" : "btn-outline-primary")"
-                                aria-pressed="@(fund.Ticker == _fund)"
-                                @onclick="() => _fund = fund.Ticker">@fund.Ticker</button>
+                                class="btn btn-sm @(ticker == _fund ? "btn-primary" : "btn-outline-primary")"
+                                aria-pressed="@(ticker == _fund)"
+                                @onclick="() => _fund = ticker">@ticker</button>
                     }
                 </div>
                 <div class="btn-group segmented" role="group" aria-label="@T("Chart range")">

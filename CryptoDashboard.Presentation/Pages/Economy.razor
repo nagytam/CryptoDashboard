@@ -307,11 +307,14 @@ else
         _correlationGrid = Enumerable.Range(0, rows.Count)
             .Select(row => Enumerable.Range(0, rows.Count)
                 .Select(column => row == column
-                    ? new CorrelationCellView(rows[row].Changes.Count > 0 ? "1.00" : "–", "")
+                    ? SelfCorrelationCell(rows[row].Changes.Count > 0)
                     : CorrelationCell(CorrelationStatistics.Between(rows[row].Changes, rows[column].Changes)))
                 .ToList())
             .ToList();
     }
+
+    // A line correlates fully with itself, when it has any changes at all.
+    private static CorrelationCellView SelfCorrelationCell(bool hasChanges) => new(hasChanges ? "1.00" : "–", "");
 
     private static CorrelationCellView CorrelationCell(Correlation correlation) =>
         correlation.Coefficient is { } coefficient

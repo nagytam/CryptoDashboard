@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace CryptoUpdater;
 
 /// <summary>Brings the history file of one coin up to date from one candle source.</summary>
@@ -9,6 +11,7 @@ internal sealed class SymbolHistoryUpdater
     /// <param name="directory">The directory the history file is in.</param>
     /// <param name="startDate">The first day to download when the file does not exist yet.</param>
     /// <param name="today">The current UTC day, which has not ended and is never stored.</param>
+    [SuppressMessage("Minor Code Smell", "S2325", Justification = "The updaters receive this as a collaborator, like their others.")]
     public async Task<bool> UpdateAsync(ICandleSource source, string symbol, string directory, DateOnly startDate, DateOnly today)
     {
         var path = Path.Combine(directory, $"{symbol}.txt.gz");

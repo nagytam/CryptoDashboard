@@ -18,7 +18,7 @@
     </p>
 </header>
 
-@if (_days.Count == 0)
+@if (Days().Count == 0)
 {
     <div class="alert alert-warning">@T("No options figures are embedded in this build.")</div>
 }
@@ -119,15 +119,15 @@ else
         }
     }
 
-    private IReadOnlyList<OptionsDay> _days => _all.Where(day => day.Currency == _currency).ToList();
+    private IReadOnlyList<OptionsDay> Days() => _all.Where(day => day.Currency == _currency).ToList();
 
-    private OptionsDay? _latest => _days.Count == 0 ? null : _days[^1];
+    private OptionsDay? _latest => Days().Count == 0 ? null : Days()[^1];
 
     private IReadOnlyList<SeriesPoint> _volatility =>
-        SeriesRange.Points(_days, day => day.Date, day => day.ImpliedVolatility30d, _range);
+        SeriesRange.Points(Days(), day => day.Date, day => day.ImpliedVolatility30d, _range);
 
     private IReadOnlyList<SeriesPoint> _putCall =>
-        SeriesRange.Points(_days, day => day.Date, day => day.PutCallOpenInterestRatio, _range);
+        SeriesRange.Points(Days(), day => day.Date, day => day.PutCallOpenInterestRatio, _range);
 
     private static string PercentText(decimal value) => value.ToString("0.0", CultureInfo.CurrentCulture) + " %";
 

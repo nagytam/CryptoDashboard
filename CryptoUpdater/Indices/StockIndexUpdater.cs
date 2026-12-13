@@ -20,16 +20,16 @@ internal sealed class StockIndexUpdater(string directory, SymbolHistoryUpdater h
         var changed = false;
         var failures = 0;
 
-        foreach (var index in StockIndexCatalog.All)
+        foreach (var code in StockIndexCatalog.All.Select(index => index.Code))
         {
             try
             {
-                changed |= await historyUpdater.UpdateAsync(candleSource, index.Code, directory, startDate, today);
+                changed |= await historyUpdater.UpdateAsync(candleSource, code, directory, startDate, today);
             }
             catch (Exception ex)
             {
                 failures++;
-                Console.Error.WriteLine($"[indices {index.Code}] failed: {ex.Message}");
+                Console.Error.WriteLine($"[indices {code}] failed: {ex.Message}");
             }
 
             await Task.Delay(DelayBetweenIndicesMilliseconds);

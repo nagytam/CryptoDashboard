@@ -273,10 +273,15 @@ else
         }
     }
 
-    private decimal? RateFor(MortgageOffer offer) =>
-        _term == 0
-            ? offer.VariableRatePercent
-            : offer.FixedRatesPercent.TryGetValue(_term, out var rate) ? rate : null;
+    private decimal? RateFor(MortgageOffer offer)
+    {
+        if (_term == 0)
+        {
+            return offer.VariableRatePercent;
+        }
+
+        return offer.FixedRatesPercent.TryGetValue(_term, out var rate) ? rate : null;
+    }
 
     private static string Percent(decimal ratePercent) =>
         ratePercent.ToString("0.00", CultureInfo.CurrentCulture) + "%";

@@ -9,7 +9,7 @@ namespace CryptoDashboard.Application.Prices;
 public sealed class RealtimeSubscriptions(LivePriceService feed)
 {
     private readonly Dictionary<string, (string[] Symbols, string[] Sources)> _owners = new(StringComparer.Ordinal);
-    private readonly object _gate = new();
+    private readonly Lock _gate = new();
 
     /// <summary>Sets what one owner needs. An empty set of symbols or sources removes the owner.</summary>
     public void Set(string owner, IEnumerable<string> symbols, IEnumerable<string> sources)

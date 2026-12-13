@@ -4,5 +4,10 @@ namespace CryptoDashboard.Services;
 public static class PriceStyle
 {
     public static string ChangeClass(decimal? percent) =>
-        percent is null ? "text-muted" : percent >= 0 ? "text-success" : "text-danger";
+        percent switch
+        {
+            null => "text-muted",
+            >= 0 => "text-success",
+            _ => "text-danger",
+        };
 }

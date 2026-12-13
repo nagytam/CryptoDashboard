@@ -202,7 +202,7 @@
 
         // Open and closed states change with the clock, so refresh them every minute.
         var everyMinute = TimeSpan.FromMinutes(1);
-        _clock = new System.Threading.Timer(_ => _ = InvokeAsync(Tick), null, everyMinute, everyMinute);
+        _clock = new System.Threading.Timer(_ => InvokeAsync(Tick), null, everyMinute, everyMinute);
     }
 
     private void Tick()
@@ -218,7 +218,7 @@
     private string BarWidth(StockExchange exchange) =>
         (exchange.MarketCapMillions / _ranked[0].MarketCapMillions * 100m).ToString("0.0", CultureInfo.InvariantCulture);
 
-    private string RegionName(StockExchangeRegion region) => region switch
+    private static string RegionName(StockExchangeRegion region) => region switch
     {
         StockExchangeRegion.Americas => T("Americas"),
         StockExchangeRegion.AsiaPacific => T("Asia-Pacific"),

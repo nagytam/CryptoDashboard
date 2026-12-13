@@ -114,9 +114,16 @@ public static class PortfolioCorrelation
     public static CorrelationStrength Strength(decimal? coefficient)
     {
         var size = Math.Abs(coefficient ?? 0m);
-        return size >= StrongFrom ? CorrelationStrength.Strong
-            : size >= ModerateFrom ? CorrelationStrength.Moderate
-            : size >= WeakFrom ? CorrelationStrength.Weak
-            : CorrelationStrength.VeryWeak;
+        if (size >= StrongFrom)
+        {
+            return CorrelationStrength.Strong;
+        }
+
+        if (size >= ModerateFrom)
+        {
+            return CorrelationStrength.Moderate;
+        }
+
+        return size >= WeakFrom ? CorrelationStrength.Weak : CorrelationStrength.VeryWeak;
     }
 }

@@ -46,7 +46,9 @@ public static class WebSocketText
                     return null;
                 }
 
+#pragma warning disable S6966 // A MemoryStream writes synchronously, so there is nothing to await.
                 message.Write(buffer, 0, result.Count);
+#pragma warning restore S6966
                 if (result.EndOfMessage)
                 {
                     return Encoding.UTF8.GetString(message.GetBuffer(), 0, (int)message.Length);
