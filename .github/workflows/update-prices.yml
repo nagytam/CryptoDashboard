@@ -130,4 +130,5 @@ jobs:
           # so start the deploy explicitly. The price files are embedded into the app at build time.
           if [ "$BASE_BRANCH" = "main" ]; then
             gh workflow run deploy.yml --ref main
+            gh workflow run deploy-ovh.yml --ref main
           fi
