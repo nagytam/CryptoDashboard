@@ -1,0 +1,127 @@
+name: Deploy to OVH
+
+# Publishes the app and copies it to the OVH host, next to the GitHub Pages deployment (deploy.yml).
+# The host setup is described in deploy/ovh/README.md.
+
+on:
+  # Deploys after the CI workflow finishes for a push to main, and only when CI passed.
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: ["main"]
+  # Started by hand, and by the price update after it has run the tests on the new data.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time. A running deployment is never cancelled half-way.
+concurrency:
+  group: deploy-ovh
+  cancel-in-progress: false
+
+env:
+  # Folder on the OVH host that receives the published files. Fixed on purpose: the copy deletes what it does not know.
+  DEPLOY_PATH: /home/tamas/www/CryptoDashboard
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      # The commit that passed CI. Falls back to the commit of a manual run.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      # Same Syncfusion license handling as the GitHub Pages deployment.
+      - name: Write Syncfusion license key
+        env:
+          SYNCFUSION_LICENSE_KEY: ${{ secrets.SYNCFUSION_LICENSE_KEY }}
+        run: |
+          jq --arg key "$SYNCFUSION_LICENSE_KEY" '.Syncfusion.LicenseKey = $key' \
+            CryptoDashboard/wwwroot/appsettings.json > appsettings.tmp
+          mv appsettings.tmp CryptoDashboard/wwwroot/appsettings.json
+
+      - name: Publish CryptoDashboard
+        run: dotnet publish CryptoDashboard/CryptoDashboard.csproj -c Release -o dist --nologo
+
+      # The host serves the app from /CryptoDashboard/, so the base href must match.
+      # The precompressed index.html.br/.gz are removed because they would still hold the old base.
+      - name: Set base href to /CryptoDashboard/
+        run: |
+          set -euo pipefail
+          sed -i 's|<base href="/" />|<base href="/CryptoDashboard/" />|' dist/wwwroot/index.html
+          grep -q '<base href="/CryptoDashboard/" />' dist/wwwroot/index.html
+          rm -f dist/wwwroot/index.html.br dist/wwwroot/index.html.gz
+
+      - name: Upload static site
+        uses: actions/upload-artifact@v7
+        with:
+          name: ovh-site
+          path: dist/wwwroot
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # The environment holds the host settings and the SSH key.
+    environment: ovh
+    env:
+      OVH_HOST: ${{ vars.OVH_HOST }}
+      OVH_USER: ${{ vars.OVH_USER }}
+    steps:
+      - name: Download static site
+        uses: actions/download-artifact@v8
+        with:
+          name: ovh-site
+          path: site
+
+      - name: Install SSH key and host key
+        env:
+          SSH_KEY: ${{ secrets.OVH_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.OVH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Copy files to the host
+        run: |
+          set -euo pipefail
+          # Refuse to run with an empty or root target: --delete would wipe the wrong folder.
+          case "$DEPLOY_PATH" in
+            /*/*) ;;
+            *) echo "DEPLOY_PATH must be an absolute path below the root: $DEPLOY_PATH" >&2; exit 1 ;;
+          esac
+          test -f site/index.html || { echo "site/index.html missing from the build" >&2; exit 1; }
+
+          SSH_OPTS="-i $HOME/.ssh/deploy_key -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          ssh $SSH_OPTS "$OVH_USER@$OVH_HOST" "mkdir -p '$DEPLOY_PATH'"
+          rsync -rltz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e "ssh $SSH_OPTS" site/ "$OVH_USER@$OVH_HOST:$DEPLOY_PATH/"
+
+      - name: Verify the copy
+        run: |
+          set -euo pipefail
+          SSH_OPTS="-i $HOME/.ssh/deploy_key -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          # A checksum dry run lists every file that still differs from the build. Expect none.
+          DIFF=$(rsync -rcni --delete -e "ssh $SSH_OPTS" site/ "$OVH_USER@$OVH_HOST:$DEPLOY_PATH/")
+          if [ -n "$DIFF" ]; then
+            echo "Host copy differs from the build:" >&2
+            echo "$DIFF" >&2
+            exit 1
+          fi
+          echo "Deployed to $OVH_HOST:$DEPLOY_PATH"
+
+      - name: Remove key material
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
