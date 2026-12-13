@@ -18,7 +18,4 @@ app.UseStaticFiles(staticFiles);
 // Every other path is a client-side route: send it to index.html.
 app.MapFallbackToFile("index.html", staticFiles);
 
-app.Run();
-
-// Makes the entry point visible to WebApplicationFactory<Program> in the test project.
-public partial class Program;
+await app.RunAsync();

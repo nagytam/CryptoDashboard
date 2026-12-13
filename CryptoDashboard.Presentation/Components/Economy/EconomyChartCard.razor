@@ -215,7 +215,9 @@
     /// <summary>The right-hand percent axis carries the inflation and the yields, so its title names the lines shown.</summary>
     private string PercentAxisTitle => Selection.Inflation && Selection.RiskFree
         ? T("Inflation and yields (%)")
-        : Selection.RiskFree ? T("Yield (%)") : T("Inflation (%)");
+        : SinglePercentAxisTitle;
+
+    private string SinglePercentAxisTitle => Selection.RiskFree ? T("Yield (%)") : T("Inflation (%)");
 
     /// <summary>One colour per maturity, distinct from the colours of the other lines.</summary>
     private static string YieldColor(int years) => years switch

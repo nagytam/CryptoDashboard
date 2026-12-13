@@ -183,7 +183,7 @@ else
         BuildMatrix();
     }
 
-    private IEnumerable<(string Key, string Label)> Groups() =>
+    private static IEnumerable<(string Key, string Label)> Groups() =>
     [
         ("coins", T("Coins")),
         ("indices", T("Stock indices")),

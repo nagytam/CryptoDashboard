@@ -64,7 +64,7 @@ else
                             @onclick="() => _range = range">@SeriesRange.Label(range)</button>
                 }
             </div>
-            <RainbowChartView Prices="_visible" Fit="fit" AriaLabel="@T("The Bitcoin price with its rainbow bands over the chosen range")" />
+            <RainbowChartView Prices="Visible()" Fit="fit" AriaLabel="@T("The Bitcoin price with its rainbow bands over the chosen range")" />
             <p class="small text-muted mt-2 mb-0">
                 @F("The trend is fitted on the closing prices from {0}, the first day of the embedded history. The price axis is logarithmic, so equal distances are equal changes in percent.", _firstDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))
             </p>
@@ -152,17 +152,14 @@ else
     }
 
     /// <summary>The daily prices of the chosen range, oldest first.</summary>
-    private IReadOnlyList<(DateOnly Date, decimal Price)> _visible
+    private IReadOnlyList<(DateOnly Date, decimal Price)> Visible()
     {
-        get
+        if (_btc is null)
         {
-            if (_btc is null)
-            {
-                return [];
-            }
-
-            var start = SeriesRange.Start(_latestDate, _range);
-            return _btc.Candles.Where(candle => candle.Date >= start).Select(candle => (candle.Date, candle.Close)).ToList();
+            return [];
         }
+
+        var start = SeriesRange.Start(_latestDate, _range);
+        return _btc.Candles.Where(candle => candle.Date >= start).Select(candle => (candle.Date, candle.Close)).ToList();
     }
 }

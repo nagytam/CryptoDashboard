@@ -32,9 +32,9 @@ public sealed class EmbeddedCommodityPrices : ICommodityPrices
     private static IReadOnlyDictionary<string, IReadOnlyList<StockIndexCandle>> Load(Assembly assembly)
     {
         var history = new Dictionary<string, IReadOnlyList<StockIndexCandle>>(StringComparer.Ordinal);
-        foreach (var commodity in CommodityCatalog.All)
+        foreach (var code in CommodityCatalog.All.Select(commodity => commodity.Code))
         {
-            using var stream = assembly.GetManifestResourceStream($"commodities/{commodity.Code}.txt.gz");
+            using var stream = assembly.GetManifestResourceStream($"commodities/{code}.txt.gz");
             if (stream is null)
             {
                 continue;
@@ -45,7 +45,7 @@ public sealed class EmbeddedCommodityPrices : ICommodityPrices
             var candles = PriceHistoryCsv.ReadCandles(reader);
             if (candles.Count > 0)
             {
-                history[commodity.Code] = candles.Select(candle => new StockIndexCandle(candle.Date, candle.Close)).ToList();
+                history[code] = candles.Select(candle => new StockIndexCandle(candle.Date, candle.Close)).ToList();
             }
         }
 

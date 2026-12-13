@@ -36,7 +36,7 @@ public static class LiquidationStatistics
             .Reverse()
             .ToList();
         var columnOf = dates.Select((date, index) => (date, index)).ToDictionary(pair => pair.date, pair => pair.index);
-        var values = bands.Select(_ => (decimal[])new decimal[dates.Count]).ToArray();
+        var values = bands.Select(_ => new decimal[dates.Count]).ToArray();
 
         foreach (var row in selected)
         {

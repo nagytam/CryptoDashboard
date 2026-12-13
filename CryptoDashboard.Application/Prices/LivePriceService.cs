@@ -30,7 +30,7 @@ public sealed class LivePriceService
     private readonly ConcurrentDictionary<string, LiveTick> _latest = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Queue<LiveTick>> _history = new(StringComparer.Ordinal);
     private readonly Dictionary<string, LiveFeedState> _sourceStates = new(StringComparer.Ordinal);
-    private readonly object _gate = new();
+    private readonly Lock _gate = new();
 
     private CancellationTokenSource? _cancellation;
     private string[] _symbols = [];
@@ -52,14 +52,11 @@ public sealed class LivePriceService
     public LiveFeedState State { get; private set; } = LiveFeedState.Stopped;
 
     /// <summary>The state of each selected source, by name.</summary>
-    public IReadOnlyDictionary<string, LiveFeedState> SourceStates
+    public IReadOnlyDictionary<string, LiveFeedState> GetSourceStates()
     {
-        get
+        lock (_gate)
         {
-            lock (_gate)
-            {
-                return new Dictionary<string, LiveFeedState>(_sourceStates, StringComparer.Ordinal);
-            }
+            return new Dictionary<string, LiveFeedState>(_sourceStates, StringComparer.Ordinal);
         }
     }
 
@@ -112,12 +109,12 @@ public sealed class LivePriceService
             }
 
             // A history continues only for a symbol that was already streaming, not one that was stopped or is new.
-            foreach (var symbol in _history.Keys.ToList())
+            var ended = _history.Keys
+                .Where(symbol => !wantedSymbols.Contains(symbol, StringComparer.Ordinal) || !_symbols.Contains(symbol, StringComparer.Ordinal))
+                .ToList();
+            foreach (var symbol in ended)
             {
-                if (!wantedSymbols.Contains(symbol, StringComparer.Ordinal) || !_symbols.Contains(symbol, StringComparer.Ordinal))
-                {
-                    _history.Remove(symbol);
-                }
+                _history.Remove(symbol);
             }
 
             _symbols = wantedSymbols;
@@ -265,14 +262,22 @@ public sealed class LivePriceService
     }
 
     /// <summary>Recomputes <see cref="State"/> from the sources and raises <see cref="Changed"/> when it moves. Call under the lock.</summary>
+    private static LiveFeedState AggregateOf(List<LiveFeedState> states)
+    {
+        if (states.Count == 0)
+        {
+            return LiveFeedState.Stopped;
+        }
+
+        // The best state of any source wins.
+        LiveFeedState[] byPriority = [LiveFeedState.Live, LiveFeedState.Reconnecting, LiveFeedState.Connecting];
+        return byPriority.Where(states.Contains).DefaultIfEmpty(LiveFeedState.Failed).First();
+    }
+
     private void SetAggregateState()
     {
         var states = _sourceStates.Values.ToList();
-        var state = states.Count == 0 ? LiveFeedState.Stopped
-            : states.Contains(LiveFeedState.Live) ? LiveFeedState.Live
-            : states.Contains(LiveFeedState.Reconnecting) ? LiveFeedState.Reconnecting
-            : states.Contains(LiveFeedState.Connecting) ? LiveFeedState.Connecting
-            : LiveFeedState.Failed;
+        var state = AggregateOf(states);
 
         if (State == state)
         {

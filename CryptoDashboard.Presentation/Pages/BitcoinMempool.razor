@@ -154,7 +154,7 @@ else
 
     private decimal? Latest(MempoolMetric metric) => SeriesRange.Latest(_days, day => MempoolMetrics.ValueOf(day, metric));
 
-    private string Cell(MempoolMetric metric, BitcoinMempoolDay day) =>
+    private static string Cell(MempoolMetric metric, BitcoinMempoolDay day) =>
         MempoolMetrics.ValueOf(day, metric) is { } value ? Format(metric, value) : "–";
 
     private static string Count(decimal? value) => value is { } number ? number.ToString("#,##0", CultureInfo.CurrentCulture) : "–";

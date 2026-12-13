@@ -50,7 +50,7 @@ public sealed class AssistantService(
             foreach (var call in calls)
             {
                 onToolCalled?.Invoke(call.Function.Name);
-                var result = await RunToolAsync(call, cancellationToken);
+                var result = await RunToolAsync(call);
                 history.Add(ChatMessage.ToolResult(call.Id, result));
             }
         }
@@ -60,7 +60,7 @@ public sealed class AssistantService(
             options.MaxToolRounds);
     }
 
-    private async Task<string> RunToolAsync(ToolCall call, CancellationToken cancellationToken)
+    private async Task<string> RunToolAsync(ToolCall call)
     {
         if (!_toolsByName.TryGetValue(call.Function.Name, out var tool))
         {

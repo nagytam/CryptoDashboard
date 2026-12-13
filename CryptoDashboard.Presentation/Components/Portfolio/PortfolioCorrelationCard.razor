@@ -159,7 +159,7 @@
             : PortfolioCorrelation.Correlate(Holdings, instrument, _days);
     }
 
-    private string StrengthText(CorrelationStrength strength) => strength switch
+    private static string StrengthText(CorrelationStrength strength) => strength switch
     {
         CorrelationStrength.Strong => T("Strong"),
         CorrelationStrength.Moderate => T("Moderate"),

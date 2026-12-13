@@ -153,7 +153,7 @@ public class LivePriceServiceTests
         service.Changed += () => changes++;
 
         service.Subscribe(["BTCUSDT"], [Binance, Kraken]);
-        await WaitUntilAsync(() => service.SourceStates.Values.All(state => state == LiveFeedState.Live));
+        await WaitUntilAsync(() => service.GetSourceStates().Values.All(state => state == LiveFeedState.Live));
 
         Assert.AreEqual(1, binance.Requests.Count);
         Assert.AreEqual(1, kraken.Requests.Count);
@@ -174,7 +174,7 @@ public class LivePriceServiceTests
         await WaitUntilAsync(() => kraken.Requests.Count >= 1);
 
         Assert.AreEqual(0, binance.Requests.Count);
-        Assert.IsFalse(service.SourceStates.ContainsKey(Binance));
+        Assert.IsFalse(service.GetSourceStates().ContainsKey(Binance));
 
         service.Stop();
     }
@@ -196,9 +196,9 @@ public class LivePriceServiceTests
         var service = new LivePriceService([failing, binance]);
 
         service.Subscribe(["BTCUSDT"], [Kraken, Binance]);
-        await WaitUntilAsync(() => service.SourceStates[Kraken] == LiveFeedState.Failed && service.State == LiveFeedState.Live);
+        await WaitUntilAsync(() => service.GetSourceStates()[Kraken] == LiveFeedState.Failed && service.State == LiveFeedState.Live);
 
-        Assert.AreEqual(LiveFeedState.Live, service.SourceStates[Binance]);
+        Assert.AreEqual(LiveFeedState.Live, service.GetSourceStates()[Binance]);
 
         service.Stop();
     }
@@ -269,7 +269,7 @@ public class LivePriceServiceTests
         service.Subscribe(["BTCUSDT"], [Binance]);
         feed.DropConnection();
 
-        Assert.AreEqual(LiveFeedState.Reconnecting, service.SourceStates[Binance]);
+        Assert.AreEqual(LiveFeedState.Reconnecting, service.GetSourceStates()[Binance]);
         Assert.AreEqual(LiveFeedState.Reconnecting, service.State);
 
         service.Stop();
@@ -287,7 +287,7 @@ public class LivePriceServiceTests
         service.Restart();
         await WaitUntilAsync(() => feed.Requests.Count == 2);
 
-        Assert.AreEqual(LiveFeedState.Connecting, service.SourceStates[Binance]);
+        Assert.AreEqual(LiveFeedState.Connecting, service.GetSourceStates()[Binance]);
         CollectionAssert.AreEqual(new[] { "BTCUSDT" }, feed.Requests[1].ToArray());
 
         service.Stop();

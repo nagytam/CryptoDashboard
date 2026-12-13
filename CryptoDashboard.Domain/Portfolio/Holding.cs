@@ -79,12 +79,15 @@ public static class HoldingRules
     /// The currency the holding's price is quoted in: a custom holding's own currency, the exchange currency of a
     /// feed-priced stock, and US dollars for a coin.
     /// </summary>
-    public static string PriceCurrency(Holding holding) =>
-        holding.IsCustom
-            ? holding.Currency
-            : holding.Kind == HoldingKind.Stock
-                ? StockCurrencies.Of(holding.Symbol)
-                : CurrencyConversion.HubCurrency;
+    public static string PriceCurrency(Holding holding)
+    {
+        if (holding.IsCustom)
+        {
+            return holding.Currency;
+        }
+
+        return holding.Kind == HoldingKind.Stock ? StockCurrencies.Of(holding.Symbol) : CurrencyConversion.HubCurrency;
+    }
 
     /// <summary>
     /// The values an entry field suggests: the distinct non-blank ones, trimmed and in alphabetical order, so a name

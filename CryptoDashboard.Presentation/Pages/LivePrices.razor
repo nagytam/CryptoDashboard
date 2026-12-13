@@ -189,9 +189,7 @@ else
     private void ReadLatest()
     {
         _history = PriceFeed.History(_symbol);
-        _tick = _history.Count > 0
-            ? _history[^1]
-            : PriceFeed.Latest.TryGetValue(_symbol, out var latest) ? latest : null;
+        _tick = _history.Count > 0 ? _history[^1] : PriceFeed.Latest.GetValueOrDefault(_symbol);
         _lastTick = _tick is null
             ? T("n/a")
             : _tick.EventTimeUtc.ToString("HH:mm:ss", CultureInfo.InvariantCulture) + " UTC";
@@ -250,12 +248,17 @@ else
             var change = previous is null ? (decimal?)null : tick.Price - previous.Price;
             var sign = change is null ? 0 : Math.Sign(change.Value);
 
+            var changeText = T("n/a");
+            if (change is not null)
+            {
+                decimal? fraction = previous!.Price == 0 ? null : change / previous.Price;
+                changeText = SignedPrice(change.Value) + "  " + SignedPercent(fraction);
+            }
+
             _rows.Add(new TickRow(
                 tick.EventTimeUtc.ToString("HH:mm:ss", CultureInfo.InvariantCulture),
                 FormatPrice(tick.Price),
-                change is null
-                    ? T("n/a")
-                    : SignedPrice(change.Value) + "  " + SignedPercent(previous!.Price == 0 ? null : change / previous.Price),
+                changeText,
                 tick.Source,
                 IconFor(sign),
                 ColorClass(sign)));
@@ -287,7 +290,7 @@ else
         PriceFeed.State, _symbol.Length > 0 && _sources.Count > 0, _tick is not null, AgeSeconds(), StaleAfterSeconds);
 
     private (string Kind, string Text) StateOf(string sourceName) =>
-        PriceFeed.SourceStates.TryGetValue(sourceName, out var state)
+        PriceFeed.GetSourceStates().TryGetValue(sourceName, out var state)
             ? state switch
             {
                 LiveFeedState.Live => ("live", T("live")),

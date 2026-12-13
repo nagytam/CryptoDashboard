@@ -76,7 +76,7 @@
                             @onclick="() => _range = timeframe">@TimeframeLabel(timeframe)</button>
                 }
             </div>
-            <SeriesLineChart Points="_chartPoints" AriaLabel="@F("{0} closes over the chosen range", _selected.Name)" />
+            <SeriesLineChart Points="ChartPoints()" AriaLabel="@F("{0} closes over the chosen range", _selected.Name)" />
             <p class="small text-muted mt-2 mb-0">
                 @F("The daily close of the {0} futures contract, in {1} per {2}. Weekends and holidays have no close.", _selected.Name, _selected.Currency, _selected.Unit)
             </p>
@@ -101,7 +101,7 @@
 
     private IReadOnlyList<StockIndexCandle> _selectedCandles => CandlesOf(_selected);
 
-    private IReadOnlyList<SeriesPoint> _chartPoints => _selectedCandles.Count == 0 ? [] : _selectedCandles
+    private IReadOnlyList<SeriesPoint> ChartPoints() => _selectedCandles.Count == 0 ? [] : _selectedCandles
         .Where(candle => candle.Date >= Start(_selectedCandles[^1].Date, _range))
         .Select(candle => new SeriesPoint(candle.Date, candle.Close))
         .ToList();

@@ -55,6 +55,7 @@ public sealed class BrowserNotifications(IJSRuntime js) : IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
+            // The browser is gone, and the module with it.
         }
     }
 }

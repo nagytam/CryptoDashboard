@@ -89,10 +89,10 @@ internal sealed partial class SaronMortgageOfferingsUpdater(HttpClient http)
         }
 
         var offers = new List<SaronOffer>();
-        foreach (Match item in OfferRegex().Matches(body))
+        foreach (var groups in OfferRegex().Matches(body).Select(item => item.Groups))
         {
-            var name = item.Groups[1].Value.Trim();
-            var rate = decimal.Parse(item.Groups[2].Value, NumberStyles.Float, CultureInfo.InvariantCulture);
+            var name = groups[1].Value.Trim();
+            var rate = decimal.Parse(groups[2].Value, NumberStyles.Float, CultureInfo.InvariantCulture);
             var (provider, product) = Split(name);
             offers.Add(new SaronOffer(provider, product, rate));
         }

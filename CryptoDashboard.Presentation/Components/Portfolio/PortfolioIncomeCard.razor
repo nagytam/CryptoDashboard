@@ -239,7 +239,7 @@
         StateHasChanged();
     }
 
-    private string KindLabel(IncomeKind kind) => kind switch
+    private static string KindLabel(IncomeKind kind) => kind switch
     {
         IncomeKind.Dividend => T("Dividend"),
         IncomeKind.Interest => T("Interest"),

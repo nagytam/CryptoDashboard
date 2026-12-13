@@ -11,7 +11,7 @@ public static class GrowthStatistics
         points
             .GroupBy(point => new DateOnly(point.Date.Year, point.Date.Month, 1))
             .OrderBy(group => group.Key)
-            .Select(group => (group.Key, group.MaxBy(point => point.Date)!.Value))
+            .Select(group => (group.Key, group.MaxBy(point => point.Date).Value))
             .ToList();
 
     /// <summary>

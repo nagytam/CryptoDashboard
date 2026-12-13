@@ -7,8 +7,13 @@ public static class StockCurrencies
     /// Swiss francs for a SIX ticker (".SW"), forints for a Budapest ticker (".BD"), US dollars otherwise. The stock
     /// data feed stores every stock in US dollars, so this is the currency the price was converted from.
     /// </summary>
-    public static string Of(string symbol) =>
-        symbol.EndsWith(".SW", StringComparison.Ordinal) ? "CHF"
-        : symbol.EndsWith(".BD", StringComparison.Ordinal) ? "HUF"
-        : "USD";
+    public static string Of(string symbol)
+    {
+        if (symbol.EndsWith(".SW", StringComparison.Ordinal))
+        {
+            return "CHF";
+        }
+
+        return symbol.EndsWith(".BD", StringComparison.Ordinal) ? "HUF" : "USD";
+    }
 }

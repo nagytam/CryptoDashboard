@@ -28,20 +28,45 @@ public static class LiveFormat
 
     /// <summary>The colour of a move: green up, red down, muted when the price did not move.</summary>
     public static string ColorClass(int sign) =>
-        sign > 0 ? "text-success" : sign < 0 ? "text-danger" : "text-muted";
+        sign switch
+        {
+            > 0 => "text-success",
+            < 0 => "text-danger",
+            _ => "text-muted",
+        };
 
     public static string IconFor(int sign) =>
-        sign > 0 ? "up" : sign < 0 ? "down" : "flat";
+        sign switch
+        {
+            > 0 => "up",
+            < 0 => "down",
+            _ => "flat",
+        };
 
     /// <summary>The flash that runs once when a price moves. The element is keyed by the tick, so each tick replays it.</summary>
     public static string FlashClass(int sign) =>
-        sign > 0 ? "live-flash-up" : sign < 0 ? "live-flash-down" : "";
+        sign switch
+        {
+            > 0 => "live-flash-up",
+            < 0 => "live-flash-down",
+            _ => "",
+        };
 
     public static string TrendClass(int sign, string prefix) =>
-        sign > 0 ? prefix + "up" : sign < 0 ? prefix + "down" : prefix + "flat";
+        sign switch
+        {
+            > 0 => prefix + "up",
+            < 0 => prefix + "down",
+            _ => prefix + "flat",
+        };
 
     public static string TrendColor(int sign) =>
-        sign > 0 ? UpColor : sign < 0 ? DownColor : FlatColor;
+        sign switch
+        {
+            > 0 => UpColor,
+            < 0 => DownColor,
+            _ => FlatColor,
+        };
 
     /// <summary>
     /// A price axis format with enough decimals for the spacing of its ticks, so a coin priced at 0.00001234

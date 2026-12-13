@@ -26,12 +26,8 @@ public static class KrakenTickerParser
                 return null;
             }
 
-            foreach (var item in data.EnumerateArray())
-            {
-                return Map(item);
-            }
-
-            return null;
+            var items = data.EnumerateArray();
+            return items.MoveNext() ? Map(items.Current) : null;
         }
         catch (Exception exception) when (exception is JsonException or FormatException or KeyNotFoundException
                                               or InvalidOperationException or InvalidCastException or OverflowException)

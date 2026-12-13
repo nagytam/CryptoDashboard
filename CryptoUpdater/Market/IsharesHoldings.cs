@@ -59,7 +59,8 @@ internal static class IsharesHoldings
         var cells = new List<string>();
         var cell = new StringBuilder();
         var quoted = false;
-        for (var i = 0; i < line.Length; i++)
+        var i = 0;
+        while (i < line.Length)
         {
             var c = line[i];
             if (quoted)
@@ -91,6 +92,8 @@ internal static class IsharesHoldings
             {
                 cell.Append(c);
             }
+
+            i++;
         }
 
         cells.Add(cell.ToString());

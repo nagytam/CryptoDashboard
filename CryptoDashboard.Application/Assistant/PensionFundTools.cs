@@ -35,11 +35,13 @@ public sealed class GetPensionFundRatesTool(IPensionFundRates rates, TimeProvide
         var inForce = bvg.LastOrDefault(entry => entry.Year <= currentYear);
         var next = bvg.FirstOrDefault(entry => entry.Year == currentYear + 1);
 
+        var nextRate = next is null ? "." : $", {next.Year}: {Percent(next.RatePercent)}.";
+
         var header = $"{result.SourceName} as of {PriceTools.Date(result.AsOf)}. " +
                      (inForce is null
                          ? "No BVG minimum rate is listed for the current year."
                          : $"BVG minimum rate in {inForce.Year}: {Percent(inForce.RatePercent)}" +
-                           (next is null ? "." : $", {next.Year}: {Percent(next.RatePercent)}."));
+                           nextRate);
 
         var averageRows = result.Averages
             .Where(entry => year is null || entry.Year == (int)year)

@@ -120,7 +120,7 @@ public static class StrategyDisplay
         StrategyKind.BuyAndHold,
     ];
 
-    public static readonly Dictionary<StrategyKind, string> Colors = new()
+    public static readonly IReadOnlyDictionary<StrategyKind, string> Colors = new Dictionary<StrategyKind, string>
     {
         [StrategyKind.SmaCrossover] = "#1565d8",
         [StrategyKind.RsiMeanReversion] = "#0e7c86",

@@ -165,7 +165,7 @@ else
     /// <summary>One fund: its last report, and its flow over the latest pair of reports and over all of them.</summary>
     private sealed record FundRow(string Ticker, SpotBitcoinEtfHolding Last, SpotBitcoinEtfFlow? Latest, decimal? CumulativeUsd);
 
-    private sealed record DayTotal(DateOnly Date, decimal? Usd);
+    private sealed record DayTotal(DateOnly Date, decimal? NetFlowUsd);
 
     protected override void OnInitialized()
     {
@@ -206,7 +206,7 @@ else
     }
 
     private IReadOnlyList<SeriesPoint> _totalPoints =>
-        SeriesRange.Points(_dailyTotals, day => day.Date, day => day.Usd, _range);
+        SeriesRange.Points(_dailyTotals, day => day.Date, day => day.NetFlowUsd, _range);
 
     private static string Usd(decimal? value) => value is { } number ? MarketFormat.Billions(number) : "–";
 

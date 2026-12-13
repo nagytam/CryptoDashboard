@@ -64,7 +64,7 @@ else
                 </div>
             </div>
 
-            <SeriesLineChart Points="_points" Logarithmic="IsLogarithmic(_metric)" Format="v => Format(_metric, v)" AriaLabel="@F("{0} over the chosen range", Label(_metric))" />
+            <SeriesLineChart Points="Points()" Logarithmic="IsLogarithmic(_metric)" Format="v => Format(_metric, v)" AriaLabel="@F("{0} over the chosen range", Label(_metric))" />
             <p class="small text-muted mt-2 mb-0">
                 @(IsLogarithmic(_metric)
                     ? T("This chart is on a logarithmic scale, because the hash rate and the difficulty have grown by many times over the years.")
@@ -130,7 +130,7 @@ else
 
     protected override void OnInitialized() => _days = Network.History;
 
-    private IReadOnlyList<SeriesPoint> _points => _days.Count == 0 ? [] : _days
+    private IReadOnlyList<SeriesPoint> Points() => _days.Count == 0 ? [] : _days
         .Where(day => day.Date >= Start(_days[^1].Date, _range))
         .Select(day => BitcoinNetworkMetrics.ValueOf(day, _metric) is { } value ? new SeriesPoint(day.Date, value) : null)
         .OfType<SeriesPoint>()
@@ -167,7 +167,7 @@ else
         _ => T("Active addresses"),
     };
 
-    private string Cell(BitcoinNetworkMetric metric, BitcoinNetworkDay day) =>
+    private static string Cell(BitcoinNetworkMetric metric, BitcoinNetworkDay day) =>
         BitcoinNetworkMetrics.ValueOf(day, metric) is { } value ? Format(metric, value) : "–";
 
     /// <summary>A value in the unit the page shows it in: exahashes per second, trillions, or a count or amount.</summary>

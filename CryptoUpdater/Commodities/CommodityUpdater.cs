@@ -20,16 +20,16 @@ internal sealed class CommodityUpdater(string directory, SymbolHistoryUpdater hi
         var changed = false;
         var failures = 0;
 
-        foreach (var commodity in CommodityCatalog.All)
+        foreach (var code in CommodityCatalog.All.Select(commodity => commodity.Code))
         {
             try
             {
-                changed |= await historyUpdater.UpdateAsync(candleSource, commodity.Code, directory, startDate, today);
+                changed |= await historyUpdater.UpdateAsync(candleSource, code, directory, startDate, today);
             }
             catch (Exception ex)
             {
                 failures++;
-                Console.Error.WriteLine($"[commodities {commodity.Code}] failed: {ex.Message}");
+                Console.Error.WriteLine($"[commodities {code}] failed: {ex.Message}");
             }
 
             await Task.Delay(DelayBetweenSeriesMilliseconds);

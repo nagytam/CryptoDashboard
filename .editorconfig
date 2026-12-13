@@ -1,0 +1,11 @@
+root = true
+
+[*.{cs,razor}]
+# S1075 (hardcoded URI): the addresses of the public data sources are fixed on purpose.
+dotnet_diagnostic.S1075.severity = none
+# S3220 (call partially matches a 'params' overload): the calls bind to the intended overload, mostly in the Open XML SDK.
+dotnet_diagnostic.S3220.severity = none
+
+[CryptoUpdater/**.cs]
+# S6966 (await the async overload): the updater writes to the console and reads in-memory text, where async gains nothing.
+dotnet_diagnostic.S6966.severity = none

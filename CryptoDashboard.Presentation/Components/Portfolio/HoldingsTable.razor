@@ -145,17 +145,17 @@
         line.Cost is { } cost && cost > 0 && line.ProfitLoss is { } profit ? profit / cost * 100m : null;
 
     // The heading of a row: the ticker for a holding priced from the feed, the name the user gave a custom one.
-    private string Title(Holding holding) =>
+    private static string Title(Holding holding) =>
         holding.IsCustom ? holding.Name ?? "" : PersonalText.Ticker(holding.Symbol);
 
-    private string KindLabel(HoldingKind kind) => kind switch
+    private static string KindLabel(HoldingKind kind) => kind switch
     {
         HoldingKind.Stock => T("Stock"),
         HoldingKind.Fund => T("Fund"),
         _ => T("Coin"),
     };
 
-    private string PriceLabel(HoldingPrice price)
+    private static string PriceLabel(HoldingPrice price)
     {
         if (price.IsManual)
         {

@@ -11,15 +11,18 @@ internal sealed record UpdaterOptions(string OutputDirectory, DateOnly StartDate
         var outputDir = "CryptoDashboard.Infrastructure/Data";
         var startDate = new DateOnly(2020, 1, 1);
 
-        for (var i = 0; i < args.Length; i++)
+        var i = 0;
+        while (i < args.Length)
         {
             switch (args[i])
             {
                 case "--output" when i + 1 < args.Length:
-                    outputDir = args[++i];
+                    outputDir = args[i + 1];
+                    i += 2;
                     break;
                 case "--start" when i + 1 < args.Length:
-                    startDate = DateOnly.ParseExact(args[++i], "yyyy-MM-dd", CultureInfo.InvariantCulture);
+                    startDate = DateOnly.ParseExact(args[i + 1], "yyyy-MM-dd", CultureInfo.InvariantCulture);
+                    i += 2;
                     break;
                 default:
                     options = null!;

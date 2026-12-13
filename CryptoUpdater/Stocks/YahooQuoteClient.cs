@@ -106,12 +106,15 @@ internal sealed class YahooQuoteClient(HttpClient http)
 
     // A money figure in its currency, converted to US dollars on the day. US dollars are kept as they are. A currency
     // without a rate leaves the figure unknown, rather than stored as dollars or dropping the company from the ranking.
-    private static decimal? ToUsd(decimal? value, string currency, DateOnly day, FxRates rates) =>
-        value is not { } amount || !rates.Supports(currency)
-            ? null
-            : currency == "USD"
-                ? amount
-                : Math.Round(amount * rates.UsdPerUnit(currency, day), 4);
+    private static decimal? ToUsd(decimal? value, string currency, DateOnly day, FxRates rates)
+    {
+        if (value is not { } amount || !rates.Supports(currency))
+        {
+            return null;
+        }
+
+        return currency == "USD" ? amount : Math.Round(amount * rates.UsdPerUnit(currency, day), 4);
+    }
 
     private async Task<string> GetCrumbAsync()
     {
@@ -121,9 +124,7 @@ internal sealed class YahooQuoteClient(HttpClient http)
         }
 
         // The cookie comes with this response. Its status is not checked: the answer is a 404 page with the cookie set.
-        using (await http.GetAsync(CookieUrl))
-        {
-        }
+        (await http.GetAsync(CookieUrl)).Dispose();
 
         using var response = await http.GetAsync(CrumbUrl);
         response.EnsureSuccessStatusCode();

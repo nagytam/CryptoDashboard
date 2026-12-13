@@ -50,8 +50,13 @@ internal static class StockUniverse
     /// The currency a candidate is quoted in: Swiss francs for a SIX ticker (".SW"), forints for a Budapest ticker (".BD"),
     /// US dollars otherwise.
     /// </summary>
-    public static string CurrencyOf(string symbol) =>
-        symbol.EndsWith(".SW", StringComparison.Ordinal) ? "CHF"
-        : symbol.EndsWith(".BD", StringComparison.Ordinal) ? "HUF"
-        : "USD";
+    public static string CurrencyOf(string symbol)
+    {
+        if (symbol.EndsWith(".SW", StringComparison.Ordinal))
+        {
+            return "CHF";
+        }
+
+        return symbol.EndsWith(".BD", StringComparison.Ordinal) ? "HUF" : "USD";
+    }
 }
