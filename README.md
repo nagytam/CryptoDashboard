@@ -169,6 +169,7 @@ The browser client speaks the OpenAI chat shape (messages and tools in, a messag
   `get_rate_decisions`, `get_exchange_rate`, `get_country_risk_free_rates`.
 - Stocks: `list_stocks`, `get_stock`.
 - Holders: `get_largest_holders`, `get_institutional_holders`.
+- Bitcoin treasury companies: `get_bitcoin_treasury_companies`.
 - Crypto policy: `get_crypto_regulation`, `get_bank_crypto_policies`.
 - Pillar 3a: `get_pillar3a_rates`.
 - Pension funds: `get_pension_fund_rates`.
@@ -292,6 +293,14 @@ sources are in `CryptoUpdater/Market/`, run by `MarketDataUpdater`). A failed so
 
 - **Mining pools and difficulty** (`/mining`): each pool's share of the blocks of the last seven days, the Nakamoto coefficient and the share of the three largest pools, and the difficulty adjustment in progress (progress, expected change and retarget date), from mempool.space. The files are `mining/MiningPools.txt.gz` (one row per pool and day, replaced in full each run) and `mining/DifficultyAdjustment.txt.gz`. The Nakamoto coefficient is the fewest pools that together found more than half the blocks.
 
+- **Bitcoin treasury companies** (`/bitcoin-treasuries`): the companies that hold bitcoin on their balance sheets. The holdings,
+  the share of the supply and the value of the bitcoin held come from CoinGecko's public treasury list on every run; the stock
+  figures (share price, market capitalization, shares outstanding, 52-week range and the change on the day) come from Yahoo Finance
+  once a day, at the first run of the UTC day. The file is `treasuries/BitcoinTreasuryCompanies.txt.gz`, one row per company and day,
+  and the updater is `CryptoUpdater/Treasuries/BitcoinTreasuryUpdater.cs`. The page shows the mNAV (the market capitalization divided
+  by the value of the bitcoin held) and the cost per bitcoin, when the company reports what it paid. Yen, pounds, Canadian dollars and
+  Australian dollars are converted through the FRED series in `fx/`; a company in another currency keeps its currency and its dollar
+  figures stay empty. A company Yahoo cannot quote gets no stock figures, and that does not fail the run.
 - **Stock exchanges** (`/stock-exchanges`): the stock exchanges of the world ranked by the domestic market capitalization of their listed companies, with the regional totals, and the latest levels of the most important indices from the stock indices feed. The exchange figures are a snapshot from the World Federation of Exchanges (end of May 2026) kept in `CryptoDashboard.Presentation/Services/StockExchangeCatalog.cs`, and must be updated by hand when the federation publishes a new month.
 
 Not built: the token unlock schedules (the DefiLlama emissions API needs a paid plan).

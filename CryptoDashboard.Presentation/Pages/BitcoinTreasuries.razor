@@ -1,0 +1,178 @@
+@using System.Globalization
+@using CryptoDashboard.Application.Treasuries
+@using CryptoDashboard.Domain.Treasuries
+@using CryptoDashboard.Services
+@page "/bitcoin-treasuries"
+@inject IBitcoinTreasuryCompanies Companies
+
+<PageTitle>@T("Bitcoin treasury companies") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Stocks and commodities")</span>
+    <h1 data-testid="@TestIds.BitcoinTreasuriesHeading">@T("Bitcoin treasury companies")</h1>
+    <p class="page-lead">
+        @T("The companies that hold bitcoin on their balance sheets: how much they hold, what it is worth, and how the market value of their shares compares with it.")
+    </p>
+    @if (_latest.Count > 0)
+    {
+        <p class="small text-muted" data-testid="@TestIds.BitcoinTreasuriesAsOf">@F("Holdings and market figures as of {0}.", _asOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_latest.Count == 0)
+{
+    <div class="alert alert-warning">@T("No bitcoin treasury company figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4" data-testid="@TestIds.BitcoinTreasuriesSummary">
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="small text-muted">@T("Companies")</div>
+                    <div class="h4 mb-0">@_summary.Companies.ToString("#,##0", CultureInfo.CurrentCulture)</div>
+                    <div class="small text-muted">@T("Listed in CoinGecko's public treasury list")</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="small text-muted">@T("Bitcoin held")</div>
+                    <div class="h4 mb-0">@MarketFormat.Number(_summary.TotalHoldings, "#,##0") BTC</div>
+                    <div class="small text-muted">@F("{0} of the bitcoin supply", Share(_summary.TotalSupplyShare))</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="small text-muted">@T("Value of the bitcoin held")</div>
+                    <div class="h4 mb-0">@MarketFormat.Billions(_summary.TotalValueUsd)</div>
+                    @if (_summary.TotalHoldings > 0m)
+                    {
+                        <div class="small text-muted">@F("{0} per bitcoin", MarketFormat.Usd(_summary.TotalValueUsd / _summary.TotalHoldings, "#,##0"))</div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="small text-muted">@T("Median mNAV")</div>
+                    <div class="h4 mb-0">@(_summary.MedianMarketToNav is { } median ? median.ToString("0.00", CultureInfo.CurrentCulture) : "–")</div>
+                    <div class="small text-muted">@T("Market value divided by the value of the bitcoin held")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5">@T("Companies")</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0" data-testid="@TestIds.BitcoinTreasuriesTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">@T("Rank")</th>
+                            <th scope="col">@T("Company")</th>
+                            <th scope="col" class="text-end">@T("Bitcoin held")</th>
+                            <th scope="col" class="text-end">@T("Change since the previous day")</th>
+                            <th scope="col" class="text-end">@T("Share of the supply")</th>
+                            <th scope="col" class="text-end">@T("Value of the bitcoin")</th>
+                            <th scope="col" class="text-end">@T("Cost per bitcoin")</th>
+                            <th scope="col" class="text-end">@T("Gain on cost")</th>
+                            <th scope="col" class="text-end">@T("Share price")</th>
+                            <th scope="col" class="text-end">@T("Change on the day")</th>
+                            <th scope="col" class="text-end">@T("Market capitalization")</th>
+                            <th scope="col" class="text-end">mNAV</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (var index = 0; index < _latest.Count; index++)
+                        {
+                            var row = _latest[index];
+                            <tr>
+                                <td>@(index + 1)</td>
+                                <th scope="row">
+                                    @row.Name
+                                    <div class="small text-muted">@row.Symbol · @row.Country</div>
+                                </th>
+                                <td class="text-end">@MarketFormat.Number(row.Holdings, "#,##0.##")</td>
+                                <td class="text-end">@SignedCoins(_changes[row.Symbol])</td>
+                                <td class="text-end">@(row.SupplyShare is { } supply ? Share(supply) : "–")</td>
+                                <td class="text-end">@Compact(row.CurrentValueUsd)</td>
+                                <td class="text-end">@(row.AverageCostUsd is { } cost ? MarketFormat.Usd(cost, "#,##0") : "–")</td>
+                                <td class="text-end">@MarketFormat.Percent(row.UnrealizedGainPercent)</td>
+                                <td class="text-end">@(row.PriceUsd is { } price ? MarketFormat.Usd(price) : "–")</td>
+                                <td class="text-end">@MarketFormat.Percent(row.ChangePercent)</td>
+                                <td class="text-end">@Compact(row.MarketCapUsd)</td>
+                                <td class="text-end">@(row.MarketToNav is { } ratio ? ratio.ToString("0.00", CultureInfo.CurrentCulture) : "–")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+                @T("Holdings are the bitcoin each company reports, from CoinGecko's public list of companies that hold bitcoin. The list is updated by CoinGecko and can lag a company's latest filing. The change is against the company's previous stored day, so it is empty for a company with one day of history.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The value is the bitcoin held at the bitcoin price of the day. The cost per bitcoin and the gain on cost come from the amount the company reports it paid, so they are empty when that is not reported.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The share prices, the market capitalization and the change on the day are Yahoo Finance's figures from the first update of the day, in US dollars at the exchange rates of the Federal Reserve. A figure is empty for a company Yahoo does not quote and for a currency without an exchange rate in the app.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("mNAV is the market capitalization divided by the value of the bitcoin held. Above 1 the shares cost more than the bitcoin they hold; below 1 they cost less. It is a ratio, not a valuation.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("For a company whose business is mainly something other than bitcoin, such as Tesla, the ratio is very large and says little about its bitcoin.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("Sources:") <a href="https://www.coingecko.com/en/api/treasuries" target="_blank" rel="noopener noreferrer">CoinGecko</a><span class="visually-hidden">@T("(opens in a new tab)")</span>,
+                <a href="https://finance.yahoo.com/" target="_blank" rel="noopener noreferrer">Yahoo Finance</a><span class="visually-hidden">@T("(opens in a new tab)")</span>.
+                @T("This page is not investment advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<BitcoinTreasuryCompanyDay> _latest = [];
+
+    private IReadOnlyDictionary<string, decimal?> _changes = new Dictionary<string, decimal?>();
+
+    private BitcoinTreasurySummary _summary = new(0, 0m, 0m, 0m, null);
+
+    private DateOnly _asOf;
+
+    protected override void OnInitialized()
+    {
+        var history = Companies.History;
+        _latest = BitcoinTreasuryMetrics.Latest(history);
+        _changes = _latest.ToDictionary(
+            row => row.Symbol,
+            row => BitcoinTreasuryMetrics.HoldingsChange(history.Where(day => day.Symbol == row.Symbol)),
+            StringComparer.Ordinal);
+        _summary = BitcoinTreasuryMetrics.Summarize(_latest);
+        _asOf = history.Count == 0 ? default : history.Max(day => day.Date);
+    }
+
+    // A share of the supply in percent, with enough decimals for the small holders.
+    private static string Share(decimal percent) =>
+        percent.ToString("0.00", CultureInfo.CurrentCulture) + " %";
+
+    // Coins held are shown with the sign of the change, or a dash when there is no earlier day.
+    private static string SignedCoins(decimal? change) =>
+        change is { } value ? value.ToString("+#,##0.##;-#,##0.##;0", CultureInfo.CurrentCulture) : "–";
+
+    // A large dollar amount in billions, millions or plain dollars, so that a small company's value is not shown as zero.
+    private static string Compact(decimal? usd) =>
+        usd is not { } value
+            ? "–"
+            : value >= 1_000_000_000m
+                ? "$" + (value / 1_000_000_000m).ToString("#,##0.00", CultureInfo.CurrentCulture) + " B"
+                : value >= 1_000_000m
+                    ? "$" + (value / 1_000_000m).ToString("#,##0.0", CultureInfo.CurrentCulture) + " M"
+                    : "$" + value.ToString("#,##0", CultureInfo.CurrentCulture);
+}

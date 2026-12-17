@@ -26,7 +26,8 @@ internal sealed class UpdateRunner(
     Pillar3aRatesUpdater pillar3aUpdater,
     MortgageOfferingsUpdater mortgageUpdater,
     SaronMortgageOfferingsUpdater saronUpdater,
-    MarketDataUpdater marketUpdater)
+    MarketDataUpdater marketUpdater,
+    BitcoinTreasuryUpdater treasuryUpdater)
 {
     private const string UpdatedFileName = "updated.txt";
     private const string Pillar3aDirectoryName = "pillar3a";
@@ -126,6 +127,19 @@ internal sealed class UpdateRunner(
         {
             failures++;
             Console.Error.WriteLine($"[network] failed: {ex.Message}");
+        }
+
+        // The companies that hold bitcoin: their holdings and stock figures. A failed company list is counted, and the file keeps its rows.
+        try
+        {
+            var (changed, treasuryFailures) = await treasuryUpdater.UpdateAsync(today);
+            anyChanged |= changed;
+            failures += treasuryFailures;
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[treasuries] failed: {ex.Message}");
         }
 
         // The largest holder of each coin. A failed source is counted, and the coin keeps its stored row.

@@ -30,6 +30,7 @@ Feature: Navigation
       | Risk-free rate | Risk-free rate |
       | Mining pools and difficulty | Mining pools and difficulty |
       | Spot Bitcoin ETF flows | Spot Bitcoin ETF flows |
+      | Bitcoin treasury companies | Bitcoin treasury companies |
 
   Scenario Outline: A page opens directly at its address
     Given I open the page "<route>"
@@ -65,6 +66,7 @@ Feature: Navigation
       | etf-flows | Spot Bitcoin ETF flows |
       | mining | Mining pools and difficulty |
       | risk-free-rates | Risk-free rate |
+      | bitcoin-treasuries | Bitcoin treasury companies |
 
   Scenario: An unknown address explains that the page was not found
     Given I open the page "no-such-page"
