@@ -167,12 +167,23 @@ else
         change is { } value ? value.ToString("+#,##0.##;-#,##0.##;0", CultureInfo.CurrentCulture) : "–";
 
     // A large dollar amount in billions, millions or plain dollars, so that a small company's value is not shown as zero.
-    private static string Compact(decimal? usd) =>
-        usd is not { } value
-            ? "–"
-            : value >= 1_000_000_000m
-                ? "$" + (value / 1_000_000_000m).ToString("#,##0.00", CultureInfo.CurrentCulture) + " B"
-                : value >= 1_000_000m
-                    ? "$" + (value / 1_000_000m).ToString("#,##0.0", CultureInfo.CurrentCulture) + " M"
-                    : "$" + value.ToString("#,##0", CultureInfo.CurrentCulture);
+    private static string Compact(decimal? usd)
+    {
+        if (usd is not { } value)
+        {
+            return "–";
+        }
+
+        if (value >= 1_000_000_000m)
+        {
+            return "$" + (value / 1_000_000_000m).ToString("#,##0.00", CultureInfo.CurrentCulture) + " B";
+        }
+
+        if (value >= 1_000_000m)
+        {
+            return "$" + (value / 1_000_000m).ToString("#,##0.0", CultureInfo.CurrentCulture) + " M";
+        }
+
+        return "$" + value.ToString("#,##0", CultureInfo.CurrentCulture);
+    }
 }
