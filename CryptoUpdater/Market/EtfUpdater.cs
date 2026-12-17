@@ -15,8 +15,11 @@ internal sealed class EtfUpdater(HttpClient http)
     private const int Columns = 4;
     private const string HistoryUrl = "https://stockanalysis.com/api/symbol/e/";
 
-    /// <summary>The spot Bitcoin ETFs, by their ticker symbol in lower case, as the source's address uses them.</summary>
-    public static readonly string[] Tickers = ["ibit", "fbtc", "arkb", "bitb", "gbtc", "hodl", "brrr", "btco", "ezbc", "btcw"];
+    /// <summary>
+    /// The spot Bitcoin ETFs, by their ticker symbol in lower case, as the source's address uses them. ARKB is left out: the source
+    /// answers 400 for it, which failed every run since 16 December. Its stored rows are kept.
+    /// </summary>
+    public static readonly string[] Tickers = ["ibit", "fbtc", "bitb", "gbtc", "hodl", "brrr", "btco", "ezbc", "btcw"];
 
     /// <summary>Returns whether the file changed, and how many funds failed. A failed fund keeps its stored rows.</summary>
     public async Task<(bool Changed, int Failures)> UpdateAsync(string path, DateOnly today)
