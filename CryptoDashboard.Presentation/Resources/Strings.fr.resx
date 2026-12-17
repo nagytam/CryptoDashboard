@@ -5278,4 +5278,76 @@
   <data name="No page matches this filter." xml:space="preserve">
     <value>Aucune page ne correspond à ce filtre.</value>
   </data>
+  <data name="Bitcoin treasury companies" xml:space="preserve">
+    <value>Entreprises détenant du bitcoin</value>
+  </data>
+  <data name="The companies that hold bitcoin on their balance sheets: how much they hold, what it is worth, and how the market value of their shares compares with it." xml:space="preserve">
+    <value>Les entreprises qui détiennent du bitcoin à leur bilan : combien elles en possèdent, ce qu'il vaut, et comment la valeur de marché de leurs actions s'y compare.</value>
+  </data>
+  <data name="Holdings and market figures as of {0}." xml:space="preserve">
+    <value>Avoirs et données de marché au {0}.</value>
+  </data>
+  <data name="No bitcoin treasury company figures are embedded in this build." xml:space="preserve">
+    <value>Cette version ne contient aucune donnée sur les entreprises détenant du bitcoin.</value>
+  </data>
+  <data name="Companies" xml:space="preserve">
+    <value>Entreprises</value>
+  </data>
+  <data name="Listed in CoinGecko's public treasury list" xml:space="preserve">
+    <value>Dans la liste publique de CoinGecko</value>
+  </data>
+  <data name="{0} of the bitcoin supply" xml:space="preserve">
+    <value>{0} de l'offre de bitcoins</value>
+  </data>
+  <data name="Value of the bitcoin held" xml:space="preserve">
+    <value>Valeur des bitcoins détenus</value>
+  </data>
+  <data name="{0} per bitcoin" xml:space="preserve">
+    <value>{0} par bitcoin</value>
+  </data>
+  <data name="Median mNAV" xml:space="preserve">
+    <value>mNAV médian</value>
+  </data>
+  <data name="Market value divided by the value of the bitcoin held" xml:space="preserve">
+    <value>Valeur de marché divisée par la valeur des bitcoins détenus</value>
+  </data>
+  <data name="Change since the previous day" xml:space="preserve">
+    <value>Variation depuis la veille</value>
+  </data>
+  <data name="Share of the supply" xml:space="preserve">
+    <value>Part de l'offre</value>
+  </data>
+  <data name="Value of the bitcoin" xml:space="preserve">
+    <value>Valeur des bitcoins</value>
+  </data>
+  <data name="Cost per bitcoin" xml:space="preserve">
+    <value>Coût par bitcoin</value>
+  </data>
+  <data name="Gain on cost" xml:space="preserve">
+    <value>Gain sur le coût</value>
+  </data>
+  <data name="Share price" xml:space="preserve">
+    <value>Cours de l'action</value>
+  </data>
+  <data name="Holdings are the bitcoin each company reports, from CoinGecko's public list of companies that hold bitcoin. The list is updated by CoinGecko and can lag a company's latest filing. The change is against the company's previous stored day, so it is empty for a company with one day of history." xml:space="preserve">
+    <value>Les avoirs sont les bitcoins que chaque entreprise déclare, d'après la liste publique des entreprises détenant du bitcoin de CoinGecko. Cette liste est mise à jour par CoinGecko et peut être en retard sur le dernier rapport d'une entreprise. La variation est calculée par rapport à la veille enregistrée, elle est donc vide pour une entreprise qui n'a qu'un jour d'historique.</value>
+  </data>
+  <data name="The value is the bitcoin held at the bitcoin price of the day. The cost per bitcoin and the gain on cost come from the amount the company reports it paid, so they are empty when that is not reported." xml:space="preserve">
+    <value>La valeur correspond aux bitcoins détenus au cours du bitcoin du jour. Le coût par bitcoin et le gain sur le coût proviennent du montant que l'entreprise déclare avoir payé ; ils sont vides lorsque ce montant n'est pas publié.</value>
+  </data>
+  <data name="The share prices, the market capitalization and the change on the day are Yahoo Finance's figures from the first update of the day, in US dollars at the exchange rates of the Federal Reserve. A figure is empty for a company Yahoo does not quote and for a currency without an exchange rate in the app." xml:space="preserve">
+    <value>Les cours des actions, la capitalisation boursière et la variation du jour sont les données de Yahoo Finance de la première mise à jour du jour, en dollars américains aux taux de change de la Réserve fédérale. Une donnée est vide pour une entreprise que Yahoo ne cote pas et pour une devise sans taux de change dans l'application.</value>
+  </data>
+  <data name="mNAV is the market capitalization divided by the value of the bitcoin held. Above 1 the shares cost more than the bitcoin they hold; below 1 they cost less. It is a ratio, not a valuation." xml:space="preserve">
+    <value>Le mNAV est la capitalisation boursière divisée par la valeur des bitcoins détenus. Au-dessus de 1, les actions coûtent plus cher que les bitcoins qu'elles détiennent ; en dessous de 1, elles coûtent moins cher. C'est un ratio, non une valorisation.</value>
+  </data>
+  <data name="Sources:" xml:space="preserve">
+    <value>Sources :</value>
+  </data>
+  <data name="This page is not investment advice." xml:space="preserve">
+    <value>Cette page ne constitue pas un conseil en investissement.</value>
+  </data>
+  <data name="For a company whose business is mainly something other than bitcoin, such as Tesla, the ratio is very large and says little about its bitcoin." xml:space="preserve">
+    <value>Pour une entreprise dont l'activité n'est pas principalement le bitcoin, comme Tesla, le ratio est très élevé et en dit peu sur ses bitcoins.</value>
+  </data>
 </root>

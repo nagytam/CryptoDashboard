@@ -5,6 +5,21 @@ using CryptoDashboard.Domain.Stocks;
 namespace CryptoUpdater;
 
 /// <summary>
+/// The market figures of a quote, each in the quote's own currency. A London quote is in pence (GBp), not pounds. Figures Yahoo
+/// does not have are null.
+/// </summary>
+internal sealed record YahooMarketData(
+    string Name,
+    string Exchange,
+    string Currency,
+    decimal? Price,
+    decimal? ChangePercent,
+    decimal? MarketCap,
+    decimal? SharesOutstanding,
+    decimal? High52Week,
+    decimal? Low52Week);
+
+/// <summary>
 /// The company profile and figures from the Yahoo Finance quoteSummary API. Yahoo asks for a crumb, a token that comes
 /// with a cookie from fc.yahoo.com, so the client keeps the cookies of its HttpClient (a CookieContainer) and fetches the
 /// crumb once. The client must be created with cookies enabled.
@@ -16,6 +31,8 @@ internal sealed class YahooQuoteClient(HttpClient http)
     private const string SummaryUrl = "https://query2.finance.yahoo.com/v10/finance/quoteSummary";
 
     private const string Modules = "price,summaryDetail,defaultKeyStatistics,financialData,assetProfile";
+
+    private const string MarketModules = "price,summaryDetail,defaultKeyStatistics";
 
     private string? _crumb;
 
@@ -102,6 +119,43 @@ internal sealed class YahooQuoteClient(HttpClient http)
                 TotalDebt: Reported(Raw(financial, "totalDebt")),
                 TotalCash: Reported(Raw(financial, "totalCash")),
                 FreeCashFlow: Reported(Raw(financial, "freeCashflow"))));
+    }
+
+    /// <summary>
+    /// The share price, market capitalization, shares outstanding and 52-week range of a quote, each in the quote's own currency
+    /// (see <see cref="YahooMarketData"/>). Throws when Yahoo has no quote for the symbol.
+    /// </summary>
+    /// <param name="symbol">The Yahoo ticker, e.g. MSTR, 3350.T or SWC.L.</param>
+    public async Task<YahooMarketData> FetchMarketDataAsync(string symbol)
+    {
+        var crumb = await GetCrumbAsync();
+        var url = $"{SummaryUrl}/{Uri.EscapeDataString(symbol)}?modules={MarketModules}&crumb={Uri.EscapeDataString(crumb)}";
+        using var response = await http.GetAsync(url);
+        response.EnsureSuccessStatusCode();
+
+        using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var root = doc.RootElement.GetProperty("quoteSummary");
+        if (root.TryGetProperty("error", out var error) && error.ValueKind == JsonValueKind.Object)
+        {
+            throw new InvalidOperationException($"Yahoo error: {error.GetRawText()}");
+        }
+
+        var result = root.GetProperty("result")[0];
+        var price = Module(result, "price");
+        var summary = Module(result, "summaryDetail");
+        var keyStatistics = Module(result, "defaultKeyStatistics");
+        var currency = Text(price, "currency") ?? throw new InvalidOperationException($"Yahoo gives no currency for {symbol}.");
+
+        return new YahooMarketData(
+            Name: Clean(Text(price, "longName") ?? Text(price, "shortName") ?? symbol),
+            Exchange: Clean(Text(price, "fullExchangeName") ?? Text(price, "exchangeName") ?? ""),
+            Currency: currency,
+            Price: Raw(price, "regularMarketPrice"),
+            ChangePercent: Percent(Raw(price, "regularMarketChangePercent")),
+            MarketCap: Raw(price, "marketCap") ?? Raw(summary, "marketCap"),
+            SharesOutstanding: Raw(keyStatistics, "sharesOutstanding"),
+            High52Week: Raw(summary, "fiftyTwoWeekHigh"),
+            Low52Week: Raw(summary, "fiftyTwoWeekLow"));
     }
 
     // A money figure in its currency, converted to US dollars on the day. US dollars are kept as they are. A currency

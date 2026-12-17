@@ -228,5 +228,12 @@ var commodityUpdater = new CommodityUpdater(
 // The Bitcoin network figures from blockchain.info, in network/BitcoinNetwork.txt.gz.
 var networkUpdater = new BitcoinNetworkUpdater(http);
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, commodityUpdater, networkUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http), new SaronMortgageOfferingsUpdater(http), new MarketDataUpdater(outputDir, http));
+// The companies that hold bitcoin: the holdings from CoinGecko, the stock figures from Yahoo Finance, in treasuries/.
+var treasuryUpdater = new BitcoinTreasuryUpdater(
+    Path.Combine(outputDir, "treasuries", "BitcoinTreasuryCompanies.txt.gz"),
+    Path.Combine(outputDir, "fx"),
+    new YahooQuoteClient(quotes),
+    http);
+
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, commodityUpdater, networkUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http), new SaronMortgageOfferingsUpdater(http), new MarketDataUpdater(outputDir, http), treasuryUpdater);
 return await runner.RunAsync(symbols, candleTargets, fredTargets);

@@ -10,6 +10,7 @@ using CryptoDashboard.Application.Prices;
 using CryptoDashboard.Application.Regulation;
 using CryptoDashboard.Application.RiskFree;
 using CryptoDashboard.Application.Stocks;
+using CryptoDashboard.Application.Treasuries;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -52,6 +53,7 @@ public static class DependencyInjection
         services.AddSingleton<IAiTool>(sp => new GetStockTool(sp.GetRequiredService<IStockMarket>()));
         services.AddSingleton<IAiTool>(sp => new GetLargestHoldersTool(sp.GetRequiredService<ILargestHolders>()));
         services.AddSingleton<IAiTool>(sp => new GetInstitutionalHoldersTool(sp.GetRequiredService<IInstitutionalHolders>()));
+        services.AddSingleton<IAiTool>(sp => new GetBitcoinTreasuryCompaniesTool(sp.GetRequiredService<IBitcoinTreasuryCompanies>()));
         services.AddSingleton<IAiTool>(sp => new GetCryptoRegulationTool(sp.GetRequiredService<ICryptoRegulationSurvey>()));
         services.AddSingleton<IAiTool>(sp => new GetBankCryptoPoliciesTool(sp.GetRequiredService<IBankCryptoPolicies>()));
         services.AddSingleton<IAiTool>(sp => new GetPillar3aRatesTool(sp.GetRequiredService<IPillar3aAccounts>()));

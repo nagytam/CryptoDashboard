@@ -60,6 +60,8 @@
     <EmbeddedResource Include="Data\chains\*.txt.gz" LogicalName="chains/%(Filename)%(Extension)" />
     <!-- The daily closing price and volume of the spot Bitcoin ETFs, from StockAnalysis, in the "etf" folder. -->
     <EmbeddedResource Include="Data\etf\*.txt.gz" LogicalName="etf/%(Filename)%(Extension)" />
+    <!-- The bitcoin holdings and the stock figures of the companies that hold bitcoin, in the "treasuries" folder. -->
+    <EmbeddedResource Include="Data\treasuries\*.txt.gz" LogicalName="treasuries/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

@@ -354,4 +354,10 @@ public static class TestIds
     public const string StockExchangesRegionButtons = "stock-exchanges-region-buttons";
     public const string StockExchangesTable = "stock-exchanges-table";
     public const string StockExchangesIndexTable = "stock-exchanges-index-table";
+
+    // Bitcoin treasury companies
+    public const string BitcoinTreasuriesHeading = "bitcoin-treasuries-heading";
+    public const string BitcoinTreasuriesAsOf = "bitcoin-treasuries-as-of";
+    public const string BitcoinTreasuriesSummary = "bitcoin-treasuries-summary";
+    public const string BitcoinTreasuriesTable = "bitcoin-treasuries-table";
 }
