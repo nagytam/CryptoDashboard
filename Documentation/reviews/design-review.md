@@ -2,16 +2,18 @@
 
 Reviewed revision: `main` at commit `202cccf` (worktree `CryptoDashboard-main`). Review date: 2026-12-07.
 
+Status update: 2026-12-17, after PR #241 (merge commit `3ec4959`). The findings below keep their original text and evidence line numbers, which refer to the 2026-12-07 revision. Each finding that PR #241 changed has a `Status` line.
+
 ## Summary
 
 CryptoDashboard is a well-structured Blazor WebAssembly app. The layering is clean: the Domain has no dependencies, the Application depends only on the Domain, the Infrastructure and Presentation projects depend only on the layers inside them, and the host is the only composition root. The financial pages carry disclaimers, the XML import is hardened against DTD and entity attacks, the localization is tested against the English keys, and the navigation and the error boundary are handled with care.
 
-The main risks are on the user side and in the operations side. The two most important user-facing problems are on the Home page, where strategy "buy" and "sell" trigger prices with a Copy button sit above the not-advice caveat, which is in small print, and in the Simulator, where the parameters are called "optimal" although they were fitted in-sample on the full history. On the operations side, the hourly price updater stops on any daily move above 50% until a developer edits code, and the update pull request probably never receives CI checks; that last point depends on repository settings this review could not read. Security hardening is thin: there is no Content Security Policy, and the optional HTTP assistant transport puts an API key in client-side configuration.
+The main risks are on the user side and in the operations side. The two most important user-facing problems are on the Home page, where strategy "buy" and "sell" trigger prices with a Copy button sit above the not-advice caveat, which is in small print, and in the Simulator, where the parameters are called "optimal" although they were fitted in-sample on the full history. On the operations side, the hourly price updater stops on any daily move above 50% until a developer edits code, and the update pull request probably never receives CI checks; that last point depends on repository settings this review could not read. Security hardening is improving: the host page now has a Content Security Policy (S-01, partly fixed), but the optional HTTP assistant transport still puts an API key in client-side configuration.
 
-Findings by severity (72 in total; A-02 and T-02 are fixed, so 70 remain open):
+Findings by severity (72 in total; A-02, A-03 and T-02 are fixed, and U-01, U-02, U-03, D-06, P-02 and S-01 are partly fixed. 69 remain open, counting the partly fixed ones):
 
-- high: 2
-- medium: 23
+- high: 2 (both partly fixed)
+- medium: 22
 - low: 45
 
 ## Method and scope
@@ -44,20 +46,23 @@ Severity: `high` is broken or misleading for users, or a correctness or safety r
 
 ### Usability
 
-- **U-01**
+- **U-01** (partly fixed)
   - **Severity**: high
+  - **Status**: partly fixed. The explanation now sits above the trigger table, at body text size (PR #241). Open: the Copy label and the fit period in the column header.
   - **Evidence**: `CryptoDashboard.Presentation/Pages/Home.razor:131-146` (sell trigger with a Copy button), `Home.razor:160-161` (the explanation, in a `chart-hint` paragraph below the table), `Home.razor:165-167` (trading signals section).
   - **Issue**: The home page shows exact buy and sell trigger prices, each with a Copy button, for strategies whose parameters were fitted to the full history. The sentence that they are not a forecast and not orders sits in small print below the table, after the actionable values.
   - **Suggestion**: Smallest change: move the explanation above the table, at normal text size, and say that the levels come from past prices. Next: label the Copy action "Copy level" and put the fit period in the column header. Larger: show each trigger next to its out-of-sample result (see F-01).
 
-- **U-02**
+- **U-02** (partly fixed)
   - **Severity**: high
+  - **Status**: partly fixed. The label is now "best-fit" in all six languages (PR #241). Open: the fitted date range next to the button, and the out-of-sample split (F-01).
   - **Evidence**: `CryptoDashboard.Domain/Simulation/OptimalDefaults.cs:9-17` (the parameters are called optimal and were fitted to the full history; the comment says they describe what would have worked in that history, not what will work next), `CryptoDashboard.Presentation/Pages/Simulator.razor:54` (the alert "Restore optimal values"), `Simulator.razor:135` (comment), `Simulator.razor:308` (`ApplyOptimalDefaults`).
   - **Issue**: The word "optimal" tells a user that the parameters are the best choice. They are the best choice for the past data only, with no out-of-sample test. The caveat is in a code comment, and the UI label does not carry it.
   - **Suggestion**: Change the UI label to something like "Best fit to past prices" in all six languages, and show the fitted date range next to the button. Next: see F-01 for an out-of-sample split.
 
-- **U-03**
+- **U-03** (partly fixed)
   - **Severity**: medium
+  - **Status**: partly fixed. The text filter at the top of the menu is in place and takes the focus when it opens (PR #241). Open: the list of recently opened pages.
   - **Evidence**: `CryptoDashboard.Presentation/Components/MainMenu.razor:50-137` (eleven groups and about 55 links).
   - **Issue**: The menu is the only navigation, and it has no search, filter or list of recently opened pages. Finding a page depends on knowing which group it is in.
   - **Suggestion**: Smallest: a text filter at the top of the panel that matches the labels, client side and with no new data. Next: a short list of recently opened pages in local storage.
@@ -119,8 +124,9 @@ Severity: `high` is broken or misleading for users, or a correctness or safety r
   - **Issue**: A screen reader user is not told that an input is invalid, and the message is not linked to its input.
   - **Suggestion**: Add `aria-invalid="true"` and `aria-describedby` pointing at the message id when `Errors` contains the field. Use the same pattern on every form.
 
-- **A-03**
+- **A-03** (fixed)
   - **Severity**: medium
+  - **Status**: fixed. The holders tabs handle the arrow keys, Home and End, and only the selected tab is in the tab order (PR #241). The two pages still have separate handlers, and no test covers this yet.
   - **Evidence**: `Pages/Holders.razor:19-28` (a `tablist` with two `tab` buttons and no key handler). `Pages/Settings.razor:457-458` implements arrow-key navigation for its tabs.
   - **Issue**: The holders tabs do not follow the WAI-ARIA tab pattern: the arrow keys do nothing, so keyboard users must Tab through each tab. The settings page has the behaviour, so the two pages differ.
   - **Suggestion**: Move the key handler from the settings page into a small shared component and use it in both places.
@@ -231,8 +237,9 @@ Severity: `high` is broken or misleading for users, or a correctness or safety r
   - **Issue**: The optimizer runs for up to about 35 seconds in the browser (`OptimalDefaults.cs:14-16`) and cannot be cancelled. A busy flag prevents a second run, but the user cannot stop the first.
   - **Suggestion**: Add a `CancellationToken` parameter and a cancel button next to the progress bar.
 
-- **D-06**
+- **D-06** (partly fixed)
   - **Severity**: medium
+  - **Status**: partly fixed. Unreadable data was already copied to a `.backup` key before any save. PR #241 adds a notice on every page when a stored list could not be read in full (`StoredDataNotice`). Open: the version field in the stored document, and an in-app restore.
   - **Evidence**: `CryptoDashboard.Presentation/Services/PersonalData.cs:95-103` (stored data that cannot be read is treated as an empty list, with the comment "the next change replaces it"), `PersonalData.cs:60-75` (holdings and alerts are saved as a whole).
   - **Issue**: If the stored JSON is damaged, the visitor sees an empty portfolio, and the next save overwrites the damaged value, so the holdings cannot be recovered from the browser. The damage can also come from a change of the stored model.
   - **Suggestion**: Keep the damaged value under a second key before the first save, and show a notice that the stored data could not be read. Then add a version field to the stored document.
@@ -263,8 +270,9 @@ Severity: `high` is broken or misleading for users, or a correctness or safety r
   - **Issue**: Any daily move above 50% stops the hourly run with an error until a developer edits the code list. There is no documented override for an operator, so the price update stays stopped until someone changes the code.
   - **Suggestion**: Document the recovery steps in the README: who checks the move, how to add it, and how to confirm the run. Next: a reviewed override file in the repository, changed through a pull request, that the validator reads.
 
-- **P-02**
+- **P-02** (partly fixed)
   - **Severity**: medium
+  - **Status**: partly fixed. The catalogs that state an `AsOf` date show a warning when it is more than 180 days old (PR #241). The stock exchange snapshot of 31 May 2026 shows it now. This is a runtime notice, not the unit test the suggestion describes, so CI does not fail when a catalog ages. Open: the rate calendar and the optimal parameters, which have no date to check.
   - **Evidence**: `CryptoDashboard.Application/Prices/CirculatingSupply.cs:60` (a freshness check with `MaxAgeDays`), `README.md:136-138` (the rate decision calendar, updated by hand), `README.md:277` (the stock exchange snapshot, "end of May 2026"), `Domain/Simulation/OptimalDefaults.cs:14-16` (the optima "must be recalculated").
   - **Issue**: Only the circulating supply has an age check. The rate calendar, the stock exchange snapshot, the optimal parameters and the regulation and algorithm catalogs are hand-maintained with no check that fails when they become old. Needs verification for the catalogs.
   - **Suggestion**: Add a unit test per hand-maintained dataset that fails when its `AsOf` date is older than an agreed number of months, following the pattern of `CirculatingSupply`.
@@ -327,8 +335,9 @@ Severity: `high` is broken or misleading for users, or a correctness or safety r
 
 ### Security and privacy
 
-- **S-01**
+- **S-01** (partly fixed)
   - **Severity**: medium
+  - **Status**: partly fixed. The host page sets a Content Security Policy. Inline scripts are allowed by hash, and the import map hash is added after publish (PR #241). The Google Tag Manager host is allowed in the policy, and it still loads only after consent. Open: the header for the Azure deployment in `staticwebapp.config.json`, and a narrower `connect-src` than `https:`.
   - **Evidence**: `CryptoDashboard/wwwroot/staticwebapp.config.json` (only `X-Content-Type-Options: nosniff` in `globalHeaders`), `CryptoDashboard/wwwroot/index.html` (no CSP `meta` element; inline scripts at lines 18-26 and 49-78), `CryptoDashboard/wwwroot/js/analytics.js:17` (loads a script from `googletagmanager.com`).
   - **Issue**: There is no Content Security Policy, so any script injected into the page would run without restriction. GitHub Pages cannot set response headers, so a `meta` element is the only option there.
   - **Suggestion**: Add a `meta http-equiv="Content-Security-Policy"` with a hash for each inline script, and allow `googletagmanager.com` only after consent. Add the header in `staticwebapp.config.json` for the Azure deployment.
@@ -496,12 +505,12 @@ Severity: `high` is broken or misleading for users, or a correctness or safety r
 
 ## Prioritised next steps
 
-1. **U-01** Move the caveat on the home page trigger table above the table, and rename the Copy action so the levels are not read as orders.
-2. **U-02** Rename "optimal" in the simulator and on the home page to a wording that says the values are a best fit to past prices, in all six languages.
-3. **D-06** Stop a damaged local-storage document from being overwritten silently; keep a copy and show a notice.
+1. **U-01** Done in PR #241: the caveat is above the trigger table. Still open: rename the Copy action so the levels are not read as orders.
+2. **U-02** Done in PR #241: "best-fit" wording in all six languages. Still open: the out-of-sample split (F-01).
+3. **D-06** Done in PR #241: a notice shows when stored data could not be read. Still open: the version field.
 4. **T-06** Check the branch protection rules and the most recent update pull request; if CI does not run on it, give the update a token that can trigger CI, and limit the fallback merge.
 5. **P-01** Document the recovery steps for a stopped price update and add a reviewed override file, so the hourly job does not wait for a code change.
-6. **S-01** Add a Content Security Policy with hashes for the inline scripts, and allow the analytics host only after consent.
+6. **S-01** Done in PR #241: a Content Security Policy with hashes for the inline scripts. Still open: the Azure header and a narrower `connect-src`.
 7. **S-02** Document the HTTP assistant transport as development-only, and plan a server-side proxy for any key.
 8. **PF-01** Measure the download size of the embedded data, then move the feeds to lazily loaded static files.
 9. **A-02** Fixed: simulator field errors are linked to their inputs. Reuse the pattern on the other forms.
