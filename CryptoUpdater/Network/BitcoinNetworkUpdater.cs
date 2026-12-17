@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net;
 using System.Text.Json;
 
 namespace CryptoUpdater;
@@ -23,9 +24,17 @@ internal sealed class BitcoinNetworkUpdater(HttpClient http)
     public async Task<bool> UpdateAsync(string path, DateOnly today)
     {
         var columns = new List<Dictionary<long, decimal>>();
+        long? recentFrom = null;
         foreach (var chart in Charts)
         {
-            columns.Add(await FetchChartAsync(chart));
+            var (values, recent) = await FetchChartAsync(chart);
+            columns.Add(values);
+            if (recent)
+            {
+                // A chart served for the last ten years only: the window starts at its first day, and the rows before it are kept from the stored file.
+                var first = values.Keys.Min();
+                recentFrom = recentFrom is { } current ? Math.Max(current, first) : first;
+            }
         }
 
         var todayStart = new DateTimeOffset(today.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero).ToUnixTimeSeconds();
@@ -36,7 +45,18 @@ internal sealed class BitcoinNetworkUpdater(HttpClient http)
         }
 
         var rows = new List<string> { Header };
-        foreach (var day in days)
+        if (recentFrom is { } windowStart)
+        {
+            var windowDate = DateOnly.FromDateTime(DateTimeOffset.FromUnixTimeSeconds(windowStart).UtcDateTime)
+                .ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            if (File.Exists(path))
+            {
+                // The stored rows before the window. Their dates are ISO, so an ordinal comparison orders them.
+                rows.AddRange(GzipFile.ReadLines(path).Skip(1).Where(line => string.CompareOrdinal(line, windowDate) < 0));
+            }
+        }
+
+        foreach (var day in days.Where(day => day >= (recentFrom ?? long.MinValue)))
         {
             var cells = columns.Select(column => column.TryGetValue(day, out var value) ? value.ToString(CultureInfo.InvariantCulture) : string.Empty);
             var date = DateOnly.FromDateTime(DateTimeOffset.FromUnixTimeSeconds(day).UtcDateTime);
@@ -59,10 +79,17 @@ internal sealed class BitcoinNetworkUpdater(HttpClient http)
         return changed;
     }
 
-    /// <summary>The chart's values by the Unix time of the day (the start of the UTC day), in the chart's unit.</summary>
-    private async Task<Dictionary<long, decimal>> FetchChartAsync(string chart)
+    /// <summary>
+    /// The chart's values by the Unix time of the day (the start of the UTC day), in the chart's unit. blockchain.info no longer
+    /// serves the whole history of some charts (it answers 404), so those are read for the last ten years, and <c>recent</c> is true.
+    /// </summary>
+    internal async Task<(Dictionary<long, decimal> Values, bool Recent)> FetchChartAsync(string chart)
     {
-        using var response = await http.GetAsync($"{ChartUrl}/{chart}?timespan=all&sampled=false&format=json");
+        using var full = await http.GetAsync($"{ChartUrl}/{chart}?timespan=all&sampled=false&format=json");
+        var recent = full.StatusCode == HttpStatusCode.NotFound;
+        using var response = recent
+            ? await http.GetAsync($"{ChartUrl}/{chart}?timespan=10years&sampled=false&format=json")
+            : full;
         response.EnsureSuccessStatusCode();
 
         using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
@@ -79,6 +106,6 @@ internal sealed class BitcoinNetworkUpdater(HttpClient http)
             throw new InvalidOperationException($"blockchain.info returned no values for {chart}.");
         }
 
-        return values;
+        return (values, recent);
     }
 }
