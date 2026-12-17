@@ -1,3 +1,4 @@
+@using CryptoDashboard.Components
 @page "/bank-crypto-policies"
 @using System.Globalization
 @using CryptoDashboard.Application.Banks
@@ -20,6 +21,7 @@
     @if (_list is not null)
     {
         <p class="small text-muted" data-testid="@TestIds.BankCryptoPolicyAsOf">@F("Snapshot compiled {0}.", _list.AsOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+        <SnapshotNotice AsOf="@_list.AsOf" />
     }
 </header>
 

@@ -4,6 +4,11 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Content Security Policy. GitHub Pages cannot send headers, so the policy is set here. The two inline scripts
+         below are allowed by their SHA-256 hashes, not by 'unsafe-inline'; ArchitectureTests check the hashes against
+         the file, so any edit to an inline script must update its hash. Scripts from the site itself and the Google
+         Tag Manager script (only loaded after consent) are the only script sources. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-dSDUFMmfm0DLnValSIpl97trdfD35bPU0vbre5KAo7M=' 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-74yw7DPJ/cAQ8erpt4qsOb0BBAhjb7Sa3PSq4YiAALU=' https://www.googletagmanager.com; script-src-attr 'unsafe-hashes' 'sha256-J+WEHNtbL8hJJDO9dsJsojFxtbJEe4jWovWVwkIJhME=' 'sha256-P1MsgUmL6SZQlkOYJuanyuTQQHqA2uVOzleT4JX+Z4U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <title>CryptoDashboard</title>
     <base href="/" />
     <link rel="preload" id="webassembly" />

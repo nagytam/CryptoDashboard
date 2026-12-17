@@ -16,13 +16,19 @@
     {
         <div class="main-menu-backdrop" @onclick="Close"></div>
         <nav id="main-menu-panel" class="main-menu-panel" aria-label="@T("Main")">
+            <div class="main-menu-filter">
+                <input type="search" class="form-control form-control-sm" autocomplete="off"
+                       placeholder="@T("Filter pages")" aria-label="@T("Filter pages")"
+                       data-testid="@TestIds.MenuFilter" @ref="_filterInput"
+                       @bind-value="_filter" @bind-value:event="oninput" />
+            </div>
             <div class="main-menu-groups">
-                @foreach (var group in Groups())
+                @foreach (var group in VisibleGroups())
                 {
                     <section class="main-menu-group" aria-labelledby="@group.Id">
                         <h2 id="@group.Id" class="main-menu-group-title">@T(group.Title)</h2>
                         <ul class="main-menu-list">
-                            @foreach (var item in group.Items.Where(IsVisible))
+                            @foreach (var item in group.Items)
                             {
                                 <li>
                                     <NavLink href="@item.Href" Match="@(item.Href.Length == 0 ? NavLinkMatch.All : NavLinkMatch.Prefix)"
@@ -35,6 +41,10 @@
                         </ul>
                     </section>
                 }
+                @if (!VisibleGroups().Any())
+                {
+                    <p class="small text-muted mb-0" role="status">@T("No page matches this filter.")</p>
+                }
             </div>
         </nav>
     }
@@ -46,7 +56,10 @@
     private sealed record MenuGroup(string Id, string Title, MenuItem[] Items);
 
     private bool _open;
+    private bool _focusFilter;
+    private string _filter = "";
     private ElementReference _toggle;
+    private ElementReference _filterInput;
 
     // The pages, grouped by subject. A new page is added here and to the translations.
     private static MenuGroup[] Groups() =>
@@ -150,9 +163,44 @@
         _ => true,
     };
 
-    private void Toggle() => _open = !_open;
+    private void Toggle()
+    {
+        _open = !_open;
+        _filter = "";
+        _focusFilter = _open;
+    }
 
-    private void Close() => _open = false;
+    private void Close()
+    {
+        _open = false;
+        _filter = "";
+    }
+
+    // The filter is focused when the panel opens, so the pages can be found by typing.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusFilter)
+        {
+            _focusFilter = false;
+            await _filterInput.FocusAsync();
+        }
+    }
+
+    // The groups with the pages that match the filter; a group without a match is left out.
+    private IEnumerable<MenuGroup> VisibleGroups()
+    {
+        foreach (var group in Groups())
+        {
+            var items = group.Items.Where(IsVisible).Where(MatchesFilter).ToArray();
+            if (items.Length > 0)
+            {
+                yield return group with { Items = items };
+            }
+        }
+    }
+
+    private bool MatchesFilter(MenuItem item) =>
+        string.IsNullOrWhiteSpace(_filter) || T(item.Label).Contains(_filter.Trim(), StringComparison.OrdinalIgnoreCase);
 
     // A page change closes the panel, also when the address changes without a click on the menu.
     private void OnLocationChanged(object? sender, LocationChangedEventArgs args)

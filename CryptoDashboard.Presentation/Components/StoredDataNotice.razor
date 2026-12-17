@@ -1,0 +1,18 @@
+@* Shown on every page when a list saved in this browser could not be read in full. The copy of the unreadable text is
+   kept in the browser's storage, so the notice tells the visitor that the data is not lost, though not shown. *@
+@using CryptoDashboard.Services
+@implements IDisposable
+@inject PersonalData Data
+
+@if (Data.HasRecoveredData)
+{
+    <div class="alert alert-warning" role="status" data-testid="@TestIds.StoredDataNotice">@T("Some of the holdings, alerts, targets or income saved in this browser could not be read, so part of your data is not shown. A copy of the unreadable data was kept in this browser's storage before anything was changed.")</div>
+}
+
+@code {
+    protected override void OnInitialized() => Data.Changed += OnChanged;
+
+    private void OnChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Data.Changed -= OnChanged;
+}

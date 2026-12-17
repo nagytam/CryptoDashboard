@@ -27,6 +27,12 @@ public sealed class PersonalData(IJSRuntime js)
 
     private bool _loaded;
 
+    /// <summary>
+    /// True when a stored list could not be read in full during <see cref="LoadAsync"/>. The unreadable text was copied to
+    /// a backup key before any save, so nothing is lost, but the page shows only the entries that could be read.
+    /// </summary>
+    public bool HasRecoveredData { get; private set; }
+
     public IReadOnlyList<Holding> Holdings { get; private set; } = [];
 
     public IReadOnlyList<PriceAlert> Alerts { get; private set; } = [];
@@ -73,6 +79,7 @@ public sealed class PersonalData(IJSRuntime js)
 
         if (items is null)
         {
+            HasRecoveredData = true;
             await BackupAsync(key, raw);
             return [];
         }
@@ -80,6 +87,7 @@ public sealed class PersonalData(IJSRuntime js)
         var valid = items.Where(isValid).ToList();
         if (valid.Count < items.Count)
         {
+            HasRecoveredData = true;
             await BackupAsync(key, raw);
         }
 

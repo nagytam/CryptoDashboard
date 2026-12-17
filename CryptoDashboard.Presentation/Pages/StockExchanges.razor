@@ -1,3 +1,4 @@
+@using CryptoDashboard.Components
 @page "/stock-exchanges"
 @using System.Globalization
 @using CryptoDashboard.Application.StockIndices
@@ -16,6 +17,7 @@
         @T("The stock exchanges of the world, ranked by the market value of the domestic companies listed on them, and the most important stock market indices.")
     </p>
     <p class="small text-muted" data-testid="@TestIds.StockExchangesAsOf">@F("Market capitalization at the end of {0}.", StockExchangeCatalog.AsOf.ToString("MMMM yyyy", CultureInfo.CurrentCulture))</p>
+    <SnapshotNotice AsOf="@StockExchangeCatalog.AsOf" />
 </header>
 
 <div class="row g-3 mb-4" data-testid="@TestIds.StockExchangesSummary">

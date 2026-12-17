@@ -16,16 +16,18 @@
     <h1 data-testid="@TestIds.HoldersHeading"><Icon Name="holder" Class="page-icon" Size="28" />@T("Holders")</h1>
 </header>
 
-<ul class="nav nav-tabs mb-4" role="tablist" aria-label="@(T("Holders"))">
+<ul class="nav nav-tabs mb-4" role="tablist" aria-label="@(T("Holders"))" @onkeydown="OnTabKeyAsync">
     <li class="nav-item" role="presentation">
-        <button type="button" role="tab" id="tab-largest" aria-controls="panel-largest"
+        <button type="button" role="tab" id="tab-largest" aria-controls="panel-largest" @ref="_largestTab"
+                tabindex="@(_tab == HoldersTab.Largest ? "0" : "-1")"
                 class="nav-link @(_tab == HoldersTab.Largest ? "active" : "")"
                 aria-selected="@(_tab == HoldersTab.Largest ? "true" : "false")"
                 data-testid="@TestIds.HoldersLargestTab"
                 @onclick="() => _tab = HoldersTab.Largest">@T("Largest holders")</button>
     </li>
     <li class="nav-item" role="presentation">
-        <button type="button" role="tab" id="tab-institutional" aria-controls="panel-institutional"
+        <button type="button" role="tab" id="tab-institutional" aria-controls="panel-institutional" @ref="_institutionalTab"
+                tabindex="@(_tab == HoldersTab.Institutional ? "0" : "-1")"
                 class="nav-link @(_tab == HoldersTab.Institutional ? "active" : "")"
                 aria-selected="@(_tab == HoldersTab.Institutional ? "true" : "false")"
                 data-testid="@TestIds.HoldersInstitutionalTab"
@@ -175,6 +177,8 @@ else
     private DateOnly? _largestAsOf;
     private IReadOnlyList<InstitutionalHolder> _institutions = [];
     private HoldersTab _tab = HoldersTab.Largest;
+    private ElementReference _largestTab;
+    private ElementReference _institutionalTab;
 
     protected override void OnInitialized()
     {
@@ -188,5 +192,25 @@ else
         _tab = string.Equals(Tab, "institutions", StringComparison.OrdinalIgnoreCase)
             ? HoldersTab.Institutional
             : HoldersTab.Largest;
+    }
+
+    // The WAI-ARIA tab pattern: the arrow keys move between the tabs, Home and End go to the first and last one, and the
+    // focus follows the selection. Only the selected tab is in the Tab order.
+    private async Task OnTabKeyAsync(KeyboardEventArgs e)
+    {
+        var next = e.Key switch
+        {
+            "ArrowRight" or "ArrowLeft" => _tab == HoldersTab.Largest ? HoldersTab.Institutional : HoldersTab.Largest,
+            "Home" => HoldersTab.Largest,
+            "End" => HoldersTab.Institutional,
+            _ => (HoldersTab?)null,
+        };
+        if (next is not { } tab)
+        {
+            return;
+        }
+
+        _tab = tab;
+        await (tab == HoldersTab.Largest ? _largestTab : _institutionalTab).FocusAsync();
     }
 }
