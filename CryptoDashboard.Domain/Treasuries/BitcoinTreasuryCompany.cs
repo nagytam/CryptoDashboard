@@ -78,11 +78,15 @@ public static class BitcoinTreasuryMetrics
     public static BitcoinTreasurySummary Summarize(IReadOnlyList<BitcoinTreasuryCompanyDay> latest)
     {
         var ratios = latest.Select(row => row.MarketToNav).Where(ratio => ratio is not null).Select(ratio => ratio!.Value).OrderBy(ratio => ratio).ToList();
-        var median = ratios.Count == 0
-            ? (decimal?)null
-            : ratios.Count % 2 == 1
-                ? ratios[ratios.Count / 2]
-                : (ratios[ratios.Count / 2 - 1] + ratios[ratios.Count / 2]) / 2m;
+        decimal? median = null;
+        if (ratios.Count % 2 == 1)
+        {
+            median = ratios[ratios.Count / 2];
+        }
+        else if (ratios.Count > 0)
+        {
+            median = (ratios[ratios.Count / 2 - 1] + ratios[ratios.Count / 2]) / 2m;
+        }
 
         return new BitcoinTreasurySummary(
             Companies: latest.Count,
