@@ -1534,8 +1534,8 @@
   <data name="Post-quantum" xml:space="preserve">
     <value>Postcuántica</value>
   </data>
-  <data name="Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history." xml:space="preserve">
-    <value>Rellenado con los valores óptimos de esta moneda, ajustados a todo su historial de precios de Yahoo Finance.</value>
+  <data name="Pre-filled with the best-fit values for this coin, fitted to its full Yahoo Finance price history." xml:space="preserve">
+    <value>Rellenado con los valores de mejor ajuste para esta moneda, ajustados a todo su historial de precios de Yahoo Finance.</value>
   </data>
   <data name="Preferences" xml:space="preserve">
     <value>Preferencias</value>
@@ -1726,8 +1726,8 @@
   <data name="Reset zoom" xml:space="preserve">
     <value>Restablecer zoom</value>
   </data>
-  <data name="Restore optimal values" xml:space="preserve">
-    <value>Restaurar valores óptimos</value>
+  <data name="Restore best-fit values" xml:space="preserve">
+    <value>Restaurar los valores de mejor ajuste</value>
   </data>
   <data name="Restricted" xml:space="preserve">
     <value>Restringido</value>
@@ -2233,8 +2233,8 @@
   <data name="The note can be at most {0} characters." xml:space="preserve">
     <value>La nota puede tener como máximo {0} caracteres.</value>
   </data>
-  <data name="The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}." xml:space="preserve">
-    <value>Los valores óptimos se ajustaron al historial de Yahoo Finance, así que no se rellenan para {0}.</value>
+  <data name="The best-fit values were fitted to the Yahoo Finance history, so they are not filled in for {0}." xml:space="preserve">
+    <value>Los valores de mejor ajuste se ajustaron al historial de Yahoo Finance, por lo que no se rellenan para {0}.</value>
   </data>
   <data name="The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first." xml:space="preserve">
     <value>El valor de la cartera aún no es conocido, así que no se puede crear una alerta porcentual. Añada antes una posición con precio conocido.</value>
@@ -2533,8 +2533,8 @@
   <data name="You have not made a choice yet." xml:space="preserve">
     <value>Todavía no ha elegido.</value>
   </data>
-  <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
-    <value>Se mantuvieron los parámetros que editó, así que {0} no recibió sus valores óptimos. Pulse «Restaurar valores óptimos» para aplicarlos.</value>
+  <data name="Your edited parameters were kept, so {0} did not get its best-fit values. Restore best-fit values to apply them." xml:space="preserve">
+    <value>Se mantuvieron tus parámetros editados, así que {0} no recibió sus valores de mejor ajuste. Usa «Restaurar los valores de mejor ajuste» para aplicarlos.</value>
   </data>
   <data name="complete" xml:space="preserve">
     <value>completado</value>
@@ -5265,5 +5265,17 @@
   </data>
   <data name="Some of your data is kept in this browser's local storage: your holdings in the portfolio, your watchlist and price alerts, your settings, your chosen language and your analytics choice. This data is not sent to the server or to any other service. Clearing this site's data in your browser's settings removes it." xml:space="preserve">
     <value>Parte de sus datos se guarda en el almacenamiento local de este navegador: sus posiciones de la cartera, su lista de seguimiento y sus alertas de precio, sus ajustes, el idioma elegido y su decisión sobre el análisis. Estos datos no se envían al servidor ni a ningún otro servicio. Si borra los datos de este sitio en la configuración de su navegador, se eliminan.</value>
+  </data>
+  <data name="Some of the holdings, alerts, targets or income saved in this browser could not be read, so part of your data is not shown. A copy of the unreadable data was kept in this browser's storage before anything was changed." xml:space="preserve">
+    <value>No se pudieron leer algunos datos guardados en este navegador (posiciones, alertas, objetivos o ingresos), así que parte de tus datos no se muestra. Antes de cualquier cambio se guardó una copia de los datos ilegibles en el navegador.</value>
+  </data>
+  <data name="This data was compiled on {0}, more than {1} days ago. It may be out of date." xml:space="preserve">
+    <value>Estos datos se compilaron el {0}, hace más de {1} días. Es posible que estén desactualizados.</value>
+  </data>
+  <data name="Filter pages" xml:space="preserve">
+    <value>Filtrar páginas</value>
+  </data>
+  <data name="No page matches this filter." xml:space="preserve">
+    <value>Ninguna página coincide con este filtro.</value>
   </data>
 </root>

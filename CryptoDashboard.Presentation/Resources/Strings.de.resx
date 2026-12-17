@@ -1534,8 +1534,8 @@
   <data name="Post-quantum" xml:space="preserve">
     <value>Post-Quanten</value>
   </data>
-  <data name="Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history." xml:space="preserve">
-    <value>Mit den optimalen Werten für diese Münze vorausgefüllt, angepasst an ihre gesamte Yahoo-Finance-Kurshistorie.</value>
+  <data name="Pre-filled with the best-fit values for this coin, fitted to its full Yahoo Finance price history." xml:space="preserve">
+    <value>Mit den bestangepassten Werten für diese Münze vorausgefüllt, angepasst an ihre gesamte Yahoo-Finance-Kurshistorie.</value>
   </data>
   <data name="Preferences" xml:space="preserve">
     <value>Einstellungen</value>
@@ -1726,8 +1726,8 @@
   <data name="Reset zoom" xml:space="preserve">
     <value>Zoom zurücksetzen</value>
   </data>
-  <data name="Restore optimal values" xml:space="preserve">
-    <value>Optimale Werte wiederherstellen</value>
+  <data name="Restore best-fit values" xml:space="preserve">
+    <value>Bestangepasste Werte wiederherstellen</value>
   </data>
   <data name="Restricted" xml:space="preserve">
     <value>Eingeschränkt</value>
@@ -2233,8 +2233,8 @@
   <data name="The note can be at most {0} characters." xml:space="preserve">
     <value>Die Notiz darf höchstens {0} Zeichen lang sein.</value>
   </data>
-  <data name="The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}." xml:space="preserve">
-    <value>Die optimalen Werte wurden an die Yahoo-Finance-Historie angepasst, daher werden sie für {0} nicht eingetragen.</value>
+  <data name="The best-fit values were fitted to the Yahoo Finance history, so they are not filled in for {0}." xml:space="preserve">
+    <value>Die bestangepassten Werte wurden an die Yahoo-Finance-Historie angepasst, daher werden sie für {0} nicht eingetragen.</value>
   </data>
   <data name="The portfolio value is not known yet, so a percentage alert cannot be set. Add a holding with a known price first." xml:space="preserve">
     <value>Der Portfoliowert ist noch nicht bekannt, daher kann kein prozentualer Alarm gesetzt werden. Fügen Sie zuerst einen Bestand mit bekanntem Kurs hinzu.</value>
@@ -2533,8 +2533,8 @@
   <data name="You have not made a choice yet." xml:space="preserve">
     <value>Sie haben noch keine Auswahl getroffen.</value>
   </data>
-  <data name="Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them." xml:space="preserve">
-    <value>Ihre geänderten Parameter wurden beibehalten, daher hat {0} nicht seine optimalen Werte erhalten. Mit „Optimale Werte wiederherstellen“ werden sie übernommen.</value>
+  <data name="Your edited parameters were kept, so {0} did not get its best-fit values. Restore best-fit values to apply them." xml:space="preserve">
+    <value>Ihre geänderten Parameter wurden beibehalten, daher hat {0} nicht seine bestangepassten Werte erhalten. Mit „Bestangepasste Werte wiederherstellen“ werden sie übernommen.</value>
   </data>
   <data name="complete" xml:space="preserve">
     <value>erledigt</value>
@@ -5265,5 +5265,17 @@
   </data>
   <data name="Some of your data is kept in this browser's local storage: your holdings in the portfolio, your watchlist and price alerts, your settings, your chosen language and your analytics choice. This data is not sent to the server or to any other service. Clearing this site's data in your browser's settings removes it." xml:space="preserve">
     <value>Einige Ihrer Daten werden im lokalen Speicher dieses Browsers aufbewahrt: Ihre Bestände im Portfolio, Ihre Beobachtungsliste und Preisalarme, Ihre Einstellungen, die gewählte Sprache und Ihre Entscheidung zur Analyse. Diese Daten werden weder an den Server noch an einen anderen Dienst gesendet. Wenn Sie die Daten dieser Website in den Browser-Einstellungen löschen, werden sie entfernt.</value>
+  </data>
+  <data name="Some of the holdings, alerts, targets or income saved in this browser could not be read, so part of your data is not shown. A copy of the unreadable data was kept in this browser's storage before anything was changed." xml:space="preserve">
+    <value>Einige der in diesem Browser gespeicherten Bestände, Alarme, Ziele oder Erträge konnten nicht gelesen werden, daher wird ein Teil Ihrer Daten nicht angezeigt. Vor jeder Änderung wurde eine Kopie der unlesbaren Daten in diesem Browser gespeichert.</value>
+  </data>
+  <data name="This data was compiled on {0}, more than {1} days ago. It may be out of date." xml:space="preserve">
+    <value>Diese Daten wurden am {0} zusammengestellt, vor mehr als {1} Tagen. Sie sind möglicherweise veraltet.</value>
+  </data>
+  <data name="Filter pages" xml:space="preserve">
+    <value>Seiten filtern</value>
+  </data>
+  <data name="No page matches this filter." xml:space="preserve">
+    <value>Keine Seite passt zu diesem Filter.</value>
   </data>
 </root>

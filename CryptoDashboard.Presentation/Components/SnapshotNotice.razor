@@ -1,0 +1,15 @@
+@* Warns that a hand-compiled snapshot is old enough to be out of date. The date is the one the snapshot states. *@
+@using System.Globalization
+@using CryptoDashboard.Application.Formatting
+@using CryptoDashboard.Services
+
+@if (DataFreshness.IsSnapshotOld(AsOf, DateOnly.FromDateTime(DateTime.UtcNow)))
+{
+    <div class="alert alert-warning" role="status" data-testid="@TestIds.SnapshotNotice">@F("This data was compiled on {0}, more than {1} days ago. It may be out of date.", AsOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), DataFreshness.MaxSnapshotAgeDays)</div>
+}
+
+@code {
+    /// <summary>The date the snapshot was compiled.</summary>
+    [Parameter, EditorRequired]
+    public DateOnly AsOf { get; set; }
+}

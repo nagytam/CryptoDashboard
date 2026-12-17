@@ -7,6 +7,10 @@ namespace CryptoDashboard.Services;
 /// </summary>
 public static class TestIds
 {
+    public const string StoredDataNotice = "stored-data-notice";
+    public const string SnapshotNotice = "snapshot-notice";
+    public const string MenuFilter = "menu-filter";
+
     // Page headings
     public const string HomeHeading = "home-heading";
     public const string SimulatorHeading = "simulator-heading";

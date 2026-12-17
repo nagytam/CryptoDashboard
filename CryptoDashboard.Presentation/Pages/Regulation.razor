@@ -1,3 +1,4 @@
+@using CryptoDashboard.Components
 @page "/regulation"
 @using System.Globalization
 @using CryptoDashboard.Application.Regulation
@@ -21,6 +22,7 @@
     @if (_survey is not null)
     {
         <p class="small text-muted" data-testid="@TestIds.RegulationAsOf">@F("Snapshot compiled {0}.", _survey.AsOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+        <SnapshotNotice AsOf="@_survey.AsOf" />
     }
 </header>
 

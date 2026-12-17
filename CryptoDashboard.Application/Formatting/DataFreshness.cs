@@ -11,4 +11,13 @@ public static class DataFreshness
 
     public static bool IsStale(DateOnly newestCandle, DateOnly today) =>
         today.DayNumber - newestCandle.DayNumber > MaxAgeDays;
+
+    /// <summary>
+    /// The age, in days, after which a hand-compiled snapshot (a catalog or a survey that is edited by hand, not
+    /// refreshed by the price update) is shown with a warning. Such snapshots are compiled every few months.
+    /// </summary>
+    public const int MaxSnapshotAgeDays = 180;
+
+    public static bool IsSnapshotOld(DateOnly asOf, DateOnly today) =>
+        today.DayNumber - asOf.DayNumber > MaxSnapshotAgeDays;
 }

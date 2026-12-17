@@ -17,6 +17,7 @@
         @T("The statuses are a snapshot compiled from the standards and analyses named on each page. They are not security advice: check the current guidance of NIST or your own security team before relying on them.")
     </p>
     <p class="small text-muted" data-testid="@TestIds.CryptoAsOf">@F("Snapshot compiled {0}.", CryptoAlgorithmCatalog.AsOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    <SnapshotNotice AsOf="@CryptoAlgorithmCatalog.AsOf" />
 </header>
 
 <div class="card mb-4">

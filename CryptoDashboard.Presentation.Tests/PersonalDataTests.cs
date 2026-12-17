@@ -25,6 +25,28 @@ public class PersonalDataTests
     }
 
     [TestMethod]
+    public async Task LoadAsync_StoredTextThatCannotBeRead_SetsHasRecoveredData()
+    {
+        var storage = new FakeLocalStorage();
+        storage.Items[HoldingsKey] = "not json";
+        var data = new PersonalData(storage);
+
+        await data.LoadAsync();
+
+        Assert.IsTrue(data.HasRecoveredData);
+    }
+
+    [TestMethod]
+    public async Task LoadAsync_NothingStored_DoesNotSetHasRecoveredData()
+    {
+        var data = new PersonalData(new FakeLocalStorage());
+
+        await data.LoadAsync();
+
+        Assert.IsFalse(data.HasRecoveredData);
+    }
+
+    [TestMethod]
     public async Task LoadAsync_NothingStored_WritesNoBackup()
     {
         var storage = new FakeLocalStorage();

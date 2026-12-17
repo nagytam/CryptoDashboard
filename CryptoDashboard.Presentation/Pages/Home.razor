@@ -61,6 +61,11 @@ else
         </div>
     </div>
 
+    <p class="mb-2">
+        @T("Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored fitted parameters would signal. The parameters were fitted to the full price history, so these levels describe past prices and are not a forecast. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.")
+        @T("Only the level that would change the strategy's current position is shown. While the strategy holds a coin, the next buy reads \"Already holding\"; while it is out of the market, the next sell reads \"Not holding\".")
+        @F("The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level.", _latestCandle)
+    </p>
     <div class="table-card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -156,11 +161,6 @@ else
 
     <p class="small mt-1 mb-0" role="status">@_copyStatus</p>
 
-    <p class="chart-hint mt-2 mb-0">
-        @T("Next buy is the price at or below the latest close, next sell the price at or above it, at which the RSI strategy with the stored fitted parameters would signal. The parameters were fitted to the full price history, so these levels describe past prices and are not a forecast. Each is the close of tomorrow's candle that would trigger it. These are triggers, not suggested orders: the strategy stays in its current position until that close, and you can trade at any time.")
-        @T("Only the level that would change the strategy's current position is shown. While the strategy holds a coin, the next buy reads \"Already holding\"; while it is out of the market, the next sell reads \"Not holding\".")
-        @F("The triggers and their percentages are based on the latest close, {0}. Each row names the strategy that gives the level.", _latestCandle)
-    </p>
 
     <h2 class="section-title">@T("Trading signals")</h2>
     <p class="section-lead">

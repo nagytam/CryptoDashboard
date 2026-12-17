@@ -77,15 +77,15 @@
             @if (OptimalFitted)
             {
                 <div class="d-flex flex-wrap align-items-center gap-2 small text-muted mt-2">
-                    <span>@T("Pre-filled with the optimal values for this coin, fitted to its full Yahoo Finance price history.")</span>
+                    <span>@T("Pre-filled with the best-fit values for this coin, fitted to its full Yahoo Finance price history.")</span>
                     <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@Optimizing"
-                            @onclick="() => OnRestoreOptimal.InvokeAsync()">@T("Restore optimal values")</button>
+                            @onclick="() => OnRestoreOptimal.InvokeAsync()">@T("Restore best-fit values")</button>
                 </div>
             }
             else
             {
                 <div class="small text-muted mt-2">
-                    @F("The optimal values were fitted to the Yahoo Finance history, so they are not filled in for {0}.", DailySource)
+                    @F("The best-fit values were fitted to the Yahoo Finance history, so they are not filled in for {0}.", DailySource)
                 </div>
             }
         }

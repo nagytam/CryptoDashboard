@@ -42,7 +42,7 @@ else
 
     @if (Model.EditsKept)
     {
-        <div class="alert alert-info" role="status" data-testid="@TestIds.SimulatorEditsKept">@F("Your edited parameters were kept, so {0} did not get its optimal values. Restore optimal values to apply them.", Model.SelectedCoin?.Name ?? Model.Form.Symbol)</div>
+        <div class="alert alert-info" role="status" data-testid="@TestIds.SimulatorEditsKept">@F("Your edited parameters were kept, so {0} did not get its best-fit values. Restore best-fit values to apply them.", Model.SelectedCoin?.Name ?? Model.Form.Symbol)</div>
     }
 
     @if (Model.IsResultStale)

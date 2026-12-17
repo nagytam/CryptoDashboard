@@ -31,4 +31,56 @@
     <ProjectReference Include="..\CryptoDashboard.Infrastructure\CryptoDashboard.Infrastructure.csproj" />
   </ItemGroup>
 
+  <!-- The build writes the import map of the WebAssembly runtime into index.html. Its text changes with every build (the
+       file names carry fingerprints), so the Content Security Policy cannot list it in advance. After publishing, this
+       task adds the SHA-256 hash of the import map to the policy's script-src, so the import map is allowed and nothing else. -->
+  <UsingTask TaskName="AllowPublishedImportMap" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <IndexFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs">
+<![CDATA[
+        var html = File.ReadAllText(IndexFile);
+        var importMap = Regex.Match(html, "<script type=\"importmap\">(.*?)</script>", RegexOptions.Singleline);
+        if (!importMap.Success)
+        {
+            Log.LogError("No import map was found in " + IndexFile + ".");
+            return false;
+        }
+
+        string hash;
+        using (var sha = SHA256.Create())
+        {
+            hash = "'sha256-" + Convert.ToBase64String(sha.ComputeHash(Encoding.UTF8.GetBytes(importMap.Groups[1].Value))) + "'";
+        }
+
+        var policy = Regex.Match(html, "http-equiv=\"Content-Security-Policy\" content=\"[^\"]*'wasm-unsafe-eval'");
+        if (!policy.Success)
+        {
+            Log.LogError("The Content-Security-Policy in " + IndexFile + " has no script-src with 'wasm-unsafe-eval'.");
+            return false;
+        }
+
+        if (!html.Contains(hash))
+        {
+            html = html.Remove(policy.Index, policy.Length).Insert(policy.Index, policy.Value + " " + hash);
+            File.WriteAllText(IndexFile, html, new UTF8Encoding(false));
+        }
+]]>
+      </Code>
+    </Task>
+  </UsingTask>
+
+  <!-- Runs after the publish, which writes wwwroot/index.html into the publish folder. -->
+  <Target Name="AllowPublishedImportMapInCsp" AfterTargets="Publish">
+    <AllowPublishedImportMap IndexFile="$(PublishDir)wwwroot/index.html" />
+  </Target>
+
 </Project>
