@@ -5350,4 +5350,88 @@
   <data name="For a company whose business is mainly something other than bitcoin, such as Tesla, the ratio is very large and says little about its bitcoin." xml:space="preserve">
     <value>Per una società la cui attività non è principalmente il bitcoin, come Tesla, il rapporto è molto alto e dice poco sui bitcoin detenuti.</value>
   </data>
+  <data name="Quantum readiness of the coins" xml:space="preserve">
+    <value>Prontezza quantistica delle criptovalute</value>
+  </data>
+  <data name="How far each coin has got with protecting its signatures against a quantum computer, what such a computer would put at risk on its network, how the developers propose to protect it, and the dates they have named." xml:space="preserve">
+    <value>A che punto è ogni criptovaluta nel proteggere le proprie firme da un computer quantistico, che cosa un tale computer metterebbe a rischio sulla rete, come gli sviluppatori propongono di proteggerla e le date che hanno indicato.</value>
+  </data>
+  <data name="Assessment reviewed on {0}. Market figures as of {1}." xml:space="preserve">
+    <value>Valutazione rivista il {0}. Dati di mercato al {1}.</value>
+  </data>
+  <data name="No quantum readiness figures are embedded in this build." xml:space="preserve">
+    <value>In questa build non sono incorporati dati sulla prontezza quantistica.</value>
+  </data>
+  <data name="Coins followed" xml:space="preserve">
+    <value>Criptovalute seguite</value>
+  </data>
+  <data name="The coins of the dashboard" xml:space="preserve">
+    <value>Le criptovalute della dashboard</value>
+  </data>
+  <data name="With a written plan" xml:space="preserve">
+    <value>Con un piano scritto</value>
+  </data>
+  <data name="A proposal, a test network or a date" xml:space="preserve">
+    <value>Una proposta, una rete di test o una data</value>
+  </data>
+  <data name="Market value with a plan" xml:space="preserve">
+    <value>Valore di mercato con un piano</value>
+  </data>
+  <data name="Share of the market value of the coins followed" xml:space="preserve">
+    <value>Quota del valore di mercato delle criptovalute seguite</value>
+  </data>
+  <data name="Live on the main network" xml:space="preserve">
+    <value>Attive sulla rete principale</value>
+  </data>
+  <data name="Post-quantum signatures running on the main network" xml:space="preserve">
+    <value>Firme post-quantistiche in funzione sulla rete principale</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>Fase</value>
+  </data>
+  <data name="Problems" xml:space="preserve">
+    <value>Problemi</value>
+  </data>
+  <data name="Possible solutions" xml:space="preserve">
+    <value>Soluzioni possibili</value>
+  </data>
+  <data name="None published." xml:space="preserve">
+    <value>Nessuna pubblicata.</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>Tempistica</value>
+  </data>
+  <data name="The stage is the furthest point the coin's developers have reached in public. A discussion is not a proposal, and a proposal is not a live upgrade." xml:space="preserve">
+    <value>La fase è il punto più avanzato raggiunto pubblicamente dagli sviluppatori della criptovaluta. Una discussione non è una proposta, e una proposta non è un aggiornamento attivo.</value>
+  </data>
+  <data name="The problems describe what a quantum computer could attack on the network. No quantum computer able to break these signatures exists yet, and estimates of when one might exist vary widely." xml:space="preserve">
+    <value>I problemi descrivono ciò che un computer quantistico potrebbe attaccare sulla rete. Non esiste ancora un computer quantistico in grado di rompere queste firme, e le stime su quando potrebbe esistere variano molto.</value>
+  </data>
+  <data name="The timelines are the developers' own targets. They are not fixed dates, and they have moved before." xml:space="preserve">
+    <value>Le tempistiche sono gli obiettivi degli sviluppatori. Non sono date fisse e in passato sono già state spostate.</value>
+  </data>
+  <data name="The assessment is written by hand from the announcements and trackers named under the sources, and is reviewed on the date shown. The market figures come from CoinGecko and are refreshed by the update." xml:space="preserve">
+    <value>La valutazione è scritta a mano dagli annunci e dai monitor citati nelle fonti, e viene rivista nella data indicata. I dati di mercato provengono da CoinGecko e vengono aggiornati a ogni aggiornamento.</value>
+  </data>
+  <data name="No public plan" xml:space="preserve">
+    <value>Nessun piano pubblico</value>
+  </data>
+  <data name="Discussed" xml:space="preserve">
+    <value>In discussione</value>
+  </data>
+  <data name="Research" xml:space="preserve">
+    <value>Ricerca</value>
+  </data>
+  <data name="Proposal" xml:space="preserve">
+    <value>Proposta</value>
+  </data>
+  <data name="Testnet" xml:space="preserve">
+    <value>Rete di test</value>
+  </data>
+  <data name="Scheduled" xml:space="preserve">
+    <value>Pianificata</value>
+  </data>
+  <data name="Live on mainnet" xml:space="preserve">
+    <value>Attiva sul mainnet</value>
+  </data>
 </root>

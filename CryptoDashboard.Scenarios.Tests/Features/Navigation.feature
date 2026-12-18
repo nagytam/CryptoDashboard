@@ -31,6 +31,7 @@ Feature: Navigation
       | Mining pools and difficulty | Mining pools and difficulty |
       | Spot Bitcoin ETF flows | Spot Bitcoin ETF flows |
       | Bitcoin treasury companies | Bitcoin treasury companies |
+      | Quantum readiness of the coins | Quantum readiness of the coins |
 
   Scenario Outline: A page opens directly at its address
     Given I open the page "<route>"
@@ -67,6 +68,7 @@ Feature: Navigation
       | mining | Mining pools and difficulty |
       | risk-free-rates | Risk-free rate |
       | bitcoin-treasuries | Bitcoin treasury companies |
+      | quantum-readiness | Quantum readiness of the coins |
 
   Scenario: An unknown address explains that the page was not found
     Given I open the page "no-such-page"

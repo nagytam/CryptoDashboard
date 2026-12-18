@@ -360,4 +360,12 @@ public static class TestIds
     public const string BitcoinTreasuriesAsOf = "bitcoin-treasuries-as-of";
     public const string BitcoinTreasuriesSummary = "bitcoin-treasuries-summary";
     public const string BitcoinTreasuriesTable = "bitcoin-treasuries-table";
+
+    // Quantum readiness of the coins
+    public const string QuantumReadinessHeading = "quantum-readiness-heading";
+    public const string QuantumReadinessAsOf = "quantum-readiness-as-of";
+    public const string QuantumReadinessSummary = "quantum-readiness-summary";
+    public const string QuantumReadinessList = "quantum-readiness-list";
+    public const string QuantumReadinessCoin = "quantum-readiness-coin";
+    public const string QuantumReadinessStage = "quantum-readiness-stage";
 }

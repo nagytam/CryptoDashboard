@@ -1,5 +1,6 @@
 using System.Globalization;
 using CryptoUpdater.Market;
+using CryptoUpdater.Quantum;
 
 namespace CryptoUpdater;
 
@@ -10,7 +11,7 @@ internal sealed record CandleTarget(ICandleSource Source, string Directory);
 internal sealed record FredTarget(string SeriesId, string FileName);
 
 /// <summary>
-/// Runs one update: every coin from each candle source, the stock market, the stock indices, the largest holders, the Säule 3a account rates, the mortgage rates, the SARON mortgage rates, then every FRED series. A failure in one item is logged and the
+/// Runs one update: every coin from each candle source, the stock market, the stock indices, the largest holders, the Säule 3a account rates, the mortgage rates, the SARON mortgage rates, the quantum readiness of the coins, then every FRED series. A failure in one item is logged and the
 /// run goes on with the next one. When any stored data changed, the UTC time of the run is written to updated.txt.
 /// </summary>
 internal sealed class UpdateRunner(
@@ -27,7 +28,8 @@ internal sealed class UpdateRunner(
     MortgageOfferingsUpdater mortgageUpdater,
     SaronMortgageOfferingsUpdater saronUpdater,
     MarketDataUpdater marketUpdater,
-    BitcoinTreasuryUpdater treasuryUpdater)
+    BitcoinTreasuryUpdater treasuryUpdater,
+    QuantumReadinessUpdater quantumUpdater)
 {
     private const string UpdatedFileName = "updated.txt";
     private const string Pillar3aDirectoryName = "pillar3a";
@@ -140,6 +142,19 @@ internal sealed class UpdateRunner(
         {
             failures++;
             Console.Error.WriteLine($"[treasuries] failed: {ex.Message}");
+        }
+
+        // The quantum readiness of the coins: the catalog's assessment with the market figures. A failed market source keeps its stored figures.
+        try
+        {
+            var (changed, quantumFailures) = await quantumUpdater.UpdateAsync(today);
+            anyChanged |= changed;
+            failures += quantumFailures;
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[quantum] failed: {ex.Message}");
         }
 
         // The largest holder of each coin. A failed source is counted, and the coin keeps its stored row.

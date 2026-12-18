@@ -5350,4 +5350,88 @@
   <data name="For a company whose business is mainly something other than bitcoin, such as Tesla, the ratio is very large and says little about its bitcoin." xml:space="preserve">
     <value>Olyan vállalatnál, amelynek üzlete nem elsősorban a bitcoin, mint a Tesla, az arányszám nagyon magas, és keveset mond a bitcoin-állományáról.</value>
   </data>
+  <data name="Quantum readiness of the coins" xml:space="preserve">
+    <value>A kriptovaluták kvantumfelkészültsége</value>
+  </data>
+  <data name="How far each coin has got with protecting its signatures against a quantum computer, what such a computer would put at risk on its network, how the developers propose to protect it, and the dates they have named." xml:space="preserve">
+    <value>Hogy milyen messzire jutott az egyes kriptovaluták aláírásaik kvantumszámítógép elleni védelmében, mit kockáztatna egy ilyen számítógép a hálózatukon, hogyan védhetnék meg a fejlesztők, és milyen határidőket neveztek meg.</value>
+  </data>
+  <data name="Assessment reviewed on {0}. Market figures as of {1}." xml:space="preserve">
+    <value>Az értékelés felülvizsgálva: {0}. Piaci adatok: {1}.</value>
+  </data>
+  <data name="No quantum readiness figures are embedded in this build." xml:space="preserve">
+    <value>Ebben a buildben nincsenek kvantumfelkészültségi adatok.</value>
+  </data>
+  <data name="Coins followed" xml:space="preserve">
+    <value>Követett kriptovaluták</value>
+  </data>
+  <data name="The coins of the dashboard" xml:space="preserve">
+    <value>A műszerfal kriptovalutái</value>
+  </data>
+  <data name="With a written plan" xml:space="preserve">
+    <value>Írásos tervvel</value>
+  </data>
+  <data name="A proposal, a test network or a date" xml:space="preserve">
+    <value>Javaslat, tesztháló vagy dátum</value>
+  </data>
+  <data name="Market value with a plan" xml:space="preserve">
+    <value>Tervvel rendelkező piaci érték</value>
+  </data>
+  <data name="Share of the market value of the coins followed" xml:space="preserve">
+    <value>A követett kriptovaluták piaci értékének aránya</value>
+  </data>
+  <data name="Live on the main network" xml:space="preserve">
+    <value>Élesben a főhálózaton</value>
+  </data>
+  <data name="Post-quantum signatures running on the main network" xml:space="preserve">
+    <value>Kvantumbiztos aláírások futnak a főhálózaton</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>Szakasz</value>
+  </data>
+  <data name="Problems" xml:space="preserve">
+    <value>Problémák</value>
+  </data>
+  <data name="Possible solutions" xml:space="preserve">
+    <value>Lehetséges megoldások</value>
+  </data>
+  <data name="None published." xml:space="preserve">
+    <value>Nincs közzétéve.</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>Időterv</value>
+  </data>
+  <data name="The stage is the furthest point the coin's developers have reached in public. A discussion is not a proposal, and a proposal is not a live upgrade." xml:space="preserve">
+    <value>A szakasz a fejlesztők nyilvánosan elért legtávolabbi pontja. A vita nem javaslat, a javaslat pedig nem élesített frissítés.</value>
+  </data>
+  <data name="The problems describe what a quantum computer could attack on the network. No quantum computer able to break these signatures exists yet, and estimates of when one might exist vary widely." xml:space="preserve">
+    <value>A problémák azt írják le, mit támadhatna meg egy kvantumszámítógép a hálózaton. Még nincs olyan kvantumszámítógép, amely feltörné ezeket az aláírásokat, és a megjelenésére vonatkozó becslések erősen eltérnek.</value>
+  </data>
+  <data name="The timelines are the developers' own targets. They are not fixed dates, and they have moved before." xml:space="preserve">
+    <value>Az időtervek a fejlesztők saját céljai. Nem rögzített dátumok, és korábban is csúsztak.</value>
+  </data>
+  <data name="The assessment is written by hand from the announcements and trackers named under the sources, and is reviewed on the date shown. The market figures come from CoinGecko and are refreshed by the update." xml:space="preserve">
+    <value>Az értékelést kézzel állítjuk össze a forrásokban megnevezett bejelentésekből és nyomkövetőkből, és a feltüntetett napon felülvizsgáljuk. A piaci adatok a CoinGeckótól származnak, és minden frissítéskor megújulnak.</value>
+  </data>
+  <data name="No public plan" xml:space="preserve">
+    <value>Nincs nyilvános terv</value>
+  </data>
+  <data name="Discussed" xml:space="preserve">
+    <value>Megvitatás alatt</value>
+  </data>
+  <data name="Research" xml:space="preserve">
+    <value>Kutatás</value>
+  </data>
+  <data name="Proposal" xml:space="preserve">
+    <value>Javaslat</value>
+  </data>
+  <data name="Testnet" xml:space="preserve">
+    <value>Tesztháló</value>
+  </data>
+  <data name="Scheduled" xml:space="preserve">
+    <value>Ütemezve</value>
+  </data>
+  <data name="Live on mainnet" xml:space="preserve">
+    <value>Élesben a főhálózaton</value>
+  </data>
 </root>
