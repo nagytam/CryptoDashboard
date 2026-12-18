@@ -5404,4 +5404,40 @@
   <data name="Live on mainnet" xml:space="preserve">
     <value>Live on mainnet</value>
   </data>
+  <data name="Browser model" xml:space="preserve">
+    <value>Browser model</value>
+  </data>
+  <data name="The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page." xml:space="preserve">
+    <value>The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page.</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Boot {0}" xml:space="preserve">
+    <value>Boot {0}</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Loading the model…" xml:space="preserve">
+    <value>Loading the model…</value>
+  </data>
+  <data name="Booted: {0}." xml:space="preserve">
+    <value>Booted: {0}.</value>
+  </data>
+  <data name="Not booted yet. The assistant boots the selected model when it opens." xml:space="preserve">
+    <value>Not booted yet. The assistant boots the selected model when it opens.</value>
+  </data>
+  <data name="Model loading progress" xml:space="preserve">
+    <value>Model loading progress</value>
+  </data>
+  <data name="The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU." xml:space="preserve">
+    <value>The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU.</value>
+  </data>
+  <data name="The model did not start: {0}" xml:space="preserve">
+    <value>The model did not start: {0}</value>
+  </data>
+  <data name="The model did not stop: {0}" xml:space="preserve">
+    <value>The model did not stop: {0}</value>
+  </data>
 </root>

@@ -107,4 +107,14 @@ public class GeminiNanoConfigurationTests
         Assert.AreEqual(0.2, settings.Temperature);
         Assert.AreEqual(5, settings.MaxToolRounds);
     }
+
+    [TestMethod]
+    public void Read_BrowserModel_DefaultsToGeminiNanoAndIgnoresUnknownIds()
+    {
+        Assert.AreEqual("gemini-nano", GeminiNanoConfiguration.Read(Config()).BrowserModel);
+        Assert.AreEqual("gemini-nano", GeminiNanoConfiguration.Read(Config(("GeminiNano:BrowserModel", "no-such-model"))).BrowserModel);
+        Assert.AreEqual(
+            "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+            GeminiNanoConfiguration.Read(Config(("GeminiNano:BrowserModel", "Qwen2.5-0.5B-Instruct-q4f16_1-MLC"))).BrowserModel);
+    }
 }

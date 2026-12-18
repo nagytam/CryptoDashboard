@@ -2,7 +2,7 @@ namespace CryptoDashboard.Application.Assistant;
 
 /// <summary>
 /// Port: one chat completion. Messages and tools in, the model's next message out. Implemented by the
-/// HTTP OpenAI-compatible client and by the in-browser Gemini Nano client, so the tool loop does not
+/// HTTP OpenAI-compatible client and by the in-browser client, so the tool loop does not
 /// depend on which one answers.
 /// </summary>
 public interface IChatCompletionClient
@@ -15,6 +15,12 @@ public interface IChatCompletionClient
 
     /// <summary>"available" when the model can answer now. Other words describe why it cannot.</summary>
     Task<string> GetAvailabilityAsync();
+
+    /// <summary>
+    /// Loads the model before the first question, so the first answer does not wait for the load. Clients that need no
+    /// loading keep the default, which does nothing.
+    /// </summary>
+    Task WarmUpAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
 
     Task<ChatMessage> CompleteAsync(
         IReadOnlyList<ChatMessage> messages,

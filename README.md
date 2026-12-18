@@ -159,6 +159,12 @@ The dashboard has an "Ask about the prices" chat below the table (Syncfusion AI 
 it runs **Gemini Nano inside the browser**, through Chrome's built-in Prompt API. Chrome downloads the
 model once, from a button on the panel; it needs desktop Chrome with the built-in AI available.
 
+The model is booted when the assistant opens, so the first question does not wait for the load. The
+**AI model** page has a model picker (Gemini Nano, WebLLM's Qwen 2.5 0.5B and Llama 3.2 1B, and Transformers.js's
+Qwen 3 0.6B) with **Boot** and **Stop** buttons. The Prompt API runs on the page, because Chrome offers it there;
+the WebLLM and Transformers.js models run in a dedicated web worker (`CryptoDashboard/wwwroot/js/ai-model-worker.js`),
+so their inference never blocks the page. The bridge is `CryptoDashboard/wwwroot/js/browser-model.js`.
+
 The browser client speaks the OpenAI chat shape (messages and tools in, a message with optional
 `tool_calls` out). The model can call one tool per data feed, each an `IAiTool` registered in
 `CryptoDashboard.Application/DependencyInjection.cs`:
@@ -186,6 +192,9 @@ Settings are in the `GeminiNano` section of `CryptoDashboard/wwwroot/appsettings
 - `Endpoint`, `ApiKey`, `Model` – used only with `Http`: an OpenAI-compatible server
   (`POST {Endpoint}/chat/completions`). It must allow cross-origin requests and support function calling.
   The file is public, so keep real keys out of it.
+- `BrowserModel` – the model booted in this browser by default: `gemini-nano` (the default), `Qwen2.5-0.5B-Instruct-q4f16_1-MLC`,
+  `Llama-3.2-1B-Instruct-q4f16_1-MLC` or `onnx-community/Qwen3-0.6B-ONNX`. The AI model page changes it per visit.
+  The catalog is `CryptoDashboard.Application/AiModels/BrowserModelCatalog.cs`.
 - `Temperature`, `MaxToolRounds` – passed to the HTTP endpoint and used by both transports.
 
 ## Price forecast

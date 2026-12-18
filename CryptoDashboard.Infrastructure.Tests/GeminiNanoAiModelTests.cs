@@ -10,8 +10,12 @@ public class GeminiNanoAiModelTests
 {
     private sealed class FakeBrowser(BrowserModelDiagnostics diagnostics) : IGeminiNanoBrowser
     {
+        public string SelectedModelId { get; set; } = BrowserModelCatalog.DefaultId;
+        public string? BootedModelId => null;
         public Task<BrowserModelDiagnostics> GetDiagnosticsAsync() => Task.FromResult(diagnostics);
         public Task<BrowserModelTest> TestPromptAsync() => Task.FromResult(new BrowserModelTest { Ok = true, Reply = "OK" });
+        public Task BootAsync(string modelId, Func<double, string, Task> onProgress) => Task.CompletedTask;
+        public Task StopAsync() => Task.CompletedTask;
         public Task DownloadAsync(Func<double, Task> onProgress) => Task.CompletedTask;
     }
 

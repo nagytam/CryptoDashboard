@@ -3,9 +3,11 @@
 @using CryptoDashboard.Components
 @using CryptoDashboard.Application.AiModels
 @using CryptoDashboard.Application.Assistant
+@using CryptoDashboard.Application.AiModels
 @using CryptoDashboard.Services
 @inject IAiModelProvider Model
 @inject IChatCompletionClient ChatModel
+@inject IGeminiNanoBrowser Browser
 
 <PageTitle>@T("AI model") · CryptoDashboard</PageTitle>
 
@@ -26,6 +28,68 @@
         @T("The assistant is configured to use an HTTP endpoint") (<code>@ChatModel.Description</code>)@T(", not this browser. The checks below describe the browser model and are informational only.")
     </div>
 }
+
+<section class="card mb-4" aria-labelledby="browser-model-heading">
+    <div class="card-body">
+        <h2 id="browser-model-heading" class="h5 mb-1">@T("Browser model")</h2>
+        <p class="small text-muted mb-3">
+            @T("The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page.")
+        </p>
+
+        <div class="row g-2 align-items-end">
+            <div class="col-md-7">
+                <label for="browser-model-select" class="form-label small mb-1">@T("Model")</label>
+                <select id="browser-model-select" class="form-select" value="@_selectedId" disabled="@_booting" @onchange="OnModelChanged">
+                    @foreach (var option in BrowserModelCatalog.All)
+                    {
+                        <option value="@option.Id">@option.Name · @BrowserModelRuntimes.NameOf(option.Runtime)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-5 d-flex flex-wrap gap-2">
+                <button class="btn btn-primary" @onclick="BootAsync" disabled="@_booting">@F("Boot {0}", SelectedOption().Name)</button>
+                @if (Browser.BootedModelId is not null)
+                {
+                    <button class="btn btn-outline-danger" @onclick="StopAsync" disabled="@_booting">@T("Stop")</button>
+                }
+            </div>
+        </div>
+
+        <p class="small mt-3 mb-0" role="status">
+            @if (_booting)
+            {
+                <span>@(_bootText ?? T("Loading the model…"))</span>
+            }
+            else if (Browser.BootedModelId is { } booted)
+            {
+                <span>@F("Booted: {0}.", BrowserModelCatalog.Find(booted)?.Name ?? booted)</span>
+            }
+            else
+            {
+                <span class="text-muted">@T("Not booted yet. The assistant boots the selected model when it opens.")</span>
+            }
+        </p>
+
+        @if (_booting)
+        {
+            <div class="progress mt-2" role="progressbar" aria-label="@(T("Model loading progress"))" aria-valuenow="@((int)(_bootProgress * 100))" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: @((_bootProgress * 100).ToString("0.###", CultureInfo.InvariantCulture))%"></div>
+            </div>
+        }
+
+        @if (_bootError is not null)
+        {
+            <div class="alert alert-danger py-2 small mt-3 mb-0" role="alert">@_bootError</div>
+        }
+
+        @if (_selectedId != BrowserModelCatalog.DefaultId)
+        {
+            <p class="small text-muted mt-3 mb-0">
+                @T("The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU.")
+            </p>
+        }
+    </div>
+</section>
 
 <section class="card mb-4" aria-labelledby="model-status-heading">
     <div class="card-body">
@@ -168,7 +232,67 @@
     private double _progress;
     private string? _downloadError;
 
-    protected override async Task OnInitializedAsync() => await RefreshAsync();
+    private string _selectedId = BrowserModelCatalog.DefaultId;
+    private bool _booting;
+    private double _bootProgress;
+    private string? _bootText;
+    private string? _bootError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _selectedId = Browser.SelectedModelId;
+        await RefreshAsync();
+    }
+
+    private BrowserModelOption SelectedOption() => BrowserModelCatalog.Find(_selectedId) ?? BrowserModelCatalog.All[0];
+
+    private void OnModelChanged(ChangeEventArgs args)
+    {
+        _selectedId = args.Value?.ToString() ?? BrowserModelCatalog.DefaultId;
+        Browser.SelectedModelId = _selectedId;
+        _bootError = null;
+    }
+
+    private async Task BootAsync()
+    {
+        _booting = true;
+        _bootError = null;
+        _bootProgress = 0;
+        _bootText = null;
+        _test = null;
+
+        try
+        {
+            await Browser.BootAsync(_selectedId, async (fraction, text) =>
+            {
+                _bootProgress = fraction;
+                _bootText = text;
+                await InvokeAsync(StateHasChanged);
+            });
+        }
+        catch (Exception exception)
+        {
+            _bootError = F("The model did not start: {0}", exception.Message);
+        }
+        finally
+        {
+            _booting = false;
+            await RefreshAsync();
+        }
+    }
+
+    private async Task StopAsync()
+    {
+        _test = null;
+        try
+        {
+            await Browser.StopAsync();
+        }
+        catch (Exception exception)
+        {
+            _bootError = F("The model did not stop: {0}", exception.Message);
+        }
+    }
 
     private async Task RefreshAsync()
     {

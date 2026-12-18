@@ -82,8 +82,8 @@
   <data name="Chrome {0}" xml:space="preserve">
     <value>Chrome {0}</value>
   </data>
-  <data name="Could not load the Gemini Nano bridge: {0}" xml:space="preserve">
-    <value>No se pudo cargar el puente de Gemini Nano: {0}</value>
+  <data name="Could not load the browser model bridge: {0}" xml:space="preserve">
+    <value>No se pudo cargar el puente del modelo del navegador: {0}</value>
   </data>
   <data name="Device memory" xml:space="preserve">
     <value>Memoria del dispositivo</value>
@@ -180,5 +180,14 @@
   </data>
   <data name="{0} GB (rounded by the browser)" xml:space="preserve">
     <value>{0} GB (redondeado por el navegador)</value>
+  </data>
+  <data name="{0}, in this browser" xml:space="preserve">
+    <value>{0}, en este navegador</value>
+  </data>
+  <data name="Unknown browser model: {0}" xml:space="preserve">
+    <value>Modelo del navegador desconocido: {0}</value>
+  </data>
+  <data name="The browser could not stop the model: {0}" xml:space="preserve">
+    <value>El navegador no pudo detener el modelo: {0}</value>
   </data>
 </root>

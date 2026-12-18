@@ -5434,4 +5434,40 @@
   <data name="Live on mainnet" xml:space="preserve">
     <value>Activa en mainnet</value>
   </data>
+  <data name="Browser model" xml:space="preserve">
+    <value>Modelo del navegador</value>
+  </data>
+  <data name="The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page." xml:space="preserve">
+    <value>El asistente arranca el modelo de abajo antes de su primera respuesta, para que la respuesta no espere a que se cargue. Un modelo permanece en memoria hasta que lo detenga o recargue la página.</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Modelo</value>
+  </data>
+  <data name="Boot {0}" xml:space="preserve">
+    <value>Arrancar {0}</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Detener</value>
+  </data>
+  <data name="Loading the model…" xml:space="preserve">
+    <value>Cargando el modelo…</value>
+  </data>
+  <data name="Booted: {0}." xml:space="preserve">
+    <value>Arrancado: {0}.</value>
+  </data>
+  <data name="Not booted yet. The assistant boots the selected model when it opens." xml:space="preserve">
+    <value>Aún no arrancado. El asistente arranca el modelo elegido al abrirse.</value>
+  </data>
+  <data name="Model loading progress" xml:space="preserve">
+    <value>Progreso de carga del modelo</value>
+  </data>
+  <data name="The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU." xml:space="preserve">
+    <value>La lista de abajo describe Gemini Nano, que proporciona Chrome. Este modelo se descarga de su servidor la primera vez que arranca y necesita WebGPU.</value>
+  </data>
+  <data name="The model did not start: {0}" xml:space="preserve">
+    <value>El modelo no arrancó: {0}</value>
+  </data>
+  <data name="The model did not stop: {0}" xml:space="preserve">
+    <value>El modelo no se detuvo: {0}</value>
+  </data>
 </root>
