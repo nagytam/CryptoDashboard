@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddSingleton<ActiveDailySource>();
         services.AddSingleton<SelectedDailyPriceHistory>();
 
+        services.AddSingleton<IAiTool>(sp => new CurrentDateTool(sp.GetRequiredService<TimeProvider>()));
         services.AddSingleton<IAiTool>(sp => new ListCoinsTool(sp.GetRequiredService<SelectedDailyPriceHistory>()));
         services.AddSingleton<IAiTool>(sp => new GetLatestPriceTool(sp.GetRequiredService<SelectedDailyPriceHistory>()));
         services.AddSingleton<IAiTool>(sp => new GetPriceChangeTool(sp.GetRequiredService<SelectedDailyPriceHistory>()));
