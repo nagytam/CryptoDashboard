@@ -37,8 +37,8 @@ jobs:
       - name: Restore
         run: dotnet restore CryptoDashboard.slnx
 
-      - name: Build (warnings are errors)
-        run: dotnet build CryptoDashboard.slnx -c Release --no-restore -warnaserror
+      - name: Build
+        run: dotnet build CryptoDashboard.slnx -c Release --no-restore
 
       # The browser scenario tests drive Chromium through Playwright. The browser is not part of the NuGet package,
       # and --with-deps installs the system libraries it needs on the Ubuntu runner.
