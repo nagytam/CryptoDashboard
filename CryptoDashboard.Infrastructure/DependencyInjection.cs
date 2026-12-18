@@ -61,7 +61,9 @@ using CryptoDashboard.Application.Mining;
 using CryptoDashboard.Application.Solana;
 using CryptoDashboard.Infrastructure.Chains;
 using CryptoDashboard.Infrastructure.Etf;
+using CryptoDashboard.Application.Quantum;
 using CryptoDashboard.Application.Treasuries;
+using CryptoDashboard.Infrastructure.Quantum;
 using CryptoDashboard.Infrastructure.Treasuries;
 using CryptoDashboard.Infrastructure.Mining;
 using CryptoDashboard.Infrastructure.Solana;
@@ -94,6 +96,7 @@ public static class DependencyInjection
         services.AddSingleton<ISpotBitcoinEtfs, EmbeddedSpotBitcoinEtfs>();
         services.AddSingleton<ISpotBitcoinEtfHoldings, EmbeddedSpotBitcoinEtfHoldings>();
         services.AddSingleton<IBitcoinTreasuryCompanies, EmbeddedBitcoinTreasuryCompanies>();
+        services.AddSingleton<IQuantumReadiness, EmbeddedQuantumReadiness>();
         services.AddSingleton<IMiningPools, EmbeddedMiningPools>();
         services.AddSingleton<IDifficultyAdjustments, EmbeddedDifficultyAdjustments>();
         services.AddSingleton<ICoinSupply, EmbeddedCoinSupply>();

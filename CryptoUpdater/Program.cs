@@ -1,6 +1,7 @@
 using CryptoDashboard.Domain.RiskFree;
 using CryptoUpdater;
 using CryptoUpdater.Market;
+using CryptoUpdater.Quantum;
 
 // CryptoUpdater: downloads daily OHLCV candles from three daily sources and maintains one history file per
 // coin and source, e.g. BTCUSDT.txt.gz (Yahoo Finance chart API, in the output directory),
@@ -137,6 +138,12 @@ using CryptoUpdater.Market;
 //   security/Hacks.txt.gz           DefiLlama: the known hacks and exploits, the whole list, newest first.
 //     Date;Name;Classification;Technique;AmountUsd;Chains;ReturnedUsd
 //
+// The quantum readiness of the coins, in quantum/QuantumReadiness.txt.gz: one row per coin, written on every run. The stage, the
+// problems, the solutions, the timeline and the sources are the catalog's assessment (CryptoUpdater/Quantum/QuantumReadinessCatalog.cs);
+// the market capitalization and its rank are CoinGecko's. The lists are separated by " | ":
+//   Date;ReviewedOn;Symbol;Name;Stage;Signatures;Problems;Solutions;Timeline;Sources;MarketCapUsd;MarketCapRank
+//   2026-12-18;2026-12-18;BTCUSDT;Bitcoin;Proposed;ECDSA and Schnorr signatures on secp256k1;...;1234567890;1
+//
 // The code is split by responsibility: UpdaterOptions (arguments), UpdateRunner (the run and its failure handling),
 // Candles/ (one ICandleSource per provider), History/ (reading, checking and writing a coin's history file),
 // Fred/ (the FRED series), Market/ (the mempool, mining, ETF holdings, Ethereum, supply, derivatives, sentiment, stablecoin and security sources), Stocks/ (the stock market: the company list, its quotes and its candles), Holders/ (the largest
@@ -235,5 +242,8 @@ var treasuryUpdater = new BitcoinTreasuryUpdater(
     new YahooQuoteClient(quotes),
     http);
 
-var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, commodityUpdater, networkUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http), new SaronMortgageOfferingsUpdater(http), new MarketDataUpdater(outputDir, http), treasuryUpdater);
+// The quantum readiness of the coins: the catalog's assessment with CoinGecko's market figures, in quantum/.
+var quantumUpdater = new QuantumReadinessUpdater(Path.Combine(outputDir, "quantum", "QuantumReadiness.txt.gz"), http);
+
+var runner = new UpdateRunner(outputDir, options.StartDate, new SymbolHistoryUpdater(), new FredSeriesUpdater(fred), stockUpdater, stockIndexUpdater, commodityUpdater, networkUpdater, holderUpdater, new Pillar3aRatesUpdater(http), new MortgageOfferingsUpdater(http), new SaronMortgageOfferingsUpdater(http), new MarketDataUpdater(outputDir, http), treasuryUpdater, quantumUpdater);
 return await runner.RunAsync(symbols, candleTargets, fredTargets);

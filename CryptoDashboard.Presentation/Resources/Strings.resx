@@ -5317,4 +5317,91 @@
   <data name="For a company whose business is mainly something other than bitcoin, such as Tesla, the ratio is very large and says little about its bitcoin." xml:space="preserve">
     <value>For a company whose business is mainly something other than bitcoin, such as Tesla, the ratio is very large and says little about its bitcoin.</value>
   </data>
+  <data name="Technology and security" xml:space="preserve">
+    <value>Technology and security</value>
+  </data>
+  <data name="Quantum readiness of the coins" xml:space="preserve">
+    <value>Quantum readiness of the coins</value>
+  </data>
+  <data name="How far each coin has got with protecting its signatures against a quantum computer, what such a computer would put at risk on its network, how the developers propose to protect it, and the dates they have named." xml:space="preserve">
+    <value>How far each coin has got with protecting its signatures against a quantum computer, what such a computer would put at risk on its network, how the developers propose to protect it, and the dates they have named.</value>
+  </data>
+  <data name="Assessment reviewed on {0}. Market figures as of {1}." xml:space="preserve">
+    <value>Assessment reviewed on {0}. Market figures as of {1}.</value>
+  </data>
+  <data name="No quantum readiness figures are embedded in this build." xml:space="preserve">
+    <value>No quantum readiness figures are embedded in this build.</value>
+  </data>
+  <data name="Coins followed" xml:space="preserve">
+    <value>Coins followed</value>
+  </data>
+  <data name="The coins of the dashboard" xml:space="preserve">
+    <value>The coins of the dashboard</value>
+  </data>
+  <data name="With a written plan" xml:space="preserve">
+    <value>With a written plan</value>
+  </data>
+  <data name="A proposal, a test network or a date" xml:space="preserve">
+    <value>A proposal, a test network or a date</value>
+  </data>
+  <data name="Market value with a plan" xml:space="preserve">
+    <value>Market value with a plan</value>
+  </data>
+  <data name="Share of the market value of the coins followed" xml:space="preserve">
+    <value>Share of the market value of the coins followed</value>
+  </data>
+  <data name="Live on the main network" xml:space="preserve">
+    <value>Live on the main network</value>
+  </data>
+  <data name="Post-quantum signatures running on the main network" xml:space="preserve">
+    <value>Post-quantum signatures running on the main network</value>
+  </data>
+  <data name="Stage" xml:space="preserve">
+    <value>Stage</value>
+  </data>
+  <data name="Problems" xml:space="preserve">
+    <value>Problems</value>
+  </data>
+  <data name="Possible solutions" xml:space="preserve">
+    <value>Possible solutions</value>
+  </data>
+  <data name="None published." xml:space="preserve">
+    <value>None published.</value>
+  </data>
+  <data name="Timeline" xml:space="preserve">
+    <value>Timeline</value>
+  </data>
+  <data name="The stage is the furthest point the coin's developers have reached in public. A discussion is not a proposal, and a proposal is not a live upgrade." xml:space="preserve">
+    <value>The stage is the furthest point the coin's developers have reached in public. A discussion is not a proposal, and a proposal is not a live upgrade.</value>
+  </data>
+  <data name="The problems describe what a quantum computer could attack on the network. No quantum computer able to break these signatures exists yet, and estimates of when one might exist vary widely." xml:space="preserve">
+    <value>The problems describe what a quantum computer could attack on the network. No quantum computer able to break these signatures exists yet, and estimates of when one might exist vary widely.</value>
+  </data>
+  <data name="The timelines are the developers' own targets. They are not fixed dates, and they have moved before." xml:space="preserve">
+    <value>The timelines are the developers' own targets. They are not fixed dates, and they have moved before.</value>
+  </data>
+  <data name="The assessment is written by hand from the announcements and trackers named under the sources, and is reviewed on the date shown. The market figures come from CoinGecko and are refreshed by the update." xml:space="preserve">
+    <value>The assessment is written by hand from the announcements and trackers named under the sources, and is reviewed on the date shown. The market figures come from CoinGecko and are refreshed by the update.</value>
+  </data>
+  <data name="No public plan" xml:space="preserve">
+    <value>No public plan</value>
+  </data>
+  <data name="Discussed" xml:space="preserve">
+    <value>Discussed</value>
+  </data>
+  <data name="Research" xml:space="preserve">
+    <value>Research</value>
+  </data>
+  <data name="Proposal" xml:space="preserve">
+    <value>Proposal</value>
+  </data>
+  <data name="Testnet" xml:space="preserve">
+    <value>Testnet</value>
+  </data>
+  <data name="Scheduled" xml:space="preserve">
+    <value>Scheduled</value>
+  </data>
+  <data name="Live on mainnet" xml:space="preserve">
+    <value>Live on mainnet</value>
+  </data>
 </root>

@@ -1,0 +1,230 @@
+@using System.Globalization
+@using CryptoDashboard.Application.Quantum
+@using CryptoDashboard.Domain.Quantum
+@using CryptoDashboard.Services
+@page "/quantum-readiness"
+@inject IQuantumReadiness Readiness
+
+<PageTitle>@T("Quantum readiness of the coins") · CryptoDashboard v@(AppInfo.Version)</PageTitle>
+
+<header class="page-header">
+    <span class="eyebrow">@T("Technology and security")</span>
+    <h1 data-testid="@TestIds.QuantumReadinessHeading">@T("Quantum readiness of the coins")</h1>
+    <p class="page-lead">
+        @T("How far each coin has got with protecting its signatures against a quantum computer, what such a computer would put at risk on its network, how the developers propose to protect it, and the dates they have named.")
+    </p>
+    @if (_coins.Count > 0)
+    {
+        <p class="small text-muted" data-testid="@TestIds.QuantumReadinessAsOf">@F("Assessment reviewed on {0}. Market figures as of {1}.", _reviewed.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), _asOf.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture))</p>
+    }
+</header>
+
+@if (_coins.Count == 0)
+{
+    <div class="alert alert-warning">@T("No quantum readiness figures are embedded in this build.")</div>
+}
+else
+{
+    <div class="row g-3 mb-4" data-testid="@TestIds.QuantumReadinessSummary">
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="small text-muted">@T("Coins followed")</div>
+                    <div class="h4 mb-0">@_coins.Count.ToString("#,##0", CultureInfo.CurrentCulture)</div>
+                    <div class="small text-muted">@T("The coins of the dashboard")</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="small text-muted">@T("With a written plan")</div>
+                    <div class="h4 mb-0">@_withPlan.ToString("#,##0", CultureInfo.CurrentCulture) / @_coins.Count.ToString("#,##0", CultureInfo.CurrentCulture)</div>
+                    <div class="small text-muted">@T("A proposal, a test network or a date")</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="small text-muted">@T("Market value with a plan")</div>
+                    <div class="h4 mb-0">@(_shareWithPlan is { } share ? share.ToString("0.0", CultureInfo.CurrentCulture) + " %" : "–")</div>
+                    <div class="small text-muted">@T("Share of the market value of the coins followed")</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="small text-muted">@T("Live on the main network")</div>
+                    <div class="h4 mb-0">@_live.ToString("#,##0", CultureInfo.CurrentCulture)</div>
+                    <div class="small text-muted">@T("Post-quantum signatures running on the main network")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div data-testid="@TestIds.QuantumReadinessList">
+        @foreach (var coin in _coins)
+        {
+            <section class="card mb-3" data-testid="@TestIds.QuantumReadinessCoin">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                        <div>
+                            <h2 class="h5 mb-1">
+                                @if (coin.MarketCapRank is { } rank)
+                                {
+                                    <span class="text-muted">#@rank</span>
+                                }
+                                @coin.Name
+                                <span class="small text-muted">@Ticker(coin.Symbol)</span>
+                            </h2>
+                            <div class="small text-muted">@T("Signatures"): @coin.Signatures</div>
+                            <div class="small text-muted">@T("Market capitalization"): @Compact(coin.MarketCapUsd)</div>
+                        </div>
+                        <span class="badge @StageClass(coin.Stage) fs-6" data-testid="@TestIds.QuantumReadinessStage">@T("Stage"): @StageLabel(coin.Stage)</span>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-lg-4">
+                            <h3 class="h6">@T("Problems")</h3>
+                            <ul class="mb-0 ps-3">
+                                @foreach (var problem in coin.Problems)
+                                {
+                                    <li>@problem</li>
+                                }
+                            </ul>
+                        </div>
+                        <div class="col-lg-4">
+                            <h3 class="h6">@T("Possible solutions")</h3>
+                            @if (coin.Solutions.Count == 0)
+                            {
+                                <p class="small text-muted mb-0">@T("None published.")</p>
+                            }
+                            else
+                            {
+                                <ul class="mb-0 ps-3">
+                                    @foreach (var solution in coin.Solutions)
+                                    {
+                                        <li>@solution</li>
+                                    }
+                                </ul>
+                            }
+                        </div>
+                        <div class="col-lg-4">
+                            <h3 class="h6">@T("Timeline")</h3>
+                            <p class="mb-0">@coin.Timeline</p>
+                        </div>
+                    </div>
+
+                    @if (coin.Sources.Count > 0)
+                    {
+                        <p class="small text-muted mt-3 mb-0">
+                            @T("Sources:")
+                            @for (var index = 0; index < coin.Sources.Count; index++)
+                            {
+                                var source = coin.Sources[index];
+                                <a href="@source" target="_blank" rel="noopener noreferrer">@Host(source)</a><span class="visually-hidden">@T("(opens in a new tab)")</span>@(index < coin.Sources.Count - 1 ? ", " : string.Empty)
+                            }
+                        </p>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p class="small text-muted mb-0">
+                @T("The stage is the furthest point the coin's developers have reached in public. A discussion is not a proposal, and a proposal is not a live upgrade.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The problems describe what a quantum computer could attack on the network. No quantum computer able to break these signatures exists yet, and estimates of when one might exist vary widely.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The timelines are the developers' own targets. They are not fixed dates, and they have moved before.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("The assessment is written by hand from the announcements and trackers named under the sources, and is reviewed on the date shown. The market figures come from CoinGecko and are refreshed by the update.")
+            </p>
+            <p class="small text-muted mt-2 mb-0">
+                @T("This page is not investment advice.")
+            </p>
+        </div>
+    </div>
+}
+
+@code {
+    private IReadOnlyList<CoinQuantumReadiness> _coins = [];
+
+    private int _withPlan;
+
+    private int _live;
+
+    private decimal? _shareWithPlan;
+
+    private DateOnly _asOf;
+
+    private DateOnly _reviewed;
+
+    protected override void OnInitialized()
+    {
+        _coins = QuantumReadinessMetrics.Ranked(Readiness.Coins);
+        _withPlan = _coins.Count(coin => coin.HasPlan);
+        _live = _coins.Count(coin => coin.Stage == QuantumStage.Live);
+        _shareWithPlan = QuantumReadinessMetrics.ShareOfMarketWithPlan(_coins);
+        _asOf = _coins.Count == 0 ? default : _coins.Max(coin => coin.Date);
+        _reviewed = _coins.Count == 0 ? default : _coins.Max(coin => coin.ReviewedOn);
+    }
+
+    // The stage as a word, and the colour of its badge: the further along, the greener.
+    private static string StageLabel(QuantumStage stage) => stage switch
+    {
+        QuantumStage.NoPublicPlan => T("No public plan"),
+        QuantumStage.Discussed => T("Discussed"),
+        QuantumStage.Research => T("Research"),
+        QuantumStage.Proposed => T("Proposal"),
+        QuantumStage.Testnet => T("Testnet"),
+        QuantumStage.Scheduled => T("Scheduled"),
+        QuantumStage.Live => T("Live on mainnet"),
+        _ => stage.ToString(),
+    };
+
+    private static string StageClass(QuantumStage stage) => stage switch
+    {
+        QuantumStage.Live => "text-bg-success",
+        QuantumStage.Scheduled or QuantumStage.Testnet => "text-bg-info",
+        QuantumStage.Proposed => "text-bg-primary",
+        QuantumStage.Research or QuantumStage.Discussed => "text-bg-warning",
+        _ => "text-bg-secondary",
+    };
+
+    // The ticker without the pair's quote currency: BTCUSDT is shown as BTC.
+    private static string Ticker(string symbol) =>
+        symbol.EndsWith("USDT", StringComparison.Ordinal) ? symbol[..^4] : symbol;
+
+    // The site of a source, as its host name, which is shorter than the address.
+    private static string Host(string address) =>
+        Uri.TryCreate(address, UriKind.Absolute, out var uri) ? uri.Host : address;
+
+    // A large dollar amount in billions or millions, so that a small coin's value is not shown as zero.
+    private static string Compact(decimal? usd)
+    {
+        if (usd is not { } value)
+        {
+            return "–";
+        }
+
+        if (value >= 1_000_000_000m)
+        {
+            return "$" + (value / 1_000_000_000m).ToString("#,##0.00", CultureInfo.CurrentCulture) + " B";
+        }
+
+        if (value >= 1_000_000m)
+        {
+            return "$" + (value / 1_000_000m).ToString("#,##0.0", CultureInfo.CurrentCulture) + " M";
+        }
+
+        return "$" + value.ToString("#,##0", CultureInfo.CurrentCulture);
+    }
+}

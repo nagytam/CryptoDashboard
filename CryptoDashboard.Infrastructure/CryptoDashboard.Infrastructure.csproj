@@ -62,6 +62,8 @@
     <EmbeddedResource Include="Data\etf\*.txt.gz" LogicalName="etf/%(Filename)%(Extension)" />
     <!-- The bitcoin holdings and the stock figures of the companies that hold bitcoin, in the "treasuries" folder. -->
     <EmbeddedResource Include="Data\treasuries\*.txt.gz" LogicalName="treasuries/%(Filename)%(Extension)" />
+    <!-- The quantum readiness of the coins the dashboard follows: the stage of each coin's post-quantum work, the problems, the solutions and the timeline, in the "quantum" folder. -->
+    <EmbeddedResource Include="Data\quantum\*.txt.gz" LogicalName="quantum/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
