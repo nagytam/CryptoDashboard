@@ -5434,4 +5434,40 @@
   <data name="Live on mainnet" xml:space="preserve">
     <value>Attiva sul mainnet</value>
   </data>
+  <data name="Browser model" xml:space="preserve">
+    <value>Modello del browser</value>
+  </data>
+  <data name="The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page." xml:space="preserve">
+    <value>L'assistente avvia il modello qui sotto prima della prima risposta, così la risposta non attende il caricamento. Un modello resta in memoria finché non lo fermi o non ricarichi la pagina.</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Modello</value>
+  </data>
+  <data name="Boot {0}" xml:space="preserve">
+    <value>Avvia {0}</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Ferma</value>
+  </data>
+  <data name="Loading the model…" xml:space="preserve">
+    <value>Caricamento del modello…</value>
+  </data>
+  <data name="Booted: {0}." xml:space="preserve">
+    <value>Avviato: {0}.</value>
+  </data>
+  <data name="Not booted yet. The assistant boots the selected model when it opens." xml:space="preserve">
+    <value>Non ancora avviato. L'assistente avvia il modello scelto quando si apre.</value>
+  </data>
+  <data name="Model loading progress" xml:space="preserve">
+    <value>Avanzamento del caricamento del modello</value>
+  </data>
+  <data name="The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU." xml:space="preserve">
+    <value>L'elenco qui sotto descrive Gemini Nano, fornito da Chrome. Questo modello viene scaricato dal suo host al primo avvio e richiede WebGPU.</value>
+  </data>
+  <data name="The model did not start: {0}" xml:space="preserve">
+    <value>Il modello non si è avviato: {0}</value>
+  </data>
+  <data name="The model did not stop: {0}" xml:space="preserve">
+    <value>Il modello non si è fermato: {0}</value>
+  </data>
 </root>

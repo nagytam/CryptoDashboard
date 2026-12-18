@@ -5434,4 +5434,40 @@
   <data name="Live on mainnet" xml:space="preserve">
     <value>Active en production</value>
   </data>
+  <data name="Browser model" xml:space="preserve">
+    <value>Modèle du navigateur</value>
+  </data>
+  <data name="The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page." xml:space="preserve">
+    <value>L'assistant démarre le modèle ci-dessous avant sa première réponse, pour que la réponse n'attende pas son chargement. Un modèle reste en mémoire jusqu'à ce que vous l'arrêtiez ou rechargiez la page.</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Modèle</value>
+  </data>
+  <data name="Boot {0}" xml:space="preserve">
+    <value>Démarrer {0}</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="Loading the model…" xml:space="preserve">
+    <value>Chargement du modèle…</value>
+  </data>
+  <data name="Booted: {0}." xml:space="preserve">
+    <value>Démarré : {0}.</value>
+  </data>
+  <data name="Not booted yet. The assistant boots the selected model when it opens." xml:space="preserve">
+    <value>Pas encore démarré. L'assistant démarre le modèle choisi à son ouverture.</value>
+  </data>
+  <data name="Model loading progress" xml:space="preserve">
+    <value>Progression du chargement du modèle</value>
+  </data>
+  <data name="The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU." xml:space="preserve">
+    <value>La liste ci-dessous décrit Gemini Nano, fourni par Chrome. Ce modèle est téléchargé depuis son hébergeur au premier démarrage et nécessite WebGPU.</value>
+  </data>
+  <data name="The model did not start: {0}" xml:space="preserve">
+    <value>Le modèle n'a pas démarré : {0}</value>
+  </data>
+  <data name="The model did not stop: {0}" xml:space="preserve">
+    <value>Le modèle ne s'est pas arrêté : {0}</value>
+  </data>
 </root>

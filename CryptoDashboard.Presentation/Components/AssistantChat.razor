@@ -71,6 +71,23 @@ else if (_availability is not null)
     protected override async Task OnInitializedAsync()
     {
         _availability = await ChatModel.GetAvailabilityAsync();
+        if (_availability == "available")
+        {
+            // Load the model in the background, so the first question does not wait for the load.
+            _ = WarmUpAsync();
+        }
+    }
+
+    private async Task WarmUpAsync()
+    {
+        try
+        {
+            await ChatModel.WarmUpAsync();
+        }
+        catch (Exception)
+        {
+            // Not shown here: the first question boots the model again and reports the reason in its answer.
+        }
     }
 
     private async Task OnPromptRequested(AssistViewPromptRequestedEventArgs args)

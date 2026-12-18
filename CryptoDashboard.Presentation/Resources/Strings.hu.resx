@@ -5434,4 +5434,40 @@
   <data name="Live on mainnet" xml:space="preserve">
     <value>Élesben a főhálózaton</value>
   </data>
+  <data name="Browser model" xml:space="preserve">
+    <value>Böngészőmodell</value>
+  </data>
+  <data name="The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page." xml:space="preserve">
+    <value>Az asszisztens az első válasza előtt elindítja az alábbi modellt, hogy a válasz ne várjon a betöltésére. A modell addig marad a memóriában, amíg le nem állítja, vagy újra nem tölti az oldalt.</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Boot {0}" xml:space="preserve">
+    <value>{0} indítása</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="Loading the model…" xml:space="preserve">
+    <value>A modell betöltése…</value>
+  </data>
+  <data name="Booted: {0}." xml:space="preserve">
+    <value>Elindítva: {0}.</value>
+  </data>
+  <data name="Not booted yet. The assistant boots the selected model when it opens." xml:space="preserve">
+    <value>Még nincs elindítva. Az asszisztens megnyitáskor elindítja a kiválasztott modellt.</value>
+  </data>
+  <data name="Model loading progress" xml:space="preserve">
+    <value>A modell betöltésének állapota</value>
+  </data>
+  <data name="The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU." xml:space="preserve">
+    <value>Az alábbi ellenőrzőlista a Chrome által biztosított Gemini Nanót írja le. Ez a modell első indításkor töltődik le a forrásából, és WebGPU-t igényel.</value>
+  </data>
+  <data name="The model did not start: {0}" xml:space="preserve">
+    <value>A modell nem indult el: {0}</value>
+  </data>
+  <data name="The model did not stop: {0}" xml:space="preserve">
+    <value>A modell nem állt le: {0}</value>
+  </data>
 </root>

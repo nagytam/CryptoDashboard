@@ -5434,4 +5434,40 @@
   <data name="Live on mainnet" xml:space="preserve">
     <value>Im Hauptnetz aktiv</value>
   </data>
+  <data name="Browser model" xml:space="preserve">
+    <value>Browser-Modell</value>
+  </data>
+  <data name="The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page." xml:space="preserve">
+    <value>Der Assistent startet das Modell unten vor der ersten Antwort, damit die Antwort nicht auf das Laden wartet. Ein Modell bleibt im Speicher, bis Sie es beenden oder die Seite neu laden.</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Modell</value>
+  </data>
+  <data name="Boot {0}" xml:space="preserve">
+    <value>{0} starten</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="Loading the model…" xml:space="preserve">
+    <value>Das Modell wird geladen…</value>
+  </data>
+  <data name="Booted: {0}." xml:space="preserve">
+    <value>Gestartet: {0}.</value>
+  </data>
+  <data name="Not booted yet. The assistant boots the selected model when it opens." xml:space="preserve">
+    <value>Noch nicht gestartet. Der Assistent startet das gewählte Modell, wenn er geöffnet wird.</value>
+  </data>
+  <data name="Model loading progress" xml:space="preserve">
+    <value>Fortschritt beim Laden des Modells</value>
+  </data>
+  <data name="The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU." xml:space="preserve">
+    <value>Die Liste unten beschreibt Gemini Nano, das Chrome bereitstellt. Dieses Modell wird beim ersten Start von seinem Host geladen und benötigt WebGPU.</value>
+  </data>
+  <data name="The model did not start: {0}" xml:space="preserve">
+    <value>Das Modell konnte nicht gestartet werden: {0}</value>
+  </data>
+  <data name="The model did not stop: {0}" xml:space="preserve">
+    <value>Das Modell konnte nicht beendet werden: {0}</value>
+  </data>
 </root>

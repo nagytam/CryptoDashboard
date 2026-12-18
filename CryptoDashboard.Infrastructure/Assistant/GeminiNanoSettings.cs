@@ -35,6 +35,12 @@ public sealed record GeminiNanoSettings
     /// <summary>Model name the endpoint expects.</summary>
     public string Model { get; init; } = "gemini-nano";
 
+    /// <summary>
+    /// The <see cref="CryptoDashboard.Application.AiModels.BrowserModelCatalog"/> model booted in this browser when the
+    /// visitor has not chosen one: Gemini Nano, or a WebLLM or Transformers.js model that runs in a worker.
+    /// </summary>
+    public string BrowserModel { get; init; } = CryptoDashboard.Application.AiModels.BrowserModelCatalog.DefaultId;
+
     public double Temperature { get; init; } = 0.2;
 
     /// <summary>How many rounds of tool calls one question may take before the assistant gives up.</summary>

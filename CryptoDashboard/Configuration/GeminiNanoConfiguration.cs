@@ -1,4 +1,5 @@
 using System.Globalization;
+using CryptoDashboard.Application.AiModels;
 using CryptoDashboard.Infrastructure.Assistant;
 using Microsoft.Extensions.Configuration;
 
@@ -20,6 +21,7 @@ public static class GeminiNanoConfiguration
             Endpoint = section["Endpoint"] is { Length: > 0 } endpoint ? endpoint : defaults.Endpoint,
             ApiKey = section["ApiKey"] ?? defaults.ApiKey,
             Model = section["Model"] is { Length: > 0 } model ? model : defaults.Model,
+            BrowserModel = BrowserModelCatalog.Find(section["BrowserModel"])?.Id ?? defaults.BrowserModel,
             Temperature = double.TryParse(section["Temperature"], NumberStyles.Float, CultureInfo.InvariantCulture, out var temperature)
                 ? temperature
                 : defaults.Temperature,
