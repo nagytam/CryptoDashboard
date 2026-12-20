@@ -64,7 +64,7 @@ every hour, at 7 minutes past the hour (UTC), and:
    run before anything is pushed. The browser scenarios are not run here; CI runs them on every push to `main`;
 4. enables auto-merge (squash). GitHub merges the pull request once its required checks pass; if it is already
    mergeable with nothing to wait for, the workflow merges it directly;
-5. starts the **Deploy to GitHub Pages** and **Deploy to OVH** workflows, so both sites are rebuilt with the new data. Pushes made with the workflow's own
+5. starts the **Deploy to GitHub Pages** and **Deploy to tnagy.app** workflows, so both sites are rebuilt with the new data. Pushes made with the workflow's own
    token do not start other workflows, which is why the deploy is started explicitly.
 
 If nothing changed, the run stops after step 1. If the updater fails for any symbol, the run exits with an error
@@ -337,8 +337,8 @@ require the CI check on `main` in the branch protection rules.
 for a push to `main`, or when started by hand. Its Syncfusion license key is written from the same kind of repository secret
 as the GitHub Pages build.
 
-`.github/workflows/deploy-ovh.yml` publishes the client to the OVH host. It runs on the same occasions as the GitHub
-Pages deployment. The host and GitHub settings it needs are in [`deploy/ovh/README.md`](deploy/ovh/README.md).
+`.github/workflows/deploy-tnagy-app.yml` publishes the client to the tnagy.app server. It runs on the same occasions as the GitHub
+Pages deployment. The host and GitHub settings it needs are in [`deploy/tnagy-app/README.md`](deploy/tnagy-app/README.md).
 
 ## Analytics
 
