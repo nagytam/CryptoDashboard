@@ -3,7 +3,7 @@ using CryptoDashboard.Application.Formatting;
 
 namespace CryptoDashboard.Application.Assistant;
 
-/// <summary>Today's date, so the model does not have to guess it. Gemini Nano cannot know the date on its own.</summary>
+/// <summary>Today's date, so the model does not have to guess it. A language model cannot know the date on its own.</summary>
 public sealed class CurrentDateTool(TimeProvider time) : IAiTool
 {
     public string Name => "get_current_date";

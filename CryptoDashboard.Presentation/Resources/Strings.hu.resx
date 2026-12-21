@@ -58,17 +58,11 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name=" Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration." xml:space="preserve">
-    <value> Ellenőrizze, hogy a GeminiNano-végpont fut-e, és a beállításai helyesek-e; a MI-modell oldal ismerteti a konfigurációt.</value>
-  </data>
   <data name="#" xml:space="preserve">
     <value>#</value>
   </data>
   <data name="(opens in a new tab)" xml:space="preserve">
     <value>(új lapon nyílik meg)</value>
-  </data>
-  <data name=", not this browser. The checks below describe the browser model and are informational only." xml:space="preserve">
-    <value>, nem ez a böngésző. Az alábbi ellenőrzések a böngészőbeli modellt írják le, csak tájékoztató jellegűek.</value>
   </data>
   <data name=", the daily price source selected in Settings, and are stored in the application as price history files. The data is provided without any guarantee of accuracy, completeness or timeliness. It can be delayed, incomplete or wrong. Use of the data is subject to the terms of use of the selected source. This site is not affiliated with or endorsed by that source." xml:space="preserve">
     <value>, a beállításokban kiválasztott napi árforrásból, és az alkalmazásban árelőzmény-fájlokban tárolódnak. Az adatokat a pontosságra, teljességre vagy időszerűségre vonatkozó garancia nélkül bocsátjuk rendelkezésre. Késhetnek, hiányosak vagy hibásak lehetnek. Az adatok használatára a kiválasztott forrás használati feltételei vonatkoznak. Ez az oldal nem áll kapcsolatban ezzel a forrással, és nem is támogatja.</value>
@@ -187,12 +181,6 @@
   <data name="Actions" xml:space="preserve">
     <value>Műveletek</value>
   </data>
-  <data name="Activation checklist" xml:space="preserve">
-    <value>Aktiválási ellenőrzőlista</value>
-  </data>
-  <data name="Activation steps" xml:space="preserve">
-    <value>Aktiválási lépések</value>
-  </data>
   <data name="Active" xml:space="preserve">
     <value>Aktív</value>
   </data>
@@ -268,17 +256,11 @@
   <data name="As of {0}" xml:space="preserve">
     <value>{0} szerint</value>
   </data>
-  <data name="Ask about a coin or a period…" xml:space="preserve">
-    <value>Kérdezzen egy kriptovalutáról vagy időszakról…</value>
-  </data>
   <data name="Ask about the prices" xml:space="preserve">
     <value>Kérdezzen az árakról</value>
   </data>
   <data name="Ask the assistant" xml:space="preserve">
     <value>Kérdezés az asszisztenstől</value>
-  </data>
-  <data name="Asking the model…" xml:space="preserve">
-    <value>A modell kérdezése…</value>
   </data>
   <data name="Assistant" xml:space="preserve">
     <value>Asszisztens</value>
@@ -454,12 +436,6 @@
   <data name="Charted currencies" xml:space="preserve">
     <value>Ábrázolt devizák</value>
   </data>
-  <data name="Check again" xml:space="preserve">
-    <value>Újraellenőrzés</value>
-  </data>
-  <data name="Checking the model…" xml:space="preserve">
-    <value>A modell ellenőrzése…</value>
-  </data>
   <data name="Choose a coin" xml:space="preserve">
     <value>Válasszon kriptovalutát</value>
   </data>
@@ -489,9 +465,6 @@
   </data>
   <data name="Circulating supply figures are approximate values kept in the application and are not live data. Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation." xml:space="preserve">
     <value>A forgalomban lévő mennyiség adatai az alkalmazásban tárolt közelítő értékek, nem élő adatok. Csak a beállításokban kiválasztott kriptovalutákat soroljuk fel; a forgalomban lévő mennyiség adata nélküli kiválasztott kriptovaluta nem szerepel. A piaci kapitalizáció csak méretmérő, nem értékbecslés és nem ajánlás.</value>
-  </data>
-  <data name="Clear conversation" xml:space="preserve">
-    <value>Beszélgetés törlése</value>
   </data>
   <data name="Clear dates" xml:space="preserve">
     <value>Dátumok törlése</value>
@@ -732,24 +705,6 @@
   </data>
   <data name="Do not allow analytics" xml:space="preserve">
     <value>Elemzés tiltása</value>
-  </data>
-  <data name="Done" xml:space="preserve">
-    <value>Kész</value>
-  </data>
-  <data name="Download needed" xml:space="preserve">
-    <value>Letöltés szükséges</value>
-  </data>
-  <data name="Download progress" xml:space="preserve">
-    <value>A letöltés állapota</value>
-  </data>
-  <data name="Download {0}" xml:space="preserve">
-    <value>{0} letöltése</value>
-  </data>
-  <data name="Downloading" xml:space="preserve">
-    <value>Letöltés folyamatban</value>
-  </data>
-  <data name="Downloading {0}…" xml:space="preserve">
-    <value>{0} letöltése folyamatban…</value>
   </data>
   <data name="Drag or scroll to zoom and pan on both the time and the price axis. Reset returns to the full window." xml:space="preserve">
     <value>Húzással vagy görgetéssel nagyíthat és mozgathat az idő- és az ártengelyen. A visszaállítás a teljes ablakot mutatja.</value>
@@ -1054,9 +1009,6 @@
   <data name="Institutional holders" xml:space="preserve">
     <value>Intézményi tulajdonosok</value>
   </data>
-  <data name="Keep this page open until the download finishes." xml:space="preserve">
-    <value>Maradjon ezen az oldalon, amíg a letöltés be nem fejeződik.</value>
-  </data>
   <data name="Language" xml:space="preserve">
     <value>Nyelv</value>
   </data>
@@ -1156,9 +1108,6 @@
   <data name="Loading the alerts…" xml:space="preserve">
     <value>Riasztások betöltése…</value>
   </data>
-  <data name="Looking up the price data…" xml:space="preserve">
-    <value>Áradatok keresése…</value>
-  </data>
   <data name="Low" xml:space="preserve">
     <value>Mélypont</value>
   </data>
@@ -1236,9 +1185,6 @@
   </data>
   <data name="Menu" xml:space="preserve">
     <value>Menü</value>
-  </data>
-  <data name="Model and browser details" xml:space="preserve">
-    <value>A modell és a böngésző részletei</value>
   </data>
   <data name="Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data." xml:space="preserve">
     <value>A pénzkínálat adatai késéssel jelennek meg, és utólag módosulhatnak. Ez a verzióban beágyazott hivatalos sorozat, nem élő adat.</value>
@@ -1395,9 +1341,6 @@
   </data>
   <data name="No warranty and limitation of liability" xml:space="preserve">
     <value>Szavatosság kizárása és felelősség korlátozása</value>
-  </data>
-  <data name="Not available" xml:space="preserve">
-    <value>Nem elérhető</value>
   </data>
   <data name="Not bought yet" xml:space="preserve">
     <value>Még nem vásárolt</value>
@@ -1561,9 +1504,6 @@
   <data name="Price assistant" xml:space="preserve">
     <value>Árasszisztens</value>
   </data>
-  <data name="Price assistant unavailable" xml:space="preserve">
-    <value>Az árasszisztens nem érhető el</value>
-  </data>
   <data name="Price chart of the latest ticks" xml:space="preserve">
     <value>Az utolsó árfolyamok grafikonja</value>
   </data>
@@ -1684,9 +1624,6 @@
   <data name="Read this as a statistical estimate, not a prediction." xml:space="preserve">
     <value>Statisztikai becslésként értelmezze, nem előrejelzésként.</value>
   </data>
-  <data name="Ready" xml:space="preserve">
-    <value>Kész</value>
-  </data>
   <data name="Realtime data source" xml:space="preserve">
     <value>Valós idejű adatforrás</value>
   </data>
@@ -1755,9 +1692,6 @@
   </data>
   <data name="Rolling, as reported by the exchange" xml:space="preserve">
     <value>Gördülő, a tőzsde szerint</value>
-  </data>
-  <data name="Run a test prompt" xml:space="preserve">
-    <value>Tesztkérés futtatása</value>
   </data>
   <data name="Run simulation" xml:space="preserve">
     <value>Szimuláció futtatása</value>
@@ -1927,9 +1861,6 @@
   <data name="Stocks" xml:space="preserve">
     <value>Részvények</value>
   </data>
-  <data name="Stopped. Ask again when you are ready." xml:space="preserve">
-    <value>Megszakítva. Kérdezzen újra, amikor szeretne.</value>
-  </data>
   <data name="Strategies compared over the selected period" xml:space="preserve">
     <value>A kiválasztott időszakon összehasonlított stratégiák</value>
   </data>
@@ -2044,21 +1975,6 @@
   <data name="The assistant answers from the daily price source chosen in Settings. It is instructed to look up each figure with its price tools rather than recall it, but its answers can still be wrong, so check them against the price tables." xml:space="preserve">
     <value>Az asszisztens a beállításokban kiválasztott napi árforrásból válaszol. Minden számot az ár-eszközeivel keres ki, nem emlékezetből, de a válaszai így is tévedhetnek, ezért ellenőrizze őket az ártáblázatokban.</value>
   </data>
-  <data name="The assistant answers with" xml:space="preserve">
-    <value>Az asszisztens a következő modellel válaszol:</value>
-  </data>
-  <data name="The assistant answers with the AI model, which is not ready right now" xml:space="preserve">
-    <value>Az asszisztens a MI-modellel válaszol, amely jelenleg nem áll készen</value>
-  </data>
-  <data name="The assistant appears on the dashboard once the model is available. Reload the dashboard after it is ready. Hardware and version requirements come from the browser&#x27;s documentation and may change; the browser&#x27;s own pages are the authority." xml:space="preserve">
-    <value>Az asszisztens a műszerfalon jelenik meg, amint a modell elérhető. Ezután töltse újra az irányítópultot. A hardver- és verziókövetelmények a böngésző dokumentációjából származnak, és változhatnak; a böngésző saját oldalai a mérvadók.</value>
-  </data>
-  <data name="The assistant could not answer: {0}" xml:space="preserve">
-    <value>Az asszisztens nem tudott válaszolni: {0}</value>
-  </data>
-  <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
-    <value>Az asszisztens HTTP-végpontot használ</value>
-  </data>
   <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2022 are not listed." xml:space="preserve">
     <value>Az átlagok a nyugdíjpénztári tanulmányokból származnak. A tanulmányok eltérő mintát és alapot használnak, ezért egymással és a minimális kamattal nem közvetlenül összehasonlíthatók. A 2022 előtti átlagokat nem találtuk, ezért nem jelennek meg.</value>
   </data>
@@ -2110,9 +2026,6 @@
   <data name="The days on which the US Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank announce their policy rate decisions. Each bank sets its dates and can change them, so check the bank's own page. The first decision of each bank is marked Next. The Federal Reserve's October 2027 meeting is a strategy meeting without a decision and is not listed." xml:space="preserve">
     <value>Azok a napok, amikor az amerikai Federal Reserve, a Bank of England, a Svájci Nemzeti Bank és az Európai Központi Bank közzéteszi alapkamat-döntéseit. Minden bank maga állapítja meg a napjait, és változtathatja őket, ezért nézze meg a bank oldalát. Minden bank első döntése a Következő jelölést kapja. A Federal Reserve 2027. októberi ülése stratégiai ülés döntés nélkül, ezért nem szerepel a listában.</value>
   </data>
-  <data name="The download did not complete: {0}" xml:space="preserve">
-    <value>A letöltés nem fejeződött be: {0}</value>
-  </data>
   <data name="The element '{0}' is not a holding and was skipped." xml:space="preserve">
     <value>A(z) '{0}' elem nem pozíció, ezért kihagytuk.</value>
   </data>
@@ -2145,9 +2058,6 @@
   </data>
   <data name="The file must start with a holdings element, not '{0}'." xml:space="preserve">
     <value>A fájlnak holdings elemmel kell kezdődnie, nem '{0}' elemmel.</value>
-  </data>
-  <data name="The first answer is the slowest, because the model is loaded into memory." xml:space="preserve">
-    <value>Az első válasz a leglassabb, mert a modell ekkor töltődik be a memóriába.</value>
   </data>
   <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy." xml:space="preserve">
     <value>Az előrejelzési oldal egy statisztikai modellt mutat, amelyet egy coin múltbeli napi záróárainak illesztettek. Nem tud a hírekről, eseményekről vagy a piaci körülményekről. A sáv a közelmúltbeli volatilitás becslése, nem garancia arra, hol lesz az ár. Az oldal a modell múltbeli pontosságát is mutatja visszatesztekből; ez az előzmény korlátozott, és nem garantálja a jövőbeli pontosságot.</value>
@@ -2203,20 +2113,8 @@
   <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index over the chosen period. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
     <value>A világ főbb tőzsdeindexei térképen. Minden ország színe a fő indexének változását mutatja a kiválasztott időszakban. Vigye az egérmutatót egy ország fölé, hogy lássa az indexeit, vagy olvassa el a térkép alatti táblázatot.</value>
   </data>
-  <data name="The model answered" xml:space="preserve">
-    <value>A modell ezt válaszolta</value>
-  </data>
   <data name="The model extrapolates past daily closes of one coin. It cannot see news, regulation, or market events, and crypto prices often move far outside the band. The forecast is not financial advice." xml:space="preserve">
     <value>A modell egy kriptovaluta múltbeli napi záróárait extrapolálja. Nem látja a híreket, a szabályozást vagy a piaci eseményeket, a kriptoárak pedig gyakran messze kilépnek a sávból. Az előrejelzés nem pénzügyi tanácsadás.</value>
-  </data>
-  <data name="The model is available, so every step is complete." xml:space="preserve">
-    <value>A modell elérhető, ezért minden lépés kész.</value>
-  </data>
-  <data name="The model runs in your browser, so your questions and the prices never leave this device." xml:space="preserve">
-    <value>A modell a böngészőben fut, így a kérdések és az árak soha nem hagyják el ezt az eszközt.</value>
-  </data>
-  <data name="The model runs on a server you configured, so questions are sent to that server." xml:space="preserve">
-    <value>A modell az Ön által beállított szerveren fut, ezért a kérdések erre a szerverre kerülnek.</value>
   </data>
   <data name="The model&#x27;s band of likely closes, not a guarantee" xml:space="preserve">
     <value>A modell valószínű záróárainak sávja, nem garancia</value>
@@ -2290,9 +2188,6 @@
   <data name="The summaries are a snapshot compiled from public sources, not legal advice. Laws change quickly, so check the official sources before relying on them." xml:space="preserve">
     <value>Az összefoglalók nyilvános forrásokból készült pillanatfelvételek, nem jogi tanácsok. A jogszabályok gyorsan változnak, ezért használat előtt ellenőrizze a hivatalos forrásokat.</value>
   </data>
-  <data name="The test prompt failed after {0} ms: {1}" xml:space="preserve">
-    <value>A tesztkérés {0} ms után sikertelen: {1}</value>
-  </data>
   <data name="The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds." xml:space="preserve">
     <value>Az amerikai szövetségi kormány teljes állami adóssága: a magánszektor által birtokolt adósság és a kormány saját vagyonkezelő alapjaival szembeni tartozása.</value>
   </data>
@@ -2304,9 +2199,6 @@
   </data>
   <data name="There is not enough history to forecast {0}. A forecast needs at least {1} daily candles." xml:space="preserve">
     <value>{0} előrejelzéséhez nincs elég előzmény. Az előrejelzéshez legalább {1} napi gyertya szükséges.</value>
-  </data>
-  <data name="Thinking…" xml:space="preserve">
-    <value>Gondolkodom…</value>
   </data>
   <data name="Third-party notices and licenses" xml:space="preserve">
     <value>Harmadik féltől származó közlemények és licencek</value>
@@ -2536,9 +2428,6 @@
   <data name="Your edited parameters were kept, so {0} did not get its best-fit values. Restore best-fit values to apply them." xml:space="preserve">
     <value>A módosított paraméterei megmaradtak, ezért {0} nem kapta meg a legjobban illeszkedő értékeit. Az alkalmazáshoz használja az „A legjobban illeszkedő értékek visszaállítása” gombot.</value>
   </data>
-  <data name="complete" xml:space="preserve">
-    <value>kész</value>
-  </data>
   <data name="connection failed" xml:space="preserve">
     <value>kapcsolat sikertelen</value>
   </data>
@@ -2547,9 +2436,6 @@
   </data>
   <data name="from {0}" xml:space="preserve">
     <value>kiindulóérték: {0}</value>
-  </data>
-  <data name="in {0} ms." xml:space="preserve">
-    <value>{0} ms alatt.</value>
   </data>
   <data name="live" xml:space="preserve">
     <value>élő</value>
@@ -2563,9 +2449,6 @@
   <data name="no daily price source selected in Settings" xml:space="preserve">
     <value>nincs napi árforrás kiválasztva a beállításokban</value>
   </data>
-  <data name="not complete" xml:space="preserve">
-    <value>nincs kész</value>
-  </data>
   <data name="of total" xml:space="preserve">
     <value>az összesből</value>
   </data>
@@ -2574,9 +2457,6 @@
   </data>
   <data name="since year {0}" xml:space="preserve">
     <value>{0} óta</value>
-  </data>
-  <data name="status:" xml:space="preserve">
-    <value>állapot:</value>
   </data>
   <data name="stopped" xml:space="preserve">
     <value>leállítva</value>
@@ -2623,9 +2503,6 @@
   <data name="{0} of {1}" xml:space="preserve">
     <value>{0} / {1}</value>
   </data>
-  <data name="{0} of {1} complete" xml:space="preserve">
-    <value>{0} / {1} kész</value>
-  </data>
   <data name="{0} of {1} with a price" xml:space="preserve">
     <value>{0} / {1} árfolyammal</value>
   </data>
@@ -2667,9 +2544,6 @@
   </data>
   <data name="{0}, streamed live" xml:space="preserve">
     <value>{0}, élőben</value>
-  </data>
-  <data name="{0}, {1}" xml:space="preserve">
-    <value>{0}, {1}</value>
   </data>
   <data name="{0}-year Treasury yield" xml:space="preserve">
     <value>{0} éves amerikai állampapírhozam</value>
@@ -3741,9 +3615,6 @@
   </data>
   <data name="Staking and mining" xml:space="preserve">
     <value>Staking és bányászat</value>
-  </data>
-  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
-    <value>Még az előző kérdésre válaszol. A megszakításhoz nyomja meg a Leállítás gombot, vagy várja meg a választ.</value>
   </data>
   <data name="Stocks and commodities" xml:space="preserve">
     <value>Részvények és nyersanyagok</value>
@@ -5437,37 +5308,13 @@
   <data name="Browser model" xml:space="preserve">
     <value>Böngészőmodell</value>
   </data>
-  <data name="The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page." xml:space="preserve">
-    <value>Az asszisztens az első válasza előtt elindítja az alábbi modellt, hogy a válasz ne várjon a betöltésére. A modell addig marad a memóriában, amíg le nem állítja, vagy újra nem tölti az oldalt.</value>
+  <data name="The assistant answers with the model you choose here. A browser model runs on this device, so your questions and the prices stay here. An OpenAI-compatible endpoint receives them." xml:space="preserve">
+    <value>Az asszisztens a itt kiválasztott modellel válaszol. A böngészőmodell ezen az eszközön fut, így a kérdései és az árak itt maradnak. Egy OpenAI-kompatibilis végpont kapja meg őket.</value>
   </data>
-  <data name="Model" xml:space="preserve">
-    <value>Modell</value>
+  <data name="OpenAI-compatible endpoint" xml:space="preserve">
+    <value>OpenAI-kompatibilis végpont</value>
   </data>
-  <data name="Boot {0}" xml:space="preserve">
-    <value>{0} indítása</value>
-  </data>
-  <data name="Stop" xml:space="preserve">
-    <value>Leállítás</value>
-  </data>
-  <data name="Loading the model…" xml:space="preserve">
-    <value>A modell betöltése…</value>
-  </data>
-  <data name="Booted: {0}." xml:space="preserve">
-    <value>Elindítva: {0}.</value>
-  </data>
-  <data name="Not booted yet. The assistant boots the selected model when it opens." xml:space="preserve">
-    <value>Még nincs elindítva. Az asszisztens megnyitáskor elindítja a kiválasztott modellt.</value>
-  </data>
-  <data name="Model loading progress" xml:space="preserve">
-    <value>A modell betöltésének állapota</value>
-  </data>
-  <data name="The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU." xml:space="preserve">
-    <value>Az alábbi ellenőrzőlista a Chrome által biztosított Gemini Nanót írja le. Ez a modell első indításkor töltődik le a forrásából, és WebGPU-t igényel.</value>
-  </data>
-  <data name="The model did not start: {0}" xml:space="preserve">
-    <value>A modell nem indult el: {0}</value>
-  </data>
-  <data name="The model did not stop: {0}" xml:space="preserve">
-    <value>A modell nem állt le: {0}</value>
+  <data name="What the model can do" xml:space="preserve">
+    <value>Mire képes a modell</value>
   </data>
 </root>

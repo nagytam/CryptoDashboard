@@ -1,10 +1,9 @@
 using CryptoDashboard;
 using CryptoDashboard.Application;
-using CryptoDashboard.Application.Assistant;
-using CryptoDashboard.Configuration;
 using CryptoDashboard.Infrastructure;
 using CryptoDashboard.Localization;
 using CryptoDashboard.Presentation;
+using TNagy.Blazor.BrowserAI;
 using CryptoDashboard.Services;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
@@ -47,11 +46,13 @@ if (!string.IsNullOrWhiteSpace(syncfusionLicenseKey))
 
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
-// The assistant: Gemini Nano behind an OpenAI-compatible endpoint, with tools over the price history.
-var geminiNano = GeminiNanoConfiguration.Read(builder.Configuration);
+// The AI interface is the TNagy.Blazor.BrowserAI package: models run in this browser, or on an OpenAI-compatible endpoint.
+// Its default catalog and memory policy are used as they are; the price assistant's tools are offered to it by the chat panel.
+builder.Services.AddBrowserModels();
+
 builder.Services
-    .AddApplication(new AssistantOptions { MaxToolRounds = geminiNano.MaxToolRounds })
-    .AddInfrastructure(geminiNano);
+    .AddApplication()
+    .AddInfrastructure();
 
 builder.Services.AddPresentation();
 

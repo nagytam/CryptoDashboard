@@ -1,12 +1,7 @@
 @page "/ai-model"
-@using System.Globalization
 @using CryptoDashboard.Components
-@using CryptoDashboard.Application.AiModels
-@using CryptoDashboard.Application.Assistant
 @using CryptoDashboard.Services
-@inject IAiModelProvider Model
-@inject IChatCompletionClient ChatModel
-@inject IGeminiNanoBrowser Browser
+@using TNagy.Blazor.BrowserAI.Components
 
 <PageTitle>@T("AI model") · CryptoDashboard</PageTitle>
 
@@ -16,339 +11,28 @@
 </header>
 
 <p>
-    @T("The assistant answers with") <strong>@Model.Name</strong>. @(Model.RunsInBrowser
-        ? T("The model runs in your browser, so your questions and the prices never leave this device.")
-        : T("The model runs on a server you configured, so questions are sent to that server."))
+    @T("The assistant answers with the model you choose here. A browser model runs on this device, so your questions and the prices stay here. An OpenAI-compatible endpoint receives them.")
 </p>
-
-@if (!ChatModel.RunsInBrowser)
-{
-    <div class="alert alert-info small">
-        @T("The assistant is configured to use an HTTP endpoint") (<code>@ChatModel.Description</code>)@T(", not this browser. The checks below describe the browser model and are informational only.")
-    </div>
-}
 
 <section class="card mb-4" aria-labelledby="browser-model-heading">
     <div class="card-body">
-        <h2 id="browser-model-heading" class="h5 mb-1">@T("Browser model")</h2>
-        <p class="small text-muted mb-3">
-            @T("The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page.")
-        </p>
-
-        <div class="row g-2 align-items-end">
-            <div class="col-md-7">
-                <label for="browser-model-select" class="form-label small mb-1">@T("Model")</label>
-                <select id="browser-model-select" class="form-select" value="@_selectedId" disabled="@_booting" @onchange="OnModelChanged">
-                    @foreach (var option in BrowserModelCatalog.All)
-                    {
-                        <option value="@option.Id">@option.Name · @BrowserModelRuntimes.NameOf(option.Runtime)</option>
-                    }
-                </select>
-            </div>
-            <div class="col-md-5 d-flex flex-wrap gap-2">
-                <button class="btn btn-primary" @onclick="BootAsync" disabled="@_booting">@F("Boot {0}", SelectedOption().Name)</button>
-                @if (Browser.BootedModelId is not null)
-                {
-                    <button class="btn btn-outline-danger" @onclick="StopAsync" disabled="@_booting">@T("Stop")</button>
-                }
-            </div>
-        </div>
-
-        <p class="small mt-3 mb-0" role="status">
-            @if (_booting)
-            {
-                <span>@(_bootText ?? T("Loading the model…"))</span>
-            }
-            else if (Browser.BootedModelId is { } booted)
-            {
-                <span>@F("Booted: {0}.", BrowserModelCatalog.Find(booted)?.Name ?? booted)</span>
-            }
-            else
-            {
-                <span class="text-muted">@T("Not booted yet. The assistant boots the selected model when it opens.")</span>
-            }
-        </p>
-
-        @if (_booting)
-        {
-            <div class="progress mt-2" role="progressbar" aria-label="@(T("Model loading progress"))" aria-valuenow="@((int)(_bootProgress * 100))" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar" style="width: @((_bootProgress * 100).ToString("0.###", CultureInfo.InvariantCulture))%"></div>
-            </div>
-        }
-
-        @if (_bootError is not null)
-        {
-            <div class="alert alert-danger py-2 small mt-3 mb-0" role="alert">@_bootError</div>
-        }
-
-        @if (_selectedId != BrowserModelCatalog.DefaultId)
-        {
-            <p class="small text-muted mt-3 mb-0">
-                @T("The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU.")
-            </p>
-        }
+        <h2 id="browser-model-heading" class="h5 mb-3">@T("Browser model")</h2>
+        <BrowserModelPicker />
     </div>
 </section>
 
-<section class="card mb-4" aria-labelledby="model-status-heading">
+<section class="card mb-4" aria-labelledby="endpoint-heading">
     <div class="card-body">
-        @if (_status is null)
-        {
-            <p class="text-muted mb-0" role="status">@T("Checking the model…")</p>
-        }
-        else
-        {
-            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
-                <div>
-                    <h2 id="model-status-heading" class="h5 mb-1">@Model.Name</h2>
-                    <p class="mb-0">
-                        <span class="badge @BadgeClass() me-2">@BadgeText()</span>
-                        <span class="small">@_status.Summary</span>
-                    </p>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                    @if (_status.Availability == AiModelAvailability.Downloadable)
-                    {
-                        <button class="btn btn-primary" @onclick="DownloadAsync" disabled="@_downloading">@F("Download {0}", Model.Name)</button>
-                    }
-                    @if (_status.Ready)
-                    {
-                        <button class="btn btn-outline-primary" @onclick="TestAsync" disabled="@_testing">@T("Run a test prompt")</button>
-                    }
-                    <button class="btn btn-outline-secondary" @onclick="RefreshAsync" disabled="@_downloading">@T("Check again")</button>
-                </div>
-            </div>
-
-            @if (_downloading)
-            {
-                <div class="mt-3">
-                    <div class="small mb-1">@F("Downloading {0}…", Model.Name) @((int)(_progress * 100))%</div>
-                    <div class="progress" role="progressbar" aria-label="@(T("Download progress"))" aria-valuenow="@((int)(_progress * 100))" aria-valuemin="0" aria-valuemax="100">
-                        <div class="progress-bar" style="width: @((_progress * 100).ToString("0.###", CultureInfo.InvariantCulture))%"></div>
-                    </div>
-                    <p class="small text-muted mt-1 mb-0">@T("Keep this page open until the download finishes.")</p>
-                </div>
-            }
-
-            @if (_downloadError is not null)
-            {
-                <div class="alert alert-danger py-2 small mt-3 mb-0" role="alert">@_downloadError</div>
-            }
-
-            @foreach (var error in _status.Errors)
-            {
-                <div class="alert alert-danger py-2 small mt-3 mb-0" role="alert">@error</div>
-            }
-
-            @if (_testing)
-            {
-                <p class="small text-muted mt-3 mb-0" role="status">@T("Asking the model…")</p>
-            }
-            else if (_test is { } test)
-            {
-                <div class="alert @(test.Ok ? "alert-success" : "alert-danger") small mt-3 mb-0" role="status">
-                    @if (test.Ok)
-                    {
-                        <span>@T("The model answered") <code>@test.Reply</code> @F("in {0} ms.", test.Milliseconds) @T("The first answer is the slowest, because the model is loaded into memory.")</span>
-                    }
-                    else
-                    {
-                        <span>@F("The test prompt failed after {0} ms: {1}", test.Milliseconds, test.Error)</span>
-                    }
-                </div>
-            }
-        }
+        <h2 id="endpoint-heading" class="h5 mb-3">@T("OpenAI-compatible endpoint")</h2>
+        <OpenAiEndpoints />
     </div>
 </section>
 
-@if (_status is not null)
-{
-    var done = _status.Steps.Count(step => step.Completed);
-    var next = _status.Steps.FirstOrDefault(step => !step.Completed);
-
-    <section aria-labelledby="checklist-heading" class="mb-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
-            <h2 id="checklist-heading" class="section-title mb-0">@T("Activation checklist")</h2>
-            <span class="small text-muted" data-testid="@TestIds.AiModelChecklistProgress">@F("{0} of {1} complete", done, _status.Steps.Count)</span>
-        </div>
-
-        @if (_status.Ready)
-        {
-            <p class="small text-success mb-3">@T("The model is available, so every step is complete.")</p>
-        }
-
-        <ul class="checklist" aria-label="@(T("Activation steps"))">
-            @foreach (var step in _status.Steps)
-            {
-                <li class="checklist-item @(step.Completed ? "is-complete" : "")" data-testid="@TestIds.AiModelStep(step.Id)">
-                    <input class="form-check-input checklist-box" type="checkbox" checked="@step.Completed" disabled aria-label="@(F("{0}, {1}", step.Title, step.Completed ? T("complete") : T("not complete")))" />
-                    <div class="checklist-body">
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <strong>@step.Title</strong>
-                            @if (step.Completed)
-                            {
-                                <span class="badge text-bg-success">@T("Done")</span>
-                            }
-                            else if (next is not null && next.Id == step.Id)
-                            {
-                                <span class="badge text-bg-primary">@T("Next")</span>
-                            }
-                        </div>
-                        <p class="small text-muted mb-0 mt-1">@step.Detail</p>
-                    </div>
-                </li>
-            }
-        </ul>
-    </section>
-
-    <details class="mb-4">
-        <summary class="section-title">@T("Model and browser details")</summary>
-        <table class="table table-sm small mt-2" data-testid="@TestIds.AiModelFacts">
-            <tbody>
-                @foreach (var fact in _status.Facts)
-                {
-                    <tr>
-                        <th scope="row" style="width: 14rem">@fact.Label</th>
-                        <td>@fact.Value</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </details>
-}
-
-<p class="small text-muted">
-    @T("The assistant appears on the dashboard once the model is available. Reload the dashboard after it is ready. Hardware and version requirements come from the browser's documentation and may change; the browser's own pages are the authority.")
-</p>
+<section class="card mb-4" aria-labelledby="capabilities-heading">
+    <div class="card-body">
+        <h2 id="capabilities-heading" class="h5 mb-3">@T("What the model can do")</h2>
+        <BrowserModelCapabilitiesView />
+    </div>
+</section>
 
 <p class="mt-4"><a href="./">@T("Back to the dashboard")</a></p>
-
-@code {
-    private AiModelStatus? _status;
-    private AiModelTest? _test;
-    private bool _testing;
-    private bool _downloading;
-    private double _progress;
-    private string? _downloadError;
-
-    private string _selectedId = BrowserModelCatalog.DefaultId;
-    private bool _booting;
-    private double _bootProgress;
-    private string? _bootText;
-    private string? _bootError;
-
-    protected override async Task OnInitializedAsync()
-    {
-        _selectedId = Browser.SelectedModelId;
-        await RefreshAsync();
-    }
-
-    private BrowserModelOption SelectedOption() => BrowserModelCatalog.Find(_selectedId) ?? BrowserModelCatalog.All[0];
-
-    private void OnModelChanged(ChangeEventArgs args)
-    {
-        _selectedId = args.Value?.ToString() ?? BrowserModelCatalog.DefaultId;
-        Browser.SelectedModelId = _selectedId;
-        _bootError = null;
-    }
-
-    private async Task BootAsync()
-    {
-        _booting = true;
-        _bootError = null;
-        _bootProgress = 0;
-        _bootText = null;
-        _test = null;
-
-        try
-        {
-            await Browser.BootAsync(_selectedId, async (fraction, text) =>
-            {
-                _bootProgress = fraction;
-                _bootText = text;
-                await InvokeAsync(StateHasChanged);
-            });
-        }
-        catch (Exception exception)
-        {
-            _bootError = F("The model did not start: {0}", exception.Message);
-        }
-        finally
-        {
-            _booting = false;
-            await RefreshAsync();
-        }
-    }
-
-    private async Task StopAsync()
-    {
-        _test = null;
-        try
-        {
-            await Browser.StopAsync();
-        }
-        catch (Exception exception)
-        {
-            _bootError = F("The model did not stop: {0}", exception.Message);
-        }
-    }
-
-    private async Task RefreshAsync()
-    {
-        _test = null;
-        _status = await Model.GetStatusAsync();
-    }
-
-    private async Task DownloadAsync()
-    {
-        _downloading = true;
-        _downloadError = null;
-        _progress = 0;
-
-        try
-        {
-            await Model.DownloadAsync(async fraction =>
-            {
-                _progress = fraction;
-                await InvokeAsync(StateHasChanged);
-            });
-        }
-        catch (Exception exception)
-        {
-            _downloadError = F("The download did not complete: {0}", exception.Message);
-        }
-        finally
-        {
-            _downloading = false;
-            await RefreshAsync();
-        }
-    }
-
-    private async Task TestAsync()
-    {
-        _testing = true;
-        try
-        {
-            _test = await Model.TestAsync();
-        }
-        finally
-        {
-            _testing = false;
-        }
-    }
-
-    private string BadgeText() => _status!.Availability switch
-    {
-        AiModelAvailability.Available => T("Ready"),
-        AiModelAvailability.Downloadable => T("Download needed"),
-        AiModelAvailability.Downloading => T("Downloading"),
-        _ => T("Not available"),
-    };
-
-    private string BadgeClass() => _status!.Availability switch
-    {
-        AiModelAvailability.Available => "text-bg-success",
-        AiModelAvailability.Downloadable or AiModelAvailability.Downloading => "text-bg-info",
-        _ => "text-bg-warning",
-    };
-}
