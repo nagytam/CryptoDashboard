@@ -1,10 +1,7 @@
 using CryptoDashboard.Charts;
-using CryptoDashboard.Configuration;
 using CryptoDashboard.Domain.Prices;
 using CryptoDashboard.Domain.Simulation;
-using CryptoDashboard.Infrastructure.Assistant;
 using CryptoDashboard.Services;
-using Microsoft.Extensions.Configuration;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace CryptoDashboard.Presentation.Tests;
@@ -53,68 +50,5 @@ public class PriceStyleTests
     public void ChangeClass_IsGreenForGainsAndRedForLosses(double percent, string expected)
     {
         Assert.AreEqual(expected, PriceStyle.ChangeClass((decimal)percent));
-    }
-}
-
-[TestClass]
-public class GeminiNanoConfigurationTests
-{
-    private static IConfiguration Config(params (string Key, string Value)[] settings) =>
-        new ConfigurationBuilder()
-            .AddInMemoryCollection(settings.ToDictionary(setting => setting.Key, setting => (string?)setting.Value))
-            .Build();
-
-    [TestMethod]
-    public void Read_WithoutSettings_UsesTheBrowserDefaults()
-    {
-        var settings = GeminiNanoConfiguration.Read(Config());
-
-        Assert.AreEqual(GeminiNanoTransport.Browser, settings.Transport);
-        Assert.AreEqual("http://localhost:8080/v1", settings.Endpoint);
-        Assert.AreEqual("gemini-nano", settings.Model);
-        Assert.AreEqual(0.2, settings.Temperature);
-        Assert.AreEqual(5, settings.MaxToolRounds);
-    }
-
-    [TestMethod]
-    public void Read_TakesEverySetting()
-    {
-        var settings = GeminiNanoConfiguration.Read(Config(
-            ("GeminiNano:Transport", "Http"),
-            ("GeminiNano:Endpoint", "http://example.test/v1"),
-            ("GeminiNano:ApiKey", "key"),
-            ("GeminiNano:Model", "other"),
-            ("GeminiNano:Temperature", "0.7"),
-            ("GeminiNano:MaxToolRounds", "3")));
-
-        Assert.AreEqual(GeminiNanoTransport.Http, settings.Transport);
-        Assert.AreEqual("http://example.test/v1", settings.Endpoint);
-        Assert.AreEqual("key", settings.ApiKey);
-        Assert.AreEqual("other", settings.Model);
-        Assert.AreEqual(0.7, settings.Temperature);
-        Assert.AreEqual(3, settings.MaxToolRounds);
-    }
-
-    [TestMethod]
-    public void Read_IgnoresValuesThatAreNotValid()
-    {
-        var settings = GeminiNanoConfiguration.Read(Config(
-            ("GeminiNano:Transport", "carrier pigeon"),
-            ("GeminiNano:Temperature", "hot"),
-            ("GeminiNano:MaxToolRounds", "0")));
-
-        Assert.AreEqual(GeminiNanoTransport.Browser, settings.Transport);
-        Assert.AreEqual(0.2, settings.Temperature);
-        Assert.AreEqual(5, settings.MaxToolRounds);
-    }
-
-    [TestMethod]
-    public void Read_BrowserModel_DefaultsToGeminiNanoAndIgnoresUnknownIds()
-    {
-        Assert.AreEqual("gemini-nano", GeminiNanoConfiguration.Read(Config()).BrowserModel);
-        Assert.AreEqual("gemini-nano", GeminiNanoConfiguration.Read(Config(("GeminiNano:BrowserModel", "no-such-model"))).BrowserModel);
-        Assert.AreEqual(
-            "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
-            GeminiNanoConfiguration.Read(Config(("GeminiNano:BrowserModel", "Qwen2.5-0.5B-Instruct-q4f16_1-MLC"))).BrowserModel);
     }
 }

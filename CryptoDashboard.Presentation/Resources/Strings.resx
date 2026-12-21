@@ -58,17 +58,11 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name=" Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration." xml:space="preserve">
-    <value> Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration.</value>
-  </data>
   <data name="#" xml:space="preserve">
     <value>#</value>
   </data>
   <data name="(opens in a new tab)" xml:space="preserve">
     <value>(opens in a new tab)</value>
-  </data>
-  <data name=", not this browser. The checks below describe the browser model and are informational only." xml:space="preserve">
-    <value>, not this browser. The checks below describe the browser model and are informational only.</value>
   </data>
   <data name=", the daily price source selected in Settings, and are stored in the application as price history files. The data is provided without any guarantee of accuracy, completeness or timeliness. It can be delayed, incomplete or wrong. Use of the data is subject to the terms of use of the selected source. This site is not affiliated with or endorsed by that source." xml:space="preserve">
     <value>, the daily price source selected in Settings, and are stored in the application as price history files. The data is provided without any guarantee of accuracy, completeness or timeliness. It can be delayed, incomplete or wrong. Use of the data is subject to the terms of use of the selected source. This site is not affiliated with or endorsed by that source.</value>
@@ -190,12 +184,6 @@
   <data name="Actions" xml:space="preserve">
     <value>Actions</value>
   </data>
-  <data name="Activation checklist" xml:space="preserve">
-    <value>Activation checklist</value>
-  </data>
-  <data name="Activation steps" xml:space="preserve">
-    <value>Activation steps</value>
-  </data>
   <data name="Active" xml:space="preserve">
     <value>Active</value>
   </data>
@@ -277,17 +265,11 @@
   <data name="As of {0}" xml:space="preserve">
     <value>As of {0}</value>
   </data>
-  <data name="Ask about a coin or a period…" xml:space="preserve">
-    <value>Ask about a coin or a period…</value>
-  </data>
   <data name="Ask about the prices" xml:space="preserve">
     <value>Ask about the prices</value>
   </data>
   <data name="Ask the assistant" xml:space="preserve">
     <value>Ask the assistant</value>
-  </data>
-  <data name="Asking the model…" xml:space="preserve">
-    <value>Asking the model…</value>
   </data>
   <data name="Assistant" xml:space="preserve">
     <value>Assistant</value>
@@ -463,12 +445,6 @@
   <data name="Charted currencies" xml:space="preserve">
     <value>Charted currencies</value>
   </data>
-  <data name="Check again" xml:space="preserve">
-    <value>Check again</value>
-  </data>
-  <data name="Checking the model…" xml:space="preserve">
-    <value>Checking the model…</value>
-  </data>
   <data name="Choose a coin" xml:space="preserve">
     <value>Choose a coin</value>
   </data>
@@ -498,9 +474,6 @@
   </data>
   <data name="Circulating supply figures are approximate values kept in the application and are not live data. Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation." xml:space="preserve">
     <value>Circulating supply figures are approximate values kept in the application and are not live data. Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation.</value>
-  </data>
-  <data name="Clear conversation" xml:space="preserve">
-    <value>Clear conversation</value>
   </data>
   <data name="Clear dates" xml:space="preserve">
     <value>Clear dates</value>
@@ -750,24 +723,6 @@
   </data>
   <data name="Do not allow analytics" xml:space="preserve">
     <value>Do not allow analytics</value>
-  </data>
-  <data name="Done" xml:space="preserve">
-    <value>Done</value>
-  </data>
-  <data name="Download needed" xml:space="preserve">
-    <value>Download needed</value>
-  </data>
-  <data name="Download progress" xml:space="preserve">
-    <value>Download progress</value>
-  </data>
-  <data name="Download {0}" xml:space="preserve">
-    <value>Download {0}</value>
-  </data>
-  <data name="Downloading" xml:space="preserve">
-    <value>Downloading</value>
-  </data>
-  <data name="Downloading {0}…" xml:space="preserve">
-    <value>Downloading {0}…</value>
   </data>
   <data name="Drag or scroll to zoom and pan on both the time and the price axis. Reset returns to the full window." xml:space="preserve">
     <value>Drag or scroll to zoom and pan on both the time and the price axis. Reset returns to the full window.</value>
@@ -1093,9 +1048,6 @@
   <data name="International transfer" xml:space="preserve">
     <value>International transfer</value>
   </data>
-  <data name="Keep this page open until the download finishes." xml:space="preserve">
-    <value>Keep this page open until the download finishes.</value>
-  </data>
   <data name="Language" xml:space="preserve">
     <value>Language</value>
   </data>
@@ -1195,9 +1147,6 @@
   <data name="Loading the alerts…" xml:space="preserve">
     <value>Loading the alerts…</value>
   </data>
-  <data name="Looking up the price data…" xml:space="preserve">
-    <value>Looking up the price data…</value>
-  </data>
   <data name="Low" xml:space="preserve">
     <value>Low</value>
   </data>
@@ -1281,9 +1230,6 @@
   </data>
   <data name="Menu" xml:space="preserve">
     <value>Menu</value>
-  </data>
-  <data name="Model and browser details" xml:space="preserve">
-    <value>Model and browser details</value>
   </data>
   <data name="Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data." xml:space="preserve">
     <value>Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data.</value>
@@ -1443,9 +1389,6 @@
   </data>
   <data name="No warranty and limitation of liability" xml:space="preserve">
     <value>No warranty and limitation of liability</value>
-  </data>
-  <data name="Not available" xml:space="preserve">
-    <value>Not available</value>
   </data>
   <data name="Not bought yet" xml:space="preserve">
     <value>Not bought yet</value>
@@ -1636,9 +1579,6 @@
   <data name="Price assistant" xml:space="preserve">
     <value>Price assistant</value>
   </data>
-  <data name="Price assistant unavailable" xml:space="preserve">
-    <value>Price assistant unavailable</value>
-  </data>
   <data name="Price chart of the latest ticks" xml:space="preserve">
     <value>Price chart of the latest ticks</value>
   </data>
@@ -1762,9 +1702,6 @@
   <data name="Read this as a statistical estimate, not a prediction." xml:space="preserve">
     <value>Read this as a statistical estimate, not a prediction.</value>
   </data>
-  <data name="Ready" xml:space="preserve">
-    <value>Ready</value>
-  </data>
   <data name="Realtime data source" xml:space="preserve">
     <value>Realtime data source</value>
   </data>
@@ -1833,9 +1770,6 @@
   </data>
   <data name="Rolling, as reported by the exchange" xml:space="preserve">
     <value>Rolling, as reported by the exchange</value>
-  </data>
-  <data name="Run a test prompt" xml:space="preserve">
-    <value>Run a test prompt</value>
   </data>
   <data name="Run simulation" xml:space="preserve">
     <value>Run simulation</value>
@@ -2011,9 +1945,6 @@
   <data name="Stocks" xml:space="preserve">
     <value>Stocks</value>
   </data>
-  <data name="Stopped. Ask again when you are ready." xml:space="preserve">
-    <value>Stopped. Ask again when you are ready.</value>
-  </data>
   <data name="Strategies compared over the selected period" xml:space="preserve">
     <value>Strategies compared over the selected period</value>
   </data>
@@ -2146,21 +2077,6 @@
   <data name="The assistant answers from the daily price source chosen in Settings. It is instructed to look up each figure with its price tools rather than recall it, but its answers can still be wrong, so check them against the price tables." xml:space="preserve">
     <value>The assistant answers from the daily price source chosen in Settings. It is instructed to look up each figure with its price tools rather than recall it, but its answers can still be wrong, so check them against the price tables.</value>
   </data>
-  <data name="The assistant answers with" xml:space="preserve">
-    <value>The assistant answers with</value>
-  </data>
-  <data name="The assistant answers with the AI model, which is not ready right now" xml:space="preserve">
-    <value>The assistant answers with the AI model, which is not ready right now</value>
-  </data>
-  <data name="The assistant appears on the dashboard once the model is available. Reload the dashboard after it is ready. Hardware and version requirements come from the browser&#x27;s documentation and may change; the browser&#x27;s own pages are the authority." xml:space="preserve">
-    <value>The assistant appears on the dashboard once the model is available. Reload the dashboard after it is ready. Hardware and version requirements come from the browser's documentation and may change; the browser's own pages are the authority.</value>
-  </data>
-  <data name="The assistant could not answer: {0}" xml:space="preserve">
-    <value>The assistant could not answer: {0}</value>
-  </data>
-  <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
-    <value>The assistant is configured to use an HTTP endpoint</value>
-  </data>
   <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2022 are not listed." xml:space="preserve">
     <value>The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2022 are not listed.</value>
   </data>
@@ -2212,9 +2128,6 @@
   <data name="The days on which the US Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank announce their policy rate decisions. Each bank sets its dates and can change them, so check the bank's own page. The first decision of each bank is marked Next. The Federal Reserve's October 2027 meeting is a strategy meeting without a decision and is not listed." xml:space="preserve">
     <value>The days on which the US Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank announce their policy rate decisions. Each bank sets its dates and can change them, so check the bank's own page. The first decision of each bank is marked Next. The Federal Reserve's October 2027 meeting is a strategy meeting without a decision and is not listed.</value>
   </data>
-  <data name="The download did not complete: {0}" xml:space="preserve">
-    <value>The download did not complete: {0}</value>
-  </data>
   <data name="The element '{0}' is not a holding and was skipped." xml:space="preserve">
     <value>The element '{0}' is not a holding and was skipped.</value>
   </data>
@@ -2247,9 +2160,6 @@
   </data>
   <data name="The file must start with a holdings element, not '{0}'." xml:space="preserve">
     <value>The file must start with a holdings element, not '{0}'.</value>
-  </data>
-  <data name="The first answer is the slowest, because the model is loaded into memory." xml:space="preserve">
-    <value>The first answer is the slowest, because the model is loaded into memory.</value>
   </data>
   <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy." xml:space="preserve">
     <value>The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy.</value>
@@ -2305,20 +2215,8 @@
   <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index over the chosen period. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
     <value>The major stock market indices of the world on a map. Each country is coloured by the change of its main index over the chosen period. Hover over a country to see its indices, or read the table below the map.</value>
   </data>
-  <data name="The model answered" xml:space="preserve">
-    <value>The model answered</value>
-  </data>
   <data name="The model extrapolates past daily closes of one coin. It cannot see news, regulation, or market events, and crypto prices often move far outside the band. The forecast is not financial advice." xml:space="preserve">
     <value>The model extrapolates past daily closes of one coin. It cannot see news, regulation, or market events, and crypto prices often move far outside the band. The forecast is not financial advice.</value>
-  </data>
-  <data name="The model is available, so every step is complete." xml:space="preserve">
-    <value>The model is available, so every step is complete.</value>
-  </data>
-  <data name="The model runs in your browser, so your questions and the prices never leave this device." xml:space="preserve">
-    <value>The model runs in your browser, so your questions and the prices never leave this device.</value>
-  </data>
-  <data name="The model runs on a server you configured, so questions are sent to that server." xml:space="preserve">
-    <value>The model runs on a server you configured, so questions are sent to that server.</value>
   </data>
   <data name="The model&#x27;s band of likely closes, not a guarantee" xml:space="preserve">
     <value>The model's band of likely closes, not a guarantee</value>
@@ -2392,9 +2290,6 @@
   <data name="The summaries are a snapshot compiled from public sources, not legal advice. Laws change quickly, so check the official sources before relying on them." xml:space="preserve">
     <value>The summaries are a snapshot compiled from public sources, not legal advice. Laws change quickly, so check the official sources before relying on them.</value>
   </data>
-  <data name="The test prompt failed after {0} ms: {1}" xml:space="preserve">
-    <value>The test prompt failed after {0} ms: {1}</value>
-  </data>
   <data name="The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds." xml:space="preserve">
     <value>The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds.</value>
   </data>
@@ -2406,9 +2301,6 @@
   </data>
   <data name="There is not enough history to forecast {0}. A forecast needs at least {1} daily candles." xml:space="preserve">
     <value>There is not enough history to forecast {0}. A forecast needs at least {1} daily candles.</value>
-  </data>
-  <data name="Thinking…" xml:space="preserve">
-    <value>Thinking…</value>
   </data>
   <data name="Third-party notices and licenses" xml:space="preserve">
     <value>Third-party notices and licenses</value>
@@ -2683,9 +2575,6 @@
   <data name="Your edited parameters were kept, so {0} did not get its best-fit values. Restore best-fit values to apply them." xml:space="preserve">
     <value>Your edited parameters were kept, so {0} did not get its best-fit values. Restore best-fit values to apply them.</value>
   </data>
-  <data name="complete" xml:space="preserve">
-    <value>complete</value>
-  </data>
   <data name="connection failed" xml:space="preserve">
     <value>connection failed</value>
   </data>
@@ -2694,9 +2583,6 @@
   </data>
   <data name="from {0}" xml:space="preserve">
     <value>from {0}</value>
-  </data>
-  <data name="in {0} ms." xml:space="preserve">
-    <value>in {0} ms.</value>
   </data>
   <data name="live" xml:space="preserve">
     <value>live</value>
@@ -2710,9 +2596,6 @@
   <data name="no daily price source selected in Settings" xml:space="preserve">
     <value>no daily price source selected in Settings</value>
   </data>
-  <data name="not complete" xml:space="preserve">
-    <value>not complete</value>
-  </data>
   <data name="of total" xml:space="preserve">
     <value>of total</value>
   </data>
@@ -2721,9 +2604,6 @@
   </data>
   <data name="since year {0}" xml:space="preserve">
     <value>since {0}</value>
-  </data>
-  <data name="status:" xml:space="preserve">
-    <value>status:</value>
   </data>
   <data name="stopped" xml:space="preserve">
     <value>stopped</value>
@@ -2770,9 +2650,6 @@
   <data name="{0} of {1}" xml:space="preserve">
     <value>{0} of {1}</value>
   </data>
-  <data name="{0} of {1} complete" xml:space="preserve">
-    <value>{0} of {1} complete</value>
-  </data>
   <data name="{0} of {1} with a price" xml:space="preserve">
     <value>{0} of {1} with a price</value>
   </data>
@@ -2814,9 +2691,6 @@
   </data>
   <data name="{0}, streamed live" xml:space="preserve">
     <value>{0}, streamed live</value>
-  </data>
-  <data name="{0}, {1}" xml:space="preserve">
-    <value>{0}, {1}</value>
   </data>
   <data name="{0}-year Treasury yield" xml:space="preserve">
     <value>{0}-year Treasury yield</value>
@@ -4095,9 +3969,6 @@
   </data>
   <data name="Try again" xml:space="preserve">
     <value>Try again</value>
-  </data>
-  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
-    <value>Still answering the previous question. Press Stop to cancel it, or wait for the answer.</value>
   </data>
   <data name="{0}%" xml:space="preserve">
     <value>{0}%</value>
@@ -5407,37 +5278,13 @@
   <data name="Browser model" xml:space="preserve">
     <value>Browser model</value>
   </data>
-  <data name="The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page." xml:space="preserve">
-    <value>The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page.</value>
+  <data name="The assistant answers with the model you choose here. A browser model runs on this device, so your questions and the prices stay here. An OpenAI-compatible endpoint receives them." xml:space="preserve">
+    <value>The assistant answers with the model you choose here. A browser model runs on this device, so your questions and the prices stay here. An OpenAI-compatible endpoint receives them.</value>
   </data>
-  <data name="Model" xml:space="preserve">
-    <value>Model</value>
+  <data name="OpenAI-compatible endpoint" xml:space="preserve">
+    <value>OpenAI-compatible endpoint</value>
   </data>
-  <data name="Boot {0}" xml:space="preserve">
-    <value>Boot {0}</value>
-  </data>
-  <data name="Stop" xml:space="preserve">
-    <value>Stop</value>
-  </data>
-  <data name="Loading the model…" xml:space="preserve">
-    <value>Loading the model…</value>
-  </data>
-  <data name="Booted: {0}." xml:space="preserve">
-    <value>Booted: {0}.</value>
-  </data>
-  <data name="Not booted yet. The assistant boots the selected model when it opens." xml:space="preserve">
-    <value>Not booted yet. The assistant boots the selected model when it opens.</value>
-  </data>
-  <data name="Model loading progress" xml:space="preserve">
-    <value>Model loading progress</value>
-  </data>
-  <data name="The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU." xml:space="preserve">
-    <value>The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU.</value>
-  </data>
-  <data name="The model did not start: {0}" xml:space="preserve">
-    <value>The model did not start: {0}</value>
-  </data>
-  <data name="The model did not stop: {0}" xml:space="preserve">
-    <value>The model did not stop: {0}</value>
+  <data name="What the model can do" xml:space="preserve">
+    <value>What the model can do</value>
   </data>
 </root>

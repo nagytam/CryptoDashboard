@@ -11,14 +11,14 @@ inside it, never the ones outside it.
 - `CryptoDashboard.Domain/` – the rules: daily candles, coin history, trade simulation and the
   trading strategies. No dependencies.
 - `CryptoDashboard.Application/` – the use cases and the ports they need. Ports are interfaces the
-  application defines and the outer layers implement: `IPriceHistory`, `IChatCompletionClient`,
-  `IGeminiNanoBrowser`. It also holds the assistant (`AssistantService`) and its price tools.
-  It depends only on the Domain.
+  application defines and the outer layers implement, such as `IPriceHistory`. It also holds the price
+  tools of the assistant (`IAiTool`, registered in `DependencyInjection.cs`). It depends only on the Domain.
 - `CryptoDashboard.Infrastructure/` – the adapters for the ports: the embedded price history
-  (`Data/*.txt.gz` and `Data/binance/*.txt.gz`), the ML.NET price forecaster, the OpenAI-compatible HTTP client, and the browser bridge
-  to Gemini Nano, and the mempool.space WebSocket that streams new Bitcoin blocks for the Block explorer page. It depends on the Application.
+  (`Data/*.txt.gz` and `Data/binance/*.txt.gz`), the ML.NET price forecaster, and the
+  mempool.space WebSocket that streams new Bitcoin blocks for the Block explorer page. It depends on the Application.
 - `CryptoDashboard.Presentation/` – the Blazor UI as a Razor Class Library: pages, layout,
-  components, charts and the static assets they use. It depends only on the Application.
+  components, charts and the static assets they use. It depends only on the Application, and on the
+  NuGet package `TNagy.Blazor.BrowserAI` for the AI interface.
 - `CryptoDashboard/` – the Blazor WebAssembly host and the composition root (`Program.cs`), which
   wires the adapters to the ports and hosts the UI. It is the only project that knows every layer.
 - `CryptoUpdater/` – a console app that downloads daily candles from three daily sources and writes
@@ -155,19 +155,19 @@ stream of an open tab.
 
 ## Asking the assistant
 
-The dashboard has an "Ask about the prices" chat below the table (Syncfusion AI AssistView). By default
-it runs **Gemini Nano inside the browser**, through Chrome's built-in Prompt API. Chrome downloads the
-model once, from a button on the panel; it needs desktop Chrome with the built-in AI available.
+The dashboard has an "Ask about the prices" chat below the table. It is the `BrowserAiPanel` of the NuGet package
+[`TNagy.Blazor.BrowserAI`](https://github.com/nagytam/TNagy.Blazor.BrowserAI), which lists the models, loads
+them and runs the chat. The default model is **Gemini Nano**, Chrome's built-in model, which runs inside the browser
+through the Prompt API. Desktop Chrome downloads it once, from a button in the panel.
 
-The model is booted when the assistant opens, so the first question does not wait for the load. The
-**AI model** page has a model picker (Gemini Nano, WebLLM's Qwen 2.5 0.5B and Llama 3.2 1B, and Transformers.js's
-Qwen 3 0.6B) with **Boot** and **Stop** buttons. The Prompt API runs on the page, because Chrome offers it there;
-the WebLLM and Transformers.js models run in a dedicated web worker (`CryptoDashboard/wwwroot/js/ai-model-worker.js`),
-so their inference never blocks the page. The bridge is `CryptoDashboard/wwwroot/js/browser-model.js`.
+The package's catalog offers in-browser models through WebLLM, Transformers.js, LiteRT-LM, wllama and WebNN, and any
+OpenAI-compatible endpoint with CORS enabled. The **AI model** page shows the browser model picker, the endpoint
+settings and what the chosen model can do. The package loads its runtimes from `esm.run`, so `index.html` allows
+that origin in `script-src` and blob workers in `worker-src`.
 
-The browser client speaks the OpenAI chat shape (messages and tools in, a message with optional
-`tool_calls` out). The model can call one tool per data feed, each an `IAiTool` registered in
-`CryptoDashboard.Application/DependencyInjection.cs`:
+The price tools are `IAiTool`s, registered in `CryptoDashboard.Application/DependencyInjection.cs`. The chat panel
+offers each of them to the model through `AiToolBridge` (`CryptoDashboard.Presentation/Services/AiToolBridge.cs`),
+which translates the schema and the arguments, and sets the daily price source chosen in Settings before each call:
 
 - Prices: `list_coins`, `get_latest_price`, `get_price_change`, `get_price_range`, `get_live_price`
   (realtime ticks), `get_price_forecast`.
@@ -181,21 +181,12 @@ The browser client speaks the OpenAI chat shape (messages and tools in, a messag
 - Pension funds: `get_pension_fund_rates`.
 - Risk: `get_risk_statistics`, `get_return_correlation`.
 
-A tool that lists rows takes an optional filter and a `limit` (default 10, at most 50). Gemini Nano has no
-native function calling, so the tools are described in the prompt and the tool calls are read back from its
-JSON reply. Its prompt is small, and each tool result is cut to about 1,500 characters, so keep new tool
-descriptions short and new results short.
+A tool that lists rows takes an optional filter and a `limit` (default 10, at most 50). The package gives the
+tools to the model as text (`<tool_call>` blocks), so every runtime can use them. Keep tool results short.
 
-Settings are in the `GeminiNano` section of `CryptoDashboard/wwwroot/appsettings.json`:
-
-- `Transport` – `Browser` (Gemini Nano in this browser, the default) or `Http`.
-- `Endpoint`, `ApiKey`, `Model` – used only with `Http`: an OpenAI-compatible server
-  (`POST {Endpoint}/chat/completions`). It must allow cross-origin requests and support function calling.
-  The file is public, so keep real keys out of it.
-- `BrowserModel` – the model booted in this browser by default: `gemini-nano` (the default), `Qwen2.5-0.5B-Instruct-q4f16_1-MLC`,
-  `Llama-3.2-1B-Instruct-q4f16_1-MLC` or `onnx-community/Qwen3-0.6B-ONNX`. The AI model page changes it per visit.
-  The catalog is `CryptoDashboard.Application/AiModels/BrowserModelCatalog.cs`.
-- `Temperature`, `MaxToolRounds` – passed to the HTTP endpoint and used by both transports.
+The package is configured in `CryptoDashboard/Program.cs` (`AddBrowserModels`). Its settings, such as the memory
+budget and the models offered, are in the package's `BrowserModelOptions`. The assistant's system prompt, with
+today's date and the coins that have a price history, is `CryptoDashboard.Application/Assistant/AssistantPrompt.cs`.
 
 ## Price forecast
 
