@@ -338,7 +338,7 @@ for a push to `main`, or when started by hand. Its Syncfusion license key is wri
 as the GitHub Pages build.
 
 `.github/workflows/deploy-ovh.yml` publishes the client to the OVH host. It runs on the same occasions as the GitHub
-Pages deployment. The host and GitHub settings it needs are in [`deploy/ovh/README.md`](deploy/ovh/README.md).
+Pages deployment. The host and GitHub settings it needs are in [tnagy.app's host guide](https://github.com/nagytam/tnagy.app/blob/main/docs/HOST.md), which also owns the nginx locations for `/CryptoDashboard/`.
 
 ## Analytics
 
