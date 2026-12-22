@@ -329,7 +329,7 @@ for a push to `main`, or when started by hand. Its Syncfusion license key is wri
 as the GitHub Pages build.
 
 `.github/workflows/deploy-tnagy-app.yml` publishes the client to the tnagy.app server. It runs on the same occasions as the GitHub
-Pages deployment. The host and GitHub settings it needs are in [`deploy/tnagy-app/README.md`](deploy/tnagy-app/README.md).
+Pages deployment. The host and GitHub settings it needs, and the nginx locations for `/CryptoDashboard/`, are in the tnagy.app repository's [host guide](https://github.com/nagytam/tnagy.app/blob/main/docs/HOST.md).
 
 ## Analytics
 

@@ -1,7 +1,7 @@
 name: Deploy to tnagy.app
 
 # Publishes the app and copies it to the tnagy.app server, next to the GitHub Pages deployment (deploy.yml).
-# The host setup is described in deploy/tnagy-app/README.md.
+# The host setup and the nginx locations are described in the tnagy.app repository (docs/HOST.md).
 
 on:
   # Deploys after the CI workflow finishes for a push to main, and only when CI passed.
