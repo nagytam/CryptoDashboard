@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Mempool;
 using CryptoDashboard.Domain.Mempool;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedBitcoinMempool : IBitcoinMempool
     private readonly Lazy<IReadOnlyList<BitcoinMempoolDay>> _history;
 
     public EmbeddedBitcoinMempool()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the mempool file.</param>
-    public EmbeddedBitcoinMempool(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<BitcoinMempoolDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<BitcoinMempoolDay>>(() => Load());
     }
 
     public IReadOnlyList<BitcoinMempoolDay> History => _history.Value;
 
-    private static IReadOnlyList<BitcoinMempoolDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<BitcoinMempoolDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null)
             .Select(row => new BitcoinMempoolDay(

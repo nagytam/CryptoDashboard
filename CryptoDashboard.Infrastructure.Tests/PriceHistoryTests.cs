@@ -123,13 +123,4 @@ public class EmbeddedPriceHistoryTests
         Assert.IsNotNull(new EmbeddedPriceHistory().LastUpdatedUtc);
     }
 
-    [TestMethod]
-    public void WithoutEmbeddedFiles_TheHistoryIsEmpty()
-    {
-        // The core library carries none of the price files, so nothing is loaded.
-        var history = new EmbeddedPriceHistory(typeof(object).Assembly);
-
-        Assert.IsEmpty(history.Coins);
-        Assert.IsNull(history.LastUpdatedUtc);
-    }
 }

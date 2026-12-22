@@ -11,6 +11,8 @@
   <ItemGroup>
     <!-- The candle rules (CandleRules) are shared with the tests. -->
     <ProjectReference Include="../CryptoDashboard.Domain/CryptoDashboard.Domain.csproj" />
+    <!-- The datafeed database: the files are imported into it and archived as DataFeeds.zip (see DataFeedArchive). -->
+    <ProjectReference Include="../CryptoDashboard.DataFeeds/CryptoDashboard.DataFeeds.csproj" />
   </ItemGroup>
 
   <ItemGroup>

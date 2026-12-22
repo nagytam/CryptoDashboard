@@ -18,6 +18,12 @@ public class ProjectReferenceTests
     }
 
     [TestMethod]
+    public void DataFeeds_ReferencesNoProject()
+    {
+        AssertReferencesWithin(DataFeedsLayer, allowed: []);
+    }
+
+    [TestMethod]
     public void Application_ReferencesOnlyDomain()
     {
         AssertReferencesWithin(ApplicationLayer, allowed: [DomainLayer]);
@@ -26,7 +32,7 @@ public class ProjectReferenceTests
     [TestMethod]
     public void Infrastructure_ReferencesOnlyApplicationAndDomain()
     {
-        AssertReferencesWithin(InfrastructureLayer, allowed: [ApplicationLayer, DomainLayer]);
+        AssertReferencesWithin(InfrastructureLayer, allowed: [ApplicationLayer, DomainLayer, DataFeedsLayer]);
     }
 
     [TestMethod]
@@ -36,9 +42,9 @@ public class ProjectReferenceTests
     }
 
     [TestMethod]
-    public void Updater_ReferencesOnlyDomain()
+    public void Updater_ReferencesOnlyDomainAndTheDataFeeds()
     {
-        AssertReferencesWithin(UpdaterLayer, allowed: [DomainLayer]);
+        AssertReferencesWithin(UpdaterLayer, allowed: [DomainLayer, DataFeedsLayer]);
     }
 
     private static void AssertReferencesWithin(string projectName, string[] allowed)

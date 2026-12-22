@@ -1,8 +1,7 @@
 using System.Globalization;
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.BitcoinNetwork;
 using CryptoDashboard.Domain.Network;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.BitcoinNetwork;
 
@@ -17,28 +16,19 @@ public sealed class EmbeddedBitcoinNetwork : IBitcoinNetwork
     private readonly Lazy<IReadOnlyList<BitcoinNetworkDay>> _history;
 
     public EmbeddedBitcoinNetwork()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the network file.</param>
-    public EmbeddedBitcoinNetwork(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<BitcoinNetworkDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<BitcoinNetworkDay>>(() => Load());
     }
 
     public IReadOnlyList<BitcoinNetworkDay> History => _history.Value;
 
-    private static IReadOnlyList<BitcoinNetworkDay> Load(Assembly assembly)
+    private static IReadOnlyList<BitcoinNetworkDay> Load()
     {
-        using var stream = assembly.GetManifestResourceStream(ResourceName);
-        if (stream is null)
+        using var reader = DataFeedStore.OpenText(ResourceName);
+        if (reader is null)
         {
             return [];
         }
-
-        using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-        using var reader = new StreamReader(gzip);
         var days = new List<BitcoinNetworkDay>();
         var header = true;
         while (reader.ReadLine() is { } line)

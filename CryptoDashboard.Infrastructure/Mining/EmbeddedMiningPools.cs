@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Mining;
 using CryptoDashboard.Domain.Mining;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedMiningPools : IMiningPools
     private readonly Lazy<IReadOnlyList<MiningPoolDay>> _history;
 
     public EmbeddedMiningPools()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the mining file.</param>
-    public EmbeddedMiningPools(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<MiningPoolDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<MiningPoolDay>>(() => Load());
     }
 
     public IReadOnlyList<MiningPoolDay> History => _history.Value;
 
-    private static IReadOnlyList<MiningPoolDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<MiningPoolDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null && row.Cells[1].Length > 0 && EmbeddedTable.Number(row.Cells[2]) is not null)
             .Select(row => new MiningPoolDay(row.Date!.Value, row.Cells[1], (int)EmbeddedTable.Number(row.Cells[2])!.Value))

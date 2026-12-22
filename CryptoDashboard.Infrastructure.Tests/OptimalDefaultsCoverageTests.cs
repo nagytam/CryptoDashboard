@@ -12,7 +12,7 @@ public class OptimalDefaultsCoverageTests
     [TestMethod]
     public void EveryEmbeddedCoin_HasStoredDefaults()
     {
-        var coins = new EmbeddedPriceHistory(typeof(EmbeddedPriceHistory).Assembly).Coins;
+        var coins = new EmbeddedPriceHistory().Coins;
 
         Assert.IsNotEmpty(coins);
         foreach (var coin in coins)
@@ -24,7 +24,7 @@ public class OptimalDefaultsCoverageTests
     [TestMethod]
     public void EveryStoredDefault_BelongsToAnEmbeddedCoin()
     {
-        var symbols = new EmbeddedPriceHistory(typeof(EmbeddedPriceHistory).Assembly).Coins
+        var symbols = new EmbeddedPriceHistory().Coins
             .Select(coin => coin.Symbol)
             .ToHashSet();
 

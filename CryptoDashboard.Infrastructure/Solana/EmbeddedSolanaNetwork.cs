@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Solana;
 using CryptoDashboard.Domain.Solana;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedSolanaNetwork : ISolanaNetwork
     private readonly Lazy<IReadOnlyList<SolanaDay>> _history;
 
     public EmbeddedSolanaNetwork()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the Solana file.</param>
-    public EmbeddedSolanaNetwork(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<SolanaDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<SolanaDay>>(() => Load());
     }
 
     public IReadOnlyList<SolanaDay> History => _history.Value;
 
-    private static IReadOnlyList<SolanaDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<SolanaDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null && EmbeddedTable.Number(row.Cells[3]) is not null)
             .Select(row => new SolanaDay(

@@ -1,3 +1,4 @@
+using CryptoDashboard.DataFeeds;
 using CryptoDashboard.Domain.RiskFree;
 using CryptoUpdater;
 using CryptoUpdater.Market;
@@ -95,6 +96,11 @@ using CryptoUpdater.Quantum;
 //   --start   First day to download when a file does not exist yet (default: 2020-01-01). The Yahoo files of
 //             BTCUSDT and ETHUSDT start earlier, on their first trade day (see YahooCandleSource), and are
 //             extended back to it on the next run.
+//   --archive-only  Downloads nothing. Only rebuilds the datafeed archive from the files already in the output directory.
+//
+// The datafeed archive: after every run, the files of the output directory are imported into an in-memory database
+// (CryptoDashboard.DataFeeds), the database is backed up to XML, and the XML is zipped into DataFeeds.zip in the output
+// directory. The web app embeds that archive and restores the database from it; it reads every datafeed from the database.
 //
 // The Säule 3a account rates of the Swiss providers, from VermögensZentrum's comparison: one row per provider in
 // pillar3a/AccountRates.txt.gz, with the provider, the rate in percent per year and the day of the rates:
@@ -168,6 +174,23 @@ fred.DefaultRequestHeaders.UserAgent.ParseAdd("CryptoUpdater/1.0 (+https://githu
 string[] symbols = ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT", "DOGEUSDT", "BCHUSDT", "DOTUSDT", "TRXUSDT", "LTCUSDT"];
 
 var outputDir = options.OutputDirectory;
+
+if (options.ArchiveOnly)
+{
+    try
+    {
+        var written = DataFeedArchive.Write(outputDir, Path.Combine(outputDir, DataFeedArchive.FileName));
+        Console.WriteLine(written
+            ? $"Wrote {DataFeedArchive.FileName} from the files in {Path.GetFullPath(outputDir)}."
+            : $"{DataFeedArchive.FileName} already holds these files.");
+        return 0;
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"[archive] failed: {ex.Message}");
+        return 1;
+    }
+}
 List<CandleTarget> candleTargets =
 [
     new(new YahooCandleSource(http), outputDir),

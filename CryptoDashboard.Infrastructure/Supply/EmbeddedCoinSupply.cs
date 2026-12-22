@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Supply;
 using CryptoDashboard.Domain.Supply;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedCoinSupply : ICoinSupply
     private readonly Lazy<IReadOnlyList<CoinSupplyDay>> _history;
 
     public EmbeddedCoinSupply()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the supply file.</param>
-    public EmbeddedCoinSupply(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<CoinSupplyDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<CoinSupplyDay>>(() => Load());
     }
 
     public IReadOnlyList<CoinSupplyDay> History => _history.Value;
 
-    private static IReadOnlyList<CoinSupplyDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<CoinSupplyDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null && row.Cells[1].Length > 0)
             .Select(row => new CoinSupplyDay(

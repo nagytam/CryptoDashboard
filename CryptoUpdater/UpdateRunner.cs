@@ -1,4 +1,5 @@
 using System.Globalization;
+using CryptoDashboard.DataFeeds;
 using CryptoUpdater.Market;
 using CryptoUpdater.Quantum;
 
@@ -238,6 +239,17 @@ internal sealed class UpdateRunner(
         {
             var stamp = runStartedUtc.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
             await File.WriteAllTextAsync(Path.Combine(outputDirectory, UpdatedFileName), stamp + " UTC" + Environment.NewLine);
+        }
+
+        // The datafeed archive is written last, so it holds every file of this run (including updated.txt).
+        try
+        {
+            DataFeedArchive.Write(outputDirectory, Path.Combine(outputDirectory, DataFeedArchive.FileName));
+        }
+        catch (Exception ex)
+        {
+            failures++;
+            Console.Error.WriteLine($"[archive] failed: {ex.Message}");
         }
 
         return failures == 0 ? 0 : 1;

@@ -1,9 +1,8 @@
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.StockIndices;
 using CryptoDashboard.Domain.Prices;
 using CryptoDashboard.Domain.StockIndices;
 using CryptoDashboard.Infrastructure.Prices;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.StockIndices;
 
@@ -16,14 +15,8 @@ public sealed class EmbeddedStockIndices : IStockIndices
     private readonly Lazy<Loaded> _loaded;
 
     public EmbeddedStockIndices()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the index files.</param>
-    public EmbeddedStockIndices(Assembly resources)
-    {
-        _loaded = new Lazy<Loaded>(() => Load(resources));
+        _loaded = new Lazy<Loaded>(() => Load());
     }
 
     public IReadOnlyList<StockIndexLevel> Latest => _loaded.Value.Latest;
@@ -34,13 +27,13 @@ public sealed class EmbeddedStockIndices : IStockIndices
         IReadOnlyList<StockIndexLevel> Latest,
         IReadOnlyDictionary<string, IReadOnlyList<StockIndexCandle>> History);
 
-    private static Loaded Load(Assembly assembly)
+    private static Loaded Load()
     {
         var levels = new List<StockIndexLevel>();
         var history = new Dictionary<string, IReadOnlyList<StockIndexCandle>>(StringComparer.Ordinal);
         foreach (var index in StockIndexCatalog.All)
         {
-            var candles = ReadCandles(assembly, index.Code);
+            var candles = ReadCandles(index.Code);
             if (candles.Count == 0)
             {
                 continue;
@@ -55,16 +48,13 @@ public sealed class EmbeddedStockIndices : IStockIndices
         return new Loaded(levels, history);
     }
 
-    private static IReadOnlyList<CoinPrice> ReadCandles(Assembly assembly, string code)
+    private static IReadOnlyList<CoinPrice> ReadCandles(string code)
     {
-        using var stream = assembly.GetManifestResourceStream($"indices/{code}.txt.gz");
-        if (stream is null)
+        using var reader = DataFeedStore.OpenText($"indices/{code}.txt.gz");
+        if (reader is null)
         {
             return [];
         }
-
-        using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-        using var reader = new StreamReader(gzip);
         return PriceHistoryCsv.ReadCandles(reader);
     }
 }

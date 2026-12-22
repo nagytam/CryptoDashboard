@@ -13,56 +13,14 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CryptoDashboard.Application\CryptoDashboard.Application.csproj" />
+    <!-- The datafeed database: restored from the archive embedded above. -->
+    <ProjectReference Include="..\CryptoDashboard.DataFeeds\CryptoDashboard.DataFeeds.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Price history files written by CryptoUpdater, gzip-compressed at the highest level.
-         Yahoo Finance files are embedded under their file name, e.g. "BTCUSDT.txt.gz";
-         Binance files under "binance/", e.g. "binance/BTCUSDT.txt.gz"; Coinbase files under "coinbase/". -->
-    <EmbeddedResource Include="Data\*.txt.gz" LogicalName="%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Data\binance\*.txt.gz" LogicalName="binance/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Data\coinbase\*.txt.gz" LogicalName="coinbase/%(Filename)%(Extension)" />
-    <!-- Daily US dollar exchange rates from FRED, in the "fx" subdirectory, e.g. "fx/DEXUSEU.txt.gz". -->
-    <EmbeddedResource Include="Data\fx\*.txt.gz" LogicalName="fx/%(Filename)%(Extension)" />
-    <!-- The 10-year government bond yield of each country, from FRED, in the "riskfree" folder (see RiskFreeCountries). -->
-    <EmbeddedResource Include="Data\riskfree\*.txt.gz" LogicalName="riskfree/%(Filename)%(Extension)" />
-    <!-- Stock market files from Yahoo Finance, in the "stocks" folder: the company list and one candle file per company. -->
-    <EmbeddedResource Include="Data\stocks\*.txt.gz" LogicalName="stocks/%(Filename)%(Extension)" />
-    <!-- The largest holder of each coin, from XRPScan and Blockscout, in the "holders" folder. -->
-    <EmbeddedResource Include="Data\holders\*.txt.gz" LogicalName="holders/%(Filename)%(Extension)" />
-    <!-- The institutional holdings of each coin, maintained by hand (see InstitutionalHolders.txt). -->
-    <EmbeddedResource Include="Data\institutions\InstitutionalHolders.txt" LogicalName="institutions/InstitutionalHolders.txt" />
-    <EmbeddedResource Include="Data\updated.txt" LogicalName="updated.txt" />
-    <EmbeddedResource Include="Data\pillar3a\*.txt.gz" LogicalName="pillar3a/%(Filename)%(Extension)" />
-    <!-- The mortgage interest rates of the Swiss providers, from VermögensZentrum's comparison, in the "mortgages" folder. -->
-    <EmbeddedResource Include="Data\mortgages\*.txt.gz" LogicalName="mortgages/%(Filename)%(Extension)" />
-    <!-- The daily candles of the major stock market indices from Yahoo Finance, in the "indices" folder, one file per index. -->
-    <EmbeddedResource Include="Data\indices\*.txt.gz" LogicalName="indices/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Data\commodities\*.txt.gz" LogicalName="commodities/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Data\network\*.txt.gz" LogicalName="network/%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Data\mining\*.txt.gz" LogicalName="mining/%(Filename)%(Extension)" />
-    <!-- The Bitcoin mempool and Lightning snapshots, and the Ethereum network figures, are in the "network" folder too. -->
-    <!-- The circulating, total and maximum supply of each coin, from CoinGecko, in the "supply" folder. -->
-    <EmbeddedResource Include="Data\supply\*.txt.gz" LogicalName="supply/%(Filename)%(Extension)" />
-    <!-- The funding rate, open interest and long/short ratio of each perpetual-futures market, from Binance, in the "derivatives" folder. -->
-    <EmbeddedResource Include="Data\derivatives\*.txt.gz" LogicalName="derivatives/%(Filename)%(Extension)" />
-    <!-- The top-trader and taker-volume ratios of each market, from Binance, and the liquidation orders by hour and price band, from OKX, are in "derivatives" too. -->
-    <!-- The Crypto Fear and Greed Index, from alternative.me, in the "sentiment" folder. -->
-    <EmbeddedResource Include="Data\sentiment\*.txt.gz" LogicalName="sentiment/%(Filename)%(Extension)" />
-    <!-- The total value of the stablecoins and the largest ones, from DefiLlama, in the "stablecoins" folder. -->
-    <EmbeddedResource Include="Data\stablecoins\*.txt.gz" LogicalName="stablecoins/%(Filename)%(Extension)" />
-    <!-- The known hacks and exploits, from DefiLlama, in the "security" folder. -->
-    <EmbeddedResource Include="Data\security\*.txt.gz" LogicalName="security/%(Filename)%(Extension)" />
-    <!-- The daily options figures of BTC and ETH, from Deribit, in the "options" folder. -->
-    <EmbeddedResource Include="Data\options\*.txt.gz" LogicalName="options/%(Filename)%(Extension)" />
-    <!-- The value locked in DeFi per blockchain, from DefiLlama, in the "chains" folder. -->
-    <EmbeddedResource Include="Data\chains\*.txt.gz" LogicalName="chains/%(Filename)%(Extension)" />
-    <!-- The daily closing price and volume of the spot Bitcoin ETFs, from StockAnalysis, in the "etf" folder. -->
-    <EmbeddedResource Include="Data\etf\*.txt.gz" LogicalName="etf/%(Filename)%(Extension)" />
-    <!-- The bitcoin holdings and the stock figures of the companies that hold bitcoin, in the "treasuries" folder. -->
-    <EmbeddedResource Include="Data\treasuries\*.txt.gz" LogicalName="treasuries/%(Filename)%(Extension)" />
-    <!-- The quantum readiness of the coins the dashboard follows: the stage of each coin's post-quantum work, the problems, the solutions and the timeline, in the "quantum" folder. -->
-    <EmbeddedResource Include="Data\quantum\*.txt.gz" LogicalName="quantum/%(Filename)%(Extension)" />
+    <!-- The datafeed database. CryptoUpdater imports the datafeed files into it and archives it as DataFeeds.zip, which is
+         embedded here and restored into an in-memory database at run time (see DataFeedStore). Every datafeed is read from it. -->
+    <EmbeddedResource Include="Data\DataFeeds.zip" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

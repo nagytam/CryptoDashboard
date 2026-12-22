@@ -1,7 +1,6 @@
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Domain.Economy;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.Economy;
 
@@ -17,28 +16,19 @@ public sealed class EmbeddedMoneySupply : IMoneySupplyHistory
     private readonly Lazy<MoneySupplyHistory?> _usdM2;
 
     public EmbeddedMoneySupply()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the money supply file.</param>
-    public EmbeddedMoneySupply(Assembly resources)
-    {
-        _usdM2 = new Lazy<MoneySupplyHistory?>(() => Load(resources));
+        _usdM2 = new Lazy<MoneySupplyHistory?>(() => Load());
     }
 
     public MoneySupplyHistory? UsdM2 => _usdM2.Value;
 
-    private static MoneySupplyHistory? Load(Assembly assembly)
+    private static MoneySupplyHistory? Load()
     {
-        using var stream = assembly.GetManifestResourceStream(FileName);
-        if (stream is null)
+        using var reader = DataFeedStore.OpenText(FileName);
+        if (reader is null)
         {
             return null;
         }
-
-        using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-        using var reader = new StreamReader(gzip);
         // FRED series M2SL: M2 money stock, seasonally adjusted, monthly.
         return new MoneySupplyHistory("M2SL", "US M2 money stock", "billions of USD", MoneySupplyCsv.ReadPoints(reader));
     }

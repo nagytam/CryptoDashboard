@@ -1,8 +1,7 @@
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.RiskFree;
 using CryptoDashboard.Domain.RiskFree;
 using CryptoDashboard.Infrastructure.Economy;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.RiskFree;
 
@@ -15,31 +14,22 @@ public sealed class EmbeddedCountryRiskFreeRates : IRiskFreeRates
     private readonly Lazy<IReadOnlyList<CountryRiskFreeRate>> _latest;
 
     public EmbeddedCountryRiskFreeRates()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the yield files.</param>
-    public EmbeddedCountryRiskFreeRates(Assembly resources)
-    {
-        _latest = new Lazy<IReadOnlyList<CountryRiskFreeRate>>(() => Load(resources));
+        _latest = new Lazy<IReadOnlyList<CountryRiskFreeRate>>(() => Load());
     }
 
     public IReadOnlyList<CountryRiskFreeRate> Latest => _latest.Value;
 
-    private static IReadOnlyList<CountryRiskFreeRate> Load(Assembly assembly)
+    private static IReadOnlyList<CountryRiskFreeRate> Load()
     {
         var rates = new List<CountryRiskFreeRate>();
         foreach (var country in RiskFreeCountries.All)
         {
-            using var stream = assembly.GetManifestResourceStream(country.FileName);
-            if (stream is null)
+            using var reader = DataFeedStore.OpenText(country.FileName);
+            if (reader is null)
             {
                 continue;
             }
-
-            using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-            using var reader = new StreamReader(gzip);
             var latest = RiskFreeRateCsv.ReadPoints(reader).LastOrDefault();
             if (latest is null)
             {
