@@ -14,12 +14,11 @@
 
   <ItemGroup>
     <PackageReference Include="MSTest" Version="4.5.3" />
-    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\CryptoDashboard.Presentation\CryptoDashboard.Presentation.csproj" />
-    <!-- GeminiNanoConfiguration lives in the composition root (the host), so its tests reference the host too. -->
+    <!-- Some tests read the embedded data of the infrastructure layer, which the composition root (the host) brings in. -->
     <ProjectReference Include="..\CryptoDashboard\CryptoDashboard.csproj" />
   </ItemGroup>
 

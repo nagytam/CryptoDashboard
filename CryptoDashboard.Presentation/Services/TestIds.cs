@@ -43,9 +43,6 @@ public static class TestIds
     public const string RiskStatisticsTable = "risk-statistics-table";
 
     // AI model page
-    public const string AiModelChecklistProgress = "ai-model-checklist-progress";
-    public const string AiModelFacts = "ai-model-facts";
-    public static string AiModelStep(string stepId) => $"ai-model-step-{stepId}";
 
     // Settings page
     public const string SettingsCoinsTab = "settings-coins-tab";

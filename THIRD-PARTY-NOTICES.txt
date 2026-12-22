@@ -36,7 +36,7 @@ Packages:  Syncfusion.Blazor.Charts, Syncfusion.Blazor.Themes,
            Syncfusion.Blazor.Core, Syncfusion.Blazor.DataVizCommon,
            Syncfusion.Blazor.Data, Syncfusion.Licensing,
            Syncfusion.Telemetry, Syncfusion.ExcelExport.Net.Core,
-           Syncfusion.PdfExport.Net.Core  (all 35.2.13)
+           Syncfusion.PdfExport.Net.Core  (all 36.1.28)
 License:   Syncfusion Software License Agreement (Essential Studio)
 Copyright: (c) Syncfusion, Inc.
 Source:    https://www.syncfusion.com/blazor-components/
@@ -164,3 +164,14 @@ Sources:   https://commons.wikimedia.org/wiki/File:Central_Bank_of_China-1936-5_
            https://commons.wikimedia.org/wiki/File:1000_Yen_banknotes_of_Japan_(Series_D)_-_A.JPG
 Use:       shown in the historical notes section of the paper money page, with a
            label that the notes are not current.
+
+
+10. TNagy.Blazor.BrowserAI (AI interface)
+-----------------------------------------
+Packages:  TNagy.Blazor.BrowserAI 0.0.0.8 (NuGet)
+License:   MIT
+Copyright: (c) 2026 Tamas Nagy
+Source:    https://github.com/nagytam/TNagy.Blazor.BrowserAI
+Notice:    The package's runtimes (WebLLM, Transformers.js, LiteRT-LM, wllama)
+           are not bundled. When a visitor uses one, the page loads it from
+           esm.run, and each runtime and model keeps its own license.

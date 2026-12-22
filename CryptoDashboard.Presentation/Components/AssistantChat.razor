@@ -1,156 +1,39 @@
-@using ChatMessage = CryptoDashboard.Application.Assistant.ChatMessage
-@using Syncfusion.Blazor.InteractiveChat
 @using CryptoDashboard.Application.Assistant
 @using CryptoDashboard.Application.Prices
 @using CryptoDashboard.Services
-@inject AssistantService Assistant
-@inject IChatCompletionClient ChatModel
+@using TNagy.Blazor.BrowserAI.Chat
+@using TNagy.Blazor.BrowserAI.Components
+@inject IEnumerable<IAiTool> AiTools
+@inject IPriceHistory Prices
+@inject TimeProvider Time
 @inject ActiveDailySource ActiveSource
 @inject SettingsStore UserSettings
 
-@* While still asking the model, render nothing rather than flash the hint. *@
-@if (_availability is not null && _availability != "available")
-{
-    <section class="card mt-4" aria-labelledby="assistant-hint-heading">
-        <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div>
-                <h2 id="assistant-hint-heading" class="h5 mb-1">@T("Price assistant unavailable")</h2>
-                <p class="small text-muted mb-0">
-                    @T("The assistant answers with the AI model, which is not ready right now")
-                    (@T("status:") <code>@_availability</code>).
-                </p>
-            </div>
-            <a class="btn btn-sm btn-outline-primary" href="ai-model">@T("Why, and how to enable it")</a>
-        </div>
-    </section>
-}
-else if (_availability is not null)
-{
-    <section class="card mt-4" aria-labelledby="assistant-heading">
-        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <h2 id="assistant-heading" class="h5 mb-0">@T("Ask about the prices")</h2>
-            <span class="small text-muted">@ChatModel.Description</span>
-        </div>
-        <div class="card-body">
-            <p class="text-muted small mb-3">
-                @T("The assistant answers from the daily price source chosen in Settings. It is instructed to look up each figure with its price tools rather than recall it, but its answers can still be wrong, so check them against the price tables.")
-            </p>
+<section class="card mt-4" aria-labelledby="assistant-heading">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h2 id="assistant-heading" class="h5 mb-0">@T("Ask about the prices")</h2>
+        <a class="btn btn-sm btn-outline-primary" href="ai-model">@T("Why, and how to enable it")</a>
+    </div>
+    <div class="card-body">
+        <p class="text-muted small mb-3">
+            @T("The assistant answers from the daily price source chosen in Settings. It is instructed to look up each figure with its price tools rather than recall it, but its answers can still be wrong, so check them against the price tables.")
+        </p>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                <span class="small text-muted" role="status" aria-live="polite">@_progress</span>
-                <button type="button" class="btn btn-sm btn-outline-secondary" disabled="@(_busy || _history.Count == 0)" @onclick="ClearConversation">@T("Clear conversation")</button>
-            </div>
-
-            <SfAIAssistView @key="_viewKey"
-                            Height="420px"
-                            PromptPlaceholder="@(T("Ask about a coin or a period…"))"
-                            PromptRequested="OnPromptRequested"
-                            ResponseStopped="OnResponseStopped" />
-        </div>
-    </section>
-}
+        <BrowserAiPanel SystemPrompt="@_systemPrompt" Tools="@_tools" />
+    </div>
+</section>
 
 @code {
-    /// <summary>The model's view of the conversation: user questions, replies, tool calls and results.</summary>
-    private readonly List<ChatMessage> _history = [];
+    private IReadOnlyList<IBrowserTool> _tools = [];
 
-    /// <summary>Null while the model is being asked; then its availability word, "available" when it can answer.</summary>
-    private string? _availability;
+    private string _systemPrompt = "";
 
-    /// <summary>Cancels the question being answered when the user presses Stop in the view.</summary>
-    private CancellationTokenSource? _cancellation;
-
-    /// <summary>A short status line shown while the model works, such as the lookup it is doing.</summary>
-    private string? _progress;
-
-    /// <summary>Changed to start a new view, which clears the conversation shown on screen.</summary>
-    private int _viewKey;
-
-    private bool _busy => _cancellation is not null;
-
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        _availability = await ChatModel.GetAvailabilityAsync();
-        if (_availability == "available")
-        {
-            // Load the model in the background, so the first question does not wait for the load.
-            _ = WarmUpAsync();
-        }
-    }
-
-    private async Task WarmUpAsync()
-    {
-        try
-        {
-            await ChatModel.WarmUpAsync();
-        }
-        catch (Exception)
-        {
-            // Not shown here: the first question boots the model again and reports the reason in its answer.
-        }
-    }
-
-    private async Task OnPromptRequested(AssistViewPromptRequestedEventArgs args)
-    {
-        // One question at a time: a second prompt would share the history and the Stop token with the first.
-        if (_busy)
-        {
-            args.Response = T("Still answering the previous question. Press Stop to cancel it, or wait for the answer.");
-            return;
-        }
-
-        var question = args.Prompt?.Trim();
-        if (string.IsNullOrEmpty(question))
-        {
-            return;
-        }
-
-        var historyLength = _history.Count;
-        _history.Add(ChatMessage.User(question));
-        _cancellation = new CancellationTokenSource();
-        _progress = T("Thinking…");
-
-        try
-        {
-            // The assistant answers from the daily source the user chose in Settings.
-            ActiveSource.Name = (await UserSettings.LoadAsync()).DailySource;
-            args.Response = await Assistant.AskAsync(
-                _history,
-                _ =>
-                {
-                    _progress = T("Looking up the price data…");
-                    StateHasChanged();
-                },
-                _cancellation.Token);
-        }
-        catch (OperationCanceledException)
-        {
-            _history.RemoveRange(historyLength, _history.Count - historyLength);
-            args.Response = T("Stopped. Ask again when you are ready.");
-        }
-        catch (Exception exception)
-        {
-            // Drop the part of this exchange the model never finished, so the next question starts clean.
-            _history.RemoveRange(historyLength, _history.Count - historyLength);
-            // The HTTP transport is always reported as available, so a failure of the endpoint shows up here.
-            var hint = ChatModel.RunsInBrowser
-                ? ""
-                : T(" Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration.");
-            args.Response = F("The assistant could not answer: {0}", exception.Message) + hint;
-        }
-        finally
-        {
-            _progress = null;
-            _cancellation?.Dispose();
-            _cancellation = null;
-        }
-    }
-
-    private void OnResponseStopped(ResponseStoppedEventArgs args) => _cancellation?.Cancel();
-
-    private void ClearConversation()
-    {
-        _history.Clear();
-        _viewKey++;
+        // The price tools of the application, offered to the model by name. The panel runs the tool calls itself.
+        _tools = AiTools
+            .Select(tool => (IBrowserTool)new AiToolBridge(tool, ActiveSource, UserSettings))
+            .ToList();
+        _systemPrompt = AssistantPrompt.Build(Prices, Time);
     }
 }

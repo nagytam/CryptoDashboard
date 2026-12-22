@@ -1,8 +1,6 @@
-using CryptoDashboard.Application.AiModels;
 using CryptoDashboard.Application.BitcoinNetwork;
 using CryptoDashboard.Application.Commodities;
 using CryptoDashboard.Application.Banks;
-using CryptoDashboard.Application.Assistant;
 using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Application.Forecasting;
 using CryptoDashboard.Application.Holders;
@@ -23,7 +21,6 @@ using CryptoDashboard.Application.Derivatives;
 using CryptoDashboard.Application.Sentiment;
 using CryptoDashboard.Application.Stablecoins;
 using CryptoDashboard.Application.Security;
-using CryptoDashboard.Infrastructure.AiModels.GeminiNano;
 using CryptoDashboard.Infrastructure.BitcoinNetwork;
 using CryptoDashboard.Infrastructure.BitcoinNetwork.Mempool;
 using CryptoDashboard.Infrastructure.Commodities;
@@ -35,9 +32,6 @@ using CryptoDashboard.Infrastructure.Sentiment;
 using CryptoDashboard.Infrastructure.Stablecoins;
 using CryptoDashboard.Infrastructure.Security;
 using CryptoDashboard.Infrastructure.Banks;
-using CryptoDashboard.Infrastructure.Assistant;
-using CryptoDashboard.Infrastructure.Assistant.BrowserGeminiNano;
-using CryptoDashboard.Infrastructure.Assistant.OpenAi;
 using CryptoDashboard.Infrastructure.Economy;
 using CryptoDashboard.Infrastructure.Export;
 using CryptoDashboard.Infrastructure.Forecasting;
@@ -72,8 +66,8 @@ namespace CryptoDashboard.Infrastructure;
 
 public static class DependencyInjection
 {
-    /// <summary>Registers the adapters for the application's ports, and selects the chat model by transport.</summary>
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, GeminiNanoSettings settings)
+    /// <summary>Registers the adapters for the application's ports.</summary>
+    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
     {
         services.AddSingleton<IPriceHistory, EmbeddedPriceHistory>();
         services.AddSingleton<IRealtimePriceFeed, BinanceRealtimeFeed>();
@@ -119,16 +113,6 @@ public static class DependencyInjection
         services.AddSingleton<IPensionFundRates, EmbeddedPensionFundRates>();
         services.AddSingleton<IPriceHistoryWorkbookWriter, OpenXmlPriceHistoryWorkbookWriter>();
         services.AddSingleton<IPriceForecaster, MlNetPriceForecaster>();
-
-        services.AddSingleton(settings);
-        services.AddSingleton<BrowserGeminiNanoClient>();
-        services.AddSingleton<IGeminiNanoBrowser>(sp => sp.GetRequiredService<BrowserGeminiNanoClient>());
-        // The AI model the status page reports on. A new model is one more provider and one more line here.
-        services.AddSingleton<IAiModelProvider, GeminiNanoAiModel>();
-        services.AddSingleton<OpenAiChatClient>(_ => new OpenAiChatClient(new HttpClient(), settings));
-        services.AddSingleton<IChatCompletionClient>(sp => settings.Transport == GeminiNanoTransport.Browser
-            ? sp.GetRequiredService<BrowserGeminiNanoClient>()
-            : sp.GetRequiredService<OpenAiChatClient>());
 
         return services;
     }

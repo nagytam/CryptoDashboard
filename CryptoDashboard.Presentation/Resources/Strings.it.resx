@@ -58,17 +58,11 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name=" Check that the GeminiNano endpoint is running and its settings are correct; the AI model page explains the configuration." xml:space="preserve">
-    <value> Verifica che l'endpoint GeminiNano sia in esecuzione e che le sue impostazioni siano corrette; la pagina Modello IA spiega la configurazione.</value>
-  </data>
   <data name="#" xml:space="preserve">
     <value>#</value>
   </data>
   <data name="(opens in a new tab)" xml:space="preserve">
     <value>(si apre in una nuova scheda)</value>
-  </data>
-  <data name=", not this browser. The checks below describe the browser model and are informational only." xml:space="preserve">
-    <value>, non questo browser. I controlli seguenti descrivono il modello del browser e hanno solo scopo informativo.</value>
   </data>
   <data name=", the daily price source selected in Settings, and are stored in the application as price history files. The data is provided without any guarantee of accuracy, completeness or timeliness. It can be delayed, incomplete or wrong. Use of the data is subject to the terms of use of the selected source. This site is not affiliated with or endorsed by that source." xml:space="preserve">
     <value>, la fonte dei prezzi giornalieri selezionata nelle impostazioni, e sono memorizzati nell'app come file dello storico dei prezzi. I dati sono forniti senza alcuna garanzia di accuratezza, completezza o tempestività. Possono essere in ritardo, incompleti o errati. L'uso dei dati è soggetto ai termini d'uso della fonte selezionata. Questo sito non è affiliato né approvato da tale fonte.</value>
@@ -187,12 +181,6 @@
   <data name="Actions" xml:space="preserve">
     <value>Azioni</value>
   </data>
-  <data name="Activation checklist" xml:space="preserve">
-    <value>Checklist di attivazione</value>
-  </data>
-  <data name="Activation steps" xml:space="preserve">
-    <value>Passaggi di attivazione</value>
-  </data>
   <data name="Active" xml:space="preserve">
     <value>Attiva</value>
   </data>
@@ -268,17 +256,11 @@
   <data name="As of {0}" xml:space="preserve">
     <value>Al {0}</value>
   </data>
-  <data name="Ask about a coin or a period…" xml:space="preserve">
-    <value>Chiedi di una criptovaluta o di un periodo…</value>
-  </data>
   <data name="Ask about the prices" xml:space="preserve">
     <value>Chiedi dei prezzi</value>
   </data>
   <data name="Ask the assistant" xml:space="preserve">
     <value>Chiedi all'assistente</value>
-  </data>
-  <data name="Asking the model…" xml:space="preserve">
-    <value>Interrogazione del modello…</value>
   </data>
   <data name="Assistant" xml:space="preserve">
     <value>Assistente</value>
@@ -454,12 +436,6 @@
   <data name="Charted currencies" xml:space="preserve">
     <value>Valute nel grafico</value>
   </data>
-  <data name="Check again" xml:space="preserve">
-    <value>Ricontrolla</value>
-  </data>
-  <data name="Checking the model…" xml:space="preserve">
-    <value>Verifica del modello…</value>
-  </data>
   <data name="Choose a coin" xml:space="preserve">
     <value>Scegli una moneta</value>
   </data>
@@ -489,9 +465,6 @@
   </data>
   <data name="Circulating supply figures are approximate values kept in the application and are not live data. Only the coins selected in Settings are listed, and a selected coin without a supply figure is not listed. Market capitalization is a size measure only, not a valuation or a recommendation." xml:space="preserve">
     <value>Le cifre sull'offerta circolante sono valori approssimativi conservati nell'applicazione e non sono dati in tempo reale. Vengono elencate solo le criptovalute selezionate nelle impostazioni, e una criptovaluta selezionata senza dato sull'offerta non viene elencata. La capitalizzazione di mercato è solo una misura di dimensione, non una valutazione né una raccomandazione.</value>
-  </data>
-  <data name="Clear conversation" xml:space="preserve">
-    <value>Cancella la conversazione</value>
   </data>
   <data name="Clear dates" xml:space="preserve">
     <value>Cancella le date</value>
@@ -732,24 +705,6 @@
   </data>
   <data name="Do not allow analytics" xml:space="preserve">
     <value>Non consentire analisi</value>
-  </data>
-  <data name="Done" xml:space="preserve">
-    <value>Fatto</value>
-  </data>
-  <data name="Download needed" xml:space="preserve">
-    <value>Download necessario</value>
-  </data>
-  <data name="Download progress" xml:space="preserve">
-    <value>Avanzamento del download</value>
-  </data>
-  <data name="Download {0}" xml:space="preserve">
-    <value>Scarica {0}</value>
-  </data>
-  <data name="Downloading" xml:space="preserve">
-    <value>In download</value>
-  </data>
-  <data name="Downloading {0}…" xml:space="preserve">
-    <value>Download di {0}…</value>
   </data>
   <data name="Drag or scroll to zoom and pan on both the time and the price axis. Reset returns to the full window." xml:space="preserve">
     <value>Trascina o scorri per zoomare e spostarti sull'asse del tempo e su quello del prezzo. Ripristina torna alla finestra completa.</value>
@@ -1054,9 +1009,6 @@
   <data name="Institutional holders" xml:space="preserve">
     <value>Detentori istituzionali</value>
   </data>
-  <data name="Keep this page open until the download finishes." xml:space="preserve">
-    <value>Tieni aperta questa pagina finché il download non è terminato.</value>
-  </data>
   <data name="Language" xml:space="preserve">
     <value>Lingua</value>
   </data>
@@ -1156,9 +1108,6 @@
   <data name="Loading the alerts…" xml:space="preserve">
     <value>Caricamento degli avvisi…</value>
   </data>
-  <data name="Looking up the price data…" xml:space="preserve">
-    <value>Ricerca dei dati sui prezzi…</value>
-  </data>
   <data name="Low" xml:space="preserve">
     <value>Minimo</value>
   </data>
@@ -1236,9 +1185,6 @@
   </data>
   <data name="Menu" xml:space="preserve">
     <value>Menu</value>
-  </data>
-  <data name="Model and browser details" xml:space="preserve">
-    <value>Dettagli del modello e del browser</value>
   </data>
   <data name="Money supply figures are published with a delay and can be revised. They are the official series as embedded in this build, not live data." xml:space="preserve">
     <value>I dati sulla massa monetaria sono pubblicati con ritardo e possono essere rivisti. Sono le serie ufficiali incluse in questa versione, non dati in tempo reale.</value>
@@ -1395,9 +1341,6 @@
   </data>
   <data name="No warranty and limitation of liability" xml:space="preserve">
     <value>Nessuna garanzia e limitazione di responsabilità</value>
-  </data>
-  <data name="Not available" xml:space="preserve">
-    <value>Non disponibile</value>
   </data>
   <data name="Not bought yet" xml:space="preserve">
     <value>Non ancora acquistato</value>
@@ -1561,9 +1504,6 @@
   <data name="Price assistant" xml:space="preserve">
     <value>Assistente dei prezzi</value>
   </data>
-  <data name="Price assistant unavailable" xml:space="preserve">
-    <value>Assistente prezzi non disponibile</value>
-  </data>
   <data name="Price chart of the latest ticks" xml:space="preserve">
     <value>Grafico dei prezzi più recenti</value>
   </data>
@@ -1684,9 +1624,6 @@
   <data name="Read this as a statistical estimate, not a prediction." xml:space="preserve">
     <value>Va letto come una stima statistica, non come una previsione.</value>
   </data>
-  <data name="Ready" xml:space="preserve">
-    <value>Pronto</value>
-  </data>
   <data name="Realtime data source" xml:space="preserve">
     <value>Fonte dati in tempo reale</value>
   </data>
@@ -1755,9 +1692,6 @@
   </data>
   <data name="Rolling, as reported by the exchange" xml:space="preserve">
     <value>Mobile, secondo l'exchange</value>
-  </data>
-  <data name="Run a test prompt" xml:space="preserve">
-    <value>Esegui una richiesta di prova</value>
   </data>
   <data name="Run simulation" xml:space="preserve">
     <value>Avvia simulazione</value>
@@ -1927,9 +1861,6 @@
   <data name="Stocks" xml:space="preserve">
     <value>Azioni</value>
   </data>
-  <data name="Stopped. Ask again when you are ready." xml:space="preserve">
-    <value>Interrotto. Riformula la domanda quando vuoi.</value>
-  </data>
   <data name="Strategies compared over the selected period" xml:space="preserve">
     <value>Strategie confrontate nel periodo selezionato</value>
   </data>
@@ -2044,21 +1975,6 @@
   <data name="The assistant answers from the daily price source chosen in Settings. It is instructed to look up each figure with its price tools rather than recall it, but its answers can still be wrong, so check them against the price tables." xml:space="preserve">
     <value>L'assistente risponde usando la fonte di prezzi giornalieri scelta nelle impostazioni. Gli è chiesto di cercare ogni cifra con i suoi strumenti sui prezzi invece di ricordarla, ma le sue risposte possono comunque essere errate, quindi verificale nelle tabelle dei prezzi.</value>
   </data>
-  <data name="The assistant answers with" xml:space="preserve">
-    <value>L'assistente risponde con</value>
-  </data>
-  <data name="The assistant answers with the AI model, which is not ready right now" xml:space="preserve">
-    <value>L'assistente risponde con il modello di IA, che al momento non è pronto</value>
-  </data>
-  <data name="The assistant appears on the dashboard once the model is available. Reload the dashboard after it is ready. Hardware and version requirements come from the browser&#x27;s documentation and may change; the browser&#x27;s own pages are the authority." xml:space="preserve">
-    <value>L'assistente compare nella dashboard non appena il modello è disponibile. Ricarica la dashboard quando è pronto. I requisiti di hardware e versione provengono dalla documentazione del browser e possono cambiare; fanno fede le pagine del browser.</value>
-  </data>
-  <data name="The assistant could not answer: {0}" xml:space="preserve">
-    <value>L'assistente non ha potuto rispondere: {0}</value>
-  </data>
-  <data name="The assistant is configured to use an HTTP endpoint" xml:space="preserve">
-    <value>L'assistente è configurato per usare un endpoint HTTP</value>
-  </data>
   <data name="The averages come from the pension fund studies. The studies use different samples and bases, so they are not directly comparable to each other or to the minimum rate. Averages before 2022 are not listed." xml:space="preserve">
     <value>Le medie provengono dagli studi sulle casse pensione. Gli studi usano campioni e basi diversi, quindi non sono direttamente confrontabili tra loro né con il tasso minimo. Le medie precedenti al 2022 non sono state trovate e quindi non sono mostrate.</value>
   </data>
@@ -2110,9 +2026,6 @@
   <data name="The days on which the US Federal Reserve, the Bank of England, the Swiss National Bank and the European Central Bank announce their policy rate decisions. Each bank sets its dates and can change them, so check the bank's own page. The first decision of each bank is marked Next. The Federal Reserve's October 2027 meeting is a strategy meeting without a decision and is not listed." xml:space="preserve">
     <value>I giorni in cui la Federal Reserve statunitense, la Bank of England, la Banca nazionale svizzera e la Banca centrale europea annunciano le decisioni sui tassi. Ogni banca fissa le proprie date e può modificarle, quindi verificare la pagina della banca. La prima decisione di ciascuna banca è contrassegnata come Prossima. La riunione della Federal Reserve dell'ottobre 2027 è una riunione strategica senza decisione e non è elencata.</value>
   </data>
-  <data name="The download did not complete: {0}" xml:space="preserve">
-    <value>Il download non è stato completato: {0}</value>
-  </data>
   <data name="The element '{0}' is not a holding and was skipped." xml:space="preserve">
     <value>L'elemento '{0}' non è una posizione ed è stato saltato.</value>
   </data>
@@ -2145,9 +2058,6 @@
   </data>
   <data name="The file must start with a holdings element, not '{0}'." xml:space="preserve">
     <value>Il file deve iniziare con un elemento holdings, non '{0}'.</value>
-  </data>
-  <data name="The first answer is the slowest, because the model is loaded into memory." xml:space="preserve">
-    <value>La prima risposta è la più lenta, perché il modello viene caricato in memoria.</value>
   </data>
   <data name="The forecast page shows a statistical model fitted to the past daily closes of one coin. It knows nothing about news, events or market conditions. Its band is an estimate of recent volatility, not a guarantee of where the price will be. The page also shows the model's past accuracy from backtests; that record is limited and does not guarantee future accuracy." xml:space="preserve">
     <value>La pagina delle previsioni mostra un modello statistico adattato alle chiusure giornaliere passate di una moneta. Non sa nulla di notizie, eventi o condizioni di mercato. La sua fascia è una stima della volatilità recente, non una garanzia di dove sarà il prezzo. La pagina mostra anche la precisione passata del modello, basata su test retrospettivi; questo storico è limitato e non garantisce la precisione futura.</value>
@@ -2203,20 +2113,8 @@
   <data name="The major stock market indices of the world on a map. Each country is coloured by the change of its main index over the chosen period. Hover over a country to see its indices, or read the table below the map." xml:space="preserve">
     <value>I principali indici azionari del mondo su una mappa. Ogni paese è colorato in base alla variazione del suo indice principale nel periodo scelto. Passate il mouse su un paese per vedere i suoi indici, oppure leggete la tabella sotto la mappa.</value>
   </data>
-  <data name="The model answered" xml:space="preserve">
-    <value>Il modello ha risposto</value>
-  </data>
   <data name="The model extrapolates past daily closes of one coin. It cannot see news, regulation, or market events, and crypto prices often move far outside the band. The forecast is not financial advice." xml:space="preserve">
     <value>Il modello estrapola le chiusure giornaliere passate di una criptovaluta. Non vede notizie, normative o eventi di mercato, e i prezzi delle criptovalute spesso escono ben oltre la fascia. La previsione non è consulenza finanziaria.</value>
-  </data>
-  <data name="The model is available, so every step is complete." xml:space="preserve">
-    <value>Il modello è disponibile, quindi tutti i passaggi sono completati.</value>
-  </data>
-  <data name="The model runs in your browser, so your questions and the prices never leave this device." xml:space="preserve">
-    <value>Il modello funziona nel tuo browser, quindi domande e prezzi non lasciano mai questo dispositivo.</value>
-  </data>
-  <data name="The model runs on a server you configured, so questions are sent to that server." xml:space="preserve">
-    <value>Il modello funziona su un server configurato da te, quindi le domande vengono inviate a quel server.</value>
   </data>
   <data name="The model&#x27;s band of likely closes, not a guarantee" xml:space="preserve">
     <value>La fascia di chiusure probabili del modello, non una garanzia</value>
@@ -2290,9 +2188,6 @@
   <data name="The summaries are a snapshot compiled from public sources, not legal advice. Laws change quickly, so check the official sources before relying on them." xml:space="preserve">
     <value>I riepiloghi sono un'istantanea compilata da fonti pubbliche, non un parere legale. Le leggi cambiano rapidamente, quindi verifica le fonti ufficiali prima di affidarti ad esse.</value>
   </data>
-  <data name="The test prompt failed after {0} ms: {1}" xml:space="preserve">
-    <value>La richiesta di prova non è riuscita dopo {0} ms: {1}</value>
-  </data>
   <data name="The total public debt of the US federal government: the debt held by the public and the amounts the government owes to its own trust funds." xml:space="preserve">
     <value>Il debito pubblico complessivo del governo federale degli Stati Uniti: il debito detenuto dal pubblico e gli importi che il governo deve ai propri fondi fiduciari.</value>
   </data>
@@ -2304,9 +2199,6 @@
   </data>
   <data name="There is not enough history to forecast {0}. A forecast needs at least {1} daily candles." xml:space="preserve">
     <value>Storico insufficiente per prevedere {0}. Una previsione richiede almeno {1} candele giornaliere.</value>
-  </data>
-  <data name="Thinking…" xml:space="preserve">
-    <value>Sto pensando…</value>
   </data>
   <data name="Third-party notices and licenses" xml:space="preserve">
     <value>Note e licenze di terze parti</value>
@@ -2536,9 +2428,6 @@
   <data name="Your edited parameters were kept, so {0} did not get its best-fit values. Restore best-fit values to apply them." xml:space="preserve">
     <value>I parametri modificati sono stati mantenuti, quindi {0} non ha ricevuto i suoi valori di miglior adattamento. Usa «Ripristina i valori di miglior adattamento» per applicarli.</value>
   </data>
-  <data name="complete" xml:space="preserve">
-    <value>completato</value>
-  </data>
   <data name="connection failed" xml:space="preserve">
     <value>connessione non riuscita</value>
   </data>
@@ -2547,9 +2436,6 @@
   </data>
   <data name="from {0}" xml:space="preserve">
     <value>da {0}</value>
-  </data>
-  <data name="in {0} ms." xml:space="preserve">
-    <value>in {0} ms.</value>
   </data>
   <data name="live" xml:space="preserve">
     <value>in tempo reale</value>
@@ -2563,9 +2449,6 @@
   <data name="no daily price source selected in Settings" xml:space="preserve">
     <value>nessuna fonte di prezzi giornalieri selezionata nelle impostazioni</value>
   </data>
-  <data name="not complete" xml:space="preserve">
-    <value>non completato</value>
-  </data>
   <data name="of total" xml:space="preserve">
     <value>del totale</value>
   </data>
@@ -2574,9 +2457,6 @@
   </data>
   <data name="since year {0}" xml:space="preserve">
     <value>dal {0}</value>
-  </data>
-  <data name="status:" xml:space="preserve">
-    <value>stato:</value>
   </data>
   <data name="stopped" xml:space="preserve">
     <value>interrotto</value>
@@ -2623,9 +2503,6 @@
   <data name="{0} of {1}" xml:space="preserve">
     <value>{0} su {1}</value>
   </data>
-  <data name="{0} of {1} complete" xml:space="preserve">
-    <value>{0} di {1} completati</value>
-  </data>
   <data name="{0} of {1} with a price" xml:space="preserve">
     <value>{0} su {1} con un prezzo</value>
   </data>
@@ -2667,9 +2544,6 @@
   </data>
   <data name="{0}, streamed live" xml:space="preserve">
     <value>{0}, in tempo reale</value>
-  </data>
-  <data name="{0}, {1}" xml:space="preserve">
-    <value>{0}, {1}</value>
   </data>
   <data name="{0}-year Treasury yield" xml:space="preserve">
     <value>Rendimento a {0} anni del Tesoro USA</value>
@@ -3741,9 +3615,6 @@
   </data>
   <data name="Staking and mining" xml:space="preserve">
     <value>Staking e mining</value>
-  </data>
-  <data name="Still answering the previous question. Press Stop to cancel it, or wait for the answer." xml:space="preserve">
-    <value>Sta ancora rispondendo alla domanda precedente. Premi Interrompi per annullarla, oppure attendi la risposta.</value>
   </data>
   <data name="Stocks and commodities" xml:space="preserve">
     <value>Azioni e materie prime</value>
@@ -5437,37 +5308,13 @@
   <data name="Browser model" xml:space="preserve">
     <value>Modello del browser</value>
   </data>
-  <data name="The assistant boots the model below before its first answer, so the answer does not wait for the model to load. A model stays in memory until you stop it or reload the page." xml:space="preserve">
-    <value>L'assistente avvia il modello qui sotto prima della prima risposta, così la risposta non attende il caricamento. Un modello resta in memoria finché non lo fermi o non ricarichi la pagina.</value>
+  <data name="The assistant answers with the model you choose here. A browser model runs on this device, so your questions and the prices stay here. An OpenAI-compatible endpoint receives them." xml:space="preserve">
+    <value>L'assistente risponde con il modello che scegli qui. Un modello del browser viene eseguito su questo dispositivo, quindi le tue domande e i prezzi restano qui. Un endpoint compatibile con OpenAI li riceve.</value>
   </data>
-  <data name="Model" xml:space="preserve">
-    <value>Modello</value>
+  <data name="OpenAI-compatible endpoint" xml:space="preserve">
+    <value>Endpoint compatibile con OpenAI</value>
   </data>
-  <data name="Boot {0}" xml:space="preserve">
-    <value>Avvia {0}</value>
-  </data>
-  <data name="Stop" xml:space="preserve">
-    <value>Ferma</value>
-  </data>
-  <data name="Loading the model…" xml:space="preserve">
-    <value>Caricamento del modello…</value>
-  </data>
-  <data name="Booted: {0}." xml:space="preserve">
-    <value>Avviato: {0}.</value>
-  </data>
-  <data name="Not booted yet. The assistant boots the selected model when it opens." xml:space="preserve">
-    <value>Non ancora avviato. L'assistente avvia il modello scelto quando si apre.</value>
-  </data>
-  <data name="Model loading progress" xml:space="preserve">
-    <value>Avanzamento del caricamento del modello</value>
-  </data>
-  <data name="The checklist below describes Gemini Nano, which Chrome provides. This model is downloaded from its host the first time it boots, and needs WebGPU." xml:space="preserve">
-    <value>L'elenco qui sotto descrive Gemini Nano, fornito da Chrome. Questo modello viene scaricato dal suo host al primo avvio e richiede WebGPU.</value>
-  </data>
-  <data name="The model did not start: {0}" xml:space="preserve">
-    <value>Il modello non si è avviato: {0}</value>
-  </data>
-  <data name="The model did not stop: {0}" xml:space="preserve">
-    <value>Il modello non si è fermato: {0}</value>
+  <data name="What the model can do" xml:space="preserve">
+    <value>Cosa sa fare il modello</value>
   </data>
 </root>

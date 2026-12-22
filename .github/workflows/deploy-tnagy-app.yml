@@ -1,6 +1,6 @@
-name: Deploy to OVH
+name: Deploy to tnagy.app
 
-# Publishes the app and copies it to the OVH host, next to the GitHub Pages deployment (deploy.yml).
+# Publishes the app and copies it to the tnagy.app server, next to the GitHub Pages deployment (deploy.yml).
 # The host setup and the nginx locations are described in the tnagy.app repository (docs/HOST.md).
 
 on:
@@ -17,11 +17,11 @@ permissions:
 
 # One deployment at a time. A running deployment is never cancelled half-way.
 concurrency:
-  group: deploy-ovh
+  group: deploy-tnagy-app
   cancel-in-progress: false
 
 env:
-  # Folder on the OVH host that receives the published files. Fixed on purpose: the copy deletes what it does not know.
+  # Folder on the tnagy.app server that receives the published files. Fixed on purpose: the copy deletes what it does not know.
   DEPLOY_PATH: /home/tamas/www/CryptoDashboard
 
 jobs:
@@ -63,7 +63,7 @@ jobs:
       - name: Upload static site
         uses: actions/upload-artifact@v7
         with:
-          name: ovh-site
+          name: tnagy-app-site
           path: dist/wwwroot
           if-no-files-found: error
           retention-days: 7
@@ -72,21 +72,21 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     # The environment holds the host settings and the SSH key.
-    environment: ovh
+    environment: tnagy.app
     env:
-      OVH_HOST: ${{ vars.OVH_HOST }}
-      OVH_USER: ${{ vars.OVH_USER }}
+      TNAGY_APP_HOST: ${{ vars.TNAGY_APP_HOST }}
+      TNAGY_APP_USER: ${{ vars.TNAGY_APP_USER }}
     steps:
       - name: Download static site
         uses: actions/download-artifact@v8
         with:
-          name: ovh-site
+          name: tnagy-app-site
           path: site
 
       - name: Install SSH key and host key
         env:
-          SSH_KEY: ${{ secrets.OVH_SSH_KEY }}
-          KNOWN_HOSTS: ${{ secrets.OVH_KNOWN_HOSTS }}
+          SSH_KEY: ${{ secrets.TNAGY_APP_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.TNAGY_APP_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
           install -d -m 700 ~/.ssh
@@ -106,21 +106,21 @@ jobs:
           test -f site/index.html || { echo "site/index.html missing from the build" >&2; exit 1; }
 
           SSH_OPTS="-i $HOME/.ssh/deploy_key -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes"
-          ssh $SSH_OPTS "$OVH_USER@$OVH_HOST" "mkdir -p '$DEPLOY_PATH'"
-          rsync -rltz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e "ssh $SSH_OPTS" site/ "$OVH_USER@$OVH_HOST:$DEPLOY_PATH/"
+          ssh $SSH_OPTS "$TNAGY_APP_USER@$TNAGY_APP_HOST" "mkdir -p '$DEPLOY_PATH'"
+          rsync -rltz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e "ssh $SSH_OPTS" site/ "$TNAGY_APP_USER@$TNAGY_APP_HOST:$DEPLOY_PATH/"
 
       - name: Verify the copy
         run: |
           set -euo pipefail
           SSH_OPTS="-i $HOME/.ssh/deploy_key -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes"
           # A checksum dry run lists every file that still differs from the build. Expect none.
-          DIFF=$(rsync -rcni --delete -e "ssh $SSH_OPTS" site/ "$OVH_USER@$OVH_HOST:$DEPLOY_PATH/")
+          DIFF=$(rsync -rcni --delete -e "ssh $SSH_OPTS" site/ "$TNAGY_APP_USER@$TNAGY_APP_HOST:$DEPLOY_PATH/")
           if [ -n "$DIFF" ]; then
             echo "Host copy differs from the build:" >&2
             echo "$DIFF" >&2
             exit 1
           fi
-          echo "Deployed to $OVH_HOST:$DEPLOY_PATH"
+          echo "Deployed to $TNAGY_APP_HOST:$DEPLOY_PATH"
 
       - name: Remove key material
         if: always()
