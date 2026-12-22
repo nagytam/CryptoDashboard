@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Reflection;
 using CryptoDashboard.Application.Derivatives;
 using CryptoDashboard.Domain.Derivatives;
 using CryptoDashboard.Infrastructure.Common;
@@ -19,20 +18,14 @@ public sealed class EmbeddedLiquidations : ILiquidations
     private readonly Lazy<IReadOnlyList<LiquidationBucket>> _history;
 
     public EmbeddedLiquidations()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the liquidation file.</param>
-    public EmbeddedLiquidations(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<LiquidationBucket>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<LiquidationBucket>>(() => Load());
     }
 
     public IReadOnlyList<LiquidationBucket> History => _history.Value;
 
-    private static IReadOnlyList<LiquidationBucket> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<LiquidationBucket> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Hour: Hour(cells[0]), Cells: cells))
             .Where(row => row.Hour is not null && row.Cells[1].Length > 0)
             .Select(row => new LiquidationBucket(

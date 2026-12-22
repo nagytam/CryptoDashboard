@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Treasuries;
 using CryptoDashboard.Domain.Treasuries;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedBitcoinTreasuryCompanies : IBitcoinTreasuryCompanies
     private readonly Lazy<IReadOnlyList<BitcoinTreasuryCompanyDay>> _history;
 
     public EmbeddedBitcoinTreasuryCompanies()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the treasury file.</param>
-    public EmbeddedBitcoinTreasuryCompanies(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<BitcoinTreasuryCompanyDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<BitcoinTreasuryCompanyDay>>(() => Load());
     }
 
     public IReadOnlyList<BitcoinTreasuryCompanyDay> History => _history.Value;
 
-    private static IReadOnlyList<BitcoinTreasuryCompanyDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<BitcoinTreasuryCompanyDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null && row.Cells[1].Length > 0 && EmbeddedTable.Number(row.Cells[4]) is not null)
             .Select(row => Row(row.Date!.Value, row.Cells))

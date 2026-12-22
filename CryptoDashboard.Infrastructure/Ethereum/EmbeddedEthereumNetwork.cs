@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Ethereum;
 using CryptoDashboard.Domain.Ethereum;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedEthereumNetwork : IEthereumNetwork
     private readonly Lazy<IReadOnlyList<EthereumDay>> _history;
 
     public EmbeddedEthereumNetwork()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the Ethereum file.</param>
-    public EmbeddedEthereumNetwork(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<EthereumDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<EthereumDay>>(() => Load());
     }
 
     public IReadOnlyList<EthereumDay> History => _history.Value;
 
-    private static IReadOnlyList<EthereumDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<EthereumDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null)
             .Select(row => new EthereumDay(

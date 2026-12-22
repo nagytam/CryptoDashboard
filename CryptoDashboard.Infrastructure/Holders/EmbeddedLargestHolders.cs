@@ -1,7 +1,6 @@
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.Holders;
 using CryptoDashboard.Domain.Holders;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.Holders;
 
@@ -17,28 +16,19 @@ public sealed class EmbeddedLargestHolders : ILargestHolders
     private readonly Lazy<IReadOnlyList<LargestHolder>> _holders;
 
     public EmbeddedLargestHolders()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the file.</param>
-    public EmbeddedLargestHolders(Assembly resources)
-    {
-        _holders = new Lazy<IReadOnlyList<LargestHolder>>(() => Load(resources));
+        _holders = new Lazy<IReadOnlyList<LargestHolder>>(() => Load());
     }
 
     public IReadOnlyList<LargestHolder> Holders => _holders.Value;
 
-    private static IReadOnlyList<LargestHolder> Load(Assembly assembly)
+    private static IReadOnlyList<LargestHolder> Load()
     {
-        using var stream = assembly.GetManifestResourceStream(Resource);
-        if (stream is null)
+        using var reader = DataFeedStore.OpenText(Resource);
+        if (reader is null)
         {
             return [];
         }
-
-        using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-        using var reader = new StreamReader(gzip);
         return LargestHolderCsv.ReadRows(reader);
     }
 }

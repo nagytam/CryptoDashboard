@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Stablecoins;
 using CryptoDashboard.Domain.Stablecoins;
 using CryptoDashboard.Infrastructure.Common;
@@ -19,31 +18,25 @@ public sealed class EmbeddedStablecoins : IStablecoins
     private readonly Lazy<IReadOnlyList<StablecoinSnapshot>> _largest;
 
     public EmbeddedStablecoins()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the stablecoin files.</param>
-    public EmbeddedStablecoins(Assembly resources)
-    {
-        _totals = new Lazy<IReadOnlyList<StablecoinDay>>(() => LoadTotals(resources));
-        _largest = new Lazy<IReadOnlyList<StablecoinSnapshot>>(() => LoadLargest(resources));
+        _totals = new Lazy<IReadOnlyList<StablecoinDay>>(() => LoadTotals());
+        _largest = new Lazy<IReadOnlyList<StablecoinSnapshot>>(() => LoadLargest());
     }
 
     public IReadOnlyList<StablecoinDay> TotalHistory => _totals.Value;
 
     public IReadOnlyList<StablecoinSnapshot> Largest => _largest.Value;
 
-    private static IReadOnlyList<StablecoinDay> LoadTotals(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, TotalResource, 2)
+    private static IReadOnlyList<StablecoinDay> LoadTotals() =>
+        EmbeddedTable.Rows(TotalResource, 2)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Total: EmbeddedTable.Number(cells[1])))
             .Where(row => row.Date is not null && row.Total is not null)
             .Select(row => new StablecoinDay(row.Date!.Value, row.Total!.Value))
             .OrderBy(day => day.Date)
             .ToList();
 
-    private static IReadOnlyList<StablecoinSnapshot> LoadLargest(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, TopResource, 5)
+    private static IReadOnlyList<StablecoinSnapshot> LoadLargest() =>
+        EmbeddedTable.Rows(TopResource, 5)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null && row.Cells[1].Length > 0)
             .Select(row => new StablecoinSnapshot(

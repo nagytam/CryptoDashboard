@@ -37,7 +37,7 @@ jobs:
         with:
           global-json-file: global.json
 
-      # Writes CryptoDashboard.Infrastructure/Data/*.txt.gz. Runs from the repository root, which matches the default --output.
+      # Writes CryptoDashboard.Infrastructure/Data/*.txt.gz and the datafeed archive DataFeeds.zip. Runs from the repository root, which matches the default --output.
       # The updater checks each candle before it writes (CandleRules). A failed check exits with 1, so the steps below
       # do not run and no pull request is opened.
       - name: Download price history
@@ -127,7 +127,7 @@ jobs:
             || gh pr merge "$BRANCH" --squash --delete-branch
 
           # Pushes and merges made with GITHUB_TOKEN do not trigger other workflows,
-          # so start the deploy explicitly. The price files are embedded into the app at build time.
+          # so start the deploy explicitly. The datafeed archive (DataFeeds.zip) is embedded into the app at build time.
           if [ "$BASE_BRANCH" = "main" ]; then
             gh workflow run deploy.yml --ref main
             gh workflow run deploy-tnagy-app.yml --ref main

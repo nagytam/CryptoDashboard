@@ -13,9 +13,12 @@ inside it, never the ones outside it.
 - `CryptoDashboard.Application/` – the use cases and the ports they need. Ports are interfaces the
   application defines and the outer layers implement, such as `IPriceHistory`. It also holds the price
   tools of the assistant (`IAiTool`, registered in `DependencyInjection.cs`). It depends only on the Domain.
-- `CryptoDashboard.Infrastructure/` – the adapters for the ports: the embedded price history
-  (`Data/*.txt.gz` and `Data/binance/*.txt.gz`), the ML.NET price forecaster, and the
-  mempool.space WebSocket that streams new Bitcoin blocks for the Block explorer page. It depends on the Application.
+- `CryptoDashboard.Infrastructure/` – the adapters for the ports: the datafeeds, read from the datafeed database
+  restored from `Data/DataFeeds.zip`, the ML.NET price forecaster, and the
+  mempool.space WebSocket that streams new Bitcoin blocks for the Block explorer page. It depends on the Application and on
+  `CryptoDashboard.DataFeeds`.
+- `CryptoDashboard.DataFeeds/` – the datafeed database: an in-memory relational database (TNagy.EntityFrameworkCore.RelationalInMemory)
+  that holds every datafeed file, and the zip archive of its XML backup. It references no project.
 - `CryptoDashboard.Presentation/` – the Blazor UI as a Razor Class Library: pages, layout,
   components, charts and the static assets they use. It depends only on the Application, and on the
   NuGet package `TNagy.Blazor.BrowserAI` for the AI interface.
@@ -58,7 +61,8 @@ already present. CI runs the same steps.
 The **Update price history** workflow (`.github/workflows/update-prices.yml`) does this automatically. It runs
 every hour, at 7 minutes past the hour (UTC), and:
 
-1. runs `CryptoUpdater`, which writes the price and economic files into `CryptoDashboard.Infrastructure/Data/`;
+1. runs `CryptoUpdater`, which writes the price and economic files into `CryptoDashboard.Infrastructure/Data/`, then imports
+   them into the datafeed database, backs it up and writes the archive `CryptoDashboard.Infrastructure/Data/DataFeeds.zip`;
 2. if any file changed, commits them to a new branch `price-update-<run id>` and opens a pull request into `main`;
 3. runs the unit tests (Domain, Application, Infrastructure and Presentation) on the new data. A failing test stops the
    run before anything is pushed. The browser scenarios are not run here; CI runs them on every push to `main`;
@@ -143,7 +147,11 @@ are not downloaded. They are kept in `StaticRateDecisionCalendar` (`CryptoDashbo
 bank's published calendar, and must be updated by hand when a bank publishes new dates.
 
 Options: `--output <dir>` (default `CryptoDashboard.Infrastructure/Data`), `--start <yyyy-MM-dd>` (first day
-for new files, default `2020-01-01`).
+for new files, default `2020-01-01`), `--archive-only` (downloads nothing; only rebuilds `DataFeeds.zip` from the files
+in the output directory).
+
+The web app embeds `DataFeeds.zip`, not the files. On first use it restores the database from the archive, and every
+datafeed is read from that database. The archive is rewritten only when a file changed.
 
 ## Browser notifications
 

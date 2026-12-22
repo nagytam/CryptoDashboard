@@ -51,15 +51,14 @@ jobs:
       - name: Publish web app
         run: dotnet publish CryptoDashboard/CryptoDashboard.csproj -c Release -o dist --no-build --nologo
 
-      # Fail the build if the embedded price history files are missing from the published app.
-      - name: Verify embedded price history
+      # Fail the build if the datafeed archive is missing from the published app. The datafeeds are inside the archive,
+      # compressed, so only its resource name can be found in the assembly.
+      - name: Verify embedded datafeed archive
         run: |
-          for symbol in BTCUSDT ETHUSDT SOLUSDT XRPUSDT ADAUSDT DOGEUSDT; do
-            if ! grep -aq "${symbol}.txt.gz" dist/wwwroot/_framework/CryptoDashboard.*.wasm; then
-              echo "::error::${symbol}.txt.gz is not embedded in the published app"
-              exit 1
-            fi
-          done
+          if ! grep -aq "DataFeeds.zip" dist/wwwroot/_framework/CryptoDashboard.*.wasm; then
+            echo "::error::DataFeeds.zip is not embedded in the published app"
+            exit 1
+          fi
 
       - name: Upload published site
         uses: actions/upload-artifact@v7

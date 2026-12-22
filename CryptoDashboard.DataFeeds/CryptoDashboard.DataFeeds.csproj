@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The in-memory relational database that holds the datafeed files. Its backup is a plain XML file that the zip archive stores. -->
+    <PackageReference Include="TNagy.EntityFrameworkCore.RelationalInMemory" Version="0.0.0.24" />
+  </ItemGroup>
+
+  <!-- The datafeed database: the files CryptoUpdater writes are imported into it, backed up to a zip archive, and the archive
+       is restored into the web app. It references no other project, so both the updater and the app may use it. -->
+
+</Project>

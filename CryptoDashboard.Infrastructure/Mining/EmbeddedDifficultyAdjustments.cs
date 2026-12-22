@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Mining;
 using CryptoDashboard.Domain.Mining;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedDifficultyAdjustments : IDifficultyAdjustments
     private readonly Lazy<IReadOnlyList<DifficultyAdjustmentDay>> _history;
 
     public EmbeddedDifficultyAdjustments()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the difficulty file.</param>
-    public EmbeddedDifficultyAdjustments(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<DifficultyAdjustmentDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<DifficultyAdjustmentDay>>(() => Load());
     }
 
     public IReadOnlyList<DifficultyAdjustmentDay> History => _history.Value;
 
-    private static IReadOnlyList<DifficultyAdjustmentDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<DifficultyAdjustmentDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (
                 Date: EmbeddedTable.Date(cells[0]),
                 Retarget: EmbeddedTable.Date(cells[4]),

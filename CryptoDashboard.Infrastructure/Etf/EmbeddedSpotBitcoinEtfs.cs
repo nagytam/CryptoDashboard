@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Etf;
 using CryptoDashboard.Domain.Etf;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedSpotBitcoinEtfs : ISpotBitcoinEtfs
     private readonly Lazy<IReadOnlyList<SpotBitcoinEtfDay>> _history;
 
     public EmbeddedSpotBitcoinEtfs()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the ETF file.</param>
-    public EmbeddedSpotBitcoinEtfs(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<SpotBitcoinEtfDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<SpotBitcoinEtfDay>>(() => Load());
     }
 
     public IReadOnlyList<SpotBitcoinEtfDay> History => _history.Value;
 
-    private static IReadOnlyList<SpotBitcoinEtfDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<SpotBitcoinEtfDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null && row.Cells[1].Length > 0
                 && EmbeddedTable.Number(row.Cells[2]) is not null && EmbeddedTable.Number(row.Cells[3]) is not null)

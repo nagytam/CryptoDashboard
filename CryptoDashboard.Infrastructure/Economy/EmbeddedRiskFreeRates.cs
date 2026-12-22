@@ -1,7 +1,6 @@
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Domain.Economy;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.Economy;
 
@@ -14,14 +13,8 @@ public sealed class EmbeddedRiskFreeRates : IRiskFreeRateHistory
     private readonly Lazy<IReadOnlyList<RiskFreeRateHistory>> _benchmarks;
 
     public EmbeddedRiskFreeRates()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the yield files.</param>
-    public EmbeddedRiskFreeRates(Assembly resources)
-    {
-        _benchmarks = new Lazy<IReadOnlyList<RiskFreeRateHistory>>(() => Load(resources));
+        _benchmarks = new Lazy<IReadOnlyList<RiskFreeRateHistory>>(() => Load());
     }
 
     public IReadOnlyList<RiskFreeRateHistory> Benchmarks => _benchmarks.Value;
@@ -29,19 +22,16 @@ public sealed class EmbeddedRiskFreeRates : IRiskFreeRateHistory
     /// <summary>The embedded resource name of the yield file of one maturity, as set in the project file.</summary>
     public static string FileName(int years) => $"USDYield{years}Y.txt.gz";
 
-    private static IReadOnlyList<RiskFreeRateHistory> Load(Assembly assembly)
+    private static IReadOnlyList<RiskFreeRateHistory> Load()
     {
         var benchmarks = new List<RiskFreeRateHistory>();
         foreach (var years in RiskFreeRateTenors.Years)
         {
-            using var stream = assembly.GetManifestResourceStream(FileName(years));
-            if (stream is null)
+            using var reader = DataFeedStore.OpenText(FileName(years));
+            if (reader is null)
             {
                 continue;
             }
-
-            using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-            using var reader = new StreamReader(gzip);
             // FRED series DGS1, DGS5, DGS10 and DGS20: the US Treasury's constant maturity yields, in percent per year.
             benchmarks.Add(new RiskFreeRateHistory(
                 years,

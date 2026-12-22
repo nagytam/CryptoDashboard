@@ -12,6 +12,7 @@ internal static class RepositoryLayout
     public const string PresentationLayer = "CryptoDashboard.Presentation";
     public const string HostLayer = "CryptoDashboard";
     public const string UpdaterLayer = "CryptoUpdater";
+    public const string DataFeedsLayer = "CryptoDashboard.DataFeeds";
 
     /// <summary>The namespaces the Presentation project declares. The host root namespace is shared by the host and
     /// the Presentation project, so it is not used to tell them apart.</summary>

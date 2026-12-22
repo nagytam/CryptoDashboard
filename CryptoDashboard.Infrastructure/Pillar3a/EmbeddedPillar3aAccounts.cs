@@ -1,8 +1,7 @@
 using System.Globalization;
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.Pillar3a;
 using CryptoDashboard.Domain.Pillar3a;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.Pillar3a;
 
@@ -18,29 +17,20 @@ public sealed class EmbeddedPillar3aAccounts : IPillar3aAccounts
     private readonly Lazy<Pillar3aAccountRates?> _rates;
 
     public EmbeddedPillar3aAccounts()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the rates file.</param>
-    public EmbeddedPillar3aAccounts(Assembly resources)
-    {
-        _rates = new Lazy<Pillar3aAccountRates?>(() => Load(resources));
+        _rates = new Lazy<Pillar3aAccountRates?>(() => Load());
     }
 
     public Pillar3aAccountRates? For(string sourceName) =>
         string.Equals(sourceName, Pillar3aSources.VermogensZentrum.Name, StringComparison.Ordinal) ? _rates.Value : null;
 
-    private static Pillar3aAccountRates? Load(Assembly assembly)
+    private static Pillar3aAccountRates? Load()
     {
-        using var stream = assembly.GetManifestResourceStream(RatesResource);
-        if (stream is null)
+        using var reader = DataFeedStore.OpenText(RatesResource);
+        if (reader is null)
         {
             return null;
         }
-
-        using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-        using var reader = new StreamReader(gzip);
         return Parse(reader);
     }
 

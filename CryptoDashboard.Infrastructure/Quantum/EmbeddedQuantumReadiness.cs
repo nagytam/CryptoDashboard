@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Quantum;
 using CryptoDashboard.Domain.Quantum;
 using CryptoDashboard.Infrastructure.Common;
@@ -19,20 +18,14 @@ public sealed class EmbeddedQuantumReadiness : IQuantumReadiness
     private readonly Lazy<IReadOnlyList<CoinQuantumReadiness>> _coins;
 
     public EmbeddedQuantumReadiness()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the feed.</param>
-    public EmbeddedQuantumReadiness(Assembly resources)
-    {
-        _coins = new Lazy<IReadOnlyList<CoinQuantumReadiness>>(() => Load(resources));
+        _coins = new Lazy<IReadOnlyList<CoinQuantumReadiness>>(() => Load());
     }
 
     public IReadOnlyList<CoinQuantumReadiness> Coins => _coins.Value;
 
-    private static IReadOnlyList<CoinQuantumReadiness> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<CoinQuantumReadiness> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(Row)
             .Where(row => row is not null)
             .Select(row => row!)

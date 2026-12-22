@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Derivatives;
 using CryptoDashboard.Domain.Derivatives;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedOptionsMarket : IOptionsMarket
     private readonly Lazy<IReadOnlyList<OptionsDay>> _history;
 
     public EmbeddedOptionsMarket()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the options file.</param>
-    public EmbeddedOptionsMarket(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<OptionsDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<OptionsDay>>(() => Load());
     }
 
     public IReadOnlyList<OptionsDay> History => _history.Value;
 
-    private static IReadOnlyList<OptionsDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<OptionsDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null && row.Cells[1].Length > 0)
             .Select(row => new OptionsDay(

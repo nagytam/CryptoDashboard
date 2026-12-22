@@ -1,7 +1,6 @@
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Domain.Economy;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.Economy;
 
@@ -30,14 +29,8 @@ public sealed class EmbeddedExchangeRates : IExchangeRateHistory
     private readonly Lazy<IReadOnlyList<ExchangeRateHistory>> _series;
 
     public EmbeddedExchangeRates()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the exchange rate files.</param>
-    public EmbeddedExchangeRates(Assembly resources)
-    {
-        _series = new Lazy<IReadOnlyList<ExchangeRateHistory>>(() => Load(resources));
+        _series = new Lazy<IReadOnlyList<ExchangeRateHistory>>(() => Load());
     }
 
     public IReadOnlyList<ExchangeRateHistory> Series => _series.Value;
@@ -45,19 +38,16 @@ public sealed class EmbeddedExchangeRates : IExchangeRateHistory
     /// <summary>The embedded resource name of a FRED series, as set in the project file.</summary>
     public static string FileName(string seriesId) => $"fx/{seriesId}.txt.gz";
 
-    private static IReadOnlyList<ExchangeRateHistory> Load(Assembly assembly)
+    private static IReadOnlyList<ExchangeRateHistory> Load()
     {
         var series = new List<ExchangeRateHistory>();
         foreach (var (id, baseCode, quote, name) in Known)
         {
-            using var stream = assembly.GetManifestResourceStream(FileName(id));
-            if (stream is null)
+            using var reader = DataFeedStore.OpenText(FileName(id));
+            if (reader is null)
             {
                 continue;
             }
-
-            using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-            using var reader = new StreamReader(gzip);
             series.Add(new ExchangeRateHistory(baseCode, quote, name, ExchangeRateCsv.ReadPoints(reader)));
         }
 

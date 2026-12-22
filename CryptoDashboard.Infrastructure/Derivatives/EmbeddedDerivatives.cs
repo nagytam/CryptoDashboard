@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Derivatives;
 using CryptoDashboard.Domain.Derivatives;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedDerivatives : IDerivatives
     private readonly Lazy<IReadOnlyList<DerivativesDay>> _history;
 
     public EmbeddedDerivatives()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the derivatives file.</param>
-    public EmbeddedDerivatives(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<DerivativesDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<DerivativesDay>>(() => Load());
     }
 
     public IReadOnlyList<DerivativesDay> History => _history.Value;
 
-    private static IReadOnlyList<DerivativesDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<DerivativesDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Cells: cells))
             .Where(row => row.Date is not null && row.Cells[1].Length > 0)
             .Select(row => new DerivativesDay(

@@ -1,8 +1,7 @@
 using System.Globalization;
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.Mortgages;
 using CryptoDashboard.Domain.Mortgages;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.Mortgages;
 
@@ -22,29 +21,20 @@ public sealed class EmbeddedMortgageOfferings : IMortgageOfferings
     private readonly Lazy<MortgageOfferings?> _offerings;
 
     public EmbeddedMortgageOfferings()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the offerings file.</param>
-    public EmbeddedMortgageOfferings(Assembly resources)
-    {
-        _offerings = new Lazy<MortgageOfferings?>(() => Load(resources));
+        _offerings = new Lazy<MortgageOfferings?>(() => Load());
     }
 
     public MortgageOfferings? For(string sourceName) =>
         string.Equals(sourceName, MortgageSources.VermogensZentrum.Name, StringComparison.Ordinal) ? _offerings.Value : null;
 
-    private static MortgageOfferings? Load(Assembly assembly)
+    private static MortgageOfferings? Load()
     {
-        using var stream = assembly.GetManifestResourceStream(OfferingsResource);
-        if (stream is null)
+        using var reader = DataFeedStore.OpenText(OfferingsResource);
+        if (reader is null)
         {
             return null;
         }
-
-        using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-        using var reader = new StreamReader(gzip);
         return Parse(reader);
     }
 

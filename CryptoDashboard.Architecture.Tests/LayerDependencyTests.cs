@@ -62,13 +62,15 @@ public class LayerDependencyTests
     }
 
     [TestMethod]
-    public async Task Updater_DependsOnlyOnDomainAndTheBaseClassLibrary()
+    public async Task Updater_DependsOnlyOnDomainDataFeedsAndTheBaseClassLibrary()
     {
-        // The updater is a console app that fetches market data. It shares the Domain rules with the app, and nothing else.
+        // The updater is a console app that fetches market data. It shares the Domain rules with the app, and writes the
+        // datafeed archive through the DataFeeds project, which is the only place that uses the database package.
         var violations = await CheckAsync(UpdaterLayer, import =>
             IsSystem(import)
             || InNamespace(import, UpdaterLayer)
-            || InNamespace(import, DomainLayer));
+            || InNamespace(import, DomainLayer)
+            || InNamespace(import, DataFeedsLayer));
 
         Assert.AreEqual(0, violations.Count, Describe(violations));
     }

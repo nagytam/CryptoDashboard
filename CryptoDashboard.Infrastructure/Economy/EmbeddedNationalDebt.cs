@@ -1,7 +1,6 @@
-using System.IO.Compression;
-using System.Reflection;
 using CryptoDashboard.Application.Economy;
 using CryptoDashboard.Domain.Economy;
+using CryptoDashboard.Infrastructure.Common;
 
 namespace CryptoDashboard.Infrastructure.Economy;
 
@@ -17,28 +16,19 @@ public sealed class EmbeddedNationalDebt : INationalDebtHistory
     private readonly Lazy<NationalDebtHistory?> _usTotalDebt;
 
     public EmbeddedNationalDebt()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the national debt file.</param>
-    public EmbeddedNationalDebt(Assembly resources)
-    {
-        _usTotalDebt = new Lazy<NationalDebtHistory?>(() => Load(resources));
+        _usTotalDebt = new Lazy<NationalDebtHistory?>(() => Load());
     }
 
     public NationalDebtHistory? UsTotalDebt => _usTotalDebt.Value;
 
-    private static NationalDebtHistory? Load(Assembly assembly)
+    private static NationalDebtHistory? Load()
     {
-        using var stream = assembly.GetManifestResourceStream(FileName);
-        if (stream is null)
+        using var reader = DataFeedStore.OpenText(FileName);
+        if (reader is null)
         {
             return null;
         }
-
-        using var gzip = new GZipStream(stream, CompressionMode.Decompress);
-        using var reader = new StreamReader(gzip);
         // FRED series GFDEBTN: Federal debt, total public debt, quarterly.
         return new NationalDebtHistory("GFDEBTN", "US total public debt", "millions of USD", NationalDebtCsv.ReadPoints(reader));
     }

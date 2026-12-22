@@ -1,4 +1,3 @@
-using System.Reflection;
 using CryptoDashboard.Application.Sentiment;
 using CryptoDashboard.Domain.Sentiment;
 using CryptoDashboard.Infrastructure.Common;
@@ -17,20 +16,14 @@ public sealed class EmbeddedFearGreedIndex : IFearGreedIndex
     private readonly Lazy<IReadOnlyList<FearGreedDay>> _history;
 
     public EmbeddedFearGreedIndex()
-        : this(Assembly.GetExecutingAssembly())
     {
-    }
-
-    /// <param name="resources">The assembly whose manifest resources hold the index file.</param>
-    public EmbeddedFearGreedIndex(Assembly resources)
-    {
-        _history = new Lazy<IReadOnlyList<FearGreedDay>>(() => Load(resources));
+        _history = new Lazy<IReadOnlyList<FearGreedDay>>(() => Load());
     }
 
     public IReadOnlyList<FearGreedDay> History => _history.Value;
 
-    private static IReadOnlyList<FearGreedDay> Load(Assembly assembly) =>
-        EmbeddedTable.Rows(assembly, ResourceName, Columns)
+    private static IReadOnlyList<FearGreedDay> Load() =>
+        EmbeddedTable.Rows(ResourceName, Columns)
             .Select(cells => (Date: EmbeddedTable.Date(cells[0]), Value: EmbeddedTable.Number(cells[1])))
             .Where(row => row.Date is not null && row.Value is >= 0m and <= 100m)
             .Select(row => new FearGreedDay(row.Date!.Value, (int)row.Value!.Value))
