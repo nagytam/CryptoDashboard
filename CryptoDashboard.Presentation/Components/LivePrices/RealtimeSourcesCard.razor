@@ -38,7 +38,7 @@
         {
             <div class="alert alert-warning small mt-3 mb-0" data-testid="@TestIds.LivePriceNoTick">
                 @F("No tick for {0} from the selected sources after {1} seconds. An exchange that does not list this coin sends no price for it. Choose another coin, or select other sources in Settings.", CoinSymbol, TimeoutSeconds)
-                <a href="/settings" class="d-block mt-1">@T("Open Settings")</a>
+                <a href="settings" class="d-block mt-1">@T("Open Settings")</a>
             </div>
         }
         else if (ShowAwaitingHint)
