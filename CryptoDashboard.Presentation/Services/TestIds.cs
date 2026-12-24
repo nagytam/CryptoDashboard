@@ -28,6 +28,9 @@ public static class TestIds
     public const string AlertToasts = "alert-toasts";
     public const string PortfolioAlertsSection = "portfolio-alerts-section";
     public const string PortfolioExportCsv = "portfolio-export-csv";
+    public const string PortfolioExportOfx = "portfolio-export-ofx";
+    public const string PortfolioExportQfx = "portfolio-export-qfx";
+    public const string PortfolioExportQif = "portfolio-export-qif";
     public const string PortfolioCorrelationSection = "portfolio-correlation-section";
     public const string PortfolioCorrelationInstrument = "portfolio-correlation-instrument";
     public const string PortfolioCorrelationResult = "portfolio-correlation-result";

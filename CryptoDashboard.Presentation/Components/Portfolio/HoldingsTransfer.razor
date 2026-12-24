@@ -1,15 +1,19 @@
 @namespace CryptoDashboard.Components
+@using CryptoDashboard.Application.Portfolio
 @using CryptoDashboard.Services
 
 <section class="card h-100" aria-labelledby="import-heading">
     <div class="card-body">
         <h2 class="h5" id="import-heading">@T("Export and import")</h2>
         <p class="small text-muted">
-            @T("The file is an XML document with one holding element per holding. Only the coin and the amount are required.")
+            @T("Save the holdings as XML, CSV, OFX, QFX or QIF, or read a file in one of these formats. The format follows the file's extension. Only the coin and the amount are required. OFX, QFX and QIF files carry only holdings with a price from the feed, and a QIF file imports only its buys.")
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
-            <button type="button" class="btn btn-outline-primary" disabled="@(!HasHoldings)" @onclick="() => OnExport.InvokeAsync()">@T("Export XML")</button>
-            <button type="button" class="btn btn-outline-primary" disabled="@(!HasHoldings)" data-testid="@TestIds.PortfolioExportCsv" @onclick="() => OnExportCsv.InvokeAsync()">@T("Export CSV")</button>
+            <button type="button" class="btn btn-outline-primary" disabled="@(!HasHoldings)" @onclick="() => OnExport.InvokeAsync(PortfolioFormat.Xml)">@T("Export XML")</button>
+            <button type="button" class="btn btn-outline-primary" disabled="@(!HasHoldings)" data-testid="@TestIds.PortfolioExportCsv" @onclick="() => OnExport.InvokeAsync(PortfolioFormat.Csv)">@T("Export CSV")</button>
+            <button type="button" class="btn btn-outline-primary" disabled="@(!HasHoldings)" data-testid="@TestIds.PortfolioExportOfx" @onclick="() => OnExport.InvokeAsync(PortfolioFormat.Ofx)">@T("Export OFX")</button>
+            <button type="button" class="btn btn-outline-primary" disabled="@(!HasHoldings)" data-testid="@TestIds.PortfolioExportQfx" @onclick="() => OnExport.InvokeAsync(PortfolioFormat.Qfx)">@T("Export QFX")</button>
+            <button type="button" class="btn btn-outline-primary" disabled="@(!HasHoldings)" data-testid="@TestIds.PortfolioExportQif" @onclick="() => OnExport.InvokeAsync(PortfolioFormat.Qif)">@T("Export QIF")</button>
         </div>
         @if (ExportError is not null)
         {
@@ -17,8 +21,8 @@
         }
 
         <div class="mb-2">
-            <label class="form-label" for="holdings-file">@T("Import an XML file")</label>
-            <InputFile id="holdings-file" class="form-control" accept=".xml,text/xml,application/xml" OnChange="@OnImport" />
+            <label class="form-label" for="holdings-file">@T("Import a file")</label>
+            <InputFile id="holdings-file" class="form-control" accept=".xml,.csv,.ofx,.qfx,.qif,text/xml,application/xml,text/csv" OnChange="@OnImport" />
         </div>
         <div class="form-check">
             <input class="form-check-input" type="checkbox" id="import-replace" @bind="ReplaceOnImport" />
@@ -62,9 +66,8 @@
 
     [Parameter] public EventCallback<bool> ReplaceOnImportChanged { get; set; }
 
-    [Parameter] public EventCallback OnExport { get; set; }
-
-    [Parameter] public EventCallback OnExportCsv { get; set; }
+    /// <summary>Saves the holdings in the format the visitor chose.</summary>
+    [Parameter] public EventCallback<PortfolioFormat> OnExport { get; set; }
 
     [Parameter] public EventCallback<InputFileChangeEventArgs> OnImport { get; set; }
 }

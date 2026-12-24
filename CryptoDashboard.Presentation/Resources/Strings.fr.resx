@@ -955,9 +955,6 @@
   <data name="How each country treats crypto assets, on a world map. Hover over a country to see its summary, or click a status to show only the countries with that status. The survey is chosen in Settings." xml:space="preserve">
     <value>Le traitement des crypto-actifs par chaque pays, sur une carte du monde. Survolez un pays pour voir son résumé, ou cliquez sur un statut pour n'afficher que les pays concernés. L'enquête se choisit dans les paramètres.</value>
   </data>
-  <data name="Import an XML file" xml:space="preserve">
-    <value>Importer un fichier XML</value>
-  </data>
   <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
     <value>Importé : {0}, {1} déjà présentes et ignorées, {2} rejetées.</value>
   </data>
@@ -2046,9 +2043,6 @@
   </data>
   <data name="The file could not be downloaded: {0}" xml:space="preserve">
     <value>Le fichier n'a pas pu être téléchargé : {0}</value>
-  </data>
-  <data name="The file is an XML document with one holding element per holding. Only the coin and the amount are required." xml:space="preserve">
-    <value>Le fichier est un document XML avec un élément holding par avoir. Seuls la crypto et la quantité sont obligatoires.</value>
   </data>
   <data name="The file is larger than {0} KB." xml:space="preserve">
     <value>Le fichier dépasse {0} Ko.</value>
@@ -5316,5 +5310,35 @@
   </data>
   <data name="What the model can do" xml:space="preserve">
     <value>Ce que le modèle sait faire</value>
+  </data>
+  <data name="Save the holdings as XML, CSV, OFX, QFX or QIF, or read a file in one of these formats. The format follows the file's extension. Only the coin and the amount are required. OFX, QFX and QIF files carry only holdings with a price from the feed, and a QIF file imports only its buys." xml:space="preserve">
+    <value>Enregistrez les avoirs en XML, CSV, OFX, QFX ou QIF, ou lisez un fichier dans l'un de ces formats. Le format est déduit de l'extension du fichier. Seuls la monnaie et la quantité sont obligatoires. Les fichiers OFX, QFX et QIF ne contiennent que des avoirs ayant un cours du flux de données, et un fichier QIF n'importe que ses achats.</value>
+  </data>
+  <data name="Export OFX" xml:space="preserve">
+    <value>Exporter en OFX</value>
+  </data>
+  <data name="Export QFX" xml:space="preserve">
+    <value>Exporter en QFX</value>
+  </data>
+  <data name="Export QIF" xml:space="preserve">
+    <value>Exporter en QIF</value>
+  </data>
+  <data name="Import a file" xml:space="preserve">
+    <value>Importer un fichier</value>
+  </data>
+  <data name="Choose a .xml, .csv, .ofx, .qfx or .qif file." xml:space="preserve">
+    <value>Choisissez un fichier .xml, .csv, .ofx, .qfx ou .qif.</value>
+  </data>
+  <data name="The column '{0}' is missing from the file." xml:space="preserve">
+    <value>La colonne '{0}' manque dans le fichier.</value>
+  </data>
+  <data name="The file is not a {0} file." xml:space="preserve">
+    <value>Le fichier n'est pas un fichier {0}.</value>
+  </data>
+  <data name="The '{0}' records are not holdings and were skipped." xml:space="preserve">
+    <value>Les enregistrements '{0}' ne sont pas des avoirs et ont été ignorés.</value>
+  </data>
+  <data name="Holding {0}: the '{1}' action is not supported; only buys are imported." xml:space="preserve">
+    <value>Avoir {0} : l'opération '{1}' n'est pas prise en charge ; seuls les achats sont importés.</value>
   </data>
 </root>

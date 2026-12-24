@@ -955,9 +955,6 @@
   <data name="How each country treats crypto assets, on a world map. Hover over a country to see its summary, or click a status to show only the countries with that status. The survey is chosen in Settings." xml:space="preserve">
     <value>Hogy kezeli minden ország a kriptoeszközöket, világtérképen. Vigye az egeret egy ország fölé az összefoglalójához, vagy kattintson egy állapotra, hogy csak az ahhoz tartozó országokat lássa. A felmérést a Beállításokban lehet kiválasztani.</value>
   </data>
-  <data name="Import an XML file" xml:space="preserve">
-    <value>XML-fájl importálása</value>
-  </data>
   <data name="Imported {0}, {1} already held and skipped, {2} rejected." xml:space="preserve">
     <value>Importálva: {0}, {1} már szerepelt és kihagyva, {2} elutasítva.</value>
   </data>
@@ -2046,9 +2043,6 @@
   </data>
   <data name="The file could not be downloaded: {0}" xml:space="preserve">
     <value>A fájl nem tölthető le: {0}</value>
-  </data>
-  <data name="The file is an XML document with one holding element per holding. Only the coin and the amount are required." xml:space="preserve">
-    <value>A fájl egy XML-dokumentum, pozíciónként egy holding elemmel. Csak a kriptovaluta és a mennyiség kötelező.</value>
   </data>
   <data name="The file is larger than {0} KB." xml:space="preserve">
     <value>A fájl nagyobb, mint {0} KB.</value>
@@ -5316,5 +5310,35 @@
   </data>
   <data name="What the model can do" xml:space="preserve">
     <value>Mire képes a modell</value>
+  </data>
+  <data name="Save the holdings as XML, CSV, OFX, QFX or QIF, or read a file in one of these formats. The format follows the file's extension. Only the coin and the amount are required. OFX, QFX and QIF files carry only holdings with a price from the feed, and a QIF file imports only its buys." xml:space="preserve">
+    <value>A tételek mentése XML, CSV, OFX, QFX vagy QIF formátumban, illetve fájl beolvasása ezek egyikéből. A formátumot a fájl kiterjesztése adja meg. Csak a kriptovaluta és a mennyiség kötelező. Az OFX, QFX és QIF fájlok csak a hírfolyamból árazott tételeket tartalmazzák, a QIF-fájlból pedig csak a vásárlások importálhatók.</value>
+  </data>
+  <data name="Export OFX" xml:space="preserve">
+    <value>Exportálás OFX-be</value>
+  </data>
+  <data name="Export QFX" xml:space="preserve">
+    <value>Exportálás QFX-be</value>
+  </data>
+  <data name="Export QIF" xml:space="preserve">
+    <value>Exportálás QIF-be</value>
+  </data>
+  <data name="Import a file" xml:space="preserve">
+    <value>Fájl importálása</value>
+  </data>
+  <data name="Choose a .xml, .csv, .ofx, .qfx or .qif file." xml:space="preserve">
+    <value>Válasszon .xml, .csv, .ofx, .qfx vagy .qif fájlt.</value>
+  </data>
+  <data name="The column '{0}' is missing from the file." xml:space="preserve">
+    <value>A(z) '{0}' oszlop hiányzik a fájlból.</value>
+  </data>
+  <data name="The file is not a {0} file." xml:space="preserve">
+    <value>A fájl nem {0}-fájl.</value>
+  </data>
+  <data name="The '{0}' records are not holdings and were skipped." xml:space="preserve">
+    <value>A(z) '{0}' típusú bejegyzések nem pozíciók, ezeket kihagytuk.</value>
+  </data>
+  <data name="Holding {0}: the '{1}' action is not supported; only buys are imported." xml:space="preserve">
+    <value>{0}. pozíció: a(z) '{1}' művelet nem támogatott, csak a vásárlások importálhatók.</value>
   </data>
 </root>

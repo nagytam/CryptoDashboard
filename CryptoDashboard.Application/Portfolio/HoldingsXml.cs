@@ -38,7 +38,7 @@ public static class HoldingsXml
         var root = new XElement(RootName, new XAttribute("version", Version));
         foreach (var holding in holdings)
         {
-            var element = new XElement(HoldingName, new XAttribute("kind", KindText(holding.Kind)));
+            var element = new XElement(HoldingName, new XAttribute("kind", HoldingReader.KindText(holding.Kind)));
             if (holding.IsCustom)
             {
                 element.Add(new XAttribute("name", holding.Name ?? ""));
@@ -170,181 +170,23 @@ public static class HoldingsXml
 
     private static (Holding? Holding, (ImportProblem Kind, string Detail)? Problem) ReadHolding(XElement element, IReadOnlyDictionary<string, HoldingKind> knownSymbols)
     {
-        var kindText = Attribute(element, "kind");
-        HoldingKind? stated = null;
-        if (kindText is not null)
-        {
-            if (!TryParseKind(kindText, out var parsed))
-            {
-                return (null, (ImportProblem.UnknownKind, kindText));
-            }
+        var result = HoldingReader.Read(new HoldingRecord(
+            Symbol: Attribute(element, "symbol"),
+            Kind: Attribute(element, "kind"),
+            Name: Attribute(element, "name"),
+            ManualPrice: Attribute(element, "manualPrice"),
+            Amount: Attribute(element, "amount"),
+            PurchaseDate: Attribute(element, "purchaseDate"),
+            // A file exported before the cost price had a currency kept it as "purchasePrice", in US dollars.
+            CostPrice: Attribute(element, "costPrice") ?? Attribute(element, "purchasePrice"),
+            Currency: Attribute(element, "currency"),
+            Isin: Attribute(element, "isin"),
+            StockExchange: Attribute(element, "stockExchange"),
+            Note: Attribute(element, "note"),
+            Institute: Attribute(element, "institute"),
+            Account: Attribute(element, "account")), knownSymbols);
 
-            stated = parsed;
-        }
-
-        var symbol = Attribute(element, "symbol") ?? "";
-        HoldingKind kind;
-        string? name = null;
-        decimal? manualPrice = null;
-        if (symbol.Length > 0)
-        {
-            if (!knownSymbols.TryGetValue(symbol, out var known) || (stated is { } claimed && claimed != known))
-            {
-                return (null, (ImportProblem.UnknownSymbol, symbol));
-            }
-
-            kind = known;
-        }
-        else
-        {
-            // A custom holding is a stock or a fund entered by hand: a coin is always priced from the feed.
-            if (stated is null or HoldingKind.Coin)
-            {
-                return (null, (ImportProblem.MissingAttribute, "symbol"));
-            }
-
-            kind = stated.Value;
-            name = Attribute(element, "name");
-            if (string.IsNullOrEmpty(name))
-            {
-                return (null, (ImportProblem.MissingAttribute, "name"));
-            }
-
-            var manualText = Attribute(element, "manualPrice");
-            if (manualText is null)
-            {
-                return (null, (ImportProblem.MissingAttribute, "manualPrice"));
-            }
-
-            if (!decimal.TryParse(manualText, NumberStyles.Number, CultureInfo.InvariantCulture, out var manual))
-            {
-                return (null, (ImportProblem.InvalidNumber, manualText));
-            }
-
-            manualPrice = manual;
-        }
-
-        var amountText = Attribute(element, "amount");
-        if (amountText is null)
-        {
-            return (null, (ImportProblem.MissingAttribute, "amount"));
-        }
-
-        if (!decimal.TryParse(amountText, NumberStyles.Number, CultureInfo.InvariantCulture, out var amount))
-        {
-            return (null, (ImportProblem.InvalidNumber, amountText));
-        }
-
-        DateOnly? purchaseDate = null;
-        if (Attribute(element, "purchaseDate") is { } dateText)
-        {
-            if (!DateOnly.TryParseExact(dateText, DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
-            {
-                return (null, (ImportProblem.InvalidDate, dateText));
-            }
-
-            purchaseDate = date;
-        }
-
-        // A file exported before the cost price had a currency kept it as "purchasePrice", in US dollars.
-        var costText = Attribute(element, "costPrice") ?? Attribute(element, "purchasePrice");
-        decimal? costPrice = null;
-        if (costText is not null)
-        {
-            if (!decimal.TryParse(costText, NumberStyles.Number, CultureInfo.InvariantCulture, out var cost))
-            {
-                return (null, (ImportProblem.InvalidNumber, costText));
-            }
-
-            costPrice = cost;
-        }
-
-        var currency = Attribute(element, "currency")?.ToUpperInvariant() ?? CurrencyConversion.HubCurrency;
-        var isin = Attribute(element, "isin")?.ToUpperInvariant();
-        var stockExchange = Attribute(element, "stockExchange");
-        var note = Attribute(element, "note");
-        var institute = Attribute(element, "institute");
-        var account = Attribute(element, "account");
-        var holding = new Holding(
-            Guid.NewGuid(),
-            symbol,
-            amount,
-            purchaseDate,
-            costPrice,
-            string.IsNullOrEmpty(note) ? null : note,
-            string.IsNullOrEmpty(institute) ? null : institute,
-            string.IsNullOrEmpty(account) ? null : account,
-            kind,
-            name,
-            manualPrice,
-            currency,
-            string.IsNullOrEmpty(isin) ? null : isin,
-            string.IsNullOrEmpty(stockExchange) ? null : stockExchange);
-
-        var problems = HoldingRules.Check(holding);
-        if (problems.Count > 0)
-        {
-            var detail = problems[0] switch
-            {
-                HoldingProblem.AmountNotPositive => amountText,
-                HoldingProblem.CostPriceNegative => costText ?? "",
-                HoldingProblem.CurrencyInvalid => currency,
-                HoldingProblem.IsinInvalid => isin ?? "",
-                HoldingProblem.StockExchangeTooLong => stockExchange ?? "",
-                HoldingProblem.InstituteTooLong => institute ?? "",
-                HoldingProblem.AccountTooLong => account ?? "",
-                HoldingProblem.NameTooLong => name ?? "",
-                HoldingProblem.ManualPriceNegative => Attribute(element, "manualPrice") ?? "",
-                _ => symbol,
-            };
-            return (null, (ToImportProblem(problems[0]), detail));
-        }
-
-        return (holding, null);
-    }
-
-    private static ImportProblem ToImportProblem(HoldingProblem problem) => problem switch
-    {
-        HoldingProblem.SymbolMissing => ImportProblem.MissingAttribute,
-        HoldingProblem.NameMissing => ImportProblem.MissingAttribute,
-        HoldingProblem.ManualPriceMissing => ImportProblem.MissingAttribute,
-        HoldingProblem.AmountNotPositive => ImportProblem.AmountNotPositive,
-        HoldingProblem.CostPriceNegative => ImportProblem.CostPriceNegative,
-        HoldingProblem.CurrencyInvalid => ImportProblem.CurrencyInvalid,
-        HoldingProblem.IsinInvalid => ImportProblem.IsinInvalid,
-        HoldingProblem.StockExchangeTooLong => ImportProblem.StockExchangeTooLong,
-        HoldingProblem.ManualPriceNegative => ImportProblem.ManualPriceNegative,
-        HoldingProblem.InstituteTooLong => ImportProblem.InstituteTooLong,
-        HoldingProblem.AccountTooLong => ImportProblem.AccountTooLong,
-        HoldingProblem.NameTooLong => ImportProblem.NameTooLong,
-        _ => ImportProblem.NoteTooLong,
-    };
-
-    /// <summary>The attribute value of a kind: coin, stock or fund.</summary>
-    public static string KindText(HoldingKind kind) => kind switch
-    {
-        HoldingKind.Stock => "stock",
-        HoldingKind.Fund => "fund",
-        _ => "coin",
-    };
-
-    private static bool TryParseKind(string text, out HoldingKind kind)
-    {
-        switch (text.ToLowerInvariant())
-        {
-            case "coin":
-                kind = HoldingKind.Coin;
-                return true;
-            case "stock":
-                kind = HoldingKind.Stock;
-                return true;
-            case "fund":
-                kind = HoldingKind.Fund;
-                return true;
-            default:
-                kind = HoldingKind.Coin;
-                return false;
-        }
+        return result.Problem is { } problem ? (null, (problem, result.Detail)) : (result.Holding, null);
     }
 
     private static string? Attribute(XElement element, string name) =>
@@ -372,6 +214,10 @@ public enum ImportProblem
     InstituteTooLong,
     AccountTooLong,
     NameTooLong,
+    MissingColumn,
+    NotThisFormat,
+    UnsupportedType,
+    UnsupportedAction,
 }
 
 /// <summary>One rejected part of an import. <see cref="Position"/> is 1-based among the holding elements; 0 is the file as a whole.</summary>
