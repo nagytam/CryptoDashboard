@@ -377,30 +377,38 @@ public sealed class PortfolioPageModel(
         }
     }
 
-    public async Task ExportAsync()
+    /// <summary>
+    /// Saves the holdings in the chosen format. CSV, OFX, QFX and QIF write the holdings as the page values them, in US
+    /// dollars; XML writes the stored holdings as they are.
+    /// </summary>
+    public async Task ExportAsync(PortfolioFormat format)
     {
         _exportError = null;
-        var fileName = $"cryptodashboard-holdings-{PriceFormatting.Date(Today)}.xml";
-        _exportError = await files.SaveFileAsync(fileName, "application/xml", Encoding.UTF8.GetBytes(HoldingsXml.Export(data.Holdings)));
-    }
-
-    /// <summary>Exports the holdings as they are valued on the page, in US dollars, for a spreadsheet.</summary>
-    public async Task ExportCsvAsync()
-    {
-        _exportError = null;
-        _exportError = await files.SaveFileAsync(HoldingsCsv.FileName(Today), "text/csv",
-            HoldingsCsv.ToFileBytes(HoldingsCsv.ToCsv(_lines)));
+        var bytes = format switch
+        {
+            PortfolioFormat.Csv => HoldingsCsv.ToFileBytes(HoldingsCsv.ToCsv(_lines)),
+            PortfolioFormat.Ofx or PortfolioFormat.Qfx => Encoding.UTF8.GetBytes(HoldingsOfx.Export(_lines, DateTime.UtcNow)),
+            PortfolioFormat.Qif => Encoding.UTF8.GetBytes(HoldingsQif.Export(_lines)),
+            _ => Encoding.UTF8.GetBytes(HoldingsXml.Export(data.Holdings)),
+        };
+        _exportError = await files.SaveFileAsync(PortfolioFormats.FileName(format, Today), PortfolioFormats.MediaType(format), bytes);
     }
 
     /// <summary>
-    /// Reads an exported XML file and adds its holdings. With "replace" the current holdings are removed, after the
-    /// visitor confirms; a cancelled dialog changes nothing.
+    /// Reads an exported file and adds its holdings. The format is taken from the file name. With "replace" the current
+    /// holdings are removed, after the visitor confirms; a cancelled dialog changes nothing.
     /// </summary>
     public async Task ImportAsync(InputFileChangeEventArgs args)
     {
         _importError = null;
         _importSummary = null;
         _importIssues = [];
+
+        if (!PortfolioFormats.TryFromFileName(args.File.Name, out var format))
+        {
+            _importError = T("Choose a .xml, .csv, .ofx, .qfx or .qif file.");
+            return;
+        }
 
         string text;
         try
@@ -425,8 +433,9 @@ public sealed class PortfolioPageModel(
             known.TryAdd(stock.Symbol, HoldingKind.Stock);
         }
 
-        var result = HoldingsXml.Import(text, known);
-        var fileProblem = result.Issues.FirstOrDefault(issue => issue.Problem is ImportProblem.MalformedXml or ImportProblem.WrongRoot);
+        var result = PortfolioFormats.Import(format, text, known);
+        var fileProblem = result.Issues.FirstOrDefault(issue => issue.Problem is ImportProblem.MalformedXml or ImportProblem.WrongRoot
+            or ImportProblem.MissingColumn or ImportProblem.NotThisFormat);
         if (fileProblem is not null)
         {
             _importError = PersonalText.Issue(fileProblem);

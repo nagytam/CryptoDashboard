@@ -31,7 +31,7 @@ public class HoldingsCsvTests
 
         var row = HoldingsCsv.ToCsv([line]).Split("\r\n")[1];
 
-        Assert.AreEqual("BTCUSDT,,coin,,,0.5,2025-03-01,20000,USD,,Priced,40000,20000,10000,10000", row);
+        Assert.AreEqual("BTCUSDT,,coin,,,0.5,2025-03-01,20000,USD,,,Priced,40000,20000,10000,10000", row);
     }
 
     [TestMethod]
@@ -41,7 +41,7 @@ public class HoldingsCsvTests
 
         var row = HoldingsCsv.ToCsv([line]).Split("\r\n")[1];
 
-        Assert.AreEqual("BTCUSDT,,coin,,,2,2025-03-01,,USD,,NoPrice,,,,", row);
+        Assert.AreEqual("BTCUSDT,,coin,,,2,2025-03-01,,USD,,,NoPrice,,,,", row);
     }
 
     [TestMethod]

@@ -48,6 +48,10 @@ public static class PersonalText
         ImportProblem.NameTooLong => F("Holding {0}: the name can be at most {1} characters.", issue.Position, HoldingRules.MaxLabelLength),
         ImportProblem.InstituteTooLong => F("Holding {0}: the institute can be at most {1} characters.", issue.Position, HoldingRules.MaxLabelLength),
         ImportProblem.AccountTooLong => F("Holding {0}: the account can be at most {1} characters.", issue.Position, HoldingRules.MaxLabelLength),
+        ImportProblem.MissingColumn => F("The column '{0}' is missing from the file.", issue.Detail),
+        ImportProblem.NotThisFormat => F("The file is not a {0} file.", issue.Detail),
+        ImportProblem.UnsupportedType => F("The '{0}' records are not holdings and were skipped.", issue.Detail),
+        ImportProblem.UnsupportedAction => F("Holding {0}: the '{1}' action is not supported; only buys are imported.", issue.Position, issue.Detail),
         _ => F("Holding {0}: the note can be at most {1} characters.", issue.Position, HoldingRules.MaxNoteLength),
     };
 
