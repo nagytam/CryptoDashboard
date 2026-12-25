@@ -1,5 +1,5 @@
 using CryptoDashboard.Scenarios.Tests;
-using Microsoft.Playwright;
+using TNagy.Webwright;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Reqnroll;
 
@@ -12,8 +12,8 @@ namespace CryptoDashboard.Scenarios.Tests.Support;
 public sealed class Hooks
 {
     private static ServerFixture? _server;
-    private static IPlaywright? _playwright;
-    private static IBrowser? _browser;
+    private static Playwright? _playwright;
+    private static Browser? _browser;
 
     // Starts the server and one browser for the whole test run, as the scenarios only read the published client.
     // Starting Chromium is the slow part, so it is not repeated for every scenario.
@@ -33,7 +33,10 @@ public sealed class Hooks
             await _browser.DisposeAsync();
         }
 
-        _playwright?.Dispose();
+        if (_playwright is not null)
+        {
+            await _playwright.DisposeAsync();
+        }
         _server?.Dispose();
     }
 

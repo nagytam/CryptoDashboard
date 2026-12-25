@@ -39,21 +39,16 @@ Infrastructure and Presentation): it reads the project references and the import
 
 `CryptoDashboard.Scenarios.Tests/` holds the browser scenario tests. They are written in Gherkin with
 [Reqnroll](https://reqnroll.net/): the `Features/*.feature` files describe what the site does, and the steps in `Steps/`
-drive Chromium through Playwright. The whole solution is tested with:
+drive Chrome through [TNagy.Webwright](https://github.com/nagytam/TNagy.Webwright), a Playwright-style browser library
+for .NET. The whole solution is tested with:
 
 ```bash
 dotnet test CryptoDashboard.slnx
 ```
 
-The browser scenarios need Chromium for Playwright, which is not part of the NuGet package. Install it once after
-a build, from the scenario project's output folder (the path below is for Release):
-
-```bash
-pwsh CryptoDashboard.Scenarios.Tests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
-```
-
-`--with-deps` installs the system libraries Chromium needs on Ubuntu; leave it out on other systems if they are
-already present. CI runs the same steps.
+The browser scenarios use an installed Google Chrome, Chromium or Microsoft Edge; Webwright does not bundle a browser.
+If none is found, set `WEBWRIGHT_CHROME` to the executable's path, or let `ChromeInstaller` download Chrome for Testing.
+CI uses the Chrome preinstalled on the Ubuntu runner.
 
 
 ## Updating the prices
