@@ -1,6 +1,6 @@
 using CryptoDashboard.Scenarios.Tests.Support;
 using CryptoDashboard.Services;
-using Microsoft.Playwright;
+using TNagy.Webwright;
 using Reqnroll;
 
 namespace CryptoDashboard.Scenarios.Tests.Steps;
@@ -15,7 +15,7 @@ public sealed class ForecastSteps(ScenarioContext scenario)
     public async Task WhenIChooseTheForecastHorizon(string label)
     {
         var horizon = Page.GetByTestId(TestIds.ForecastHorizon);
-        await Assertions.Expect(horizon).ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+        await Assertions.Expect(horizon).ToBeVisibleAsync(new AssertionOptions { Timeout = Timeouts.Render });
         await horizon.SelectOptionAsync(new SelectOptionValue { Label = label });
     }
 
@@ -23,6 +23,6 @@ public sealed class ForecastSteps(ScenarioContext scenario)
     public async Task ThenTheForecastTableHasDays(int days)
     {
         await Assertions.Expect(Page.GetByTestId(TestIds.ForecastTable).Locator("tbody tr"))
-            .ToHaveCountAsync(days, new() { Timeout = Timeouts.Render });
+            .ToHaveCountAsync(days, new AssertionOptions { Timeout = Timeouts.Render });
     }
 }

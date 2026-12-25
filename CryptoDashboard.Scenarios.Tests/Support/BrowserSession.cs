@@ -1,4 +1,5 @@
-using Microsoft.Playwright;
+using System.Text.RegularExpressions;
+using TNagy.Webwright;
 
 namespace CryptoDashboard.Scenarios.Tests.Support;
 
@@ -49,14 +50,16 @@ public sealed class BrowserSession : IAsyncDisposable
             }
             else
             {
-                await route.FulfillAsync(new RouteFulfillOptions { Status = 200, Body = string.Empty });
+                await route.FulfillAsync(new RouteFulfillOptions { Status = 200 });
             }
         });
 
         // The realtime price feeds open WebSockets to the exchanges. Those connections are not HTTP, so the route above
         // does not see them, and a refused exchange (for example HTTP 451 from a geo-blocked CI runner) would log a
         // console error. Other hosts get a socket that is accepted and stays silent: no messages, no errors.
-        await context.RouteWebSocketAsync(url => new Uri(url).Host != baseAddress.Host, _ => { });
+        // The pattern matches every WebSocket URL except those on the server's own host.
+        var ownHost = new Regex("^(?!wss?://" + Regex.Escape(baseAddress.Host) + "(?=[:/]|$))");
+        await context.RouteWebSocketAsync(ownHost, _ => { });
 
         var page = await context.NewPageAsync();
         return new BrowserSession(context, page, baseAddress);

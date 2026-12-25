@@ -1,5 +1,5 @@
 using CryptoDashboard.Scenarios.Tests;
-using Microsoft.Playwright;
+using TNagy.Webwright;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Reqnroll;
 
@@ -33,7 +33,11 @@ public sealed class Hooks
             await _browser.DisposeAsync();
         }
 
-        _playwright?.Dispose();
+        if (_playwright is not null)
+        {
+            await _playwright.DisposeAsync();
+        }
+
         _server?.Dispose();
     }
 

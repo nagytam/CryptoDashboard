@@ -1,5 +1,5 @@
 using CryptoDashboard.Scenarios.Tests.Support;
-using Microsoft.Playwright;
+using TNagy.Webwright;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Reqnroll;
 
@@ -67,28 +67,28 @@ public sealed class BrowserSteps(ScenarioContext scenario)
     public async Task ThenISeeThePageHeading(string heading)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Heading, new() { Name = heading, Level = 1, Exact = true }))
-            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+            .ToBeVisibleAsync(new AssertionOptions { Timeout = Timeouts.Render });
     }
 
     [Then("I see the section {string}")]
     public async Task ThenISeeTheSection(string heading)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Heading, new() { Name = heading, Level = 2, Exact = true }))
-            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+            .ToBeVisibleAsync(new AssertionOptions { Timeout = Timeouts.Render });
     }
 
     [Then("I see the column header {string}")]
     public async Task ThenISeeTheColumnHeader(string header)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Columnheader, new() { Name = header, Exact = true }))
-            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+            .ToBeVisibleAsync(new AssertionOptions { Timeout = Timeouts.Render });
     }
 
     [Then("I see the link {string}")]
     public async Task ThenISeeTheLink(string name)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Link, new() { Name = name, Exact = true }).First)
-            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+            .ToBeVisibleAsync(new AssertionOptions { Timeout = Timeouts.Render });
     }
 
     [When("I choose the language {string}")]
@@ -103,7 +103,7 @@ public sealed class BrowserSteps(ScenarioContext scenario)
     public async Task ThenISeeTheButton(string name)
     {
         await Assertions.Expect(Page.GetByRole(AriaRole.Button, new() { Name = name, Exact = true }))
-            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+            .ToBeVisibleAsync(new AssertionOptions { Timeout = Timeouts.Render });
     }
 
     [Then("the page was not reloaded")]
@@ -117,6 +117,6 @@ public sealed class BrowserSteps(ScenarioContext scenario)
     public async Task ThenISeeTheText(string text)
     {
         await Assertions.Expect(Page.GetByText(text).First)
-            .ToBeVisibleAsync(new() { Timeout = Timeouts.Render });
+            .ToBeVisibleAsync(new AssertionOptions { Timeout = Timeouts.Render });
     }
 }
