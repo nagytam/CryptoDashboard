@@ -168,7 +168,7 @@ Use:       shown in the historical notes section of the paper money page, with a
 
 10. TNagy.Blazor.BrowserAI (AI interface)
 -----------------------------------------
-Packages:  TNagy.Blazor.BrowserAI 0.0.0.8 (NuGet)
+Packages:  TNagy.Blazor.BrowserAI 0.0.0.18 (NuGet)
 License:   MIT
 Copyright: (c) 2026 Tamas Nagy
 Source:    https://github.com/nagytam/TNagy.Blazor.BrowserAI
