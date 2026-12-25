@@ -8,7 +8,7 @@
 
   <ItemGroup>
     <!-- The in-memory relational database that holds the datafeed files. Its backup is a plain XML file that the zip archive stores. -->
-    <PackageReference Include="TNagy.EntityFrameworkCore.RelationalInMemory" Version="0.0.0.36" />
+    <PackageReference Include="TNagy.EntityFrameworkCore.RelationalInMemory" Version="0.0.0.41" />
   </ItemGroup>
 
   <!-- The datafeed database: the files CryptoUpdater writes are imported into it, backed up to a zip archive, and the archive

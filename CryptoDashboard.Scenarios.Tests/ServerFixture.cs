@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace CryptoDashboard.Scenarios.Tests;
 
-// Hosts CryptoDashboard.Server in process on a real Kestrel port, so that Playwright's browser can reach it.
+// Hosts CryptoDashboard.Server in process on a real Kestrel port, so that the browser can reach it.
 // The server serves the WebAssembly client, so the browser runs the client against this in-process server.
 public sealed class ServerFixture : WebApplicationFactory<Program>
 {
