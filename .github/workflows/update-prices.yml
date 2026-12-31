@@ -41,7 +41,16 @@ jobs:
       # The updater checks each candle before it writes (CandleRules). A failed check exits with 1, so the steps below
       # do not run and no pull request is opened.
       - name: Download price history
-        run: dotnet run --project CryptoUpdater/CryptoUpdater.csproj -c Release
+        # The failed items are repeated as error annotations, which can still be read after the log has expired.
+        run: |
+          set -uo pipefail
+          log="$RUNNER_TEMP/updater.log"
+          status=0
+          dotnet run --project CryptoUpdater/CryptoUpdater.csproj -c Release 2>&1 | tee "$log" || status=$?
+          if [ "$status" -ne 0 ]; then
+            grep -E '^\[[^]]+\].* failed' "$log" | grep -v '^\[retry\]' | head -n 10 | sed 's/^/::error::/' || true
+          fi
+          exit "$status"
 
       - name: Check for changes
         id: changes

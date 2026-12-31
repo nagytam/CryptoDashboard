@@ -66,7 +66,8 @@ every hour, at 7 minutes past the hour (UTC), and:
 5. starts the **Deploy to GitHub Pages** and **Deploy to tnagy.app** workflows, so both sites are rebuilt with the new data. Pushes made with the workflow's own
    token do not start other workflows, which is why the deploy is started explicitly.
 
-If nothing changed, the run stops after step 1. If the updater fails for any symbol, the run exits with an error
+A download that fails for a passing reason (a network error, a timeout, HTTP 408, 429 or 5xx) is tried up to three times
+(`CryptoUpdater/RetryHandler.cs`). If nothing changed, the run stops after step 1. If the updater fails for any symbol, the run exits with an error
 before the commit step, so none of its files are published. The workflow can also be started by hand from the
 Actions tab (**Run workflow**). Its `base_branch` input names the branch the pull request targets; use a branch
 other than `main` for test runs, which then do not deploy.

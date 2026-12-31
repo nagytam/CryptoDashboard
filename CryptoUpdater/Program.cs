@@ -162,11 +162,11 @@ if (!UpdaterOptions.TryParse(args, out var options, out var error))
 }
 
 // Yahoo rejects requests without a browser-like user agent.
-using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+using var http = new HttpClient(new RetryHandler(new HttpClientHandler())) { Timeout = RetryHandler.ClientTimeout };
 http.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; CryptoUpdater/1.0)");
 
 // FRED resets connections whose user agent has no URL in it, so this client sends a generic one with a URL.
-using var fred = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
+using var fred = new HttpClient(new RetryHandler(new HttpClientHandler())) { Timeout = RetryHandler.ClientTimeout };
 fred.DefaultRequestHeaders.UserAgent.ParseAdd("CryptoUpdater/1.0 (+https://github.com)");
 
 // Local symbol (used for file names). Yahoo maps it to a ticker, Binance uses it as is, Coinbase maps it to a product
@@ -226,9 +226,9 @@ foreach (var seriesId in exchangeRateSeries)
 }
 
 // Yahoo's quote API needs a cookie and a crumb, so this client keeps its cookies.
-using var quotes = new HttpClient(new HttpClientHandler { CookieContainer = new System.Net.CookieContainer() })
+using var quotes = new HttpClient(new RetryHandler(new HttpClientHandler { CookieContainer = new System.Net.CookieContainer() }))
 {
-    Timeout = TimeSpan.FromSeconds(30),
+    Timeout = RetryHandler.ClientTimeout,
 };
 quotes.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (compatible; CryptoUpdater/1.0)");
 
