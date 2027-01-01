@@ -15,7 +15,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="11.0.1" />
     <PackageReference Include="Syncfusion.Blazor.Charts" Version="36.1.32" />
-    <PackageReference Include="TNagy.Blazor.BrowserAI" Version="0.0.0.24" />
+    <PackageReference Include="TNagy.Blazor.BrowserAI" Version="0.0.0.25" />
     <PackageReference Include="Syncfusion.Blazor.Themes" Version="36.1.32" />
   </ItemGroup>
 
